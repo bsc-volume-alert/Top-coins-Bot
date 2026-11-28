@@ -29,3 +29,11 @@ Every exit the bot records, on the same 58 buys (0.2 SOL): trailing 20 / 25 / 30
 
 ## 28 Nov 13:45 UK — data + prompt for ChatGPT (owner's request); more figures split
 File: reports/books/data/FAST_chatgpt_28nov.txt (prompt + CSV of the 58 buys, 44 columns). Also split in thirds now (20% stop): phishing (best middle third −0.096), insiders, GMGN liquidity, GMGN holders, top 5 (Jupiter), 1-h volume, traders, organic volume — every third negative. Dev holding is NOT recorded on pool buys (GMGN reading on these coins has no dev-hold figure).
+
+## 28 Nov 16:10 UK — ChatGPT's four FAST experiments (owner forwarded its request); checked, NOT built
+Recomputed from FAST_data.csv (scratchpad fastx.py), one first qualifying buy per coin, 0.2 SOL: FLOW 7 coins 6 won +0.934 (halves +0.614 / +0.320, w/o best 3 +0.244); ACTIVE 10 / 6 / +0.809 (+0.614 / +0.194, +0.118); QUIET 9 / 6 / +0.352 (+0.178 / +0.174, +0.021); SPEED 7 / 5 / +0.857 (+0.614 / +0.243, +0.167). EXACT match with ChatGPT. Baseline −0.95766 matches. The same five coins carry FLOW/ACTIVE/SPEED: S5eZMs +73%, itsmekwek +123%, 6W3H5n +112%, NBA +111%, 8sAxws +39% (30% stop). Fitted on these 58 rows — as ChatGPT itself says.
+WHEN EACH INPUT IS KNOWN (the data-source question it asked):
+- Before the buy, from the bot itself: sec_to_double, buyers_1min / buyers_5min, vol_5min (own pool feed). GMGN reading (bundlers, top10, fees): arrives ~130 ms after the signal, before the buy, on 57 of 58.
+- AFTER the decision, background record: 1-hour volume and the 5-minute holder change come from the Jupiter snapshot asked at the decision (main.mjs snapshot — "never part of the decision"); missing on 15 of 58; answered up to 11 s later. So ACTIVE (5-min own-feed volume ÷ Jupiter 1-h volume — two different sources) and QUIET (Jupiter 1-h volume + holder change) use information the parent buy did not have.
+- FLOW and SPEED can be made exactly as specified as views of the FAST buys (no new buys, no new requests, same fills), one per coin, scored on the 30% stop.
+- ACTIVE and QUIET need a choice (put to the owner): (a) a real experimental buy that waits for the snapshot (buys a few seconds later than the parent — a different fill, needs new code in the engine), or (b) a view using the parent buy, labelled "classified with a figure that arrived after the buy" (look-ahead), or (c) leave them out.
