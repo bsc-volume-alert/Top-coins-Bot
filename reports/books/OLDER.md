@@ -2465,3 +2465,13 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Volume test: no new volume buy since Selfvalue 1920; CONTROL 5 -0.220, OPER 4 -0.001, BARE 0, clean all 21 -0.271. 9Pq7aL 1916 open.
 - Bans: Snowball only, kept 4, no new hit.
 - FAST experiments: no FAST buy since 09:39, so the "NEW to the rule" boxes are empty.
+
+### 28 Nov 17:23 UK check
+- Fine. Data 17:16; 14a4bb0 since 16:36; memory 679 MB at 40 min. Jupiter limited 0, GMGN limited 3, feed reconnects 0.
+- 34 new buys (1957–1990). Best: Charity HIT50-NOW +33%, ATTN HIT100-5M +11%, zCAT HIT50-NOW +7%. P=NP 8 buys all lost (-8% to -34%); nelson 6 buys all lost; ATTN later buys -21% to -29%.
+- NEW at $100K (126): Rockstar FCTKDK (16:45, peak $122K 16:50) BOUGHT by FARM-90K at $40K (+127% on 20%); HIT50-NOW picked it at $50K and lost -97% (rug after the peak). Looks: 5M $7K/110 holders/vol $4K; 10M $32K/644/$12K, fees 0.12, top10 45%, bund 22%, snip 6%, phish 11%; 15M $40K/2243/$19K, fees 0.7, top10 42%, bund 22%; 20M $56K/2249/$29K, fees 0.95, top10 43%. Kept out of looks by volume, fees, top 10 too high.
+- NEW at $100K: P=NP CzG2i9 (16:47, peak $108K at that moment). Bought by NEW-10M ($91K), NEW-15M, NEW-20M, WAIT5-UP and HIT50/100 books — every buy came at or after the peak, all lost. 5M look: no GMGN reading in 30 s.
+- FARM-90K 101 buys, 100 closed, 27 won: -1.048 SOL on 20% (up from -1.302). Artcoin 1970 open.
+- Volume test: BITCOINU 1972 = REST (+0.4% on 20%). CONTROL unchanged 5 -0.220; clean all 22 -0.270, 6 won.
+- Bans: Snowball only, no new hit. FAST: still no FAST buy since 09:39.
+- Owner 17:18–17:19: asked whether to remove FAST-1M/3M/5M or reset. My answer: keep them buying (the four experiment cards are made of their buys); proposed (a) hide the three FAST cards, (b) count the four experiment cards from 09:40 only, old buys in a "fitted" box. Waiting for his go.
