@@ -2545,3 +2545,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - No coin newly at $100K (134).
 - FAST: 2x3kud 2155 (all three, $46K): no rule (bundlers 15.3%, fees 243 SOL) — -11% / -40%. B9wbjD 2083 30% still open, high 4.43x.
 - FARM-90K 117 buys, 115 closed, 29 won: -1.355 (from -1.125). Bans: Snowball 6, no new hit. Volume test unchanged.
+
+### 28 Nov 21:20 UK — ChatGPT's review of the runners fix, checked against the code (062109d)
+- CONFIRMED in code: (1) newcoin.mjs runnerHit caches null when a coin has no look yet — a coin at $100K before its 5-minute look is never counted, even after its looks (until a restart). (2) runnersView's per-rule tally counts a check as "reached" even when the check came AFTER the coin reached $100K. (3) bought / picked up / missed uses every filled buy of the coin, before or after the hit (P=NP: all 8 buys after its peak, shown as "bought"). (4) Jupiter's circSupply / totalSupply are already parsed (jupiter.mjs normToken). (5) the Jupiter pre-check is 15–35% (NEW_TOP_PRE), GMGN 16–30%: a no-floor test must drop both floors. (6) prices() has no background-priority option. (7) Fisher test 22/124 vs 71/544: p = 0.195 — not evidence yet.
+- Already done by me: ~690 distinct non-pump.fun mints per 6 h (not 3,000 looks) → ~830 credits/h.
+- Open: CEO's 6-hour deadline was about 05:10 UK 28 Nov; no record of when it crossed $100K.
+- Proposed to him (waiting for go): step 1 fix the three counting faults; step 2 the non-pump.fun watcher on ChatGPT's frozen rules; step 3 (later, separate) no-floor paper variants.
