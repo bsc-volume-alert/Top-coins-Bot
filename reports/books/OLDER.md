@@ -2409,3 +2409,6 @@ Owner 12:39: "show only axiom on here… all the books… a link so when I click
 - Entries 1826 (1623 bought), 17 new: John NEW-15M +32%, WAIT5-UP +26%, NEW-20M +6%, CONFIRM-15 +5%, CONFIRM-20 +5%, HIT50-NOW +5%, CONFIRM-30 -16%, NEW-10M 1809 -28% · RUSTLESJR HIT50-NOW -97% · SolCoin NEW-5M -26% · nothing HIT50-NOW -12%.
 - Runners 115 / 31 / 28 / 56 — none new.
 - Volume test: 29 buys, no new one. CONTROL 4 (-0.196 SOL, 0 won). OPER 1. BARE 0. REST 15. Clean all 20%: 19 buys -0.264 SOL. Failed a rug check 10.
+
+### 28 Nov 14:47 UK — ranking table: 12h + "you alone" columns, tap a heading to sort (on his word)
+Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a heading = highest first; tap again = back to the period chosen at the top. 348 tests, fail 0. Head of older-11-review moved past 0131a53 (the 14:52 check text names 0131a53; a restart at about 14:47 is expected).
