@@ -44,9 +44,18 @@ export const statusOf = (v) => (v == null ? "no figure" : v ? "pass" : "fail");
  *  volume, top holders by Jupiter's figure (the first look), then GMGN's fees and top 10. "bought" = it bought. The runners list
  *  counts every check under exactly one of these, so "rejected by this rule" and "of those, reached $100K" add up. */
 export const WHYS = ["bought", "market cap", "holders", "volume", "top holders (Jupiter)", "no GMGN answer", "fees", "top 10 (GMGN)", "not measured", "other"];
+export const WHYS2 = ["bought", "market cap", "holders", "volume", "top holders (Jupiter) below 15%", "top holders (Jupiter) above 35%", "no GMGN answer", "fees", "top 10 (GMGN) below 16%", "top 10 (GMGN) below 20%", "top 10 (GMGN) above 30%", "top 10 (GMGN) missing", "not measured", "other"];
 export function whyOf(r) { const st = r.st; if (String(r.out || "").startsWith("BOUGHT")) return "bought"; if (!st) return "other";
   if (st.mc === "provider error") return "not measured"; if (st.mc !== "pass") return "market cap"; if (st.holders !== "pass") return "holders"; if (st.vol !== "pass") return "volume"; if (st.top_pre === "fail") return "top holders (Jupiter)";
   if (st.fees === "provider error") return "no GMGN answer"; if (st.fees === "fail" || st.fees === "no figure") return "fees"; if (st.top10 === "fail" || st.top10 === "no figure") return "top 10 (GMGN)"; return "other"; }
+/** THE DETAILED REASON (28 Nov 2026, second opinion): the two concentration refusals split by side, each judged by the threshold that APPLIED at
+ *  that check (recorded on the check since 28 Nov as thr; before that, the known history: the GMGN top-10 floor was 20% until RULE_CHANGE,
+ *  16% after; the Jupiter pre-check 15–35% since it began). A missing Jupiter figure is not a refusal (the pre-check lets GMGN decide). */
+export const thrAt = (t) => ({ top10: [t != null && t < S.RULE_CHANGE.t ? S.TOP10_OLD_FLOOR : 0.16, 0.3], pre: S.NEW_TOP_PRE });
+export function whyDetail(r) { const w = whyOf(r), th = r.thr || thrAt(r.t);
+  if (w === "top holders (Jupiter)") return r.top_jup == null ? "other" : r.top_jup < th.pre[0] ? "top holders (Jupiter) below " + th.pre[0] * 100 + "%" : "top holders (Jupiter) above " + th.pre[1] * 100 + "%";
+  if (w === "top 10 (GMGN)") return r.top10 == null ? "top 10 (GMGN) missing" : r.top10 < th.top10[0] ? "top 10 (GMGN) below " + Math.round(th.top10[0] * 100) + "%" : "top 10 (GMGN) above " + Math.round(th.top10[1] * 100) + "%";
+  return w; }
 const lean = (o) => { const out = {}; for (const [k, v] of Object.entries(o)) if (v != null) out[k] = v; return out; }; // a database row carries no empty fields
 const USDK = (v) => (v == null ? "?" : "$" + (v >= 1000 ? Math.round(v / 1000) + "K" : Math.round(v)));
 const fresh = () => ({ since: null, looks: 0, look_errors: 0, looks_no_overlap: 0, seen: 0, no_creation: 0, by_launchpad: {}, last_look: null, last_error: null, checks: {} });
@@ -71,9 +80,10 @@ export class NewCoins {
   load() { if (!this.file || !existsSync(this.file)) { this.stats.since = this.now(); return; }
     try { const j = JSON.parse(readFileSync(this.file, "utf8")); if (j?.v !== 1) throw new Error("unknown format"); this.stats = { ...fresh(), ...j.stats }; for (const f of Object.keys(this.stats.checks)) this.stats.checks[f] = { ...freshCheck(), ...this.stats.checks[f] };
       for (const c of j.young || []) if (c?.mint && c.created > 0) this.young.set(c.mint, { mint: c.mint, created: c.created, launchpad: c.launchpad ?? null, symbol: c.symbol ?? null, done: c.done || {}, farm: c.farm || undefined });
-      for (const p of j.follow || []) if (p?.id != null && p.mint && Array.isArray(p.left) && p.left.length) this.pending.set(p.id, { ...p, left: new Set(p.left) }); }
+      for (const p of j.follow || []) if (p?.id != null && p.mint && Array.isArray(p.left) && p.left.length) this.pending.set(p.id, { ...p, left: new Set(p.left) });
+      this.hitq = new Map((j.hitq || []).filter((h) => h?.mint && this.now() - h.t <= S.RUN_WINDOW_S).map((h) => [h.mint, { t: h.t, mc: h.mc, under: h.under ?? null, pk: h.pk ?? h.mc, pk_t: h.pk_t ?? h.t, src: h.src || "pool", ev: h.ev }])); } // crossings seen before the coin's first look (runnerHit)
     catch (e) { this.log("[new coins] counters file unreadable (" + e.message + "): counting starts again"); this.stats = fresh(); this.stats.since = this.now(); } }
-  save() { if (!this.file || !this.dirty) return; this.dirty = false; try { const tmp = this.file + ".tmp"; writeFileSync(tmp, JSON.stringify({ v: 1, saved: this.now(), stats: this.stats, young: [...this.young.values()], follow: [...this.pending.values()].map((p) => ({ ...p, left: [...p.left] })) })); renameSync(tmp, this.file); } catch (e) { this.log("[new coins] counters not saved: " + e.message); } }
+  save() { if (!this.file || !this.dirty) return; this.dirty = false; try { const tmp = this.file + ".tmp"; writeFileSync(tmp, JSON.stringify({ v: 1, saved: this.now(), stats: this.stats, young: [...this.young.values()], follow: [...this.pending.values()].map((p) => ({ ...p, left: [...p.left] })), hitq: [...(this.hitq || new Map())].filter(([, h]) => this.now() - h.t <= S.RUN_WINDOW_S).map(([mint, h]) => ({ mint, ...h })) })); renameSync(tmp, this.file); } catch (e) { this.log("[new coins] counters not saved: " + e.message); } }
   /** after a restart: every unfinished new-coin buy goes back on the quote list (it is priced by its own quotes only) */
   restore() { let n = 0; for (const e of this.engine.entries.values()) { if (e.pop !== S.NEW_POP || e.exec !== "routed-quote") continue; const dec = e.token?.decimals ?? this.engine.coins.get(e.mint)?.info?.decimals;
       if (validDec(dec)) { this.watch(e.mint, dec, null); n++; } else { const f = "new-coin buy restored without the coin's decimals: it cannot be quoted"; if (!e.flags.includes(f)) { e.flags.push(f); e.touched = true; } } } return n; }
@@ -98,7 +108,7 @@ export class NewCoins {
     if (!jobs.length) { this.flush(); return 0; }
     const mints = [...new Set(jobs.map((j) => j[0].mint))], rows = new Map(), failed = new Set(); let n = 0;
     for (let i = 0; i < mints.length; i += 100) { const batch = mints.slice(i, i + 100); try { for (const t of await this.jup.tokens(batch)) rows.set(t.mint, t); } catch (e) { for (const m of batch) failed.add(m); this.stats.last_error = "token data: " + String(e.message).slice(0, 100); } }
-    const t = this.now(); this.dirty = true;
+    const t = this.now(), seeds = []; this.dirty = true;
     for (const [c, r] of jobs) { const K = this.k(r.family);
       if (failed.has(c.mint)) { K.search_failed++; continue; } // the request itself failed: asked again at the next pass while the coin is still inside its window (then "too late")
       c.done[r.family] = 1; K.reached++; const tok = rows.get(c.mint); if (!tok) { K.not_answered++; this.keep({ book: r.family, t: Math.round(t), mint: c.mint, sym: c.symbol ?? null, lp: c.launchpad, age_s: Math.round(t - c.created), st: { mc: "provider error", holders: "provider error", vol: "provider error", top_pre: "provider error", fees: "not asked", top10: "not asked" }, out: "not measured: the provider returned no record of this coin" }); continue; }
@@ -114,12 +124,15 @@ export class NewCoins {
       // status in words for every rule, so "failed", "never asked" and "the provider did not answer" can never be confused.
       Object.assign(rec, { v1h: m.v1h == null ? null : Math.round(m.v1h), v5m: m.v5m == null ? null : Math.round(m.v5m), sells: m.n_sells, liq: m.liq == null ? null : Math.round(m.liq), px: m.px, curve: m.curve_pct, upd: tok.updated ?? null, req: tok.req == null ? null : +tok.req.toFixed(2), resp: tok.resp == null ? null : +tok.resp.toFixed(2),
         st: { mc: statusOf(j.mc), holders: statusOf(j.holders), vol: statusOf(j.vol), top_pre: m.top_jup == null ? "no figure" : pre ? "pass" : "fail", fees: "not asked", top10: "not asked" } });
+      rec.thr = { top10: r.top10, pre: S.NEW_TOP_PRE }; // the thresholds that applied at this check (the runners count judges old checks by their own day's rules)
+      if (j.mc) this.watcher?.add({ mint: c.mint, created: c.created, lp: c.launchpad, t, mc: m.mc, px: m.px, circ: tok.circ_supply }); // the runners watcher (runwatch.mjs): coins over the market-cap line, for six hours
+      if (m.mc != null && m.mc >= S.RUN_LINE_USD) seeds.push([c.mint, m.mc, t]); // already over the line at this look: "first observed above", the crossing time unknown
       if (!c.farm && !this.engine.inactive.has(S.FARM.family) && isFarm(m)) { c.farm = 1; this.farm(c, r, tok, m, rec); } // FARM-90K: the holder pattern, first look that shows it (independent of what this look's own book decides)
       if (j.mc && j.holders && j.vol && !pre) { K.candidates++; K.top_pre_skipped++; rec.out = `not bought: top holders ${(m.top_jup * 100).toFixed(1)}% by Jupiter's figure (needs ${r.top10[0] * 100}–${r.top10[1] * 100}%; GMGN not asked)`; this.nearMiss(c, r, K, rec); }
       else if (j.mc && j.holders && j.vol) { K.candidates++; const p = this.candidate(c, r, tok, m, rec).catch((e) => { rec.out = "error: " + String(e.message).slice(0, 100); this.note(K, rec, r.family); }).finally(() => { this.inflight.delete(p); this.dirty = true; this.flush(); }); this.inflight.add(p); }
       else if (j.mc) { rec.out = "not bought: " + [j.holders ? null : `holders ${m.holders ?? "?"} (needs over ${r.holders_min})`, j.vol ? null : `volume $${m.vol == null ? "?" : Math.round(m.vol / 1000) + "K"} (needs $${r.vol_min_usd / 1000}K)`, pre ? null : `top holders ${(m.top_jup * 100).toFixed(1)}% by Jupiter's figure (the first look needs ${S.NEW_TOP_PRE[0] * 100}–${S.NEW_TOP_PRE[1] * 100}%)`].filter(Boolean).join(", "); this.nearMiss(c, r, K, rec); } // the near misses are kept: a coin over the market-cap line that failed another rule
       else { rec.out = "not bought: " + [`market cap ${m.mc == null ? "?" : USDK(m.mc)} (needs over ${USDK(r.mc_min_usd)})`, j.holders ? null : `holders ${m.holders ?? "?"} (needs over ${r.holders_min})`, j.vol ? null : `volume ${USDK(m.vol)} (needs ${USDK(r.vol_min_usd)})`].filter(Boolean).join(", "); this.keep({ book: r.family, ...rec }); } } // under the market-cap line: in the database only (the lookup), never on the card or in the published file
-    this.flush();
+    this.flush(); for (const [mint, mc, ts] of seeds) this.runnerHit(mint, mc, ts, false, "look", { mc: Math.round(mc) });
     return n;
   }
   /** every measurement of a coin over the market-cap line, with what happened to it: the last 25 per book on the card, the last
@@ -129,7 +142,16 @@ export class NewCoins {
   /** EVERY check goes to the database (table nc_checks) — also coins under the market-cap line and checks the provider did not
    *  answer — so the page's coin lookup can say at once what happened to any coin. Written in one transaction per pass. */
   keep(row) { const { ok, ...r } = row; this.dbq.push(lean(r.st ? r : row));
-    if (row.book && row.st) { const W = (this.k(row.book).why ||= {}), w = whyOf(row); W[w] = (W[w] || 0) + 1; if (!this.stats.why_since) this.stats.why_since = row.t; } } // each check counted once under the first rule it failed (the runners list sets these beside the coins that reached $100K) // the true/false trio is the same information as the statuses: not stored twice
+    if (row.book && row.st) { const W = (this.k(row.book).why ||= {}), w = whyOf(row); W[w] = (W[w] || 0) + 1; if (!this.stats.why_since) this.stats.why_since = row.t;
+      // THE MATURE COUNT (28 Nov 2026, second opinion): every check, by its detailed reason, filed under the hour its coin's six hours end, and apart if
+      // the coin was already over the line at the look — so the share can be taken over coins whose window is over, and only checks made under the line
+      if (row.age_s != null) { const M = (this.stats.mat ||= {}), B = (M[row.book] ||= { h: {}, done: {} }), hk = Math.floor((row.t - row.age_s + S.RUN_WINDOW_S) / 3600), key = (row.mc != null && row.mc >= S.RUN_LINE_USD ? "^" : "") + whyDetail(row);
+        const H = (B.h[hk] ||= {}); H[key] = (H[key] || 0) + 1; this.stats.mat_since ??= row.t; } }
+    if (this.hits.get(row.mint) === null) this.hits.delete(row.mint); // a coin first thought "not measured" now is: it is looked up again at its next crossing
+    const ph = this.hitq?.get(row.mint); if (ph) { this.hitq.delete(row.mint); const created = row.age_s != null ? row.t - row.age_s : null; // a crossing seen BEFORE the coin's first look (kept, with its original time)
+      if (created != null && ph.t - created <= S.RUN_WINDOW_S) { const src = ph.src || "pool", rr = this.addRunner(row.mint, ph.mc, ph.t, ph.under, src, lean({ mc: Math.round(ph.mc), under: ph.under ?? undefined, ...(ph.ev || {}), before_first_look: src === "pool" ? true : undefined }), [row]); if (src === "pool") rr.before_first_look = true; if (ph.pk > rr.peak) { rr.peak = ph.pk; rr.peak_t = ph.pk_t; } try { this.store?.saveRunner?.(rr); } catch {} } } }
+  /** the mature hour-buckets folded into their book's totals (they never change once the window is over) */
+  foldMat(now = this.now()) { const nh = Math.floor(now / 3600); for (const [m, h] of this.hitq || []) if (now - h.t > S.RUN_WINDOW_S) { this.hitq.delete(m); this.stats.hitq_expired = (this.stats.hitq_expired || 0) + 1; this.dirty = true; } for (const B of Object.values(this.stats.mat || {})) for (const [hk, H] of Object.entries(B.h)) if (+hk < nh) { for (const [k, v] of Object.entries(H)) B.done[k] = (B.done[k] || 0) + v; delete B.h[hk]; this.dirty = true; } } // each check counted once under the first rule it failed (the runners list sets these beside the coins that reached $100K) // the true/false trio is the same information as the statuses: not stored twice
   flush() { if (!this.dbq.length) return 0; const rows = this.dbq; this.dbq = []; if (!this.store?.saveChecks) return 0; try { this.kept += this.store.saveChecks(rows); return rows.length; } catch (e) { this.keepErr = String(e.message).slice(0, 120); if (!this.keepLogged) { this.keepLogged = true; this.log("[new coins] checks not written to the database: " + e.message); } return 0; } }
   /** THE RUNNERS LIST (spec RUN_LINE_USD). The engine says when a coin's pool price first reaches the line (and at each new high
    *  a step above). If the new-coin books ever measured that coin it is written down once — when it got there, how old it was —
@@ -137,12 +159,23 @@ export class NewCoins {
    *  sawUnder = false: the coin was already at the line when this process first saw it trade (a restart, or a deploy): the true
    *  moment is unknown and the record says so. No provider is asked; nothing here buys, sells or changes a rule. */
   loadHits() { if (this.hitsLoaded) return; this.hitsLoaded = true; try { for (const r of this.store?.runners?.() || []) this.hits.set(r.mint, r); } catch {} }
-  runnerHit(mint, mc, t, sawUnder = null) { this.loadHits(); const had = this.hits.get(mint);
+  /** src = "pool" (the pool feed: exact, the chain's supply), "price" (the runners watcher: a reading once a minute, circulating supply —
+   *  runwatch.mjs) or "look" (the look itself already showed the coin over the line). One record per coin: the EARLIEST source sets its time; the
+   *  evidence of every source is kept beside it (src). 28 Nov 2026 (second opinion): a crossing of a coin still waiting for its first look is
+   *  kept as PENDING (with its own time, saved with the counters) and written down when the look comes — it used to be dropped for good. */
+  runnerHit(mint, mc, t, sawUnder = null, src = "pool", ev = null) { this.loadHits(); const had = this.hits.get(mint);
     if (had === null) return null; // looked up before: not a coin the new-coin books measured
-    if (had) { if (mc > had.peak) { had.peak = Math.round(mc); had.peak_t = Math.round(t); try { this.store?.runnerPeak?.(mint, had.peak, had.peak_t); } catch {} } return had; }
-    const checks = this.checksOfCoin(mint); if (!checks.length) { this.hits.set(mint, null); return null; }
-    const c0 = checks.find((c) => c.age_s != null) || null, created = c0 ? c0.t - c0.age_s : this.young.get(mint)?.created ?? null;
-    const rec = { mint, t: Math.round(t), mc: Math.round(mc), created: created == null ? null : Math.round(created), peak: Math.round(mc), peak_t: Math.round(t), sym: checks.find((c) => c.sym)?.sym ?? null, lp: checks.find((c) => c.lp)?.lp ?? null, age_s: created == null ? null : Math.round(t - created), unseen_before: sawUnder === false ? true : undefined };
+    if (had) { let ch = false; if (mc > had.peak) { had.peak = Math.round(mc); had.peak_t = Math.round(t); ch = true; }
+      const sr = (had.src ||= {}); if (!sr[src]) { sr[src] = lean({ t: Math.round(t), mc: Math.round(mc), under: sawUnder ?? undefined, ...(ev || {}) }); ch = true; if (t < had.t) { Object.assign(had, { t: Math.round(t), mc: Math.round(mc), age_s: had.created == null ? null : Math.round(t - had.created) }); } }
+      else if (ev?.update) { Object.assign(sr[src], lean({ ...ev, update: undefined })); ch = true; }
+      if (ch) try { this.store?.saveRunner?.(had); } catch {} return had; }
+    const checks = this.checksOfCoin(mint);
+    if (!checks.length) { if (this.young.has(mint)) { this.hitq ||= new Map(); const q0 = this.hitq.get(mint); if (q0) { if (mc > (q0.pk || 0)) { q0.pk = Math.round(mc); q0.pk_t = Math.round(t); this.dirty = true; } } else { if (this.hitq.size >= 2000) { this.hitq.delete(this.hitq.keys().next().value); this.stats.hitq_evicted = (this.stats.hitq_evicted || 0) + 1; } this.hitq.set(mint, { t: Math.round(t), mc: Math.round(mc), under: sawUnder, pk: Math.round(mc), pk_t: Math.round(t), src, ev: ev || undefined }); this.dirty = true; } return null; }
+      this.hits.set(mint, null); return null; }
+    return this.addRunner(mint, mc, t, sawUnder, src, lean({ mc: Math.round(mc), under: sawUnder ?? undefined, ...(ev || {}) }), checks); }
+  addRunner(mint, mc, t, sawUnder, src, ev, checks) { const c0 = checks.find((c) => c.age_s != null) || null, created = c0 ? c0.t - c0.age_s : this.young.get(mint)?.created ?? null;
+    const rec = { mint, t: Math.round(t), mc: Math.round(mc), created: created == null ? null : Math.round(created), peak: Math.round(mc), peak_t: Math.round(t), sym: checks.find((c) => c.sym)?.sym ?? null, lp: checks.find((c) => c.lp)?.lp ?? null, age_s: created == null ? null : Math.round(t - created), unseen_before: src === "pool" && sawUnder === false ? true : undefined, src: { [src]: { t: Math.round(t), ...ev } } };
+    if (src === "look") rec.first_observed_above = true;
     this.hits.set(mint, rec); try { this.store?.saveRunner?.(rec); } catch (e) { this.log("[new coins] runner not written: " + e.message); } this.stats.runners = (this.stats.runners || 0) + 1; this.dirty = true; return rec; }
   /** for the page and the published file: the coins that reached the line within RUN_WINDOW_S of their creation (newest first),
    *  each with its checks and any buy, and the both-sides count — per book and rule: checks rejected, and how many of those coins got there */
@@ -152,14 +185,24 @@ export class NewCoins {
     // WHO BOUGHT IT (owner 28 Nov 2026 10:33 UK: Robinhood "says missed, but it was still picked up by my other books… say what books picked it up"):
     // bought = buys by the new-coin books (the looks, FARM-90K, the follow-up books); other = buys by every other book (HIT, FAST, RUG, the volume
     // books). A coin only the other books bought is "picked up", not "missed"; missed = no book bought it at all. sold = the owner sold that buy by hand.
-    const out = []; let missed = 0, picked = 0;
-    const mk = (e) => ({ id: e.id, book: (e.families || []).join("+"), t: e.decisionT, mc: Math.round(e.signalMc || 0), max: e.runner?.maxX != null ? +e.runner.maxX.toFixed(2) : null, sold: e.manual?.closed && !e.manual.closed.written_off && e.manual.closed.ret != null ? +e.manual.closed.ret.toFixed(4) : undefined });
+    this.foldMat(now); const out = []; let missed = 0, picked = 0, unknownT = 0, onlyAfter = 0; const bySrc = { pool: 0, price: 0, look: 0 }, matSince = this.stats.mat_since ?? null, hitn = {}, aftn = {};
+    const mk = (e) => ({ id: e.id, book: (e.families || []).join("+"), t: e.decisionT, fill_t: e.fill?.t ?? null, mc: Math.round(e.signalMc || 0), max: e.runner?.maxX != null ? +e.runner.maxX.toFixed(2) : null, sold: e.manual?.closed && !e.manual.closed.written_off && e.manual.closed.ret != null ? +e.manual.closed.ret.toFixed(4) : undefined });
     for (const r of list) { let checks = []; try { checks = this.checksOfCoin(r.mint); } catch {}
-      let buys = [], other = []; try { const E = (this.store?.entriesOf?.(r.mint) || []).filter((e) => e.status === "filled"); buys = E.filter((e) => e.pop === S.NEW_POP).map(mk); other = E.filter((e) => e.pop !== S.NEW_POP).map(mk); } catch {}
-      const cs = checks.map((c) => ({ book: c.book, t: c.t, age_s: c.age_s ?? null, mc: c.mc ?? null, holders: c.holders ?? null, vol: c.vol ?? null, top_jup: c.top_jup ?? null, fees: c.fees ?? null, top10: c.top10 ?? null, g: c.g ? lean({ bundlers: c.g.bundlers, snipers: c.g.snipers, insiders: c.g.insiders, phishing: c.g.phishing, dev_hold: c.g.dev_hold }) : undefined, ev: c.ev ?? undefined, why: whyOf(c), counted: !!c.st && since != null && c.t >= since, out: c.out ?? null }));
-      for (const c of cs) if (c.counted && tally[c.book]?.[c.why]) tally[c.book][c.why].reached++; // only checks made since the counting began: both columns cover the same checks
-      if (!buys.length) { if (other.length) picked++; else missed++; } if (out.length < S.RUN_LIST) out.push({ ...r, bought: buys, other, checks: cs }); }
-    return { on: true, at: now, line: S.RUN_LINE_USD, window_s: S.RUN_WINDOW_S, top_pre: S.NEW_TOP_PRE, rules: Object.fromEntries(this.rules.map((r) => [r.family, { mc: r.mc_min_usd, holders: r.holders_min, vol: r.vol_min_usd, fees: r.fees_min_sol, top10: r.top10 }])), counting_since: since, reached: list.length, missed, picked, bought: list.length - missed - picked, later: all.length - list.length, unknown_time: list.filter((r) => r.unseen_before).length, whys: WHYS, tally, list: out }; }
+      // BEFORE OR AFTER (28 Nov 2026, second opinion): a buy counts for the coin only if it was FILLED before the coin reached the line; one filled at or
+      // after it is listed apart ("bought after it got there"); one with no fill time on record has an unknown timing — never assumed to be before
+      let buys = [], other = [], after = [], unk = []; try { const E = (this.store?.entriesOf?.(r.mint) || []).filter((e) => e.status === "filled"); for (const e of E) { const ft = e.fill?.t ?? null, b = mk(e); if (ft == null) unk.push(b); else if (ft >= r.t) after.push(b); else (e.pop === S.NEW_POP ? buys : other).push(b); } } catch {}
+      const cs = checks.map((c) => ({ book: c.book, t: c.t, age_s: c.age_s ?? null, mc: c.mc ?? null, holders: c.holders ?? null, vol: c.vol ?? null, top_jup: c.top_jup ?? null, fees: c.fees ?? null, top10: c.top10 ?? null, g: c.g ? lean({ bundlers: c.g.bundlers, snipers: c.g.snipers, insiders: c.g.insiders, phishing: c.g.phishing, dev_hold: c.g.dev_hold }) : undefined, ev: c.ev ?? undefined, why: whyOf(c), why_d: c.st ? whyDetail(c) : null, ga: c.g?.answered ?? undefined, counted: !!c.st && since != null && c.t >= since, out: c.out ?? null }));
+      for (const c of cs) if (c.counted && tally[c.book]?.[c.why]) tally[c.book][c.why].reached++; // (the old count, kept for the record: it also counts checks made after the coin got there)
+      // THE NEW COUNT: a check of a coin whose six hours are over, made UNDER the line and BEFORE the coin reached it (a GMGN-judged check at the moment
+      // GMGN answered) "was followed by a hit"; one made at or after it is taken out of that rule's eligible checks
+      const mature = r.created != null && r.created + S.RUN_WINDOW_S <= now;
+      for (const c of cs) { if (!mature || matSince == null || c.t < matSince || c.why_d == null || (c.mc != null && c.mc >= S.RUN_LINE_USD)) continue; const H = (c.ga ?? c.t) < r.t ? hitn : aftn, B = (H[c.book] ||= {}); B[c.why_d] = (B[c.why_d] || 0) + 1; }
+      const first = Object.entries(r.src || { pool: { t: r.t } }).sort((a, b) => (a[1].t ?? 0) - (b[1].t ?? 0))[0]?.[0] || "pool"; if (bySrc[first] != null) bySrc[first]++;
+      if (!buys.length) { if (other.length) picked++; else if (unk.length) unknownT++; else missed++; if (after.length && !other.length) onlyAfter++; } if (out.length < S.RUN_LIST) out.push({ ...r, src_first: first, bought: buys, other, after, timing_unknown: unk, checks: cs }); }
+    const t2 = {}; for (const [book, B] of Object.entries(this.stats.mat || {})) { const T = (t2[book] ||= {}), add = (k, f, v) => { const above = k.startsWith("^"), key = above ? k.slice(1) : k, o = (T[key] ||= { all: 0, mature: 0, eligible: 0, hit: 0, after: 0, pending: 0, above: 0 }); if (above) o.above += v; else { o[f] += v; o.all += v; } };
+      for (const [k, v] of Object.entries(B.done)) add(k, "mature", v); for (const H of Object.values(B.h)) for (const [k, v] of Object.entries(H)) add(k, "pending", v);
+      for (const [key, o] of Object.entries(T)) { o.hit = hitn[book]?.[key] || 0; o.after = aftn[book]?.[key] || 0; o.eligible = Math.max(0, o.mature - o.after); } }
+    return { on: true, at: now, line: S.RUN_LINE_USD, window_s: S.RUN_WINDOW_S, top_pre: S.NEW_TOP_PRE, rules: Object.fromEntries(this.rules.map((r) => [r.family, { mc: r.mc_min_usd, holders: r.holders_min, vol: r.vol_min_usd, fees: r.fees_min_sol, top10: r.top10 }])), counting_since: since, reached: list.length, missed, picked, bought: list.length - missed - picked - unknownT, timing_unknown: unknownT, only_after: onlyAfter, by_source: bySrc, tally2: t2, whys2: WHYS2, mat_since: matSince, pending_hits: this.hitq?.size || 0, watch: this.watcher?.view?.(now) ?? null, later: all.length - list.length, unknown_time: list.filter((r) => r.unseen_before).length, whys: WHYS, tally, list: out }; }
   /** THE COIN LOOKUP (owner 26 Nov 2026 04:49 UK: "when I paste the contract, we need to know immediately why the coin was rejected
    *  or not"). Read-only, from the bot's own records — no provider is asked. Returns what the new-coin books know about one coin:
    *  whether it is on the waiting list and when its next checks fall due, and every check made of it with its figures and reason. */

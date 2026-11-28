@@ -33,14 +33,27 @@ const credWait = (cost, now) => { const cps = creditsPerSec(); if (!isFinite(cps
 // A request that has waited is promoted one lane per 10 s (so background work is delayed, never starved) but nothing is ever
 // promoted into lane 0.
 const PRIO = { order: 0, price: 1, recent: 2, category: 2, search: 2 }; const waiting = []; let pumping = false, seq = 0;
+// A FLOOR job (opts.floor, the runners watcher — runwatch.mjs; 28 Nov 2026) is never promoted: it stays in its own lane below position prices,
+// it gives way again if something more urgent arrived while it waited for credits, and a floor job not sent by opts.expireMs is dropped
+// (its promise fails with e.expired = true) rather than sent late. Every other caller behaves exactly as before.
+/** the lane a waiting request is in at `now` (ms): lane 0 never changes; a FLOOR job is never promoted; any other job rises one lane per 10 s, not into 0 */
+export const laneOf = (w, now) => (w.prio === 0 ? 0 : w.floor ? w.prio : Math.max(1, w.prio - Math.floor((now - w.at) / 10000)));
+/** the waiting requests in the order they are sent (lane, then first come) */
+export const sendOrder = (list, now) => list.slice().sort((a, b) => laneOf(a, now) - laneOf(b, now) || a.seq - b.seq);
+/** after a floor job waited for credits: does something more urgent now wait? (then it goes back in the queue) */
+export const yieldsTo = (w, list, now) => !!w.floor && list.some((x) => laneOf(x, now) < w.prio);
 async function pump() { if (pumping) return; pumping = true; try { while (waiting.length) { const d = next - Date.now(); if (d > 0) await nap(d);
-  const now = Date.now(), eff = (w) => (w.prio === 0 ? 0 : Math.max(1, w.prio - Math.floor((now - w.at) / 10000))); waiting.sort((a, b) => eff(a) - eff(b) || a.seq - b.seq);
-  const w = waiting.shift(), cost = CREDITS[w.kind] ?? 1; { const cw = credWait(cost, Date.now()); if (cw > 0) { await nap(cw); credWait(cost, Date.now()); } } if (isFinite(creditsPerSec())) credTok -= cost;
+  const now = Date.now();
+  for (let i = waiting.length - 1; i >= 0; i--) { const x = waiting[i]; if (x.exp && now > x.exp) { waiting.splice(i, 1); ju.expired = (ju.expired || 0) + 1; const e = new Error("dropped: not sent within its time limit"); e.expired = true; x.no(e); } } if (!waiting.length) break;
+  const ord = sendOrder(waiting, now); waiting.length = 0; waiting.push(...ord);
+  const w = waiting.shift(), cost = CREDITS[w.kind] ?? 1; { const cw = credWait(cost, Date.now()); if (cw > 0) { await nap(cw); credWait(cost, Date.now()); } }
+  if (yieldsTo(w, waiting, Date.now())) { waiting.push(w); continue; } // something more urgent came in during the wait: it goes first
+  if (isFinite(creditsPerSec())) credTok -= cost;
   next = Math.max(Date.now(), next) + 1000 / rps(); w.go(); } } finally { pumping = false; } }
-function slot(kind, prio = PRIO[kind] ?? 2) { return new Promise((go) => { waiting.push({ kind, prio, seq: seq++, at: Date.now(), go }); pump(); }); }
+function slot(kind, prio = PRIO[kind] ?? 2, { floor = false, expireMs = 0 } = {}) { return new Promise((go, no) => { waiting.push({ kind, prio, floor, exp: floor && expireMs > 0 ? Date.now() + expireMs : 0, seq: seq++, at: Date.now(), go, no }); pump(); }); }
 export const queueDepth = () => waiting.length;
-async function get(kind, path, { paced = true, prio } = {}) {
-  if (paced) await slot(kind, prio);
+async function get(kind, path, { paced = true, prio, floor = false, expireMs = 0 } = {}) {
+  if (paced) await slot(kind, prio, { floor, expireMs });
   ju.calls[kind] = (ju.calls[kind] || 0) + 1; ju.credits += CREDITS[kind] ?? 1;
   const req = Date.now() / 1000;
   let r; try { r = await fetchImpl(BASE() + path, { headers: process.env.JUP_API_KEY ? { "x-api-key": process.env.JUP_API_KEY } : {}, signal: AbortSignal.timeout(10000) }); } catch (e) { ju.errors++; ju.lastErr = `${kind}: ${e.message}`.slice(0, 160); throw e; }
@@ -55,9 +68,9 @@ const num = (v) => (v == null || v === "" || isNaN(Number(v)) ? null : Number(v)
 
 /** batched current prices. Returns { t, req, prices: Map(mint → {px, liqUsd, createdAt, decimals, blockId}), omitted: [mint…] }.
  *  A mint missing from the reply is MISSING COVERAGE — not a zero price, not a safe token, not a strategy failure. */
-export async function prices(mints) {
+export async function prices(mints, { prio, floor = false, expireMs = 0 } = {}) { // opts: the runners watcher's background floor lane (runwatch.mjs); existing callers pass none
   if (mints.length > 50) throw new Error("≤ 50 mints per price request");
-  const { j, req, resp } = await get("price", `/price/v3?ids=${mints.join(",")}`);
+  const { j, req, resp } = await get("price", `/price/v3?ids=${mints.join(",")}`, { prio, floor, expireMs });
   const out = new Map(), omitted = [];
   for (const m of mints) { const x = j?.[m]; const px = num(x?.usdPrice); if (px > 0) out.set(m, { px, liqUsd: num(x.liquidity), createdAt: x.createdAt ? Math.floor(Date.parse(x.createdAt) / 1000) || num(x.createdAt) : null, decimals: num(x.decimals), blockId: num(x.blockId) }); else omitted.push(m); }
   ju.requested += mints.length; ju.omitted += omitted.length;

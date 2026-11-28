@@ -137,6 +137,9 @@ if (NEWCOINS) { const { NewCoins } = await import("./newcoin.mjs");
     readRisk: async (mint) => classifyMintAccount((await rpc("getMultipleAccounts", [[mint], { encoding: "jsonParsed" }]))?.value?.[0]) });
   const back = newcoins.restore(); quoter.startQuotes(); newcoins.start();
   engine.onLine = (mint, mc, t, sawUnder) => newcoins.runnerHit(mint, mc, t, sawUnder); // the runners list: a measured new coin that reaches $100K on the pool feed (spec RUN_LINE_USD)
+  // THE RUNNERS WATCHER (runwatch.mjs; owner's go 28 Nov 2026 21:31 UK): coins the pool feed cannot see, read once a minute in Jupiter's background floor lane. Recording only.
+  if (process.env.OLDER_RUNWATCH !== "0") { const { RunWatch } = await import("./runwatch.mjs"); const rw = new RunWatch({ engine, store, log, prices: (m, o) => J.prices(m, o), onHit: (mint, cap, t, below, ev) => newcoins.runnerHit(mint, cap, t, below, "price", ev) });
+    newcoins.watcher = rw; setInterval(() => { try { rw.tick(); } catch (e) { log("[runners watch] " + e.message); } }, 5000).unref?.(); }
   log(`[new coins] started: the newest coins are read every 20 s and measured at 5, 10, 15 and 20 minutes old${back ? `; ${back} open new-coin buys back on the quote list` : ""}`); }
 // TRANSFER RESTRICTIONS are read from the chain for BOTH observation methods, whether or not the sampled adapter is on (ninth
 // review, A): coins with a position first, then coins a decision is waiting on, then — every RISK_REFRESH_S — coins we hold,

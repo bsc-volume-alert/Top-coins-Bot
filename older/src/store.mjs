@@ -23,6 +23,7 @@ export class Store {
       CREATE TABLE IF NOT EXISTS nc_checks (id INTEGER PRIMARY KEY, t REAL, mint TEXT, book TEXT, j TEXT);
       CREATE INDEX IF NOT EXISTS nc_checks_mint ON nc_checks(mint);
       CREATE TABLE IF NOT EXISTS nc_runners (mint TEXT PRIMARY KEY, t REAL, mc REAL, created REAL, peak REAL, peak_t REAL, j TEXT) WITHOUT ROWID;
+      CREATE TABLE IF NOT EXISTS nc_watch (mint TEXT PRIMARY KEY, done INTEGER DEFAULT 0, j TEXT) WITHOUT ROWID;
       CREATE INDEX IF NOT EXISTS entries_mint ON entries(mint);`); // nc_checks: EVERY measurement of a new coin at an age point (newcoin.mjs) — also the ones under the market-cap line and the ones the provider did not answer; read by the coin lookup on the page
     db.prepare("INSERT OR IGNORE INTO meta VALUES ('spec', ?)").run(SPEC_VER);
     this.q = {
@@ -116,7 +117,13 @@ export class Store {
   /** new-coin measurements: rows = [{ t, mint, book, ...figures }] written in one transaction; checksOf(mint) reads a coin's rows back, oldest first */
   saveChecks(rows) { if (!rows.length) return 0; this.tx(() => { for (const r of rows) { const { t, mint, book, ...rest } = r; this.q.chk.run(t, mint, book ?? null, JSON.stringify(rest)); } }); return rows.length; }
   /** the runners list: a measured new coin that reached the line on the pool feed — written once, its highest value kept up to date */
-  saveRunner(r) { const { mint, t, mc, created, peak, peak_t, ...rest } = r; return this.db.prepare("INSERT OR IGNORE INTO nc_runners (mint, t, mc, created, peak, peak_t, j) VALUES (?,?,?,?,?,?,?)").run(mint, t, mc, created ?? null, peak ?? mc, peak_t ?? t, JSON.stringify(rest)).changes; }
+  /** one row per coin, the MERGED record (runnerHit keeps the evidence of every source in memory and writes it whole — 28 Nov 2026: was INSERT OR IGNORE,
+   *  which dropped a second source); the highest value never goes down */
+  saveRunner(r) { const { mint, t, mc, created, peak, peak_t, ...rest } = r; return this.db.prepare("INSERT INTO nc_runners (mint, t, mc, created, peak, peak_t, j) VALUES (?,?,?,?,?,?,?) ON CONFLICT(mint) DO UPDATE SET t=excluded.t, mc=excluded.mc, created=excluded.created, peak=MAX(peak, excluded.peak), peak_t=CASE WHEN excluded.peak > peak THEN excluded.peak_t ELSE peak_t END, j=excluded.j").run(mint, t, mc, created ?? null, peak ?? mc, peak_t ?? t, JSON.stringify(rest)).changes; }
+  /** the runners watcher (runwatch.mjs): one row per watched coin, rewritten in place; done = its six hours are over */
+  saveWatch(rows) { if (!rows.length) return 0; const q = this.db.prepare("INSERT OR REPLACE INTO nc_watch (mint, done, j) VALUES (?,?,?)"); this.tx(() => { for (const r of rows) q.run(r.mint, r.done ? 1 : 0, JSON.stringify(r)); }); return rows.length; }
+  watchOpen() { return this.db.prepare("SELECT j FROM nc_watch WHERE done = 0").all().map((r) => { try { return JSON.parse(r.j); } catch { return null; } }).filter(Boolean); }
+  watchDone() { return this.db.prepare("SELECT j FROM nc_watch WHERE done = 1").all().map((r) => { try { return JSON.parse(r.j); } catch { return null; } }).filter(Boolean); }
   runnerPeak(mint, peak, peakT) { return this.db.prepare("UPDATE nc_runners SET peak = ?, peak_t = ? WHERE mint = ? AND peak < ?").run(peak, peakT, mint, peak).changes; }
   runners() { return this.db.prepare("SELECT mint, t, mc, created, peak, peak_t, j FROM nc_runners ORDER BY t").all().map((r) => { let j = {}; try { j = JSON.parse(r.j); } catch {} return { mint: r.mint, t: r.t, mc: r.mc, created: r.created, peak: r.peak, peak_t: r.peak_t, ...j }; }); }
   // MEASURED 27 Nov 2026 (status.dump on e48b6a1): this statement reads the WHOLE table (no index on t — 214,000 rows, about 70 ms on the server),

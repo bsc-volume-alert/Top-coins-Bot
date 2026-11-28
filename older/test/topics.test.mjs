@@ -75,7 +75,7 @@ test("the page: a button at the lower right that goes back to the top, shown onl
 });
 
 test("the page: the $100K list names the books that bought a coin, and a coin only the other books bought is 'picked up', not 'missed'", () => {
-  for (const x of ["picked up by another book", "missed by every book", ">picked up</span>", "<b>Picked up by</b> ", "<b>Bought by</b> ", "you sold it: '+pc(b.sold)", "every buy of this coin, oldest first:", "which books bought it"]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
+  for (const x of ["picked up before it got there", "bought before it got there", "bought after it got there: ", "buy time unknown", "missed by every book", ">picked up</span>", "<b>Picked up by</b> ", "<b>Bought by</b> ", "you sold it: '+pc(b.sold)", "every buy of this coin, oldest first:", "which books bought it"]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
   assert.ok(!BOOKS_PAGE.includes(".replace('M',' min'))+' check ('"), "FARM-90K is no longer shown as 'FAR min-90K'");
 });
 

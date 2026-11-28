@@ -252,6 +252,9 @@ export class Engine {
    *  (a state that arrived later can never price an earlier moment), after any loss of the coin's data, with no feed gap in between.
    *  A state reconstructed from a boost event is NOT trusted for fills: it is only confirmed (or contradicted) by the next swap.
    *  And the STREAM must be current at `at` (freshAt): receipt time alone does not show that the stream had caught up. */
+  /** does the pool feed cover this coin now? (the runners watcher, runwatch.mjs) — its pool is known and followed live, the chain reported its
+   *  supply, and its state is trusted at `at` (stream current, no gap since the state, not lost, not approximate). Trade inactivity is not a test. */
+  poolCovers(mint, at) { const c = this.coins.get(mint); return !!c && c.mode !== "polled" && !!c.pool && c.supply > 0 && this.trustedAt(c, at); }
   trustedAt(c, at) { return !!c.state && !c.state.approx && !c.state.unmeasured && c.state.t <= at && (c.lostAt === null || c.state.t >= c.lostAt) && this.feedCov.gapsIn(c.state.t, at).length === 0 && this.freshAt(at); }
   _run(mint, upTo, c) {
     const ids = this.byMint.get(mint); if (!ids) return;

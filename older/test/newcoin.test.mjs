@@ -391,9 +391,9 @@ test("the runners list: a measured coin that reaches $100K on the pool feed is w
   assert.equal(b.bought.length, 1); assert.equal(b.bought[0].book, "NEW-5M"); assert.equal(b.unseen_before, true); assert.equal(b.checks[0].why, "bought"); assert.equal(v.picked, 0); assert.deepEqual(a.other, []); assert.deepEqual(b.other, []);
   // 28 Nov 2026 (owner: Robinhood "says missed, but it was still picked up by my other books"): a coin the looks did not buy but another book did is
   // "picked up", with the books named; a buy he sold by hand carries his result. Missed = no book at all.
-  { const e0 = st0.entriesOf.bind(st0); st0.entriesOf = (m) => m === A ? [...e0(m), { id: 901, pop: "pumpswap-canonical", status: "filled", families: ["HIT50-NOW"], decisionT: T0 + 1100, signalMc: 50_020.4, runner: { maxX: 2.104 }, manual: { closed: { t: T0 + 1250, sol: 0.3, ret: 0.4213 } } }, { id: 902, pop: "pumpswap-canonical", status: "filled", families: ["FAST-1M", "FAST-3M"], decisionT: T0 + 1150, signalMc: 70_000, runner: {} }, { id: 903, pop: "pumpswap-canonical", status: "cancelled", families: ["HIT100-NOW"], decisionT: T0 + 1200, signalMc: 101_000 }] : e0(m);
+  { const e0 = st0.entriesOf.bind(st0); st0.entriesOf = (m) => m === A ? [...e0(m), { id: 901, pop: "pumpswap-canonical", status: "filled", families: ["HIT50-NOW"], decisionT: T0 + 1100, fill: { t: T0 + 1101 }, signalMc: 50_020.4, runner: { maxX: 2.104 }, manual: { closed: { t: T0 + 1250, sol: 0.3, ret: 0.4213 } } }, { id: 902, pop: "pumpswap-canonical", status: "filled", families: ["FAST-1M", "FAST-3M"], decisionT: T0 + 1150, fill: { t: T0 + 1151 }, signalMc: 70_000, runner: {} }, { id: 903, pop: "pumpswap-canonical", status: "cancelled", families: ["HIT100-NOW"], decisionT: T0 + 1200, signalMc: 101_000 }] : e0(m);
     const vp = w.nc.runnersView(), ap = vp.list.find((r) => r.mint === A); st0.entriesOf = e0; assert.equal(vp.reached, 2); assert.equal(vp.bought, 1); assert.equal(vp.picked, 1); assert.equal(vp.missed, 0);
-    assert.deepEqual(ap.bought, []); assert.deepEqual(ap.other, [{ id: 901, book: "HIT50-NOW", t: T0 + 1100, mc: 50_020, max: 2.1, sold: 0.4213 }, { id: 902, book: "FAST-1M+FAST-3M", t: T0 + 1150, mc: 70_000, max: null, sold: undefined }]); }
+    assert.deepEqual(ap.bought, []); assert.deepEqual(ap.other, [{ id: 901, book: "HIT50-NOW", t: T0 + 1100, fill_t: T0 + 1101, mc: 50_020, max: 2.1, sold: 0.4213 }, { id: 902, book: "FAST-1M+FAST-3M", t: T0 + 1150, fill_t: T0 + 1151, mc: 70_000, max: null, sold: undefined }]); }
   // BOTH SIDES: of the checks that ended at each rule, how many of those coins reached the line
   const T5 = v.tally["NEW-5M"]; assert.deepEqual(T5.volume, { checks: 1, reached: 1 }); assert.deepEqual(T5.holders, { checks: 1, reached: 0 }, "the holders rule rejected a coin that never ran"); assert.deepEqual(T5["market cap"], { checks: 1, reached: 0 }); assert.deepEqual(T5.bought, { checks: 1, reached: 1 }); assert.deepEqual(T5.fees, { checks: 0, reached: 0 });
   // a coin that takes longer than the window is counted apart, not listed
@@ -565,4 +565,74 @@ test("the full picture of a near miss (owner 26 Nov 2026 12:29–12:36 UK: 'list
   assert.equal(K.evidence_asked, 3); assert.equal(K.evidence_ok, 2); assert.equal(K.evidence_failed, 1); assert.equal(K.gmgn_asked, 0); assert.equal(K.candidates, 1, "F passed the three Jupiter rules: a candidate stopped at the first look, as before"); assert.equal(K.top_pre_skipped, 1);
   // without the reader (as every earlier test runs) a near miss is written down at once, unread
   const w2 = world(); w2.add(D, T0, { mc: 35_000, holders: 2761, vol: 14_200, top: 44.8 }); w2.t = T0 + 20; await w2.pass(); w2.t = T0 + 301; await w2.pass(); const d2 = w2.nc.history.find((r) => r.mint === D); assert.equal(d2.st.fees, "not asked"); assert.equal(d2.ev, undefined);
+});
+
+// ───────── THE RUNNERS FIX (owner's go 28 Nov 2026 21:31 UK, after two second-opinion reviews): no coin lost before its first look, only checks made
+// BEFORE a coin got there count for a rule, only buys FILLED before it count for the coin, and coins the pool feed cannot see are counted too ─────────
+import { whyDetail, thrAt, WHYS2 } from "../src/newcoin.mjs";
+import { RunWatch } from "../src/runwatch.mjs";
+const P1 = (mint) => ({ mint, pool: "Pool" + mint.slice(7, 8) });
+test("a coin that reaches $100K BEFORE its first look is kept (with its own time, across a restart) and written down when the look comes — even if it never gets there again", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "nc-")), st0 = new Store(join(dir, "t.db")), file = join(dir, "nc.json"), w = world({ store: st0, file }); w.eng.onLine = (m, mc, t, u) => w.nc.runnerHit(m, mc, t, u);
+  w.add(A, T0, { mc: 50_000 }); w.t = T0 + 20; await w.pass(); assert.ok(w.nc.young.has(A));
+  swap(w.eng, T0 + 100, 60_000, P1(A)); swap(w.eng, T0 + 200, 120_000, P1(A)); swap(w.eng, T0 + 230, 150_000, P1(A)); assert.equal(w.nc.hits.get(A), undefined, "not a runner yet: no look");
+  assert.deepEqual({ ...w.nc.hitq.get(A) }, { t: T0 + 200, mc: 120_000, under: true, pk: 150_000, pk_t: T0 + 230, src: "pool", ev: undefined }); w.nc.dirty = true; w.nc.save();
+  const w2 = world({ store: st0, file }); w2.eng.onLine = (m, mc, t, u) => w2.nc.runnerHit(m, mc, t, u); w2.add(A, T0, { mc: 50_000 }); assert.equal(w2.nc.hitq.get(A).t, T0 + 200, "the pending crossing survived the restart");
+  w2.t = T0 + 301; await w2.pass(); const r = w2.nc.hits.get(A); assert.ok(r, "written down at the first look"); assert.equal(r.t, T0 + 200, "with its ORIGINAL time"); assert.equal(r.before_first_look, true); assert.equal(r.peak, 150_000); assert.equal(w2.nc.hitq.size, 0);
+  assert.equal(st0.runners().find((x) => x.mint === A).t, T0 + 200); const v = w2.nc.runnersView(T0 + 400); assert.equal(v.list.find((x) => x.mint === A).before_first_look, true);
+  // a coin never looked at in its six hours is dropped (never a runner); the queue is bounded and its losses counted
+  w2.add(B, T0 + 300, {}); w2.t = T0 + 320; await w2.nc.look(); swap(w2.eng, T0 + 330, 130_000, P1(B)); assert.ok(w2.nc.hitq.has(B)); w2.nc.foldMat(T0 + 330 + 6 * 3600 + 1); assert.ok(!w2.nc.hitq.has(B)); assert.equal(w2.nc.stats.hitq_expired, 1);
+  // a coin the books never discovered is still "not ours" — but no longer for ever: once it is measured it is looked up again
+  const X = "NewCoinXXXXpump"; swap(w2.eng, T0 + 400, 200_000, P1(X)); assert.equal(w2.nc.hits.get(X), null); w2.nc.keep({ book: "NEW-5M", t: T0 + 401, mint: X, age_s: 301, mc: 20_000, st: { mc: "pass" } }); assert.equal(w2.nc.hits.has(X), false, "the 'not ours' note is cleared");
+  st0.db.close();
+});
+
+test("THE RULE COUNT: only checks of coins whose six hours are over, made under the line and BEFORE the coin got there (a GMGN-judged check from when GMGN answered); buys count only if FILLED before; the concentration refusals split by side and by the limit of their own day", async () => {
+  // reasons: a missing Jupiter figure is not a refusal; old checks by the 20% floor, new ones by their recorded limit
+  const st = (o) => ({ mc: "pass", holders: "pass", vol: "pass", top_pre: "pass", fees: "pass", top10: "pass", ...o });
+  assert.equal(whyDetail({ st: st({ top_pre: "no figure", top10: "fail" }), top10: 0.15, t: S.RULE_CHANGE.t + 10, thr: { top10: [0.16, 0.3], pre: [0.15, 0.35] } }), "top 10 (GMGN) below 16%");
+  assert.equal(whyDetail({ st: st({ top10: "fail" }), top10: 0.18, t: S.RULE_CHANGE.t - 10 }), "top 10 (GMGN) below 20%", "an old check, by its own day's floor"); assert.deepEqual(thrAt(S.RULE_CHANGE.t - 1).top10, [0.2, 0.3]);
+  assert.equal(whyDetail({ st: st({ top10: "fail" }), top10: 0.41, t: S.RULE_CHANGE.t + 10 }), "top 10 (GMGN) above 30%"); assert.equal(whyDetail({ st: st({ top10: "no figure" }), top10: null }), "top 10 (GMGN) missing");
+  assert.equal(whyDetail({ st: st({ top_pre: "fail" }), top_jup: 0.12 }), "top holders (Jupiter) below 15%"); assert.equal(whyDetail({ st: st({ top_pre: "fail" }), top_jup: 0.5 }), "top holders (Jupiter) above 35%"); assert.ok(WHYS2.includes("top 10 (GMGN) below 16%"));
+  // the world: C fails volume at its 5-minute look and runs at 20 min (counted); D fails holders and never runs; E's GMGN answer comes 5 s after the look — and E runs in between
+  let delay = 0; const dir = mkdtempSync(join(tmpdir(), "nc-")), st0 = new Store(join(dir, "t.db")), w = world({ store: st0, gmgn: async (mint) => { w.reqs.gmgn++; w.t += delay; return { total_fee: 4, stat: { top_10_holder_rate: 0.10 }, creation_timestamp: w.coins.get(mint).born, holder_count: 210 }; } });
+  w.eng.onLine = (m, mc, t, u) => w.nc.runnerHit(m, mc, t, u);
+  const E = "NewCoinEEEEpump"; w.add(C, T0, { mc: 31_800, vol: 13_000 }); w.add(D, T0, { holders: 40 }); w.add(E, T0, {});
+  w.t = T0 + 20; await w.pass(); w.t = T0 + 301; delay = 5; await w.pass(); delay = 0;
+  const ce = w.nc.checksOfCoin(E)[0]; assert.equal(ce.t, T0 + 301); assert.equal(ce.g.answered, T0 + 306); assert.equal(whyDetail(ce), "top 10 (GMGN) below 16%");
+  swap(w.eng, T0 + 200, 50_000, P1(E)); swap(w.eng, T0 + 303, 110_000, P1(E)); // E got there at 303: after its look (301) but BEFORE GMGN answered (306)
+  swap(w.eng, T0 + 900, 50_000, P1(C)); swap(w.eng, T0 + 1200, 101_000, P1(C));
+  let v = w.nc.runnersView(T0 + 1300); const T5 = v.tally2["NEW-5M"]; assert.equal(T5.volume.pending, 1, "C's six hours are not over: still being followed"); assert.equal(T5.volume.eligible, 0); assert.equal(T5.volume.hit, 0);
+  v = w.nc.runnersView(T0 + 6 * 3600 + 3601); const M5 = v.tally2["NEW-5M"];
+  assert.deepEqual({ ...M5.volume }, { all: 1, mature: 1, eligible: 1, hit: 1, after: 0, pending: 0, above: 0 }, "C: refused on volume, then ran");
+  assert.deepEqual({ ...M5.holders }, { all: 1, mature: 1, eligible: 1, hit: 0, after: 0, pending: 0, above: 0 }, "D: refused on holders, never ran");
+  assert.deepEqual({ ...M5["top 10 (GMGN) below 16%"] }, { all: 1, mature: 1, eligible: 0, hit: 0, after: 1, pending: 0, above: 0 }, "E: GMGN answered after the coin got there — out of both the hits and the eligible checks");
+  // BUYS: only a buy FILLED before the coin got there counts; after = listed apart; no fill time = unknown, never 'before'
+  { const e0 = st0.entriesOf.bind(st0); st0.entriesOf = (m) => m === C ? [{ id: 801, pop: "pumpswap-canonical", status: "filled", families: ["HIT50-NOW"], decisionT: T0 + 1199, fill: { t: T0 + 1200 }, signalMc: 100_000, runner: {} }]
+      : m === D ? [] : m === E ? [{ id: 802, pop: "pumpswap-canonical", status: "filled", families: ["HIT50-NOW"], decisionT: T0 + 250, signalMc: 60_000, runner: {} }] : e0(m);
+    const vb = w.nc.runnersView(T0 + 1300); const c = vb.list.find((r) => r.mint === C), e = vb.list.find((r) => r.mint === E); st0.entriesOf = e0;
+    assert.deepEqual(c.other, []); assert.equal(c.after.length, 1, "filled AT the moment it got there: after"); assert.equal(vb.missed, 1); assert.equal(vb.only_after, 1);
+    assert.equal(e.timing_unknown.length, 1); assert.deepEqual(e.other, [], "no fill time: never assumed to be before"); assert.equal(vb.timing_unknown, 1); }
+  st0.db.close();
+});
+
+test("THE PRICE CHECK feeds the same list: a hit seen by the watcher, a coin already over the line at a look, and the pool feed are ONE record per coin — the earliest sets the time, every source kept, and it all survives a restart; the buys and sales are exactly the same with the watcher on or off", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "nc-")), st0 = new Store(join(dir, "t.db")), w = world({ store: st0 }); w.eng.onLine = (m, mc, t, u) => w.nc.runnerHit(m, mc, t, u);
+  const answers = new Map(), rw = new RunWatch({ engine: w.eng, store: st0, now: () => w.t, prices: async (ms) => ({ t: w.t, prices: new Map(ms.filter((m) => answers.has(m)).map((m) => [m, answers.get(m)])), omitted: [] }), onHit: (m, cap, t, below, ev) => w.nc.runnerHit(m, cap, t, below, "price", ev) });
+  w.nc.watcher = rw; const Q = "NewCoinQQQQpump", R = "NewCoinRRRRpump";
+  w.add(A, T0, { mc: 40_000 }); w.add(Q, T0, { mc: 140_000 }); w.add(R, T0, { mc: 5_000 }); w.t = T0 + 20; await w.pass(); w.t = T0 + 301; await w.pass();
+  assert.ok(rw.w.has(A) && rw.w.has(Q), "coins over the market-cap line are watched"); assert.ok(!rw.w.has(R), "a coin under the line at every look is not (budget)"); assert.equal(rw.w.get(A).basis, "circulating");
+  const q = w.nc.hits.get(Q); assert.ok(q, "over the line at its own look: a runner"); assert.equal(q.first_observed_above, true); assert.equal(q.src_first ?? Object.keys(q.src)[0], "look");
+  answers.set(A, { px: 0.00002, liqUsd: 9000, blockId: 1 }); w.t = T0 + 400; rw.tick(); await new Promise((r) => setImmediate(r)); assert.equal(rw.w.get(A).last_below_t, T0 + 400);
+  answers.set(A, { px: 0.00011, liqUsd: 15000, blockId: 2 }); w.t = T0 + 470; rw.tick(); await new Promise((r) => setImmediate(r)); const a = w.nc.hits.get(A); assert.ok(a); assert.equal(a.t, T0 + 470); assert.equal(a.src.price.below_before, true); assert.equal(a.src.price.liquid, true);
+  answers.set(A, { px: 0.00012, blockId: 3 }); w.t = T0 + 530; rw.tick(); await new Promise((r) => setImmediate(r)); assert.equal(w.nc.hits.get(A).src.price.persisted, true, "a newer block, still over: confirmed");
+  swap(w.eng, T0 + 460, 60_000, P1(A)); swap(w.eng, T0 + 465, 105_000, P1(A)); const m = w.nc.hits.get(A); assert.equal(m.t, T0 + 465, "the pool feed saw it 5 s earlier: the earliest source sets the time"); assert.ok(m.src.pool && m.src.price, "both sources kept");
+  const back = st0.runners().find((x) => x.mint === A); assert.equal(back.t, T0 + 465); assert.ok(back.src.pool && back.src.price.persisted, "merged, not ignored: a second source and a later flag are written");
+  const w3 = world({ store: st0 }); assert.equal(w3.nc.runnerHit(A, 300_000, T0 + 900, null).t, T0 + 465, "after a restart: the same record"); const v = w3.nc.runnersView(T0 + 1000); assert.equal(v.by_source.pool, 1); assert.equal(v.by_source.look, 1);
+  // THE LEDGERS: the same coins, the same prices, the watcher on and off — every buy and every sale identical
+  const run = async (watch) => { const x = world(); x.eng.onLine = (mm, mc, t, u) => x.nc.runnerHit(mm, mc, t, u); if (watch) x.nc.watcher = new RunWatch({ engine: x.eng, now: () => x.t, prices: async (ms) => ({ t: x.t, prices: new Map(ms.map((mm) => [mm, { px: 0.0002, blockId: Math.round(x.t) }])), omitted: [] }), onHit: (mm, cap, t, b, ev) => x.nc.runnerHit(mm, cap, t, b, "price", ev) });
+    x.add(A, T0, {}); x.add(B, T0, { mc: 31_000, vol: 13_000 }); x.t = T0 + 20; await x.pass(); x.t = T0 + 301; await x.pass(); for (let k = 0; k < 6; k++) { x.t += 30; x.nc.watcher?.tick(); await x.price(0); }
+    return JSON.stringify([...x.eng.entries.values()].map((e) => ({ id: e.id, mint: e.mint, fam: e.families, status: e.status, fill: e.fill?.t, px: e.fill?.px_sol, v: (e.versions || []).map((y) => [y.policy, y.stop, y.exit?.t ?? null, y.exit?.ret ?? null]) }))); };
+  assert.equal(await run(true), await run(false), "the watcher changes no buy and no sale");
+  st0.db.close();
 });
