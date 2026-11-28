@@ -2383,3 +2383,12 @@ Owner 12:39: "show only axiom on here… all the books… a link so when I click
 - Entries 1789 (1586 bought), 23 new: OKOWARE HIT50-10M -19% · MoonBoy HIT50-NOW -31%, HIT50-5M -40%, HIT50-10M -50% · CS HIT50-NOW -94% · Snowgent NEW-5M -6%, CONFIRM-15 -21%, WAIT5-UP -32% · heh NEW-5M -21% · FlipFlop HIT50-NOW +10%, HIT50-5M -9%, HIT50-10M -13% · Gemini HIT50-NOW -37%, HIT50-5M -56% · nothing NEW-5M -22%, NEW-10M/CONFIRM-15/CONFIRM-20 open · ZOFF, ORBITBUDDY HIT50-NOW open · PEPE GpG61y HIT50-NOW -34%, HIT50-5M -51%.
 - Runners 115 / 31 / 28 / 56 — none new.
 - Volume test: 29 buys, no new one. CONTROL 4 (-0.196 SOL, 0 won). OPER 1. BARE 0. REST 15. Clean all 20%: 19 buys -0.264 SOL. Failed a rug check 10.
+
+### 28 Nov 13:17 UK — 30-minute check (state 13:10:31, publish 13:15:32)
+- Code 0131a53 (Held now coin cell) started by itself 12:45:25 — CONFIRMED. 25 min up: memory 641 MB (b563f09 had 629 at 15 min and 693 at 50: about the same rate), Jupiter limited 0 (57 no-route), GMGN limited 0, feed reconnects 0, no error in the log tail.
+- BANNED NAMES: Snowball; kept out 4. NEW: Snowball Pfygut (address not ending in "pump") at 13:10, cap $17.4K, FARM-90K. Same pattern as AjKGcd and 9npQAh: holders 731 -> 1,450 -> 2,080 at the 5/10/15-minute looks, cap $17–20K — the same launcher a third time today. Outcome not known yet. Score: 4 coins — one about -0.03 SOL (estimate), three unknown.
+- FARM-90K: 87 buys, all closed, -2.076 SOL (20%) / -2.588 (25%), 22 won (-2.452 at 12:39). Zhaki 7eRMyS 1776 +188% (high 2.98x; fifth Zhaki: -96%, -96%, +9%, -95%, +188%).
+- Entries 1799 (1596 bought), 10 new: ZOFF HIT50-NOW +183%, HIT50-5M +114% · Zhaki HIT50-NOW open · nothing NEW-10M +30%, WAIT5-UP +5%, CONFIRM-15 -8%, CONFIRM-20 -21%, CONFIRM-30 -15% · ORBITBUDDY HIT50-NOW -97%, HIT50-5M -98% · XCAT NEW-5M -28% · BNB NEW-10M -30%, WAIT5-UP -20%, NEW-20M -13%, CONFIRM-15 -25%.
+- Runners 115 / 31 / 28 / 56 — none new.
+- Volume test: 29 buys, no new one. CONTROL 4 (-0.196 SOL, 0 won). OPER 1. BARE 0. REST 15. Clean all 20%: 19 buys -0.264 SOL. Failed a rug check 10.
+- FAST study (12:55): FAST.md written; options (leave / comparison card / switch off) put to him, no answer yet.
