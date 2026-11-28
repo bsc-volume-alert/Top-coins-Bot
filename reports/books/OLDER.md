@@ -2520,3 +2520,13 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - FAST: three new buys. GBGER 2077 (FAST-5M $61K): no rule (bundlers 20.8%; holders +12% fails QUIET) — +19% on 20%, +1.6% on 30%. 7Kn92x 2081 (all three, $98K): no rule (bundlers 12.5%; fees 72 SOL) — -12% / -21%. B9wbjD 2083 (FAST-5M $77K, 19:12): FLOW yes (bund 0%, 230 s, 20 of 97 buyers in the last minute), SPEED yes (top 10 5.7%), ACTIVE yes if Jupiter in time (5-min $20.4K vs hour $56.1K = 36%), QUIET yes if in time (fees 3.7, holders -0.1%, hour $56K). OPEN, high 3.45x. New coins for the rules: 2 (B8bkqf -21.5%/-4.2%, B9wbjD open).
 - FARM-90K 113 buys, 112 closed, 29 won: -0.925 SOL (from -0.735; Gemini -95%). Open BARRON 2080.
 - Volume test unchanged; JOB 1916 open. Bans: Snowball 5 kept out, no new hit.
+
+### 28 Nov 20:11 UK check
+- Memory 808 MB at 210 min (762 at 180: rising again); next check in 20 min. Data 20:07; 14a4bb0; Jupiter limited 0, GMGN limited 8 (watch at 10).
+- 25 new buys (2105–2129). Best: XRP1000 HIT50-NOW +25%, ELON NEW-20M +16% / WAIT5-UP +11%, NIHATO HIT50-10M +13%. Worst: Rockstar (FyFaWo, a new launch of the name) HIT50 -72% / -83%, Bagwork NEW-10M -40%.
+- FAST: B9wbjD 2083 closed on 20% at +178% (QUIET's exit, +0.356 SOL); 30% (FLOW/SPEED/ACTIVE) still open, high 3.48x. Air 2124 (FAST-1M+3M $41K): no rule (bundlers 17.7%; fees 36 SOL, holders +61%) — -12%. New coins for the rules: 2 — QUIET -4.2% and +178%; the 30% three: -21.5% and open.
+- NEW at $100K (134): SI 4vtB5M (19:39, peak $123K) picked by HIT50-NOW -14%, HIT100-NOW -6%, HIT50-10M -9%; looks out on top 10 11.4/9.3/6.3% and fees 1.3–2.6 SOL (20M look read $1K/69 holders — a bad reading). Dojo FaKHdz (19:54) picked by HIT50-NOW -9%, HIT100-NOW -21%; looks out on top 10 6–14% and fees 1.0–1.8. XRP1000 BeE2fe (20:05, peak $142K) picked by HIT50-NOW +25%, HIT50-5M -14%, HIT100-NOW/HIT50-10M open; looks out on top 10 32–34% (above 30%) and volume $20–63K.
+- Low-top-10 runners today now 5 (Selfvalue, zCAT, ZK6900, SI, Dojo).
+- BAN HIT: Snowball 2dMwXm 19:49 ($22K), FARM-90K — 6 kept out.
+- FARM-90K 114 buys, 113 closed, 29 won: -1.125 SOL (from -0.925). Open BARRON CANJ56 2127.
+- Volume test: NIHATO 2117 VOL100K REST +1.5% on 20%; clean all 24 -0.287, 7 won. CONTROL unchanged. JOB 1916 open.
