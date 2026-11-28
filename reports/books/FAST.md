@@ -37,3 +37,12 @@ WHEN EACH INPUT IS KNOWN (the data-source question it asked):
 - AFTER the decision, background record: 1-hour volume and the 5-minute holder change come from the Jupiter snapshot asked at the decision (main.mjs snapshot — "never part of the decision"); missing on 15 of 58; answered up to 11 s later. So ACTIVE (5-min own-feed volume ÷ Jupiter 1-h volume — two different sources) and QUIET (Jupiter 1-h volume + holder change) use information the parent buy did not have.
 - FLOW and SPEED can be made exactly as specified as views of the FAST buys (no new buys, no new requests, same fills), one per coin, scored on the 30% stop.
 - ACTIVE and QUIET need a choice (put to the owner): (a) a real experimental buy that waits for the snapshot (buys a few seconds later than the parent — a different fill, needs new code in the engine), or (b) a view using the parent buy, labelled "classified with a figure that arrived after the buy" (look-ahead), or (c) leave them out.
+
+## 28 Nov 2026 16:50 UK — the four experiments are live as cards (code 14a4bb0, owner's go 16:25 UK)
+- FAST-FLOW, FAST-SPEED, FAST-ACTIVE, FAST-QUIET: cards over FAST-1M/3M/5M buys. Nothing new is bought; the three FAST books are unchanged (controls).
+- One buy per coin: its first qualifying buy, worked out from the stored buys (same answer after a restart).
+- Only figures in hand by the buy: GMGN reading only if timely; Jupiter snapshot only if answered by the fill (snap.t <= fill.t). Missing or late = "not known in time" (not counted), never zero. A known failing figure still rules the buy out.
+- ACTIVE now uses Jupiter's own 5-minute volume against Jupiter's 1-hour volume (same answer). ChatGPT's version mixed our feed's 5-minute volume with Jupiter's hour.
+- Own exits: FLOW/SPEED/ACTIVE 30% trailing, QUIET 20% trailing. Each card shows: fitted (buys to 09:40 UK) · NEW to the rule (after 09:40) · coins not known in time.
+- Fitted results (58 buys, 0.2 SOL, first buy per coin): FLOW 7 coins +0.934 SOL (w/o best 3 +0.244); SPEED 7 +0.857 (+0.167); ACTIVE 10 +0.809 (+0.118), with the in-time + Jupiter-5m version 10 +0.893 (+0.203); QUIET 9 +0.352 (+0.021). Carried by S5eZMs, itsmekwek, 6W3H5n, NBA, 8sAxws.
+- Judge only the "NEW to the rule" box. Proposed check points: 20 and 40 new coins per card.
