@@ -2456,3 +2456,12 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Other new buys (20% stop): FROST WAIT5-UP +30%, HIT50-NOW +1%, CONFIRM-20 -1%, CONFIRM-30 -16%, CONFIRM-15 -23%, NEW-5M -25%, NEW-15M -31%, NEW-10M -40% · TIMMY 9V7CKz HIT50-NOW +8% · TIMMY B6JwxR HIT100-NOW -17% · Meta HIT50-NOW -40% · SECTOR HIT50-NOW -18% · WHIPLASH NEW-5M -30% · RI NEW-5M -20%, NEW-10M -26%, WAIT5-UP -26% · FILL NEW-5M, CONFIRM-15/20/30 open · 9Pq7aL VOL100K open.
 - Volume test: 32 buys. CONTROL 5 (-0.220 SOL, 0 won). OPER 1. BARE 0. REST 16 (new: Selfvalue 1920 +8.4%). Clean all 20%: 21 buys -0.271 SOL, 5 won. Failed a rug check 11 (new: 9Pq7aL 1916 open).
 - ChatGPT's four FAST experiments: checked (FAST.md); question on ACTIVE/QUIET put to him at 16:10 (the question card closed unanswered) — waiting.
+
+### 28 Nov 16:51 UK check
+- Fine. Data 16:46; build 14a4bb0 (FAST experiments) started 16:36:28 by auto-update after my push; memory 605 MB at 5 min. Jupiter limited 0, GMGN limited 0, feed reconnects 0.
+- 26 new buys (1931–1956). Best: ATTN HIT50-NOW +200%, HIT100-NOW +72%; Son NEW-5M +49%. Worst: SNOWSHAR HIT50 -40/-50/-56%; RI NEW-20M -33%.
+- Runners still 124: no coin newly at $100K.
+- FARM-90K 100 buys, 99 closed, 26 won: -1.302 SOL on 20% (flat since 16:16); Rockstar 1949 open.
+- Volume test: no new volume buy since Selfvalue 1920; CONTROL 5 -0.220, OPER 4 -0.001, BARE 0, clean all 21 -0.271. 9Pq7aL 1916 open.
+- Bans: Snowball only, kept 4, no new hit.
+- FAST experiments: no FAST buy since 09:39, so the "NEW to the rule" boxes are empty.
