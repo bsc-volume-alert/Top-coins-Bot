@@ -2401,3 +2401,11 @@ Owner 12:39: "show only axiom on here… all the books… a link so when I click
 - Runners 115 / 31 / 28 / 56 — none new.
 - Volume test: 29 buys, no new one. CONTROL 4 (-0.196 SOL, 0 won). OPER 1. BARE 0. REST 15. Clean all 20%: 19 buys -0.264 SOL. Failed a rug check 10.
 - FAST: data pack + ChatGPT prompt published (reports/books/FAST_chatgpt_prompt.md, FAST_data.csv on older-coins; raw links work) at his request.
+
+### 28 Nov 14:20 UK — 30-minute check (state 14:15:31, publish 14:15:53)
+- Code 0131a53, 90 min up: memory 663 MB (625 at 60 min), Jupiter limited 0 (185 no-route), GMGN limited 1, feed reconnects 0, no error in the log tail.
+- BANNED NAMES: Snowball; kept out 4, no new one.
+- FARM-90K: 95 buys, 94 closed, -3.111 SOL (20%) / -3.623 (25%), 22 won (-2.276 at 13:45). Six closed since 13:45, none won, -0.835 SOL: SpaceX 8b26nA -95%, RUSTLESJR -8%, MICROAI Hnw8QK -100% (fifth MICROAI), SNOWSHAR -95%, Moongirl -100%, TikTok US -19%; open ANSEM CGYQEx. FARM-90K has fallen from +2.062 at 01:44 to -3.111 (12.5 hours, about 55 buys).
+- Entries 1826 (1623 bought), 17 new: John NEW-15M +32%, WAIT5-UP +26%, NEW-20M +6%, CONFIRM-15 +5%, CONFIRM-20 +5%, HIT50-NOW +5%, CONFIRM-30 -16%, NEW-10M 1809 -28% · RUSTLESJR HIT50-NOW -97% · SolCoin NEW-5M -26% · nothing HIT50-NOW -12%.
+- Runners 115 / 31 / 28 / 56 — none new.
+- Volume test: 29 buys, no new one. CONTROL 4 (-0.196 SOL, 0 won). OPER 1. BARE 0. REST 15. Clean all 20%: 19 buys -0.264 SOL. Failed a rug check 10.
