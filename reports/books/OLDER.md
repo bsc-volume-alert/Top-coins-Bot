@@ -2475,3 +2475,12 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Volume test: BITCOINU 1972 = REST (+0.4% on 20%). CONTROL unchanged 5 -0.220; clean all 22 -0.270, 6 won.
 - Bans: Snowball only, no new hit. FAST: still no FAST buy since 09:39.
 - Owner 17:18–17:19: asked whether to remove FAST-1M/3M/5M or reset. My answer: keep them buying (the four experiment cards are made of their buys); proposed (a) hide the three FAST cards, (b) count the four experiment cards from 09:40 only, old buys in a "fitted" box. Waiting for his go.
+
+### 28 Nov 17:56 UK check
+- Fine. Data 17:46; 14a4bb0 since 16:36; memory 605 → 679 → 759 MB at 70 min (about 2.5 MB/min, as before). Jupiter limited 0, GMGN limited 3, feed reconnects 0. His hand-sale requests 3 → 11.
+- 18 new buys (1991–2008). Best: nelson HIT50-NOW +26%, Forced NEW-5M +16%, WIF HIT50-NOW +5%. Worst: ANT FARM-90K -74%, Charity NEW-5M -51%, TikTok US HIT50-NOW -36%.
+- NEW at $100K (128): zCAT HnYB3J (17:15) — PICKED UP by HIT50-NOW +7%, HIT50-5M -21%, HIT50-10M -18%, HIT100-NOW -20%; missed by all four looks: top 10 8.3–8.5% (needs 16–30%) and fees too low (1.15/2.18/2.64/3.03 SOL). Bundlers 30→22%, snipers 24%→0.1%. Another low-top-10 coin (open item 6).
+- NEW at $100K: WOKE3 ErWB4a (17:24, peak $197K 17:26) — MISSED, no book. 5M $2K/2 holders; 10M $189K/23 holders/vol $6K, top 10 92%; 15M/20M top 10 92%, 27–31 holders, fees 0.04 SOL. A few wallets holding almost all of it.
+- FARM-90K 105 buys, 102 closed, 27 won: -1.198 SOL on 20% (from -1.048; ANT -74%). Open: Artcoin 1970, Gold 1995, NVIDIA 2006.
+- Volume test: Artcoin 2008 VOL100K at $403K = REST (open). CONTROL unchanged 5 -0.220. JOB 9Pq7aL 1916 (failed rug check: 153 buyers) open at 1.38x high — owner asked about it at 17:50.
+- Bans: Snowball only, no new hit. FAST: no FAST buy since 09:39. His go on hiding FAST cards / counting experiments from 09:40 still open.
