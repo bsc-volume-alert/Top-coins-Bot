@@ -2512,3 +2512,11 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - FAST: B8bkqf 2025 closed: 30% -21.5% (FLOW/SPEED/ACTIVE), 20% -4.2% (QUIET). First new coin: a loss on all four.
 - FARM-90K 111 buys, all closed, 29 won: -0.735 SOL on 20% (from -0.298).
 - Volume test: RFbznv 2065 failed a rug check (-64%), the rule kept it off the cards. CONTROL unchanged 5 -0.220. JOB 1916 open.
+
+### 28 Nov 19:39 UK check
+- Fine. Memory 762 MB at 180 min (831 at 150: down). Data 19:37; 14a4bb0; Jupiter limited 0, GMGN 5. Hand-sale requests 22.
+- 29 new buys (2076–2104). Best: GBGER FAST-5M +19%, ELON NEW-10M +12% / WAIT5-UP +9%, ORANGE HIT50-NOW +4%. Worst: Gemini FARM-90K -95% / HIT50-NOW -40%, B9wbjD RUG450 -52%, 69 CONFIRM x3 -30%.
+- No coin newly at $100K (131).
+- FAST: three new buys. GBGER 2077 (FAST-5M $61K): no rule (bundlers 20.8%; holders +12% fails QUIET) — +19% on 20%, +1.6% on 30%. 7Kn92x 2081 (all three, $98K): no rule (bundlers 12.5%; fees 72 SOL) — -12% / -21%. B9wbjD 2083 (FAST-5M $77K, 19:12): FLOW yes (bund 0%, 230 s, 20 of 97 buyers in the last minute), SPEED yes (top 10 5.7%), ACTIVE yes if Jupiter in time (5-min $20.4K vs hour $56.1K = 36%), QUIET yes if in time (fees 3.7, holders -0.1%, hour $56K). OPEN, high 3.45x. New coins for the rules: 2 (B8bkqf -21.5%/-4.2%, B9wbjD open).
+- FARM-90K 113 buys, 112 closed, 29 won: -0.925 SOL (from -0.735; Gemini -95%). Open BARRON 2080.
+- Volume test unchanged; JOB 1916 open. Bans: Snowball 5 kept out, no new hit.
