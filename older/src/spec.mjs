@@ -45,6 +45,17 @@ export const VOLG = { t: 1795811460, since: "27 Nov, 20:31", books: ["VOL100K", 
   exits: { t20: ["trail", 0.20], t25: ["trail", 0.25], t40: ["trail", 0.40], h40: ["scale", 0.40] },
   cards: { "VOL-CONTROL": "t40", "VOL-BARE": "h40", "VOL-OPER": "t20", "VOL-REST": "t20" }, checkpoints: [30, 60, 100, 200], bare_last_before: 1795800710, bare_quiet_h: [24, 48, 72],
   hide_books: true }; // hide_books (owner, 27 Nov 20:50 UK): while the test's cards are shown, the three volume books are not cards of their own — they go on buying exactly as before (the test is made of their buys) and nothing is deleted
+// THE FAST EXPERIMENTS (second opinion, 28 Nov 2026 16:02 UK; owner's go 16:25 UK: "Why don't we do all four?… Let's go for it"). Four FIXED
+// rules over the buys of FAST-1M / FAST-3M / FAST-5M — selections of buys those books make anyway: nothing extra is bought, the books are unchanged.
+// One buy per coin: each coin's FIRST qualifying buy (later buys of the same coin are never counted). Each rule uses only figures in hand by the
+// time of the buy: the provider reading only if it arrived in time (gate.timely); Jupiter's snapshot only if it was ANSWERED by the moment of the
+// fill (snap.t <= fill.t); a figure not recorded or late is UNKNOWN, never zero — a rule with an unknown figure counts the buy as "not known in
+// time" (not bought by the rule), unless a known figure already fails it. Fitted on the 58 FAST buys up to fit_t (09:39 UK); every buy after
+// that is new to the rules. Volumes in ACTIVE are both Jupiter's (5 minutes and 1 hour, the same answer), so the ratio is like with like.
+export const FASTX = { fit_t: 1795858800, fit: "28 Nov, 09:40", books: ["FAST-1M", "FAST-3M", "FAST-5M"],
+  exits: { t20: ["trail", 0.20], t30: ["trail", 0.30] }, cards: { "FAST-FLOW": "t30", "FAST-SPEED": "t30", "FAST-ACTIVE": "t30", "FAST-QUIET": "t20" },
+  flow: { bund_max: 0.10, move_max_s: 240, b1_share_max: 0.6 }, speed: { bund_max: 0.10, top10_max: 0.26, move_max_s: 240 },
+  active: { bund_max: 0.10, top10_max: 0.35, v5_share_min: 0.10 }, quiet: { fees_max: 35, hc5_max: 5, vol1h_max: 100000 } };
 export const NO_ROUTE_RUN = 10, NO_ROUTE_EVERY_S = 30;
 // LIVE LIQUIDITY BESIDE EVERY OPEN POSITION (owner 27 Nov 2026 23:53 UK: "we need to have the live liquidity, because the moment they
 // take liquidity out, the coin dumps… so I can sell if I need to"). Display only: no rule reads it. A pool-priced position's figure is
