@@ -2613,3 +2613,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Since 27 Nov 20:00 UK on the 20% stop EVERY book loses except FAST-5M (+0.05): worst HIT50-NOW -6.87 (192 buys), HIT50-5M -4.47, HIT50-10M -2.45, FARM-90K -1.75, VOL100K -1.67, NEW-10M -1.49, NEW-5M -1.39, HIT100-NOW -1.36.
 - Runners (new coins to $100K within 6 h) since then: 64; caught before the hit by some book 47, missed 17. HIT50-NOW alone caught 44 of the 47 (10 no other book had); HIT50-NOW + FARM-90K + WAIT5-UP catch all 47. HIT100-NOW/5M/10M caught none before the hit; FAST/VOL/RUG buy older coins (not on the runners list by definition).
 - Reading: HIT50-NOW is the net that catches nearly every runner AND the biggest loser on the rules' sales — it pays only with good selling (his hand sales: WLFI, nelson, Artcoin, Split…). Proposal to him (waiting for word): keep HIT50-NOW, FARM-90K, WAIT5-UP and the FAST books (their experiment cards); candidates to switch off: HIT100-NOW/5M/10M, HIT50-5M/10M, RUG450/950, VOL300K/500K; hide the view cards. Saves buys and Jupiter quotes; switching off loses their history counting forward only.
+
+### 28 Nov 23:39 UK check
+- Fine. 043fd22 (Total box) started 23:24:00; memory 664 MB at 5 min. Jupiter limited 0, GMGN 0. Watcher 262 coins, 46.7% not priced.
+- His Total box (0.5 SOL, 20% stop, 23:37): since his first hand sale +31.79 SOL; rules alone -67.83; his 141 hand sales +113.15 (134 in profit) where the rules made +13.54. Last 24 h +6.08.
+- 26 new buys (2265–2290): ELON 3zczDX HIT50-NOW +79%, Fortnite2 NEW-5M +36%; alidade 4 looks -12% to -42%; TIKTOK HIT50-NOW -44%.
+- Runners 152 (pool 139, price 7, look 6): ELON 3zczDX (pool 23:13) and NWO fz4TjL (pool 23:25) — both picked up by HIT50-NOW (+79%, +2%), later HIT buys lost; TIKTOK 3DMePC, SI 7CWcxW (pool; HIT books); YEARHORN 5F6wa1 (look, liquidity $1.6K — fake).
+- Waiting for his word on cutting 9 (or 7) books. FARM-90K -0.454. Bans: Snowball 6.
