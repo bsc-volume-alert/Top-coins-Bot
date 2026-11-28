@@ -2567,3 +2567,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Auto-update restart 21:50:42 (warm 3.9 s). Memory 687 MB at 10 min. Jupiter limited 0, GMGN 0.
 - Watcher working: 32 coins followed after 10 min (pump.fun 17, met-dbc 5, unknown 10), 23 requests in the first 10 min, 3.7% not priced, 0 skipped, 0 dropped, 9 minutes served by the pool feed.
 - First new runners from the new sources: DICE 3RTAV9 and OPENLIST 8zwfPN — over $100K at their own looks; OPENLIST also confirmed by the price check. Runners now 137 (pool 135, look 2). New rule count starts 21:50:58 (mat_since).
+
+### 28 Nov 22:13 UK check
+- Fine. bfa6a57 since 21:50:42; memory 596 MB at 15 min. Jupiter limited 0, GMGN 0. Watcher: 55 coins (pump.fun 24, met-dbc 10, unknown 21), 82 requests/h, 10.9% not priced, 0 skipped/dropped.
+- FAST: B9wbjD 2083 CLOSED on 30% at +204.6% (FLOW/SPEED/ACTIVE +0.409 SOL). New coins for the rules: 2 — 30% rules: -21.5% and +204.6% (+0.366 SOL); QUIET 20%: -4.2% and +178% (+0.348). EjdrRG 2234 (all three FAST, $244K): no rule (bundlers 19.7%; fees 49 SOL) — -16%.
+- 44 new buys (2192–2235): KarenBench mania (6 coins of the name). Best: KarenBench HM5bhm HIT50-NOW +233%, HIT50-5M +85%, HIT100-NOW +62%; KarenBench EQiqKP NEW-5M +61%; 6R7BjW NEW-5M +52%. Worst: Anthropic FARM-90K -78%, ALYA HIT50-5M -60%.
+- NEW at $100K (139): KarenBench HM5bhm (pool, 21:39, peak $270K) PICKED UP by 6 HIT books; looks out on top 10 10.0/14.3/15.4/15.8% (below 16%) and fees 1.0–2.0 SOL — low-top-10 again (6th today). OPENLIST 8zwfPN (no launchpad; at a look $367K, 162 holders, volume $324, phishing 99–100%, liquidity $5.7K) — fake-looking cap. DICE 3RTAV9 (pump.fun curve; at a look $134K with 2 holders, volume $7K). ATTENTION AFtk5U (met-dbc, price check 21:58, liquidity $1.7K — not liquid). UTANG 5UdVok (met-dbc, price check 22:01, liquidity $2.3K — not liquid). Every new-source runner so far is thin or empty: the liquid flag matters.
+- FARM-90K 118 buys, 117 closed, 29 won: -1.711 (from -1.355). Bans: Snowball 6, none new.
