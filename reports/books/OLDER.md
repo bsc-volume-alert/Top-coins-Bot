@@ -2585,3 +2585,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - FARM-90K 118 buys, all closed, 30 won: -0.420 (from -1.711; Artcoin closed in profit). Bans: Snowball 6.
 
 ### 28 Nov 22:56 UK — non-pump coins: his idea (a separate card), my view (no new GMGN load now; offline runners-vs-non-runners analysis of existing data first); ChatGPT prompt reports/books/NONPUMP_chatgpt_prompt.md
+
+### 28 Nov 23:07 UK check
+- He RESTARTED at 22:47:59 (bfa6a57). Memory 648 MB at 5 min. Data 22:58. Jupiter limited 0, GMGN 0.
+- Watcher read back 186 open coins after the restart; 40 requests since; 43.7% not priced (thin coins). Runners 147 (pool 135, price 7, look 5).
+- New runner: SOLSURFER 6uNeC8 (met-dbc, price check 22:41, liquidity $1.4K — not liquid), missed.
+- 7 new buys (2258–2264): KarenBench 7ANMUA WAIT5-UP +11% (NEW-10M, NEW-15M open); X HIT50-5M -47%; KarenBench 6wypr7 VOL100K at $856K -25%.
+- FARM-90K -0.420 (flat, all closed). Bans: Snowball 6.
