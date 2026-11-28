@@ -2537,3 +2537,11 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - No coin newly at $100K (134). B9wbjD FAST 30% still open, high now 3.81x.
 - Owner 20:33 pasted FfpFYBVWHHHmAvh67A1xrQxZNGvURSvMzUjyFNPfLoat: in no published file (no look, no buy, not a runner) — address does not end in "pump", likely another launchpad; the runners list only counts coins the looks measured. Proposed (waiting for his go): a "never seen" line from Jupiter's most-traded new coins, recording only.
 - FARM-90K 115 buys, 113 closed, 29 won: -1.125 (flat). Volume test unchanged; JOB 1916 open. Bans: Snowball 6, no new hit.
+
+### 28 Nov 21:04 UK check (late: waited for the deploy)
+- Owner's go 20:51 → 062109d (Held now lists each buy under its own book; follow-up buys had been shown under the look they followed) pushed 20:52, auto-update restarted 20:53:30 (warm restart 3.7 s). Memory 851 → 622 MB at 5 min. Jupiter limited 0, GMGN 0.
+- KLM HpWmCy confirms the cause: its buys were NEW-5M, CONFIRM-15/20/30, NEW-10M, WAIT5-UP (6) — shown before as "NEW-5M, NEW-10M". Now 8 buys (+NEW-15M, NEW-20M), all lost (-1% to -31%).
+- 23 new buys (2142–2164): only POMBON NEW-5M +6% won; USAID HIT50-NOW -96%.
+- No coin newly at $100K (134).
+- FAST: 2x3kud 2155 (all three, $46K): no rule (bundlers 15.3%, fees 243 SOL) — -11% / -40%. B9wbjD 2083 30% still open, high 4.43x.
+- FARM-90K 117 buys, 115 closed, 29 won: -1.355 (from -1.125). Bans: Snowball 6, no new hit. Volume test unchanged.
