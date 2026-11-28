@@ -2493,3 +2493,13 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - FARM-90K 107 buys, 105 closed, 27 won: -1.780 SOL on 20% (from -1.198; BARRON -95%). Open: Artcoin 1970, Apple 2017.
 - Volume test: Artcoin 2008 REST closed -10.0% on 20%. Clean all 23 -0.290 SOL, 6 won. CONTROL unchanged. JOB 1916 still open.
 - Bans: Snowball only, no new hit.
+
+### 28 Nov 18:55 UK check
+- MEMORY 825 MB at 130 min and rising (744 at 100): likely 900 by about 19:15. Restart lines given to him. Otherwise fine: data 18:47, 14a4bb0, Jupiter limited 0, GMGN 3.
+- 27 new buys (2031–2057). Best: UndoCat HIT50-NOW +65%, FLU NEW-15M +34%, nelson HIT100-NOW +21%. Rugs: Solflare HIT50 x3 -98%, MrBeast FARM-90K/HIT50 -96%, Claude AI HIT50-NOW -97%.
+- NEW at $100K (131): Apple 7D9R7P (18:26, peak $110K) BOUGHT by FARM-90K at $39K +128%; picked by HIT50-NOW +14%, HIT50-5M -7%, HIT50-10M -25%, HIT100-NOW -43%. Looks: top 10 44–46%, fees 0.65–1.06 SOL, volume $12–22K, bundlers 36–41%, snipers 24–41%, phishing 30% at 5M. FARM type.
+- NEW: ZK6900 CQpb2W (18:43) PICKED by HIT50 x3 (-13 to -18%) and HIT100-NOW (open); missed by looks only on top 10 (9.9% / 7.8% / 6.2% / 6.0%, needs 16–30%) and 5M fees 1.97 (needs 2). Bundlers 14→3%, snipers ~0. Third low-top-10 runner today (Selfvalue, zCAT, ZK6900).
+- NEW: nelson ChMSoi (18:45, peak $147K) BOUGHT by NEW-5M, NEW-10M, NEW-20M, CONFIRM-15/20, WAIT5-UP at $10–15K (high 9–12.6x). Rules' sales -1% to -23% (-0.131 SOL with HIT50 +26%). HIS HAND SALES on the same 7 buys: +358%, +309%, +285%, +417%, +417%, +284%, +24% = +4.785 SOL. 15M look out on volume ($67K < $100K).
+- FARM-90K 110 buys, 108 closed, 29 won: -0.298 SOL on 20% (from -1.780). Open: Gold 2035, BARRON 2036.
+- FAST: B8bkqf 2025 closed on 20% at -4.2% (QUIET's exit); 30% still open (high 1.10x). No other FAST buy.
+- Volume test unchanged; JOB 1916 open. Bans: Snowball only, no new hit.
