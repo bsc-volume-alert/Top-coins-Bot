@@ -2503,3 +2503,12 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - FARM-90K 110 buys, 108 closed, 29 won: -0.298 SOL on 20% (from -1.780). Open: Gold 2035, BARRON 2036.
 - FAST: B8bkqf 2025 closed on 20% at -4.2% (QUIET's exit); 30% still open (high 1.10x). No other FAST buy.
 - Volume test unchanged; JOB 1916 open. Bans: Snowball only, no new hit.
+
+### 28 Nov 19:16 UK check
+- Memory 831 MB at 150 min (825 at 130): levelled off; no restart seen (started 16:36:28). Data 19:07; 14a4bb0; Jupiter limited 0, GMGN 4. Hand-sale requests 19.
+- 18 new buys (2058–2075): every one lost (best PAIRLESS NEW-10M/WAIT5-UP -5%; worst RFbznv VOL100K -64% (failed rug check: 44 buyers, dead), TikTok US HIT50-NOW -37%).
+- No coin newly at $100K (still 131).
+- BAN HIT: Snowball G9QXKc at 19:06 ($15K) kept out of FARM-90K — 5 kept out in all.
+- FAST: B8bkqf 2025 closed: 30% -21.5% (FLOW/SPEED/ACTIVE), 20% -4.2% (QUIET). First new coin: a loss on all four.
+- FARM-90K 111 buys, all closed, 29 won: -0.735 SOL on 20% (from -0.298).
+- Volume test: RFbznv 2065 failed a rug check (-64%), the rule kept it off the cards. CONTROL unchanged 5 -0.220. JOB 1916 open.
