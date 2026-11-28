@@ -2530,3 +2530,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - BAN HIT: Snowball 2dMwXm 19:49 ($22K), FARM-90K — 6 kept out.
 - FARM-90K 114 buys, 113 closed, 29 won: -1.125 SOL (from -0.925). Open BARRON CANJ56 2127.
 - Volume test: NIHATO 2117 VOL100K REST +1.5% on 20%; clean all 24 -0.287, 7 won. CONTROL unchanged. JOB 1916 open.
+
+### 28 Nov 20:34 UK check
+- MEMORY 851 MB at 230 min (808 at 210): warned him with the three restart lines. Data 20:27; 14a4bb0; Jupiter limited 0, GMGN 8. Hand-sale requests 26.
+- 12 new buys (2130–2141): all closed ones lost (-4% to -24%); open: Artcoin 6XWnbQ FARM-90K 2139, SOL0 NEW-5M 2140, ZCAT DjuT1P HIT100-NOW 2141.
+- No coin newly at $100K (134). B9wbjD FAST 30% still open, high now 3.81x.
+- Owner 20:33 pasted FfpFYBVWHHHmAvh67A1xrQxZNGvURSvMzUjyFNPfLoat: in no published file (no look, no buy, not a runner) — address does not end in "pump", likely another launchpad; the runners list only counts coins the looks measured. Proposed (waiting for his go): a "never seen" line from Jupiter's most-traded new coins, recording only.
+- FARM-90K 115 buys, 113 closed, 29 won: -1.125 (flat). Volume test unchanged; JOB 1916 open. Bans: Snowball 6, no new hit.
