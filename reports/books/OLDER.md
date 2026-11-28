@@ -2607,3 +2607,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - His hand sales VISIBLE in the data (only on coins that reached $100K — runners.json "sold"): 74 sales on 14 coins, all 74 in profit, +33.45 SOL (rules on the same buys -0.18). WLFI 14 sales +9.95, nelson 10 +6.12, Artcoin 9 +5.59, Split 9 +3.13, Robinhood 6 +2.00.
 - Together (his sales where he sold, rules elsewhere): +5.57 SOL on the 20% stop, -1.73 on the 25%.
 - NOT included: his hand sales on coins that never reached $100K (losses likely) — need the read-only tool (reports/books/tools/hand_totals.mjs) for the exact figure. Paper multiplies: one coin bought by up to 14 books counts 14 times.
+
+### 28 Nov 23:30 UK — Total box pushed (043fd22, his ask 23:21); first look at cutting the books
+- Run valid11 has 23 real books; the other ~18 cards are views / test cards (buy nothing).
+- Since 27 Nov 20:00 UK on the 20% stop EVERY book loses except FAST-5M (+0.05): worst HIT50-NOW -6.87 (192 buys), HIT50-5M -4.47, HIT50-10M -2.45, FARM-90K -1.75, VOL100K -1.67, NEW-10M -1.49, NEW-5M -1.39, HIT100-NOW -1.36.
+- Runners (new coins to $100K within 6 h) since then: 64; caught before the hit by some book 47, missed 17. HIT50-NOW alone caught 44 of the 47 (10 no other book had); HIT50-NOW + FARM-90K + WAIT5-UP catch all 47. HIT100-NOW/5M/10M caught none before the hit; FAST/VOL/RUG buy older coins (not on the runners list by definition).
+- Reading: HIT50-NOW is the net that catches nearly every runner AND the biggest loser on the rules' sales — it pays only with good selling (his hand sales: WLFI, nelson, Artcoin, Split…). Proposal to him (waiting for word): keep HIT50-NOW, FARM-90K, WAIT5-UP and the FAST books (their experiment cards); candidates to switch off: HIT100-NOW/5M/10M, HIT50-5M/10M, RUG450/950, VOL300K/500K; hide the view cards. Saves buys and Jupiter quotes; switching off loses their history counting forward only.
