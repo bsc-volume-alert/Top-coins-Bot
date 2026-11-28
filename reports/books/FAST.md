@@ -46,3 +46,7 @@ WHEN EACH INPUT IS KNOWN (the data-source question it asked):
 - Own exits: FLOW/SPEED/ACTIVE 30% trailing, QUIET 20% trailing. Each card shows: fitted (buys to 09:40 UK) · NEW to the rule (after 09:40) · coins not known in time.
 - Fitted results (58 buys, 0.2 SOL, first buy per coin): FLOW 7 coins +0.934 SOL (w/o best 3 +0.244); SPEED 7 +0.857 (+0.167); ACTIVE 10 +0.809 (+0.118), with the in-time + Jupiter-5m version 10 +0.893 (+0.203); QUIET 9 +0.352 (+0.021). Carried by S5eZMs, itsmekwek, 6W3H5n, NBA, 8sAxws.
 - Judge only the "NEW to the rule" box. Proposed check points: 20 and 40 new coins per card.
+
+## 28 Nov 17:10 UK — owner asked: would the new rules have caught BITCOINU (ATbAsd…)?
+- No. It was never a FAST buy (no 2× in 1/3/5 min inside $40K–$1M), so no FAST card can see it. Bought twice by VOL100K only: 1579 at 04:57 ($811K, high 3.2×, 20% stop +3.7%, 30% -10.0%) and 1972 at 16:54 ($1.87M, high 1.32×, 20% +0.4%, 30% -14.1%).
+- Rules on its figures anyway: 1579 fails all four (bundlers 72.9%; holders +75% in 5 min fails QUIET). 1972: ACTIVE would pass (bundlers 7.7%, top 10 3.5%, Jupiter 5-min $97.9K = 41% of the hour's $238K, answered in time); FLOW/SPEED can't judge (no doubling time); QUIET fails ($238K traded in the hour). Even ACTIVE's pass would have been -14% on its 30% stop.
