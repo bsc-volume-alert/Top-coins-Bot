@@ -88,3 +88,8 @@ test("the page: Held now shows the coin with an Axiom link only, and every book 
   for (const x of ["o.books.map(function(k){return '<a class=\"coin\" href=\"#bk-'", "data-bk=", "a[data-bk]", "has no card of its own"]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
   assert.ok(!BOOKS_PAGE.includes("esc(o.books.slice(0,2).join(', '))"), "no '+1' cut any more");
 });
+
+test("the page: a Total box at the top — every buy once, his hand sale where he sold it all, the rule's sale everywhere else (owner 28 Nov 2026 23:21 UK)", () => {
+  for (const x of ['<div class="card" id="total"', "function TOTAL(j)", " TOTAL(j);", "since your first hand sale", "last 24 hours", "if(t.fill_t==null||seen[t.id])return;seen[t.id]=1;"]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
+  assert.ok(BOOKS_PAGE.indexOf('id="total"') < BOOKS_PAGE.indexOf('id="held"'), "above Held now");
+});

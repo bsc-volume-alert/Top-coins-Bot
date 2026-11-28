@@ -347,6 +347,7 @@ footer{padding:16px;color:var(--mut);font-size:12px;text-align:center}
 <div class="card" id="look" style="padding:10px 14px;display:none;border-color:var(--acc)"></div>
 <div class="card" id="found" style="padding:10px 14px;display:none"></div>
 <div class="card" id="size" style="padding:10px 14px;display:none;border-color:var(--amb)"></div>
+<div class="card" id="total" style="padding:10px 14px;display:none;border-color:var(--acc)"></div>
 <div class="card" id="held" style="padding:10px 14px;display:none;border-color:var(--up)"></div>
 <div class="card" id="bans" style="padding:10px 14px;display:none;border-color:var(--dn)"></div>
 <div class="card" id="manual" style="padding:10px 14px;display:none;border-color:var(--amb)"></div>
@@ -443,7 +444,18 @@ function fill(k){var c=LZ[k],el=document.getElementById('bk-'+k);if(!c||!el)retu
 var IO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){var k=e.target.getAttribute('data-k');if(e.isIntersecting){NEAR[k]=1;fill(k)}else delete NEAR[k]})},{rootMargin:'1200px 0px 1200px 0px'}):null;
 // what the book is, in plain words (booksApi about): five short labelled lines under the rule
 function about(a){if(!a)return '';var L=[['What it is',a.kind],['Which coins',a.coins],['When it buys',a.buys],['When it sells',a.sells],['Keep in mind',a.mind]];return '<div class="about">'+L.filter(function(x){return x[1]}).map(function(x){return '<div><b>'+x[0]+':</b> '+esc(x[1])+'</div>'}).join('')+'</div>'}
+// THE TOTAL (owner 28 Nov 2026 23:21 UK: "at the top… total loss versus total profits… whether I sold or the bot sold, doesn't make a difference. Just a
+// total"): every buy ONCE (a buy shared by several books, and the same buy on a view card, counts once), from his first hand sale on: his result where
+// he sold it all by hand, the rule's result (at the stop chosen at the top) everywhere else, and what the open ones are worth now.
+function TOTAL(j){var el=document.getElementById('total');if(!el)return;var seen={},rows=[],T1=null;Object.keys(j.books||{}).forEach(function(k){(j.books[k]||[]).forEach(function(t){if(t.fill_t==null||seen[t.id])return;seen[t.id]=1;rows.push(t);if(t.man&&t.man.sales)t.man.sales.forEach(function(x){if(T1==null||x.t<T1)T1=x.t})})});
+ if(!rows.length){el.style.display='none';return}var now=Date.now()/1000,cost=j.cost||0.2;
+ var sum=function(from){var o={n:0,rn:0,rule:0,won:0,open:0,ov:0,hn:0,hand:0,hwon:0,hrule:0,tog:0};rows.forEach(function(t){var hand=t.man&&t.man.closed;if(from!=null&&t.fill_t<from&&!(hand&&T1!=null&&from===T1))return;o.n++;
+   var r=t.net!=null?t.net:(t.now_x!=null?(t.now_x-1)*cost:null);if(t.net!=null){o.rn++;o.rule+=t.net;if(t.net>0)o.won++}else if(r!=null){o.open++;o.ov+=r}
+   if(hand){var h=t.man.net_v!=null?t.man.net_v:t.man.net;o.hn++;o.hand+=h;if(h>0)o.hwon++;o.hrule+=(r||0);o.tog+=h}else o.tog+=(r||0)});return o};
+ var A=sum(T1),D=sum(now-86400),cell=function(lab,o,sub){return '<div><div class="lab">'+lab+'</div><div class="big '+(o.tog>=0?'ok':'bad')+'">'+sl(o.tog)+'</div><div class="small">'+o.n+' buys · the rules alone '+sl(o.rule+o.ov)+' ('+o.won+' of '+o.rn+' sold in profit'+(o.open?', '+o.open+' open worth '+sl(o.ov):'')+') · your hand sales '+o.hn+(o.hn?': '+sl(o.hand)+' ('+o.hwon+' in profit) where the rules made '+sl(o.hrule):'')+'</div></div>'};
+ el.style.display='';el.innerHTML='<div class="bookhead"><div><b style="font-size:16px">Total</b> <span class="mut">every buy once · your hand sale where you sold it all · the rule’s sale everywhere else · '+Math.round((j.stop||0.25)*100)+'% stop · '+cost+' SOL a buy</span></div></div><div class="grid4">'+(T1!=null?cell('since your first hand sale ('+DT(T1)+')',A):'')+cell('last 24 hours',D)+'</div><div class="mut small">A buy you sold only part of counts at the rule’s result. Paper buys: a coin bought by several books counts once per buy.</div>'}
 function draw(j){
+ TOTAL(j);
  BANS={};if(j.bans)j.bans.list.forEach(function(b){BANS[b.key]=b});
  var RC=j.rule&&j.rule.t?j.rule.t:0;FRESH=j.fresh||{};var RCB={};((j.rule&&j.rule.cards)||[]).forEach(function(k){RCB[k]=1}); /* RCB: the cards the rule change was about; only they have a "since the rule change" */ VG=(j.group&&j.group.vol)||null;FXG=(j.group&&j.group.fastx)||null;GRP=(VG&&VG.cards)||{};TOP=(j.topics&&j.topics.of)||{};TOPL=(j.topics&&j.topics.list)||[];TOPC={};TOPL.forEach(function(t){TOPC[t.key]=t});if(TOPF&&!TOPC[TOPF])TOPF=''; // the latest rule change (spec RULE_CHANGE) and the books added that day (shown as NEW)
  var now=Math.floor(Date.now()/1000),day0=ukDayStart(),B={},SK=(j.stake||0.2)+' SOL',VIEW=j.stake&&j.stake!==0.2,UNS=0,PRICED=0,EST=0,RUN=j.run||null,GA=!!(RUN&&RUN.gates),LAB=!!(GA&&RUN.gate_mode==='label');
