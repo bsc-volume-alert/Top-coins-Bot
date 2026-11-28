@@ -2583,3 +2583,5 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - FAST: Solve 22xfCg 2249 (FAST-3M) and 2256 (FAST-5M): no rule (bundlers 56% / 52%; holders +44% / +26%) — -13% / -19%.
 - 22 new buys: best Solve HIT50-10M +39%, WIF HIT50-NOW +23%; worst Gemini HIT50-NOW -39%, SI 7CWcxW -31%.
 - FARM-90K 118 buys, all closed, 30 won: -0.420 (from -1.711; Artcoin closed in profit). Bans: Snowball 6.
+
+### 28 Nov 22:56 UK — non-pump coins: his idea (a separate card), my view (no new GMGN load now; offline runners-vs-non-runners analysis of existing data first); ChatGPT prompt reports/books/NONPUMP_chatgpt_prompt.md
