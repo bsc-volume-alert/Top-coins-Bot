@@ -2562,3 +2562,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - 27 new buys (2165–2191). Best: PEPMAS Eif1XF NEW-5M +44%, CONFIRM-15 +32%, CONFIRM-20 +16%; KARENBENCH HIT50-NOW +27%. Rugs: DEFISH HIT50-NOW -97%, DIP HIT50-5M -96%.
 - No new runner on the list (134) — but KarenBench 6hwxNV was bought by NEW-5M at $142K (over the line at its own look; not on the pool feed): exactly the case the fix records as "already over at a look".
 - FAST: no new FAST buy; B9wbjD 30% open, high 4.43x. FARM-90K -1.355 (flat). Bans: Snowball 6, none new.
+
+### 28 Nov 22:01 UK — runners fix LIVE (bfa6a57, his go 21:49)
+- Auto-update restart 21:50:42 (warm 3.9 s). Memory 687 MB at 10 min. Jupiter limited 0, GMGN 0.
+- Watcher working: 32 coins followed after 10 min (pump.fun 17, met-dbc 5, unknown 10), 23 requests in the first 10 min, 3.7% not priced, 0 skipped, 0 dropped, 9 minutes served by the pool feed.
+- First new runners from the new sources: DICE 3RTAV9 and OPENLIST 8zwfPN — over $100K at their own looks; OPENLIST also confirmed by the price check. Runners now 137 (pool 135, look 2). New rule count starts 21:50:58 (mat_since).
