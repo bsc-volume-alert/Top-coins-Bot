@@ -2600,3 +2600,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Checkpoints: ~20–30 liquid runners and ≥100 followed comparison coins over several days before a descriptive review.
 - Data needed: the full nc_checks and nc_watch tables (published newcoins.json holds only the last 3,000 looks) — a one-off read-only export (nice) when cohorts have matured; give him one paste command then.
 - Also flagged: his hand sales vs the rules (+4.8 vs -0.13 SOL on nelson) is an EXIT question worth its own study (open item, his word only).
+
+### 28 Nov 23:20 UK — his question: total P&L since he started selling by hand (from published data)
+- Window: every buy filled since 27 Nov 20:00 UK (ids 1160–2275) + earlier buys he sold by hand: 1,126 paper buys at 0.2 SOL.
+- Rules alone: 20% trail -28.06 SOL (245 of 1,110 closed won); 25% trail -35.24. By group (20%): HIT 400 buys -16.61, new-coin looks/CONFIRM/WAIT/FARM 638 buys -8.59, VOL 38 -1.94, RUG 14 -0.95, FAST 24 -0.13.
+- His hand sales VISIBLE in the data (only on coins that reached $100K — runners.json "sold"): 74 sales on 14 coins, all 74 in profit, +33.45 SOL (rules on the same buys -0.18). WLFI 14 sales +9.95, nelson 10 +6.12, Artcoin 9 +5.59, Split 9 +3.13, Robinhood 6 +2.00.
+- Together (his sales where he sold, rules elsewhere): +5.57 SOL on the 20% stop, -1.73 on the 25%.
+- NOT included: his hand sales on coins that never reached $100K (losses likely) — need the read-only tool (reports/books/tools/hand_totals.mjs) for the exact figure. Paper multiplies: one coin bought by up to 14 books counts 14 times.
