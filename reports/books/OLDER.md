@@ -2484,3 +2484,12 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - FARM-90K 105 buys, 102 closed, 27 won: -1.198 SOL on 20% (from -1.048; ANT -74%). Open: Artcoin 1970, Gold 1995, NVIDIA 2006.
 - Volume test: Artcoin 2008 VOL100K at $403K = REST (open). CONTROL unchanged 5 -0.220. JOB 9Pq7aL 1916 (failed rug check: 153 buyers) open at 1.38x high — owner asked about it at 17:50.
 - Bans: Snowball only, no new hit. FAST: no FAST buy since 09:39. His go on hiding FAST cards / counting experiments from 09:40 still open.
+
+### 28 Nov 18:22 UK check
+- Fine. Data 18:17; 14a4bb0 since 16:36; memory 744 MB at 100 min (759 at 70: flat). Jupiter limited 0, GMGN limited 3. Hand-sale requests 13.
+- 22 new buys (2009–2030). Best: www WAIT5-UP +26%, NEW-10M +18%. Worst: BARRON FARM-90K -95%, ANT HIT50-5M -70%, Stake NEW-10M -65%.
+- No coin newly at $100K (still 128).
+- FIRST FAST BUY SINCE 09:39: B8bkqf 2025 (FAST-3M + FAST-5M, $206K, 18:13, open, high 1.07x). Figures: bundlers 2.3% (timely), top 10 24.6%, doubled in 180 s, buyers 25 of 47 in the last minute (53%), fees 32 SOL, holders -11% in 5 min, Jupiter hour $23.9K, 5-min $15.7K (asked 0.45 s after). FLOW yes, SPEED yes; ACTIVE and QUIET yes if Jupiter answered by the fill (card shows). The first coin new to the rules.
+- FARM-90K 107 buys, 105 closed, 27 won: -1.780 SOL on 20% (from -1.198; BARRON -95%). Open: Artcoin 1970, Apple 2017.
+- Volume test: Artcoin 2008 REST closed -10.0% on 20%. Clean all 23 -0.290 SOL, 6 won. CONTROL unchanged. JOB 1916 still open.
+- Bans: Snowball only, no new hit.
