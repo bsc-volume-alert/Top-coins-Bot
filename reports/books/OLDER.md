@@ -2392,3 +2392,12 @@ Owner 12:39: "show only axiom on here… all the books… a link so when I click
 - Runners 115 / 31 / 28 / 56 — none new.
 - Volume test: 29 buys, no new one. CONTROL 4 (-0.196 SOL, 0 won). OPER 1. BARE 0. REST 15. Clean all 20%: 19 buys -0.264 SOL. Failed a rug check 10.
 - FAST study (12:55): FAST.md written; options (leave / comparison card / switch off) put to him, no answer yet.
+
+### 28 Nov 13:49 UK — 30-minute check (state 13:45:31, publish 13:45:42)
+- Code 0131a53, 60 min up: memory 625 MB (lower than at 25 min — no climb on this run so far), Jupiter limited 0 (125 no-route), GMGN limited 1, feed reconnects 0, no error in the log tail.
+- BANNED NAMES: Snowball; kept out 4, no new one. Pfygut was $18.0K at its 20-minute look (13:15), nothing since.
+- FARM-90K: 88 buys, all closed, -2.276 SOL (20%) / -2.788 (25%), 22 won (-2.076 at 13:10). STX 44Z64f 1801 -100% (second STX, both -100%).
+- Entries 1809 (1606 bought), 10 new: ROCK NEW-5M -28% · hold HIT50-NOW -8%, HIT50-5M -18% · Kyun NEW-5M -5%, CONFIRM-15 +2% · FIX6900 NEW-10M -12%, WAIT5-UP -21% · Bagwork NEW-5M -21% · John NEW-10M open · Zhaki 7eRMyS HIT50-NOW 1790 closed -41%.
+- Runners 115 / 31 / 28 / 56 — none new.
+- Volume test: 29 buys, no new one. CONTROL 4 (-0.196 SOL, 0 won). OPER 1. BARE 0. REST 15. Clean all 20%: 19 buys -0.264 SOL. Failed a rug check 10.
+- FAST: data pack + ChatGPT prompt published (reports/books/FAST_chatgpt_prompt.md, FAST_data.csv on older-coins; raw links work) at his request.
