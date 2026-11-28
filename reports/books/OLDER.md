@@ -2592,3 +2592,11 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - New runner: SOLSURFER 6uNeC8 (met-dbc, price check 22:41, liquidity $1.4K — not liquid), missed.
 - 7 new buys (2258–2264): KarenBench 7ANMUA WAIT5-UP +11% (NEW-10M, NEW-15M open); X HIT50-5M -47%; KarenBench 6wypr7 VOL100K at $856K -25%.
 - FARM-90K -0.420 (flat, all closed). Bans: Snowball 6.
+
+### 28 Nov 23:12 UK — ChatGPT on non-pump coins (agreed plan, nothing built)
+- Verdict: keep the bot unchanged, no GMGN load; offline analysis of MATURE cohorts, runners and non-runners together. Correction accepted: GMGN read only on runners cannot test an entry filter (figures change during the rise) — if wallet data is ever needed, a fixed sample of candidates AND controls at the look.
+- Frozen splits (5-min and 10-min looks separately, by launchpad, look cap $10K–<$100K; coins already over $100K apart): liquidity <$10K / $10–25K / $25K+; holders <100 / 100–299 / 300+ (1–2 flagged); volume <$30K / $30–100K / $100K+; Jupiter top holders <16% / 16–30% / >30% / missing; sell share 0 / <10% / 10–40% / >40%; look cap $10–25K / $25–50K / $50–100K. Outcomes: observed runner, liquid runner (≥$10K liquidity at the crossing), unresolved; plus reached 2× from the look, persisted, median max and 6-h end. Halves by time. Also existing Jupiter-stage rules vs the same with the lower top-holder limit removed (Jupiter-only, not a GMGN back-test).
+- GMGN fee field pump.fun-only: NOT established — "not comparable across launchpads"; use buy/sell volume, counts, traders, liquidity, growth between looks instead. Do not estimate missing fees.
+- Checkpoints: ~20–30 liquid runners and ≥100 followed comparison coins over several days before a descriptive review.
+- Data needed: the full nc_checks and nc_watch tables (published newcoins.json holds only the last 3,000 looks) — a one-off read-only export (nice) when cohorts have matured; give him one paste command then.
+- Also flagged: his hand sales vs the rules (+4.8 vs -0.13 SOL on nelson) is an EXIT question worth its own study (open item, his word only).
