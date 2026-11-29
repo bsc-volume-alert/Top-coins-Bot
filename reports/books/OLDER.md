@@ -2965,3 +2965,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - HIT50-NOW: Burn NORMAL +97% (peak 2.43×); Everything RISKY (2,833 sells) +13%; LINEAGTAVI NORMAL −14% though the coin later reached 2.75×; Genmini NORMAL −3% though it later reached 2.49×; MrBeast RISKY (top10 55%) open; CAT RISKY (top10 83%, snipers 82%) open.
 - Early-stop pattern again (Joe 3.72×, LINEAGTAVI 2.75×, Genmini 2.49× — all sold by the 20% stop before 2×, then ran): the case for recording the after-sale path.
 - NEW/follow-ups: ADA NEW-15M +49%, WAIT5-UP +50%; Everything NEW-15M +38%, CONFIRM-15 +27%, NEW-20M +34%; VAMP CONFIRM-15 +12%, the rest −15 to −26%.
+
+### 29 Nov 15:49 UK — check (data 15:41)
+- Fine: 2b26a8e up 160 min, 863 MB. DEGEN. GMGN limited 10 (reached the flag line; still answering), Jupiter errors steady. No paused-book buy. 32 new buys.
+- HIT50-NOW: LI NORMAL +24%; SI NORMAL +28%; MOSAIC NORMAL −13%; Ani RISKY (top10 38%, snipers 44%) −4%; MrBeast RISKY open, peak 3.59× (+HIT50-10M, HIT100-NOW/5M/10M open); CAT RISKY open (+HIT50-5M/10M). COMM 8XoWnX HIT100-NOW −58%; Genmini HIT50-10M −19%.
+- VOL300K cxeNWp at $1.96M −99% (2nd VOL300K/500K total loss today after xc9F6c −98%) — VOL300K/500K not paused.
+- NEW-5M good half hour: Buttcorn +36%, mas +40%, MOSAIC HPyWdA +23%; MOSAIC G6ACUg −41%, AI −6% (its CONFIRMs −40 to −42%).
