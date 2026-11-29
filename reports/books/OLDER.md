@@ -2756,3 +2756,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Forward five (owner-reported): all 0.5 −0.295; Anthropic at 0.1 +0.097 (mostly one avoided rug).
 - Caveats accepted: linear scaling of 0.5-SOL returns; a reading counts for sizing only if its ANSWER arrived before the buy (we logged the request time only); a late badge is an alert, not sizing evidence; hand sales and rule sales stay separate ledgers (the wallet already counts the hand sale in place of the rule's on the same buy, never both).
 - Proposed (his word): badge on Held now (either flag); a sized-wallet line in the Total box at 0.1 SOL on flagged coins, labelled an estimate; record the stats answer time vs fill time per buy.
+
+### HIT50-NOW split by risk — BUILT (b7cb989, 29 Nov 2026 03:50 UK; owner 03:40: "keep it for now … if one result is truly bad we can just eliminate it")
+- spec H50SPLIT (t = 29 Nov 03:44 UK). normal: < 2,500 sells in the last hour AND top 10 < 35%; risky: one of the two, or a figure unknown (only a 1-hour count counts); danger: 5,000+ sells, or both.
+- Three view cards HIT50-NORMAL / -RISKY / -DANGER over HIT50-NOW's own buys; HIT50-NOW's card hidden while they show (it keeps buying; the three add up to it). Each card: history before the split, SINCE THE SPLIT on t20, and since the split on h30 (half at 2×, rest 30% trail). Held now labels HIT50-NOW coins normal / risky / DANGER.
+- History (drawn on, 247 buys to 01:49): normal 154 −0.64 (3 rugs, 18 runners ≥3×); risky 37 −4.26; danger 56 −16.59 (26 rugs, 3 won). Decision rule (his): keep all three; drop one only if it is truly bad on buys since the split.
