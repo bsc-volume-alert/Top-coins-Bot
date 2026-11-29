@@ -2982,3 +2982,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Wallet row confirmed (job mr1): every buy since the restart carries it (#2797 on: 25 rows, was 24). Example #2803 GINGER NEW-10M: wallet row sold half at 2× and closed +105%.
 - SLEEP obeyed: after 16:34 only NEW books and HIT50-NOW NORMAL bought (BFBULL 1,324 sells/top10 10% +10%; moneymaxxing 2,494 sells/top10 20% −20%). Before the switch: SI NORMAL +10% (HIT50-5M +2%, HIT100-NOW −19%), BADEND HIT50-10M +66%, VOL300K 1yQeZv −59% (3rd VOL300K loss today), GRADCHAN DANGER closed −97%.
 - NEW: SHREK NEW-5M +75% (CONFIRM-15 +39%, the rest −17 to −38%); moneymaxxing −25/+1/−21%; GINGER NEW-5M −30%.
+
+### 29 Nov 17:37 UK — check (data 17:28)
+- Fine: 70a154a up 55 min, 826 MB (698 at 20 min: +128 in 35 min). SLEEP (SURF→SLEEP flick at 16:56). GMGN limited 0; Jupiter errors steady. No buy from paused / SLEEP-off books.
+- SLEEP skipped Anthropic XJUuNx (3,210 sells, top10 80% — DANGER). Bought NORMAL: Air −28%, KURO −6%, pup −3%, WLFI CPm46y −13%.
+- pup = a BACK50 case: NEW-5M bought 17:14 ($34K), sold −36%, then reached $50K at 17:19 (HIT50-NOW −3%). BACK50/BACK100 built (1113485), not pushed — waiting for his go.
