@@ -3070,3 +3070,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - BACK100 #2931 4tE4fQ at $108K 23:12 (from NEW-5M #2914, sold by hand) +1% so far, 1.55×. Jupiter sells 6,118 at the buy. BACK50 #2915 entry same coin still "filled" — the gap ChatGPT named (BACK100 buying while BACK50's entry is open). #2915 has since reached 2.82× after its h20 sold at −21%.
 - NEW: Sigma NEW-10M +17%, NEW-15M −47%; Falcor −31%, CAT −36%.
 - Owner 23:11–23:25: agreed the 4 proposals + 2 BACK checks + trading screen on HIT50/100-NOW in SURF/TRENCH (awaiting the final "go"). Asked about FEE2: HIT50-NOW fees ≥2 SOL 76 buys −2.06 0 rugs 14 runners vs <2 SOL 184 −17.60 37 rugs 20 runners. Holders backwards (rugs 1,120–2,550, runners 202–1,980) — not used.
+
+### 29 Nov 23:35 UK — owner's 14% minimum for top 10 (HIT50/100-NOW), tested on the export to 06:06
+- Screen (sells <2,500, top10 <35% or phishing <9%) 205 buys −2.31, 28 runners, 4 rugs. Of those, top10 <14%: 82 buys −2.92, 6 runners (Meme 8.6×, Grok, ZCAT, aurbit, Pete, peanooh), 3 rugs (MONALISA, USAID, DEFISH). Screen + top10 ≥14%: 123 buys +0.62, 22 runners, 1 rug (no best 3 −1.73). Line at 12/16/18% → −0.08/−0.43/−0.01 (14% is the best point).
+- NORMAL + top10 ≥14%: 105 buys +1.10 (halves −0.53/+1.63), 19 runners, 0 rugs. HIT50-NOW alone: 92 buys +1.26 (halves +0.05/+1.21), 18 runners, 0 rugs, no best 3 −1.09. HIT100-NOW alone: 13 buys −0.16.
+- Owner 23:32: wants Normal + 14% as the SLEEP rule too. Proposed: SLEEP = NORMAL + top10 ≥14% (HIT50-NOW, BACK); SURF/TRENCH = screen + top10 ≥14% (HIT50-NOW, HIT100-NOW). Awaiting "go".
