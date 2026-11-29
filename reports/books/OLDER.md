@@ -2892,3 +2892,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 ### 29 Nov 10:31 UK — check (data 10:26)
 - Fine: 270e36a up 170 min, 762 MB. Still DEGEN, no switch logged. Jupiter quote errors 348 (steady ~2/min), limited 0; GMGN limited 1. No paused-book buy.
 - HIT50-NOW: Grok AI DANGER closed −34%. No new HIT50-NOW buy. TVMARE HIT50-5M −19%; HAKIMI HIT100-NOW −2%, HIT100-5M −19%.
+
+### 29 Nov 11:04 UK — check (data 10:56)
+- Fine: 270e36a up 200 min, 784 MB, feed reconnects 2. Still DEGEN, no switch logged. Jupiter quote errors 407 (steady ~2/min), limited 0; GMGN limited 1. No paused-book buy.
+- HIT50-NOW, three DANGER in 15 min: Mercedes (4,313 sells, top10 81%) −97% + HIT50-5M −98%; GTAVI (4,709, 37%) −97%; XRPCOMMA (7,757, 6%) open + HIT50-5M/10M open. SAFE would have skipped all of them (≈ −1.5 SOL so far).
+- DANGER tally since 03:44: 9 buys, 6 of them −96% to −98% (JENSEN, MEMEROOKIE, Samsung, Mercedes, GTAVI + Artcoin −21, Catyo −7, Grok AI −34), XRPCOMMA open.
