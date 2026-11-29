@@ -3012,3 +3012,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - BACK100 #2859 Kimchi AdYMcU: NEW-15M bought 19:32 ($44K), sold −12%; at $101K 19:35 bought back — open.
 - HIT50-NOW NORMAL: Enshittification +16%, BTC +4%, SMYA −21%, USAID −32%, Kimchi −10% (peak 2.27×). NEW: REDEX −8 to −39%, P=NP 7ecSKq −24%.
 - GROKTIMUS 4uA8Hh (owner asked 19:26): 4 NEW buys, all sold; reached $114K at 18:41 but the pool feed recorded ZERO trades on it (no PumpSwap pool seen; address not ending in "pump") → HIT/BACK could not see it. Proposed (not built): BACK also from the Jupiter after-sale follow.
+
+### 29 Nov 20:17 UK — check (data 20:06)
+- Fine: 1113485 up 145 min, 817 MB (flat). SLEEP. GMGN limited 4; Jupiter errors steady. No paused / SLEEP-off buy.
+- BACK100 Kimchi #2859 closed +45% (bought back at $101K; the coin then ran to ~5× of that — half at 2× banked, rest stopped). Kimchi NEW-20M +28%.
+- SLEEP skipped House (2,520 sells — RISKY) and GTA 7 VII (2,600 sells, top10 82% — DANGER). HIT50-NOW NORMAL: BOD −96% (first NORMAL rug since 03:44: 1,442 sells, top10 13.5%), Groktimus AxpDmY −2%. NEW: aura −24%, ADLY −17%.
