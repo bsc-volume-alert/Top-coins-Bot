@@ -2620,3 +2620,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - 26 new buys (2265–2290): ELON 3zczDX HIT50-NOW +79%, Fortnite2 NEW-5M +36%; alidade 4 looks -12% to -42%; TIKTOK HIT50-NOW -44%.
 - Runners 152 (pool 139, price 7, look 6): ELON 3zczDX (pool 23:13) and NWO fz4TjL (pool 23:25) — both picked up by HIT50-NOW (+79%, +2%), later HIT buys lost; TIKTOK 3DMePC, SI 7CWcxW (pool; HIT books); YEARHORN 5F6wa1 (look, liquidity $1.6K — fake).
 - Waiting for his word on cutting 9 (or 7) books. FARM-90K -0.454. Bans: Snowball 6.
+
+### 29 Nov 00:11 UK check
+- MEMORY 817 MB at 15 min (2e0bb0f, started 23:44:07) — fast climb again. Suspect: the page's kept-answer cache (web.mjs KEPT: one full set of rows per stop/stake/period selection, kept 15 min) while he switches stop and stake; to investigate, propose a fix. Jupiter limited 0, GMGN 0. Watcher 326 coins, 48% not priced.
+- Fortnite2 Ht6NzH: he reports it missing from Held now and from its books' cards although 9 buys (2281–2293) are open on 60–70% stops — read-only tool reports/books/tools/coin_state.mjs given to him (00:08) to see last prices / hand-sale state.
+- 16 new buys (2291–2306): SIS VOL100K +55%, PBJ HIT50-NOW +44%; FARM-90K Samsung -93%, EjokGi -96%.
+- New runners: Fortnite2 Ht6NzH (pool 23:39; bought by 8 new-coin books, HIT50-NOW), Diarrhea (pool; HIT50-NOW), and non-pump: KarenBench DLL7yj (price, liquidity $20K), Datacat 6nN7QU (price, $20K), Fortnite2 JDpLSH (look, $10K) — all missed; CEO GJTFcF and KarenBench 8ZLhHT (met-dbc, $2K — thin). Runners 159 (pool 141, price 11, look 7).
+- FARM-90K -0.872 (from -0.454). Bans: Snowball 6.
