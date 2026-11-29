@@ -113,5 +113,5 @@ test("the paper wallet: one position per coin, its first filled buy — Held now
   const rows = Object.values(j.books).flat().filter((r) => r.mint === M); assert.ok(rows.some((r) => r.id === fake.id && r.w === 0), "the later buy is still in its book, marked not the wallet's"); assert.ok(rows.some((r) => r.id === first && r.w === 1));
   const j2 = BA([...e.entries.values(), fake], { stop: 0.7, now: T0 + 800, run, sellable: true, wallet: new Map([[M, { id: fake.id, n: 2 }]]) });
   assert.deepEqual(j2.held.map((r) => r.id), [fake.id], "the wallet given by the database decides, whatever is selected");
-  for (const x of ["if(!all&&t.w===0)return;", "your paper wallet: one buy per coin, its first", "other book'+(t.wn>1?'s':'')+' also bought it", "Every buy of every book, as before", "if(t.man.closed&&t.w!==0){yc++;yn+=t.man.net;", "coins sold in full by you, one buy per coin (the wallet)"]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
+  for (const x of ["if(!all&&t.w===0)return;", "your paper wallet: one buy per coin, its first", "other book'+(t.wn>1?'s':'')+' also bought it", "Every buy of every book, as before", "if(t.man.closed&&t.w!==0){yc++;yn+=mn;", "if(!SEL.s05){SEL.stake='0.5';SEL.s05=1}", "coins sold in full by you, one buy per coin (the wallet)"]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
 });
