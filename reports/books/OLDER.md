@@ -2809,3 +2809,11 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - New buys 2460–2467: RSI 5AK7A3 NEW-5M +7%, CONFIRM-15/20/30 −35/−33/−13%, NEW-10M −10%; HOLDY NEW-5M −36%; MoonBoy 85GzXn FARM-90K −96%; COMM 6D4Q5v FARM-90K open.
 - FARM-90K −1.032 → −1.223 (20%), 136 closed, 35 won.
 - Runners 252 (was 235). Missed with liquidity: Gold 2nWP42 ($7.6K at 5-min look → $100K, liq $24K); thin: BURN, KarenBench 7rKRbB, 6ATG, COGE.
+
+### Check 29 Nov 2026 05:36 UK (data 05:30)
+- Build 84b0bc3 up 50 min, memory 707 MB. Jupiter/GMGN limited 0.
+- FIRST HIT50-NOW buys since the risk split (03:44): SULLY 4e3Nki 1,655 sells/h, top10 24% → NORMAL, −9%; USDC C3bLav 2,033 / 23% → NORMAL, +24%. No fallback by a delayed HIT book.
+- New buys 2468–2489 (22): USDC C3bLav — NEW-10M first (peak 3.86×, its h20 already sold −2%), NEW-15M +93%, WAIT5-UP +84%, CONFIRM −12 to −25%; SULLY 4e3Nki NEW-15M +30%, CONFIRM +2 to +12%, HIT100-NOW −24%; FARM-90K JENSEN FGiLMH −95%, Artcoin 5AH4sf and JENSEN BdihB3 open; Phrog NEW-5M −27%.
+- FARM-90K −1.223 → −1.039 (20%), 138 closed, 36 won.
+- Runners 271 (was 252). Missed with liquidity: FOMOMAN 8SAWgL ($68.7K at 5-min look, liq $75K), USAID 8m8eM5 ($78.2K, liq $83K), SpaceX 5Cg1mw ($18K → $104K, liq $39K), KarenBench 38F5qx ($7.9K → $100K, liq $12K); thin: AI BFXQVC.
+- NEW books export for the second opinion: exports/NEW_books_buys.csv (750 buys, every reading, all 24 exits, hand sales); prompt given to him 05:2x.
