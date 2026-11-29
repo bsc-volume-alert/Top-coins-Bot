@@ -2884,3 +2884,7 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 ### 29 Nov 09:29 UK — check (data 09:26)
 - Fine: 270e36a up 110 min, 693 MB. Still DEGEN, no switch logged. Jupiter quote errors 228 (steady ~2/min), liquidity missed 6.8%, limited 0; GMGN limited 0. No paused-book buy.
 - HIT50-NOW: 凌龙 NORMAL (2,112 sells, top10 23%) +4% (HIT50-5M −12%); PFTR RISKY (top10 52%) −2%. RUG950 SI $548K −63% (RUG950 is off in SAFE). BICO NEW-5M −17%.
+
+### 29 Nov 10:00 UK — check (data 09:56)
+- Fine: 270e36a up 140 min, 678 MB. Still DEGEN, no switch logged. Jupiter quote errors 288 (steady ~2/min), limited 0; GMGN limited 0. No paused-book buy.
+- HIT50-NOW: HAKIMI NORMAL (593, 10%) −5%; TVMARE NORMAL (576, 15%) −16%; Grok AI DANGER (5,773 sells, 29%) open. 凌龙 HIT100-NOW −28%.
