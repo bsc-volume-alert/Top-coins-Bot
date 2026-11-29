@@ -2959,3 +2959,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - HIT50-NOW: mihao DPKUwJ DANGER closed +43% (peak 2.66×; HIT100-5M −65%); Bully RISKY (top10 43%) +48% (peak 2.18×; HIT50-5M −12%, 10M + HIT100-NOW open); Haven NORMAL −10%; Ada NORMAL −1%; LINEAGTAVI NORMAL open.
 - NEW: IBRL NEW-15M −39%, NEW-20M −25%; Theo NEW-5M −28%; ADA NEW-5M −17%.
 - Note: since 13:42 two DANGER (+22%, +43%) and one RISKY (+48%) won while NORMAL lost small — the class split holds on rugs (whole run) but not on every trade.
+
+### 29 Nov 15:17 UK — check (data 15:11)
+- Fine: 2b26a8e up 130 min, 820 MB (flat). DEGEN. GMGN limited 7; Jupiter errors steady. No paused-book buy. 35 new buys.
+- HIT50-NOW: Burn NORMAL +97% (peak 2.43×); Everything RISKY (2,833 sells) +13%; LINEAGTAVI NORMAL −14% though the coin later reached 2.75×; Genmini NORMAL −3% though it later reached 2.49×; MrBeast RISKY (top10 55%) open; CAT RISKY (top10 83%, snipers 82%) open.
+- Early-stop pattern again (Joe 3.72×, LINEAGTAVI 2.75×, Genmini 2.49× — all sold by the 20% stop before 2×, then ran): the case for recording the after-sale path.
+- NEW/follow-ups: ADA NEW-15M +49%, WAIT5-UP +50%; Everything NEW-15M +38%, CONFIRM-15 +27%, NEW-20M +34%; VAMP CONFIRM-15 +12%, the rest −15 to −26%.
