@@ -2992,3 +2992,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: 1113485 (BACK50 / BACK100) started 17:41, 712 MB; log "[books] bought-back books ON: BACK50, BACK100". SLEEP; buying = HIT50-NOW (NORMAL), NEW-5M/10M/15M/20M, BACK50, BACK100. GMGN limited 0; Jupiter errors steady. No buy from paused / SLEEP-off books.
 - No BACK buy yet. SLEEP skipped TikTok US (top10 81% — RISKY). HIT50-NOW NORMAL: PCAT −22%, Groktimus −12%.
 - NEW: MilkFrog NEW-5M +34% (NEW-10M −31%), capy NEW-10M −21%, pup NEW-20M −15%, GROKTIMUS 4uA8Hh NEW-5M +2%.
+
+### 29 Nov 18:41 UK — check (data 18:31)
+- Fine: 1113485 up 50 min, 828 MB (+116 in 30 min). SLEEP. GMGN limited 1; Jupiter errors steady. No buy from paused / SLEEP-off books. No BACK buy yet.
+- SLEEP skipped D2 (top10 81%, no sells reading — RISKY). HIT50-NOW NORMAL: CEO +49% (peak 2.71×), Bōlz −5%, Harry −15%, CTO −12%.
+- NEW: Falcor NEW-5M +41% (NEW-10M −26%); GROKTIMUS (three coins of that name) −6 to −37%.
