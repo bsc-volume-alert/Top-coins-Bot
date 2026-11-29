@@ -2844,3 +2844,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: commit 5a36789 (clickable Total boxes) started 06:35, 954 MB. Jupiter errors 19, limited 0; GMGN limited 0. Snowball ban kept 6.
 - New buys 2532–2547 (16). HIT50-NOW since the split, now: NORMAL SULLY −9%, USDC +24%, CHANCE −22%, www −23% · RISKY Suki −37%, mihao (top10 45%) −97% · DANGER Artcoin −21%, JENSEN −97% on the trail / +2% on half-at-2×, MEMEROOKIE (8,927 sells) −98%. MEMEROOKIE also bought by HIT50-5M and HIT50-10M, both −98% (not first buys).
 - FARM-90K 144 closed, t20 −1.04, 38 won. Pause of FARM-90K / VOL100K / RUG450 built (614ada7), NOT pushed — waiting for his go.
+
+### 29 Nov 07:00 UK — AWAY vs TRADING mode (owner 06:55: "a trading mode and a non-trading mode… at best break even"); data 06:40
+- Wallet (first buys, 1,060) by exit, halves split at 27 Nov 00:57 UTC: h20 −21.88/−26.20 · t20 −22.40/−27.47 · h30 −34.81/−35.76 · b20 −45.29/−64.14 → half at 2× + 20% trail stays the exit.
+- No book is ≥0 in both halves at any size that matters. Wallet per book h20 (h1/h2): NEW-5M −2.93/−3.13, HIT50-NOW −1.39/−10.93, FARM-90K +4.43/−6.04, VOL100K −9.24/−4.81, RUG450 −3.87/−0.54, NEW-10M −0.65/−0.89, NEW-20M −0.08/+0.11, NEW-15M −0.38/+0.15.
+- HIT50-NOW by risk class (all its buys, h20, own halves): NORMAL 163 buys +0.03/−1.50, 21 runners ≥3×, 3 rugs · RISKY 40 −2.52/−2.25 · DANGER 62 −9.13/−5.57, 25 rugs.
+- Proposal (needs his go; code): AWAY = buy HIT50-NOW NORMAL only (needs waiting for the sells reading before buying) + NEW books at 0.1 SOL or off; everything else no buys; exit h20. Closest to break-even the data supports (≈ −1.5 SOL over the run for NORMAL), not proven ≥0. TRADING = every running book at 0.5 SOL, h20 as the safety net, he sells by hand (his 76 sales +54.6 where the rules made +15.5).
