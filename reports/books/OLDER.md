@@ -2880,3 +2880,7 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 ### 29 Nov 08:59 UK — check (data 08:56)
 - Fine: 270e36a up 80 min, 675 MB, feed reconnects 1. Still DEGEN, no switch logged. Jupiter quote errors 169 (steady ~2–3 a minute, HTTP 400; liquidity asks missed 959 of 14,233 = 6.7%, same share as before), limited 0; GMGN limited 0. No paused-book buy.
 - HIT50-NOW: Epstein RISKY (top10 70%; Jupiter sells 77) −17%; HIT50-10M bought it later +56%; HIT100-NOW −15%. AI FAST-5M +75% (FAST-3M open).
+
+### 29 Nov 09:29 UK — check (data 09:26)
+- Fine: 270e36a up 110 min, 693 MB. Still DEGEN, no switch logged. Jupiter quote errors 228 (steady ~2/min), liquidity missed 6.8%, limited 0; GMGN limited 0. No paused-book buy.
+- HIT50-NOW: 凌龙 NORMAL (2,112 sells, top10 23%) +4% (HIT50-5M −12%); PFTR RISKY (top10 52%) −2%. RUG950 SI $548K −63% (RUG950 is off in SAFE). BICO NEW-5M −17%.
