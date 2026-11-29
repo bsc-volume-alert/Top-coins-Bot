@@ -3088,3 +3088,11 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - SURF: wallet row of a HIT50-NOW / HIT100-NOW / BACK buy (no NEW book sharing it) = half at 2× + 30% trail; NEW-book buys stay half at 2× + 20%. SLEEP 20%; TRENCH 60% rug guard. Code: book.mjs modeStop, spec SURF_WIDE.
 - Why: screened HIT buys (123) h20 +0.62, h25 −0.99, h30 +0.72 (halves +0.76/−0.03), t30 +0.53, h40 −6.14. NEW wallet buys (410) h20 −7.48 vs h30 −19.17.
 - Switching SURF→SLEEP narrows an open HIT row from 30% to 20%: one already >20% under its high sells at the next price.
+
+### 29 Nov 23:59 UK — NEW books research, rules only (no hand sales), entries to 23:29 (exports/NEW_research_2911.txt, NEW_readings_2911.txt; tools/newres*.py)
+- Since the rule change (27 Nov 14:34): 592 buys, 303 coins. Best exit in EVERY NEW book = half at 2× + 20% (all four books −20.30; first buy per coin −6.32). Wider stops worse (first buys h25 −9.78, h30 −11.32); buy-price stops far worse (b70 −74.53).
+- The NEW losses are NOT rugs (3 of 303 coins lost >50%): 164 coins never reached 1.5× (avg −19%, 90 never rose 10%) = −15.80; runners ≥3× (41) +5.46; 1.5–3× (98) +4.02.
+- One reading stands out — FEES PER $10K OF THE LAST HOUR'S VOLUME (GMGN total fees ÷ Jupiter 1-h volume × 10,000). First buys ≥1.07: 124 coins +4.30 (halves +2.04/+2.25, without best 3 +1.10), 0 rugs, 17 runners; under: 179 −10.61. Out of sample (25–27 Nov, before the rule change): 73 +4.00 vs 127 −6.12. Round line 1.0: +1.05 after, +2.16 before. Shuffle audit 0/60. Third time this ratio shows up (CONFIRM FEE1 card 27 Nov).
+- It works for NEW-5M only (≥1.07: 108 +3.53, halves +2.60/+0.93); NEW-10M −1.06, NEW-15M −2.76, NEW-20M −2.13 even with it — no exit or reading made 10M/15M/20M positive.
+- Did NOT hold out of sample: bundlers ≥41% (+5.15 after, −0.85 before), bot wallets ≥54%. Other readings (top10 within 16–30%, snipers, holders, insiders, liquidity, mc) — no stable split.
+- Caveat: the Jupiter 1-h volume arrives ~0.25–1 s after the buy today (entry.mk) — a live rule would have to wait for it before buying.
