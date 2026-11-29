@@ -2715,3 +2715,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Valid points: a rug flag on t20 does not mean safe on wider exits (RUSSIA, LECUN, SECTOR ≈ −97% on H30); peak_multiple_after_buy includes highs after our sale, so "125 reached 1.5×" overstates what a held position saw.
 - Column fixes: h1_organic = Jupiter's organic volume in $ (buy + sell), not a score; h1_net_buy_usd is really the COUNT of net buyers (numNetBuyers).
 - Proposed to him: two frozen page-only test cards from now (no new buys): HIT50-NOW sells/h < 2,500 and < 1,100, judged only on buys after they start; HIT50-NOW itself stays as the control.
+
+### Check 29 Nov 2026 02:33 UK (data 02:21)
+- Build 86aab2e (job channel) up 20 min, memory 827 MB — rising (764 at 5 min). Jupiter/GMGN limited 0. Jobs h50x1, h50d1, h50x2 all returned within ~1 min.
+- New buys 2380–2404 (25): AI 92f4Yu 8 books (HIT50-NOW −6%, NEW-10M −30%…); + Cwrwmp 4 books (CONFIRM −34 to −39%); FNB2 NEW-20M +36%; **Anthropic aYFZX7 HIT50-NOW −98% (rug) — 4,937 sells in its last hour: the frozen filter (< 2,500) would have skipped it; first forward point.** AI 92f4Yu had 1,564 (kept by < 2,500, skipped by < 1,100), −6%.
+- FARM-90K −1.850 → −2.021 (20%), 131 buys, 32 won.
+- Runners reached 201 (was 186). Missed with liquidity: KarenBench Fa6yjp ($63.5K at 5-min look, liq $76.7K). AI 92f4Yu picked up by HIT50-NOW, NEW-10M bought first. Others thin (Fortnite2 DxsVHf liq $2.3K, GkKr8Y $1.2K, AJAG, FILEDUMP).
