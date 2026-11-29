@@ -2971,3 +2971,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - HIT50-NOW: LI NORMAL +24%; SI NORMAL +28%; MOSAIC NORMAL −13%; Ani RISKY (top10 38%, snipers 44%) −4%; MrBeast RISKY open, peak 3.59× (+HIT50-10M, HIT100-NOW/5M/10M open); CAT RISKY open (+HIT50-5M/10M). COMM 8XoWnX HIT100-NOW −58%; Genmini HIT50-10M −19%.
 - VOL300K cxeNWp at $1.96M −99% (2nd VOL300K/500K total loss today after xc9F6c −98%) — VOL300K/500K not paused.
 - NEW-5M good half hour: Buttcorn +36%, mas +40%, MOSAIC HPyWdA +23%; MOSAIC G6ACUg −41%, AI −6% (its CONFIRMs −40 to −42%).
+
+### 29 Nov 16:27 UK — check (data 16:21)
+- Fine: 2b26a8e up 200 min, 884 MB. DEGEN(=SURF). GMGN limited 11 (+1 in 40 min). No paused-book buy. 51 new buys — strong hour.
+- HIT50-NOW: MrBeast RISKY closed +117% (peak 3.63×); Ani 9nHXX4 RISKY (top10 36%) +108% (HIT50-5M +67%); Dominus NORMAL A-grade +74%; USELESS NORMAL +55%; vip NORMAL A-grade +17% though it went to 4.22× (early stop again); Bull NORMAL −1%; Ani 9rpPQ3 NORMAL A-grade −23%; GRADCHAN DANGER (7,810 sells) open; BADEND open.
+- NEW: Greg DscMd4 NEW-10M +237% (CONFIRMs +47%); Ani 6fi58G NEW-5M +94%; Ani AZ6TWB NEW-5M +28%; Greg 3gaEH2 NEW-10M +25%. RUG950 −28%, −25%; FAST −18/−19%.
