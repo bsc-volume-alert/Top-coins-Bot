@@ -2861,3 +2861,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - CHECKED, ChatGPT right: my "halves" split (1795827431) is 28 Nov 00:57 UTC (I wrote 27 Nov) and it was the midpoint of ALL books' buys, not of the wallet; the wallet midpoint is 27 Nov 18:31 UK (−22.03 / −24.56).
 - CHECKED, ChatGPT right and it matters: of 40 hand-sold wallet coins with timing, 21 were hand-sold AFTER the wallet's own rule (half at 2× + 20%) had already sold everything; they are +24.8 of the +30.7 SOL "hand beats rule" on those coins (WLFI 12.8× at 65 min, rule out at 8 min; Artcoin 7.4×; nelson 5.6×; Split, MoonBoy, USD1, Kibo 9–20 h later). Those sales were possible only because a wider-stop row still held the coin → the Total box's "with you" figure overstates what the wallet's rule could have kept. FULL TRADING must therefore hold the position (no 20% auto-sale, or a much wider one) for hand sales to be real.
 - CHECKED, ChatGPT's tip works: GMGN's sells_1h at the buy gives the SAME risk class as the late Jupiter reading on 261 of 262 HIT50-NOW buys (ratio median 1.00) → the DANGER/RISKY skip needs no waiting.
+
+### 29 Nov 07:24 UK — check (data 07:08)
+- Fine: commit 614ada7 (pause) started 06:53, 757 MB; log "[books] PAUSED since 29 Nov, 06:47 UK: FARM-90K, VOL100K, RUG450"; no buy from them since. Jupiter errors 39, limited 0; GMGN limited 0.
+- New buys 2548–2551, all NEW books: GIF6900 −46%, lolcoin −19% / −44%, iMoney −21%. No new HIT50-NOW buy.
+- Pending his go: HIT50 Danger skip (GMGN sells_1h at the buy, NOW/5M/10M). Then (when back): SAFE / MIDDLE / FULL buttons as set out 07:22.
