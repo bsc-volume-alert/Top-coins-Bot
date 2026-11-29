@@ -94,6 +94,9 @@ export function evaluate(coin, o, opts = {}) {
       if (h["w" + wait] || t < h.t + wait) continue; // judged once, at the first observation at or after the end of the wait
       const d = { ...base, late_s: +(t - h.t - wait).toFixed(1), mc_at_wait: Math.round(o.mc) };
       if (o.mc >= line) { h["w" + wait] = "bought"; if (can(family)) cand(family, d); } else { h["w" + wait] = "under"; note(family, "fell under the line by the end of the wait (not bought)", d); } }
+    // BACK50 / BACK100 (spec BACK): at the same line crossing, only for a coin a NEW book bought earlier and that position is sold (opts.hit.back says so)
+    for (const [family, line] of S.BACK) { if (skip.has(family)) continue; const h = H.lines[line]; if (!h || h.t !== t || !can(family)) continue; const b = opts.hit.back ? opts.hit.back(line) : null; if (!b) continue;
+      cand(family, { line_usd: line, wait_s: 0, hit_t: +h.t.toFixed(3), hit_mc: Math.round(h.mc), prev_mc: Math.round(h.prevMc), since_mig_s: Math.round(h.since), unbroken_since_first: !!h.unbroken, back: b }); }
     if (out.cands.length) { out.evidence = { prev: prevRec, window_s: null, obs: null }; const f = features(coin, o, null, sr.priced(t - 3600, t) ? sr.highIn(t - 3600, t) : null, sr.priceAt(t - 900)); for (const c of out.cands) c.features = f; }
     return out; }
 

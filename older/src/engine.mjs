@@ -330,7 +330,7 @@ export class Engine {
         for (const h of Object.values(H.lines)) if (h.over || h.lost) h.noted = true;
         this.stats.hitEvals = (this.stats.hitEvals || 0) + 1; const hitNow = Object.entries(H.lines).filter(([, h]) => h.t === ev.t).map(([l]) => +l);
         if (hitNow.length && !feeKnown(c.info)) { this.stats.hitFeeUnread = (this.stats.hitFeeUnread || 0) + 1; for (const l of hitNow) this.store?.saveNote(ev.mint, { ag: "A0", family: S.HIT.find((x) => x[1] === l && x[2] === 0)[0], t: ev.t, reason: "hit the line while the coin's transfer fee had not been read from the chain yet (not bought)", detail: { line_usd: l, mc: Math.round(oh.mc), since_mig_s: Math.round(ev.t - c.migT) } }); }
-        this._decide(c, ev.mint, oh, { hit: { migT: c.migT } }, { trigger: { t: ev.t, block_ts: ev.blockTs ?? null, sig: ev.sig ?? null, slot: ev.slot ?? null, kind: ev.kind ?? null, px_usd: px, sol_usd: su, base: st.base, quote_eff: st.quote, fee_buy: st.feeBuy, fee_sell: st.feeSell, supply: c.supply, age_s: c.createTs ? Math.round(ev.t - c.createTs) : null, since_mig_s: Math.round(ev.t - c.migT), coverage: "covered" } },
+        this._decide(c, ev.mint, oh, { hit: { migT: c.migT, back: () => this._backFrom(ev.mint) } }, { trigger: { t: ev.t, block_ts: ev.blockTs ?? null, sig: ev.sig ?? null, slot: ev.slot ?? null, kind: ev.kind ?? null, px_usd: px, sol_usd: su, base: st.base, quote_eff: st.quote, fee_buy: st.feeBuy, fee_sell: st.feeSell, supply: c.supply, age_s: c.createTs ? Math.round(ev.t - c.createTs) : null, since_mig_s: Math.round(ev.t - c.migT), coverage: "covered" } },
           { pop: c.info.population || "pumpswap-canonical", mode: "live", exec: "reconstructed-pool-state", valuation: "pool price × on-chain base supply (from the swap event)", age_basis: "migration (pool-creation event seen by the feed)", state_approx: st.approx ?? null });
       }
     }
@@ -366,8 +366,16 @@ export class Engine {
     if (s == null || t == null) { this.stats.safeSkipped++; return "SLEEP mode: HIT50-NOW buys NORMAL coins only — no sells / top-10 reading in time"; }
     if (s >= S.H50SPLIT.sells || t >= S.H50SPLIT.top10) { this.stats.safeSkipped++; return `SLEEP mode: HIT50-NOW buys NORMAL coins only — ${Math.round(s)} sells in the last hour, top 10 ${(t * 100).toFixed(1)}%`; }
     return null; }
+  /** BACK50 / BACK100 (spec BACK): the earliest NEW-book buy of this coin, if its position is SOLD — his hand sale of all of it, or the wallet's
+   *  rule (the mode row, or for an older buy the 20% half-at-2× row) closed. null: no such buy, or it is still held (then nothing is bought back). */
+  _backFrom(mint) { const seen = new Map(); for (const e of this.entries.values()) if (e.mint === mint) seen.set(e.id, e);
+    try { for (const e of this.store?.entriesOfMint?.(mint) || []) if (!seen.has(e.id)) seen.set(e.id, e); } catch {}
+    const nb = [...seen.values()].filter((e) => e.status === "filled" && e.fill && e.families.some((f) => S.NEW_BOOKS.includes(f))).sort((a, b) => a.fill.t - b.fill.t)[0]; if (!nb) return null;
+    const live = (v) => v && (v.status === "open" || v.status === "selling" || v.status === "scaling"), row = nb.versions.find((v) => v.policy === "mode") || nb.versions.find((v) => v.policy === "scale" && v.stop === S.MODE_STOP);
+    const hand = !!nb.manual?.closed, ruled = row && !live(row); if (!hand && !ruled) return null;
+    return { id: nb.id, family: nb.families.find((f) => S.NEW_BOOKS.includes(f)), t: +nb.fill.t.toFixed(1), how: hand ? "you sold it" : "the 20% stop sold it", mc: Math.round(nb.signalMc) }; }
   pause(list) { for (const f of list) this.inactive.add(f); this._base = null; } // PAUSED books (spec PAUSED, called by main.mjs after the run's books are set): no new buy; still in this.books, so still shown
-  setBooks(list) { this._base = null; const on = new Set(list); this.inactive = new Set(S.FAMILIES.filter((f) => !on.has(f))); this.books = [...on]; this.hitOn = S.HIT_BOOKS.some((f) => on.has(f)); }
+  setBooks(list) { this._base = null; const on = new Set(list); this.inactive = new Set(S.FAMILIES.filter((f) => !on.has(f))); this.books = [...on]; this.hitOn = S.HIT_BOOKS.some((f) => on.has(f)) || S.BACK_BOOKS.some((f) => on.has(f)); }
   /** HIT books (spec HIT): the feed saw this coin's pool being CREATED at t — the migration clock of the HIT books starts here.
    *  Only pools created while this process runs are followed (nothing is restored after a restart). With a HIT book active the
    *  coin's transfer-fee reading is asked for now instead of at its first decision: the same one reading, a few seconds earlier,
