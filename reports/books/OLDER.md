@@ -2824,3 +2824,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - No rugs. Readings by fifths (top 10, bundlers, snipers, dev holds, fees, trade fees, fresh wallets, holders…): no separation; runners in every fifth. Creator still holding: 15M +0.49 (13 buys), 20M −0.49 (20).
 - Hand sales: 15M 7 coins at 1.3–4.4× (peaks 1.8–12×), 20M 8 coins at 1.0–3.9× (peaks 1.4–44×).
 - Same picture as 5M/10M but weaker: the automatic rule catches almost nothing of their runners (they come in later and higher, and are shaken out); their value is the few coins they find FIRST (15M 7, 20M 13) and his hand sales.
+
+### Check 29 Nov 2026 06:14 UK (data ~06:0x)
+- Jupiter/GMGN limited 0. HIT50-NOW since the split: Artcoin 5,632 sells / top10 35% → DANGER −21%; CHANCE 1,530 / 25% → normal −22% (its NEW-10M buy banked half at 2×); JENSEN BdihB3 5,643 / 40% → DANGER open; Suki 6EMGdx 3,847 / 29% → risky open; MEMEROOKIE 8,927 / 6% → DANGER open. Tally since split: normal 3 (−9, +24, −22%), danger 1 closed (−21%).
+- FARM-90K −0.849 (20%), 143 closed, 38 won — TESLA ×2 and Claude AI −96% rugs.
+- Runners 286 (was 271): ICE DskNX5 missed ($17K at 5-min look → $104K, liq $39K); rest thin.
+- ALL-books export for the second opinion: exports/ALL_books_buys.csv (2,326 buys, 26 books, every reading, 24 exits, hand sales, peak while held). Whole-run wallet first buys (h20): −46.59 (halves −22.03 / −24.56).
