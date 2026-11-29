@@ -2735,3 +2735,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Sell count in the last hour, skip at ≥ X: 1,500 → 34 rugs out but 14 runners (incl. nelson, Artcoin, KarenBench, Fortnite2); 2,000 → 32 / 11; 2,500 → 31 / 7 (NVIDIA ×2, FOMO, MoonBoy, PEPE, 4nQLJ8, SNOWSHAR); 3,206 → 27 / 6; 5,000 → 10 / 2.
 - Keep every buy but SIZE by risk (20% trail, history): 0.25 SOL when sells ≥ 2,500 else 0.5 → −11.83; 0.1 SOL → −6.04 (all 0.5: −21.49). Every runner still bought.
 - Proposed (his word): a risk badge (busy-coin warning) on Held now and the coin rows; the paper wallet at a smaller stake on high-sell coins.
+
+### Check 29 Nov 2026 02:54 UK (data 02:48)
+- Build 72dae75 (memory cap 2,048 MB, self-fix 02:36 on his ask) up 10 min, memory 803 MB. Server 3.9 GB, ~2.7 GB available (job mem2). New warning lines: 1,700 warn / 1,900 act. Jupiter/GMGN limited 0.
+- New buys 2405–2416 (12): ZEN 9MKiwp NEW-5M +102%, CONFIRM-15/20/30 +75/+77/+52%; U2F 3 books −21 to −37%; EI NEW-10M −12%; FARM-90K FAUCET HmSWa1, GTAVI open. No new HIT50-NOW buy.
+- FARM-90K −2.021 → −1.338 (20%), 133 buys, 33 won.
+- Runners reached 207 (was 201). Missed with liquidity: JINGWA 4RVCXr ($86.8K at 5-min look, liq $91K), CATE 3W25ZJ ($7.8K → $101K, liq $24K), Artcoin GqimZk ($10K → $101.5K, liq $25K); thin: BRAIN, WOFL, ANNA.
