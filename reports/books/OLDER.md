@@ -2749,3 +2749,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - New buys 2417–2435 (19): CHRISTMAS 5 books −11 to −38%; BALLS 3 books −11 to −31%; IRFAQO 5 books; aiHC7W RUG450+950 −70%; COMM FARM-90K open.
 - FARM-90K −1.338 → −0.840 (20%), 134 buys, 35 won.
 - Runners 213 (was 207): GTAVI CLsWpu bought by FARM-90K at $34K; missed with liquidity: JIMMY GgPYkL ($10K → $102K, liq $26K), JINGWA 9Ab5yo (first seen $111.6K, liq $94K); thin: crypto, AI 99uAEv, ETUC.
+
+### HIT50-NOW — ChatGPT on risk sizing (29 Nov 2026 03:34 UK)
+- Reproduced: busy = h1_sells ≥ 2,500 (72 buys); T20 all 0.5 −21.487; busy 0.25 −11.833 (−6.419/−5.414); busy 0.1 −6.041 (−2.845/−3.195). Shrinks 31/36 rugs and 7/28 non-rug 3× runners; the six named (nelson 2,407, Artcoin 2,184, Fortnite2 1,813, aurbit 176, KarenBench 1,672, Solve 263) stay at 0.5.
+- Its improvement: reduce if h1_sells ≥ 2,500 OR top10 ≥ 0.35 → 93 reduced, 33 rugs, 10 runners shrunk, the six untouched; −4.811 (−2.558/−2.253). Record both flags before choosing.
+- Forward five (owner-reported): all 0.5 −0.295; Anthropic at 0.1 +0.097 (mostly one avoided rug).
+- Caveats accepted: linear scaling of 0.5-SOL returns; a reading counts for sizing only if its ANSWER arrived before the buy (we logged the request time only); a late badge is an alert, not sizing evidence; hand sales and rule sales stay separate ledgers (the wallet already counts the hand sale in place of the rule's on the same buy, never both).
+- Proposed (his word): badge on Held now (either flag); a sized-wallet line in the Total box at 0.1 SOL on flagged coins, labelled an estimate; record the stats answer time vs fill time per buy.
