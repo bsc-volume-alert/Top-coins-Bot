@@ -2741,3 +2741,11 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - New buys 2405–2416 (12): ZEN 9MKiwp NEW-5M +102%, CONFIRM-15/20/30 +75/+77/+52%; U2F 3 books −21 to −37%; EI NEW-10M −12%; FARM-90K FAUCET HmSWa1, GTAVI open. No new HIT50-NOW buy.
 - FARM-90K −2.021 → −1.338 (20%), 133 buys, 33 won.
 - Runners reached 207 (was 201). Missed with liquidity: JINGWA 4RVCXr ($86.8K at 5-min look, liq $91K), CATE 3W25ZJ ($7.8K → $101K, liq $24K), Artcoin GqimZk ($10K → $101.5K, liq $25K); thin: BRAIN, WOFL, ANNA.
+
+### Check 29 Nov 2026 03:25 UK (data 03:08)
+- Build 72dae75 up 30 min, memory 810 MB (cap 2,048) — steady. Jupiter/GMGN limited 0. Since then pushed 1b8a3e8 (Held now shows every held coin) and b29d5a8 (names the other books).
+- Solve (HIT50-NOW 2248, his 03:17 point): fell ~60% first, then 3.68×; 23 of 24 rules sold it at −7% to −64%; only b70 still holds (b70 on all HIT50-NOW −102.83 SOL, 2 won). 263 sells/h → kept at full stake under the sizing proposal; ChatGPT's A would skip it (fresh 1.3%).
+- New HIT50-NOW buys (forward record): ZEN 1,666 sells/h −13%; IRFAQO 101 sells +44%; Fast 430 sells +14% — all low-sell, all kept by the proposal.
+- New buys 2417–2435 (19): CHRISTMAS 5 books −11 to −38%; BALLS 3 books −11 to −31%; IRFAQO 5 books; aiHC7W RUG450+950 −70%; COMM FARM-90K open.
+- FARM-90K −1.338 → −0.840 (20%), 134 buys, 35 won.
+- Runners 213 (was 207): GTAVI CLsWpu bought by FARM-90K at $34K; missed with liquidity: JIMMY GgPYkL ($10K → $102K, liq $26K), JINGWA 9Ab5yo (first seen $111.6K, liq $94K); thin: crypto, AI 99uAEv, ETUC.
