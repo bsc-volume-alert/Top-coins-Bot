@@ -2908,3 +2908,7 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - SAFE skipped a 2nd coin: WOLF21 (3SwVWz, a different coin from his NEW-5M WOLF21) HIT50-NOW 11:41 — 266 sells but top10 61% (RISKY) → cancelled. A cancelled buy is not followed afterwards, so what skipped coins did later is not recorded (gap: post-skip tracking).
 - XRPCOMMA DANGER (bought 10:43, before SAFE) closed −97.5% (peak 1.28×). Danger since 03:44: 10 bought, 7 of them −96% to −98%.
 - Pending his go: b30c981 (list keeps scroll place) + b79c58c (windows count by SALE time, sold/bought columns).
+
+### 29 Nov 12:39 UK — check (data 12:31)
+- Fine: 8c8efea up 70 min, 879 MB. Owner switched SAFE 11:16 → DEGEN 12:30 UK (he's back). Jupiter errors 149 since restart, limited 0; GMGN limited 0. No paused-book buy; no SAFE-off book bought while SAFE.
+- SAFE skips (4 in 74 min): SpaceX DANGER (4,884, 41%), WOLF21 3SwVWz RISKY (266, 61%), JENSEN 9bJ9tt DANGER (4,527, 37%) 12:22, NVIDIA RISKY (2,495, 51%) 12:28. Bought: NEMU NORMAL (1,004, 13%) −18%.
