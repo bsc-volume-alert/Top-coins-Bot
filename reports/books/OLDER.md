@@ -2693,3 +2693,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Every book loses on its own rules except FAST-3M/5M (tiny). The rules cannot rank the books; the hand sales per book (database only) are the deciding figure.
 - Never first (no wallet position): HIT50-5M, HIT50-10M, HIT100-5M, HIT100-10M, CONFIRM-15/20/30, WAIT5-UP, VOL300K, VOL500K, RUG950.
 - Proposed to him (discussion): cut-clear 7 (HIT50-5M, HIT50-10M, HIT100-5M, HIT100-10M, VOL300K, VOL500K, RUG950); likely 2 (HIT100-NOW, RUG450); watch VOL100K, FARM-90K; decide HIT50-NOW on its hand-sale figure.
+
+### Check 29 Nov 2026 02:02 UK (data 01:49)
+- Build 4625d82 up 5 min, memory 764 MB. Since then 86aab2e pushed 02:01 (publisher runs read-only jobs from reports/books/jobs/next.txt; his go 01:59) — first job h50x1 (HIT50-NOW sell-rule replay) posted. Jupiter/GMGN limited 0. Snowball kept 6.
+- New buys 2350–2379: capytrade 8 books (NEW-5M −14% … NEW-15M −46%); 4ap6xN 6 books (−27% to 0%); TRENCHOPOLY 3; FNB2 4 open; FARM-90K WLFI EQpQ4f −100%, WLFI 9bLCLP −100%, Mercedes −97% (rugs); VOL100K sM97Mj −74%.
+- FARM-90K −1.256 → −1.850 (20% stop), 129 buys, 30 won — three more rugs.
+- Runners reached 186 (was 174). Missed with liquidity: fortnite2 EtyGLo ($67.6K at 5-min look, liq $75.7K), STEADY EJ8YrF ($7K → $101K, liq $20K), Datacat FGqbx6 ($7.6K → $100K, liq $20K); thin: FILEDUMP, FAUCET 8xCyH2.
