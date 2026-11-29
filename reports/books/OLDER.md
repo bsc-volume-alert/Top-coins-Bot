@@ -3038,3 +3038,7 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - BACK50 Spud VH9KiY: NEW-5M bought 21:42 ($19K), sold −3%; bought back at $50K 21:45 (with HIT50-NOW) → +27%. BACK tally: freg +11, Kimchi +45, SOLBRO −9 / +31, Spud +27 (4 of 5 won, no rug).
 - HIT50-NOW NORMAL: Spud 59XKr4 −0% (then 2.83×), lean −6% (then 2.82×), INUCRYPTED −0% — early stops again. Spud 59XKr4 NEW-5M +70% (bought at $65K after the HIT buy), its later NEW buys −18 to −31%.
 - NEW: CwWb5i NEW-15M +13%, Spud 4ZBLM3 NEW-5M +12%; others −3 to −37%.
+
+### 29 Nov 22:40 UK — HIT rug screen: runner vs rug ranges (HIT50-NOW + HIT100-NOW, 329 buys to 06:06, 41 runners ≥3×, 38 rugs; exports/HIT_rugscreen_2911.txt)
+- Middle half, runners vs rugs: sells 1h 331–2,530 vs 3,360–5,100 (CLEAREST) · top10 19–33% vs 32–45% · phishing 1–9.5% vs 9–12% · fresh wallets 1.3–17% vs 0.5–2% · holders 200–2,000 vs 1,100–2,550 · bundler wallets 39–169 vs 25–34 · bot wallets 3–63% vs 7–17%. Overlapping (no use): bundlers %, snipers %, insiders, dev holding, total/trade fees.
+- Screens (runners kept /41, rugs kept /38, SOL, halves): everything 41/38 −24.66 · sells<2,500 30/5 −3.39 (−1.60/−1.79) · NORMAL 25/3 −1.83 · sells<2,500 & NOT(top10≥35% & phishing≥9%) 28/4 −2.31 · sells<2,500 & NOT(fresh<2% & phishing≥9%) 28/4 −2.34 · ≤1 of 7 red flags 19/3 −1.72. No screen is profitable on the bot's rules; every one removes 87–92% of rugs; the best keep 68–73% of runners.
