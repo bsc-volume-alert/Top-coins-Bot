@@ -2943,3 +2943,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Inside NORMAL, positive in both halves: snipers <0.44% (+0.31/+1.17), ≥2.4 min on the curve (+0.01/+0.30), coin age ≥8.2 min, vol5m/vol1h <0.66.
 - Strategy candidates (h20; halves; runners/rugs; w/o best 3): NORMAL −0.02/−1.33 (21/3; −3.70) · A NORMAL & snipers<0.44% +0.38/+1.12 (13/1; −0.54) · B NORMAL & curve≥2.4 −0.35/+0.76 (15/0) · C A&B −0.11/+1.44 (12/0) · D bundler wallets≥58 & dev<3.1% −0.39/+0.71 (14/1). Exit picked on the first half = h20 for A and C (h30 for B).
 - FORWARD (closed HIT50-NOW buys after 06:06, entries.json): everything 26 buys −4.74, 7 rugs · NORMAL 10 −0.64, 0 rugs · A 7 −0.46, 1 won (cyber −23, 凌龙 +4, TVMARE −16, NEMU −18, CIRG −7, opengoat −10). NORMAL keeps cutting rugs forward; A not proven.
+
+### 29 Nov 13:42 UK — check (data 13:41)
+- Fine: 2b26a8e started 13:01, 730 MB after 40 min (the 12:56 jump to 1,228 was the old run). Written off 3 (#2013, #2077, #2368 — the stuck sales). Mode: SAFE 13:24 → DEGEN 13:25. GMGN limited 2; Jupiter errors steady. No paused-book buy.
+- HIT50-NOW, all NORMAL, all small losses: FL6DBB −21%, CIRG −7%, opengoat −10% (peak 1.87×), Opengoat (other coin) −17%, P=NP −11%; YouTube RISKY (top10 72%) open. JOE (no reading at the buy) peaked 3.72× but the 20% stop sold it at −9% — the early-stop problem again.
+- opengoat also bought by NEW-10M −34%, HIT50-5M −1%, CONFIRM-15 −42%, NEW-15M −11%, WAIT5-UP −2%, NEW-20M −5%.
