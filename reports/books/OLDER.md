@@ -2835,3 +2835,7 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Wallet (first buys): total −46.59 (1,052 buys) · 12 h −9.49 (182) · 6 h −4.84 (70).
 - Worst over 12 h: HIT50-NOW −5.52, HIT50-5M −3.27, VOL100K −2.24, CONFIRM-20 −2.21, CONFIRM-15 −2.15, NEW-10M −1.89, FARM-90K −1.80, NEW-5M −1.58. Only FAST-5M (+0.70) and FAST-1M (+0.03) positive (3–6 buys).
 - Hand sales (estimate from hand_mult_avg, PumpSwap costs, one per coin): total 74 coins +51.8 vs rule +16.2 on the same coins → with owner ≈ −11.0 whole run; 12 h 39 coins +16.2 vs +6.5 → ≈ +0.3; 6 h 20 coins +7.6 vs +5.3 → ≈ −2.5.
+
+### 29 Nov 06:42 UK — last 6 h by book (tool win_books.mjs = page's own code; wallet, half at 2× + 20%, 0.5 SOL; job w6a)
+- Wallet 69 buys −2.175. Worst first: FARM-90K −2.82 (20 buys; 10 rule-sold −4.31, mostly ~−0.48 each = near-total losses on brand-name coins: WLFI ×2, Mercedes, Claude AI, Suki, TESLA ×2, JENSEN ×2; owner's 10 sales +1.49 where the rule would have made +3.73) · VOL100K −1.87 (5 of 5 lost, three ~−0.50 at 03:12–03:33) · HIT50-NOW −0.50 (rule-sold 5 −1.62: Anthropic ×2, Samsung; owner's 4 sales +1.12 vs rule −0.57) · RUG450 −0.34.
+- Positive only with the owner's sales: NEW-10M +2.33 (sales +2.77) and NEW-5M +0.87 (sales +2.22; its 18 rule sales −1.35).
