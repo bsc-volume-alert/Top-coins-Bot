@@ -2627,3 +2627,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - 16 new buys (2291–2306): SIS VOL100K +55%, PBJ HIT50-NOW +44%; FARM-90K Samsung -93%, EjokGi -96%.
 - New runners: Fortnite2 Ht6NzH (pool 23:39; bought by 8 new-coin books, HIT50-NOW), Diarrhea (pool; HIT50-NOW), and non-pump: KarenBench DLL7yj (price, liquidity $20K), Datacat 6nN7QU (price, $20K), Fortnite2 JDpLSH (look, $10K) — all missed; CEO GJTFcF and KarenBench 8ZLhHT (met-dbc, $2K — thin). Runners 159 (pool 141, price 11, look 7).
 - FARM-90K -0.872 (from -0.454). Bans: Snowball 6.
+
+### Check 29 Nov 2026 00:34 UK (data 00:24)
+- Build 2e0bb0f up 40 min, memory 757 MB (817 at 15 min — not rising further). Jupiter limited 0, GMGN limited 0. Bans: Snowball kept 6, no new hit.
+- Pushed cbb8494 00:31 (his ask 00:19): Held now built from every open buy ignoring top filters, ranked by best buy, all coins shown. Not yet live in this data.
+- New buys 2307–2313: DEGENERATES NEW-20M −28%; AI 92eqqN HIT50-NOW/HIT50-5M/HIT100-NOW/VOL100K (−14/−20/−16/+2%); titter HIT50-NOW −18%; BABYPEPE NEW-10M −19%.
+- Runners reached 164 (pool 142, price 13, look 9), was 159. New: Fortnite2 JDpLSH (missed, liq $10K), MoonBoy DxyomB (missed, Jupiter price, liq $80K, cap $66K at 5 min), Optimus 9wA4YA (missed, liq $81K, cap $62K at 5 min), AI 92eqqN (HIT50-NOW at $51K, max 2.31x), Fortnite2 Ak2M64 met-dbc (11 holders, liq $3.7K) and Fapcoin 5xLppX (1 holder, liq $1.6K) — thin, not tradeable.
+- FARM-90K: 123 closed of 123, 30 won, 20% stop −1.064 (was −0.872 at 00:11) — still falling. Watcher: 367 followed, 427 requests/h, 0 skipped.
