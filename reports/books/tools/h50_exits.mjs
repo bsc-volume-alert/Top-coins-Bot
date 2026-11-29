@@ -3,7 +3,8 @@
 // sell rules. Opens the database read-only; changes nothing. Prints one small table.
 // usage: node h50_exits.mjs <database> [book=HIT50-NOW]
 // Method: price path = minute bars (high / low / close) from the buy minute for 6 hours, as a multiple of the buy minute's close.
-// Inside one minute a stop is assumed to hit BEFORE a target (the cautious order). Costs: the PumpSwap model of LESSONS.md
+// Inside one minute a stop is assumed to hit BEFORE a target (the cautious order); a minute that closes below the stop sells at its close
+// (fix 29 Nov 02:06 UK: the first run sold rugs at the stop price — the check line showed −0.24 against the bot's −21.57). Costs: the PumpSwap model of LESSONS.md
 // (x/1.02 × 0.967 − 1 − 0.006 − 0.02; a sale at 0.62× or less −0.05 more). 0.5 SOL a buy.
 // Check line: the same replay of the book's own 20% trailing stop beside the bot's recorded result — if they differ a lot, trust neither.
 import Database from "better-sqlite3";
@@ -23,7 +24,7 @@ function run(path, { sl = null, tp = [], trail = null, act = 1, tmax = H6 }) { l
   for (let i = 1; i < path.length && i <= tmax; i++) { /* minute 0 holds prices from before the buy */ const [h, l, c] = path[i];
     // stops first (cautious)
     const stopAt = Math.max(sl ?? 0, armed && trail ? peak * (1 - trail) : 0);
-    if (stopAt > 0 && l <= stopAt) { res += left * net(h < stopAt ? c : stopAt); return res; /* a minute wholly below the stop: sold at its close */ }
+    if (stopAt > 0 && l <= stopAt) { res += left * net(Math.min(stopAt, c)); return res; /* a minute that CLOSED below the stop is a fall through it (a rug inside the minute): sold at its close, never at the stop */ }
     for (let k = 0; k < tp.length; k++) if (!done[k] && h >= tp[k][1]) { done[k] = true; const s = Math.min(tp[k][0], left); res += s * net(tp[k][1]); left -= s; if (left <= 1e-9) return res; }
     if (h > peak) peak = h; if (!armed && peak >= act) armed = true; }
   return res + left * net(path[Math.min(path.length - 1, tmax)][2]); }

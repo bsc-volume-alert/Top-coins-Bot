@@ -1,1 +1,1 @@
-h50d1 h50_diag.mjs DB HIT50-NOW
+h50x2 h50_exits.mjs DB HIT50-NOW
