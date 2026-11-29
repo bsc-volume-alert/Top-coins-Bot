@@ -62,6 +62,15 @@ export const VOLG = { t: 1795811460, since: "27 Nov, 20:31", books: ["VOL100K", 
 // still sold by their rules). Undo = take a book out of the list. Last 6 h (wallet, 06:42): FARM-90K −2.82, VOL100K −1.87, RUG450 −0.34; whole run
 // VOL100K −14.50 and RUG450 −8.13 (both halves negative), FARM-90K −1.13 (+1.93 in the second half — a book for when he trades).
 export const PAUSED = { t: 1795934824, since: "29 Nov, 06:47", books: ["FARM-90K", "VOL100K", "RUG450"] };
+// SAFE / DEGEN — the owner's switch at the top of the page (29 Nov 2026 07:27 UK: "the website to press safe and it's safe mode… safe mode and
+// degen mode… make it a bit fun right at the top"). Only NEW BUYS change; selling, stakes (0.5 SOL), records and every card stay as they are.
+//   DEGEN = the run as before (every running book buys).
+//   SAFE  = for when he is asleep / away: HIT50-NOW buys only NORMAL coins (GMGN's last-hour sells below 2,500 AND top 10 below 35%, both
+//           known in time — the same class as the later reading on 261 of 262 buys), and the later / follow-up books make no new buy
+//           (they mostly buy coins another book turned down or already bought, which is how DANGER coins came back in). History
+//           (wallet, half at 2× + 20%): NEW + HIT50-NOW NORMAL ≈ −8.5 SOL over the run at 0.5 vs ≈ −29 for every running book — smaller, not break-even.
+// The chosen mode and every switch (with the time) are kept in <OLDER_OUT>/mode.json, so a restart keeps it.
+export const MODES = { modes: ["safe", "degen"], start: "degen", safe_off: ["HIT50-5M", "HIT50-10M", "HIT100-NOW", "HIT100-5M", "HIT100-10M", "CONFIRM-15", "CONFIRM-20", "CONFIRM-30", "WAIT5-UP", "FAST-1M", "FAST-3M", "FAST-5M", "VOL300K", "VOL500K", "RUG950"] };
 export const H50SPLIT = { t: 1795923840, since: "29 Nov, 03:44", book: "HIT50-NOW", sells: 2500, danger_sells: 5000, top10: 0.35,
   exits: { t20: ["trail", 0.20], h30: ["scale", 0.30] }, cards: { "HIT50-NORMAL": "normal", "HIT50-RISKY": "risky", "HIT50-DANGER": "danger" } };
 export const FASTX = { fit_t: 1795858800, fit: "28 Nov, 09:40", books: ["FAST-1M", "FAST-3M", "FAST-5M"],

@@ -185,6 +185,7 @@ export class Engine {
       if (needs.length === e.families.length) { g.verdict = timely ? "fail" : "no reading"; if (!timely) G.no_reading++; return g.rule; }
       e.families = e.families.filter((f) => !needs.includes(f)); e.flags.push(g.rule); }
     if (timely) this._judgeAll(e, false); else { g.verdict = "no reading"; G.no_reading++; if (g.reading) this._judgeAll(e, true); } // a reading that is already here but arrived after the buy time is a late label at once
+    const sv = this._safeH50(e, timely); if (sv) { if (e.families.length === 1) return sv; e.families = e.families.filter((f) => f !== S.H50SPLIT.book); e.flags.push(sv); } // SAFE mode (spec MODES)
     return null; }
   /** label mode: a reading (or an error) has just arrived for this entry */
   _labelArrived(e, mint, supply) { const g = e.gate, G = this._G();
@@ -354,8 +355,17 @@ export class Engine {
   manualSell(id, frac, t = Date.now() / 1000) { const e = this.entries.get(id); if (!e) return { ok: false, why: "this buy is no longer held (it is finished, or its number is unknown)" };
     const r = requestManual(e, frac, t); const M = (this.stats.manual ||= { asked: 0, refused: 0 }); if (r.ok) { M.asked++; this.store?.saveEntry(e); } else M.refused++; return r; }
   /** older-11: choose the books that may make new buys in this run (a list from S.booksOf). Open positions of other books are untouched. */
-  pause(list) { for (const f of list) this.inactive.add(f); } // PAUSED books (spec PAUSED, called by main.mjs after the run's books are set): no new buy; still in this.books, so still shown
-  setBooks(list) { const on = new Set(list); this.inactive = new Set(S.FAMILIES.filter((f) => !on.has(f))); this.books = [...on]; this.hitOn = S.HIT_BOOKS.some((f) => on.has(f)); }
+  // SAFE / DEGEN (spec MODES): SAFE adds the later / follow-up books to the books that make no new buy, on top of the run's own list and
+  // the paused books (kept in _base); DEGEN goes back to exactly that list. HIT50-NOW's NORMAL-only rule is applied at the buy (_safeH50).
+  setMode(m, t = Date.now() / 1000) { if (!S.MODES.modes.includes(m)) return { ok: false, why: "unknown mode" }; if (!this._base) this._base = new Set(this.inactive);
+    this.inactive = new Set(this._base); if (m === "safe") for (const f of S.MODES.safe_off) this.inactive.add(f); const was = this.mode || null; this.mode = m; this.modeT = was === m ? (this.modeT ?? t) : t; return { ok: true, mode: m, was, t: this.modeT }; }
+  _safeH50(e, timely) { const B = S.H50SPLIT.book; if (this.mode !== "safe" || !e.families.includes(B)) return null; const r = timely ? e.gate?.reading : null, s = r?.sells_1h ?? null, t = r?.top10 ?? null;
+    this.stats.safeSkipped = this.stats.safeSkipped || 0;
+    if (s == null || t == null) { this.stats.safeSkipped++; return "SAFE mode: HIT50-NOW buys NORMAL coins only — no sells / top-10 reading in time"; }
+    if (s >= S.H50SPLIT.sells || t >= S.H50SPLIT.top10) { this.stats.safeSkipped++; return `SAFE mode: HIT50-NOW buys NORMAL coins only — ${Math.round(s)} sells in the last hour, top 10 ${(t * 100).toFixed(1)}%`; }
+    return null; }
+  pause(list) { for (const f of list) this.inactive.add(f); this._base = null; } // PAUSED books (spec PAUSED, called by main.mjs after the run's books are set): no new buy; still in this.books, so still shown
+  setBooks(list) { this._base = null; const on = new Set(list); this.inactive = new Set(S.FAMILIES.filter((f) => !on.has(f))); this.books = [...on]; this.hitOn = S.HIT_BOOKS.some((f) => on.has(f)); }
   /** HIT books (spec HIT): the feed saw this coin's pool being CREATED at t — the migration clock of the HIT books starts here.
    *  Only pools created while this process runs are followed (nothing is restored after a restart). With a HIT book active the
    *  coin's transfer-fee reading is asked for now instead of at its first decision: the same one reading, a few seconds earlier,
