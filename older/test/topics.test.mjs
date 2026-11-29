@@ -123,5 +123,5 @@ test("HIT50-NOW split by risk (owner 29 Nov 2026 03:40 UK): normal / risky / dan
   assert.equal(h50Class(r(2500, 0.2)), "risky"); assert.equal(h50Class(r(100, 0.35)), "risky"); assert.equal(h50Class(r(null, 0.2)), "risky"); assert.equal(h50Class(r(100, null)), "risky"); assert.equal(h50Class(r(100, 0.2, "5m")), "risky", "a 5-minute count is not the last hour");
   assert.equal(h50Class(r(5000, 0.1)), "danger"); assert.equal(h50Class(r(2600, 0.4)), "danger"); assert.equal(h50Class({}), "risky");
   assert.deepEqual(Object.values(H.cards).sort(), ["danger", "normal", "risky"]); assert.ok(H.t > 1795900000 && H.since.includes("29 Nov"));
-  for (const x of ["H5G=(j.group&&j.group.h50)||null;", "SINCE THE SPLIT", "t.rk==='danger'?'DANGER'"]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
+  for (const x of ["H5G=(j.group&&j.group.h50)||null;", "SINCE THE SPLIT", "t.rk==='danger'?'DANGER'", "if(t.rk&&H5G&&bk==='HIT50-NOW')bk='HIT50-'+t.rk.toUpperCase();"]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
 });
