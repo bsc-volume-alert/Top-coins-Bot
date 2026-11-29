@@ -2866,3 +2866,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: commit 614ada7 (pause) started 06:53, 757 MB; log "[books] PAUSED since 29 Nov, 06:47 UK: FARM-90K, VOL100K, RUG450"; no buy from them since. Jupiter errors 39, limited 0; GMGN limited 0.
 - New buys 2548–2551, all NEW books: GIF6900 −46%, lolcoin −19% / −44%, iMoney −21%. No new HIT50-NOW buy.
 - Pending his go: HIT50 Danger skip (GMGN sells_1h at the buy, NOW/5M/10M). Then (when back): SAFE / MIDDLE / FULL buttons as set out 07:22.
+
+### 29 Nov 07:55 UK — check (data 07:46)
+- Fine: commit 270e36a (SAFE / DEGEN switch) started 07:36, 746 MB. Mode still DEGEN (no switch logged — he said at 07:38 he can't see the bar; asked him to reload). Jupiter errors 29, limited 0; GMGN limited 0. No FARM-90K / VOL100K / RUG450 buy since the pause.
+- HIT50-NOW: Catyo DANGER (3,054 sells, top10 67%) −7%; Samsung DANGER (2,756, 43%) −96%, and HIT50-5M bought Samsung too −97%. SAFE would have skipped both (and HIT50-5M). Tally since 03:44: DANGER now 5 (Artcoin −21, JENSEN −97/+2, MEMEROOKIE −98, Catyo −7, Samsung −96).
+- Others: CHUD HIT100-NOW −23% (HIT100-5M/10M open), FOW NEW-5M +9%, FOW (another) NEW-10M −21%.
