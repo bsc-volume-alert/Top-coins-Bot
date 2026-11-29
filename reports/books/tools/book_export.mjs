@@ -2,7 +2,7 @@
 // holders, liquidity) and the owner's hand sales on each buy (when, how much, at what multiple). Prints CSV. Changes nothing.
 // usage: node book_export.mjs <database> <BOOK>
 import Database from "better-sqlite3";
-const db = new Database(process.argv[2], { readonly: true, fileMustExist: true }), BOOKS = new Set(process.argv[3].split(",")); // one book or several, comma-separated
+const db = new Database(process.argv[2], { readonly: true, fileMustExist: true }), BOOKS = new Set(process.argv[3].split(".")); // one book or several, joined by dots (the job channel allows only letters, digits, . _ -)
 const G = ["top10", "bundlers", "insiders", "snipers", "fees_sol", "trade_fee_sol", "holders", "dev_hold", "creator_hold", "sniper_wallets", "insider_wallets", "bundler_wallets", "phishing", "bot_degen", "fresh_wallets", "liq_usd", "vol_1m", "vol_5m", "vol_1h", "buys_1h", "sells_1h", "swaps_5m", "swaps_1h", "created", "pool_opened"];
 const r4 = (x) => (x == null || !isFinite(x) ? "" : Math.abs(x) >= 1000 ? Math.round(x) : +(+x).toPrecision(4));
 console.log(["book", "id", "t", "mint", "sym", "mc", "max", "t20", "h20", "peak_held_t20", "hold_s_t20", "delay", "liq_buy", "twitter", "creator_status", "launchpad", ...G.map((g) => "g_" + g), "mk_vol", "mk_buys", "mk_sells", "mk_traders", "mk_netbuyers", "mk_org", "mk_holders", "mk_liq", "hand_sales", "hand_first_min", "hand_mult_avg", "hand_closed", "hand_net_sol"].join(","));
