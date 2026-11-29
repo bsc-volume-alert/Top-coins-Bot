@@ -295,8 +295,8 @@ test("one quote per position per look: the half is asked for only while a half-s
 // ───────── owner 26 Nov 2026 06:01–06:07 UK: "can we have a time scale on this… the highest we could have got within the last hour or
 // 2 hours… to know if we sold too early" · "we don't need 24 hours… 2 hours is fine" ─────────
 import { afterSale, trackHigh, lastSaleT } from "../src/book.mjs";
-test("after the sale: the buy is looked at once a minute for two hours after its last sale, and the page gets the highest in the 15 minutes, the hour and the two hours after EACH row's own sale", async () => {
-  assert.equal(S.NEW_RUNNER_S, 60); assert.equal(S.NEW_CONFIRM_MAX, 0, "no confirming quote: a rough price is enough (owner 06:20 UK)"); assert.equal(S.NEW_FOLLOW_S, 7200); assert.equal(S.NEW_TRACK_S, 30); assert.deepEqual(S.AFTER_WINDOWS, [["m15", 900], ["h1", 3600], ["h2", 7200]]);
+test("after the sale: the buy is looked at once a minute for SIX hours after its last sale (owner 29 Nov 2026 16:15 UK), and the page gets the highest in the 15 minutes, 1, 2, 4 and 6 hours after EACH row's own sale", async () => {
+  assert.equal(S.NEW_RUNNER_S, 60); assert.equal(S.NEW_CONFIRM_MAX, 0, "no confirming quote: a rough price is enough (owner 06:20 UK)"); assert.equal(S.NEW_FOLLOW_S, 21600); assert.equal(S.NEW_TRACK_S, 30); assert.deepEqual(S.AFTER_WINDOWS, [["m15", 900], ["h1", 3600], ["h2", 7200], ["h4", 14400], ["h6", 21600]]);
   const w = world(); w.nc.confirmMax = 2; /* the confirming quote is switched off in the spec; this test runs it switched on, the last lines check it off */ w.add(A, T0, {}); w.t = T0 + 20; await w.pass(); w.t = T0 + 301; await w.pass(); await w.price(1.2);
   const [e] = w.entries("NEW-5M"), row = (stop) => e.versions.find((v) => v.stop === stop && v.policy === "trail"); assert.equal(e.track, undefined, "nothing is tracked before the first sale");
   w.setMc(A, 14_500); await w.price(10); await w.price(1); assert.equal(row(0.25).status, "closed"); assert.equal(row(0.3).status, "open"); const sale25 = row(0.25).exit.t; assert.equal(lastSaleT(e), sale25); // −27.5%: the 20% and 25% rows are out, the others still hold
@@ -315,20 +315,20 @@ test("after the sale: the buy is looked at once a minute for two hours after its
   // the page's row carries it
   const pr = booksApi([e], { stop: 0.6, run: { books: w.eng.books }, now: w.t }).books["NEW-5M"][0]; assert.deepEqual(pr.after, a); assert.equal(pr.follow, "on"); assert.equal(pr.hi_q, e.runner.maxQ);
   assert.deepEqual(saleRows(e, w.t).rows.find((r) => r.k === "t60").after, a); assert.equal(saleRows(e).track_n, e.track.length);
-  // two hours after the last sale, worth less than it cost: finished — no more looks, out of memory, off the quote list
+  // six hours after the last sale: finished — no more looks, out of memory, off the quote list
   w.t = last + S.NEW_FOLLOW_S - 20; await w.nc.runnerPass(); assert.ok(w.eng.entries.has(e.id)); const s1 = w.reqs.search;
-  w.t = last + S.NEW_FOLLOW_S + 5; assert.equal(await w.nc.runnerPass(), 0); assert.equal(w.reqs.search - s1, 0, "nothing is asked for a finished buy"); assert.equal(e.runner.long, false); assert.equal(e.runner.horizonDone, true); assert.match(e.runner.followed.why, /two hours after the last sale/);
+  w.t = last + S.NEW_FOLLOW_S + 5; assert.equal(await w.nc.runnerPass(), 0); assert.equal(w.reqs.search - s1, 0, "nothing is asked for a finished buy"); assert.equal(e.runner.long, false); assert.equal(e.runner.horizonDone, true); assert.match(e.runner.followed.why, /six hours after the last sale/);
   assert.equal(w.eng.entries.has(e.id), false); assert.equal(w.quoter.watch.has(A), false); assert.equal(w.nc.runner.finished, 1);
-  assert.equal(afterSale(e, row(0.6), w.t).h2.full, true, "the two-hour window was watched to its end");
+  assert.equal(afterSale(e, row(0.6), w.t).h2.full, true, "the two-hour window was watched to its end"); assert.equal(afterSale(e, row(0.6), w.t).h6.full, true, "and the six-hour one");
   { const w2 = world(); assert.equal(w2.nc.confirmMax, 0); w2.add(B, T0, {}); w2.t = T0 + 20; await w2.pass(); w2.t = T0 + 301; await w2.pass(); await w2.price(1.2); const [e2] = w2.entries("NEW-5M"); w2.setMc(B, 3000); await w2.price(10); await w2.price(1); await w2.price(1); const q0 = w2.reqs.quote; w2.t += 600; w2.setMc(B, 60_000); assert.equal(await w2.nc.runnerPass(), 1); assert.equal(w2.reqs.quote - q0, 0, "as deployed: a new high is NOT confirmed by a quote — one token-data request a look and nothing else"); assert.equal(e2.runner.maxQ, undefined); assert.equal(afterSale(e2, e2.versions[0], w2.t).m15.est, true); } assert.equal(booksApi([e], { stop: 0.6, run: { books: w.eng.books }, now: w.t }).books["NEW-5M"][0].follow, "done");
 });
 
-test("a coin still worth more than it cost two hours after the last sale — the runner — is looked at every 5 minutes up to six hours; then it is finished too", async () => {
+test("a runner after the sale is looked at once a minute up to six hours; then it is finished too", async () => {
   const w = world(); w.add(A, T0, {}); w.t = T0 + 20; await w.pass(); w.t = T0 + 301; await w.pass(); await w.price(1.2); const [e] = w.entries("NEW-5M");
   w.setMc(A, 3000); await w.price(10); await w.price(1); await w.price(1); assert.ok(e.versions.every((v) => v.status === "closed")); const last = lastSaleT(e);
-  w.setMc(A, 80_000); w.t = last + S.NEW_FOLLOW_S - 10; await w.nc.runnerPass(); assert.ok(e.runner.lastX > 3);
-  w.t = last + S.NEW_FOLLOW_S + 20; const s0 = w.reqs.search; assert.equal(await w.nc.runnerPass(), 0, "looked at half a minute ago: not again yet"); assert.equal(e.runner.long, true); assert.equal(w.reqs.search - s0, 0); assert.equal(e.runner.horizonDone, false);
-  w.t = last + S.NEW_FOLLOW_S + 150; assert.equal(await w.nc.runnerPass(), 0); w.t = last + S.NEW_FOLLOW_S + 300; w.setMc(A, 200_000); assert.equal(await w.nc.runnerPass(), 1, "five minutes after the last look"); assert.ok(e.runner.maxX > 9);
+  // since 29 Nov 2026 16:15 UK every sold buy is followed once a minute for the whole six hours (NEW_FOLLOW_S = NEW_FOLLOW_LONG_S): a runner is seen at full pace to the end
+  assert.equal(S.NEW_FOLLOW_S, S.NEW_FOLLOW_LONG_S);
+  w.setMc(A, 80_000); w.t = last + 4 * 3600; assert.equal(await w.nc.runnerPass(), 1); assert.ok(e.runner.lastX > 3); w.t = last + 4 * 3600 + 60; w.setMc(A, 200_000); assert.equal(await w.nc.runnerPass(), 1, "a minute later: looked at again"); assert.ok(e.runner.maxX > 9);
   w.t = last + S.NEW_FOLLOW_LONG_S + 5; assert.equal(await w.nc.runnerPass(), 0); assert.equal(e.runner.horizonDone, true); assert.match(e.runner.followed.why, /six hours/); assert.equal(w.eng.entries.has(e.id), false);
   // the track itself: the highest per half-minute, real over estimated never mixed up, never out of order
   const x = { fill: { t: 1000 }, runner: {} }; assert.equal(trackHigh(x, 1010, 1.2, true), true); assert.equal(trackHigh(x, 1020, 1.1, false), false, "lower in the same half-minute: kept as it was"); assert.equal(trackHigh(x, 1025, 1.4, false), true); assert.deepEqual(x.track, [[10, 1.4, 0]]);
@@ -405,7 +405,7 @@ test("the runners list: a measured coin that reaches $100K on the pool feed is w
   try { assert.equal((await fetch(`http://127.0.0.1:${port}/api/runners`)).status, 403); const j = await (await fetch(`http://127.0.0.1:${port}/api/runners?k=sekret`)).json(); assert.equal(j.on, true); assert.equal(j.reached, 2); assert.equal(j.list.length, 2); } finally { web.server.close(); st0.db.close(); }
 });
 
-test("after the sale on EVERY book (owner 26 Nov 2026 07:34 UK): a pool-priced buy is followed on the pool's own prices — exact, never an estimate — from its first sale to two hours after its latest one", async () => {
+test("after the sale on EVERY book (owner 26 Nov 2026 07:34 UK): a pool-priced buy is followed on the pool's own prices — exact, never an estimate — from its first sale to six hours after its latest one", async () => {
   const { newEntry, advance, observe } = await import("../src/book.mjs");
   const st = (q, t) => ({ base: 2e8, quote: q, feeBuy: 0.003, feeSell: 0.003, t }), yes = () => true;
   const e = newEntry({ mint: "PoolCoin", pool: "P", ag: "A1", t: 0, families: ["VOL300K"], features: {}, mc: 1e5, px: 1 }); advance(e, 1.5, st(100, 0), yes); assert.equal(e.status, "filled");
@@ -417,10 +417,10 @@ test("after the sale on EVERY book (owner 26 Nov 2026 07:34 UK): a pool-priced b
   let a = afterSale(e, T(0.25), sale + 1000); assert.ok(a.m15.x > 1.3 && a.m15.x < 1.45, "worth about 1.4x the buy six minutes after the sale"); assert.equal(a.m15.est, false); assert.ok(a.m15.s > 330 && a.m15.s < 360); assert.equal(a.m15.full, true, "fifteen minutes have passed"); assert.equal(a.h1.full, false);
   // a pool is only seen when it trades: with no trade for the rest of the hour the window still ends — by the clock
   a = afterSale(e, T(0.25), sale + 3700); assert.equal(a.h1.full, true); assert.equal(a.h1.x, a.m15.x); assert.equal(a.h2.full, false);
-  // two hours after the latest sale nothing more is added (the rows still held are valued as always)
+  // six hours after the latest sale nothing more is added (the rows still held are valued as always)
   const n = e.track.length; observe(e, st(500, sale + S.NEW_FOLLOW_S + 60), sale + S.NEW_FOLLOW_S + 60); assert.equal(e.track.length, n); assert.ok(e.runner.maxX > 4, "the 24-hour high is still kept as before");
   // the page: the column is there for a pool book, with the exact figures
-  const row = booksApi([e], { stop: 0.25, now: sale + 3700 }).books["VOL300K"][0]; assert.deepEqual(row.after, a); assert.equal(row.follow, "on"); assert.equal(row.live_px, true); assert.equal(booksApi([e], { stop: 0.25, now: sale + 8000 }).books["VOL300K"][0].follow, "done");
+  const row = booksApi([e], { stop: 0.25, now: sale + 3700 }).books["VOL300K"][0]; assert.deepEqual(row.after, a); assert.equal(row.follow, "on"); assert.equal(row.live_px, true); assert.equal(booksApi([e], { stop: 0.25, now: sale + S.NEW_FOLLOW_S + 100 }).books["VOL300K"][0].follow, "done");
   assert.equal(booksApi([e], { stop: 0.4, now: sale + 3700 }).books["VOL300K"][0].after, undefined, "a row still held has no 'after the sale'");
   assert.equal(saleRows(e), undefined, "the sale-pricing record stays a quote-priced matter");
 });

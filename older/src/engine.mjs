@@ -6,7 +6,7 @@
 import * as S from "./spec.mjs";
 import { Series, Coverage } from "./series.mjs";
 import { newCoin, evaluate, hitTrack } from "./signals.mjs";
-import { newEntry, advance, observe, entryDone, inventories, dueAt, unresolvedCount, requestManual, exposure, manualOpen, buyOnly, trackHigh, writeOff } from "./book.mjs";
+import { newEntry, advance, observe, entryDone, inventories, dueAt, unresolvedCount, requestManual, exposure, manualOpen, buyOnly, trackHigh, writeOff, setBookMode } from "./book.mjs";
 import { liquidityUsd, staticImpact } from "./fills.mjs";
 import { feeKnown } from "./risk.mjs";
 import { Bans } from "./bans.mjs";
@@ -357,12 +357,14 @@ export class Engine {
   /** older-11: choose the books that may make new buys in this run (a list from S.booksOf). Open positions of other books are untouched. */
   // SAFE / DEGEN (spec MODES): SAFE adds the later / follow-up books to the books that make no new buy, on top of the run's own list and
   // the paused books (kept in _base); DEGEN goes back to exactly that list. HIT50-NOW's NORMAL-only rule is applied at the buy (_safeH50).
-  setMode(m, t = Date.now() / 1000) { if (!S.MODES.modes.includes(m)) return { ok: false, why: "unknown mode" }; if (!this._base) this._base = new Set(this.inactive);
-    this.inactive = new Set(this._base); if (m === "safe") for (const f of S.MODES.safe_off) this.inactive.add(f); const was = this.mode || null; this.mode = m; this.modeT = was === m ? (this.modeT ?? t) : t; return { ok: true, mode: m, was, t: this.modeT }; }
-  _safeH50(e, timely) { const B = S.H50SPLIT.book; if (this.mode !== "safe" || !e.families.includes(B)) return null; const r = timely ? e.gate?.reading : null, s = r?.sells_1h ?? null, t = r?.top10 ?? null;
+  setMode(m, t = Date.now() / 1000) { m = S.MODE_OLD[m] || m; if (!S.MODES.modes.includes(m)) return { ok: false, why: "unknown mode" }; if (!this._base) this._base = new Set(this.inactive);
+    this.inactive = new Set(this._base); if (m === "sleep") for (const f of S.MODES.safe_off) this.inactive.add(f); const was = this.mode || null; this.mode = m; setBookMode(m);
+    // leaving TRENCH: the 20% stop takes over FROM NOW — every wallet row still held starts its high again from the next price (owner 16:15 UK)
+    if (was === "trench" && m !== "trench") for (const e of this.entries.values()) for (const v of e.versions || []) if (v.policy === "mode" && v.status === "open") { v.peak = null; v.modeT = t; } this.modeT = was === m ? (this.modeT ?? t) : t; return { ok: true, mode: m, was, t: this.modeT }; }
+  _safeH50(e, timely) { const B = S.H50SPLIT.book; if (this.mode !== "sleep" || !e.families.includes(B)) return null; const r = timely ? e.gate?.reading : null, s = r?.sells_1h ?? null, t = r?.top10 ?? null;
     this.stats.safeSkipped = this.stats.safeSkipped || 0;
-    if (s == null || t == null) { this.stats.safeSkipped++; return "SAFE mode: HIT50-NOW buys NORMAL coins only — no sells / top-10 reading in time"; }
-    if (s >= S.H50SPLIT.sells || t >= S.H50SPLIT.top10) { this.stats.safeSkipped++; return `SAFE mode: HIT50-NOW buys NORMAL coins only — ${Math.round(s)} sells in the last hour, top 10 ${(t * 100).toFixed(1)}%`; }
+    if (s == null || t == null) { this.stats.safeSkipped++; return "SLEEP mode: HIT50-NOW buys NORMAL coins only — no sells / top-10 reading in time"; }
+    if (s >= S.H50SPLIT.sells || t >= S.H50SPLIT.top10) { this.stats.safeSkipped++; return `SLEEP mode: HIT50-NOW buys NORMAL coins only — ${Math.round(s)} sells in the last hour, top 10 ${(t * 100).toFixed(1)}%`; }
     return null; }
   pause(list) { for (const f of list) this.inactive.add(f); this._base = null; } // PAUSED books (spec PAUSED, called by main.mjs after the run's books are set): no new buy; still in this.books, so still shown
   setBooks(list) { this._base = null; const on = new Set(list); this.inactive = new Set(S.FAMILIES.filter((f) => !on.has(f))); this.books = [...on]; this.hitOn = S.HIT_BOOKS.some((f) => on.has(f)); }

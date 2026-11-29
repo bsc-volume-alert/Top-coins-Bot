@@ -24,8 +24,30 @@ test("SAFE: HIT50-NOW buys a NORMAL coin (sells < 2,500 and top 10 < 35%)", asyn
 test("SAFE: HIT50-NOW skips a DANGER / RISKY coin, with the reason written on the buy", async () => {
   for (const [s, t] of [[6000, 0.2], [3000, 0.2], [1200, 0.4]]) { const e = mk(info(s, t), "safe"); let seen = null; const after = e._after.bind(e); e._after = (en, ...r) => { seen = en; return after(en, ...r); };
     const a = await run(e); assert.equal(a.filter((x) => x.status === "filled").length, 0, `${s} sells, top 10 ${t}: not bought`); assert.equal(e.stats.safeSkipped, 1);
-    assert.ok(seen && seen.status === "cancelled" && seen.flags.some((f) => /SAFE mode: HIT50-NOW buys NORMAL coins only/.test(f)), "the reason is written on the cancelled buy"); }
+    assert.ok(seen && seen.status === "cancelled" && seen.flags.some((f) => /SLEEP mode: HIT50-NOW buys NORMAL coins only/.test(f)), "the reason is written on the cancelled buy"); }
 });
 test("DEGEN: the same DANGER coin is bought as before", async () => {
   const e = mk(info(6000, 0.4), "degen"), a = await run(e); assert.equal(a.length, 1); assert.equal(a[0].status, "filled", a[0].flags.join("; "));
+});
+
+// TRENCH (owner 29 Nov 2026 16:12–16:15 UK): the wallet row (policy "mode") does not sell on the 20% stop nor half at 2× while he is trenching —
+// only the rug guard (60% under its high); leaving TRENCH, the 20% stop and half at 2× take over from that moment.
+import { BOOK_MODE } from "../src/book.mjs";
+import { path, H } from "./helpers.mjs";
+const pool = (mode) => { BOOK_MODE.row = true; const M = "MintAAApump", e = mkEngine(); e.feedUp(T0); e.coin(M, { pool: "PoolA", createTs: T0 - 2 * H }); e.setBooks(S.booksOf("older-11")); e.setMode(mode);
+  path(e, T0, T0 + 600, () => 100_000, 60, { sol: 10 }); for (let k = 0; k < 4; k++) swap(e, T0 + 600 + k * 30, 100_000, { sol: 300 }); swap(e, T0 + 760, 100_000); swap(e, T0 + 762, 100_000);
+  const en = [...e.entries.values()].find((x) => x.families.includes("VOL100K")); BOOK_MODE.row = false; return { e, en, row: () => en.versions.find((v) => v.policy === "mode"), t20: () => en.versions.find((v) => v.policy === "trail" && v.stop === 0.2) }; };
+test("TRENCH: the wallet row holds through a 30% fall that sells the 20% rows, and sells only on the 60% rug guard", () => {
+  const { e, en, row, t20 } = pool("trench"); assert.ok(en && en.status === "filled"); assert.ok(row(), "a new buy carries the wallet row");
+  let t = T0 + 800; for (const mc of [150_000, 180_000, 125_000, 125_000]) { swap(e, t, mc); t += 5; }
+  assert.equal(t20().status === "open", false, "the 20% research row has sold"); assert.equal(row().status, "open", "the wallet row holds in TRENCH");
+  for (const mc of [60_000, 60_000, 60_000]) { swap(e, t, mc); t += 5; } assert.notEqual(row().status, "open", "a fall of more than 60% from the high: the rug guard sells"); assert.match(String(row().reason), /rug guard/);
+});
+test("leaving TRENCH: the 20% stop takes over from that moment (its high starts again), and SURF sells on it", () => {
+  const { e, en, row } = pool("trench"); let t = T0 + 800; for (const mc of [150_000, 180_000, 125_000, 125_000]) { swap(e, t, mc); t += 5; } assert.equal(row().status, "open");
+  e.setMode("surf", t); assert.equal(row().peak, null, "the high starts again"); swap(e, t, 125_000); t += 5; swap(e, t, 120_000); t += 5; assert.equal(row().status, "open", "4% under the new high: held");
+  for (const mc of [95_000, 95_000, 95_000]) { swap(e, t, mc); t += 5; } assert.notEqual(row().status, "open", "24% under the new high: the 20% stop sells");
+});
+test("SURF and SLEEP: the wallet row is half at 2× + 20% — it sells half at 2×", () => {
+  const { e, row } = pool("surf"); let t = T0 + 800; for (const mc of [150_000, 210_000, 230_000, 230_000, 230_000]) { swap(e, t, mc); t += 5; } assert.ok(row().half || row().status === "scaling", "half sold (or being sold) at 2×");
 });

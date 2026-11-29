@@ -70,7 +70,13 @@ export const PAUSED = { t: 1795934824, since: "29 Nov, 06:47", books: ["FARM-90K
 //           (they mostly buy coins another book turned down or already bought, which is how DANGER coins came back in). History
 //           (wallet, half at 2× + 20%): NEW + HIT50-NOW NORMAL ≈ −8.5 SOL over the run at 0.5 vs ≈ −29 for every running book — smaller, not break-even.
 // The chosen mode and every switch (with the time) are kept in <OLDER_OUT>/mode.json, so a restart keeps it.
-export const MODES = { modes: ["safe", "degen"], start: "degen", safe_off: ["HIT50-5M", "HIT50-10M", "HIT100-NOW", "HIT100-5M", "HIT100-10M", "CONFIRM-15", "CONFIRM-20", "CONFIRM-30", "WAIT5-UP", "FAST-1M", "FAST-3M", "FAST-5M", "VOL300K", "VOL500K", "RUG950"] };
+// THREE MODES (owner 29 Nov 2026 16:12–16:15 UK: "sleep mode… surf… trench… when I'm trenching, I don't need to take the 20% trailing stop loss,
+// and I don't need to take the half… the moment you change it, the conditions change"): SLEEP = the old SAFE, SURF = the old DEGEN, TRENCH = he is
+// trading by hand. Buying: SLEEP as below; SURF and TRENCH every running book. Selling (the WALLET row, policy "mode", see book.mjs): SLEEP and
+// SURF = half at 2×, the rest on a 20% trailing stop; TRENCH = no automatic sale except a rug guard (TRENCH_GUARD below the row's high). Leaving
+// TRENCH: the 20% stop (and half at 2×) take over from that moment — the high starts again from the price then. Old names are read as the new.
+export const MODE_OLD = { safe: "sleep", degen: "surf" }, TRENCH_GUARD = 0.6, MODE_STOP = 0.2;
+export const MODES = { modes: ["sleep", "surf", "trench"], start: "surf", safe_off: ["HIT50-5M", "HIT50-10M", "HIT100-NOW", "HIT100-5M", "HIT100-10M", "CONFIRM-15", "CONFIRM-20", "CONFIRM-30", "WAIT5-UP", "FAST-1M", "FAST-3M", "FAST-5M", "VOL300K", "VOL500K", "RUG950"] };
 export const H50SPLIT = { t: 1795923840, since: "29 Nov, 03:44", book: "HIT50-NOW", sells: 2500, danger_sells: 5000, top10: 0.35,
   exits: { t20: ["trail", 0.20], h30: ["scale", 0.30] }, cards: { "HIT50-NORMAL": "normal", "HIT50-RISKY": "risky", "HIT50-DANGER": "danger" } };
 export const FASTX = { fit_t: 1795858800, fit: "28 Nov, 09:40", books: ["FAST-1M", "FAST-3M", "FAST-5M"],
@@ -233,8 +239,11 @@ export const QUOTE_FAST_PLAN_RPS = 5, QUOTE_YOUNG_EVERY_S = 3, QUOTE_PLAN_SHARE 
 /** the routine-quote settings for a key paced at `rps` requests a second: { young, budget, par } (quoteSlow = the free-key pace) */
 export const quotePlan = (rps, quoteSlow = 10) => (rps >= QUOTE_FAST_PLAN_RPS ? { young: Math.min(quoteSlow, QUOTE_YOUNG_EVERY_S), budget: Math.round(60 * rps * QUOTE_PLAN_SHARE), par: QUOTE_PAR } : { young: quoteSlow, budget: QUOTE_BUDGET_PER_MIN, par: 1 });
 export const RUN_LINE_USD = 100_000, RUN_WINDOW_S = 6 * 3600, RUN_PEAK_STEP = 1.1, RUN_LIST = 150;
-export const NEW_FOLLOW_S = 2 * 3600, NEW_FOLLOW_LONG_S = 6 * 3600, NEW_FOLLOW_LONG_EVERY_S = 300, NEW_TRACK_S = 30;
-export const AFTER_WINDOWS = [["m15", 900], ["h1", 3600], ["h2", 7200]]; // the windows after a sale shown on the page
+// SIX HOURS (owner 29 Nov 2026 16:12–16:15 UK: "record the coins up to 4 hours after selling to find the highest market cap… extend it to 4, maybe 6
+// hours, so we really know what the coin does"): every sold buy is now followed for six hours after its last sale (was two), once a minute, and the
+// page shows the highest in the 4 and 6 hours after each sale beside the 15 min / 1 h / 2 h. NEW_FOLLOW_LONG_S stays six hours, so it no longer adds time.
+export const NEW_FOLLOW_S = 6 * 3600, NEW_FOLLOW_LONG_S = 6 * 3600, NEW_FOLLOW_LONG_EVERY_S = 300, NEW_TRACK_S = 30;
+export const AFTER_WINDOWS = [["m15", 900], ["h1", 3600], ["h2", 7200], ["h4", 14400], ["h6", 21600]]; // the windows after a sale shown on the page
 // A new high from the price alone is an ESTIMATE (price × tokens: no fees, no price impact). When such a high is NEW_CONFIRM_X
 // times cost or more and NEW_CONFIRM_STEP above the last confirmed one, ONE real sell quote for the whole original holding is
 // asked — what it would actually have fetched — at most NEW_CONFIRM_MAX per look.

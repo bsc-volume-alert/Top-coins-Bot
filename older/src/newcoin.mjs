@@ -229,7 +229,7 @@ export class NewCoins {
     for (const n of E.quoteNeeds(now)) { if (!n.runner_only) continue; const e = E.entries.get(n.id); if (e?.pop !== S.NEW_POP) continue;
       const since = now - (lastSaleT(e) ?? e.fill.t);
       if (since > S.NEW_FOLLOW_S) { if (e.runner.long == null) { e.runner.long = (e.runner.lastX ?? 0) >= 1; E.dirty.add(e.id); } // decided once, at the two-hour mark: is it still worth more than it cost?
-        if (!e.runner.long || since > S.NEW_FOLLOW_LONG_S) { const mint = e.mint; if (E.runnerClose(e.id, now, e.runner.long ? "six hours after the last sale" : "two hours after the last sale, worth less than it cost")) { R.finished = (R.finished || 0) + 1; if (!E.byMint.get(mint)?.size) this.quoter.watch.delete(mint); } continue; }
+        if (!e.runner.long || since > S.NEW_FOLLOW_LONG_S) { const mint = e.mint; if (E.runnerClose(e.id, now, e.runner.long ? "six hours after the last sale" : "six hours after the last sale, worth less than it cost")) { R.finished = (R.finished || 0) + 1; if (!E.byMint.get(mint)?.size) this.quoter.watch.delete(mint); } continue; }
         if (now - (e.runner.estT || 0) < S.NEW_FOLLOW_LONG_EVERY_S - 1) continue; }
       need.push(e); }
     R.following = need.length; if (!need.length) return 0; R.passes++; R.coins = need.length; const mints = [...new Set(need.map((e) => e.mint))], px = new Map(); let n = 0;
