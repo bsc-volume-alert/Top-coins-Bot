@@ -80,7 +80,7 @@ test("the cards: each coin's FIRST qualifying buy only, its own exits whatever s
 });
 
 test("HELD NOW names each buy's own book: a follow-up buy (CONFIRM / WAIT5-UP) is listed under its own name, not the look it followed (owner 28 Nov 20:48 UK: KLM showed 6 buys under two books)", () => {
-  assert.ok(BOOKS_PAGE.includes("var bk=t.fb||t.by_book||k,"), "the row's own book first");
+  assert.ok(BOOKS_PAGE.includes("var bk=t.fb||t.by_book||k;"), "the row's own book first");
   const e = setup(); dbl(e, "PoolA", T0); const run = { name: "t", books: S.booksOf("older-11"), newcoins: true }, j = booksApi([...e.entries.values()], { stop: 0.25, now: T0 + 700, run });
   for (const f of S.FASTX.books) for (const r of j.books[f]) assert.equal(r.fb, f, "every row carries its own book"); for (const r of j.books["FAST-FLOW"]) assert.ok(S.FASTX.books.includes(r.fb), "a view's row keeps the book that bought it");
 });

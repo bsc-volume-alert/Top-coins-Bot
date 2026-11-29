@@ -121,7 +121,13 @@ test("HIT50-NOW split by risk (owner 29 Nov 2026 03:40 UK): normal / risky / dan
   const r = (sells, top10, win = "1h") => ({ mk: { win, sells }, gate: { top10 } });
   assert.equal(h50Class(r(263, 0.25)), "normal"); assert.equal(h50Class(r(2499, 0.349)), "normal");
   assert.equal(h50Class(r(2500, 0.2)), "risky"); assert.equal(h50Class(r(100, 0.35)), "risky"); assert.equal(h50Class(r(null, 0.2)), "risky"); assert.equal(h50Class(r(100, null)), "risky"); assert.equal(h50Class(r(100, 0.2, "5m")), "risky", "a 5-minute count is not the last hour");
-  assert.equal(h50Class(r(5000, 0.1)), "danger"); assert.equal(h50Class(r(2600, 0.4)), "danger"); assert.equal(h50Class({}), "risky");
+  assert.equal(h50Class(r(5000, 0.1)), "danger"); assert.equal(h50Class(r(2600, 0.4)), "danger"); assert.equal(h50Class({}), "risky"); assert.equal(h50Class(r(6000, null)), "danger", "a known danger sell count is never downgraded by a missing top 10");
   assert.deepEqual(Object.values(H.cards).sort(), ["danger", "normal", "risky"]); assert.ok(H.t > 1795900000 && H.since.includes("29 Nov"));
   for (const x of ["H5G=(j.group&&j.group.h50)||null;", "SINCE THE SPLIT", "t.rk==='danger'?'DANGER'", "if(t.rk&&H5G&&bk==='HIT50-NOW')bk='HIT50-'+t.rk.toUpperCase();"]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
+});
+
+test("every card says what it is (owner 29 Nov 2026 04:21 UK: nothing hidden): first-wallet entries per real book, a delayed HIT book that ever buys first shows FALLBACK USED, a view names what it is drawn from", async () => {
+  const run = { name: "t", books: [...S.booksOf("VOL100K,FAST-1M,RUG450,HIT,FOLLOW,FARM"), ...S.NEW_BOOKS], newcoins: true }, j = booksApi([], { stop: 0.25, run, sellable: true });
+  assert.deepEqual(j.later, ["HIT50-5M", "HIT50-10M", "HIT100-5M", "HIT100-10M"]); assert.deepEqual(j.viewof["HIT50-NORMAL"], ["HIT50-NOW"]); assert.ok(j.firsts && typeof j.firsts === "object");
+  for (const x of ["function ROLE(k)", "FALLBACK USED", "breakdown of HIT50-NOW", "later buyer", "first-wallet entr", "view of '+esc((j.viewof[k]||[]).join(', '))"]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
 });
