@@ -2642,3 +2642,17 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - New buys 2314–2345 (32): FAUCET 7 books (−12 to −35%), DOOMER 4, CASHR 4, RIZZMAS3 6 (open), guy 3, FIX6900 3; Lesbinu HIT50-NOW +44%.
 - Runners reached 171 (pool 143, price 15, look 13), was 164. Missed with liquidity: Zhaki CNEdYX ($98K at 5-min look, liq $89K), NEX Ai EfpzAL ($17K at 5 min → $101K, liq $34K), UndoCat 6sYMs5 ($42K at 5 min, pool), $COIN 62zhFu (first seen $117K, liq $122K). First seen already over the line / thin: TERCES, GTA (liq $683), XRP GfGbTL.
 - FARM-90K: 124 closed, 30 won, 20% stop −1.256 (−1.064 at 00:24) — still falling.
+
+### First-buy-only wallet — the full figures (29 Nov 2026 01:15 UK, ChatGPT asked for them; entries.json 01:02, 25% trailing stop, 0.2 SOL, rules only)
+| Group | Buys | Closed | Won | Avg | SOL |
+|---|---|---|---|---|---|
+| First buy of every coin (the wallet) | 996 | 993 | 218 | −11.8% | **−23.46** |
+| – coins only one book bought | 583 | 580 | 78 | −23.0% | −26.67 |
+| – first buy of coins several books bought | 413 | 413 | 140 | +3.9% | +3.21 |
+| Second buy of a coin | 413 | 413 | 71 | −18.7% | −15.46 |
+| All later buys | 1,148 | 1,148 | 223 | −16.3% | −37.33 |
+| Every buy | 2,144 | 2,141 | 441 | −14.2% | −60.80 |
+- Per coin, equal weight (413 multi-bought coins): first beat the later buys' average on 298 (72%); mean first +3.9%, mean later −23.9%.
+- Wallet halves (split 27 Nov 16:56 UTC): −11.06 / −12.40. Without its best coin −24.92, without its best three −27.63 (4chanpump +732%, Artcoin +708%, Artcoin +646%).
+- Max simultaneous exposure: not computable from the published data (513 first buys carry no 25% sale row).
+- Conclusion: first-only cuts the rules' loss from −60.80 to −23.46 but does NOT make the rules profitable; the profit is his hand selling. "Several books bought it" is known only afterwards.
