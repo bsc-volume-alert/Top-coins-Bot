@@ -3001,3 +3001,7 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 ### 29 Nov 19:15 UK — HIT50-NOW forward test since the 03:44 split (data to 18:51 UK, half at 2× + 20%, 0.5 SOL)
 - NORMAL 46 closed +0.83 SOL, 14 won, 0 rugs, 14 reached 2×+ · RISKY 9 closed +0.21, 1 rug (4 more skipped by SAFE/SLEEP) · DANGER 17 closed −3.63, 8 rugs (3 skipped). First forward period in which NORMAL is positive on the bot's own sales.
 - Full HIT summary + strategy + ChatGPT prompt given to the owner 19:15 (links: exports/HIT_diagnosis_2911.txt, HIT_deep_2911.txt, ALL_books_buys.csv).
+
+### 29 Nov 19:14 UK — check (data 19:01)
+- Fine: 1113485 up 80 min, 821 MB (flat). Mode: TRENCH 18:49 → SLEEP 18:54 (first use of TRENCH). GMGN limited 1. No paused-book buy; no SLEEP-off book bought while in SLEEP (HIT100-5M GROKTIMUS 18:49 was during TRENCH). No BACK buy yet. 1 hand-sale request refused (manual refused 1).
+- HIT50-NOW NORMAL: GROKTIMUS BbG1KJ +107% (peak 3.23×; HIT100-5M −34%), santahat +1%. NEW: END −16%, clanker −9/−12%.
