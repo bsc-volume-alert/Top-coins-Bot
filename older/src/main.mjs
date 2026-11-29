@@ -10,7 +10,7 @@ const { Store } = await import("./store.mjs"); const { Engine } = await import("
 const { startFeed, fs } = await import("./feed.mjs"); const { dec, IDL_PIN } = await import("./decoder.mjs");
 const { startSolUsd, solUsd, sp } = await import("./solusd.mjs"); const { startBackfill, bf, gapRequests } = await import("./backfill.mjs");
 const { inventory } = await import("./inventory.mjs"); const { gm, tokenInfoFirst, tokenInfoLate, tokenSecurity, gmgnOn, gmQueue } = await import("./gmgn.mjs"); const { parseAudit } = await import("./gates.mjs"); const { startWeb } = await import("./web.mjs");
-const { verifyEntry, vf } = await import("./verify.mjs"); const { SPEC_VER, booksOf, GATES_11, NEW_BOOKS, POLICY_KEY, quotePlan, QUOTE_YOUNG_S: S_QUOTE_YOUNG_S } = await import("./spec.mjs"); const { riskStatus } = await import("./risk.mjs"); const { RISK_REFRESH_S } = await import("./spec.mjs");
+const { verifyEntry, vf } = await import("./verify.mjs"); const { SPEC_VER, booksOf, GATES_11, NEW_BOOKS, POLICY_KEY, quotePlan, QUOTE_YOUNG_S: S_QUOTE_YOUNG_S, PAUSED } = await import("./spec.mjs"); const { riskStatus } = await import("./risk.mjs"); const { RISK_REFRESH_S } = await import("./spec.mjs");
 
 const store = new Store(process.env.OLDER_DB || "/root/older/older.db");
 const log = (s) => console.log(new Date().toISOString(), s);
@@ -33,6 +33,7 @@ if (process.env.OLDER_BOOKS) { engine.setBooks(booksOf(process.env.OLDER_BOOKS))
 // NEW-COIN BOOKS (spec NEW_COIN, newcoin.mjs): OLDER_NEWCOINS=1 adds the two books to the run's list. Unset = they do not exist for the run.
 const NEWCOINS = process.env.OLDER_NEWCOINS === "1";
 if (NEWCOINS) { engine.setBooks([...(engine.books ?? booksOf("")), ...NEW_BOOKS]); log(`[books] new-coin books ON: ${NEW_BOOKS.join(", ")} (coins measured at 5, 10, 15 and 20 minutes old; bought and sold on routed quotes)`); }
+if (PAUSED?.books?.length) { engine.pause(PAUSED.books); log(`[books] PAUSED since ${PAUSED.since} UK (no new buys, records kept): ${PAUSED.books.join(", ")}`); } // owner 29 Nov 2026 06:46 UK
 // older-11: the owner's gates. OLDER_GATES=older-11 → one GMGN token-info reading per buy signal, sent ahead of the history repair
 // (which then leaves GMGN_RESERVE units of the reported allowance untouched, default 2); the buy is filled only if the reading
 // arrived by the time of the buy and passes. Unset → nothing is asked and nothing is gated (the behaviour of older-10).

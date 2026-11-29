@@ -57,6 +57,11 @@ export const VOLG = { t: 1795811460, since: "27 Nov, 20:31", books: ["VOL100K", 
 // added together). normal: under 2,500 sells in the coin's last hour AND top 10 holders under 35%; risky: one of the two, or a figure unknown;
 // danger: 5,000+ sells, or both. History to 29 Nov 01:49 (247 buys, 20% trail, 0.5 SOL): normal 154 buys −0.64 SOL (3 rugs, 18 runners ≥3×),
 // risky 37 −4.26 (7, 5), danger 56 −16.59 (26 rugs, 5 runners, 3 won). The lines were drawn on that history: only buys from t on test them.
+// PAUSED BOOKS (owner 29 Nov 2026 06:46 UK: "I'm not trading… pause the big losses… put a P sign next to it… to reanalyse… so we can get a more
+// profitable strategy on these different books"): these books make NO new buy from now on; their cards, records and open buys stay (open buys are
+// still sold by their rules). Undo = take a book out of the list. Last 6 h (wallet, 06:42): FARM-90K −2.82, VOL100K −1.87, RUG450 −0.34; whole run
+// VOL100K −14.50 and RUG450 −8.13 (both halves negative), FARM-90K −1.13 (+1.93 in the second half — a book for when he trades).
+export const PAUSED = { t: 1795934824, since: "29 Nov, 06:47", books: ["FARM-90K", "VOL100K", "RUG450"] };
 export const H50SPLIT = { t: 1795923840, since: "29 Nov, 03:44", book: "HIT50-NOW", sells: 2500, danger_sells: 5000, top10: 0.35,
   exits: { t20: ["trail", 0.20], h30: ["scale", 0.30] }, cards: { "HIT50-NORMAL": "normal", "HIT50-RISKY": "risky", "HIT50-DANGER": "danger" } };
 export const FASTX = { fit_t: 1795858800, fit: "28 Nov, 09:40", books: ["FAST-1M", "FAST-3M", "FAST-5M"],

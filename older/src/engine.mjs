@@ -354,6 +354,7 @@ export class Engine {
   manualSell(id, frac, t = Date.now() / 1000) { const e = this.entries.get(id); if (!e) return { ok: false, why: "this buy is no longer held (it is finished, or its number is unknown)" };
     const r = requestManual(e, frac, t); const M = (this.stats.manual ||= { asked: 0, refused: 0 }); if (r.ok) { M.asked++; this.store?.saveEntry(e); } else M.refused++; return r; }
   /** older-11: choose the books that may make new buys in this run (a list from S.booksOf). Open positions of other books are untouched. */
+  pause(list) { for (const f of list) this.inactive.add(f); } // PAUSED books (spec PAUSED, called by main.mjs after the run's books are set): no new buy; still in this.books, so still shown
   setBooks(list) { const on = new Set(list); this.inactive = new Set(S.FAMILIES.filter((f) => !on.has(f))); this.books = [...on]; this.hitOn = S.HIT_BOOKS.some((f) => on.has(f)); }
   /** HIT books (spec HIT): the feed saw this coin's pool being CREATED at t — the migration clock of the HIT books starts here.
    *  Only pools created while this process runs are followed (nothing is restored after a restart). With a HIT book active the
