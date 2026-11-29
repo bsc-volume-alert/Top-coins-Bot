@@ -31,11 +31,13 @@ test("a quote-priced buy with no sale price for 10 minutes can be written off: e
   const j1 = booksApi([e], { stop: 0.25, now: w.t + 1, sellable: true }), row1 = Object.values(j1.books).flat().find((x) => x.id === e.id); assert.equal(row1.status, "closed"); assert.equal(row1.ret, e.versions.find((v) => v.policy === "trail" && v.stop === 0.25).exit.ret); assert.equal(row1.reason, "written off: no sale price"); assert.equal(row1.wo, undefined); assert.equal(row1.man.closed, true);
   assert.equal(eng.writeOff(999999).ok, false);
 });
-test("a pool-priced buy can always be sold: it is never written off", () => {
+test("a pool-priced buy is written off only after an HOUR with no trade in its pool (owner 29 Nov 12:54 UK: drained pools)", () => {
   const M = "MintAAApump", e = mkEngine(); e.feedUp(T0); e.coin(M, { pool: "PoolA", createTs: T0 - 2 * H }); e.setBooks(S.booksOf("older-11"));
   path(e, T0, T0 + 600, () => 100_000, 60, { sol: 10 }); for (let k = 0; k < 4; k++) swap(e, T0 + 600 + k * 30, 100_000, { sol: 300 });
-  swap(e, T0 + 760, 100_000); swap(e, T0 + 762, 100_000); const en = [...e.entries.values()].find((x) => x.families.includes("VOL100K")); assert.ok(en); assert.equal(en.status, "filled"); assert.equal(canWriteOff(en, T0 + 90_000), false);
-  const r = e.writeOff(en.id, T0 + 5000); assert.equal(r.ok, false); assert.match(r.why, /priced on its pool and can always be sold/);
+  swap(e, T0 + 760, 100_000); swap(e, T0 + 762, 100_000); const en = [...e.entries.values()].find((x) => x.families.includes("VOL100K")); assert.ok(en); assert.equal(en.status, "filled"); assert.equal(canWriteOff(en, T0 + 762 + 1800), false, "half an hour without a trade: still sellable");
+  const r = e.writeOff(en.id, T0 + 762 + 1800); assert.equal(r.ok, false); assert.match(r.why, /pool had a trade in the last 60 minutes/);
+  assert.equal(canWriteOff(en, T0 + 762 + 3700), true, "over an hour without a trade: the cross appears");
+  const w = e.writeOff(en.id, T0 + 762 + 3700); assert.equal(w.ok, true, w.why); assert.ok(en.versions.every((v) => v.status === "closed")); assert.ok(en.flags.includes("written off: no sale price"));
 });
 test("the page: a cross beside a buy with no sale price, armed by the first tap; the request needs the site key", () => {
   for (const x of ["function WOB(t)", "tap again: write off as a total loss", "fetch('/api/writeoff?'+q,{method:'POST'})", "no sale price yet</span>':'')+WOB(t)", "Written off as a total loss", ".wo.arm{background:var(--dn)"]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);

@@ -125,12 +125,12 @@ function execManual(e, st, at, delay, cov) {
  *  for the rest, marked "written off"; a hand sale that was waiting for a price is closed the same way. lastPriced = when a sale quote
  *  was last answered for any part of it (the latest of the rows' own quote times). Refused while the coin can still be priced. */
 export function lastPriced(e) { return Math.max(e.fill?.t ?? 0, ...(e.versions || []).map((v) => v.lastT || 0), e.manual?.lastT || 0); }
-export const canWriteOff = (e, t) => !!e && e.status === "filled" && e.fill?.exec === "routed-quote" && (e.versions.some(live) || manualOpen(e)) && t - lastPriced(e) >= S.WRITE_OFF_MIN_S;
+const woWait = (e) => (e.fill?.exec === "routed-quote" ? S.WRITE_OFF_MIN_S : S.WRITE_OFF_POOL_MIN_S); // a pool-priced buy: an hour without a trade (spec WRITE_OFF_POOL_MIN_S)
+export const canWriteOff = (e, t) => !!e && e.status === "filled" && !!e.fill && (e.versions.some(live) || manualOpen(e)) && t - lastPriced(e) >= woWait(e);
 export function writeOff(e, t) {
   if (!e || e.status !== "filled" || !e.fill) return { ok: false, why: "this is not a held buy" };
-  if (e.fill.exec !== "routed-quote") return { ok: false, why: "this buy is priced on its pool and can always be sold: use the sell buttons" };
   if (!(e.versions.some(live) || manualOpen(e))) return { ok: false, why: "nothing of this buy is still held" };
-  if (!(t - lastPriced(e) >= S.WRITE_OFF_MIN_S)) return { ok: false, why: "this coin had a sale price in the last " + Math.round(S.WRITE_OFF_MIN_S / 60) + " minutes: sell it instead" };
+  if (!(t - lastPriced(e) >= woWait(e))) return e.fill.exec === "routed-quote" ? { ok: false, why: "this coin had a sale price in the last " + Math.round(S.WRITE_OFF_MIN_S / 60) + " minutes: sell it instead" } : { ok: false, why: "this coin's pool had a trade in the last " + Math.round(S.WRITE_OFF_POOL_MIN_S / 60) + " minutes, so it can still be sold: use the sell buttons" };
   let rows = 0;
   for (const v of e.versions) { if (!live(v)) continue; const total = v.got || 0; v.status = "closed"; v.tok = 0; v.schedT = null; v.reason = "written off: no sale price"; rows++;
     v.exit = { t, sol: total, last_sol: 0, ret: total / COST - 1, delay_s: 0, hold_s: Math.round(t - e.fill.t), trigger_value: v.trigValue ?? null, exec: "written-off", written_off: true }; }

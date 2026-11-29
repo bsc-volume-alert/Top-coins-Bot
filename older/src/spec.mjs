@@ -87,6 +87,10 @@ export const NO_ROUTE_RUN = 10, NO_ROUTE_EVERY_S = 30;
 // priced from routed quotes that has had NO sale price for WRITE_OFF_MIN_S can be closed by the owner as a total loss (book.mjs, writeOff).
 // A position that still has a sale price is sold, never written off.
 export const WRITE_OFF_MIN_S = 600;
+// A POOL-PRICED buy (HIT / RUG / FAST / VOL / FARM…) is priced by every trade in its pool; a drained or dead pool has no trades, so a sale order
+// waits for ever (owner 29 Nov 2026 12:54 UK: three such sales, 4.6–11 h without a trade, "the cross doesn't work"). Such a buy can be written
+// off too, but only after an HOUR without any trade in its pool — never a coin that is merely quiet for a few minutes.
+export const WRITE_OFF_POOL_MIN_S = 3600;
 // BANNED NAMES (bans.mjs; owner 28 Nov 2026 02:06 UK): his own list, by his hand only. BAN_MAX names at most; the last BAN_KEEP coins a ban kept out are listed.
 export const BAN_MAX = 200, BAN_KEEP = 40;
 export const LIQ_EVERY_S = 5, LIQ_WARN = 0.2, LIQ_BAD = 0.5; // a held position answered "no route" this many times in a row is asked about only this often (polled.mjs) — never dropped
