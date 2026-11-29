@@ -3048,3 +3048,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - CHECKED, right: NORMAL coins, wider exits on the same coins: h20 −1.36 · t30 −8.43 · t60 −42.55 · b60 −61.67 → h20 stays; widening every position is not the fix.
 - Accepted: A (NORMAL + snipers <0.44%) is not proven — without its best 3 it is negative, a 75-filter shuffle test finds an equal-or-better "both halves positive" filter 48% of the time, and its 7 forward trades are −0.46. MY ERROR: A's line was the median of NORMAL's own first half (to 15:02), not of the book's first half (to 12:14) — a leak; with the clean line (0.83%) still positive both halves, still negative w/o best 3.
 - Their proposals: keep HIT100-NOW (Meme 8.64×, ZCAT 3.11× were its first-wallet buys); demote the delayed books to research / fallback; A only as a frozen shadow test; BACK: fresh crossing after the wallet is flat (ours does check at the crossing), and in SLEEP BACK should still pass the risk gate (all 6 BACK buys so far were NORMAL anyway); optional 5% runner-slice experiment. TRENCH guard = 60% under the row's own high (not the buy).
+
+### 29 Nov 22:56 UK — check (data 22:46)
+- Fine: 1113485 up 70 min, 822 MB. SLEEP. GMGN limited 1; Jupiter errors steady. No paused / SLEEP-off buy.
+- BACK50 4tE4fQ: NEW-5M bought 22:25 ($30K), sold +18%; bought back at $50K 22:27 (with HIT50-NOW) → −21%. BACK tally (6 closed): +11, +45, −9, +31, +27, −21.
+- SLEEP skipped TRALA (top10 82%) and Coca-Cola (5,679 sells — DANGER). HIT50-NOW NORMAL: IMG +7%, UI −2% (then 2.09×), USD −15%.
+- NEW: 4tE4fQ NEW-15M +14%, NEW-20M +9%, NEW-10M −32%; Freebird −30%, Q3329 −17%, Spud GE7Rug NEW-15M −34%.
