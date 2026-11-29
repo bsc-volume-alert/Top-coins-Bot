@@ -2917,3 +2917,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Three hand sales stuck "selling all…": #2013 and #2368 RUG450(+RUG950), #2077 GBGER FAST-5M — all pool-priced, pools with NO trade for 4.6 h / 10.4 h / 11.3 h; the write-off refused every pool-priced buy ("can always be sold"), so the cross never appeared. Fixed (2b26a8e, on his "yeah"): pool-priced buys can be written off after an HOUR without a trade (spec WRITE_OFF_POOL_MIN_S); routed-quote buys stay at 10 min. Pushed with b30c981 (scroll) + b79c58c (windows by sale time).
 - GBGER #2077 FAST-5M, 28 Nov 19:07 UK: doubled in 5 min to $61K; 111 holders, 13 buyers / 16 traders in 5 min, total fees 0.06 SOL (almost no real trading), fresh wallets 54%, bundlers 21%, top10 19%, no Twitter, liquidity $17.7K (Jupiter $7.6K). Peak 1.50×; 20% trail sold +18.7%, stop-from-buy −22%; then the pool died (no trade since ~02:34 UK).
 - Across all 69 FAST buys: fees < 1 SOL = 8 buys (+0.41 SOL h20, 4 won, 2 reached 2×); fees ≥ 1 = 61 (−1.97, 17 won, 16 reached 2×). Fresh wallets ≥ 40% = 3 buys only. Too few to make a rule; worth a badge.
+
+### 29 Nov 13:11 UK — check (data 12:56, before the 13:05 push)
+- 8c8efea up 95 min, memory 1,228 MB (879 at 12:31 — fast rise; watch). GMGN limited 6; Jupiter errors steady. DEGEN since 12:30. No paused-book buy.
+- After DEGEN, 25 min of losses: Gemini HIT50-NOW DANGER (7,231 sells, top10 70%) −97%; COMM 1XnevL DANGER (4,923, 41%) −41%; xc9F6c VOL300K+VOL500K at $1.9M −98%; UFkVsD RUG950 −66%.
+- FALLBACK: NVIDIA (skipped by SAFE at 12:28) was then bought by HIT50-5M at 12:33 as the coin's FIRST wallet buy −77%, and HIT50-10M −80%, HIT100-NOW −85%, HIT100-5M −87%. JENSEN 9bJ9tt (skipped by SAFE 12:22) bought by HIT50-10M 12:32 and HIT100-NOW/5M/10M, all open.
+- Joe EB8AoY HIT50-NOW 12:55, GMGN "no reading" (would have been skipped in SAFE), open, peak 1.09×.
