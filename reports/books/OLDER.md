@@ -3022,3 +3022,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: 1113485 up 185 min, 826 MB (flat). SLEEP. GMGN limited 4; Jupiter errors steady. No paused / SLEEP-off buy.
 - BACK: SOLBRO FsptCE — NEW-10M bought 20:14 ($16K), sold −26%; BACK50 at $52K 20:39 (shared with HIT50-NOW) −9% though the coin ran to 3.66×; BACK100 at $107K 20:40 +31%. BACK tally: freg +11, Kimchi +45, SOLBRO −9 / +31.
 - SLEEP skipped SI 2xP9P9 (2,831 sells — RISKY). NEW: Newari NEW-10M +93% (NEW-5M −15%), SI 8DTA4M −5%, aura NEW-15M −42%.
+
+### 29 Nov 21:20 UK — check (data 21:16)
+- Fine: 1113485 up 215 min, 820 MB (flat). SLEEP. GMGN limited 5; Jupiter errors steady. No paused / SLEEP-off buy. No new BACK buy.
+- SLEEP skipped one coin (top10 80% — RISKY). HIT50-NOW NORMAL: PINKJAK +5% (then 3.14× — early stop), SLOP −17%, Cicero −18%, SolSZN open.
+- NEW: DOGGO all four NEW books −21 to −39%; DELIA −23%; SOLJAK −17%.
