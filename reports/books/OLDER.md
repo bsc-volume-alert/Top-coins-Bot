@@ -2897,3 +2897,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: 270e36a up 200 min, 784 MB, feed reconnects 2. Still DEGEN, no switch logged. Jupiter quote errors 407 (steady ~2/min), limited 0; GMGN limited 1. No paused-book buy.
 - HIT50-NOW, three DANGER in 15 min: Mercedes (4,313 sells, top10 81%) −97% + HIT50-5M −98%; GTAVI (4,709, 37%) −97%; XRPCOMMA (7,757, 6%) open + HIT50-5M/10M open. SAFE would have skipped all of them (≈ −1.5 SOL so far).
 - DANGER tally since 03:44: 9 buys, 6 of them −96% to −98% (JENSEN, MEMEROOKIE, Samsung, Mercedes, GTAVI + Artcoin −21, Catyo −7, Grok AI −34), XRPCOMMA open.
+
+### 29 Nov 11:36 UK — check (data 11:31)
+- Fine: 8c8efea (tap-twice switch + BUYING NOW line) started 11:20, 755 MB. SAFE switched on by the owner at 11:16 UK; kept through the restart. Buying: HIT50-NOW (NORMAL only), NEW-5M/10M/15M/20M. Jupiter errors 29 since restart, limited 0; GMGN limited 0. No paused-book buy.
+- FIRST SAFE SKIP: SpaceX HIT50-NOW 11:18 — 4,884 sells, top10 41% (DANGER) → cancelled, not bought.
+- Before SAFE: MoonBoy DANGER (5,179, 30%) 11:02 −35%, HIT50-5M −41%, HIT50-10M −49%. XRPCOMMA DANGER still open.
