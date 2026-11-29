@@ -3017,3 +3017,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: 1113485 up 145 min, 817 MB (flat). SLEEP. GMGN limited 4; Jupiter errors steady. No paused / SLEEP-off buy.
 - BACK100 Kimchi #2859 closed +45% (bought back at $101K; the coin then ran to ~5× of that — half at 2× banked, rest stopped). Kimchi NEW-20M +28%.
 - SLEEP skipped House (2,520 sells — RISKY) and GTA 7 VII (2,600 sells, top10 82% — DANGER). HIT50-NOW NORMAL: BOD −96% (first NORMAL rug since 03:44: 1,442 sells, top10 13.5%), Groktimus AxpDmY −2%. NEW: aura −24%, ADLY −17%.
+
+### 29 Nov 20:49 UK — check (data 20:46)
+- Fine: 1113485 up 185 min, 826 MB (flat). SLEEP. GMGN limited 4; Jupiter errors steady. No paused / SLEEP-off buy.
+- BACK: SOLBRO FsptCE — NEW-10M bought 20:14 ($16K), sold −26%; BACK50 at $52K 20:39 (shared with HIT50-NOW) −9% though the coin ran to 3.66×; BACK100 at $107K 20:40 +31%. BACK tally: freg +11, Kimchi +45, SOLBRO −9 / +31.
+- SLEEP skipped SI 2xP9P9 (2,831 sells — RISKY). NEW: Newari NEW-10M +93% (NEW-5M −15%), SI 8DTA4M −5%, aura NEW-15M −42%.
