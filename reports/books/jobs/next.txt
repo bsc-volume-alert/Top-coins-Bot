@@ -1,1 +1,1 @@
-cs2 coin_state.mjs DB 6TTqyqyUtC1WoytWtzmgJkBoBD4LLNduUZHVbWSME7sA
+mr1 mode_rows.mjs DB 15
