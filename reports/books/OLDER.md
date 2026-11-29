@@ -2871,3 +2871,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: commit 270e36a (SAFE / DEGEN switch) started 07:36, 746 MB. Mode still DEGEN (no switch logged — he said at 07:38 he can't see the bar; asked him to reload). Jupiter errors 29, limited 0; GMGN limited 0. No FARM-90K / VOL100K / RUG450 buy since the pause.
 - HIT50-NOW: Catyo DANGER (3,054 sells, top10 67%) −7%; Samsung DANGER (2,756, 43%) −96%, and HIT50-5M bought Samsung too −97%. SAFE would have skipped both (and HIT50-5M). Tally since 03:44: DANGER now 5 (Artcoin −21, JENSEN −97/+2, MEMEROOKIE −98, Catyo −7, Samsung −96).
 - Others: CHUD HIT100-NOW −23% (HIT100-5M/10M open), FOW NEW-5M +9%, FOW (another) NEW-10M −21%.
+
+### 29 Nov 08:27 UK — check (data 08:16)
+- Fine: 270e36a up 40 min, 713 MB. Still DEGEN, no switch logged. Jupiter quote errors 89 (HTTP 400 "Failed to get quotes"; liquidity asks missed 480 of 7,343), limited 0; GMGN limited 0. No paused-book buy.
+- HIT50-NOW: COMM RISKY (4,224 sells, top10 26%) +30% (HIT50-5M +20%, 10M +5%) — SAFE would have skipped it; cyber NORMAL (2,016, 11%) −23%.
+- Others: FOW FAST-1M −21%, DUGE NEW-10M −50%, SPAD NEW-5M −12%; cyber HIT100-NOW open.
