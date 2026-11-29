@@ -2923,3 +2923,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - After DEGEN, 25 min of losses: Gemini HIT50-NOW DANGER (7,231 sells, top10 70%) −97%; COMM 1XnevL DANGER (4,923, 41%) −41%; xc9F6c VOL300K+VOL500K at $1.9M −98%; UFkVsD RUG950 −66%.
 - FALLBACK: NVIDIA (skipped by SAFE at 12:28) was then bought by HIT50-5M at 12:33 as the coin's FIRST wallet buy −77%, and HIT50-10M −80%, HIT100-NOW −85%, HIT100-5M −87%. JENSEN 9bJ9tt (skipped by SAFE 12:22) bought by HIT50-10M 12:32 and HIT100-NOW/5M/10M, all open.
 - Joe EB8AoY HIT50-NOW 12:55, GMGN "no reading" (would have been skipped in SAFE), open, peak 1.09×.
+
+### 29 Nov 13:20 UK — HIT50-NOW NORMAL coins, deeper (owner: "hit normal coin then"); entries.json 13:0x
+- NORMAL = 168 buys, h20 −1.77 SOL (own halves −0.16 / −1.60), 55 won, 51 reached 2×, 23 reached 3×, 3 rugs; median −7.9%; without best 3 −4.11 (KarenBench 5.2×, ATTN 3.6×, ZOFF 4.6×).
+- 11 readings split at the FIRST half's median, checked on the second (SOL / 3× runners, low vs high): only SNIPERS holds the same way in both halves — snipers < 0.58%: +0.33/7 and +0.80/7; ≥ 0.58%: −0.49/6 and −2.40/3. Every other reading flips (top10, bundlers, insiders, fees, fresh, phishing, holders, liquidity, sells, time since migration). 11 tries → a 1-in-11 survivor can be chance: candidate only, forward-test as a view, not a rule.
+- All six HIT books, every buy: 597 buys −57.9 SOL, 79 runners ≥3×, 80 rugs; the standard GMGN checklist passes 1 of 597 (needs fees ≥5 SOL, Twitter, ATH ≥$100K) — no use as a HIT filter.
