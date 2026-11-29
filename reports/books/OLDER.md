@@ -2953,3 +2953,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: 2b26a8e up 70 min, 836 MB (+106 in 30 min). DEGEN since 13:25. GMGN limited 4; Jupiter errors steady. No paused-book buy.
 - HIT50-NOW: YouTube RISKY (top10 72%) −93% and HIT50-5M −95%; COMM 8XoWnX DANGER (7,454 sells) +22% (5M +14, 10M +8); mihao DPKUwJ DANGER (6,110, top10 54%) open, peak 2.22× (+5M, 10M, HIT100-NOW open); SHADOWFAX NORMAL −11%; IBRL NORMAL A-grade (snipers 0) −20%.
 - IBRL also NEW-5M +70%, CONFIRMs −13/−14%, NEW-10M −20%, WAIT5-UP −17%.
+
+### 29 Nov 14:46 UK — check (data 14:41)
+- Fine: 2b26a8e up 100 min, 834 MB (flat). DEGEN. GMGN limited 6; Jupiter errors steady. No paused-book buy.
+- HIT50-NOW: mihao DPKUwJ DANGER closed +43% (peak 2.66×; HIT100-5M −65%); Bully RISKY (top10 43%) +48% (peak 2.18×; HIT50-5M −12%, 10M + HIT100-NOW open); Haven NORMAL −10%; Ada NORMAL −1%; LINEAGTAVI NORMAL open.
+- NEW: IBRL NEW-15M −39%, NEW-20M −25%; Theo NEW-5M −28%; ADA NEW-5M −17%.
+- Note: since 13:42 two DANGER (+22%, +43%) and one RISKY (+48%) won while NORMAL lost small — the class split holds on rugs (whole run) but not on every trade.
