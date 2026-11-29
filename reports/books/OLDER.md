@@ -3054,3 +3054,12 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - BACK50 4tE4fQ: NEW-5M bought 22:25 ($30K), sold +18%; bought back at $50K 22:27 (with HIT50-NOW) → −21%. BACK tally (6 closed): +11, +45, −9, +31, +27, −21.
 - SLEEP skipped TRALA (top10 82%) and Coca-Cola (5,679 sells — DANGER). HIT50-NOW NORMAL: IMG +7%, UI −2% (then 2.09×), USD −15%.
 - NEW: 4tE4fQ NEW-15M +14%, NEW-20M +9%, NEW-10M −32%; Freebird −30%, Q3329 −17%, Spud GE7Rug NEW-15M −34%.
+
+### 29 Nov 23:10 UK — ChatGPT's check of the TRADING screen, re-verified on ALL_books_buys.csv (2,326 buys to 06:06)
+- Every figure reproduces exactly: NOW-books NORMAL 187 buys −1.83 (no best 3 −4.17); TRADING 205 −2.31 (−4.65); wallet NORMAL 136 −0.94, wallet TRADING 151 −1.06.
+- TRADING's extra 15 wallet coins: −0.12 SOL total, 3 runners at 3× or more (IRFAQO 5.29× +44%, BEANCAT 3.90× −19%, KARENBENCH 3.23× +27%), 1 big loss (CS −94%). All 15 have top 10 at 40–84% with low phishing.
+- Sells ceiling: below 2,000 −2.25 (24 runners), below 2,500 −2.31 (28), below 3,000 −3.60 (29) → keep 2,500.
+- Bundler wallets ≥30 on TRADING: 189 buys, 28 runners kept, big losses 4→2 (CS, MONALISA out; USAID 62 and DEFISH 50 stay), −1.59 (−3.94 without best 3). Picked after seeing the losers → record as a tag only.
+- Wider exits on TRADING: h20 −2.31, h30 −8.07, h40 −17.63. All six HIT books on TRADING = 277 buys on 182 coins, the two NOW books = 205 on the same 182 → the delayed books add no coin.
+- Verdict: no screen tested is profitable automatically. TRADING = SURF/TRENCH watched group; NORMAL stays the SLEEP rule.
+- BACK gaps confirmed in the code (engine _backFrom): it checks only that the NEW book's position is sold. Not checked: (1) another wallet position still holding the coin, (2) BACK100 buying while BACK50 still holds, (3) fresh risk class. BACK tally now 6 closed = +0.42 SOL.
