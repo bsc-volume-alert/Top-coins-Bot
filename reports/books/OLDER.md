@@ -2997,3 +2997,7 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: 1113485 up 50 min, 828 MB (+116 in 30 min). SLEEP. GMGN limited 1; Jupiter errors steady. No buy from paused / SLEEP-off books. No BACK buy yet.
 - SLEEP skipped D2 (top10 81%, no sells reading — RISKY). HIT50-NOW NORMAL: CEO +49% (peak 2.71×), Bōlz −5%, Harry −15%, CTO −12%.
 - NEW: Falcor NEW-5M +41% (NEW-10M −26%); GROKTIMUS (three coins of that name) −6 to −37%.
+
+### 29 Nov 19:15 UK — HIT50-NOW forward test since the 03:44 split (data to 18:51 UK, half at 2× + 20%, 0.5 SOL)
+- NORMAL 46 closed +0.83 SOL, 14 won, 0 rugs, 14 reached 2×+ · RISKY 9 closed +0.21, 1 rug (4 more skipped by SAFE/SLEEP) · DANGER 17 closed −3.63, 8 rugs (3 skipped). First forward period in which NORMAL is positive on the bot's own sales.
+- Full HIT summary + strategy + ChatGPT prompt given to the owner 19:15 (links: exports/HIT_diagnosis_2911.txt, HIT_deep_2911.txt, ALL_books_buys.csv).
