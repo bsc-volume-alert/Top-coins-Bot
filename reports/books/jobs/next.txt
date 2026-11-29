@@ -1,1 +1,1 @@
-ax5 book_export.mjs DB NEW-5M,NEW-10M
+ax6 book_export.mjs DB NEW-15M,NEW-20M
