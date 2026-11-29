@@ -2768,3 +2768,11 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - New buys 2436–2446: zotpfy VOL100K −100%; copycat NEW-5M −33%; Rich 2 books −19/−21%; VOL100K/300K YPNSU6, WfvS86 open; FARM-90K JENSEN open.
 - FARM-90K −0.841 (20%), 135 buys, 35 won — flat.
 - Runners 224 (was 213): nelson 22PcUd and Fortnite2 AtusU6 first seen over the line (look); others thin (ZEN 37mT4g, FOIL, LEFFUD). No missed runner with $10K+ liquidity.
+
+### HIT50 box — settled (cf0dc59, 29 Nov 2026 04:30 UK; owner 04:13–04:21: "hidden means lost … finalize the HIT50 scenario")
+- HIT50-NOW is a card again; HIT50-NORMAL / -RISKY / -DANGER tagged "breakdown of HIT50-NOW · not extra buys" (counted from 03:44 in their SINCE THE SPLIT box).
+- Every card says what it is: real books show their first-wallet entries (whole history); HIT50-5M/10M, HIT100-5M/10M "later buyer · N first-wallet entries" — FALLBACK USED (amber, latest coin/time) if one ever buys a coin first; views "view of … · buys nothing" on the card and in the ranking table. The two fee views stay as cards (tagged).
+- Nothing stopped, removed or hidden; all six HIT books keep buying. Two second opinions (ChatGPT 04:06, 04:12, 04:17) agreed: keep HIT100-NOW (8 first entries incl. Meme 8.6×, ZCAT 3.1×); delayed books can in code act as a fallback (timed from the hit, not from the earlier buy) — 0 cases in 203 buys; turning them into a pure fallback is a separate later decision.
+- Still to record (agreed, not built): when the risk reading ARRIVES vs the buy; a hand-sale ledger (time, amount, price) for the wallet.
+- Cards are still ranked most profitable first, so the three breakdown cards are not always next to HIT50-NOW — the tags carry the link.
+- Next (his word): FARM-90K or VOL100K study.
