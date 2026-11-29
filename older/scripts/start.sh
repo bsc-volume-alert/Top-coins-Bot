@@ -54,9 +54,11 @@ if [ -n "$FROM" ] && [ ! -f "$DB" ]; then
 fi
 [ -n "$PROFILE" ] && [ ! -f "$OUT/$NAME.profile" ] && echo "$PROFILE" > "$OUT/$NAME.profile"
 pm2 delete older older-pub >/dev/null 2>&1 || true
+# memory cap 2,048 MB (29 Nov 2026 02:36 UK, owner: "we need a huge amount of memory… this is just the beginning"): the droplet has 3.9 GB with 2.6 GB free
+# at 827 MB used by the bot; 1,100 MB had become the limit. Leaves ~1.5 GB for the system, the publisher and read-only jobs (512 MB each).
 OLDER_OUT="$OUT" OLDER_DB="$DB" OLDER_SOLANA_WIDE="$WIDE" OLDER_SITE_KEY="$SITE_KEY" OLDER_RUN_NAME="$NAME" OLDER_ENTRIES_UNTIL="$UNTIL" OLDER_COMMIT="$(git -C "$HERE" rev-parse HEAD 2>/dev/null || true)" \
   OLDER_BOOKS="$BOOKS" OLDER_GATES="$GATES" OLDER_REBUY="$REBUY" OLDER_MIN_AGE_H="$MINAGE" OLDER_WARM_FROM="$WARM_FROM" OLDER_GATE_MODE="${OLDER_GATE_MODE:-}" OLDER_REPAIR="${OLDER_REPAIR:-}" OLDER_NEWCOINS="$NEWCOINS" \
-  pm2 start src/main.mjs --name older --cwd "$HERE" --node-args="--max-old-space-size=1100" --kill-timeout 20000 --time >/dev/null
+  pm2 start src/main.mjs --name older --cwd "$HERE" --node-args="--max-old-space-size=2048" --kill-timeout 20000 --time >/dev/null
 OLDER_OUT="$OUT" OLDER_JOB_DB="$DB" pm2 start scripts/publish.sh --name older-pub --cwd "$HERE" --interpreter bash >/dev/null
 pm2 save --force >/dev/null
 IP="$(hostname -I | awk '{print $1}')"
