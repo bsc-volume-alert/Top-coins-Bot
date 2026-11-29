@@ -3063,3 +3063,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Wider exits on TRADING: h20 −2.31, h30 −8.07, h40 −17.63. All six HIT books on TRADING = 277 buys on 182 coins, the two NOW books = 205 on the same 182 → the delayed books add no coin.
 - Verdict: no screen tested is profitable automatically. TRADING = SURF/TRENCH watched group; NORMAL stays the SLEEP rule.
 - BACK gaps confirmed in the code (engine _backFrom): it checks only that the NEW book's position is sold. Not checked: (1) another wallet position still holding the coin, (2) BACK100 buying while BACK50 still holds, (3) fresh risk class. BACK tally now 6 closed = +0.42 SOL.
+
+### 29 Nov 23:28 UK — check (data 23:17)
+- Fine: 1113485, up 100 min (restarted 21:36 with the new key), 829 MB. SLEEP. Jupiter errors 208, GMGN limited 2. No paused / SLEEP-off buy.
+- HIT50-NOW (all NORMAL by top10 <35%): BULL −23%, SHAMBLES −6%, PUMPFOGGY +37% (2.66×), Sigma 5PEAaL −20%; RSA (top10 35.0%) cancelled.
+- BACK100 #2931 4tE4fQ at $108K 23:12 (from NEW-5M #2914, sold by hand) +1% so far, 1.55×. Jupiter sells 6,118 at the buy. BACK50 #2915 entry same coin still "filled" — the gap ChatGPT named (BACK100 buying while BACK50's entry is open). #2915 has since reached 2.82× after its h20 sold at −21%.
+- NEW: Sigma NEW-10M +17%, NEW-15M −47%; Falcor −31%, CAT −36%.
+- Owner 23:11–23:25: agreed the 4 proposals + 2 BACK checks + trading screen on HIT50/100-NOW in SURF/TRENCH (awaiting the final "go"). Asked about FEE2: HIT50-NOW fees ≥2 SOL 76 buys −2.06 0 rugs 14 runners vs <2 SOL 184 −17.60 37 rugs 20 runners. Holders backwards (rugs 1,120–2,550, runners 202–1,980) — not used.
