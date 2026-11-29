@@ -2656,3 +2656,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Wallet halves (split 27 Nov 16:56 UTC): −11.06 / −12.40. Without its best coin −24.92, without its best three −27.63 (4chanpump +732%, Artcoin +708%, Artcoin +646%).
 - Max simultaneous exposure: not computable from the published data (513 first buys carry no 25% sale row).
 - Conclusion: first-only cuts the rules' loss from −60.80 to −23.46 but does NOT make the rules profitable; the profit is his hand selling. "Several books bought it" is known only afterwards.
+
+### Check 29 Nov 2026 01:29 UK (data 01:07)
+- Memory 794 MB at 25 min (798 at 15) — steady. Data build 6a83845; later pushes 46931e3 (paper wallet: one position per coin, first filled buy — Held now, Total, own sales), cceb0d8, a27f3d0 (page opens at 0.5 SOL) live per his 01:26 screenshot. Jupiter/GMGN limited 0.
+- His page 01:26 (0.5 SOL, 20% stop, since first hand sale 27 Nov 20:02): wallet Total +8.772 = his 52 hand sales +45.466 (rules on the same +14.596) + rules on the other ~392 wallet buys ≈ −36.69. Last 24 h −4.380 (hand +29.286). Every buy as before +41.672 (1,219 buys). Own-sales box: 50 coins +44.270 vs Total's 52 / +45.466 — two-sale counting gap between the boxes, not yet explained (offered to align, his go).
+- New buys 2346–2348: twizzy NEW-10M −9%, CONFIRM-15 −27%; RIZZMAS3 NEW-20M −24%.
+- Runners reached 174 (was 171): FAUCET Fkr3YZ $111.6K — bought by 7 books (wallet buy NEW-5M at $31K) but the rules had sold at −12 to −35% before it ran; MoonBoy 7FLjtt missed ($11K at 5 min, liq $25K); KSED GuMX3c first seen $1.4M, liq $1.4K (thin).
+- FARM-90K unchanged −1.256 (20%), 124 closed.
