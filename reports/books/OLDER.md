@@ -2902,3 +2902,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: 8c8efea (tap-twice switch + BUYING NOW line) started 11:20, 755 MB. SAFE switched on by the owner at 11:16 UK; kept through the restart. Buying: HIT50-NOW (NORMAL only), NEW-5M/10M/15M/20M. Jupiter errors 29 since restart, limited 0; GMGN limited 0. No paused-book buy.
 - FIRST SAFE SKIP: SpaceX HIT50-NOW 11:18 — 4,884 sells, top10 41% (DANGER) → cancelled, not bought.
 - Before SAFE: MoonBoy DANGER (5,179, 30%) 11:02 −35%, HIT50-5M −41%, HIT50-10M −49%. XRPCOMMA DANGER still open.
+
+### 29 Nov 12:08 UK — check (data 12:01)
+- Fine: 8c8efea up 40 min, 814 MB. SAFE on (since 11:16). Jupiter errors 89 since restart, limited 0; GMGN limited 0. No buy from paused or SAFE-off books. Owner made 2 paper hand sales.
+- SAFE skipped a 2nd coin: WOLF21 (3SwVWz, a different coin from his NEW-5M WOLF21) HIT50-NOW 11:41 — 266 sells but top10 61% (RISKY) → cancelled. A cancelled buy is not followed afterwards, so what skipped coins did later is not recorded (gap: post-skip tracking).
+- XRPCOMMA DANGER (bought 10:43, before SAFE) closed −97.5% (peak 1.28×). Danger since 03:44: 10 bought, 7 of them −96% to −98%.
+- Pending his go: b30c981 (list keeps scroll place) + b79c58c (windows count by SALE time, sold/bought columns).
