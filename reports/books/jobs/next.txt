@@ -1,1 +1,1 @@
-n20x1 book_export.mjs DB NEW-20M
+ax1 book_export.mjs DB HIT50-NOW,HIT50-5M,HIT50-10M,HIT100-NOW,HIT100-5M,HIT100-10M
