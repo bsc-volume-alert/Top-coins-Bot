@@ -57,7 +57,7 @@ pm2 delete older older-pub >/dev/null 2>&1 || true
 OLDER_OUT="$OUT" OLDER_DB="$DB" OLDER_SOLANA_WIDE="$WIDE" OLDER_SITE_KEY="$SITE_KEY" OLDER_RUN_NAME="$NAME" OLDER_ENTRIES_UNTIL="$UNTIL" OLDER_COMMIT="$(git -C "$HERE" rev-parse HEAD 2>/dev/null || true)" \
   OLDER_BOOKS="$BOOKS" OLDER_GATES="$GATES" OLDER_REBUY="$REBUY" OLDER_MIN_AGE_H="$MINAGE" OLDER_WARM_FROM="$WARM_FROM" OLDER_GATE_MODE="${OLDER_GATE_MODE:-}" OLDER_REPAIR="${OLDER_REPAIR:-}" OLDER_NEWCOINS="$NEWCOINS" \
   pm2 start src/main.mjs --name older --cwd "$HERE" --node-args="--max-old-space-size=1100" --kill-timeout 20000 --time >/dev/null
-OLDER_OUT="$OUT" pm2 start scripts/publish.sh --name older-pub --cwd "$HERE" --interpreter bash >/dev/null
+OLDER_OUT="$OUT" OLDER_JOB_DB="$DB" pm2 start scripts/publish.sh --name older-pub --cwd "$HERE" --interpreter bash >/dev/null
 pm2 save --force >/dev/null
 IP="$(hostname -I | awk '{print $1}')"
 [ "$NEWCOINS" = 1 ] && echo "new-coin books ON (NEW-5M, NEW-10M, NEW-15M, NEW-20M)"
