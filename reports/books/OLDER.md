@@ -2663,3 +2663,33 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - New buys 2346–2348: twizzy NEW-10M −9%, CONFIRM-15 −27%; RIZZMAS3 NEW-20M −24%.
 - Runners reached 174 (was 171): FAUCET Fkr3YZ $111.6K — bought by 7 books (wallet buy NEW-5M at $31K) but the rules had sold at −12 to −35% before it ran; MoonBoy 7FLjtt missed ($11K at 5 min, liq $25K); KSED GuMX3c first seen $1.4M, liq $1.4K (thin).
 - FARM-90K unchanged −1.256 (20%), 124 closed.
+
+### Book-by-book, rules only, 0.5 SOL (29 Nov 2026 01:35 UK, entries to 01:07; discussion only — no change)
+| book | buys | won (25%) | 20% stop | 25% stop | wallet first-buys | wallet first t25 | last 24 h t25 | peaked ≥2× |
+|---|---|---|---|---|---|---|---|---|
+| HIT50-NOW | 246 | 56 | −21.01 | −25.99 | 181 | −15.12 | −18.75 | 69 |
+| HIT50-5M | 102 | 21 | −13.27 | −15.17 | 0 | 0 | −11.62 | 24 |
+| VOL100K | 128 | 22 | −12.75 | −13.76 | 100 | −13.32 | −3.51 | 32 |
+| RUG450 | 60 | 8 | −8.11 | −8.82 | 25 | −3.92 | −1.66 | 12 |
+| HIT50-10M | 59 | 8 | −7.37 | −8.24 | 0 | 0 | −6.11 | 12 |
+| NEW-10M | 208 | 46 | −6.13 | −10.35 | 62 | −3.59 | −6.43 | 45 |
+| NEW-15M | 87 | 21 | −5.74 | −6.26 | 6 | −0.17 | −2.17 | 18 |
+| HIT100-NOW | 63 | 10 | −5.44 | −5.76 | 8 | −0.42 | −3.17 | 14 |
+| NEW-20M | 104 | 18 | −5.12 | −5.96 | 13 | −0.39 | −3.33 | 25 |
+| NEW-5M | 315 | 75 | −4.90 | −8.63 | 305 | −8.53 | −4.58 | 86 |
+| WAIT5-UP | 90 | 19 | −3.99 | −5.34 | 0 | 0 | −3.88 | 21 |
+| CONFIRM-15 | 111 | 21 | −3.90 | −5.76 | 0 | 0 | −4.50 | 28 |
+| FARM-90K | 124 | 29 | −3.14 | −5.65 | 124 | −5.65 | −9.52 | 63 |
+| HIT100-10M | 14 | 1 | −2.62 | −2.68 | 0 | 0 | −2.12 | 4 |
+| HIT100-5M | 22 | 4 | −2.59 | −2.95 | 0 | 0 | −2.03 | 5 |
+| CONFIRM-20 | 93 | 21 | −2.33 | −4.16 | 0 | 0 | −3.36 | 23 |
+| CONFIRM-30 | 73 | 15 | −2.20 | −4.21 | 0 | 0 | −2.67 | 16 |
+| FAST-1M | 25 | 6 | −1.36 | −1.81 | 12 | −1.31 | −0.62 | 5 |
+| VOL500K | 3 | 0 | −0.77 | −0.83 | 0 | 0 | −0.50 | 0 |
+| RUG950 | 3 | 1 | −0.39 | −0.39 | 0 | 0 | 0 | 1 |
+| VOL300K | 5 | 1 | −0.31 | −0.22 | 0 | 0 | −0.14 | 0 |
+| FAST-3M | 19 | 4 | −0.22 | +0.14 | 6 | −0.15 | −0.52 | 5 |
+| FAST-5M | 22 | 5 | −0.22 | +0.23 | 10 | −0.15 | +0.87 | 4 |
+- Every book loses on its own rules except FAST-3M/5M (tiny). The rules cannot rank the books; the hand sales per book (database only) are the deciding figure.
+- Never first (no wallet position): HIT50-5M, HIT50-10M, HIT100-5M, HIT100-10M, CONFIRM-15/20/30, WAIT5-UP, VOL300K, VOL500K, RUG950.
+- Proposed to him (discussion): cut-clear 7 (HIT50-5M, HIT50-10M, HIT100-5M, HIT100-10M, VOL300K, VOL500K, RUG950); likely 2 (HIT100-NOW, RUG450); watch VOL100K, FARM-90K; decide HIT50-NOW on its hand-sale figure.
