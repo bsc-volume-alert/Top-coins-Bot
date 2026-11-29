@@ -2634,3 +2634,11 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - New buys 2307–2313: DEGENERATES NEW-20M −28%; AI 92eqqN HIT50-NOW/HIT50-5M/HIT100-NOW/VOL100K (−14/−20/−16/+2%); titter HIT50-NOW −18%; BABYPEPE NEW-10M −19%.
 - Runners reached 164 (pool 142, price 13, look 9), was 159. New: Fortnite2 JDpLSH (missed, liq $10K), MoonBoy DxyomB (missed, Jupiter price, liq $80K, cap $66K at 5 min), Optimus 9wA4YA (missed, liq $81K, cap $62K at 5 min), AI 92eqqN (HIT50-NOW at $51K, max 2.31x), Fortnite2 Ak2M64 met-dbc (11 holders, liq $3.7K) and Fapcoin 5xLppX (1 holder, liq $1.6K) — thin, not tradeable.
 - FARM-90K: 123 closed of 123, 30 won, 20% stop −1.064 (was −0.872 at 00:11) — still falling. Watcher: 367 followed, 427 requests/h, 0 skipped.
+
+### Check 29 Nov 2026 01:06 UK (data 00:57)
+- Build 6a83845 (Held now top 10 by best buy, built from every open buy) up 15 min since 00:42 (he restarted by hand), memory 798 MB — same climb as last restart (817 at 15 min). Jupiter/GMGN limited 0. Snowball kept 6, no new hit.
+- Fortnite2 Ht6NzH: not missing — he had sold all 9 buys by hand (one "all" tap sells every buy of the coin); rules still held them at 4.6–10.1x at 00:43.
+- Duplicate buys (his question 01:00): whole run, 25% stop, 0.2 SOL: first buy of the 410 multi-bought coins +3.26 SOL (avg +4%), the 1,137 later buys of the same coins −36.45 SOL (avg −16%); first buy's peak ≥ every later buy on 340/410. Proposed: money view (Held now, Total) counts first buy only; books keep buying on paper. Sent to ChatGPT for a second opinion; no go yet.
+- New buys 2314–2345 (32): FAUCET 7 books (−12 to −35%), DOOMER 4, CASHR 4, RIZZMAS3 6 (open), guy 3, FIX6900 3; Lesbinu HIT50-NOW +44%.
+- Runners reached 171 (pool 143, price 15, look 13), was 164. Missed with liquidity: Zhaki CNEdYX ($98K at 5-min look, liq $89K), NEX Ai EfpzAL ($17K at 5 min → $101K, liq $34K), UndoCat 6sYMs5 ($42K at 5 min, pool), $COIN 62zhFu (first seen $117K, liq $122K). First seen already over the line / thin: TERCES, GTA (liq $683), XRP GfGbTL.
+- FARM-90K: 124 closed, 30 won, 20% stop −1.256 (−1.064 at 00:24) — still falling.
