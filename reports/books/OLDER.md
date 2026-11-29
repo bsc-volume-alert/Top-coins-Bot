@@ -2987,3 +2987,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: 70a154a up 55 min, 826 MB (698 at 20 min: +128 in 35 min). SLEEP (SURF→SLEEP flick at 16:56). GMGN limited 0; Jupiter errors steady. No buy from paused / SLEEP-off books.
 - SLEEP skipped Anthropic XJUuNx (3,210 sells, top10 80% — DANGER). Bought NORMAL: Air −28%, KURO −6%, pup −3%, WLFI CPm46y −13%.
 - pup = a BACK50 case: NEW-5M bought 17:14 ($34K), sold −36%, then reached $50K at 17:19 (HIT50-NOW −3%). BACK50/BACK100 built (1113485), not pushed — waiting for his go.
+
+### 29 Nov 18:09 UK — check (data 18:01)
+- Fine: 1113485 (BACK50 / BACK100) started 17:41, 712 MB; log "[books] bought-back books ON: BACK50, BACK100". SLEEP; buying = HIT50-NOW (NORMAL), NEW-5M/10M/15M/20M, BACK50, BACK100. GMGN limited 0; Jupiter errors steady. No buy from paused / SLEEP-off books.
+- No BACK buy yet. SLEEP skipped TikTok US (top10 81% — RISKY). HIT50-NOW NORMAL: PCAT −22%, Groktimus −12%.
+- NEW: MilkFrog NEW-5M +34% (NEW-10M −31%), capy NEW-10M −21%, pup NEW-20M −15%, GROKTIMUS 4uA8Hh NEW-5M +2%.
