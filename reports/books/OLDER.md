@@ -2761,3 +2761,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - spec H50SPLIT (t = 29 Nov 03:44 UK). normal: < 2,500 sells in the last hour AND top 10 < 35%; risky: one of the two, or a figure unknown (only a 1-hour count counts); danger: 5,000+ sells, or both.
 - Three view cards HIT50-NORMAL / -RISKY / -DANGER over HIT50-NOW's own buys; HIT50-NOW's card hidden while they show (it keeps buying; the three add up to it). Each card: history before the split, SINCE THE SPLIT on t20, and since the split on h30 (half at 2×, rest 30% trail). Held now labels HIT50-NOW coins normal / risky / DANGER.
 - History (drawn on, 247 buys to 01:49): normal 154 −0.64 (3 rugs, 18 runners ≥3×); risky 37 −4.26; danger 56 −16.59 (26 rugs, 3 won). Decision rule (his): keep all three; drop one only if it is truly bad on buys since the split.
+
+### Check 29 Nov 2026 04:00 UK (data 03:41 — before the 03:49/03:56 pushes)
+- Jupiter/GMGN limited 0. Pushed since: b7cb989 (HIT50-NOW risk split), 7504bf1 (Held now names the risk card) — 7504bf1 went up with test 60 failing (it looks for the old line `var bk=…,o=seenH[t.id]`); page code parses; fix of the test pending his word (he stopped the fix 03:58).
+- HIT50-NOW split, forward (buys after 03:44 count in the cards; these were just before): Anthropic Dc8oBb 4,423 sells / top10 78% → DANGER, −98% (rug); TikTok US 3,088 / 81% → DANGER, −35%; peanooh 638 / 10% → NORMAL, −22% on t20 but 2.67× on the wider stops at 03:55.
+- New buys 2436–2446: zotpfy VOL100K −100%; copycat NEW-5M −33%; Rich 2 books −19/−21%; VOL100K/300K YPNSU6, WfvS86 open; FARM-90K JENSEN open.
+- FARM-90K −0.841 (20%), 135 buys, 35 won — flat.
+- Runners 224 (was 213): nelson 22PcUd and Fortnite2 AtusU6 first seen over the line (look); others thin (ZEN 37mT4g, FOIL, LEFFUD). No missed runner with $10K+ liquidity.
