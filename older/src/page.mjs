@@ -446,7 +446,7 @@ var PREV={},LAST=null,ST=null;
 // while its fresh figures are fetched.
 var BUSY=0,FORCE=0,SEEN={},SEENQ=[];['touchmove','scroll','wheel'].forEach(function(ev){window.addEventListener(ev,function(){BUSY=Date.now()},{passive:true,capture:true})});
 function calm(f){var P=null,has=false;setInterval(function(){if(has&&Date.now()-BUSY>=1000){var a=P;P=null;has=false;f(a)}},300);return function(a){if(Date.now()-BUSY<1000){P=a;has=true;return}has=false;f(a)}}
-var HALL=false,RALL=false,RSORT='',PARTS={},LZ={},NEAR={},FRESH={},GRP={},VG=null,FXG=null,TOP={},TOPC={},TOPL=[],TOPF='';
+var HALL=true, /* 29 Nov 2026 03:13 UK (owner): every held coin shown, scroll down for the rest; a button shows the top 10 only */RALL=false,RSORT='',PARTS={},LZ={},NEAR={},FRESH={},GRP={},VG=null,FXG=null,TOP={},TOPC={},TOPL=[],TOPF='';
 // THE TOPICS (booksApi topics): a card's topic colour, as a style for its name / for a table cell; TOPF = the topic chosen in the row of chips (none = every card)
 function tc(k){var t=TOPC[TOP[k]];return t?t.color:''}function tcs(k){var c=tc(k);return c?' style="color:'+c+'"':''}function tst(k){var c=tc(k);return c?' style="box-shadow:inset 3px 0 0 '+c+'"':''}
 // a card's two tables, filled in (or brought up to date) — only ever called for a card on or near the screen. If the card is
