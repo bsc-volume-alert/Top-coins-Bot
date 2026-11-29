@@ -2912,3 +2912,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 ### 29 Nov 12:39 UK — check (data 12:31)
 - Fine: 8c8efea up 70 min, 879 MB. Owner switched SAFE 11:16 → DEGEN 12:30 UK (he's back). Jupiter errors 149 since restart, limited 0; GMGN limited 0. No paused-book buy; no SAFE-off book bought while SAFE.
 - SAFE skips (4 in 74 min): SpaceX DANGER (4,884, 41%), WOLF21 3SwVWz RISKY (266, 61%), JENSEN 9bJ9tt DANGER (4,527, 37%) 12:22, NVIDIA RISKY (2,495, 51%) 12:28. Bought: NEMU NORMAL (1,004, 13%) −18%.
+
+### 29 Nov 13:05 UK — stuck sales, write-off, GBGER (FAST-5M)
+- Three hand sales stuck "selling all…": #2013 and #2368 RUG450(+RUG950), #2077 GBGER FAST-5M — all pool-priced, pools with NO trade for 4.6 h / 10.4 h / 11.3 h; the write-off refused every pool-priced buy ("can always be sold"), so the cross never appeared. Fixed (2b26a8e, on his "yeah"): pool-priced buys can be written off after an HOUR without a trade (spec WRITE_OFF_POOL_MIN_S); routed-quote buys stay at 10 min. Pushed with b30c981 (scroll) + b79c58c (windows by sale time).
+- GBGER #2077 FAST-5M, 28 Nov 19:07 UK: doubled in 5 min to $61K; 111 holders, 13 buyers / 16 traders in 5 min, total fees 0.06 SOL (almost no real trading), fresh wallets 54%, bundlers 21%, top10 19%, no Twitter, liquidity $17.7K (Jupiter $7.6K). Peak 1.50×; 20% trail sold +18.7%, stop-from-buy −22%; then the pool died (no trade since ~02:34 UK).
+- Across all 69 FAST buys: fees < 1 SOL = 8 buys (+0.41 SOL h20, 4 won, 2 reached 2×); fees ≥ 1 = 61 (−1.97, 17 won, 16 reached 2×). Fresh wallets ≥ 40% = 3 buys only. Too few to make a rule; worth a badge.
