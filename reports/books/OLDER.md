@@ -3027,3 +3027,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: 1113485 up 215 min, 820 MB (flat). SLEEP. GMGN limited 5; Jupiter errors steady. No paused / SLEEP-off buy. No new BACK buy.
 - SLEEP skipped one coin (top10 80% — RISKY). HIT50-NOW NORMAL: PINKJAK +5% (then 3.14× — early stop), SLOP −17%, Cicero −18%, SolSZN open.
 - NEW: DOGGO all four NEW books −21 to −39%; DELIA −23%; SOLJAK −17%.
+
+### 29 Nov 21:52 UK — check (data 21:41)
+- Fine: 1113485 restarted 21:36 (owner's new site key), 690 MB. SLEEP. GMGN limited 0. No paused / SLEEP-off buy. No new BACK buy.
+- Site key changed by the owner at 21:36 (he had shared the link with a friend). Two-step login (Google Authenticator, scripts/2fa-setup.sh) built — 56d0033, local, 382 tests pass — waiting for his go.
+- SLEEP skipped two risky coins (top10 81% and 80%). HIT50-NOW NORMAL: SolSZN −2%, RSA −17% (peak 1.73×). NEW: CwWb5i NEW-5M +20% (NEW-10M −17%), nom −13/−23%, FSonfT −14%.
