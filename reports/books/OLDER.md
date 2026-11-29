@@ -3083,3 +3083,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - PAUSED from 23:40 (cards and open buys kept): HIT50-5M, HIT50-10M, HIT100-5M, HIT100-10M, RUG950, VOL300K, VOL500K, FAST-1M/3M/5M, WAIT5-UP, CONFIRM-15/20/30 (plus FARM-90K, VOL100K, RUG450 from 06:47). Buying now: NEW-5M/10M/15M/20M, HIT50-NOW, BACK50, BACK100 (+ HIT100-NOW in SURF/TRENCH). Owner: re-add the paused ones slowly after clarifying each.
 - Two-step login kept unpushed, rebased onto 8cbbd75 (local branch twofa).
 - Skipped coins are cancelled entries carrying the reason; the checks must report any that later reach $100K (does the 14% line miss runners?).
+
+### 29 Nov 23:55 UK — PUSHED 3b21082 (owner's go 23:47): SURF exit
+- SURF: wallet row of a HIT50-NOW / HIT100-NOW / BACK buy (no NEW book sharing it) = half at 2× + 30% trail; NEW-book buys stay half at 2× + 20%. SLEEP 20%; TRENCH 60% rug guard. Code: book.mjs modeStop, spec SURF_WIDE.
+- Why: screened HIT buys (123) h20 +0.62, h25 −0.99, h30 +0.72 (halves +0.76/−0.03), t30 +0.53, h40 −6.14. NEW wallet buys (410) h20 −7.48 vs h30 −19.17.
+- Switching SURF→SLEEP narrows an open HIT row from 30% to 20%: one already >20% under its high sells at the next price.
