@@ -2976,3 +2976,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: 2b26a8e up 200 min, 884 MB. DEGEN(=SURF). GMGN limited 11 (+1 in 40 min). No paused-book buy. 51 new buys — strong hour.
 - HIT50-NOW: MrBeast RISKY closed +117% (peak 3.63×); Ani 9nHXX4 RISKY (top10 36%) +108% (HIT50-5M +67%); Dominus NORMAL A-grade +74%; USELESS NORMAL +55%; vip NORMAL A-grade +17% though it went to 4.22× (early stop again); Bull NORMAL −1%; Ani 9rpPQ3 NORMAL A-grade −23%; GRADCHAN DANGER (7,810 sells) open; BADEND open.
 - NEW: Greg DscMd4 NEW-10M +237% (CONFIRMs +47%); Ani 6fi58G NEW-5M +94%; Ani AZ6TWB NEW-5M +28%; Greg 3gaEH2 NEW-10M +25%. RUG950 −28%, −25%; FAST −18/−19%.
+
+### 29 Nov 17:00 UK — check (data 16:53) — THREE MODES LIVE
+- Fine: 70a154a (SLEEP/SURF/TRENCH + wallet row + 6-hour after-sale) started 16:33, 698 MB. Owner switched to SLEEP at 16:34. GMGN limited 0 since restart; Jupiter errors steady.
+- Wallet row confirmed (job mr1): every buy since the restart carries it (#2797 on: 25 rows, was 24). Example #2803 GINGER NEW-10M: wallet row sold half at 2× and closed +105%.
+- SLEEP obeyed: after 16:34 only NEW books and HIT50-NOW NORMAL bought (BFBULL 1,324 sells/top10 10% +10%; moneymaxxing 2,494 sells/top10 20% −20%). Before the switch: SI NORMAL +10% (HIT50-5M +2%, HIT100-NOW −19%), BADEND HIT50-10M +66%, VOL300K 1yQeZv −59% (3rd VOL300K loss today), GRADCHAN DANGER closed −97%.
+- NEW: SHREK NEW-5M +75% (CONFIRM-15 +39%, the rest −17 to −38%); moneymaxxing −25/+1/−21%; GINGER NEW-5M −30%.
