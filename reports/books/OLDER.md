@@ -2817,3 +2817,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - FARM-90K −1.223 → −1.039 (20%), 138 closed, 36 won.
 - Runners 271 (was 252). Missed with liquidity: FOMOMAN 8SAWgL ($68.7K at 5-min look, liq $75K), USAID 8m8eM5 ($78.2K, liq $83K), SpaceX 5Cg1mw ($18K → $104K, liq $39K), KarenBench 38F5qx ($7.9K → $100K, liq $12K); thin: AI BFXQVC.
 - NEW books export for the second opinion: exports/NEW_books_buys.csv (750 buys, every reading, all 24 exits, hand sales); prompt given to him 05:2x.
+
+### NEW-15M / NEW-20M — every coin, every reading (29 Nov 2026 06:00 UK; exports/NEW-15M-20M_deep_2911.txt)
+- NEW-15M 91 buys, h20 −5.34: 13 runners ≥3× only +0.63 (avg +9.7%), 22 mid +0.50, 56 duds −6.47 (avg −23%). 8 of 13 runners stopped out with a held peak under 1.3×. Median hold 90 s.
+- NEW-20M 109 buys, h20 −4.66: 11 runners +0.57 (avg +10%), 28 mid +1.06, 70 duds −6.30 (avg −18%). 8 of 11 runners stopped out early. Median hold 113 s.
+- No rugs. Readings by fifths (top 10, bundlers, snipers, dev holds, fees, trade fees, fresh wallets, holders…): no separation; runners in every fifth. Creator still holding: 15M +0.49 (13 buys), 20M −0.49 (20).
+- Hand sales: 15M 7 coins at 1.3–4.4× (peaks 1.8–12×), 20M 8 coins at 1.0–3.9× (peaks 1.4–44×).
+- Same picture as 5M/10M but weaker: the automatic rule catches almost nothing of their runners (they come in later and higher, and are shaken out); their value is the few coins they find FIRST (15M 7, 20M 13) and his hand sales.
