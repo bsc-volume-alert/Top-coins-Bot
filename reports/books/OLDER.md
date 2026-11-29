@@ -2728,3 +2728,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - RUNNERS ≥3× (30): A keeps 8, B 8, C 15. All three drop nelson (14.6×, 2,407 sells), Artcoin (11.9×, 2,184), Fortnite2 HIT50-NOW buy (9.2×, 1,813 sells, fresh 11.7%). B and C keep aurbit (9.0×, H30 +84%).
 - TIMING (production): fresh_wallet_share comes from the GMGN gate reading — timely at the buy on 249 of 251. The h1_* fields come from Jupiter tokenStats requested AFTER the decision (e.snap; request median 0.57 s after, 72 of 250 over 1 s, max 20 s) — NOT available at the buy. A live filter on h1_sells must wait about a second for that answer and buy later (different price). vol_since_migration is the bot's own pool data (available).
 - Forward test proposal: view cards on HIT50-NOW's own buys (VIEWS with a fixed exit; rows already carry mk and gate.fresh) — A on t20, C on h30 (B overlaps A/C), plus the plain rug filter sells<2500 t20; the paper buy price is HIT50-NOW's, so slightly flattering vs a real wait for the stats; HIT50-NOW unchanged as control. Awaiting his word.
+
+### HIT50-NOW — rugs vs runners (29 Nov 2026 02:50 UK; owner 02:43: "I don't want to miss any runners … differentiate between the runners and the rugs")
+- 36 rugs; 28 runners ≥3× and 65 ≥2× that were not rugs; 4 rugs also peaked ≥2× (SNOWBALLO, mihao, X, Rockstar).
+- No clean split. Best single skip-rule losing NO 3× runner removes 9 of 36 rugs (ath ≥ $50.1K); best pair losing none removes 13–14 (sparse 5-min fields, fitted).
+- Sell count in the last hour, skip at ≥ X: 1,500 → 34 rugs out but 14 runners (incl. nelson, Artcoin, KarenBench, Fortnite2); 2,000 → 32 / 11; 2,500 → 31 / 7 (NVIDIA ×2, FOMO, MoonBoy, PEPE, 4nQLJ8, SNOWSHAR); 3,206 → 27 / 6; 5,000 → 10 / 2.
+- Keep every buy but SIZE by risk (20% trail, history): 0.25 SOL when sells ≥ 2,500 else 0.5 → −11.83; 0.1 SOL → −6.04 (all 0.5: −21.49). Every runner still bought.
+- Proposed (his word): a risk badge (busy-coin warning) on Held now and the coin rows; the paper wallet at a smaller stake on high-sell coins.
