@@ -3005,3 +3005,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 ### 29 Nov 19:14 UK — check (data 19:01)
 - Fine: 1113485 up 80 min, 821 MB (flat). Mode: TRENCH 18:49 → SLEEP 18:54 (first use of TRENCH). GMGN limited 1. No paused-book buy; no SLEEP-off book bought while in SLEEP (HIT100-5M GROKTIMUS 18:49 was during TRENCH). No BACK buy yet. 1 hand-sale request refused (manual refused 1).
 - HIT50-NOW NORMAL: GROKTIMUS BbG1KJ +107% (peak 3.23×; HIT100-5M −34%), santahat +1%. NEW: END −16%, clanker −9/−12%.
+
+### 29 Nov 19:45 UK — check (data 19:36) — FIRST BACK BUYS
+- Fine: 1113485 up 115 min, 827 MB (flat). SLEEP. GMGN limited 2; Jupiter errors steady. No paused / SLEEP-off buy.
+- BACK50 #2855 freg 28Knq7: NEW-5M bought 19:20 ($31K), sold −1%; at $51K 19:26 bought back (shared with HIT50-NOW) → +11% (peak 1.77×). Its NEW-10M buy (19:25) made +101%.
+- BACK100 #2859 Kimchi AdYMcU: NEW-15M bought 19:32 ($44K), sold −12%; at $101K 19:35 bought back — open.
+- HIT50-NOW NORMAL: Enshittification +16%, BTC +4%, SMYA −21%, USAID −32%, Kimchi −10% (peak 2.27×). NEW: REDEX −8 to −39%, P=NP 7ecSKq −24%.
+- GROKTIMUS 4uA8Hh (owner asked 19:26): 4 NEW buys, all sold; reached $114K at 18:41 but the pool feed recorded ZERO trades on it (no PumpSwap pool seen; address not ending in "pump") → HIT/BACK could not see it. Proposed (not built): BACK also from the Jupiter after-sale follow.
