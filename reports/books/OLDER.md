@@ -2830,3 +2830,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - FARM-90K −0.849 (20%), 143 closed, 38 won — TESLA ×2 and Claude AI −96% rugs.
 - Runners 286 (was 271): ICE DskNX5 missed ($17K at 5-min look → $104K, liq $39K); rest thin.
 - ALL-books export for the second opinion: exports/ALL_books_buys.csv (2,326 buys, 26 books, every reading, 24 exits, hand sales, peak while held). Whole-run wallet first buys (h20): −46.59 (halves −22.03 / −24.56).
+
+### 29 Nov 06:25 UK — total / 12 h / 6 h (data 06:10; half at 2× + 20%, 0.5 SOL, rules alone, by buy time)
+- Wallet (first buys): total −46.59 (1,052 buys) · 12 h −9.49 (182) · 6 h −4.84 (70).
+- Worst over 12 h: HIT50-NOW −5.52, HIT50-5M −3.27, VOL100K −2.24, CONFIRM-20 −2.21, CONFIRM-15 −2.15, NEW-10M −1.89, FARM-90K −1.80, NEW-5M −1.58. Only FAST-5M (+0.70) and FAST-1M (+0.03) positive (3–6 buys).
+- Hand sales (estimate from hand_mult_avg, PumpSwap costs, one per coin): total 74 coins +51.8 vs rule +16.2 on the same coins → with owner ≈ −11.0 whole run; 12 h 39 coins +16.2 vs +6.5 → ≈ +0.3; 6 h 20 coins +7.6 vs +5.3 → ≈ −2.5.
