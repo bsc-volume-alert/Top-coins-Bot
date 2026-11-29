@@ -2948,3 +2948,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: 2b26a8e started 13:01, 730 MB after 40 min (the 12:56 jump to 1,228 was the old run). Written off 3 (#2013, #2077, #2368 — the stuck sales). Mode: SAFE 13:24 → DEGEN 13:25. GMGN limited 2; Jupiter errors steady. No paused-book buy.
 - HIT50-NOW, all NORMAL, all small losses: FL6DBB −21%, CIRG −7%, opengoat −10% (peak 1.87×), Opengoat (other coin) −17%, P=NP −11%; YouTube RISKY (top10 72%) open. JOE (no reading at the buy) peaked 3.72× but the 20% stop sold it at −9% — the early-stop problem again.
 - opengoat also bought by NEW-10M −34%, HIT50-5M −1%, CONFIRM-15 −42%, NEW-15M −11%, WAIT5-UP −2%, NEW-20M −5%.
+
+### 29 Nov 14:14 UK — check (data 14:11)
+- Fine: 2b26a8e up 70 min, 836 MB (+106 in 30 min). DEGEN since 13:25. GMGN limited 4; Jupiter errors steady. No paused-book buy.
+- HIT50-NOW: YouTube RISKY (top10 72%) −93% and HIT50-5M −95%; COMM 8XoWnX DANGER (7,454 sells) +22% (5M +14, 10M +8); mihao DPKUwJ DANGER (6,110, top10 54%) open, peak 2.22× (+5M, 10M, HIT100-NOW open); SHADOWFAX NORMAL −11%; IBRL NORMAL A-grade (snipers 0) −20%.
+- IBRL also NEW-5M +70%, CONFIRMs −13/−14%, NEW-10M −20%, WAIT5-UP −17%.
