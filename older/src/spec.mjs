@@ -52,6 +52,13 @@ export const VOLG = { t: 1795811460, since: "27 Nov, 20:31", books: ["VOL100K", 
 // fill (snap.t <= fill.t); a figure not recorded or late is UNKNOWN, never zero — a rule with an unknown figure counts the buy as "not known in
 // time" (not bought by the rule), unless a known figure already fails it. Fitted on the 58 FAST buys up to fit_t (09:39 UK); every buy after
 // that is new to the rules. Volumes in ACTIVE are both Jupiter's (5 minutes and 1 hour, the same answer), so the ratio is like with like.
+// THE HIT50-NOW RISK SPLIT (owner's word 29 Nov 2026 03:40 UK, after two second opinions): HIT50-NOW's buys shown as three cards by the risk read
+// at the buy — every coin is still bought ("never miss a runner"); the HIT50-NOW card itself is not shown while they are (its total is the three
+// added together). normal: under 2,500 sells in the coin's last hour AND top 10 holders under 35%; risky: one of the two, or a figure unknown;
+// danger: 5,000+ sells, or both. History to 29 Nov 01:49 (247 buys, 20% trail, 0.5 SOL): normal 154 buys −0.64 SOL (3 rugs, 18 runners ≥3×),
+// risky 37 −4.26 (7, 5), danger 56 −16.59 (26 rugs, 5 runners, 3 won). The lines were drawn on that history: only buys from t on test them.
+export const H50SPLIT = { t: 1795923840, since: "29 Nov, 03:44", book: "HIT50-NOW", sells: 2500, danger_sells: 5000, top10: 0.35,
+  exits: { t20: ["trail", 0.20], h30: ["scale", 0.30] }, cards: { "HIT50-NORMAL": "normal", "HIT50-RISKY": "risky", "HIT50-DANGER": "danger" } };
 export const FASTX = { fit_t: 1795858800, fit: "28 Nov, 09:40", books: ["FAST-1M", "FAST-3M", "FAST-5M"],
   exits: { t20: ["trail", 0.20], t30: ["trail", 0.30] }, cards: { "FAST-FLOW": "t30", "FAST-SPEED": "t30", "FAST-ACTIVE": "t30", "FAST-QUIET": "t20" },
   flow: { bund_max: 0.10, move_max_s: 240, b1_share_max: 0.6 }, speed: { bund_max: 0.10, top10_max: 0.26, move_max_s: 240 },

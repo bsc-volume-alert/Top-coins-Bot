@@ -115,3 +115,13 @@ test("the paper wallet: one position per coin, its first filled buy — Held now
   assert.deepEqual(j2.held.map((r) => r.id), [fake.id], "the wallet given by the database decides, whatever is selected");
   for (const x of ["if(!all&&t.w===0)return;", "your paper wallet: one buy per coin, its first", "also bought by: ", "Every buy of every book, as before", "if(t.man.closed&&t.w!==0){yc++;yn+=mn;", "if(!SEL.s05){SEL.stake='0.5';SEL.s05=1}", "coins sold in full by you, one buy per coin (the wallet)", "TH('wl','in your wallet · first buys only'", "never first ('+o.f+' buys, all after another book)", "All the books together, whole run: "]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
 });
+
+test("HIT50-NOW split by risk (owner 29 Nov 2026 03:40 UK): normal / risky / danger from the 1-hour sell count and the top 10; an unknown is never safe; three cards that together are HIT50-NOW, which is hidden while they show", async () => {
+  const { h50Class } = await import("../src/page.mjs"); const H = S.H50SPLIT;
+  const r = (sells, top10, win = "1h") => ({ mk: { win, sells }, gate: { top10 } });
+  assert.equal(h50Class(r(263, 0.25)), "normal"); assert.equal(h50Class(r(2499, 0.349)), "normal");
+  assert.equal(h50Class(r(2500, 0.2)), "risky"); assert.equal(h50Class(r(100, 0.35)), "risky"); assert.equal(h50Class(r(null, 0.2)), "risky"); assert.equal(h50Class(r(100, null)), "risky"); assert.equal(h50Class(r(100, 0.2, "5m")), "risky", "a 5-minute count is not the last hour");
+  assert.equal(h50Class(r(5000, 0.1)), "danger"); assert.equal(h50Class(r(2600, 0.4)), "danger"); assert.equal(h50Class({}), "risky");
+  assert.deepEqual(Object.values(H.cards).sort(), ["danger", "normal", "risky"]); assert.ok(H.t > 1795900000 && H.since.includes("29 Nov"));
+  for (const x of ["H5G=(j.group&&j.group.h50)||null;", "SINCE THE SPLIT", "t.rk==='danger'?'DANGER'"]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
+});
