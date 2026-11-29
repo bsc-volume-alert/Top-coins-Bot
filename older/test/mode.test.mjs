@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { mkEngine, swap, T0 } from "./helpers.mjs";
 import * as S from "../src/spec.mjs";
 const M = "MintAAApump", tick = () => new Promise((r) => setImmediate(r));
-const info = (sells, top10) => ({ ath_price: 0.0001, total_supply: "1000000000", total_fee: "20", link: { twitter_username: "x" }, price: { sells_1h: sells }, stat: { top_10_holder_rate: String(top10) } });
+const info = (sells, top10, phish) => ({ ath_price: 0.0001, total_supply: "1000000000", total_fee: "20", link: { twitter_username: "x" }, price: { sells_1h: sells }, stat: { top_10_holder_rate: String(top10), ...(phish != null ? { top_entrapment_trader_percentage: String(phish) } : {}) } });
 const mk = (reading, mode) => { const e = mkEngine(); e.feedUp(T0 - 60); e.rebuy = false; e.setBooks(S.HIT_BOOKS); e.pause(["FARM-90K"]); if (mode) e.setMode(mode);
   e.gates = S.GATES_11; e.gateMode = "label"; let now = T0; e.clock = () => now; e.at = async (t) => { now = t; await tick(); }; e.readGate = () => Promise.resolve(reading);
   e.coin(M, { pool: "PoolA" }); e.historyFrom(M, T0); e.migrated(M, T0); return e; };
@@ -22,12 +22,18 @@ test("SAFE: HIT50-NOW buys a NORMAL coin (sells < 2,500 and top 10 < 35%)", asyn
   const e = mk(info(1200, 0.22), "safe"), a = await run(e); assert.equal(a.length, 1); assert.equal(a[0].status, "filled", a[0].flags.join("; "));
 });
 test("SAFE: HIT50-NOW skips a DANGER / RISKY coin, with the reason written on the buy", async () => {
-  for (const [s, t] of [[6000, 0.2], [3000, 0.2], [1200, 0.4]]) { const e = mk(info(s, t), "safe"); let seen = null; const after = e._after.bind(e); e._after = (en, ...r) => { seen = en; return after(en, ...r); };
+  for (const [s, t] of [[6000, 0.2], [3000, 0.2], [1200, 0.4], [1200, 0.10]]) { const e = mk(info(s, t), "safe"); let seen = null; const after = e._after.bind(e); e._after = (en, ...r) => { seen = en; return after(en, ...r); };
     const a = await run(e); assert.equal(a.filter((x) => x.status === "filled").length, 0, `${s} sells, top 10 ${t}: not bought`); assert.equal(e.stats.safeSkipped, 1);
-    assert.ok(seen && seen.status === "cancelled" && seen.flags.some((f) => /SLEEP mode: HIT50-NOW buys NORMAL coins only/.test(f)), "the reason is written on the cancelled buy"); }
+    assert.ok(seen && seen.status === "cancelled" && seen.flags.some((f) => /SLEEP screen: HIT50-NOW not bought/.test(f)), "the reason is written on the cancelled buy"); }
 });
-test("DEGEN: the same DANGER coin is bought as before", async () => {
-  const e = mk(info(6000, 0.4), "degen"), a = await run(e); assert.equal(a.length, 1); assert.equal(a[0].status, "filled", a[0].flags.join("; "));
+test("SURF (the HIT screen, 29 Nov 23:36 UK): HIT50-NOW skips DANGER, top 10 under 14%, and top 10 35%+ with phishing 9%+", async () => {
+  for (const [s, t, p] of [[6000, 0.2, 0.01], [1200, 0.10, 0.01], [1200, 0.4, 0.12], [1200, 0.4, null]]) { const a = await run(mk(info(s, t, p), "surf")); assert.equal(a.filter((x) => x.status === "filled").length, 0, `${s} sells, top 10 ${t}, phishing ${p}: not bought`); }
+});
+test("SURF: HIT50-NOW buys a NORMAL coin with top 10 at least 14%, and a concentrated one with phishing under 9%", async () => {
+  for (const [s, t, p] of [[1200, 0.22, null], [1200, 0.45, 0.02]]) { const a = await run(mk(info(s, t, p), "surf")); assert.equal(a.filter((x) => x.status === "filled").length, 1, `${s} sells, top 10 ${t}, phishing ${p}: bought`); }
+});
+test("SLEEP: a concentrated coin with low phishing is still skipped (SLEEP is NORMAL + 14% only)", async () => {
+  const a = await run(mk(info(1200, 0.45, 0.02), "sleep")); assert.equal(a.filter((x) => x.status === "filled").length, 0);
 });
 
 // TRENCH (owner 29 Nov 2026 16:12–16:15 UK): the wallet row (policy "mode") does not sell on the 20% stop nor half at 2× while he is trenching —

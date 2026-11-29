@@ -185,7 +185,7 @@ export class Engine {
       if (needs.length === e.families.length) { g.verdict = timely ? "fail" : "no reading"; if (!timely) G.no_reading++; return g.rule; }
       e.families = e.families.filter((f) => !needs.includes(f)); e.flags.push(g.rule); }
     if (timely) this._judgeAll(e, false); else { g.verdict = "no reading"; G.no_reading++; if (g.reading) this._judgeAll(e, true); } // a reading that is already here but arrived after the buy time is a late label at once
-    const sv = this._safeH50(e, timely); if (sv) { if (e.families.length === 1) return sv; e.families = e.families.filter((f) => f !== S.H50SPLIT.book); e.flags.push(sv); } // SAFE mode (spec MODES)
+    const sv = this._hitScreen(e, timely); if (sv) { if (sv.books.length === e.families.length) return sv.why; e.families = e.families.filter((f) => !sv.books.includes(f)); e.flags.push(sv.why); } // THE HIT SCREEN (spec HITSCREEN)
     return null; }
   /** label mode: a reading (or an error) has just arrived for this entry */
   _labelArrived(e, mint, supply) { const g = e.gate, G = this._G();
@@ -356,23 +356,35 @@ export class Engine {
     const r = requestManual(e, frac, t); const M = (this.stats.manual ||= { asked: 0, refused: 0 }); if (r.ok) { M.asked++; this.store?.saveEntry(e); } else M.refused++; return r; }
   /** older-11: choose the books that may make new buys in this run (a list from S.booksOf). Open positions of other books are untouched. */
   // SAFE / DEGEN (spec MODES): SAFE adds the later / follow-up books to the books that make no new buy, on top of the run's own list and
-  // the paused books (kept in _base); DEGEN goes back to exactly that list. HIT50-NOW's NORMAL-only rule is applied at the buy (_safeH50).
+  // the paused books (kept in _base); DEGEN goes back to exactly that list. the HIT screen is applied at the buy (_hitScreen).
   setMode(m, t = Date.now() / 1000) { m = S.MODE_OLD[m] || m; if (!S.MODES.modes.includes(m)) return { ok: false, why: "unknown mode" }; if (!this._base) this._base = new Set(this.inactive);
     this.inactive = new Set(this._base); if (m === "sleep") for (const f of S.MODES.safe_off) this.inactive.add(f); const was = this.mode || null; this.mode = m; setBookMode(m);
     // leaving TRENCH: the 20% stop takes over FROM NOW — every wallet row still held starts its high again from the next price (owner 16:15 UK)
     if (was === "trench" && m !== "trench") for (const e of this.entries.values()) for (const v of e.versions || []) if (v.policy === "mode" && v.status === "open") { v.peak = null; v.modeT = t; } this.modeT = was === m ? (this.modeT ?? t) : t; return { ok: true, mode: m, was, t: this.modeT }; }
-  _safeH50(e, timely) { const B = S.H50SPLIT.book; if (this.mode !== "sleep" || !e.families.includes(B)) return null; const r = timely ? e.gate?.reading : null, s = r?.sells_1h ?? null, t = r?.top10 ?? null;
-    this.stats.safeSkipped = this.stats.safeSkipped || 0;
-    if (s == null || t == null) { this.stats.safeSkipped++; return "SLEEP mode: HIT50-NOW buys NORMAL coins only — no sells / top-10 reading in time"; }
-    if (s >= S.H50SPLIT.sells || t >= S.H50SPLIT.top10) { this.stats.safeSkipped++; return `SLEEP mode: HIT50-NOW buys NORMAL coins only — ${Math.round(s)} sells in the last hour, top 10 ${(t * 100).toFixed(1)}%`; }
-    return null; }
+  // THE HIT SCREEN (spec HITSCREEN, owner 29 Nov 2026 23:36 UK): checked at the buy on GMGN's reading. SLEEP: HIT50-NOW and BACK50/100 buy only
+  // NORMAL coins with top 10 at least 14%; SURF / TRENCH: HIT50-NOW and HIT100-NOW buy only coins passing the trading screen (BACK unscreened there).
+  // A book that fails is taken off the buy (the reason written on it); if no book is left the buy is cancelled. No reading in time = not bought.
+  _hitScreen(e, timely) { if (!this.mode) return null; /* no mode set (tests, replays): no screen — main.mjs always sets one */ const H = S.HITSCREEN, sleep = this.mode === "sleep", L = sleep ? H.sleep_books : H.trade_books, mine = e.families.filter((f) => L.includes(f)); if (!mine.length) return null;
+    const r = timely ? e.gate?.reading : null, s = r?.sells_1h ?? null, t = r?.top10 ?? null, p = r?.phishing ?? null, M = this.stats.screen ||= { skipped: 0, by: {} };
+    let why = null;
+    if (s == null || t == null) why = "no sells / top-10 reading in time";
+    else if (s >= H.sells) why = `${Math.round(s).toLocaleString("en-GB")} sells in the last hour (limit under ${H.sells.toLocaleString("en-GB")})`;
+    else if (t < H.top10_min) why = `top 10 ${(t * 100).toFixed(1)}% (needs at least ${H.top10_min * 100}%)`;
+    else if (t >= H.top10_max && (sleep || p == null || p >= H.phish_max)) why = sleep ? `top 10 ${(t * 100).toFixed(1)}% (SLEEP needs under ${H.top10_max * 100}%)` : `top 10 ${(t * 100).toFixed(1)}% with phishing ${p == null ? "unknown" : (p * 100).toFixed(1) + "%"} (needs under ${H.phish_max * 100}%)`;
+    if (!why) return null; M.skipped++; for (const f of mine) M.by[f] = (M.by[f] || 0) + 1; if (sleep) this.stats.safeSkipped = (this.stats.safeSkipped || 0) + 1;
+    return { books: mine, why: `${sleep ? "SLEEP" : (this.mode || "surf").toUpperCase()} screen: ${mine.join(" + ")} not bought — ${why}` }; }
   /** BACK50 / BACK100 (spec BACK): the earliest NEW-book buy of this coin, if its position is SOLD — his hand sale of all of it, or the wallet's
    *  rule (the mode row, or for an older buy the 20% half-at-2× row) closed. null: no such buy, or it is still held (then nothing is bought back). */
   _backFrom(mint) { const seen = new Map(); for (const e of this.entries.values()) if (e.mint === mint) seen.set(e.id, e);
     try { for (const e of this.store?.entriesOfMint?.(mint) || []) if (!seen.has(e.id)) seen.set(e.id, e); } catch {}
-    const nb = [...seen.values()].filter((e) => e.status === "filled" && e.fill && e.families.some((f) => S.NEW_BOOKS.includes(f))).sort((a, b) => a.fill.t - b.fill.t)[0]; if (!nb) return null;
-    const live = (v) => v && (v.status === "open" || v.status === "selling" || v.status === "scaling"), row = nb.versions.find((v) => v.policy === "mode") || nb.versions.find((v) => v.policy === "scale" && v.stop === S.MODE_STOP);
-    const hand = !!nb.manual?.closed, ruled = row && !live(row); if (!hand && !ruled) return null;
+    const all = [...seen.values()], nb = all.filter((e) => e.status === "filled" && e.fill && e.families.some((f) => S.NEW_BOOKS.includes(f))).sort((a, b) => a.fill.t - b.fill.t)[0]; if (!nb) return null;
+    const live = (v) => v && (v.status === "open" || v.status === "selling" || v.status === "scaling"), rowOf = (e) => (e.versions || []).find((v) => v.policy === "mode") || (e.versions || []).find((v) => v.policy === "scale" && v.stop === S.MODE_STOP);
+    const row = rowOf(nb), hand = !!nb.manual?.closed, ruled = row && !live(row); if (!hand && !ruled) return null;
+    // owner 29 Nov 2026 23:11 UK (ChatGPT's point): never while the wallet still holds this coin — its first buy, or a BACK buy (so BACK100 never adds while BACK50 holds)
+    const held = (e) => e.status !== "cancelled" && !e.manual?.closed && (() => { const r = rowOf(e); return r ? live(r) : e.status !== "closed"; })();
+    const first = all.filter((e) => e.status !== "cancelled").sort((a, b) => (a.fill?.t ?? a.t ?? 0) - (b.fill?.t ?? b.t ?? 0))[0];
+    const B = this.stats.back ||= { blocked_held: 0 };
+    if ((first && first !== nb && held(first)) || all.some((e) => e.families.some((f) => S.BACK_BOOKS.includes(f)) && held(e))) { B.blocked_held++; return null; }
     return { id: nb.id, family: nb.families.find((f) => S.NEW_BOOKS.includes(f)), t: +nb.fill.t.toFixed(1), how: hand ? "you sold it" : "the 20% stop sold it", mc: Math.round(nb.signalMc) }; }
   pause(list) { for (const f of list) this.inactive.add(f); this._base = null; } // PAUSED books (spec PAUSED, called by main.mjs after the run's books are set): no new buy; still in this.books, so still shown
   setBooks(list) { this._base = null; const on = new Set(list); this.inactive = new Set(S.FAMILIES.filter((f) => !on.has(f))); this.books = [...on]; this.hitOn = S.HIT_BOOKS.some((f) => on.has(f)) || S.BACK_BOOKS.some((f) => on.has(f)); }
