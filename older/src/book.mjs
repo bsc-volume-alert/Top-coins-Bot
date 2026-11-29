@@ -29,6 +29,8 @@ export function newEntry({ mint, pool, ag, t, families, features, mc, px, eviden
 // page at each moment — SLEEP / SURF: half at 2×, the rest on a 20% trail; TRENCH: no sale but the rug guard. The research rows are untouched.
 export const BOOK_MODE = { m: "surf", row: false }; // row: the live run carries the wallet row (main.mjs); tests and replays do not unless they ask
 export const setBookMode = (m) => { BOOK_MODE.m = m; };
+/** the wallet row's stop in the current mode (spec MODES, SURF_WIDE): TRENCH the rug guard; SURF 30% for a HIT50/100-NOW or BACK buy no NEW book shares; else the row's own 20% */
+export const modeStop = (e, v, m = BOOK_MODE.m) => m === "trench" ? S.TRENCH_GUARD : m === "surf" && (e?.families || []).some((f) => S.SURF_WIDE.books.includes(f)) && !(e?.families || []).some((f) => S.NEW_BOOKS.includes(f)) ? S.SURF_WIDE.stop : v.stop;
 export const versionsFor = (e, family, policy = "trail") => e.versions.filter((v) => v.stall === S.clockTag(family) && v.policy === policy);
 export function setNextId(n) { NEXT = Math.max(NEXT, n); }
 const live = (v) => v.status === "open" || v.status === "scaling" || v.status === "selling";
@@ -211,7 +213,7 @@ export function observe(e, st, t, cov) {
     // THE TARGET SALE (spec FARM; e.tp = a multiple of cost, set on a buy of a book that has one — no other buy has it): the row
     // is sold the moment the WHOLE original position is worth e.tp × its cost. A row whose half-sale is waiting is left to it.
     if (e.tp != null && v.status === "open" && full != null && full >= e.tp * COST) { trigger(v, t, "target", val); if (q) v.trig = { peak: v.peak, level: e.tp * COST * (v.tok / e.fill.tok), seen: val, before }; continue; }
-    const md = v.policy === "mode" ? BOOK_MODE.m : null, stp = md === "trench" ? S.TRENCH_GUARD : v.stop; // the wallet row: its stop follows the mode
+    const md = v.policy === "mode" ? BOOK_MODE.m : null, stp = md ? modeStop(e, v, md) : v.stop; // the wallet row: its stop follows the mode (modeStop)
     const byBuy = v.policy === "buy", lvl = (byBuy ? COST : v.peak) * (1 - stp); // the stop's level: X% under the row's high — or, for a buy-price row, X% under what was paid (spec POLICIES)
     if (val <= lvl) { trigger(v, t, byBuy ? "buy-stop" : md === "trench" ? "rug guard (trench)" : "trail", val); if (q) v.trig = { peak: v.peak, level: lvl, seen: val, before }; } // v.trig (routed quotes, owner 26 Nov 05:27 UK "we need to be more accurate with pricing"): the stop's level, what the position was worth when the fall was NOTICED, and the look before it — positions are valued every few seconds, so a fall can pass the stop between two looks; this measures by how much. Evidence only. // also replaces a pending half-sale: one order, never two on the same tokens
     else if (v.status === "open" && (v.policy === "scale" || (md && md !== "trench")) && !v.half && full != null && full >= S.SCALE_AT_X * COST) { v.status = "scaling"; v.trigT = t; v.trigValue = full; v.schedT = t + S.SELL_DELAY_MS / 1000; }

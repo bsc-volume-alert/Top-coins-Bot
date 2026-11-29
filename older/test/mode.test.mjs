@@ -57,3 +57,9 @@ test("leaving TRENCH: the 20% stop takes over from that moment (its high starts 
 test("SURF and SLEEP: the wallet row is half at 2× + 20% — it sells half at 2×", () => {
   const { e, row } = pool("surf"); let t = T0 + 800; for (const mc of [150_000, 210_000, 230_000, 230_000, 230_000]) { swap(e, t, mc); t += 5; } assert.ok(row().half || row().status === "scaling", "half sold (or being sold) at 2×");
 });
+test("SURF WIDER (29 Nov 23:47 UK): the wallet row of a HIT / BACK buy trails 30% in SURF, 20% in SLEEP; a NEW-book buy stays 20%; TRENCH is the rug guard", async () => {
+  const { modeStop } = await import("../src/book.mjs"); const v = { stop: 0.2 };
+  assert.equal(modeStop({ families: ["HIT50-NOW"] }, v, "surf"), 0.3); assert.equal(modeStop({ families: ["HIT100-NOW"] }, v, "surf"), 0.3); assert.equal(modeStop({ families: ["HIT50-NOW", "BACK50"] }, v, "surf"), 0.3);
+  assert.equal(modeStop({ families: ["HIT50-NOW"] }, v, "sleep"), 0.2); assert.equal(modeStop({ families: ["NEW-5M"] }, v, "surf"), 0.2); assert.equal(modeStop({ families: ["NEW-5M", "HIT50-NOW"] }, v, "surf"), 0.2);
+  assert.equal(modeStop({ families: ["HIT50-NOW"] }, v, "trench"), S.TRENCH_GUARD);
+});

@@ -85,6 +85,10 @@ export const HITSCREEN = { sells: 2500, top10_min: 0.14, top10_max: 0.35, phish_
 // SURF = half at 2×, the rest on a 20% trailing stop; TRENCH = no automatic sale except a rug guard (TRENCH_GUARD below the row's high). Leaving
 // TRENCH: the 20% stop (and half at 2×) take over from that moment — the high starts again from the price then. Old names are read as the new.
 export const MODE_OLD = { safe: "sleep", degen: "surf" }, TRENCH_GUARD = 0.6, MODE_STOP = 0.2;
+// SURF WIDER (owner 29 Nov 2026 23:47 UK "go"): in SURF the wallet row of a HIT50-NOW / HIT100-NOW / BACK buy trails 30% (half at 2× kept); a buy
+// a NEW book shares stays at 20%. History to 29 Nov 06:06, screened HIT buys (123): half at 2× + 20% +0.62 SOL, + 30% +0.72, + 25% −0.99, + 40% −6.14;
+// the NEW books' wallet buys (410): + 20% −7.48, + 30% −19.17 — so the NEW books stay at 20%. SLEEP stays 20%; TRENCH stays the rug guard.
+export const SURF_WIDE = { stop: 0.3, books: ["HIT50-NOW", "HIT100-NOW", "BACK50", "BACK100"] };
 export const MODES = { modes: ["sleep", "surf", "trench"], start: "surf", safe_off: ["HIT50-5M", "HIT50-10M", "HIT100-NOW", "HIT100-5M", "HIT100-10M", "CONFIRM-15", "CONFIRM-20", "CONFIRM-30", "WAIT5-UP", "FAST-1M", "FAST-3M", "FAST-5M", "VOL300K", "VOL500K", "RUG950"] };
 export const H50SPLIT = { t: 1795923840, since: "29 Nov, 03:44", book: "HIT50-NOW", sells: 2500, danger_sells: 5000, top10: 0.35,
   exits: { t20: ["trail", 0.20], h30: ["scale", 0.30] }, cards: { "HIT50-NORMAL": "normal", "HIT50-RISKY": "risky", "HIT50-DANGER": "danger" } };
