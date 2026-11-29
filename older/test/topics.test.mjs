@@ -68,7 +68,7 @@ test("held now is the buy itself, whatever stop is chosen: a buy the 25% stop ha
   assert.equal(booksApi([...e.entries.values()], { stop: 0.25, now: T0 + 800, run }).held.length, 0, "no sell button on the site: no held list");
   const r70 = booksApi([...e.entries.values()], { stop: 0.7, now: T0 + 800, run, sellable: true }).books.VOL100K.find((x) => x.id === en.id); assert.equal(r70.status, "open"); assert.equal(r70.hx, hx); assert.equal(r70.now_x, v70.lastX);
   for (let i = 0; i < 8; i++) swap(e, T0 + 800 + i * 2, 8_000, { isBuy: false }); assert.ok(en.versions.every((v) => v.status === "closed" || v.policy === "buy") || true); // (buy-price rows may still hold)
-  for (const x of ["top 10 of '+HL.length+' coins", "every buy you have not sold that a rule still holds, whatever stop is chosen above", "if(v.held)Object.keys(LAST.books).concat(LAST.held", "by their best buy", "HL=GL;var hshow=HALL?HL:HL.slice(0,10)", "var HALL=false,", "g.best=g.rows.reduce("]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
+  for (const x of ["top 10 of '+HL.length+' coins", "every one you have not sold that a rule still holds, whatever stop is chosen above", "if(v.held)Object.keys(LAST.books).concat(LAST.held", "by their best buy", "HL=GL;var hshow=HALL?HL:HL.slice(0,10)", "var HALL=false,", "g.best=g.rows.reduce("]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
   assert.equal(heldX({ status: "filled", fill: { tok: 10 }, versions: [{ status: "closed", tok: 0, lastX: 2 }] }), null, "every row sold: no value shown");
   assert.equal(heldX({ status: "filled", fill: { tok: 10 }, versions: [{ status: "open", tok: 5, got: 0.1005, lastX: 1.5, lastT: 9 }] }), +(((1.5 * 0.2005 - 0.1005) / 0.2005) * 2).toFixed(4), "a row that has sold a half is scaled back to the whole buy");
 });
@@ -94,6 +94,24 @@ test("the page: Held now shows the coin with an Axiom link only, and every book 
 });
 
 test("the page: a Total box at the top — every buy once, his hand sale where he sold it all, the rule's sale everywhere else (owner 28 Nov 2026 23:21 UK)", () => {
-  for (const x of ['<div class="card" id="total"', "function TOTAL(j)", " TOTAL(j);", "since your first hand sale", "last 24 hours", "if(t.fill_t==null||seen[t.id])return;seen[t.id]=1;", ">live now</span>", "if(t.hx!=null&&!(t.man&&t.man.closed)){LV.n++;"]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
+  for (const x of ['<div class="card" id="total"', "function TOTAL(j)", " TOTAL(j);", "since your first hand sale", "last 24 hours", "if(t.fill_t==null||seen[t.id])return;seen[t.id]=1;", ">live now</span>", "if(t.w!==0&&t.hx!=null&&!(t.man&&t.man.closed)){LV.n++;"]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
   assert.ok(BOOKS_PAGE.indexOf('id="total"') < BOOKS_PAGE.indexOf('id="held"'), "above Held now");
+});
+
+test("the paper wallet: one position per coin, its first filled buy — Held now and the Total box use it, the books keep every buy (owner's go 29 Nov 2026 01:15 UK)", async () => {
+  const { walletOf, booksApi: BA } = await import("../src/page.mjs");
+  const w = walletOf([{ id: 5, mint: "M1", status: "cancelled" }, { id: 7, mint: "M1", status: "filled" }, { id: 9, mint: "M1", status: "filled" }, { id: 8, mint: "M2", status: "filled" }, { id: 7, mint: "M1", status: "filled" }]);
+  assert.deepEqual(w.get("M1"), { id: 7, n: 2 }, "the first FILLED buy; a cancelled one is not a position; a repeated row is counted once"); assert.deepEqual(w.get("M2"), { id: 8, n: 1 });
+  const { mkEngine, swap, path, H, T0 } = await import("./helpers.mjs");
+  const M = "MintAAApump", e = mkEngine(); e.feedUp(T0); e.coin(M, { pool: "PoolA", createTs: T0 - 2 * H }); e.setBooks(S.booksOf("older-11"));
+  path(e, T0, T0 + 600, () => 100_000, 60, { sol: 10 }); for (let k = 0; k < 4; k++) swap(e, T0 + 600 + k * 30, 100_000, { sol: 300 }); swap(e, T0 + 760, 100_000); swap(e, T0 + 762, 100_000);
+  const en = [...e.entries.values()].filter((x) => x.status === "filled"); assert.ok(en.length >= 1);
+  const run = { name: "t", books: S.booksOf("older-11") }, first = Math.min(...en.map((x) => x.id));
+  const fake = { ...en[0], id: first + 1000, families: en[0].families }; // a later buy of the same coin by another book
+  const j = BA([...e.entries.values(), fake], { stop: 0.7, now: T0 + 800, run, sellable: true });
+  assert.deepEqual(j.held.map((r) => r.id), [first], "Held now: the first buy only"); assert.equal(j.held[0].wn, 1, "and how many other buys of the coin there are");
+  const rows = Object.values(j.books).flat().filter((r) => r.mint === M); assert.ok(rows.some((r) => r.id === fake.id && r.w === 0), "the later buy is still in its book, marked not the wallet's"); assert.ok(rows.some((r) => r.id === first && r.w === 1));
+  const j2 = BA([...e.entries.values(), fake], { stop: 0.7, now: T0 + 800, run, sellable: true, wallet: new Map([[M, { id: fake.id, n: 2 }]]) });
+  assert.deepEqual(j2.held.map((r) => r.id), [fake.id], "the wallet given by the database decides, whatever is selected");
+  for (const x of ["if(!all&&t.w===0)return;", "your paper wallet: one buy per coin, its first", "other book'+(t.wn>1?'s':'')+' also bought it", "Every buy of every book, as before"]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
 });

@@ -136,7 +136,7 @@ export class Store {
   lastAlive() { const r = this.db.prepare("SELECT v FROM meta WHERE k='alive'").get(); return r ? Number(r.v) : null; }
   allEntries() { return this.db.prepare("SELECT json FROM entries").all().map((r) => JSON.parse(r.json)); }
   /** every buy's number, whether it is finished and when it was decided — no buy is read (the site, web.mjs: which buys it still has to read) */
-  entryFlags() { return this.db.prepare("SELECT id, done, decision_t t FROM entries ORDER BY id").all(); }
+  entryFlags() { return this.db.prepare("SELECT id, done, decision_t t, mint, status FROM entries ORDER BY id").all(); } // mint + status: the paper wallet (page.mjs walletOf)
   /** the buys with these numbers, in id order */
   entriesByIds(ids) { const out = []; for (let i = 0; i < ids.length; i += 400) { const part = ids.slice(i, i + 400); for (const r of this.db.prepare(`SELECT json FROM entries WHERE id IN (${part.map(() => "?").join(",")}) ORDER BY id`).all(...part)) out.push(JSON.parse(r.json)); } return out; }
   /** the same buys, a slice at a time (in id order): for a reader that must not hold the program while it reads them all */

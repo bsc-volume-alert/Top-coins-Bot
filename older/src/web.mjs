@@ -4,7 +4,7 @@ import http from "node:http";
 import { gzip } from "node:zlib";
 import { bookRows, overlap } from "./report.mjs";
 import * as S from "./spec.mjs";
-import { BOOKS_PAGE, booksApi, entryRows, rowCtx } from "./page.mjs";
+import { BOOKS_PAGE, booksApi, entryRows, rowCtx, walletOf } from "./page.mjs";
 
 /** everything the bot has on record about one coin, with a one-line verdict in plain words (see /api/coin) */
 export function coinLookup({ mint, store, engine, lookup = null, run = null, now = Date.now() / 1000 }) {
@@ -61,6 +61,7 @@ export function startWeb({ port, store, engine, status, run = () => null, sell =
     const nowMs = Date.now(), sig = JSON.stringify(opts.run?.books ?? null); for (const [k, v] of KEPT) if (nowMs - v.atMs > 900_000) KEPT.delete(k);
     let K = KEPT.get(ck); if (!K || K.sig !== sig) { K = { sig, rows: new Map() }; KEPT.set(ck, K); } K.atMs = nowMs;
     const C = rowCtx(opts), flags = store.entryFlags(), settled = nowMs / 1000 - DONE_SETTLE_S, need = [], loose = [];
+    opts.wallet = walletOf(flags); // THE PAPER WALLET (owner's go 29 Nov 2026 01:15 UK): one position per coin, its first filled buy — from every buy in the database, whatever is selected
     for (const f of flags) { if (f.done && f.t < settled) { if (!K.rows.has(f.id)) need.push(f.id); } else if (!engine.entries.get(f.id)) loose.push(f.id); }
     if (need.length) for (const e of store.entriesByIds(need)) { const R = entryRows(e, C); for (const x of R) delete x[1].sell; K.rows.set(e.id, R); }
     const L = new Map(loose.length ? store.entriesByIds(loose).map((e) => [e.id, e]) : []), list = [];
