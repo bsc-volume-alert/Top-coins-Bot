@@ -2802,3 +2802,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - UK hour: NEW-5M best at 21:00–22:59 (+2.3, +2.0); most hours slightly negative; nothing clean.
 - HIS HAND SALES: NEW-5M 15 coins — sold at 1.3–12.8× (median ~3.8×), 8 min to 20.6 h after the buy (five after 9 h); those coins later peaked 2.3–63× (median ~14×). NEW-10M 11 coins — sold at 1.2–5.2×, 3 min to 13.4 h; peaks 1.5–58×.
 - Reading: the NEW books are not rugging — they bleed through many quick ~−19% stop-outs, and the runners that pay for it are spread evenly through every reading. Several of his best sales came 9–20 h after the buy (a coin bought while he was away, still held by a wider stop when he came back) → "pause when away" would have cut some of his biggest wins. "Smaller stake when away" keeps them at a fifth of the size.
+
+### Check 29 Nov 2026 05:04 UK (data 04:55)
+- Build 84b0bc3 (page opens on half at 2×; Held now marks a banked half) up 15 min, memory 785 MB (cap 2,048). Jupiter/GMGN limited 0.
+- No new HIT50-NOW buy since the split; no fallback by a delayed HIT book.
+- New buys 2460–2467: RSI 5AK7A3 NEW-5M +7%, CONFIRM-15/20/30 −35/−33/−13%, NEW-10M −10%; HOLDY NEW-5M −36%; MoonBoy 85GzXn FARM-90K −96%; COMM 6D4Q5v FARM-90K open.
+- FARM-90K −1.032 → −1.223 (20%), 136 closed, 35 won.
+- Runners 252 (was 235). Missed with liquidity: Gold 2nWP42 ($7.6K at 5-min look → $100K, liq $24K); thin: BURN, KarenBench 7rKRbB, 6ATG, COGE.
