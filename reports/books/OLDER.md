@@ -2776,3 +2776,11 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Still to record (agreed, not built): when the risk reading ARRIVES vs the buy; a hand-sale ledger (time, amount, price) for the wallet.
 - Cards are still ranked most profitable first, so the three breakdown cards are not always next to HIT50-NOW — the tags carry the link.
 - Next (his word): FARM-90K or VOL100K study.
+
+### Check 29 Nov 2026 04:32 UK (data 04:12)
+- Build 7504bf1 up 15 min, memory 773 MB (cap 2,048). Since then cf0dc59 (HIT50 box settled; test 60 fixed — 368 pass). Jupiter limited 0, GMGN limited 1.
+- No new HIT50-NOW buy since the split (03:44) — the three risk cards' SINCE THE SPLIT boxes still empty.
+- New buys 2447–2459: PUMPMAN 7UvgwF 7 books (NEW-10M +21%, WAIT5-UP +20%, NEW-5M −13%, CONFIRM-30 −18%); IRFAQO FAST-1M +23%; peanooh HIT50-10M −10%, HIT100-NOW −24%; UPSTREAM NEW-5M −20%; MemeGuys VOL100K −2%.
+- FARM-90K −0.841 → −1.032 (20%), 135 closed, 35 won.
+- Wallet exit comparison (his screenshots 04:26): since first hand sale trail +8.59 vs half-at-2x +14.14; whole run, first buys, rules only: t20 −49.46 vs h20 −46.94 (both halves better), 17 of 22 books better with half at 2x (biggest HIT50-NOW +3.1, HIT50-5M +2.5, FARM-90K +1.7); worse NEW-10M −1.0. Proposed: page default exit "half at 2x" — waiting for his go.
+- Runners 235 (was 224). Missed with liquidity: copycat HPiUPd ($69.9K at 5-min look, liq $75K), NEX Ai 3Xoz7y ($16.6K → $100K, liq $35K); thin: AI J2JWNa, MONERO, PUMPBOY.
