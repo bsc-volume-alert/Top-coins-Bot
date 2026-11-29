@@ -3075,3 +3075,11 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Screen (sells <2,500, top10 <35% or phishing <9%) 205 buys −2.31, 28 runners, 4 rugs. Of those, top10 <14%: 82 buys −2.92, 6 runners (Meme 8.6×, Grok, ZCAT, aurbit, Pete, peanooh), 3 rugs (MONALISA, USAID, DEFISH). Screen + top10 ≥14%: 123 buys +0.62, 22 runners, 1 rug (no best 3 −1.73). Line at 12/16/18% → −0.08/−0.43/−0.01 (14% is the best point).
 - NORMAL + top10 ≥14%: 105 buys +1.10 (halves −0.53/+1.63), 19 runners, 0 rugs. HIT50-NOW alone: 92 buys +1.26 (halves +0.05/+1.21), 18 runners, 0 rugs, no best 3 −1.09. HIT100-NOW alone: 13 buys −0.16.
 - Owner 23:32: wants Normal + 14% as the SLEEP rule too. Proposed: SLEEP = NORMAL + top10 ≥14% (HIT50-NOW, BACK); SURF/TRENCH = screen + top10 ≥14% (HIT50-NOW, HIT100-NOW). Awaiting "go".
+
+### 29 Nov 23:45 UK — PUSHED 8cbbd75 (owner's go 23:36)
+- HIT SCREEN (GMGN reading at the buy; no reading in time = not bought). SLEEP: HIT50-NOW, BACK50, BACK100 — sells 1h <2,500 AND top10 14% to <35%. SURF/TRENCH: HIT50-NOW, HIT100-NOW — sells <2,500 AND top10 ≥14% AND (top10 <35% OR phishing <9%). BACK unscreened in SURF/TRENCH.
+- BACK: never while the wallet holds the coin (its first buy still held, or any BACK buy still held → BACK100 never adds while BACK50 holds). Count in stats.back.blocked_held.
+- HIT50-A-TEST card (never buys): HIT50-NOW NORMAL with snipers <0.44%. Only buys from 23:40 test it.
+- PAUSED from 23:40 (cards and open buys kept): HIT50-5M, HIT50-10M, HIT100-5M, HIT100-10M, RUG950, VOL300K, VOL500K, FAST-1M/3M/5M, WAIT5-UP, CONFIRM-15/20/30 (plus FARM-90K, VOL100K, RUG450 from 06:47). Buying now: NEW-5M/10M/15M/20M, HIT50-NOW, BACK50, BACK100 (+ HIT100-NOW in SURF/TRENCH). Owner: re-add the paused ones slowly after clarifying each.
+- Two-step login kept unpushed, rebased onto 8cbbd75 (local branch twofa).
+- Skipped coins are cancelled entries carrying the reason; the checks must report any that later reach $100K (does the 14% line miss runners?).
