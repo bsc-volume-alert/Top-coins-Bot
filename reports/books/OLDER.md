@@ -3303,3 +3303,7 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Quick profit-take benchmark (t20_peak_while_held, 149 coins): target 1.2× −6.03, 1.3× −6.17, 1.5× −5.47, 2× −5.95 vs h20 −5.51 → a quick target with the 20% stop does not fix it. Crediting eventual highs (peak_multiple_after_buy) is misleading (+2.93 at 1.3×).
 - Its paper leads (low / very low confidence): (1) CONFIRM-20 bundlers ≥46% h20 (earlier +0.70 / later +0.34; later without best 3 −0.34); (2) CONFIRM-20 bundlers ≥37.4% & snipers <4.24% b50 (8 later coins); (3) first follow-up with liquidity growth ≥10% (needs delayed fresh price).
 - Both reviews agree: keep CONFIRM/WAIT paused as wallet books; build quote-path recording (already-fetched responses, no extra Helius).
+
+### 30 Nov 12:13 UK — PUSHED 7b62181 (owner go 12:09)
+- Removed from the page and from buying: CONFIRM-15/20/30, WAIT5-UP, NEW5M-FEE (added to PAUSED) and CONFIRM-15/20/30-FEE1 (spec REMOVED; page.mjs PAGE_OPTS.removed set by main.mjs). Records kept (DB + exports/FOLLOW_books_buys.csv). 5M-FEE107 / 5M-FEE100 cards stay (no cost). Buying now: NEW-5M/10M/15M/20M, HIT50-NOW (+HIT100-NOW in SURF/TRENCH), BACK50/100.
+- Why: all 21 follow-up runners were first bought by live NEW books; waiting cost ~12–14 SOL on the same coins; no rule held out of sample (Claude + ChatGPT).
