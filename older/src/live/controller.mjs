@@ -23,7 +23,7 @@ export class LiveController {
     this.ex = executor; this.L = { ...LIMITS, ...limits }; this.clock = clock; this.log = log;
     const db = (this.db = new Database(path)); db.pragma("journal_mode = WAL");
     db.exec(`CREATE TABLE IF NOT EXISTS orders (id INTEGER PRIMARY KEY, mint TEXT, side TEXT, by TEXT, book TEXT, sol_in REAL, tok_in REAL,
-               state TEXT, sig TEXT, t REAL, sub_t REAL, done_t REAL, sol_out REAL, tok_out REAL, fee_sol REAL, why TEXT);
+               state TEXT, sig TEXT, t REAL, sub_t REAL, done_t REAL, sol_out REAL, tok_out REAL, fee_sol REAL, why TEXT, payload TEXT); /* payload: the SIGNED transaction + request id (no key) — kept so its outcome can be asked again after a restart */
              CREATE TABLE IF NOT EXISTS inv (mint TEXT PRIMARY KEY, tok REAL, cost REAL, book TEXT, t REAL, prin REAL); /* cost = SOL paid incl. fees; prin = the stake still at risk (the limits count this) */
              CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);`);
     this.ready = false; // set by reconcile(): no new buy before it
@@ -70,16 +70,26 @@ export class LiveController {
 
   async _send(o) { const t = this.clock();
     const id = this.db.prepare("INSERT INTO orders (mint, side, by, book, sol_in, tok_in, state, t) VALUES (?,?,?,?,?,?, 'planned', ?)").run(o.mint, o.side, o.by, o.book, o.sol_in, o.tok_in, t).lastInsertRowid; // JOURNAL FIRST
+    if (this.ex.prepare) { // the real executor: prepare (quote + sign) → journal the signed transaction → send
+      let p; try { p = await this.ex.prepare({ id, ...o }); } catch (x) { this.db.prepare("UPDATE orders SET state='failed', done_t=?, fee_sol=0, why=? WHERE id=?").run(this.clock(), "not sent: " + String(x.message || x).slice(0, 110), id); return { ok: false, id, state: "failed", why: String(x.message || x) }; } // nothing was sent: a refusal before sending is a clean failure
+      this.db.prepare("UPDATE orders SET state='submitted', sig=?, payload=?, sub_t=? WHERE id=?").run(p.sig, p.payload, this.clock(), id);
+      let s; try { s = await this.ex.send(p.payload); } catch (x) { this.db.prepare("UPDATE orders SET state='unknown', why=? WHERE id=?").run(String(x.message || x).slice(0, 120), id); return { ok: false, id, state: "unknown", why: "outcome unknown — will be resolved before anything else is sent for this coin" }; }
+      this._settle(id, s); const f = this.db.prepare("SELECT * FROM orders WHERE id=?").get(id); return { ok: f.state === "confirmed", id, state: f.state, why: f.why }; }
     let r; try { r = await this.ex.submit({ id, ...o }); }
     catch (x) { // a throw or timeout is NOT proof of failure: the transaction may still land
       this.db.prepare("UPDATE orders SET state='unknown', sub_t=?, why=? WHERE id=?").run(this.clock(), String(x.message || x).slice(0, 120), id);
       return { ok: false, id, state: "unknown", why: "outcome unknown — will be resolved before anything else is sent for this coin" }; }
     this.db.prepare("UPDATE orders SET state='submitted', sig=?, sub_t=? WHERE id=?").run(r.sig, this.clock(), id);
     await this.resolve(id); const f = this.db.prepare("SELECT * FROM orders WHERE id=?").get(id); return { ok: f.state === "confirmed", id, state: f.state, why: f.why }; }
-
+  /** the real executor's answer in the controller's terms (raw units → tokens / SOL) */
+  _norm(o, s) { if (s.state !== "confirmed" || s.out_raw == null) return s; return o.side === "buy" ? { ...s, tok_out: Number(s.out_raw) } : { ...s, tok_sold: s.in_raw != null ? Number(s.in_raw) : o.tok_in, sol_out: Number(s.out_raw) / 1e9 }; }
+  _settle(id, s) { const o = this.db.prepare("SELECT * FROM orders WHERE id=?").get(id); s = this._norm(o, s);
+    if (s.state === "confirmed") return this._apply(o, s);
+    if (s.state === "failed") return this.db.prepare("UPDATE orders SET state='failed', done_t=?, fee_sol=?, why=? WHERE id=?").run(this.clock(), s.fee_sol || 0, s.why || "failed", id);
+    if (o.state !== "unknown" && this.clock() - (o.sub_t ?? o.t) > this.L.order_timeout_s) this.db.prepare("UPDATE orders SET state='unknown' WHERE id=?").run(id); }
   /** resolve one open order from the executor's status. An order with no signature can only be resolved by its id (mock) or expiry. */
   async resolve(id) { const o = this.db.prepare("SELECT * FROM orders WHERE id=?").get(id); if (!o || !["planned", "submitted", "unknown"].includes(o.state)) return o?.state;
-    let s; try { s = await this.ex.status(o.sig, o.id); } catch { s = { state: "unknown" }; }
+    let s; try { s = this._norm(o, await this.ex.status(o.sig, o.id, o.payload)); } catch { s = { state: "unknown" }; }
     if (s.state === "confirmed") { this._apply(o, s); return "confirmed"; }
     if (s.state === "failed") { this.db.prepare("UPDATE orders SET state='failed', done_t=?, fee_sol=?, why=? WHERE id=?").run(this.clock(), s.fee_sol || 0, s.why || "failed", id); return "failed"; }
     if (this.clock() - o.t > this.L.expire_s && s.final) { this.db.prepare("UPDATE orders SET state='expired', done_t=? WHERE id=?").run(this.clock(), id); return "expired"; } // expired only when the executor says it can no longer land
@@ -92,7 +102,7 @@ export class LiveController {
       else { const sold = Math.min(s.tok_sold ?? o.tok_in, inv?.tok || 0), left = (inv?.tok || 0) - sold; const k = inv && inv.tok > 0 ? left / inv.tok : 0; this.db.prepare("UPDATE inv SET tok=?, cost=?, prin=? WHERE mint=?").run(left > 1e-9 ? left : 0, (inv?.cost || 0) * k, (inv?.prin || 0) * k, o.mint); } });
     tx(); }
   /** after a start: every unresolved order is asked about; new buys only when none is left unresolved */
-  async reconcile() { for (const o of this.unresolved()) await this.resolve(o.id); const left = this.unresolved(); this.ready = left.length === 0; return { ready: this.ready, unresolved: left.map((o) => o.id) }; }
+  async reconcile() { for (const o of this.unresolved()) { if (this.ex.prepare && o.state === "planned" && !o.payload) { this.db.prepare("UPDATE orders SET state='failed', done_t=?, fee_sol=0, why=? WHERE id=?").run(this.clock(), "never sent (stopped before signing)", o.id); continue; } /* a two-step order with no signed transaction in the journal was never sent */ await this.resolve(o.id); } const left = this.unresolved(); this.ready = left.length === 0; return { ready: this.ready, unresolved: left.map((o) => o.id) }; }
   close() { this.db.close(); }
 }
 

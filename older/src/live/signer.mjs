@@ -1,0 +1,45 @@
+// THE SIGNER (owner 30 Nov 2026 22:11 UK: go live on very small figures). Reads the bot wallet file ONLY here, never logs or
+// returns the private half. Checks a Jupiter-built transaction before signing it (ChatGPT review: "reject unexpected transfers
+// or authority changes"): we must be a required signer; at most 2 signers (us + Jupiter's gas payer); System Program
+// instructions may only be transfers no larger than the order allows; no token authority change or delegate approval.
+// Program ids of a v0 transaction are always static keys, so these checks need no RPC. Accounts loaded from lookup tables are
+// not resolved here — the wallet's small funding is the remaining limit.
+import { readFileSync } from "node:fs";
+import { createPrivateKey, createPublicKey, sign } from "node:crypto";
+import { b58 } from "../../scripts/new-wallet.mjs";
+import { SPL_TOKEN as TOKEN, TOKEN_2022 as TOKEN22 } from "../risk.mjs";
+const SYSTEM = "11111111111111111111111111111111";
+const PKCS8 = Buffer.from("302e020100300506032b657004220420", "hex");
+
+export function loadWallet(file) { const k = JSON.parse(readFileSync(file, "utf8")); if (!Array.isArray(k) || k.length !== 64) throw new Error("wallet file is not a 64-byte Solana key");
+  const seed = Buffer.from(k.slice(0, 32)), pub = Buffer.from(k.slice(32)), priv = createPrivateKey({ key: Buffer.concat([PKCS8, seed]), format: "der", type: "pkcs8" });
+  if (!createPublicKey(priv).export({ format: "der", type: "spki" }).subarray(-32).equals(pub)) throw new Error("wallet file: public half does not match");
+  seed.fill(0); return { address: b58(pub), pub, sign: (msg) => sign(null, msg, priv) }; }
+
+const sv = (b, o) => { let v = 0, s = 0, n = 0; for (;;) { const x = b[o + n++]; v |= (x & 0x7f) << s; if (!(x & 0x80)) break; s += 7; } return [v, n]; }; // compact-u16
+/** split a serialized transaction: signatures, message bytes, static keys, header, instructions (program id + data) */
+export function parseTx(buf) { const [ns, a] = sv(buf, 0); let o = a + 64 * ns; const msg = buf.subarray(o), sigs = [];
+  for (let i = 0; i < ns; i++) sigs.push(buf.subarray(a + 64 * i, a + 64 * (i + 1)));
+  let p = 0; const v0 = (msg[0] & 0x80) !== 0; if (v0) p++; const header = { sigs: msg[p], roSigned: msg[p + 1], roUnsigned: msg[p + 2] }; p += 3;
+  const [nk, b] = sv(msg, p); p += b; const keys = []; for (let i = 0; i < nk; i++) { keys.push(b58(msg.subarray(p, p + 32))); p += 32; } p += 32; // blockhash
+  const [ni, c] = sv(msg, p); p += c; const ix = [];
+  for (let i = 0; i < ni; i++) { const prog = msg[p++]; const [na, d] = sv(msg, p); p += d; const acc = [...msg.subarray(p, p + na)]; p += na; const [dl, e] = sv(msg, p); p += e; ix.push({ program: keys[prog] ?? null, acc, data: msg.subarray(p, p + dl) }); p += dl; }
+  return { v0, sigCount: ns, sigOffset: a, sigs, msg, header, keys, ix }; }
+
+/** the checks before signing; returns null when it may be signed, else the reason */
+export function checkTx(t, { address, maxLamportsOut }) {
+  const me = t.keys.indexOf(address); if (me < 0 || me >= t.header.sigs) return "the bot wallet is not a signer of this transaction";
+  if (t.header.sigs > 2) return `${t.header.sigs} signers (at most 2: the wallet and Jupiter's gas payer)`;
+  if (t.sigCount !== t.header.sigs) return "signature slots do not match the header";
+  for (const x of t.ix) {
+    if (x.program === SYSTEM) { const type = x.data.length >= 4 ? x.data.readUInt32LE(0) : -1;
+      if (type !== 2) return `System Program instruction ${type} (only transfers are allowed)`;
+      const lam = Number(x.data.readBigUInt64LE(4)); if (lam > maxLamportsOut) return `a transfer of ${lam / 1e9} SOL is more than this order allows (${maxLamportsOut / 1e9})`; }
+    if (x.program === TOKEN || x.program === TOKEN22) { const k = x.data[0]; if (k === 6) return "token authority change"; if (k === 4 || k === 13) return "token delegate approval"; }
+  }
+  return null; }
+
+/** sign at the wallet's own signer slot; returns the signed transaction (base64) and its id (the first signature, base58) */
+export function signTx(b64, wallet, opts) { const buf = Buffer.from(b64, "base64"), t = parseTx(buf), bad = checkTx(t, { address: wallet.address, ...opts }); if (bad) throw new Error("refused to sign: " + bad);
+  const me = t.keys.indexOf(wallet.address), sig = wallet.sign(t.msg); const out = Buffer.from(buf); sig.copy(out, t.sigOffset + 64 * me);
+  return { signed: out.toString("base64"), txid: b58(out.subarray(t.sigOffset, t.sigOffset + 64)), mine: b58(sig) }; }
