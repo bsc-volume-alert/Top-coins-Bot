@@ -3224,3 +3224,6 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - HIT50-NOW NPC +5% (then 2.73×). NEW-10M Miner −21% (then 2.37×). NEW-5M PIGEONS −33% (ratio 0.85, skipped by the fee line).
 - SLEEP screen skipped NVIDIA (5,163 sells, top10 49%), BASKET (6,974 sells), SDROP2 (top10 6.6%, 8,599 sells).
 - FEE LINE (21 NEW-5M coins): kept (11) avg −15%; skipped (10) avg 0%. NEW5M-FEE (11) unchanged: 1 win.
+
+### 30 Nov 06:50 UK — PUSHED db8b3ed (owner go 06:49)
+- Total box sale lists: coin opens Axiom (axiom.trade/t/<mint>), book name jumps to its card (clears a section filter if needed).
