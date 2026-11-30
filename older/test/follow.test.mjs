@@ -179,5 +179,10 @@ test("NEW5M-FEE buys a NEW-5M coin once its 1-hour volume is in, only at 1.07+ S
     snap(e, 60_000); await w.nc.followPass(); const [b] = w.of("NEW5M-FEE"); assert.ok(b, "8 SOL on $60K = 1.33 per $10K: bought"); const d = b.cands[0].detail; assert.equal(d.ratio, 1.333); assert.equal(d.vol_1h, 60_000); assert.ok(d.snap_resp != null && d.since_look_s != null); }
   { const w = world(); w.info.set(A, { total_fee: 5 }); const e = await w.look5(A); snap(e, 60_000); await w.nc.followPass(); assert.equal(w.of("NEW5M-FEE").length, 0, "5 SOL on $60K = 0.83: not bought"); assert.equal(F(w, "NEW5M-FEE").low_ratio, 1); }
   { const w = world(); const e = await w.look5(A); w.t += 31; await w.nc.followPass(); assert.equal(w.of("NEW5M-FEE").length, 0); assert.equal(F(w, "NEW5M-FEE").too_late, 1, "no statistics within 30 s: not bought"); }
-  assert.ok(!S.MODES.safe_off.includes("NEW5M-FEE") && !S.PAUSED.books.includes("NEW5M-FEE"), "buys in every mode, SLEEP too"); assert.ok(!S.NEW_BOOKS.includes("NEW5M-FEE"), "not a NEW book: BACK never starts from it");
+  assert.ok(!S.MODES.safe_off.includes("NEW5M-FEE"), "not a SLEEP-off book"); assert.ok(S.PAUSED.books.includes("NEW5M-FEE") && S.REMOVED.cards.includes("NEW5M-FEE"), "removed 30 Nov 12:10 UK (owner)"); assert.ok(!S.NEW_BOOKS.includes("NEW5M-FEE"), "not a NEW book: BACK never starts from it");
+});
+test("REMOVED (owner 30 Nov 12:09 UK): with the live run's switch on, the follow-up books and their views have no card; the rows stay", async () => {
+  const P = await import("../src/page.mjs"); const run = { books: [...S.booksOf("FOLLOW"), ...S.NEW_BOOKS], newcoins: true };
+  const on = P.booksApi([], { stop: 0.25, run }); assert.ok(on.order.includes("CONFIRM-15"));
+  P.PAGE_OPTS.removed = true; try { const off = P.booksApi([], { stop: 0.25, run }); for (const k of S.REMOVED.cards) assert.ok(!off.order.includes(k), k); assert.ok(off.order.includes("NEW-5M") && off.order.includes("5M-FEE107")); } finally { P.PAGE_OPTS.removed = false; }
 });

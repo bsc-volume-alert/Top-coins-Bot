@@ -33,6 +33,7 @@ if (process.env.OLDER_BOOKS) { engine.setBooks(booksOf(process.env.OLDER_BOOKS))
 // NEW-COIN BOOKS (spec NEW_COIN, newcoin.mjs): OLDER_NEWCOINS=1 adds the two books to the run's list. Unset = they do not exist for the run.
 const NEWCOINS = process.env.OLDER_NEWCOINS === "1";
 if (NEWCOINS) { engine.setBooks([...(engine.books ?? booksOf("")), ...NEW_BOOKS]); log(`[books] new-coin books ON: ${NEW_BOOKS.join(", ")} (coins measured at 5, 10, 15 and 20 minutes old; bought and sold on routed quotes)`); }
+{ const P = await import("./page.mjs"); P.PAGE_OPTS.removed = true; } // spec REMOVED (owner 30 Nov 2026 12:09 UK): the follow-up books are off the page
 if (NEWCOINS) { const { BACK_BOOKS, FEE_PER_10K } = await import("./spec.mjs"); engine.setBooks([...engine.books, ...BACK_BOOKS, FEE_PER_10K.book]); log(`[books] ${FEE_PER_10K.book} ON: a NEW-5M coin bought again only if its fees are ${FEE_PER_10K.min}+ SOL per $10K of the 1-hour volume (owner 30 Nov 00:44 UK)`); log(`[books] bought-back books ON: ${BACK_BOOKS.join(", ")} (a coin a NEW book bought and sold, bought back at $50K / $100K)`); } // spec BACK (owner 29 Nov 2026 17:29 UK)
 if (PAUSED?.books?.length) { engine.pause(PAUSED.books); log(`[books] PAUSED since ${PAUSED.since} UK (no new buys, records kept): ${PAUSED.books.join(", ")}`); } // owner 29 Nov 2026 06:46 UK
 // SAFE / DEGEN (spec MODES, owner 29 Nov 2026 07:27 UK): the mode chosen on the page, kept with every switch in <OLDER_OUT>/mode.json so a restart keeps it

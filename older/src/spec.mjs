@@ -63,13 +63,18 @@ export const VOLG = { t: 1795811460, since: "27 Nov, 20:31", books: ["VOL100K", 
 // VOL100K −14.50 and RUG450 −8.13 (both halves negative), FARM-90K −1.13 (+1.93 in the second half — a book for when he trades).
 // 29 Nov 23:36 UK (owner: "pause… but keep the data running… we're going to clarify those and add them on slowly"): the four delayed HIT books (worse than
 // HIT50/100-NOW on the same coins; add no coin with the screen), RUG950, VOL300K, VOL500K, FAST-1M/3M/5M, WAIT5-UP and CONFIRM-15/20/30 join them.
-export const PAUSED = { t: 1795934824, since: "29 Nov, 06:47", books: ["FARM-90K", "VOL100K", "RUG450", "HIT50-5M", "HIT50-10M", "HIT100-5M", "HIT100-10M", "RUG950", "VOL300K", "VOL500K", "FAST-1M", "FAST-3M", "FAST-5M", "WAIT5-UP", "CONFIRM-15", "CONFIRM-20", "CONFIRM-30"],
-  when: { "HIT50-5M": "29 Nov, 23:40", "HIT50-10M": "29 Nov, 23:40", "HIT100-5M": "29 Nov, 23:40", "HIT100-10M": "29 Nov, 23:40", RUG950: "29 Nov, 23:40", VOL300K: "29 Nov, 23:40", VOL500K: "29 Nov, 23:40", "FAST-1M": "29 Nov, 23:40", "FAST-3M": "29 Nov, 23:40", "FAST-5M": "29 Nov, 23:40", "WAIT5-UP": "29 Nov, 23:40", "CONFIRM-15": "29 Nov, 23:40", "CONFIRM-20": "29 Nov, 23:40", "CONFIRM-30": "29 Nov, 23:40" } };
+export const PAUSED = { t: 1795934824, since: "29 Nov, 06:47", books: ["FARM-90K", "VOL100K", "RUG450", "HIT50-5M", "HIT50-10M", "HIT100-5M", "HIT100-10M", "RUG950", "VOL300K", "VOL500K", "FAST-1M", "FAST-3M", "FAST-5M", "WAIT5-UP", "CONFIRM-15", "CONFIRM-20", "CONFIRM-30", "NEW5M-FEE"],
+  when: { "HIT50-5M": "29 Nov, 23:40", "HIT50-10M": "29 Nov, 23:40", "HIT100-5M": "29 Nov, 23:40", "HIT100-10M": "29 Nov, 23:40", RUG950: "29 Nov, 23:40", VOL300K: "29 Nov, 23:40", VOL500K: "29 Nov, 23:40", "FAST-1M": "29 Nov, 23:40", "FAST-3M": "29 Nov, 23:40", "FAST-5M": "29 Nov, 23:40", "WAIT5-UP": "29 Nov, 23:40", "CONFIRM-15": "29 Nov, 23:40", "CONFIRM-20": "29 Nov, 23:40", "CONFIRM-30": "29 Nov, 23:40", "NEW5M-FEE": "30 Nov, 12:10" } };
 // THE HIT SCREEN (owner 29 Nov 2026 23:11–23:36 UK, after ChatGPT's check; GMGN's reading at the buy). History to 29 Nov 06:06 (0.5 SOL, half at 2× + 20%):
 // HIT50-NOW NORMAL + top 10 ≥14%: 92 buys +1.26 SOL (halves +0.05 / +1.21), 18 runners ≥3×, 0 rugs — without its best three −1.09 (not proven).
 // HIT50/100-NOW trading screen + top 10 ≥14%: 123 buys +0.62, 22 runners, 1 rug (14% is the best line: 12% / 16% / 18% give −0.08 / −0.43 / −0.01).
 //   SLEEP        HIT50-NOW, BACK50, BACK100: sells in the last hour under 2,500 AND top 10 from 14% to under 35%.
 //   SURF/TRENCH  HIT50-NOW, HIT100-NOW: sells under 2,500 AND top 10 at least 14% AND (top 10 under 35% OR phishing under 9%).
+// REMOVED FROM THE PAGE (owner 30 Nov 2026 12:09 UK: "remove them all… let's not have too many books for no reason"): the follow-up books and their
+// views are not shown and make no new buy (all in PAUSED above). Nothing is deleted: their buys stay in the database and in
+// reports/books/exports/FOLLOW_books_buys.csv. Why: 21 follow-up runners were all bought first, cheaper, by NEW-5M/10M/20M (live); on the same 168
+// coins waiting cost ~12–14 SOL; two independent searches (Claude, ChatGPT 554,557 masks) found no rule that holds on later coins. Undo = empty the list.
+export const REMOVED = { since: "30 Nov, 12:10", cards: ["CONFIRM-15", "CONFIRM-20", "CONFIRM-30", "WAIT5-UP", "NEW5M-FEE", "CONFIRM-15-FEE1", "CONFIRM-20-FEE1", "CONFIRM-30-FEE1"] };
 export const HITSCREEN = { sells: 2500, top10_min: 0.14, top10_max: 0.35, phish_max: 0.09, sleep_books: ["HIT50-NOW", "BACK50", "BACK100"], trade_books: ["HIT50-NOW", "HIT100-NOW"], since: "29 Nov, 23:40" };
 // SAFE / DEGEN — the owner's switch at the top of the page (29 Nov 2026 07:27 UK: "the website to press safe and it's safe mode… safe mode and
 // degen mode… make it a bit fun right at the top"). Only NEW BUYS change; selling, stakes (0.5 SOL), records and every card stay as they are.

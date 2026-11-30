@@ -67,6 +67,7 @@ function saleMc(e, v) {
  *    CONFIRM-nn-FEE1    that CONFIRM book's buys where the look showed 1 SOL or more of fees per $10K traded
  *  of = the books whose buys are looked at · first = only the first qualifying buy of each coin · test(row) on a FILLED buy's row. */
 const has = (...v) => v.every((x) => x != null), per10k = (fees, vol) => (fees != null && vol > 0 ? (1e4 * fees) / vol : null);
+export const PAGE_OPTS = { removed: false }; // the live run (main.mjs) hides spec REMOVED; tests and replays see every card unless they ask
 export const VIEWS = [
   { name: "TOP10-16-20", of: S.NEW_BOOKS, text: `NOT a separate book: the new-coin buys whose top 10 holders were under ${S.TOP10_OLD_FLOOR * 100}% — the buys the 20–30% rule used to refuse, let in since the floor became 16% (27 Nov 2026, 14:15 UK). Compare with the four books themselves to see whether the lower floor earns or loses`, test: (r) => has(r.gate?.top10) && r.gate.top10 < S.TOP10_OLD_FLOOR },
   { name: "5M-H300", of: ["NEW-5M"], exit: "t25", text: "NOT a separate book: the 5-minute book's buys with 300 or more holders a second after the buy (second opinion, 27 Nov 2026; defined on the 25% stop)", test: (r) => has(r.mk?.holders) && r.mk.holders >= 300 },
@@ -340,6 +341,7 @@ export function booksApi(entries, { stop = 0.25, policy = "trail", ag = "", pop 
   // HIT50-NOW STAYS A CARD (owner 29 Nov 2026 04:14 UK: "hidden means lost"): its three risk cards are shown right after it, as its breakdown
   if (VIEWS.some((v) => v.group === "h50" && viewOf[v.name]) && order.includes(S.H50SPLIT.book)) { const rc = Object.keys(S.H50SPLIT.cards).filter((k) => order.includes(k)); for (const k of rc) order.splice(order.indexOf(k), 1); order.splice(order.indexOf(S.H50SPLIT.book) + 1, 0, ...rc); }
   for (const f of hidden) order.splice(order.indexOf(f), 1);
+  if (PAGE_OPTS.removed) for (const k of S.REMOVED.cards) { const i = order.indexOf(k); if (i >= 0) order.splice(i, 1); } // REMOVED FROM THE PAGE (spec REMOVED, owner 30 Nov 12:09 UK): no card; rows and records kept
   const rules = run?.books?.length ? Object.fromEntries(Object.entries(RULES).map(([k, v]) => [k, v.replace(/ — added in older-11; buys only in a run whose book list includes it|; added in older-11; buys only in a run whose book list includes it/, "")])) : RULES;
   // FIRST-WALLET ENTRIES per real book, whole history (owner 29 Nov 2026 04:21 UK): how many coins each book bought FIRST (the wallet's position), and the latest one
   const firsts = {}; for (const f of [...shown, S.FEE_BOOK]) { const rs = (books[f] || []).filter((r) => r.w === 1); if (!rs.length) { if (books[f]) firsts[f] = { n: 0 }; continue; } const l = rs.reduce((a, r) => ((r.fill_t || r.t) > (a.fill_t || a.t) ? r : a)); firsts[f] = { n: rs.length, last: { sym: l.sym ?? l.mint?.slice(0, 6), t: l.fill_t ?? l.t } }; }
