@@ -3147,3 +3147,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Runners vs duds: medians nearly identical on every reading (top10 22.6/22.2%, phishing 2.9/2.9%, fees 5.95/5.69, bot wallets 50/50%). Rules chosen on the first half (84 coins to 28 Nov 13:28) all turned NEGATIVE on the second half (best: look fees/$10K ≥1.04 +1.41 → −0.86). Shuffle audit 10/60 → nothing real.
 - With the fee line: look NEW-5M + fees/$10K ≥1.07, first buy per coin 49 +1.33 (halves +1.99/−0.66, without best 3 −0.89); CONFIRM-15 alone 40 +1.31. Worse than buying at once (NEW-5M ≥1.07: 108 buys +3.53) — waiting for the rise costs the entry. Wider exits still worse (h40 −2.19).
 - Verdict: no profitable follow-up strategy on the rules; keep CONFIRM/WAIT paused; NEW5M-FEE already is the buying version. The page's "Your own sales" box follows the chosen section (Follow-up tab: 39 hand sales, none the wallet's first buy) — not a fault.
+
+### 30 Nov 01:25 UK — ChatGPT on the follow-up research, checked
+- Agrees: keep CONFIRM/WAIT paused as wallet books; no profitable follow-up rule established (totals reconcile: +3.32 +0.11 −9.09 = −5.66, ≈ −6.7% a buy).
+- Corrects me (right): CONFIRM-15 with the fee rule is NOT worse per trade — +1.31/40 = +6.55% vs NEW-5M ≥1.07 +3.53/108 = +6.54%; it has fewer trades, a negative second half (−0.26) and −0.84 without best 3, and adds no new coin. "Zero rugs" is partly selection (coins that crash before confirming never enter). "No reading separates" → "no dependable filter found".
+- Hand sales: the 150 are overlapping per-book sales; only 18 wallet coins are distinct positions; studying only his sales is selection-biased — must use every wallet position (sold by hand, held, never watched).
+- Proposes one exit to test: 20% trail until the half-at-2× sale fills, then 30% on the rest (not computable from the stored figures — needs price paths → a new exit row).
+- Proposals for the owner's go: (1) new exit row "half at 2×, 20% before / 30% after" on new buys, beside h20; (2) CONFIRM-15 unpaused as a research comparison only (never the wallet's first buy); (3) wallet exit study on all wallet positions.
