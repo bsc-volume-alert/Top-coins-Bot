@@ -3167,3 +3167,11 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Coin "30" 9gkkMx — reached $100K+: NEW-5M 01:36 $24K +99% (4.48×; ratio 1.00 → NEW5M-FEE did NOT buy it), HIT50-NOW −14% (2.07×), NEW-10M +25%, BACK100 at $112K 01:42 open +0%, NEW-15M −19%, NEW-20M −12%.
 - NEW5M-FEE tally (3): Orange 1.08 −27%, BOOK2 1.10 −19%, lolcoin 1.21 −26%. Weak start; skipped runner "30" at 1.00.
 - HIT screen skipped PNC (top10 56%, phishing 58%), Grok AI 69eLYq (6,370 sells).
+
+### 30 Nov 02:40 UK — check (data 02:32)
+- Fine: 655d56a up 95 min, RSS 874 MB (flat). SURF. GMGN limited 0. No paused-book buy.
+- TikTok 2ivZ5t — reached $238K: HIT50-NOW 02:08 $54K +54% (5.25× peak; top10 31.5%, ratio 1.15); NEW-5M at $179K −10%, NEW5M-FEE −12% (1.47), NEW-10M −26%, NEW-15M / NEW-20M open.
+- HEPE CGVXLm: NEW-15M +124% (4.26×); NEW-5M −25% and NEW5M-FEE −17% (1.17) though it later reached 2.35× — stopped before the run; NEW-10M −17% (3.94× later), NEW-20M −5%.
+- ELF HIT50-NOW −21%. HIT screen skipped Suki (5,107 sells), Anthropic (top10 47%, 3,736 sells), SOLBRO 3YD4Ha (5,670 sells).
+- NEW5M-FEE tally (5): −27, −19, −26, −17, −12. NEW-5M since 00:52 kept (≥1.07) Orange −21, BOOK2 −20, lolcoin −26, HEPE −25, TikTok −10; skipped Kidmas −50, "30" +99.
+- BACK100 #2931 4tE4fQ later 3.79× (h20 +1%); #2989 "30" open.
