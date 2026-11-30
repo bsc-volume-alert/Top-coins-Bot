@@ -3161,3 +3161,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - NEW-5M under 1.07: Kidmas 0.96 −50% (skipped by the fee book). NEW-15M oai −2%, NEW-20M oai −26%, NEW-10M Orange −24%.
 - HIT screen skipped GTAVI (top10 38%, phishing 10%, 4,531 sells) and CNN (top10 81%).
 - Owner 01:21 asked for tomorrow's list (given): finish the bot (overnight review, decide new exit row / CONFIRM-15 test / wallet exit study / SURF exit, push 2FA, tidy page), run 4–5 days to 200 NEW5M-FEE coins, then live at 0.1 SOL only with a dedicated bot wallet (key in server .env typed by him, never on the site), limits, kill switch, dry run first.
+
+### 30 Nov 02:08 UK — check (data 02:02)
+- Fine: 655d56a up 65 min, RSS 872 MB. SURF. GMGN limited 0, Jupiter errors 139 (none limited). No paused-book buy.
+- Coin "30" 9gkkMx — reached $100K+: NEW-5M 01:36 $24K +99% (4.48×; ratio 1.00 → NEW5M-FEE did NOT buy it), HIT50-NOW −14% (2.07×), NEW-10M +25%, BACK100 at $112K 01:42 open +0%, NEW-15M −19%, NEW-20M −12%.
+- NEW5M-FEE tally (3): Orange 1.08 −27%, BOOK2 1.10 −19%, lolcoin 1.21 −26%. Weak start; skipped runner "30" at 1.00.
+- HIT screen skipped PNC (top10 56%, phishing 58%), Grok AI 69eLYq (6,370 sells).
