@@ -3276,3 +3276,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - NEW5M-FEE: 止痛药 D5Yb4K 1.12 +12% (NEW-5M +12%); RIKU CST6ai 1.09 −12% (NEW-5M −13%, then 2.0×). Tally (13): −27, −19, −26, −17, −12, −19, +26, −3, −26, −14, −16, +12, −12.
 - NEW: RIKU CST6ai NEW-10M +52% (bundlers 55%); RIKU GfvXgw NEW-5M −31% (0.91, skipped); 止痛药 NEW-10M −32%.
 - FEE LINE (27 NEW-5M coins): kept (13) avg −13%; skipped (15) avg −5%.
+
+### 30 Nov 10:11 UK — check (data 10:01)
+- Fine: db8b3ed up 190 min, RSS 800 MB. SLEEP. GMGN limited 3. No paused-book buy.
+- RIKU CST6ai: NEW-20M $37K +77% (2.33×); BACK50 #3094 (with HIT50-NOW) $53K 09:34 → +41% (1.71×; from NEW-5M #3089 −13%). BACK tally 13 closed: +11, +45, −9, +31, +27, −21, −15, −10, −11, +76, −7, +14, +41 (≈ +0.9 SOL).
+- SLEEP screen skipped Grok AI FVjRd1 (4,976 sells), Fortnite2 (3,218 sells), FLOAT (3,367 sells).
