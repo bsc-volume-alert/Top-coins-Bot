@@ -63,3 +63,9 @@ test("SURF WIDER (29 Nov 23:47 UK): the wallet row of a HIT / BACK buy trails 30
   assert.equal(modeStop({ families: ["HIT50-NOW"] }, v, "sleep"), 0.2); assert.equal(modeStop({ families: ["NEW-5M"] }, v, "surf"), 0.2); assert.equal(modeStop({ families: ["NEW-5M", "HIT50-NOW"] }, v, "surf"), 0.2);
   assert.equal(modeStop({ families: ["HIT50-NOW"] }, v, "trench"), S.TRENCH_GUARD);
 });
+
+test("TRENCH ONLY (owner 30 Nov 2026 12:49 and 13:19 UK): FARM-21K, FAST-3M and FAST-5M buy only while the mode is TRENCH; FAST-1M stays paused and is off the page", () => {
+  const e = mkEngine(); e.feedUp(T0); e.setBooks([...S.booksOf("older-11"), "FARM-21K"]); e.pause(S.PAUSED.books);
+  for (const m of ["sleep", "surf", "trench"]) { e.setMode(m); for (const f of S.TRENCH_ONLY) assert.equal(e.inactive.has(f), m !== "trench", m + " " + f); assert.ok(e.inactive.has("FAST-1M"), m + " FAST-1M paused"); }
+  assert.ok(S.REMOVED.cards.includes("FAST-1M") && !S.REMOVED.cards.includes("FAST-3M") && !S.REMOVED.cards.includes("FAST-5M"));
+});

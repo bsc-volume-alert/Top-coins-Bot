@@ -189,7 +189,7 @@ test("REMOVED (owner 30 Nov 12:09 UK): with the live run's switch on, the follow
 
 test("FARM-21K (owner 30 Nov 2026): the holder pattern only at $10K–21K, bought only in TRENCH (12:49 UK), every row sold at $85K, the wallet row keeps only a 70% stop under the buy price (no trail, no half at 2×) whatever the mode later", async () => {
   const { BOOK_MODE } = await import("../src/book.mjs");
-  assert.deepEqual(S.FARM_LOW, { family: "FARM-21K", holders: [1800, 2800], vol_max_usd: 40_000, mc: [10_000, 21_000], target_usd: 85_000, safety_stop: 0.7 }); assert.deepEqual(S.TRENCH_ONLY, ["FARM-21K"]); assert.ok(S.REMOVED.cards.includes("FARM-90K"));
+  assert.deepEqual(S.FARM_LOW, { family: "FARM-21K", holders: [1800, 2800], vol_max_usd: 40_000, mc: [10_000, 21_000], target_usd: 85_000, safety_stop: 0.7 }); assert.deepEqual(S.TRENCH_ONLY, ["FARM-21K", "FAST-3M", "FAST-5M"]); assert.ok(S.REMOVED.cards.includes("FARM-90K"));
   assert.equal(isFarm({ holders: 2000, vol: 15_000, mc: 15_000 }, S.FARM_LOW), true); assert.equal(isFarm({ holders: 2000, vol: 15_000, mc: 25_000 }, S.FARM_LOW), false); assert.equal(isFarm({ holders: 2000, vol: 15_000, mc: 21_000 }, S.FARM_LOW), false);
   const C = { holders: 2000, vol: 15_000, mc: 17_000 };
   for (const mode of ["sleep", "surf"]) { const w = world({ books: [...POOL, "FARM-21K"] }); w.eng.setMode(mode); w.add(A, T0, C); w.t = T0 + 20; await w.pass(); w.t = T0 + 301; await w.pass(); assert.equal(w.of("FARM-21K").length, 0, mode + ": not bought outside TRENCH"); }
