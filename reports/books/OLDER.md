@@ -3474,3 +3474,12 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 
 ### Check 30 Nov 20:46 UK (data 20:39)
 Fine. f7c24ea, up 155 min, RSS 967 MB (+70 in 35 min). SLEEP. Entries 3302 (+12, 11 filled): Cinna NEW-10M +5%, HIT50-NOW+BACK50 −21%, NEW-15M −67%; WINSTON (3 coins) HIT50-NOW −15%, NEW-5M −31/+3%, NEW-10M −19%, NEW-15M −2%; Open AI HIT50-NOW cancelled; Winston CGEYui HIT50-NOW −12%; Muziktiger NEW-5M +33%; Reddit NEW-5M +10%. No NEW-FOUND buy. Runners 150 (none new). Jupiter 31.7K credits/h, 0 limited. HIT50-ALL build in progress locally (not pushed). Owner asked about CATEPAW (HIT50 buy ~20:43, Axiom top 10 12.25% at 20:44 — under the 14% floor): check the GMGN reading at the buy in the next publish.
+
+### HIT50 RISKY / DANGER review (30 Nov 21:08 UK, export ALL_live_buys_with_views_3011_1950.csv, 407 HIT50-NOW buys, 0.5 SOL, h20)
+| class | buys | runners ≥3× | rugs | h20 SOL | without best 3 |
+|---|---|---|---|---|---|
+| NORMAL + top10 ≥14% (SLEEP screen) | 178 | 35 (19.7%) | 0 | −0.39 | −2.74 |
+| NORMAL top10 <14% | 105 | 7 (6.7%) | 4 | −1.49 | −2.86 |
+| RISKY | 48 | 7 (14.6%) | 10 (20.8%) | −4.36 | −5.72 |
+| DANGER | 76 | 10 (13.2%) | 39 (51.3%) | −17.75 | −19.10 |
+RISKY+DANGER: 124 buys, 17 runners, 49 rugs, −22.11 (both time halves lose: −12.01 / −10.11); only 1 runner no other live book bought. They are views only; no new buys since the screen (29 Nov 23:40). Proposed: take both cards off the page (records kept) — waiting for the owner's word.
