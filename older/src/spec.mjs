@@ -167,7 +167,13 @@ export const TOP10_OLD_FLOOR = 0.20;   // the floor until 27 Nov 2026 14:15 UK (
 // are on it like on every buy (entry.snap). [family, value of the look's own buy ÷ cost] · [family, wait seconds]
 export const CONFIRM = [["CONFIRM-15", 1.15], ["CONFIRM-20", 1.20], ["CONFIRM-30", 1.30]], CONFIRM_STOP = 0.20;
 export const WAIT_UP = [["WAIT5-UP", 300]];
-export const FOLLOW_BOOKS = [...CONFIRM.map((x) => x[0]), ...WAIT_UP.map((x) => x[0])], FOLLOW_EVERY_S = 1;
+// NEW5M-FEE (owner 30 Nov 2026 00:44 UK "add it on… add it to the sleep mode"; research 29 Nov 23:59, frozen cohort ids ≤2940): a follow-up of NEW-5M
+// only. When NEW-5M buys, it waits for Jupiter's 1-hour statistics (the snapshot taken at that buy) and buys — a fresh routed quote, like every
+// follow-up — only if GMGN's total fees at the look are at least FEE_PER_10K.min SOL per $10,000 of that 1-hour volume (buy + sell). Never waits more
+// than FEE_PER_10K.wait_s. History (first NEW buy per coin, h20, 0.5 SOL): ≥1.07 124 coins +4.30 (halves +2.04/+2.25, without best 3 +1.10) vs <1.07
+// 179 −10.61; before the 27 Nov rule change 73 +4.00 vs 127 −6.12; NEW-5M buys ≥1.07 108 +3.53. Paper test: review at 100 coins, decide at 200.
+export const FEE_PER_10K = { book: "NEW5M-FEE", look: "NEW-5M", min: 1.07, wait_s: 30 };
+export const FOLLOW_BOOKS = [...CONFIRM.map((x) => x[0]), ...WAIT_UP.map((x) => x[0]), FEE_PER_10K.book], FOLLOW_EVERY_S = 1;
 // FARM-90K (owner 27 Nov 2026 14:36 UK: "make another book and include all the rug tokens… buy as early as possible and sell at 90k
 // or 100k… try to get a 3x on each"; 16:18 UK: "Yes, do all three"). A paper book of its own, off unless a run lists it.
 //   WHY       of the first 65 coins that reached $100K, 45 were rugs by his own list, and most of those show one shape at the

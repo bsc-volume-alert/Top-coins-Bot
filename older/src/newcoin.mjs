@@ -330,7 +330,7 @@ export class NewCoins {
   // GMGN reading. followPass() then decides each book once — see the spec for the rules. Nothing here asks GMGN again.
   fk(f) { return ((this.stats.follow ||= {})[f] ||= { started: 0, bought: 0, not_opened: 0 }); }
   follow(c, r, e, m, g, tok, t0, t1) {
-    const E = this.engine, done = E.coins.get(c.mint)?.groups?.A0?.done || {}, books = S.FOLLOW_BOOKS.filter((f) => !E.inactive.has(f) && !done[f]); if (!books.length) return;
+    const E = this.engine, done = E.coins.get(c.mint)?.groups?.A0?.done || {}, books = S.FOLLOW_BOOKS.filter((f) => !E.inactive.has(f) && !done[f] && (f !== S.FEE_PER_10K.book || r.family === S.FEE_PER_10K.look)); if (!books.length) return;
     const look = lean({ book: r.family, entry: e.id, t: +e.decisionT.toFixed(2), age_s: Math.round(e.decisionT - c.created), mc: m.mc == null ? null : Math.round(m.mc), px: m.px, holders: m.holders, vol_usd: m.vol == null ? null : Math.round(m.vol), liq_usd: m.liq == null ? null : Math.round(m.liq), n_buys: m.n_buys, n_sells: m.n_sells, top_holders: m.top_jup, fees_sol: g.fees_sol, top10: g.top10, bundlers: g.bundlers, snipers: g.snipers, insiders: g.insiders, phishing: g.phishing, dev_hold: g.dev_hold });
     this.pending.set(e.id, { id: e.id, mint: c.mint, created: c.created, sym: tok.symbol ?? c.symbol ?? null, decimals: tok.decimals, circ: tok.circ_supply ?? null, t: e.decisionT, look, reading: g, req_t: t0, resp_t: t1, left: new Set(books) });
     for (const f of books) this.fk(f).started++; this.dirty = true;
@@ -362,6 +362,15 @@ export class NewCoins {
           for (const [f, rise] of cb) {
             if (open && x >= rise) { const e = this.followBuy(p, f, { mc: (p.look.mc ?? par.signalMc) * x, px: p.look.px != null ? p.look.px * x : null, why: "the look's own buy worth " + rise + "× its cost", extra: { rise, x_seen: +x.toFixed(4), x_high: peak == null ? null : +peak.toFixed(4), seen_t: v.lastT == null ? null : +v.lastT.toFixed(2), noticed_s: v.lastT == null ? null : +(now - v.lastT).toFixed(2), look_px_sol: par.fill?.px_sol ?? null, look_fill_t: par.fill?.t ?? null, mc_estimated: true } }); if (e) n++; }
             else if (!open) this.followEnd(p, f, "fell_first", `fell ${S.CONFIRM_STOP * 100}% from its high before the look's own buy was worth ${rise}× its cost (not bought)`, { x_high: peak == null ? null : +peak.toFixed(4) }); } } }
+      // NEW5M-FEE (spec FEE_PER_10K): decided once Jupiter's snapshot of the look's own buy has arrived — fees per $10K of the 1-hour volume
+      { const F = S.FEE_PER_10K; if (p.left.has(F.book)) { let par = E.entries.get(p.id) ?? null; if (!par) try { par = this.store?.entriesOf?.(p.mint)?.find((x) => x.id === p.id) ?? null; } catch {}
+        const sn = par?.snap, h = sn?.ok ? sn.stats1h : null, vol = h ? (Number(h.buyVolume) || 0) + (Number(h.sellVolume) || 0) : null, fees = p.reading?.fees_sol ?? null;
+        if (sn && (!sn.ok || !(vol > 0) || fees == null)) this.followEnd(p, F.book, "no_reading", "no 1-hour volume or no fees figure to judge fees per $10K (not bought)", { snap_ok: !!sn.ok, vol, fees });
+        else if (!sn && now - p.t > F.wait_s) this.followEnd(p, F.book, "too_late", `Jupiter's 1-hour statistics did not arrive within ${F.wait_s} s (not bought)`);
+        else if (sn) { const ratio = (1e4 * fees) / vol, timing = { snap_req: sn.req ?? null, snap_resp: sn.t ?? null, snap_delay_s: sn.delay_s ?? null, decided: +now.toFixed(2), since_look_s: +(now - p.t).toFixed(2) };
+          if (ratio < F.min) this.followEnd(p, F.book, "low_ratio", `fees ${(+fees).toFixed(2)} SOL per $${Math.round(vol).toLocaleString("en-GB")} of 1-hour volume = ${ratio.toFixed(2)} per $10K (needs ${F.min}) (not bought)`, { ratio: +ratio.toFixed(3), fees, vol: Math.round(vol), ...timing });
+          else { const mc = sn.mcap > 0 ? sn.mcap : (p.look.mc ?? par?.signalMc ?? 0), px = p.look.px != null && p.look.mc > 0 && sn.mcap > 0 ? p.look.px * (sn.mcap / p.look.mc) : p.look.px;
+            if (this.followBuy(p, F.book, { mc, px, why: `fees ${ratio.toFixed(2)} SOL per $10K of the 1-hour volume (needs ${F.min})`, extra: { ratio: +ratio.toFixed(3), fees, vol_1h: Math.round(vol), ...timing } })) n++; } } } }
       for (const [f, wait] of S.WAIT_UP) if (p.left.has(f) && now >= p.t + wait) due.push([p, f, wait]);
       if (!p.left.size) { this.pending.delete(p.id); this.dirty = true; }
     }

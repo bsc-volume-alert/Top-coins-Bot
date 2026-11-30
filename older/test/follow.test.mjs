@@ -42,7 +42,7 @@ const A = "FollowAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApump", B = "FollowBBBBBBBBBBB
 const F = (w, f) => w.nc.stats.follow?.[f] || {};
 
 test("the four follow-up books exist, are off unless a run lists them, live in the under-8h group only — and a group word stands for its books in a list", () => {
-  assert.deepEqual(S.FOLLOW_BOOKS, ["CONFIRM-15", "CONFIRM-20", "CONFIRM-30", "WAIT5-UP"]); assert.deepEqual(S.CONFIRM.map((x) => x[1]), [1.15, 1.2, 1.3]); assert.equal(S.CONFIRM_STOP, 0.2); assert.deepEqual(S.WAIT_UP, [["WAIT5-UP", 300]]);
+  assert.deepEqual(S.FOLLOW_BOOKS, ["CONFIRM-15", "CONFIRM-20", "CONFIRM-30", "WAIT5-UP", "NEW5M-FEE"]); assert.deepEqual(S.CONFIRM.map((x) => x[1]), [1.15, 1.2, 1.3]); assert.equal(S.CONFIRM_STOP, 0.2); assert.deepEqual(S.WAIT_UP, [["WAIT5-UP", 300]]);
   for (const f of S.FOLLOW_BOOKS) { assert.ok(S.FAMILIES.includes(f)); assert.ok(!S.booksOf("").includes(f)); assert.ok(!S.booksOf("older-11").includes(f)); assert.deepEqual(S.agesOf(f).map((a) => a[0]), ["A0"]); }
   assert.deepEqual(S.booksOf("VOL100K,FOLLOW"), ["VOL100K", ...S.FOLLOW_BOOKS]); assert.deepEqual(S.booksOf("HIT"), S.HIT_BOOKS);
   assert.deepEqual(S.editBooks("VOL100K,HIT", "+FOLLOW"), ["VOL100K", ...S.HIT_BOOKS, ...S.FOLLOW_BOOKS]); assert.deepEqual(S.editBooks("VOL100K,HIT,FOLLOW", "-HIT"), ["VOL100K", ...S.FOLLOW_BOOKS]);
@@ -169,4 +169,15 @@ test("FARM-90K does not buy outside its rule (cap at $45K or more, too few holde
 test("the HIT fee views pick the HIT buys of coins that had paid 2 SOL or more in fees", () => {
   const v = VIEWS.find((x) => x.name === "HIT50-NOW-FEE2"), all = VIEWS.find((x) => x.name === "HIT-ALL-FEE2"); assert.deepEqual(v.of, ["HIT50-NOW"]); assert.deepEqual(all.of, S.HIT_BOOKS);
   assert.equal(v.test({ gate: { fees: 2 } }), true); assert.equal(v.test({ gate: { fees: 1.99 } }), false); assert.equal(v.test({ gate: {} }), false); assert.equal(v.test({}), false); assert.equal(all.test({ gate: { fees: 13.6 } }), true);
+});
+
+// NEW5M-FEE (spec FEE_PER_10K, owner 30 Nov 2026 00:44 UK): after a NEW-5M buy, waits for Jupiter's 1-hour statistics and buys only at 1.07+ SOL of fees per $10K
+test("NEW5M-FEE buys a NEW-5M coin once its 1-hour volume is in, only at 1.07+ SOL of fees per $10K; never after its wait; never from another look", async () => {
+  const snap = (e, vol) => { e.snap = { ok: true, req: e.decisionT + 0.2, t: e.decisionT + 0.5, delay_s: 0.2, mcap: 20_000, stats1h: { buyVolume: vol * 0.6, sellVolume: vol * 0.4 } }; };
+  { const w = world(); const e = await w.look5(A); assert.ok(e, "NEW-5M bought"); assert.equal(w.of("NEW5M-FEE").length, 0, "nothing before the reading");
+    await w.nc.followPass(); assert.equal(w.of("NEW5M-FEE").length, 0, "still waiting for the 1-hour statistics");
+    snap(e, 60_000); await w.nc.followPass(); const [b] = w.of("NEW5M-FEE"); assert.ok(b, "8 SOL on $60K = 1.33 per $10K: bought"); const d = b.cands[0].detail; assert.equal(d.ratio, 1.333); assert.equal(d.vol_1h, 60_000); assert.ok(d.snap_resp != null && d.since_look_s != null); }
+  { const w = world(); w.info.set(A, { total_fee: 5 }); const e = await w.look5(A); snap(e, 60_000); await w.nc.followPass(); assert.equal(w.of("NEW5M-FEE").length, 0, "5 SOL on $60K = 0.83: not bought"); assert.equal(F(w, "NEW5M-FEE").low_ratio, 1); }
+  { const w = world(); const e = await w.look5(A); w.t += 31; await w.nc.followPass(); assert.equal(w.of("NEW5M-FEE").length, 0); assert.equal(F(w, "NEW5M-FEE").too_late, 1, "no statistics within 30 s: not bought"); }
+  assert.ok(!S.MODES.safe_off.includes("NEW5M-FEE") && !S.PAUSED.books.includes("NEW5M-FEE"), "buys in every mode, SLEEP too"); assert.ok(!S.NEW_BOOKS.includes("NEW5M-FEE"), "not a NEW book: BACK never starts from it");
 });
