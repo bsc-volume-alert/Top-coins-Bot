@@ -3281,3 +3281,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: db8b3ed up 190 min, RSS 800 MB. SLEEP. GMGN limited 3. No paused-book buy.
 - RIKU CST6ai: NEW-20M $37K +77% (2.33×); BACK50 #3094 (with HIT50-NOW) $53K 09:34 → +41% (1.71×; from NEW-5M #3089 −13%). BACK tally 13 closed: +11, +45, −9, +31, +27, −21, −15, −10, −11, +76, −7, +14, +41 (≈ +0.9 SOL).
 - SLEEP screen skipped Grok AI FVjRd1 (4,976 sells), Fortnite2 (3,218 sells), FLOAT (3,367 sells).
+
+### 30 Nov 10:43 UK — check (data 10:32)
+- Fine: db8b3ed up 220 min, RSS 802 MB (flat). SLEEP. GMGN limited 3. No paused-book buy.
+- NEW-5M BRRR −14% (0.95), ACTII −17% (0.98; bundlers 46%) — both skipped by the fee line. FEE LINE (30 coins): kept (13) avg −13%; skipped (17) avg −6%.
+- SLEEP screen skipped HIT50-NOW GTA 6 (top10 58%, 4,026 sells), JPILL (top10 57%) and BACK100 RIKU CST6ai at $103K (5,225 sells).
