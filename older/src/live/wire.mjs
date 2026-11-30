@@ -7,7 +7,9 @@
 //   The page shows real positions and orders; "pause buys" and "sell everything" are separate buttons.
 import { LiveController } from "./controller.mjs";
 const live = (v) => v && (v.status === "open" || v.status === "scaling" || v.status === "selling");
-export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = {}, clock } = {}) {
+import { SPL_TOKEN, TOKEN_2022 } from "../risk.mjs";
+const TOKEN_PROGRAMS = [SPL_TOKEN, TOKEN_2022];
+export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = {}, clock, rpc = null, address = null } = {}) {
   const lc = new LiveController({ path: dir + "/live.db", executor: makeExecutor(), limits, clock, log });
   const link = new Map(); // mint → paper entry id (the paper wallet buy this real position follows)
   for (const o of lc.db.prepare("SELECT mint, why FROM orders WHERE side='buy' AND state='confirmed'").all()) { const m = /paper (\d+)/.exec(o.why || ""); if (m) link.set(o.mint, Number(m[1])); } // after a restart: which paper buy each position follows
@@ -31,8 +33,16 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
         if (e.manual?.closed && done !== "all") { frac = 1; tag = "all"; } // he sold the paper buy by hand in full
         if (!frac || done === "all") continue; const r = await lc.sell({ mint: p.mint, frac, by: "rule" }); if (r.ok) { mark(p.mint, tag); stats.sold++; log(`[live] SALE ${tag} ${p.mint.slice(0, 6)} (${v?.reason || "rule"})`); } else if (!/still open/.test(r.why || "")) { stats.errors++; log(`[live] sale ${p.mint.slice(0, 6)} ${r.state}: ${r.why}`); } }
     } catch (x) { stats.errors++; log(`[live] tick error: ${String(x.message || x).slice(0, 160)}`); } finally { busy = false; } }
+  // THE WALLET ITSELF (owner 30 Nov 2026 22:38 UK: no Solscan, no Termius): SOL balance and token accounts read from a public RPC every
+  // 2 minutes and published with the rest — so every check can compare the journal with the real wallet. Read-only; no Helius.
+  const bal = { sol: null, token_accounts: null, t: null, err: null }; const rpcUrl = rpc || null;
+  const call = async (method, params) => { const r = await fetch(rpcUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(10000) }); const j = await r.json(); if (j.error) throw new Error(j.error.message); return j.result; };
+  async function balance() { if (!rpcUrl || !address) return; try { const b = await call("getBalance", [address]); let n = 0;
+      for (const prog of TOKEN_PROGRAMS) { const t = await call("getTokenAccountsByOwner", [address, { programId: prog }, { encoding: "jsonParsed" }]); n += (t?.value || []).filter((a) => Number(a.account?.data?.parsed?.info?.tokenAmount?.amount || 0) > 0).length; }
+      bal.sol = b?.value != null ? b.value / 1e9 : null; bal.token_accounts = n; bal.t = Date.now() / 1000; bal.err = null; } catch (x) { bal.err = String(x.message || x).slice(0, 100); } }
+  if (rpcUrl && address) { balance(); const bt = setInterval(balance, 120000); bt.unref?.(); }
   const timer = setInterval(tick, 1000); timer.unref?.();
   const view = () => ({ on: true, ready: lc.ready, paused: lc._meta("paused"), limits: lc.L, positions: lc.positions().map((p) => ({ ...p, paper: link.get(p.mint) ?? null, value: valueOf(p.mint) })),
-    orders: lc.db.prepare("SELECT id, mint, side, by, state, sig, t, done_t, sol_in, sol_out, fee_sol, why FROM orders ORDER BY id DESC LIMIT 20").all(), day_loss: +lc.dayLoss(valueOf).toFixed(4), stats });
+    orders: lc.db.prepare("SELECT id, mint, side, by, state, sig, t, done_t, sol_in, sol_out, fee_sol, why FROM orders ORDER BY id DESC LIMIT 20").all(), day_loss: +lc.dayLoss(valueOf).toFixed(4), stats, wallet: { address, ...bal } });
   return { onFill, onHand, tick, view, pause: (on) => (lc.pauseBuys(on, "page"), { ok: true, paused: !!on }), liquidate: async () => ({ ok: true, results: await lc.liquidateAll() }), lc, stop: () => clearInterval(timer) };
 }
