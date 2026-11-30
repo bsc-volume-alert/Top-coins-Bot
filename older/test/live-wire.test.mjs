@@ -1,0 +1,31 @@
+// LIVE WIRING (src/live/wire.mjs) with a mock executor: the paper wallet's buy and its wallet row drive the real orders.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { startLive } from "../src/live/wire.mjs";
+import { MockExecutor } from "../src/live/controller.mjs";
+const M = "MintAAApump", nap = () => new Promise((r) => setTimeout(r, 5));
+const paper = (id, o = {}) => ({ id, mint: M, families: ["HIT50-NOW"], fill: { t: 1 }, versions: [{ policy: "mode", status: "open", half: false, lastX: 1 }], ...o });
+const mk = (dir = mkdtempSync(join(tmpdir(), "lw-")), ex = new MockExecutor()) => { const engine = { entries: new Map(), mode: "sleep" }; const L = startLive({ engine, dir, makeExecutor: () => ex }); L.stop(); return { engine, L, ex, dir }; };
+
+test("a paper HIT50-NOW wallet buy in SLEEP is bought for real; research, other books and TRENCH are not", async () => {
+  const { engine, L, ex } = mk(); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); assert.equal(L.lc.positions().length, 1);
+  await L.onFill(paper(2, { mint: "B", research: { why: "x" } })); await L.onFill(paper(3, { mint: "C", families: ["NEW-5M"] })); engine.mode = "trench"; await L.onFill(paper(4, { mint: "D" }));
+  assert.equal(ex.sent.length, 1, "only the first was sent");
+});
+test("the wallet row drives the sales: half at 2× sells half once; the row's sale sells the rest; a restart does not sell the half again", async () => {
+  const { engine, L, ex, dir } = mk(); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); const tok = L.lc.inventory(M).tok;
+  e.versions[0].half = true; await L.tick(); await L.tick(); assert.ok(Math.abs(L.lc.inventory(M).tok - tok / 2) < 1e-6, "half sold once");
+  L.lc.close(); const L2 = startLive({ engine, dir, makeExecutor: () => ex }); L2.stop(); await L2.tick(); assert.ok(Math.abs(L2.lc.inventory(M).tok - tok / 2) < 1e-6, "not again after restart");
+  e.versions[0].status = "closed"; await L2.tick(); assert.equal(L2.lc.inventory(M).tok, 0); assert.equal(ex.sent.filter((o) => o.side === "sell").length, 2);
+});
+test("his hand sale of that paper buy sells the same share for real; a hand sale of another buy does nothing real", async () => {
+  const { engine, L } = mk(); const e = paper(1); engine.entries.set(1, e); engine.entries.set(9, paper(9)); await L.onFill(e); const tok = L.lc.inventory(M).tok;
+  assert.equal(await L.onHand(9, 1), null); await L.onHand(1, 0.25); assert.ok(Math.abs(L.lc.inventory(M).tok - tok * 0.75) < 1e-6);
+});
+test("pause stops new buys; sell everything empties the wallet", async () => {
+  const { engine, L } = mk(); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); L.pause(true); await L.onFill(paper(2, { mint: "B" }));
+  assert.equal(L.lc.positions().length, 1); assert.equal((await L.liquidate()).ok, true); assert.equal(L.lc.positions().length, 0); assert.equal(L.view().paused?.why, "page");
+});

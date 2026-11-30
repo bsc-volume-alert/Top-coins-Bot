@@ -1,0 +1,38 @@
+// LIVE WIRING (owner 30 Nov 2026 22:27 UK: "let's get it working and everything functional"). Joins the paper engine to the live
+// controller WITHOUT changing how the paper engine decides anything. OFF unless the env file says LIVE=1.
+//   BUY:  when the paper wallet's own buy of a coin is filled by a live book (HIT50-NOW) in a live mode (SLEEP) and it is not a
+//         research buy → one real buy (controller.buy applies every limit and says why when it refuses).
+//   SELL: every second, each real position looks at its paper wallet buy's WALLET ROW (policy "mode"): half sold at 2× → sell half;
+//         the row sold (20% stop, rug guard, 24 h) → sell the rest. His hand-sell button on that paper buy → the same share for real.
+//   The page shows real positions and orders; "pause buys" and "sell everything" are separate buttons.
+import { LiveController } from "./controller.mjs";
+const live = (v) => v && (v.status === "open" || v.status === "scaling" || v.status === "selling");
+export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = {}, clock } = {}) {
+  const lc = new LiveController({ path: dir + "/live.db", executor: makeExecutor(), limits, clock, log });
+  const link = new Map(); // mint → paper entry id (the paper wallet buy this real position follows)
+  for (const o of lc.db.prepare("SELECT mint, why FROM orders WHERE side='buy' AND state='confirmed'").all()) { const m = /paper (\d+)/.exec(o.why || ""); if (m) link.set(o.mint, Number(m[1])); } // after a restart: which paper buy each position follows
+  const acted = new Map(Object.entries(lc._meta("acted") || {})); // mint → "half" | "all": what the paper wallet row has already been followed for (kept in the journal: a restart never sells the half twice)
+  const mark = (mint, tag) => { acted.set(mint, tag); lc._meta("acted", Object.fromEntries(acted)); };
+  const stats = { signals: 0, bought: 0, refused: {}, sold: 0, errors: 0, last: null };
+  const valueOf = (mint) => { const e = engine.entries.get(link.get(mint)); const v = e?.versions?.find((x) => x.policy === "mode"); const inv = lc.inventory(mint); return v?.lastX != null && inv ? inv.prin * v.lastX : null; };
+  let ready = lc.reconcile().then((r) => { log(`[live] ON — wallet journal reconciled: ${r.ready ? "ready" : "WAITING on " + r.unresolved.join(", ")}`); return r; });
+  async function onFill(e) { if (e.research || !e.fill || !e.families?.length) return; await ready; stats.signals++;
+    const book = e.families.find((f) => lc.L.books.includes(f)); if (!book) return;
+    const r = await lc.buy({ mint: e.mint, book, mode: engine.mode, research: !!e.research, valueOf });
+    if (r.ok) { lc.db.prepare("UPDATE orders SET why=? WHERE id=?").run(`paper ${e.id}`, r.id); link.set(e.mint, e.id); stats.bought++; log(`[live] BUY ${e.mint.slice(0, 6)} ${book} (paper ${e.id}) confirmed`); }
+    else { stats.refused[r.why] = (stats.refused[r.why] || 0) + 1; if (r.state) log(`[live] buy ${e.mint.slice(0, 6)} ${r.state}: ${r.why}`); }
+    stats.last = { t: Date.now() / 1000, mint: e.mint, ok: r.ok, why: r.why ?? null }; }
+  async function onHand(id, frac) { const e = engine.entries.get(id); if (!e || link.get(e.mint) !== id) return null; const r = await lc.sell({ mint: e.mint, frac, by: "hand" }); log(`[live] HAND SALE ${Math.round(frac * 100)}% ${e.mint.slice(0, 6)}: ${r.ok ? "confirmed" : r.state + " " + (r.why || "")}`); if (r.ok) stats.sold++; return r; }
+  let busy = false;
+  async function tick() { if (busy) return; busy = true; try { await ready;
+      for (const o of lc.unresolved()) await lc.resolve(o.id);
+      for (const p of lc.positions()) { const e = engine.entries.get(link.get(p.mint)); if (!e) continue; const v = e.versions?.find((x) => x.policy === "mode"), done = acted.get(p.mint);
+        let frac = 0, tag = null; if (!v || (!live(v) && v.status === "closed")) { frac = 1; tag = "all"; } else if (v.half && done !== "half" && done !== "all") { frac = 0.5; tag = "half"; }
+        if (e.manual?.closed && done !== "all") { frac = 1; tag = "all"; } // he sold the paper buy by hand in full
+        if (!frac || done === "all") continue; const r = await lc.sell({ mint: p.mint, frac, by: "rule" }); if (r.ok) { mark(p.mint, tag); stats.sold++; log(`[live] SALE ${tag} ${p.mint.slice(0, 6)} (${v?.reason || "rule"})`); } else if (!/still open/.test(r.why || "")) { stats.errors++; log(`[live] sale ${p.mint.slice(0, 6)} ${r.state}: ${r.why}`); } }
+    } catch (x) { stats.errors++; log(`[live] tick error: ${String(x.message || x).slice(0, 160)}`); } finally { busy = false; } }
+  const timer = setInterval(tick, 1000); timer.unref?.();
+  const view = () => ({ on: true, ready: lc.ready, paused: lc._meta("paused"), limits: lc.L, positions: lc.positions().map((p) => ({ ...p, paper: link.get(p.mint) ?? null, value: valueOf(p.mint) })),
+    orders: lc.db.prepare("SELECT id, mint, side, by, state, sig, t, done_t, sol_in, sol_out, fee_sol, why FROM orders ORDER BY id DESC LIMIT 20").all(), day_loss: +lc.dayLoss(valueOf).toFixed(4), stats });
+  return { onFill, onHand, tick, view, pause: (on) => (lc.pauseBuys(on, "page"), { ok: true, paused: !!on }), liquidate: async () => ({ ok: true, results: await lc.liquidateAll() }), lc, stop: () => clearInterval(timer) };
+}
