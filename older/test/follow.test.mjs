@@ -228,3 +228,10 @@ test("NEW-FOUND (owner 30 Nov 2026 17:10 UK, after the missed SLOP): a coin the 
   const C = "CccCccCccCccCccCccCccCccCccCccCccCccCccpump"; w.add(C, w.t); w.list.pop(); const rowsC = await w.jup.tokens([C, A]); w.jup.category = async () => rowsC;
   await w.nc.reconcile(); assert.equal(w.nc.young.get(C)?.src, "rec:toptraded"); assert.equal(w.nc.stats.disc.rec_new, 1); assert.equal(w.nc.stats.disc.rec_known, 1);
 });
+
+test("NEW-FOUND after a restart: the coins the list showed in the last 3 hours are remembered, so the reconciliation does not report them as misses", async () => {
+  const file = join(mkdtempSync(join(tmpdir(), "found-")), "nc.json"), w = world({ file }); w.add(A, T0); w.t = T0 + 20; await w.pass(); w.nc.dirty = true; w.nc.save();
+  const w2 = world({ file }); w2.t = T0 + 40; assert.ok(w2.nc.seenAt.has(A), "remembered over the restart");
+  w2.add(A, T0); w2.list.pop(); const rows = await w2.jup.tokens([A]); w2.jup.category = async () => rows; await w2.nc.reconcile();
+  assert.equal(w2.nc.stats.disc.rec_known, 1); assert.equal(w2.nc.stats.disc.rec_new, 0); assert.equal(w2.nc.stats.disc.misses.length, 0);
+});
