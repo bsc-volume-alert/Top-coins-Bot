@@ -3140,3 +3140,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - BACK50 #2965 ben 28L3dM: NEW-5M bought 00:29 ($37K), sold −20%; at $50K 00:36 bought back (with HIT50-NOW) → −10%. BACK tally 8 closed: +11, +45, −9, +31, +27, −21, −15, −10.
 - HIT50-NOW TOYS (top10 34%) −15%.
 - NEW-5M since 00:27: Fernanda −30% (0.98), ben −20% (0.86), CRACK −23% (0.96), TOYS −16% (0.90), PRNC −24% (0.93) — ALL under 1.07, all lost: NEW5M-FEE would have bought none. ben NEW-15M +6%.
+
+### 30 Nov 01:20 UK — FOLLOW-UP books research (CONFIRM-15/20/30, WAIT5-UP), rules only (exports/FOLLOW_research_3011.txt, tools/folres.py)
+- 488 buys, 168 coins (first follow-up buy per coin), 27 Nov 14:44 → 29 Nov 16:31 (paused since). h20 is the best exit for every book: first buy per coin h20 −5.66, t20 −6.27, h25 −7.38, h30 −10.97, b70 −39.52. Per book h20: CONFIRM-15 −4.41, CONFIRM-20 −3.54, CONFIRM-30 −3.23, WAIT5-UP −3.82.
+- ZERO rugs (no coin lost >50%): waiting for a rise does remove rugs. The loss = 95 coins that never reached 1.5× (−9.09, avg −19%); runners 21 (+3.32); 1.5–3× 52 (+0.11).
+- Runners vs duds: medians nearly identical on every reading (top10 22.6/22.2%, phishing 2.9/2.9%, fees 5.95/5.69, bot wallets 50/50%). Rules chosen on the first half (84 coins to 28 Nov 13:28) all turned NEGATIVE on the second half (best: look fees/$10K ≥1.04 +1.41 → −0.86). Shuffle audit 10/60 → nothing real.
+- With the fee line: look NEW-5M + fees/$10K ≥1.07, first buy per coin 49 +1.33 (halves +1.99/−0.66, without best 3 −0.89); CONFIRM-15 alone 40 +1.31. Worse than buying at once (NEW-5M ≥1.07: 108 buys +3.53) — waiting for the rise costs the entry. Wider exits still worse (h40 −2.19).
+- Verdict: no profitable follow-up strategy on the rules; keep CONFIRM/WAIT paused; NEW5M-FEE already is the buying version. The page's "Your own sales" box follows the chosen section (Follow-up tab: 39 hand sales, none the wallet's first buy) — not a fault.
