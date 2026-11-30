@@ -3372,3 +3372,7 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 ## Check 30 Nov 2026, 14:04 UK
 - Fine. 6733285 up 40 min, 702 MB. Mode SLEEP (log: …surf, sleep). Jupiter limited 0, GMGN 0. No paused-book, FAST or FARM-21K buy (SLEEP).
 - New buys: RED Hg6SxZ HIT50-NOW −6%, NEW-5M −36%, NEW-10M −24%; RED AGWk4i NEW-15M +85%, NEW-20M +71%; Decembear NEW-10M +6%. Screen skipped (cancelled): HULKED mDtXU4, Blade 3mPV9J (HIT50-NOW). No new $100K coin (150).
+
+## Check 30 Nov 2026, 14:36 UK
+- Fine. 6733285 up 70 min, 843 MB (+141 in 30 min). Mode SLEEP. Jupiter limited 0, GMGN 0. No paused/FAST/FARM-21K buy.
+- New: INFINITE daKZvB — HIT50-NOW −7%, NEW-5M −23%, NEW-10M +391% (at $18K), NEW-15M −14%, NEW-20M +63%; BACK100 cancelled (wallet held it — correct). INFINITE Fu1qKC — HIT50-NOW +3%, NEW-5M +15%, NEW-10M −12%, NEW-15M +36%. PEELY NEW-5M +18%, NEW-10M −12%, NEW-15M open. Screen skipped HULKED TBBW3s (HIT50-NOW). Earlier skips: HULKED mDtXU4 top10 81%, Blade 3mPV9J top10 37% — neither ran. Runners 150 (bought 2).
