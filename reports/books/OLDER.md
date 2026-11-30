@@ -3314,3 +3314,12 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - HIT50-NOW XSTR AYjZuR +10%, PEPO −16%; skipped CHILLOKIT (top10 8.3% — 14% floor). NEW-5M Lie +11% (0.89), Y29pbg −21% (1.00).
 - FEE LINE (34 NEW-5M coins): kept (13) avg −13%; skipped (21) avg −7%.
 - 12:15 owner asked what's paused to analyse: FARM-90K (−1.61, second half +1.45, 18 runners no live book bought), VOL100K (13 unique runners, −14.34), RUG450 (9, −9.13), RUG950 (3), FAST-5M/3M (3/2); delayed HIT books and VOL300K/500K add no unique runner. Proposed: analyse FARM-90K first; remove the delayed HIT books + VOL300K/500K from the page.
+
+### 30 Nov 12:35 UK — FARM-90K full analysis, rules only (exports/FARM_research_3011.txt, tools/farmres.py)
+- Rules (spec FARM): at a NEW look, 1,800–2,800 holders, under $40K ever traded, market cap $10K–45K; sells everything at $90K (target), else the ordinary rows. 144 buys 27 Nov 16:30 → 29 Nov 06:06 (paused since 06:47).
+- Best exit h20 −1.61 (thirds +0.39/−3.86/+1.85; no best 3 −7.37). A rug-heavy book: 64 rugs (avg −94%, −30.15) vs 34 runners (avg +129%, +21.93). 18 runners no live book bought.
+- Runners vs rugs (medians): far more traders (1,130 vs 308), net buyers (645 vs 247), fewer sells (637 vs 1,300), lower fees (0.36 vs 0.61 SOL), later hour (16 vs 6 UK). Traders ≥2,000 = a repeated-name cluster (Gold, SPACEXLIFE, Snowball…).
+- Rule search on the first half (72) → second half: 84 of the top 100 stayed positive, BUT the shuffle gave 2–84 (the second half is positive anyway, +1.45) → not significant; hour ≥07 theme, every one negative without best 3.
+- THE ONE ROBUST FINDING — MARKET CAP AT BUY (the book's own idea: a $90K target from a low cap = a big multiple): mc <$21K 28 buys +9.67 (thirds +5.92/+1.89/+1.86; without best 3 +3.91; 13 runners, 6 rugs). Line sweep all positive: <15K +8.18 (13), <18K +9.59 (17), <20K +8.42 (23), <21K +9.67 (28), <22K +9.74 (34), <23K +7.74, <25K +5.24 (middle third −3.44). NONE of the 28 coins was bought by a live book. Caveat: repeated-name clusters (Gold, SPACEXLIFE, BARRON, MICROAI, Artcoin) — not independent.
+- FORWARD CHECK since the pause (looks 30 Nov 02:56–12:09, not used to pick the line): 45 FARM-pattern coins; 9 at <$21K; 2 reached $100K — Kibo 14f9kS from $15.4K and 2030 F1dWX2 from $13.8K (≈6–7×, the $90K target would have filled). Worst case the other 7 lose everything → still ≈ +1.3 SOL.
+- Proposal (owner's word): FARM-90K back on, only market cap $10K–21K (same holder/volume rules, same $90K target).
