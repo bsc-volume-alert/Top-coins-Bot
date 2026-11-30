@@ -3557,3 +3557,7 @@ Fine. 2ed8a21 started 22:00 (later page-only pushes 88f4aa2, cfe4810 after it), 
 - Mode still TRENCH; Snowball bought again by FARM-21K (3350, bans list empty). cfe4810 (other chat's page work) started 22:20 UK, RSS 796 MB, no log errors. Counters still unpublished (fix waits in deploy-ready).
 - 23 buys (3336–3358). HIT50: Milton 3340 bought by HIT50-ALL ALONE = first research buy (screen refused HIT50-NOW) h20 −2%; jersen −5%, ISHI-GO +5% / −21%, 3351 −10%. NEW: Chat NEW-5M +31% (max 2.28×), NEW-10M +1% (max 3.09×), NEW-20M −5%; VC −23/−20/−18%; SHEP −21/−38%; Slopaganda −11/−32/−29/−23%; HOLD −26%; ISHI-GO NEW −9/−18/−22%. NEW-FOUND: none (reached 26, passed 15).
 - New at $100K, none bought: SLOPAGANDA $121K (out on Jupiter top holders at 5/10/15 m, holders 751→1,688; NEW books bought it later and lost), BELLGUY $519K & geeg ×2 & WINSTON & INFINITE (holders/volume tiny at the looks), OKKO & BTC (1 holder).
+
+### 30 Nov 22:35 UK — FIRST REAL TRADE: test passed (chat …ZhL7)
+- Bot wallet funded 0.3 SOL (22:32). scripts/live-test.mjs (live-mock 0ce6064): BUY 0.01 SOL of JUP → 2,895,835 raw units, tx 5oguZYSg…F4Lf; held 20 s; SELL all → 0.009993977 SOL, tx 3kVwFZ4V…Fpg. Swap result −0.06% (JUP has 0 bps Jupiter fee). Signer checks passed on real Jupiter transactions; order → sign → journal → execute worked both ways.
+- Still to measure from the wallet balance: network/priority fees and whether the JUP token account (~0.002 SOL) was left open.
