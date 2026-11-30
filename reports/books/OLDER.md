@@ -3237,3 +3237,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: db8b3ed up 30 min (started 06:49:45), RSS 751 MB. SLEEP. GMGN limited 0, Jupiter errors 4. No paused-book buy.
 - Quiet half-hour: only HIT50-NOW Chadmas −20% (top10 21%). The NEW books are looking (744 looks since 06:50) — none passed (mostly top holders / holders).
 - 07:15: exported ALL_books_buys_3011.csv (2,823 buys, all readings, all 24 exits) and FOLLOW_books_buys.csv; owner sending ChatGPT a full-analysis prompt with the GitHub raw links (repo is public).
+
+### 30 Nov 08:03 UK — check (data 08:00)
+- Fine: db8b3ed up 70 min, RSS 798 MB. SLEEP. GMGN limited 1, Jupiter errors 8. No paused-book buy. Still quiet: no NEW-5M buy since 06:39.
+- HIT50-NOW DIT −22% (top10 28%). NEW-10M ACTX −23%.
+- SLEEP screen skipped GTAVI B7D9ks (4,508 sells, top10 38%), JENSEN 9RPRX8 (5,109 sells), FIGHT (3,946 sells).
