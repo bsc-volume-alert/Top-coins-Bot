@@ -3483,3 +3483,6 @@ Fine. f7c24ea, up 155 min, RSS 967 MB (+70 in 35 min). SLEEP. Entries 3302 (+12,
 | RISKY | 48 | 7 (14.6%) | 10 (20.8%) | −4.36 | −5.72 |
 | DANGER | 76 | 10 (13.2%) | 39 (51.3%) | −17.75 | −19.10 |
 RISKY+DANGER: 124 buys, 17 runners, 49 rugs, −22.11 (both time halves lose: −12.01 / −10.11); only 1 runner no other live book bought. They are views only; no new buys since the screen (29 Nov 23:40). Proposed: take both cards off the page (records kept) — waiting for the owner's word.
+
+### Check 30 Nov 21:18 UK (data 21:17)
+Fine. 2054437 (HIT50-ALL) started 20:57, up 15 min, RSS 721 MB. SLEEP. Entries 3315 (+13, 11 filled): Winston ARgaup NEW-5M −26% (sold by hand), NEW-10M −25%, NEW-20M −25%; CATEPAW HIT50-NOW +23% (screen passed: GMGN top 10 33.8% at the buy, 5 s after migration); 32qxMK HIT50-NOW −1%; EI HIT50-NOW+HIT50-ALL −20%; Call NEW-5M +14%, NEW-10M −20%, NEW-15M −0%; Luna HIT50-NOW+HIT50-ALL +0%; PQCWALLET NEW-5M −4%; RSI and WINSTON 8xhLyx HIT50-NOW cancelled. HIT50-ALL: 2 signals, 0 research, 2 beside (working). Runners 150, none new. Jupiter 30.5K credits/h, 0 limited. Pending owner's word: remove HIT50-RISKY/DANGER/NORMAL cards; live-trading plan (new bot wallet made on the droplet, 0.1 SOL a buy, max 20 held, 1 SOL daily loss stop, ~3–4 SOL).
