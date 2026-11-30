@@ -33,6 +33,9 @@ export class LiveController {
   }
   _meta(k, v) { if (v === undefined) { const r = this.db.prepare("SELECT v FROM meta WHERE k=?").get(k); return r ? JSON.parse(r.v) : null; } this.db.prepare("INSERT OR REPLACE INTO meta VALUES (?,?)").run(k, JSON.stringify(v)); }
   get paused() { return !!this._meta("paused"); }
+  /** STANDBY (owner 30 Nov 23:33 UK): with `standby: true` nothing is bought until he presses Start on the page (kept over restarts); sales always work */
+  get standby() { return this.L.standby === true && !this._meta("started"); }
+  start(on = true, why = "page") { this._meta("started", on ? { t: this.clock(), why } : null); }
   pauseBuys(on = true, why = "by hand") { this._meta("paused", on ? { t: this.clock(), why } : null); }
   inventory(mint) { return this.db.prepare("SELECT * FROM inv WHERE mint=?").get(mint) || null; }
   positions() { return this.db.prepare("SELECT * FROM inv WHERE tok > 0").all(); }
@@ -54,6 +57,7 @@ export class LiveController {
     const L = this.L, why = (w) => ({ ok: false, why: w });
     if (research) return why("research buy: never the wallet");
     if (!this.ready) return why("not reconciled since start");
+    if (this.standby) return why("live trading not started (press Start on the page)");
     if (this.paused) return why("new buys paused");
     if (this._meta("flat")) return why("selling everything: no new buys");
     if (signal != null && this.db.prepare("SELECT id FROM orders WHERE signal=?").get(String(signal))) return why("this signal was already used (one real buy per signal)");

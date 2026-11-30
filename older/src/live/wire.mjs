@@ -10,7 +10,7 @@ const live = (v) => v && (v.status === "open" || v.status === "scaling" || v.sta
 import { SPL_TOKEN, TOKEN_2022 } from "../risk.mjs";
 const TOKEN_PROGRAMS = [SPL_TOKEN, TOKEN_2022];
 export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = {}, clock, rpc = null, address = null } = {}) {
-  const lc = new LiveController({ path: dir + "/live.db", executor: makeExecutor(), limits, clock, log });
+  const lc = new LiveController({ path: dir + "/live.db", executor: makeExecutor(), limits: { standby: true, ...limits }, clock, log });
   const link = new Map(); // mint → paper entry id (the paper wallet buy this real position follows)
   for (const o of lc.db.prepare("SELECT mint, signal FROM orders WHERE side='buy' AND state='confirmed' ORDER BY id").all()) { const m = /paper (\d+)/.exec(o.signal || ""); if (m) link.set(o.mint, Number(m[1])); } // after a restart: which paper buy each position follows
   const acted = new Map(Object.entries(lc._meta("acted") || {})); // mint → "half" | "all": what the paper wallet row has already been followed for (kept in the journal: a restart never sells the half twice)
@@ -47,7 +47,7 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
       bal.mismatch = diff.length ? diff : null; if (diff.length && !lc.paused) { lc.pauseBuys(true, "wallet differs from the journal"); log(`[live] WALLET DIFFERS FROM THE JOURNAL — new buys paused: ${diff.join("; ")}`); } } catch (x) { bal.err = String(x.message || x).slice(0, 100); } }
   if (rpcUrl && address) { balance(); const bt = setInterval(balance, 120000); bt.unref?.(); }
   const timer = setInterval(tick, 1000); timer.unref?.();
-  const view = () => ({ on: true, ready: lc.ready, paused: lc._meta("paused"), limits: lc.L, positions: lc.positions().map((p) => ({ ...p, paper: link.get(p.mint) ?? null, value: valueOf(p.mint) })),
+  const view = () => ({ on: true, started: lc.standby ? null : lc._meta("started") || { t: null }, ready: lc.ready, paused: lc._meta("paused"), limits: lc.L, positions: lc.positions().map((p) => ({ ...p, paper: link.get(p.mint) ?? null, value: valueOf(p.mint) })),
     orders: lc.db.prepare("SELECT id, mint, side, by, state, sig, t, done_t, sol_in, sol_out, fee_sol, why FROM orders ORDER BY id DESC LIMIT 20").all(), day_loss: +lc.dayLoss(valueOf).toFixed(4), stats, wallet: { address, ...bal } });
-  return { onFill, onHand, tick, view, pause: (on) => (lc.pauseBuys(on, "page"), { ok: true, paused: !!on }), liquidate: async () => ({ ok: true, results: await lc.liquidateAll() }), lc, stop: () => clearInterval(timer) };
+  return { onFill, onHand, tick, view, start: (on) => (lc.start(on, "page"), log(`[live] ${on ? "STARTED" : "STOPPED"} on the page`), { ok: true, started: !!on }), pause: (on) => (lc.pauseBuys(on, "page"), { ok: true, paused: !!on }), liquidate: async () => ({ ok: true, results: await lc.liquidateAll() }), lc, stop: () => clearInterval(timer) };
 }

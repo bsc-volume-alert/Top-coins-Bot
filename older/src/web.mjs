@@ -83,6 +83,7 @@ export function startWeb({ port, store, engine, status, run = () => null, sell =
       if (!L) return j(200, { on: false }); if (u.pathname === "/api/real") return j(200, L.view());
       if (req.method !== "POST") return j(405, { ok: false, why: "POST only" }); if (!KEY) return j(403, { ok: false, why: "the site has no key" });
       if (u.pathname === "/api/real/pause") return j(200, L.pause(u.searchParams.get("on") !== "0"));
+      if (u.pathname === "/api/real/start") return j(200, L.start(u.searchParams.get("on") !== "0"));
       if (u.pathname === "/api/real/sellall") { Promise.resolve(L.liquidate()).then((r) => j(200, r), (x) => j(500, { ok: false, why: String(x?.message || x).slice(0, 160) })); return; }
       return j(404, { ok: false, why: "unknown" }); }
     if (u.pathname === "/api/mode") { const j = (code, o) => { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(o)); };

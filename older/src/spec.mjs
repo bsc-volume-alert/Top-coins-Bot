@@ -232,7 +232,9 @@ export const RESEARCH_BOOKS = [HIT_ALL.family];
 // LIVE TRADING SWITCH (owner 30 Nov 2026 22:38 UK: "I'd say go and you do it" — no Termius). Real trading runs when this is true (or LIVE=1
 // in the env file) AND the bot wallet file exists on the droplet; a push of this line is how it is switched on or off. The limits live in
 // src/live/controller.mjs LIMITS. First real test trade: 30 Nov 22:35 UK (0.01 SOL of JUP, bought and sold).
-export const LIVE = { on: false, rpc: "https://api.mainnet-beta.solana.com" /* public, free: the wallet balance only, every 2 minutes (no Helius) */ };
+export const LIVE = { on: true /* 30 Nov 23:33 UK (owner: "a button on the website… controlled by me directly"): the wallet is LOADED and its balance shown; real trading STARTS only when he presses Start on the page (standby until then) */,
+  rpc: "https://api.mainnet-beta.solana.com" /* public, free: the wallet balance only, every 2 minutes (no Helius) */,
+  limits: { stake_sol: 0.05, max_positions: 3, max_open_sol: 0.15, daily_loss_sol: 0.1, reserve_sol: 0.03 } /* fees measured 0.0016 SOL per round trip: 3.2% at 0.05 */ };
 // THE LATEST RULE CHANGE (owner 27 Nov 2026 17:17 UK: "can we have something since the rule change… the accurate pricing… an idea
 // of how we're actually doing"). Every card and the top of the page show the result of buys made SINCE this moment beside the
 // older totals. t = the start of the first process that ran with the 16% top-10 floor (14:34:48 UK, 27 Nov 2026). Pricing had
