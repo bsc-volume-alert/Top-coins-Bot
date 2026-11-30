@@ -3452,3 +3452,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 ### 30 Nov 19:57 UK — ChatGPT's answer to the combined HIT review (exports/CHATGPT_hit_all_answer_3011.md)
 - Keep the screens and h20 (h30 −1.88 net on screened buys; t20 −0.16 vs h20 −0.70 inside SLEEP, 7 of 168 differ); no fee minimum helps inside SLEEP; nothing survived its search control (35,386 patterns, 499 shuffles); fresh ≥15% = forward flag only; HIT100-NOW coverage only; BACK small test; wait books stay paused, test a 5+10-min fallback when no book filled the coin; remove the FEE2 views. Corrections: fresh <1% 104 buys; bundlers ≥30% in SLEEP 96 buys −2.25; INFINITE NEW-10M h20 +253% (t20 +390%). Export gaps: GMGN sells, timestamps, wallet eligibility, dev holding, hand-sale legs.
 - The 19:55 prompt (HIT50_REVIEW_prompt_3011_1955.md) was updated with this as section 0 and refocused on HIT50-WIDE, the runner/rug curve and exits.
+
+## Check 30 Nov 2026, 20:09 UK
+- Fine. f7c24ea up 120 min, 897 MB (flat). Mode SLEEP. Jupiter limited 0 (31,581 credits/h), GMGN 0, feed reconnects 0. No paused/FAST/FARM-21K buy; no new NEW-FOUND buy (disc: feed 1,416 / old 1,389 / known 16 / new 3; checks 264, 900 young seen, 877 known, 3 new; too_old 28).
+- HIT50-NOW: shit C35vCb +4%, HODL H47hg7 +2%, SPUCEX EYTNRY −12%. Screen skipped ROOBET BhSUyE (top 10 41.8%), Kiros EJTJpR (top 10 12.0%). NEW: Jensenstein BuyQFj NEW-5M +13% (10M −9%, 15M −25%, 20M −15%); Catman NEW-5M +9%, NEW-10M +9%; INFINITE ASfAKG NEW-10M at $245K −7%; Cinna −15%; BC A5sAyU −21%; BAGWORKER −24%; coin PLUSve −29%; Arrow −31%. No new $100K coin.
+- 19:57: ChatGPT's answer to the combined HIT review saved; 19:55 prompt updated to build on it (waiting for the second answer).
