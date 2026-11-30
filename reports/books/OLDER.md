@@ -3242,3 +3242,13 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: db8b3ed up 70 min, RSS 798 MB. SLEEP. GMGN limited 1, Jupiter errors 8. No paused-book buy. Still quiet: no NEW-5M buy since 06:39.
 - HIT50-NOW DIT −22% (top10 28%). NEW-10M ACTX −23%.
 - SLEEP screen skipped GTAVI B7D9ks (4,508 sells, top10 38%), JENSEN 9RPRX8 (5,109 sells), FIGHT (3,946 sells).
+
+### 30 Nov 08:30 UK — ChatGPT's full independent review of ALL_books_buys_3011.csv, checked
+- Reproduced exactly: 2,823 buys / 1,269 coins; wallet first buys h20 −56.04 (t20 −58.83); NEW-5M h20 −7.91; NEW-10M t20 −8.18; HIT50-NOW h20 −23.59; NEW5M-FEE 11 buys −0.77; t20 minus t25: NEW-5M +5.04, NEW-10M +6.76, NEW-15M +0.82, NEW-20M +1.51.
+- Same coins, original NEW buy vs first CONFIRM/WAIT buy (h20): my count NEW +6.09 vs follow-up −5.66, NEW better on 130/168 (ChatGPT +8.36, 137/168 — it matched the triggering parent). Waiting costs ~12–14 SOL → follow-ups stay paused.
+- ~386,000 filter combinations searched, early-chosen / late-tested, block-shuffle corrected: NOTHING survived (best adjusted p ≈ 0.056). No automatic strategy proven profitable — same as my finding.
+- HIT50 rugs (lost ≥50%): 53 buys = −22.58 of the book's −23.59 → rug avoidance is the whole HIT50 problem. Rug medians vs others: sells 4,212 vs 1,413; 5-min volume $4.2K vs $37.5K; top10 39.7% vs 20.4%; fresh wallets 0.6% vs 8.2%; phishing 10.1% vs 4.9%; holders 2,333 vs 586.
+- Wider stops do not save runners: coins stopped before 2× (DUCK, Calloor) can't be rescued by "20% then 30% after 2×"; on NEW t20 beats t25 consistently. Exit research must start from price paths.
+- Hand sales: 21 of 39 wallet coins were hand-sold AFTER t20 had already closed — the hand profit includes holding past the rule's sale (like TRENCH), so learning it needs the inventory/quote ledger per wallet coin.
+- Its 3 low-confidence paper ideas: (1) NEW-5M fees ≥5 SOL and GMGN liquidity ≥$10,570 — on the whole export only 125 buys +0.21 SOL (weak); (2) HIT50-NOW top10 ≥14% + Jupiter sells <1,756, h30; (3) NEW-10M t20 vs t25 (exit only).
+- Most useful next build (no extra Helius): record each wallet coin's quote path, inventory and timing — the data an exit study needs.
