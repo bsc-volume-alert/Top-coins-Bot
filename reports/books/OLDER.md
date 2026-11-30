@@ -3416,3 +3416,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - New since 16:46: FN∞ 35KKSs NEW-5M +75%, NEW-15M +20%, HIT50-NOW −4%, NEW-10M −22%; PUMP HAVVjU HIT50-NOW +47%; DODOS NEW-20M +11%; HUBBZ HIT50-NOW −8%; SI NEW-5M −43%. Screen skipped (HIT50-NOW): fomocat GqR8dc, FINE 983VrC, HULKED a3Qugk, RSI AMBei1.
 - NEW-FOUND first 10 min: feed handed in 176 any-quote pump.fun pools (2 young coins new to us; 174 were OLD coins seen again — now counted as "old", not misses); top-list check 9 passes, 29 young coins, 25 already seen, 0 new.
 - REHABB 7LY5hY (owner 17:21): HIT50-NOW #3199 16:35:23 at $50.0K, NORMAL (top 10 27.2%, sells 87, bundlers 13.3%, snipers 3.5%, fees 0.29 SOL); peak 1.61× (Axiom ATH $83.7K); SLEEP wallet rule −22.8% (shaken out by the first dip); t25/t30 +9%. He sold it himself at a profit.
+
+### 30 Nov 17:45 UK — owner's idea: HIT50-NOW 30% stop + minimum fee 5 SOL (tested on 397 HIT50-NOW buys to 17:4x)
+- All HIT50-NOW: h20 −24.30 vs h30 −32.47 (every third worse). Fees ≥5: 109 buys, 0 rugs, 20/57 runners, h20 −3.01 (vs −24.30) — the fee rule removes every rug, as fees ≥2 does.
+- SLEEP screen (live): 168 buys, 0 rugs, 33 runners, h20 −0.70 / h30 −2.58. + fees ≥5: 99 buys, 19 runners, h20 −2.60 — worse; the screened coins with fees <5 made +1.90 (69 buys, 14 runners).
+- SURF screen: 186 buys, 3 rugs, 37 runners, h20 −1.49; + fees ≥5: 99 buys, 0 rugs, 19 runners, h20 −2.60 — cuts the 3 rugs but costs half the runners and money.
+- Told him: the data says no to both as automatic rules while the screen is on; a 30% stop only pays when he sells the runners by hand.
