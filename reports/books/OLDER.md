@@ -3201,3 +3201,11 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - q-chain 5VwKnR NEW-5M +8% (ratio 0.97 → skipped by the fee line), NEW-10M open.
 - SLEEP screen skipped COMM (3,341 sells, top10 35%), Batman (top10 82%).
 - FEE LINE TALLY (16): kept (9) avg −15%; skipped (7, + q-chain +8) avg +11%. NEW5M-FEE (9) unchanged.
+
+### 30 Nov 05:20 UK — check (data 05:14)
+- Fine: 655d56a up 260 min, RSS 908 MB (flat). SLEEP (since 01:08). GMGN limited 6. No paused-book buy.
+- DUCK 7jx6yA: NEW-5M and NEW5M-FEE (ratio 3.45) at $10K 04:48 → −14% each, then the coin ran to 5.88× of that buy — stopped before the run again. BACK50 at $51.5K 05:11 (with HIT50-NOW) open.
+- NEW: BIB NEW-10M −12%, DEBT NEW-5M −17% (1.00), PDOG NEW-5M −28% (0.97), q-chain NEW-10M −18%.
+- SLEEP screen skipped Anthropic SoD6UB (top10 55%, 3,188 sells), Coinbase (top10 60%, 3,446 sells).
+- FEE LINE TALLY (NEW-5M since 00:52, 19 coins): kept (10) avg −15%; skipped (9) avg +4%. NEW5M-FEE (10): −27, −19, −26, −17, −12, −19, +26, −3, −26, −14.
+- Pattern tonight: Calloor CPcLVe (5.35×) and DUCK (5.88×) both sold by the 20% stop at a loss before running — supports testing the "20% before 2×, 30% after" row and the wallet exit study.
