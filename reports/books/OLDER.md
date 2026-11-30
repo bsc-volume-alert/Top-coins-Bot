@@ -3589,3 +3589,9 @@ Fixed on deploy-ready 5e39a1c (431 tests pass on Node 22.23, key check 0; NOT de
 6. Duplicate signals — one real buy per paper buy id (unique index). 7. Fractional token amounts — whole raw units.
 8. Recovery after a full restart — already journalled since 2677117 (signed tx + request id before send); new test with a fresh executor and nothing in memory.
 Not fixed (open, owner to decide): signer still uses our own transaction parser (passed on the real JUP trades) and does not resolve lookup-table accounts; live exits follow the paper wallet row, not their own fill price; dashboard live controls are on plain HTTP with the URL key (can force sales, cannot withdraw); signer runs inside the bot process (no OS-user isolation); withdrawals to Phantom are not built at all.
+
+### Check 30 Nov 23:35 UK (data 23:28; chat …ZhL7)
+- PROBLEM: TRENCH's wallet row (rug guard only) is losing hard: wallet results PQC HIT50 −54% (h20 −4%), XORA NEW −61/−64/−65% (h20 −20/−29/+30%), PQC NEW −42..−68%, GI −97%, NIGLON −97% (h20 +5%), Snowball FARM-21K −100%. The 20%/half-at-2× rule did far better on the same buys. He plans SLEEP; deploy d1527c4 (standby + buttons) waits for his exact "go deploy" (push was blocked 23:35).
+- f0283b8 since 22:41, RSS 937 MB, no errors. LIVE off. Screen skips 5 (HIT50-NOW 4, HIT100-NOW 1); HIT50-ALL 9 signals: 5 beside, 4 RESEARCH buys with frozen reasons — GI (top 10 11.1%, h20 −16%), GTA 7 VII (3,299 sells; ran 2.38×, still open), RSI (5,878 sells, h20 −22%), Larpinu (top 10 52% + phishing 58%, h20 +17%).
+- HIT50-NOW passes: PQC −4%, MOG +24%, NIGLON +5% (h20). NEW: XORA NEW-20M +30%, PQC NEW-15M +24%, NEW-5M +4%; others −2..−46%.
+- New at $100K (8, none bought): SpaceX (mc then volume), GTA 7 VII (volume $11–17K; top 10 83%), ELON / WINSTON (holders then volume), GINGO/XORA (2–24 holders), ZEC/DSHDG/DQN (1 holder).
