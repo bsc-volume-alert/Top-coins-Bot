@@ -3336,3 +3336,11 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - New buys: ZAZU HqKamk — #3123 NEW-5M $19K 12:24 −22%; #3124 NEW-10M $13K 12:29 −17%. No HIT/BACK buys; no new $100K coin (runners 150).
 - Snowball (banned; owner asked to unban): FARM-90K bought it 9 times — 5 lost the whole stake (rugs, even at the 20% trail), 2 about 0, 1 +8%, 1 (#955, max 3.2×) about 0 at h20. Only 1 of the 9 was under $21K (#1438, −100%). Since the ban, 4 Snowball coins at $15K–19.8K would have been FARM-21K buys. Told the owner before he unbans.
 - 12:51 UK (commit 1b76fd1, owner "remove… keep the other one in trench mode"): FARM-90K card removed (REMOVED; paused, records kept). FARM-21K buys only while the mode is TRENCH (spec TRENCH_ONLY); a held buy keeps its $85K target and 70% safety stop in every mode. 487bfa5 was confirmed live first (buying list showed FARM-21K in SLEEP).
+
+### 30 Nov 12:58 UK — VOL100K full analysis, rules only (exports/VOL100K_research_3011.txt, tools/volres.py; snapshot ALL_books_buys_3011.csv)
+- 135 buys 25 Nov 16:09 → 29 Nov 03:42 (paused 29 Nov 06:47). Best exit h20 −14.34 (thirds −4.90/−3.67/−5.77). Every exit negative.
+- The fake coins: 30 buys at $1.8M+ market cap (median traders 31, sells 158, top 10 0.5%, phishing 92%) = −10.64, 25 rugs, 0 runners — three-quarters of the loss.
+- Without them (traders ≥200 and mc <$1.8M): 100 buys −2.11 (thirds −0.58/−0.86/−0.67), 1 rug, 16 runners ≥3×, but the runners averaged only +7% on the 20% stop (sold before the run).
+- + top 10 ≥28%: 27 buys +0.30 (thirds +0.49/+0.11/−0.30; without best 3 −0.83) — too small and fading.
+- Rule search: 14 of the top 100 first-half rules stayed positive on the second half (shuffle 0–5): weak signal, nothing clearly profitable. 13 runners no live book bought.
+- Conclusion: no profitable VOL100K rule. VOL300K (5 buys) and VOL500K (3) too few to analyse. Proposed: remove all three + the Volume Test tab; next analysis RUG450.
