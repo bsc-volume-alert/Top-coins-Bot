@@ -440,6 +440,7 @@ footer{padding:16px;color:var(--mut);font-size:12px;text-align:center}
 <div class="card" id="found" style="padding:10px 14px;display:none"></div>
 <div class="card" id="size" style="padding:10px 14px;display:none;border-color:var(--amb)"></div>
 <div class="card" id="trading" style="padding:10px 14px;display:none;border-color:#3ddc97"></div>
+<div class="card" id="realbox" style="padding:10px 14px;display:none;border:2px solid #ffb020"></div>
 <div class="card" id="total" style="padding:10px 14px;display:none;border-color:var(--acc)"></div>
 <div class="card" id="held" style="padding:10px 14px;display:none;border-color:var(--up)"></div>
 <div class="card" id="bans" style="padding:10px 14px;display:none;border-color:var(--dn)"></div>
@@ -455,6 +456,21 @@ footer{padding:16px;color:var(--mut);font-size:12px;text-align:center}
 <div class="card mut" style="font-size:12px">PAPER ONLY — nothing here is a real trade. Every figure is a <b>simulated fill</b> at 0.2 SOL (the stake buttons re-price the same trades at a bigger size — an estimate, see the amber note): bought 1 s after the rule fires, sold 0.7 s after the stop triggers (or at 24 h), after pool fees, price impact and an assumed 0.0005 SOL per transaction. <b>pump.fun live</b> coins are watched trade by trade and priced on the pool itself. <b>Rest of Solana</b> coins are checked every few seconds through Jupiter and priced from Jupiter quotes — they can miss fast moves between checks. Books share coins and buys (one coin can appear in several books): do not add the books together as if it were one wallet. UK times. Refreshes every 10 s.</div>
 </main><footer id="foot"></footer>
 <script>
+// REAL MONEY BOX (src/live/wire.mjs; owner 30 Nov 2026): shown only when LIVE trading is on. Real positions, the last orders, and two buttons:
+// pause / resume NEW buys, and sell every real position. Nothing here is paper.
+function REALQ(p,m){var q=new URLSearchParams();if(key)q.set('k',key);return fetch(p+'?'+q+(m||''),m===undefined?{}:{method:'POST'}).then(function(r){return r.json()})}
+function REAL(){var q=new URLSearchParams();if(key)q.set('k',key);fetch('/api/real?'+q).then(function(r){return r.json()}).then(function(v){var el=document.getElementById('realbox');if(!el)return;if(!v||!v.on){el.style.display='none';return}el.style.display='';
+ var sol=function(x){return x==null?'—':(+x).toFixed(4)},sc=function(s){return s?'<a href="https://solscan.io/tx/'+s+'" target="_blank">tx</a>':''},ag=function(t){return t?new Date(t*1000).toLocaleTimeString('en-GB',{timeZone:'Europe/London'}):''};
+ var P=(v.positions||[]).map(function(p){return '<tr><td><a class="coin" href="https://axiom.trade/t/'+p.mint+'" target="_blank">'+esc(p.mint.slice(0,6))+'</a></td><td>'+sol(p.prin)+'</td><td>'+sol(p.value)+'</td><td>paper '+(p.paper||'?')+'</td></tr>'}).join('');
+ var O=(v.orders||[]).slice(0,8).map(function(o){return '<tr><td>'+ag(o.t)+'</td><td>'+o.side+' · '+o.by+'</td><td>'+esc(o.mint.slice(0,6))+'</td><td>'+o.state+'</td><td>'+(o.side==='buy'?sol(o.sol_in):sol(o.sol_out))+'</td><td>'+sc(o.sig)+'</td><td class="mut small">'+esc(o.why||'')+'</td></tr>'}).join('');
+ el.innerHTML='<b style="color:#ffb020">REAL MONEY</b> <span class="mut small">'+esc((v.limits.books||[]).join(', '))+' in '+esc((v.limits.modes||[]).join('/'))+' only · '+v.limits.stake_sol+' SOL a buy · '+v.limits.max_positions+' coins at most · daily loss limit '+v.limits.daily_loss_sol+' SOL (today '+sol(v.day_loss)+')</span> '+(v.ready?'':'<b class="amb">waiting: old orders not resolved</b> ')+(v.paused?'<b style="color:var(--dn)">NEW BUYS PAUSED</b> ':'')+
+  '<div style="margin-top:6px"><button onclick="REALP('+(v.paused?0:1)+')">'+(v.paused?'resume buys':'pause buys')+'</button> <button onclick="REALS()" style="color:var(--dn)">sell everything (real)</button></div>'+
+  (P?'<div class="tbl" style="margin-top:6px"><table><thead><tr><th>coin</th><th>SOL in</th><th>worth now (est.)</th><th>follows</th></tr></thead><tbody>'+P+'</tbody></table></div>':'<div class="mut small" style="margin-top:6px">no real position held</div>')+
+  (O?'<div class="tbl" style="margin-top:6px"><table><thead><tr><th>time</th><th>order</th><th>coin</th><th>state</th><th>SOL</th><th></th><th></th></tr></thead><tbody>'+O+'</tbody></table></div>':'')}).catch(function(){})}
+function REALP(on){REALQ('/api/real/pause','&on='+on).then(REAL)}
+function REALS(){if(!window.confirm('Sell EVERY real position now?'))return;REALQ('/api/real/sellall','').then(REAL)}
+setTimeout(REAL,800);setInterval(REAL,5000); // after the page script has read its key
+
 var Q=new URLSearchParams(location.search),key=Q.get('k')||Q.get('key')||'';document.getElementById('tbl').href='/table'+(key?'?k='+encodeURIComponent(key):'');
 var SEL={stop:'0.25',policy:'scale',ag:'',pop:'',stake:'0.5'};try{var sv=JSON.parse(localStorage.getItem('olderSel')||'null');if(sv)SEL=sv}catch(e){}if(!SEL.stake)SEL.stake='0.5';if(!SEL.s05){SEL.stake='0.5';SEL.s05=1}if(!SEL.p2x){SEL.policy='scale';SEL.p2x=1} /* once (owner 29 Nov 2026 04:38 UK, "Okay, go. Keep it like that"): the page opens on half sold at 2\u00d7, the rest trailed — the better automatic sale when he is away; trail is one tap away and is remembered */ /* once (owner 29 Nov 2026 01:23 UK: "can the figures be all done on 0.5 Solana"): the page opens at 0.5 SOL a buy; any other stake is one tap away and is remembered */if(!SEL.win)SEL.win='tot';if(!SEL.rcSeen){SEL.win='rc';SEL.rcSeen=1}if(!SEL.h24Seen){SEL.win='h24';SEL.h24Seen=1} /* once more (27 Nov 2026 21:45 UK: "the 24-hour should take precedence"): the page opens ranked by the last 24 hours; any other period is one tap away and is remembered */ /* once: the page opens ranked by the result since the rule change (27 Nov 2026 17:17 UK); the other periods are one tap away and are remembered */if(!SEL.buys)SEL.buys='all';if(!SEL.chk)SEL.chk='all';
 var RNOPEN={};
