@@ -3561,3 +3561,7 @@ Fine. 2ed8a21 started 22:00 (later page-only pushes 88f4aa2, cfe4810 after it), 
 ### 30 Nov 22:35 UK — FIRST REAL TRADE: test passed (chat …ZhL7)
 - Bot wallet funded 0.3 SOL (22:32). scripts/live-test.mjs (live-mock 0ce6064): BUY 0.01 SOL of JUP → 2,895,835 raw units, tx 5oguZYSg…F4Lf; held 20 s; SELL all → 0.009993977 SOL, tx 3kVwFZ4V…Fpg. Swap result −0.06% (JUP has 0 bps Jupiter fee). Signer checks passed on real Jupiter transactions; order → sign → journal → execute worked both ways.
 - Still to measure from the wallet balance: network/priority fees and whether the JUP token account (~0.002 SOL) was left open.
+
+### 30 Nov 22:52 UK — Deployed f0283b8 (owner "go deploy" 22:39; chat …ZhL7)
+- Live code + observability deployed; restart 22:41:16 UK clean, RSS 819 MB, log "[live] off (paper only)". Counters now published at 0 (screen, hit_all, back, manual); entries.json has `wallet` and `gate.sells` (e.g. 679). Real trading OFF until spec LIVE.on = true is pushed.
+- Test trade cost measured from Solscan (his screenshot): funded 0.3505 SOL; after the 0.01 SOL JUP buy + sale the wallet held 0.34890335 → total cost 0.0016 SOL for one round trip, of which swap 0.000006; the token account was closed (rent back). So network + priority fees ≈ 0.0016 SOL per round trip: 8% of a 0.02 SOL buy, 3.2% of 0.05, 1.6% of 0.1 — before Jupiter's ~1% on new coins.
