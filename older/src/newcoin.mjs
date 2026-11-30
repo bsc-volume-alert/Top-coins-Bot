@@ -58,7 +58,10 @@ export function whyDetail(r) { const w = whyOf(r), th = r.thr || thrAt(r.t);
   return w; }
 const lean = (o) => { const out = {}; for (const [k, v] of Object.entries(o)) if (v != null) out[k] = v; return out; }; // a database row carries no empty fields
 const USDK = (v) => (v == null ? "?" : "$" + (v >= 1000 ? Math.round(v / 1000) + "K" : Math.round(v)));
-const fresh = () => ({ since: null, looks: 0, look_errors: 0, looks_no_overlap: 0, seen: 0, no_creation: 0, by_launchpad: {}, last_look: null, last_error: null, checks: {} });
+const fresh = () => ({ since: null, looks: 0, look_errors: 0, looks_no_overlap: 0, seen: 0, no_creation: 0, by_launchpad: {}, last_look: null, last_error: null, checks: {}, disc: freshDisc() });
+// DISCOVERY BEYOND THE NEWEST-COINS LIST (spec FOUND): coins handed in by the pool feed (any quote token) and by the reconciliation of Jupiter's
+// top lists — how many, how many the list had already shown us (known), how many were new to us, and the last misses with how they launched
+const freshDisc = () => ({ feed: 0, feed_known: 0, feed_new: 0, rec_passes: 0, rec_errors: 0, rec_seen: 0, rec_known: 0, rec_new: 0, too_old: 0, no_creation: 0, not_returned: 0, misses: [] });
 const freshCheck = () => ({ reached: 0, too_late: 0, search_failed: 0, not_answered: 0, measured: 0,
   mc: 0, holders: 0, vol: 0, top_jup: 0, mc_holders: 0, mc_vol: 0, candidates: 0, // each rule on its own, two pairs, and all three provider-side rules together
   no_figure: { mc: 0, holders: 0, vol: 0, top_jup: 0 },
@@ -73,13 +76,13 @@ export class NewCoins {
     Object.assign(this, { engine, jup, quoter, readInfo, readRisk, readEvidence, store, now, log, file, rules }); /* readEvidence(mint) → GMGN token info in the ordinary lane, for the record of a near miss (spec NEW_EVIDENCE); absent = not read, as before */ this.solUsd = solUsd ?? ((t) => engine.solUsd(t));
     this.history = []; this.logFile = file ? file.replace(/\.json$/, "") + ".log.jsonl" : null; this.runner = { passes: 0, coins: 0, priced: 0, no_price: 0, errors: 0, last: null }; this.lastRunner = 0;
     if (this.logFile && existsSync(this.logFile)) try { const L = readFileSync(this.logFile, "utf8").split("\n").filter(Boolean).slice(-S.NEW_LOG_KEEP); for (const l of L) try { this.history.push(JSON.parse(l)); } catch {} } catch {}
-    this.young = new Map(); this.prevIds = null; this.inflight = new Set(); this.maxAt = Math.max(...rules.map((r) => r.at_s)); this.stats = fresh(); this.dirty = false; this.confirmMax = S.NEW_CONFIRM_MAX; this.hits = new Map(); this.hitsLoaded = false; this.pending = new Map(); /* the follow-up books: looks that passed and are still being followed (spec FOLLOW_BOOKS) */ this.dbq = []; this.kept = 0; this.keepErr = null;
+    this.young = new Map(); this.seenAt = new Map(); this.found = new Map(); this.recAt = 0; this.recI = 0; this.looking = false; this.prevIds = null; this.inflight = new Set(); this.maxAt = Math.max(...rules.map((r) => r.at_s)); this.stats = fresh(); this.dirty = false; this.confirmMax = S.NEW_CONFIRM_MAX; this.hits = new Map(); this.hitsLoaded = false; this.pending = new Map(); /* the follow-up books: looks that passed and are still being followed (spec FOLLOW_BOOKS) */ this.dbq = []; this.kept = 0; this.keepErr = null;
     this.load();
   }
   k(family) { return (this.stats.checks[family] ||= freshCheck()); }
   load() { if (!this.file || !existsSync(this.file)) { this.stats.since = this.now(); return; }
-    try { const j = JSON.parse(readFileSync(this.file, "utf8")); if (j?.v !== 1) throw new Error("unknown format"); this.stats = { ...fresh(), ...j.stats }; for (const f of Object.keys(this.stats.checks)) this.stats.checks[f] = { ...freshCheck(), ...this.stats.checks[f] };
-      for (const c of j.young || []) if (c?.mint && c.created > 0) this.young.set(c.mint, { mint: c.mint, created: c.created, launchpad: c.launchpad ?? null, symbol: c.symbol ?? null, done: c.done || {}, farm: c.farm || undefined });
+    try { const j = JSON.parse(readFileSync(this.file, "utf8")); if (j?.v !== 1) throw new Error("unknown format"); this.stats = { ...fresh(), ...j.stats }; this.stats.disc = { ...freshDisc(), ...(j.stats?.disc || {}) }; for (const f of Object.keys(this.stats.checks)) this.stats.checks[f] = { ...freshCheck(), ...this.stats.checks[f] };
+      for (const c of j.young || []) if (c?.mint && c.created > 0) this.young.set(c.mint, { mint: c.mint, created: c.created, launchpad: c.launchpad ?? null, symbol: c.symbol ?? null, done: c.done || {}, farm: c.farm || undefined, src: c.src || undefined, quote: c.quote || undefined });
       for (const p of j.follow || []) if (p?.id != null && p.mint && Array.isArray(p.left) && p.left.length) this.pending.set(p.id, { ...p, left: new Set(p.left) });
       this.hitq = new Map((j.hitq || []).filter((h) => h?.mint && this.now() - h.t <= S.RUN_WINDOW_S).map((h) => [h.mint, { t: h.t, mc: h.mc, under: h.under ?? null, pk: h.pk ?? h.mc, pk_t: h.pk_t ?? h.t, src: h.src || "pool", ev: h.ev }])); } // crossings seen before the coin's first look (runnerHit)
     catch (e) { this.log("[new coins] counters file unreadable (" + e.message + "): counting starts again"); this.stats = fresh(); this.stats.since = this.now(); } }
@@ -94,6 +97,8 @@ export class NewCoins {
     const K = this.stats; let list; try { list = await this.jup.recent(); } catch (e) { K.look_errors++; K.last_error = String(e.message).slice(0, 120); this.dirty = true; return 0; }
     const now = this.now(); K.looks++; K.last_look = now; this.dirty = true; let n = 0;
     const ids = new Set(list.map((t) => t.mint)); if (this.prevIds && ids.size && ![...ids].some((i) => this.prevIds.has(i))) K.looks_no_overlap++; if (ids.size) this.prevIds = ids; // no coin in common with the look before: coins were created in between that no look showed
+    for (const t of list) if (t.mint) this.seenAt.set(t.mint, now); // every coin the list showed us (the reconciliation and the feed ask this)
+    if (this.seenAt.size > 40000) for (const [k, v] of this.seenAt) { if (now - v > 3 * 3600) this.seenAt.delete(k); else break; }
     for (const t of list) { if (!t.mint || this.young.has(t.mint)) continue; const created = t.first_pool?.created ?? null;
       if (!(created > 0)) { K.no_creation++; continue; } if (now - created > this.maxAt + S.NEW_CHECK_LATE_S) continue; // already past its last age point when first seen (the list after a long pause)
       this.young.set(t.mint, { mint: t.mint, created, launchpad: t.launchpad ?? null, symbol: t.symbol ?? null, done: {} }); K.seen++; n++; const lp = t.launchpad || "none"; K.by_launchpad[lp] = (K.by_launchpad[lp] || 0) + 1; }
@@ -109,15 +114,16 @@ export class NewCoins {
     const mints = [...new Set(jobs.map((j) => j[0].mint))], rows = new Map(), failed = new Set(); let n = 0;
     for (let i = 0; i < mints.length; i += 100) { const batch = mints.slice(i, i + 100); try { for (const t of await this.jup.tokens(batch)) rows.set(t.mint, t); } catch (e) { for (const m of batch) failed.add(m); this.stats.last_error = "token data: " + String(e.message).slice(0, 100); } }
     const t = this.now(), seeds = []; this.dirty = true;
-    for (const [c, r] of jobs) { const K = this.k(r.family);
+    for (const [c, r0] of jobs) { const r = c.src ? { ...r0, family: S.FOUND.family, look: r0.family } : r0, K = this.k(r.family); // a coin the list did not show us: judged by the same look rules, bought by NEW-FOUND (spec FOUND)
       if (failed.has(c.mint)) { K.search_failed++; continue; } // the request itself failed: asked again at the next pass while the coin is still inside its window (then "too late")
-      c.done[r.family] = 1; K.reached++; const tok = rows.get(c.mint); if (!tok) { K.not_answered++; this.keep({ book: r.family, t: Math.round(t), mint: c.mint, sym: c.symbol ?? null, lp: c.launchpad, age_s: Math.round(t - c.created), st: { mc: "provider error", holders: "provider error", vol: "provider error", top_pre: "provider error", fees: "not asked", top10: "not asked" }, out: "not measured: the provider returned no record of this coin" }); continue; }
+      c.done[r0.family] = 1; K.reached++; const tok = rows.get(c.mint); if (!tok) { K.not_answered++; this.keep({ book: r.family, t: Math.round(t), mint: c.mint, sym: c.symbol ?? null, lp: c.launchpad, age_s: Math.round(t - c.created), st: { mc: "provider error", holders: "provider error", vol: "provider error", top_pre: "provider error", fees: "not asked", top10: "not asked" }, out: "not measured: the provider returned no record of this coin" }); continue; }
       const m = measure(tok), j = judgeMeasure(m, r), age = t - c.created; K.measured++; n++;
       for (const k of ["mc", "holders", "vol", "top_jup"]) { if (j[k] == null) K.no_figure[k]++; else if (j[k]) K[k]++; }
       for (const k of ["mc", "holders", "vol"]) if (m[k] > K.max[k]) K.max[k] = Math.round(m[k]);
       if (m.vol_basis && m.vol_basis.startsWith("5m")) K.vol_from_5m = (K.vol_from_5m || 0) + 1; // the provider gave no 1-hour statistics: the volume is the last 5 minutes only
       if (j.mc && j.holders) K.mc_holders++; if (j.mc && j.vol) K.mc_vol++;
       const rec = { t: Math.round(t), mint: c.mint, sym: tok.symbol ?? c.symbol ?? null, lp: c.launchpad, age_s: Math.round(age), mc: m.mc == null ? null : Math.round(m.mc), holders: m.holders, vol: m.vol == null ? null : Math.round(m.vol), top_jup: m.top_jup == null ? null : +m.top_jup.toFixed(4), nb: m.buy_vol != null && m.sell_vol != null ? Math.round(m.buy_vol - m.sell_vol) : null, tx: m.n_buys != null || m.n_sells != null ? (m.n_buys || 0) + (m.n_sells || 0) : null, buys: m.n_buys, traders: m.traders, org: m.organic_vol == null ? null : Math.round(m.organic_vol), ok: { mc: j.mc, holders: j.holders, vol: j.vol } };
+      if (c.src) Object.assign(rec, { src: c.src, quote: c.quote ?? null, look: r0.family }); // found beyond the list (spec FOUND)
       const pre = m.top_jup == null || (m.top_jup >= S.NEW_TOP_PRE[0] && m.top_jup <= S.NEW_TOP_PRE[1]); // could it still pass the top-10 rule? (spec NEW_TOP_PRE)
       // RECORDED WITH EVERY CHECK (owner 26 Nov 2026 04:49–05:27 UK, second opinion the same morning): the two volume windows
       // separately, sells, liquidity, price, the provider's own update time and when this batch was asked and answered — and a
@@ -281,7 +287,7 @@ export class NewCoins {
     // the coin itself: an ordinary coin of the engine that simply has no pool yet (if it migrates, the pool books see it like any other)
     if (!validDec(tok.decimals)) { K.not_opened++; rec.out = "not bought: the provider gave no decimals for the coin (it cannot be quoted)"; return this.note(K, rec, r.family); }
     const had = E.coins.get(c.mint), origin = tok.launchpad || c.launchpad || "unknown";
-    const coin = E.coin(c.mint, { createTs: c.created, info: had ? null : { symbol: tok.symbol ?? null, decimals: tok.decimals, circ_supply: tok.circ_supply ?? null, origin, origin_evidence: tok.launchpad ? "provider launchpad field" : "none", token_program: tok.token_program ?? null, discovery_source: "jupiter recent (first pool)", risk: classifyJupToken(tok), create_src: "jupiter firstPool.createdAt (for a launchpad coin its launch curve, created with the coin)" } });
+    const coin = E.coin(c.mint, { createTs: c.created, info: had ? null : { symbol: tok.symbol ?? null, decimals: tok.decimals, circ_supply: tok.circ_supply ?? null, origin, origin_evidence: tok.launchpad ? "provider launchpad field" : "none", token_program: tok.token_program ?? null, discovery_source: c.src ? "found: " + c.src : "jupiter recent (first pool)", risk: classifyJupToken(tok), create_src: "jupiter firstPool.createdAt (for a launchpad coin its launch curve, created with the coin)" } });
     if (had && coin.info.decimals == null) coin.info.decimals = tok.decimals;
     if (!feeKnown(coin.info) && this.readRisk) { try { const k = await timeout(this.readRisk(c.mint), 8000, "the mint account"); if (k && k.status !== "missing") { k.read_at = Math.round(this.now()); coin.info.risk = k; if (k.program) coin.info.token_program = k.program; coin.riskRead = true; coin.riskAt = this.now(); } } catch (e) { rec.risk_err = String(e.message).slice(0, 80); } }
     this.store?.saveCoin(c.mint, { createTs: c.created, createSrc: "jupiter firstPool", pumpOrigin: origin, firstSeen: Math.floor(t1), info: coin.info });
@@ -307,7 +313,7 @@ export class NewCoins {
     const no = (why) => { K.not_opened++; (K.why ||= {})[why] = (K.why[why] || 0) + 1; try { this.store?.saveNote?.(c.mint, { ag: "A0", family: F.family, t: this.now(), reason: "not bought: " + why, detail: { look: r.family } }); } catch {} };
     if (!validDec(tok.decimals)) return no("the provider gave no decimals for the coin (it cannot be quoted)");
     const had = E.coins.get(c.mint), origin = tok.launchpad || c.launchpad || "unknown";
-    const coin = E.coin(c.mint, { createTs: c.created, info: had ? null : { symbol: tok.symbol ?? null, decimals: tok.decimals, circ_supply: tok.circ_supply ?? null, origin, origin_evidence: tok.launchpad ? "provider launchpad field" : "none", token_program: tok.token_program ?? null, discovery_source: "jupiter recent (first pool)", risk: classifyJupToken(tok), create_src: "jupiter firstPool.createdAt (for a launchpad coin its launch curve, created with the coin)" } });
+    const coin = E.coin(c.mint, { createTs: c.created, info: had ? null : { symbol: tok.symbol ?? null, decimals: tok.decimals, circ_supply: tok.circ_supply ?? null, origin, origin_evidence: tok.launchpad ? "provider launchpad field" : "none", token_program: tok.token_program ?? null, discovery_source: c.src ? "found: " + c.src : "jupiter recent (first pool)", risk: classifyJupToken(tok), create_src: "jupiter firstPool.createdAt (for a launchpad coin its launch curve, created with the coin)" } });
     if (had && coin.info.decimals == null) coin.info.decimals = tok.decimals;
     if (!feeKnown(coin.info) && this.readRisk) { try { const k = await timeout(this.readRisk(c.mint), 8000, "the mint account"); if (k && k.status !== "missing") { k.read_at = Math.round(this.now()); coin.info.risk = k; if (k.program) coin.info.token_program = k.program; coin.riskRead = true; coin.riskAt = this.now(); } } catch {} }
     this.store?.saveCoin(c.mint, { createTs: c.created, createSrc: "jupiter firstPool", pumpOrigin: origin, firstSeen: Math.floor(this.now()), info: coin.info });
@@ -388,8 +394,35 @@ export class NewCoins {
     return n;
   }
   /** for the status report and the page */
+  // ───────── DISCOVERY BEYOND THE NEWEST-COINS LIST (spec FOUND; owner 30 Nov 2026 17:10 UK) ─────────
+  /** a coin handed in by another source (the pool feed: a canonical pump.fun pool in any quote token). Known to the list = counted only. */
+  discover(mint, src = "feed", extra = {}) { const D = this.stats.disc; if (!mint) return; if (src === "feed") D.feed++;
+    if (this.seenAt.has(mint) || this.young.has(mint)) { if (src === "feed") D.feed_known++; return; }
+    if (!this.found.has(mint)) this.found.set(mint, { src, t: this.now(), ...extra }); if (this.found.size > 5000) this.found.delete(this.found.keys().next().value); this.dirty = true; }
+  /** take a found coin into the age-point queue if it is still young enough (its age from Jupiter's first pool, never the pool time) */
+  admit(tok, src, extra = {}) { const D = this.stats.disc, now = this.now(), created = tok.first_pool?.created ?? null;
+    if (!(created > 0)) { D.no_creation++; return false; } const age = now - created;
+    const miss = { t: Math.round(now), mint: tok.mint, sym: tok.symbol ?? null, lp: tok.launchpad ?? null, src, age_s: Math.round(age), mc: tok.mcap == null ? null : Math.round(tok.mcap), quote: extra.quote ?? null, grad_s: tok.graduated_at && created ? Math.round(tok.graduated_at - created) : null };
+    if (age > this.maxAt + S.NEW_CHECK_LATE_S) { D.too_old++; miss.late = true; } else { this.young.set(tok.mint, { mint: tok.mint, created, launchpad: tok.launchpad ?? null, symbol: tok.symbol ?? null, done: {}, src, quote: extra.quote ?? undefined }); if (src === "feed") D.feed_new++; else D.rec_new++; }
+    this.seenAt.set(tok.mint, now); D.misses.push(miss); if (D.misses.length > S.FOUND.keep_misses) D.misses.shift(); this.keep({ book: S.FOUND.family, kind: "discovered", ...miss }); this.dirty = true; return !miss.late; }
+  /** the coins the feed handed in: one batched Jupiter search for their first-pool time, then admit() */
+  async foundPass() { if (!this.found.size) return 0; const batch = [...this.found.entries()].slice(0, 100); for (const [m] of batch) this.found.delete(m);
+    let rows; try { rows = await this.jup.tokens(batch.map(([m]) => m)); } catch (e) { for (const [m, v] of batch) this.found.set(m, v); this.stats.last_error = "found coins: " + String(e.message).slice(0, 100); return 0; }
+    const by = new Map(rows.map((t) => [t.mint, t])); let n = 0;
+    for (const [m, v] of batch) { if (this.seenAt.has(m) || this.young.has(m)) { this.stats.disc.feed_known++; continue; } const tok = by.get(m); if (!tok) { this.stats.disc.not_returned++; continue; } if (this.admit(tok, v.src, v)) n++; }
+    return n; }
+  /** reconciliation: Jupiter's top-traded / top-trending 5-minute lists, one each in turn — every young coin there we have not seen is a miss */
+  async reconcile() { const F = S.FOUND, D = this.stats.disc, list = F.lists[this.recI++ % F.lists.length]; let rows;
+    try { rows = await this.jup.category(list, F.interval, F.limit); } catch (e) { D.rec_errors++; this.stats.last_error = "reconcile: " + String(e.message).slice(0, 100); return 0; }
+    D.rec_passes++; let n = 0; const now = this.now();
+    for (const tok of rows) { const created = tok.first_pool?.created ?? null; if (!tok.mint || !(created > 0) || now - created > 3 * 3600) continue; D.rec_seen++;
+      if (this.seenAt.has(tok.mint) || this.young.has(tok.mint)) { D.rec_known++; continue; } if (this.admit(tok, "rec:" + list)) n++; }
+    this.dirty = true; return n; }
   status() { const q = this.quoter?.stats || {}; return { on: true, rules: this.rules, top_pre: S.NEW_TOP_PRE, look_s: S.NEW_LOOK_S, waiting: this.young.size, in_flight: this.inflight.size, liquidity: q.liq ? { ...q.liq, every_s: S.LIQ_EVERY_S, held: this.quoter?.liqAsked?.size ?? 0 } : null, quotes: { ok: q.quotesOk || 0, no_route: q.noRoute || 0, errors: q.quoteErr || 0, watched: this.quoter?.watch.size ?? 0, sizes: q.quoteSizes ?? 0, young: q.quoteYoung ?? 0, young_every_s: q.quoteYoungEvery ?? this.quoter?.quoteYoung ?? null, old_every_s: q.quoteOldEvery ?? null, old_every_max_s: q.quoteOldEveryMax ?? null, budget: this.quoter?.quoteBudget ?? null, at_a_time: this.quoter?.quotePar ?? 1, slow: q.quoteSlowN ?? 0, slow_every_s: q.quoteSlowEvery ?? null }, runner: { ...this.runner }, logged: this.history.length, follow_waiting: this.pending.size, follow_books: S.FOLLOW_BOOKS.filter((f) => !this.engine.inactive.has(f)), runners_known: [...this.hits.values()].filter(Boolean).length, kept: this.kept, keep_error: this.keepErr, ...this.stats }; }
-  start() { const loop = async () => { while (!this.stopped) { const t0 = Date.now(); try { await this.look(); await this.check(); this.save(); } catch (e) { this.log("[new coins] " + e.message); } await new Promise((r) => setTimeout(r, Math.max(1000, S.NEW_LOOK_S * 1000 - (Date.now() - t0)))); } }; loop();
+  start() { // three clocks since 30 Nov 2026 (spec NEW_LOOK_S, NEW_CHECK_S, FOUND): the list read alone (one request in flight), the measurements, the discovery
+    const look = async () => { while (!this.stopped) { const t0 = Date.now(); try { await this.look(); } catch (e) { this.log("[new coins] look: " + e.message); } await new Promise((r) => setTimeout(r, Math.max(500, S.NEW_LOOK_S * 1000 - (Date.now() - t0)))); } }; look();
+    const loop = async () => { while (!this.stopped) { const t0 = Date.now(); try { await this.check(); this.save(); } catch (e) { this.log("[new coins] " + e.message); } await new Promise((r) => setTimeout(r, Math.max(1000, S.NEW_CHECK_S * 1000 - (Date.now() - t0)))); } }; loop();
+    const disc = async () => { while (!this.stopped) { const t0 = Date.now(); try { await this.foundPass(); if (Date.now() / 1000 - this.recAt >= S.FOUND.recon_every_s / S.FOUND.lists.length) { this.recAt = Date.now() / 1000; await this.reconcile(); } } catch (e) { this.log("[new coins] discovery: " + e.message); } await new Promise((r) => setTimeout(r, Math.max(1000, S.FOUND.pending_every_s * 1000 - (Date.now() - t0)))); } }; disc();
     const fol = async () => { while (!this.stopped) { const t0 = Date.now(); try { await this.followPass(); } catch (e) { this.log("[new coins] follow-up books: " + e.message); } await new Promise((r) => setTimeout(r, Math.max(200, S.FOLLOW_EVERY_S * 1000 - (Date.now() - t0)))); } }; fol(); // the follow-up books' own clock (spec FOLLOW_EVERY_S)
     const follow = async () => { while (!this.stopped) { const t0 = Date.now(); try { this.lastRunner = this.now(); await this.runnerPass(); } catch (e) { this.log("[new coins] after the sale: " + e.message); } await new Promise((r) => setTimeout(r, Math.max(1000, S.NEW_RUNNER_S * 1000 - (Date.now() - t0)))); } }; follow(); } // its own clock: every NEW_RUNNER_S seconds whatever the looks and checks are doing
 }

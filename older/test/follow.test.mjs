@@ -206,3 +206,25 @@ test("FARM-21K (owner 30 Nov 2026): the holder pattern only at $10K–21K, bough
   BOOK_MODE.row = true; const w = world({ books: [...POOL, "FARM-21K"] }); w.eng.setMode("trench"); w.add(A, T0, C); w.t = T0 + 20; await w.pass(); w.t = T0 + 301; await w.pass(); await w.price(1.1); BOOK_MODE.row = false;
   const [e] = w.of("FARM-21K"); w.setMc(A, 90_000); await w.price(11); assert.equal(e.versions.find((v) => v.policy === "mode").reason, "target", "sold at $85K");
 });
+
+test("NEW-FOUND (owner 30 Nov 2026 17:10 UK, after the missed SLOP): a coin the newest-coins list never showed — handed in by the pool feed (any quote token) or found on Jupiter's top lists — is measured at the same looks and bought by NEW-FOUND only; a coin the list showed is only counted", async () => {
+  const { anyQuoteCanonical } = await import("../src/feed.mjs"), D = await import("../src/decoder.mjs");
+  const SLOP = "DKo57oeA89eD1YLZv6R8Cfee8CP17XnoL8kAC9AUpump", HIGGS = "Pre2ce4UVGe12icCHmg8Q1DLg2pYoQ6688ewYB1dnFZ", auth = D.pumpPoolAuthority(SLOP);
+  assert.equal(anyQuoteCanonical("GqC6zJsiivoLzpQEmebz9D1w3Fadvokpvc3NTuLfGSTb", { mint: SLOP, quote: HIGGS, creator: auth }), true, "SLOP's own pool, quoted in HIGGSFIELD");
+  assert.equal(anyQuoteCanonical("GqC6zJsiivoLzpQEmebz9D1w3Fadvokpvc3NTuLfGSTb", { mint: SLOP, quote: HIGGS, creator: HIGGS }), false, "another creator");
+  assert.equal(anyQuoteCanonical(D.canonicalPool(SLOP), { mint: SLOP, quote: D.WSOL, creator: auth }), false, "SOL pools are the feed's own business");
+  assert.equal(anyQuoteCanonical("6x8g4Hz3Dqped6ktiM9Cd6T3DcWZ4dZdrP7ZfQfUHJiA", { mint: SLOP, quote: HIGGS, creator: auth }), false, "not the pool for that quote");
+  assert.equal(S.NEW_LOOK_S, 5); assert.deepEqual(S.booksOf("FOUND"), ["NEW-FOUND"]); assert.ok(S.FAMILIES.includes("NEW-FOUND"));
+  const w = world({ books: [...POOL, "NEW-FOUND"] });
+  w.add(B, T0); w.list.pop(); // B: a good coin the newest-coins list never shows
+  w.add(A, T0); w.t = T0 + 20; await w.pass(); // A: on the list
+  w.nc.discover(A, "feed", { quote: "HIGGS" }); w.nc.discover(B, "feed", { quote: "HIGGS" }); await w.nc.foundPass();
+  const D2 = w.nc.stats.disc; assert.equal(D2.feed, 2); assert.equal(D2.feed_known, 1); assert.equal(D2.feed_new, 1); assert.equal(w.nc.young.get(B).src, "feed"); assert.equal(D2.misses.at(-1).mint, B);
+  w.t = T0 + 301; await w.pass(); await w.price(1.1);
+  assert.equal(w.of("NEW-FOUND").length, 1); assert.equal(w.of("NEW-FOUND")[0].mint, B, "the found coin is bought by NEW-FOUND");
+  assert.ok(!w.of("NEW-5M").some((e) => e.mint === B), "never by the NEW books"); assert.ok(w.of("NEW-5M").some((e) => e.mint === A), "the listed coin as before");
+  w.t = T0 + 601; await w.pass(); assert.equal(w.of("NEW-FOUND").length, 1, "one buy per coin: the 10-minute look does not buy it again");
+  // the reconciliation: a young coin on Jupiter's top list that we have not seen is admitted; one we have seen is counted as known
+  const C = "CccCccCccCccCccCccCccCccCccCccCccCccCccpump"; w.add(C, w.t); w.list.pop(); const rowsC = await w.jup.tokens([C, A]); w.jup.category = async () => rowsC;
+  await w.nc.reconcile(); assert.equal(w.nc.young.get(C)?.src, "rec:toptraded"); assert.equal(w.nc.stats.disc.rec_new, 1); assert.equal(w.nc.stats.disc.rec_known, 1);
+});

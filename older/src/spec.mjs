@@ -206,13 +206,23 @@ export const FARM = { family: "FARM-90K", holders: [1800, 2800], vol_max_usd: 40
 // no-stop estimate at $85K ≈ +9.92; none of the 28 coins was bought by a live book. Forward (looks 30 Nov 02:56–12:09): 9 such coins, 2 reached $100K.
 export const FARM_LOW = { family: "FARM-21K", holders: [1800, 2800], vol_max_usd: 40_000, mc: [10_000, 21_000], target_usd: 85_000, safety_stop: 0.70 };
 export const FARM_BOOKS = [FARM.family, FARM_LOW.family];
+// NEW-FOUND (owner 30 Nov 2026 16:40–17:10 UK, after the missed SLOP — ChatGPT reviews exports/CHATGPT_missed_SLOP_answer_3011.md and
+// CHATGPT_discovery_fix_answer_3011.md): new coins the newest-coins list did NOT show us, found instead by (a) the PumpSwap feed we already
+// receive — a canonical pump.fun pool quoted in ANY token (SLOP was quoted in HIGGSFIELD, and the feed drops every non-SOL pool before it is
+// saved) — or (b) a reconciliation of Jupiter's top-traded and top-trending 5-minute lists. Such a coin is measured at the same 5 / 10 / 15 / 20
+// minute looks with the same rules as the NEW books, and the first look it passes is bought by THIS book only (its own card and tab on the page),
+// paper, priced by routed quotes like every new-coin buy. Discovery only: the pool is never priced from its reserves; the HIT books stay SOL-only.
+// The newest-coins list itself is now read every NEW_LOOK_S = 5 s on its own clock (it holds only 30 coins; 61 were launched in SLOP's minute).
+export const FOUND = { family: "NEW-FOUND", since: "30 Nov, 17:30", recon_every_s: 60, lists: ["toptraded", "toptrending"], interval: "5m", limit: 100, pending_every_s: 10, keep_misses: 40 };
+export const FOUND_BOOKS = [FOUND.family];
 // THE LATEST RULE CHANGE (owner 27 Nov 2026 17:17 UK: "can we have something since the rule change… the accurate pricing… an idea
 // of how we're actually doing"). Every card and the top of the page show the result of buys made SINCE this moment beside the
 // older totals. t = the start of the first process that ran with the 16% top-10 floor (14:34:48 UK, 27 Nov 2026). Pricing had
 // by then been as accurate as it gets here: positions looked at every 3 s (26 Nov 11:40 UK) and no multi-second pauses of the
 // program since 10:53 UK that day. Move t when a rule next changes; nothing else reads it (display only).
 export const RULE_CHANGE = { t: 1795790088, what: "top-10 floor 16–30% on all four new-coin looks; positions priced every 3 seconds with no long pauses" };
-export const NEW_LOOK_S = 20;          // the provider's list of new coins is read this often (it reaches back about a minute at ~35 new coins a minute)
+export const NEW_LOOK_S = 5;           // the provider's list of new coins is read this often, on its own clock (it holds only 30 coins: at 61 launches a minute that is ~30 s; was 20 s in one loop with the checks until 30 Nov 2026)
+export const NEW_CHECK_S = 10;         // the due age-point measurements are made this often (their own loop since 30 Nov 2026)
 export const NEW_CHECK_LATE_S = 90;    // a coin that could not be measured within this long after its age point is NOT judged (counted "too late") — never judged on later figures
 // THE FULL PICTURE OF A NEAR MISS (owner 26 Nov 2026 12:29–12:36 UK: "for the 100k coins that we're missing, list all the factors
 // that didn't pass the filters, not just one… the fees, the bundle, the snipe, everything. We need to know the initial conditions…
@@ -301,7 +311,7 @@ export const FAMILIES = ["AGE-DOUBLE", "LOW4H", "CONT", "SLOW-BUILD", "HH-BREAK"
   "HIT50-NOW", "HIT50-5M", "HIT50-10M", "HIT100-NOW", "HIT100-5M", "HIT100-10M", // the six HIT books (27 Nov 2026) — see HIT below; A0 only
   ...BACK_BOOKS, // BACK50 / BACK100 (29 Nov 2026) — see BACK above; A0 only
   ...FOLLOW_BOOKS, // the four follow-up books (27 Nov 2026) — see FOLLOW_BOOKS above; A0 only
-  ...FARM_BOOKS]; // FARM-90K (27 Nov 2026) — see FARM above; A0 only
+  ...FARM_BOOKS, ...FOUND_BOOKS]; // FARM-90K (27 Nov 2026) — see FARM above; A0 only
 // ANY-AGE BOOKS (older-8, owner's decisions 21 Nov 2026 21:11 UK). Migrated coins only (this feed sees nothing else), any age after
 // migration: the first 8 hours (A0) and the four age groups. One entry per family per coin per age group, as everywhere.
 // VOL: USD volume over the last VOL_WIN_S seconds (exact observations, rolling) ≥ the threshold; the -UP version also needs the
@@ -346,7 +356,7 @@ export const HIT_BOOKS = HIT.map((x) => x[0]), HIT_LINES = [...new Set(HIT.map((
 // THE BOOKS ADDED ON THE DAY OF THAT CHANGE (owner, same message: "highlight the new projects in a different colour so we can
 // actually see them… then we can work on the older ones") — marked NEW on the page, with every view (all written that day).
 export const NEW_TODAY = { day: "27 Nov", books: [...HIT_BOOKS, ...FOLLOW_BOOKS, ...FARM_BOOKS] };
-export const agesOf = (family) => (NEW_BOOKS.includes(family) || HIT_BOOKS.includes(family) || BACK_BOOKS.includes(family) || FOLLOW_BOOKS.includes(family) || FARM_BOOKS.includes(family) ? [AGE_YOUNG] : ANY_AGE.has(family) ? ALL_AGES : AGES);
+export const agesOf = (family) => (NEW_BOOKS.includes(family) || HIT_BOOKS.includes(family) || BACK_BOOKS.includes(family) || FOLLOW_BOOKS.includes(family) || FARM_BOOKS.includes(family) || FOUND_BOOKS.includes(family) ? [AGE_YOUNG] : ANY_AGE.has(family) ? ALL_AGES : AGES);
 export const POLICIES = ["trail", "scale", "buy"];   // trail = the original pure trailing stop; scale = sell half at 2× cost, trail the rest; buy = the stop from the BUY PRICE (below)
 // THE STOP FROM THE BUY PRICE (owner 26 Nov 2026 11:45–11:55 UK: "stop from the buy price… just as a comparison tool… just keep
 // it open… it'll just sell if it reaches its own price. Simple as that"). A third exit beside the two trailing ones, on the
@@ -460,7 +470,7 @@ export const REBUY_MAX_PER_DAY = 50;
 // VOL100K: the VOL rule at $100,000 of volume in 5 minutes, any age after migration, $40K–$2M at the buy (owner, 24 Nov).
 export const NEW_IN_11 = ["VOL100K", "DIP15K"];
 export const BOOKS_11 = ["HH-BREAK", "HH-BREAK-4H", "VOL100K", "VOL300K", "VOL500K", "FAST-1M", "FAST-3M", "FAST-5M", "RUG450", "RUG950", "LOW4H", "SLOW-BUILD", "DIP15K"];
-export const BOOKS_LEGACY = FAMILIES.filter((f) => !NEW_IN_11.includes(f) && !NEW_BOOKS.includes(f) && !HIT_BOOKS.includes(f) && !BACK_BOOKS.includes(f) && !FOLLOW_BOOKS.includes(f) && !FARM_BOOKS.includes(f)); // the new-coin books are never part of "legacy": they buy only when a run switches them on
+export const BOOKS_LEGACY = FAMILIES.filter((f) => !NEW_IN_11.includes(f) && !NEW_BOOKS.includes(f) && !HIT_BOOKS.includes(f) && !BACK_BOOKS.includes(f) && !FOLLOW_BOOKS.includes(f) && !FARM_BOOKS.includes(f) && !FOUND_BOOKS.includes(f)); // the new-coin books are never part of "legacy": they buy only when a run switches them on
 /** the active books for a run name; throws on an unknown book or a clock book without the book whose buys it shares */
 // THE YOUNGEST AGE OF THE "OLDER" BOOKS IN A RUN (older-11; a run sets it with OLDER_MIN_AGE_H, main.mjs). MIN_AGE_S (8 hours)
 // stays the age-group boundary and the default. A run may evaluate the books that normally start at 8 hours from an earlier
@@ -472,7 +482,7 @@ export const MIN_AGE_11_S = 6 * 3600;
 export const RUNS = { "older-11": { books: "older-11", gates: "older-11", rebuy: false, min_age_h: MIN_AGE_11_S / 3600 } };
 // A GROUP WORD in a book list stands for its books (27 Nov 2026 — so a list typed on a phone stays short): HIT = the six HIT
 // books, FOLLOW = the four follow-up books.
-export const BOOK_GROUPS = { HIT: HIT_BOOKS, FOLLOW: FOLLOW_BOOKS, FARM: FARM_BOOKS };
+export const BOOK_GROUPS = { HIT: HIT_BOOKS, FOLLOW: FOLLOW_BOOKS, FARM: FARM_BOOKS, FOUND: FOUND_BOOKS };
 /** a run's book list after a change typed as "+A,B" (add) or "-A,B" (take off); group words allowed. `current` = the list now. */
 export function editBooks(current, change) { const ch = (change ?? "").trim(), sign = ch[0]; if (sign !== "+" && sign !== "-") return booksOf(ch);
   if (!(current ?? "").trim()) throw new Error("this run has no book list of its own yet: give the whole list once");

@@ -8,7 +8,7 @@
 // if the hold overflows, or an event cannot be turned into a trustworthy state, the coin's history restarts there (engine.coinLost).
 // Feed health: a socket close/error, or 60 s without any message, is an outage → windows overlapping it are not covered.
 import WebSocket from "ws";
-import { PUMPSWAP_PROGRAM, WSOL, eventsFromLogs, reduceTx, bs58, isCanonical } from "./decoder.mjs";
+import { PUMPSWAP_PROGRAM, WSOL, eventsFromLogs, reduceTx, bs58, isCanonical, canonicalPool } from "./decoder.mjs";
 
 export const fs = { msgs: 0, events: 0, emitted: 0, pools: 0, held: 0, replayed: 0, overflow: 0, nonSol: 0, nonCanonical: 0, rejected: 0, lookups: 0, lookupCalls: 0, lookupFail: 0, lookupErrs: 0, lastLookupErr: "", baseIsSol: 0, discontinuities: 0, lastBreaks: [], multiEventTx: 0, reconnects: 0, lastMsg: null, nonSolQuotes: {}, bytes: 0, failedTx: 0, dupes: 0, connected: false, lagMsSum: 0, lagN: 0 };
 const HOLD_PER_POOL = 300, HOLD_POOLS = 20000;
@@ -55,7 +55,12 @@ export function parsePool(b64) {
 /** classify once and cache on the pool info: 'canonical' | 'non-canonical' | 'non-sol' */
 export function poolClass(info) { if (info.cls) return info.cls; if (Object.isFrozen(info)) return "non-sol"; info.cls = info.quote !== WSOL ? "non-sol" : info.creator && isCanonical(info.mint, info.creator) ? "canonical" : "non-canonical"; return info.cls; }
 
-export function startFeed({ engine, store, backfill = null, pools /* Map pool → {mint, quote, creator} */, log = console.log }) {
+// DISCOVERY OF ANY-QUOTE PUMP.FUN POOLS (owner 30 Nov 2026 17:10 UK, spec FOUND): a canonical pump.fun pool quoted in another token (the missed
+// SLOP was quoted in HIGGSFIELD) is still dropped from pricing below, but its coin is handed to onDiscover first — the creator must be the pump
+// pool-authority PDA of the mint and the pool must be the canonical PDA for THAT quote. Discovery only: no extra request, nothing saved here.
+export function anyQuoteCanonical(pool, info) { return !!(info && info.mint && info.quote && info.quote !== WSOL && info.mint !== WSOL && /pump$/.test(info.mint) && info.creator && isCanonical(info.mint, info.creator) && canonicalPool(info.mint, info.quote) === pool); }
+export function startFeed({ engine, store, backfill = null, pools /* Map pool → {mint, quote, creator} */, log = console.log, onDiscover = null }) {
+  const told = new Set(), toldQ = [];
   const hold = new Hold(), junk = new Junk(), queue = new Set(), mem = new Map(); const seen = new Set(), seenQ = [];
   // pools loaded from the database: a non-SOL row left by an earlier version is not kept in memory; SOL-quoted rows share one quote string
   for (const [k, v] of pools) { if (v.quote !== WSOL) pools.delete(k); else v.quote = WSOL; }
@@ -76,6 +81,7 @@ export function startFeed({ engine, store, backfill = null, pools /* Map pool �
   };
   const resolved = (pool, info) => {
     const h = hold.take(pool);
+    if (info.quote !== WSOL && onDiscover && !told.has(info.mint)) { try { if (anyQuoteCanonical(pool, info)) { fs.anyQuote = (fs.anyQuote || 0) + 1; told.add(info.mint); toldQ.push(info.mint); if (toldQ.length > 20000) for (const m of toldQ.splice(0, 10000)) told.delete(m); onDiscover({ mint: info.mint, pool, quote: info.quote, t: Date.now() / 1000 }); } } catch (e) { fs.anyQuoteErr = String(e.message).slice(0, 100); } }
     if (info.quote !== WSOL) { const k = (info.mint === WSOL ? "SOL" : String(info.mint).slice(0, 6)) + "/" + String(info.quote).slice(0, 8); if (fs.nonSolQuotes[k] != null || Object.keys(fs.nonSolQuotes).length < 400) fs.nonSolQuotes[k] = (fs.nonSolQuotes[k] || 0) + 1; // which quote tokens (a bounded sample, counted per pool)
       junk.add(pool, compactPool(info)); if (h) fs.nonSol += h.items.reduce((n, x) => n + x[0].length, 0); return; } // not SOL-quoted: remembered as a key only, never written to the database
     store?.savePool(pool, info); const canon = poolClass(info) === "canonical"; pools.set(pool, canon ? info : NON_CANON);

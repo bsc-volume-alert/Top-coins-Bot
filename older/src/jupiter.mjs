@@ -97,7 +97,7 @@ export async function category(cat, interval, limit = 100) { const { j } = await
 export function normToken(x) {
   const a = x.audit || {};
   return { mint: x.id, symbol: x.symbol ?? null, decimals: num(x.decimals), token_program: x.tokenProgram ?? null, px: num(x.usdPrice), mcap: num(x.mcap), fdv: num(x.fdv), liq_usd: num(x.liquidity), holders: num(x.holderCount),
-    circ_supply: num(x.circSupply), total_supply: num(x.totalSupply), launchpad: x.launchpad ?? null, first_pool: x.firstPool ? { id: x.firstPool.id ?? null, created: x.firstPool.createdAt ? Math.floor(Date.parse(x.firstPool.createdAt) / 1000) : null } : null,
+    circ_supply: num(x.circSupply), total_supply: num(x.totalSupply), launchpad: x.launchpad ?? null, first_pool: x.firstPool ? { id: x.firstPool.id ?? null, created: x.firstPool.createdAt ? Math.floor(Date.parse(x.firstPool.createdAt) / 1000) : null } : null, graduated_pool: x.graduatedPool ?? null, graduated_at: x.graduatedAt ? Math.floor(Date.parse(x.graduatedAt) / 1000) : null, // kept for diagnosis (30 Nov 2026: the missed SLOP graduated 3 s after creation)
     mint_authority_disabled: a.mintAuthorityDisabled ?? null, freeze_authority_disabled: a.freezeAuthorityDisabled ?? null, top_holders_pct: num(a.topHoldersPercentage), is_sus: a.isSus ?? null, organic: num(x.organicScore), keys: Object.keys(x),
     stats5m: numsOf(x.stats5m), stats1h: numsOf(x.stats1h), curve_pct: num(x.bondingCurve), updated: x.updatedAt ?? null }; // the provider's own 5-minute / 1-hour statistics, as returned (numeric fields only) — read by the new-coin books (newcoin.mjs)
 }

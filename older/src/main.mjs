@@ -34,7 +34,7 @@ if (process.env.OLDER_BOOKS) { engine.setBooks(booksOf(process.env.OLDER_BOOKS))
 const NEWCOINS = process.env.OLDER_NEWCOINS === "1";
 if (NEWCOINS) { engine.setBooks([...(engine.books ?? booksOf("")), ...NEW_BOOKS]); log(`[books] new-coin books ON: ${NEW_BOOKS.join(", ")} (coins measured at 5, 10, 15 and 20 minutes old; bought and sold on routed quotes)`); }
 { const P = await import("./page.mjs"); P.PAGE_OPTS.removed = true; } // spec REMOVED (owner 30 Nov 2026 12:09 UK): the follow-up books are off the page
-if (NEWCOINS) { const { BACK_BOOKS, FEE_PER_10K, FARM_LOW } = await import("./spec.mjs"); engine.setBooks([...engine.books, ...BACK_BOOKS, FEE_PER_10K.book, FARM_LOW.family]); log(`[books] ${FARM_LOW.family} ON (buys in TRENCH only): holders ${FARM_LOW.holders.join("–")}, never traded $${FARM_LOW.vol_max_usd / 1000}K, market cap $${FARM_LOW.mc[0] / 1000}K–${FARM_LOW.mc[1] / 1000}K; all sold at $${FARM_LOW.target_usd / 1000}K; wallet row: only a ${FARM_LOW.safety_stop * 100}% stop under the buy (owner 30 Nov 12:31 UK)`); log(`[books] ${FEE_PER_10K.book} ON: a NEW-5M coin bought again only if its fees are ${FEE_PER_10K.min}+ SOL per $10K of the 1-hour volume (owner 30 Nov 00:44 UK)`); log(`[books] bought-back books ON: ${BACK_BOOKS.join(", ")} (a coin a NEW book bought and sold, bought back at $50K / $100K)`); } // spec BACK (owner 29 Nov 2026 17:29 UK)
+if (NEWCOINS) { const { BACK_BOOKS, FEE_PER_10K, FARM_LOW, FOUND } = await import("./spec.mjs"); engine.setBooks([...engine.books, ...BACK_BOOKS, FEE_PER_10K.book, FARM_LOW.family, FOUND.family]); log(`[books] ${FOUND.family} ON: new coins the newest-coins list did not show (any-quote pump.fun pools from the feed; Jupiter top-traded / top-trending reconciliation), judged by the NEW look rules, bought by this book only (owner 30 Nov 17:10 UK)`); log(`[books] ${FARM_LOW.family} ON (buys in TRENCH only): holders ${FARM_LOW.holders.join("–")}, never traded $${FARM_LOW.vol_max_usd / 1000}K, market cap $${FARM_LOW.mc[0] / 1000}K–${FARM_LOW.mc[1] / 1000}K; all sold at $${FARM_LOW.target_usd / 1000}K; wallet row: only a ${FARM_LOW.safety_stop * 100}% stop under the buy (owner 30 Nov 12:31 UK)`); log(`[books] ${FEE_PER_10K.book} ON: a NEW-5M coin bought again only if its fees are ${FEE_PER_10K.min}+ SOL per $10K of the 1-hour volume (owner 30 Nov 00:44 UK)`); log(`[books] bought-back books ON: ${BACK_BOOKS.join(", ")} (a coin a NEW book bought and sold, bought back at $50K / $100K)`); } // spec BACK (owner 29 Nov 2026 17:29 UK)
 if (PAUSED?.books?.length) { engine.pause(PAUSED.books); log(`[books] PAUSED since ${PAUSED.since} UK (no new buys, records kept): ${PAUSED.books.join(", ")}`); } // owner 29 Nov 2026 06:46 UK
 // SAFE / DEGEN (spec MODES, owner 29 Nov 2026 07:27 UK): the mode chosen on the page, kept with every switch in <OLDER_OUT>/mode.json so a restart keeps it
 const MODE_FILE = (process.env.OLDER_OUT || ".") + "/mode.json"; let modeRec = { mode: MODES.start, t: null, log: [] };
@@ -87,7 +87,8 @@ let repOffAt = 0, repOff = false; const repairPaused = () => { if (process.env.O
 const backfill = startBackfill({ engine, store, jup: J, log, paused: repairPaused });
 engine.needCreation = (mint) => backfill.want(mint, 2);
 const { WSOL } = await import("./decoder.mjs"); const pools = store.loadPools(WSOL); // SOL-quoted pools only (feed.mjs, BOUNDED MEMORY)
-const feed = startFeed({ engine, store, backfill, pools, log });
+let discoverSink = null; // set once the new-coin books start (spec FOUND): the feed hands in any-quote pump.fun pools
+const feed = startFeed({ engine, store, backfill, pools, log, onDiscover: (d) => { try { discoverSink?.(d); } catch {} } });
 // DIAGNOSTICS ONLY (no decision reads this): where the memory is. Recomputed at most once a minute.
 let sizesAt = 0, sizesV = null;
 const sizes = () => { const now = Date.now(); if (sizesV && now - sizesAt < 60000) return sizesV; sizesAt = now;
@@ -146,6 +147,7 @@ if (NEWCOINS) { const { NewCoins } = await import("./newcoin.mjs");
     readEvidence: process.env.NEWCOIN_EVIDENCE === "0" ? null : (mint) => tokenInfoLate(mint), // a near miss is read for the record in the ordinary lane, never ahead of a buy's reading (spec NEW_EVIDENCE)
     readRisk: async (mint) => classifyMintAccount((await rpc("getMultipleAccounts", [[mint], { encoding: "jsonParsed" }]))?.value?.[0]) });
   const back = newcoins.restore(); quoter.startQuotes(); newcoins.start();
+  discoverSink = (d) => newcoins.discover(d.mint, "feed", { quote: d.quote, pool: d.pool }); // spec FOUND: any-quote pump.fun pools from the feed
   engine.onLine = (mint, mc, t, sawUnder) => newcoins.runnerHit(mint, mc, t, sawUnder); // the runners list: a measured new coin that reaches $100K on the pool feed (spec RUN_LINE_USD)
   // THE RUNNERS WATCHER (runwatch.mjs; owner's go 28 Nov 2026 21:31 UK): coins the pool feed cannot see, read once a minute in Jupiter's background floor lane. Recording only.
   if (process.env.OLDER_RUNWATCH !== "0") { const { RunWatch } = await import("./runwatch.mjs"); const rw = new RunWatch({ engine, store, log, prices: (m, o) => J.prices(m, o), onHit: (mint, cap, t, below, ev) => newcoins.runnerHit(mint, cap, t, below, "price", ev) });
