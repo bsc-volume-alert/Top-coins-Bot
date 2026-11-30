@@ -3428,3 +3428,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - NEW-FOUND: feed 730 (old 724 — counted only; 6 known; 2 new earlier), top-list checks 72, 298 young coins seen, 285 known, 0 new; 10 "too late" — but NAT, OHSHIT, DELIA, GIVE, Biscuit, AI had been SEEN before the 17:27 restart: seenAt was memory only → false misses. Fixed (seen list saved over a restart), commit after 18:00. No NEW-FOUND buy yet.
 - New buys: 7 HIT50-NOW in 4 min 17:10–17:14 (J4guNh −6%, Gxnwtf −5%, PFPL2 −23%, OHSHIT AHJEdT −10%, 3f4KqJ −21%, SOL G6LX7s −8%, E4JUoe −27%); Gxnwtf NEW-20M +124% (NEW-5M −23%, NEW-15M −28%); BENI HIT50-NOW +3%; NEW-5M: PFPL2 −8%, OHSHIT C75dWV −22% (NEW-10M −24%), BUNK −17%, GRAFO −48%, AI BJtRaz −21%. Screen skipped: PQC, addog, Anthropic 6r9DsA, AI BJpD6f. No new $100K coin.
 - 17:57: ChatGPT prompt for the HIT50-NOW rules (30% stop / 5 SOL fee): exports/CHATGPT_hit50_rules_prompt_3011.md with fresh export ALL_live_buys_with_views_3011_1800.csv.
+
+## Check 30 Nov 2026, 18:33 UK — first NEW-FOUND buys
+- Fine. f7c24ea started 18:01:02, 845 MB at 30 min. Mode SLEEP. Jupiter limited 0 (credits/h 32,616), GMGN limited 0, feed reconnects 0. No paused/FAST/FARM-21K buy.
+- NEW-FOUND bought 4 coins the newest-coins list never showed (no NEW-book check of them in the records): BENI 7gN41e (toptraded, 11 min old, $22K) +27%; GPU Db5hyL…pump (toptraded, 5 min, $32K) −28%; BISCUIT HcSDQC…pump (feed, any-quote pool, 5 min, $52K) −22%; SI JB94zS (toptrending, 11 min, $29K) −24%. BENI and SI are not "…pump" mints (other launchpads).
+- Disc: feed 1,092 (old 1,078, known 9, new 3); top-list checks 103, 398 young seen, 376 known, 3 new; too_old 21. The late misses at 18:03 (DELIA, NAT, AI, Build) are the one-off restart effect (c29c932 did not save the seen list; f7c24ea does from now on).
+- Other buys: SOLMAS DswWXa HIT50-NOW −14%; Alon AisoMA HIT50-NOW + NEW-5M open. No new $100K coin.
+- 18:06 combined HIT review prompt for ChatGPT: exports/CHATGPT_hit_all_prompt_3011.md. Page: artifact "HIT Books Rules" (rules, criteria matrix, P&L per book).
