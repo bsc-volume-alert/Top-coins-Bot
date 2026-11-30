@@ -3307,3 +3307,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 ### 30 Nov 12:13 UK — PUSHED 7b62181 (owner go 12:09)
 - Removed from the page and from buying: CONFIRM-15/20/30, WAIT5-UP, NEW5M-FEE (added to PAUSED) and CONFIRM-15/20/30-FEE1 (spec REMOVED; page.mjs PAGE_OPTS.removed set by main.mjs). Records kept (DB + exports/FOLLOW_books_buys.csv). 5M-FEE107 / 5M-FEE100 cards stay (no cost). Buying now: NEW-5M/10M/15M/20M, HIT50-NOW (+HIT100-NOW in SURF/TRENCH), BACK50/100.
 - Why: all 21 follow-up runners were first bought by live NEW books; waiting cost ~12–14 SOL on the same coins; no rule held out of sample (Claude + ChatGPT).
+
+### 30 Nov 12:18 UK — check (data 12:14; state dump 12:09, before the 12:13 restart on 7b62181)
+- Fine: RSS 759 MB before the restart. SLEEP. GMGN limited 3. No paused-book buy.
+- tremps BcjHFn: BACK50 #3119 (with HIT50-NOW) $53K 12:00 → −0% (1.72×); NEW-20M +25%, NEW-10M −12% (2.42× later), NEW-15M −21% (2.95× later). BACK tally 14 closed: +11, +45, −9, +31, +27, −21, −15, −10, −11, +76, −7, +14, +41, −0.
+- HIT50-NOW XSTR AYjZuR +10%, PEPO −16%; skipped CHILLOKIT (top10 8.3% — 14% floor). NEW-5M Lie +11% (0.89), Y29pbg −21% (1.00).
+- FEE LINE (34 NEW-5M coins): kept (13) avg −13%; skipped (21) avg −7%.
+- 12:15 owner asked what's paused to analyse: FARM-90K (−1.61, second half +1.45, 18 runners no live book bought), VOL100K (13 unique runners, −14.34), RUG450 (9, −9.13), RUG950 (3), FAST-5M/3M (3/2); delayed HIT books and VOL300K/500K add no unique runner. Proposed: analyse FARM-90K first; remove the delayed HIT books + VOL300K/500K from the page.
