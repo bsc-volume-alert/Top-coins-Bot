@@ -3295,3 +3295,11 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - XSTR 6Be232: NEW-5M −22% (ratio 1.06, skipped by the fee line; bundlers 53%), NEW-10M −37%, NEW-15M −24%, NEW-20M +37%. ABTC NEW-5M −22% (0.95). PUMPGASM NEW-10M +12%.
 - SLEEP screen skipped PUMPGASM 9Bb9Dw (top10 12.9% — the 14% floor), mihao (top10 45%, 3,964 sells), CI (5,962 sells).
 - FEE LINE (32 NEW-5M coins): kept (13) avg −13%; skipped (19) avg −8%.
+
+### 30 Nov 12:00 UK — ChatGPT on the FOLLOW-UP books (independent, rules only), checked
+- Reproduced: per-book h20 (CONFIRM-15 −4.41, -20 −3.54, -30 −3.23, WAIT5-UP −3.82, first follow-up per coin −5.66); high bundlers ≥46% 104 buys / 39 coins +1.34 — but WITHOUT THE BEST 3 COINS −3.67 (my −0.74 removed 3 buy ROWS; the 3 best coins carry 12 overlapping buys). CONFIRM-20 alone, bundlers ≥46%: 24 buys / 24 coins +1.04.
+- Its corrections (all fair): folpair.py has no shuffle (my "≈ chance" for the pair search was a judgement, not a test); the 244/244 row split put 2 coins in both halves; "waiting removes rugs" is partly sample selection.
+- 554,557 rule masks searched with coin-level shuffles: nothing survived (smallest adjusted p ≈ 0.68).
+- Quick profit-take benchmark (t20_peak_while_held, 149 coins): target 1.2× −6.03, 1.3× −6.17, 1.5× −5.47, 2× −5.95 vs h20 −5.51 → a quick target with the 20% stop does not fix it. Crediting eventual highs (peak_multiple_after_buy) is misleading (+2.93 at 1.3×).
+- Its paper leads (low / very low confidence): (1) CONFIRM-20 bundlers ≥46% h20 (earlier +0.70 / later +0.34; later without best 3 −0.34); (2) CONFIRM-20 bundlers ≥37.4% & snipers <4.24% b50 (8 later coins); (3) first follow-up with liquidity growth ≥10% (needs delayed fresh price).
+- Both reviews agree: keep CONFIRM/WAIT paused as wallet books; build quote-path recording (already-fetched responses, no extra Helius).
