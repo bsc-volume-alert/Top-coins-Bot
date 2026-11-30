@@ -3217,3 +3217,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - HIT50-NOW WIN 8Q9iP6 −27% (top10 14.7%, ratio 0.01). SLEEP screen skipped TikTok FDCNio (10,803 sells), MBENCH (top10 3.0%, 7,498 sells), FOMO (3,106 sells).
 - NEW5M-FEE: OSCAR 1.25 −16% (NEW-5M −11%). Tally (11): −27, −19, −26, −17, −12, −19, +26, −3, −26, −14, −16. FEE LINE (20 NEW-5M coins): kept (11) avg −15%; skipped (9) avg +4%.
 - BACK tally (11 closed): +11, +45, −9, +31, +27, −21, −15, −10, −11, +76, −7.
+
+### 30 Nov 06:28 UK — check (data 06:26)
+- Fine: 655d56a up 330 min, RSS 940 MB. SLEEP (since 01:08). GMGN limited 6. No paused-book buy. Owner hand-sold DUCK #3044/#3051/#3052 at 06:07 (manual asked 5).
+- BACK100 #3052 question SETTLED — NOT a bug (job er0626, tools/entry_rows.mjs): BACK50 #3051's wallet row sold 05:13:41 (half at 2× 05:13:18, rest trailed, +76.4%), BEFORE BACK100 bought at 05:15:00. The check worked.
+- HIT50-NOW NPC +5% (then 2.73×). NEW-10M Miner −21% (then 2.37×). NEW-5M PIGEONS −33% (ratio 0.85, skipped by the fee line).
+- SLEEP screen skipped NVIDIA (5,163 sells, top10 49%), BASKET (6,974 sells), SDROP2 (top10 6.6%, 8,599 sells).
+- FEE LINE (21 NEW-5M coins): kept (11) avg −15%; skipped (10) avg 0%. NEW5M-FEE (11) unchanged: 1 win.
