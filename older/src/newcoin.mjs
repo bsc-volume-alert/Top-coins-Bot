@@ -127,7 +127,7 @@ export class NewCoins {
       rec.thr = { top10: r.top10, pre: S.NEW_TOP_PRE }; // the thresholds that applied at this check (the runners count judges old checks by their own day's rules)
       if (j.mc) this.watcher?.add({ mint: c.mint, created: c.created, lp: c.launchpad, t, mc: m.mc, px: m.px, circ: tok.circ_supply }); // the runners watcher (runwatch.mjs): coins over the market-cap line, for six hours
       if (m.mc != null && m.mc >= S.RUN_LINE_USD) seeds.push([c.mint, m.mc, t]); // already over the line at this look: "first observed above", the crossing time unknown
-      if (!c.farm && !this.engine.inactive.has(S.FARM.family) && isFarm(m)) { c.farm = 1; this.farm(c, r, tok, m, rec); } // FARM-90K: the holder pattern, first look that shows it (independent of what this look's own book decides)
+      for (const F of [S.FARM, S.FARM_LOW]) { const fk = F === S.FARM ? "farm" : "farm_" + F.family; if (!c[fk] && !this.engine.inactive.has(F.family) && isFarm(m, F)) { c[fk] = 1; this.farm(c, r, tok, m, rec, F); } } // FARM-90K: the holder pattern, first look that shows it (independent of what this look's own book decides)
       if (j.mc && j.holders && j.vol && !pre) { K.candidates++; K.top_pre_skipped++; rec.out = `not bought: top holders ${(m.top_jup * 100).toFixed(1)}% by Jupiter's figure (needs ${r.top10[0] * 100}–${r.top10[1] * 100}%; GMGN not asked)`; this.nearMiss(c, r, K, rec); }
       else if (j.mc && j.holders && j.vol) { K.candidates++; const p = this.candidate(c, r, tok, m, rec).catch((e) => { rec.out = "error: " + String(e.message).slice(0, 100); this.note(K, rec, r.family); }).finally(() => { this.inflight.delete(p); this.dirty = true; this.flush(); }); this.inflight.add(p); }
       else if (j.mc) { rec.out = "not bought: " + [j.holders ? null : `holders ${m.holders ?? "?"} (needs over ${r.holders_min})`, j.vol ? null : `volume $${m.vol == null ? "?" : Math.round(m.vol / 1000) + "K"} (needs $${r.vol_min_usd / 1000}K)`, pre ? null : `top holders ${(m.top_jup * 100).toFixed(1)}% by Jupiter's figure (the first look needs ${S.NEW_TOP_PRE[0] * 100}–${S.NEW_TOP_PRE[1] * 100}%)`].filter(Boolean).join(", "); this.nearMiss(c, r, K, rec); } // the near misses are kept: a coin over the market-cap line that failed another rule
@@ -137,7 +137,7 @@ export class NewCoins {
   }
   /** every measurement of a coin over the market-cap line, with what happened to it: the last 25 per book on the card, the last
    *  NEW_LOG_KEEP in memory for the published file, and ALL of them as one line each in the log file beside the database */
-  note(K, rec, family = null) { if (rec.farm != null) this.farmReading(rec); K.recent.push(rec); if (K.recent.length > 25) K.recent.shift(); this.dirty = true; const row = { book: family ?? rec.book ?? null, ...rec }; this.history.push(row); if (this.history.length > S.NEW_LOG_KEEP) this.history.shift(); this.keep(row);
+  note(K, rec, family = null) { if (rec.farm != null || rec.farmx) this.farmReading(rec); K.recent.push(rec); if (K.recent.length > 25) K.recent.shift(); this.dirty = true; const row = { book: family ?? rec.book ?? null, ...rec }; this.history.push(row); if (this.history.length > S.NEW_LOG_KEEP) this.history.shift(); this.keep(row);
     if (this.logFile) try { appendFileSync(this.logFile, JSON.stringify(row) + "\n"); } catch (e) { if (!this.logErr) { this.logErr = true; this.log("[new coins] log not written: " + e.message); } } }
   /** EVERY check goes to the database (table nc_checks) — also coins under the market-cap line and checks the provider did not
    *  answer — so the page's coin lookup can say at once what happened to any coin. Written in one transaction per pass. */
@@ -301,9 +301,9 @@ export class NewCoins {
   // The coin showed the holder pattern at this look (isFarm): it is paper-bought at once on Jupiter's figures alone — no GMGN
   // rule — with a target sale at target_usd ÷ its cap (entry.tp, book.mjs). The look's own GMGN reading (asked by the look's
   // book, or read for the record) is put on the buy when it arrives: recorded, never part of the decision.
-  farm(c, r, tok, m, rec) { const K = (this.stats.farm ||= { started: 0, bought: 0, not_opened: 0 }); K.started++; this.dirty = true;
-    const p = this.farmBuy(c, r, tok, m, rec, K).catch((e) => { K.errors = (K.errors || 0) + 1; K.last_error = String(e.message).slice(0, 100); }).finally(() => { this.inflight.delete(p); this.dirty = true; }); this.inflight.add(p); }
-  async farmBuy(c, r, tok, m, rec, K) { const E = this.engine, F = S.FARM;
+  farm(c, r, tok, m, rec, F = S.FARM) { const K = F === S.FARM ? (this.stats.farm ||= { started: 0, bought: 0, not_opened: 0 }) : ((this.stats.farms ||= {})[F.family] ||= { started: 0, bought: 0, not_opened: 0 }); K.started++; this.dirty = true;
+    const p = this.farmBuy(c, r, tok, m, rec, K, F).catch((e) => { K.errors = (K.errors || 0) + 1; K.last_error = String(e.message).slice(0, 100); }).finally(() => { this.inflight.delete(p); this.dirty = true; }); this.inflight.add(p); }
+  async farmBuy(c, r, tok, m, rec, K, F = S.FARM) { const E = this.engine;
     const no = (why) => { K.not_opened++; (K.why ||= {})[why] = (K.why[why] || 0) + 1; try { this.store?.saveNote?.(c.mint, { ag: "A0", family: F.family, t: this.now(), reason: "not bought: " + why, detail: { look: r.family } }); } catch {} };
     if (!validDec(tok.decimals)) return no("the provider gave no decimals for the coin (it cannot be quoted)");
     const had = E.coins.get(c.mint), origin = tok.launchpad || c.launchpad || "unknown";
@@ -318,10 +318,11 @@ export class NewCoins {
       detail: { rule: { ...F }, look: r.family, age_s: +age.toFixed(1), measured_at: rec.t, target_x: +tp.toFixed(4), jupiter: { mc: m.mc, holders: m.holders, vol_usd: m.vol, vol_basis: m.vol_basis, n_buys: m.n_buys, n_sells: m.n_sells, top_holders: m.top_jup, liq_usd: m.liq, traders: m.traders, curve_pct: m.curve_pct } },
       trigger: { px_usd: m.px, src: "jupiter token data (the holder pattern)", age_s: Math.round(age), supply: tok.circ_supply ?? tok.total_supply ?? null }, tags: { tp: +tp.toFixed(4) }, token: { decimals: tok.decimals } }, out);
     if (!e) { no(out.why || "the buy could not be opened"); if (!E.byMint.get(c.mint)?.size) this.quoter.watch.delete(c.mint); return; }
-    K.bought++; rec.farm = e.id; this.store?.saveEntry(e); if (rec.fees != null || rec.g) this.farmReading(rec);
+    K.bought++; if (F === S.FARM) rec.farm = e.id; else (rec.farmx ||= []).push(e.id); this.store?.saveEntry(e); if (rec.fees != null || rec.g) this.farmReading(rec);
   }
   /** the look's GMGN reading, put on the FARM-90K buy once it has arrived (recorded only) */
-  farmReading(rec) { const e = this.engine.entries.get(rec.farm); if (!e || e.gate || (rec.fees == null && rec.top10 == null && !rec.g)) return; const g = rec.g || {};
+  farmReading(rec) { for (const id of [rec.farm, ...(rec.farmx || [])]) if (id != null) this.farmReadingOf(rec, id); }
+  farmReadingOf(rec, id) { const e = this.engine.entries.get(id); if (!e || e.gate || (rec.fees == null && rec.top10 == null && !rec.g)) return; const g = rec.g || {};
     e.gate = { kind: "read for the record (FARM-90K buys on the provider's holders and volume alone)", req_t: g.asked ?? null, resp_t: g.answered ?? null, ms: rec.gmgn_ms ?? null, reading: { fees_sol: rec.fees ?? null, top10: rec.top10 ?? null, bundlers: g.bundlers ?? null, insiders: g.insiders ?? null, snipers: g.snipers ?? null, phishing: g.phishing ?? null, holders: g.holders ?? null, dev_hold: g.dev_hold ?? null }, verdict: "pass", timely: false, at_buy: "reading", after_buy: true, by: { [S.FARM.family]: { pass: true } } };
     e.touched = true; this.store?.saveEntry(e); }
   // ───────── THE FOLLOW-UP BOOKS (spec CONFIRM, WAIT_UP; owner 27 Nov 2026 12:37 and 14:15 UK) ─────────

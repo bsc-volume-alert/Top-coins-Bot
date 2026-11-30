@@ -213,8 +213,9 @@ export function observe(e, st, t, cov) {
     // THE TARGET SALE (spec FARM; e.tp = a multiple of cost, set on a buy of a book that has one — no other buy has it): the row
     // is sold the moment the WHOLE original position is worth e.tp × its cost. A row whose half-sale is waiting is left to it.
     if (e.tp != null && v.status === "open" && full != null && full >= e.tp * COST) { trigger(v, t, "target", val); if (q) v.trig = { peak: v.peak, level: e.tp * COST * (v.tok / e.fill.tok), seen: val, before }; continue; }
-    const md = v.policy === "mode" ? BOOK_MODE.m : null, stp = md ? modeStop(e, v, md) : v.stop; // the wallet row: its stop follows the mode (modeStop)
-    const byBuy = v.policy === "buy", lvl = (byBuy ? COST : v.peak) * (1 - stp); // the stop's level: X% under the row's high — or, for a buy-price row, X% under what was paid (spec POLICIES)
+    const fl = v.policy === "mode" && (e.families || []).includes(S.FARM_LOW.family); // FARM-21K (spec FARM_LOW): the wallet row keeps ONLY a safety stop under the buy price, every mode, no half at 2×
+    const md = v.policy === "mode" && !fl ? BOOK_MODE.m : null, stp = fl ? S.FARM_LOW.safety_stop : md ? modeStop(e, v, md) : v.stop; // the wallet row: its stop follows the mode (modeStop)
+    const byBuy = v.policy === "buy" || fl, lvl = (byBuy ? COST : v.peak) * (1 - stp); // the stop's level: X% under the row's high — or, for a buy-price row, X% under what was paid (spec POLICIES)
     if (val <= lvl) { trigger(v, t, byBuy ? "buy-stop" : md === "trench" ? "rug guard (trench)" : "trail", val); if (q) v.trig = { peak: v.peak, level: lvl, seen: val, before }; } // v.trig (routed quotes, owner 26 Nov 05:27 UK "we need to be more accurate with pricing"): the stop's level, what the position was worth when the fall was NOTICED, and the look before it — positions are valued every few seconds, so a fall can pass the stop between two looks; this measures by how much. Evidence only. // also replaces a pending half-sale: one order, never two on the same tokens
     else if (v.status === "open" && (v.policy === "scale" || (md && md !== "trench")) && !v.half && full != null && full >= S.SCALE_AT_X * COST) { v.status = "scaling"; v.trigT = t; v.trigValue = full; v.schedT = t + S.SELL_DELAY_MS / 1000; }
   }

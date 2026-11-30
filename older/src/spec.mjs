@@ -195,7 +195,12 @@ export const FOLLOW_BOOKS = [...CONFIRM.map((x) => x[0]), ...WAIT_UP.map((x) => 
 //             multiple is of COST, the coin is then a little over $90K. Until then the ordinary rows apply, so each stop
 //             shows what the coins that never get there cost.
 export const FARM = { family: "FARM-90K", holders: [1800, 2800], vol_max_usd: 40_000, mc: [10_000, 45_000], target_usd: 90_000 };
-export const FARM_BOOKS = [FARM.family];
+// FARM-21K (owner 30 Nov 2026 12:31 UK "go"; analysis exports/FARM_research_3011.txt): the same holder pattern, ONLY at a market cap of $10K–21K,
+// and ONE way out: everything at $85K (the target), no trailing stop, no half at 2× — the wallet row keeps only a safety stop 70% under the
+// buy price (every mode alike). History (FARM-90K buys under $21K, 28): h20 +9.67 SOL, thirds +5.92 / +1.89 / +1.86, without best 3 +3.91;
+// no-stop estimate at $85K ≈ +9.92; none of the 28 coins was bought by a live book. Forward (looks 30 Nov 02:56–12:09): 9 such coins, 2 reached $100K.
+export const FARM_LOW = { family: "FARM-21K", holders: [1800, 2800], vol_max_usd: 40_000, mc: [10_000, 21_000], target_usd: 85_000, safety_stop: 0.70 };
+export const FARM_BOOKS = [FARM.family, FARM_LOW.family];
 // THE LATEST RULE CHANGE (owner 27 Nov 2026 17:17 UK: "can we have something since the rule change… the accurate pricing… an idea
 // of how we're actually doing"). Every card and the top of the page show the result of buys made SINCE this moment beside the
 // older totals. t = the start of the first process that ran with the 16% top-10 floor (14:34:48 UK, 27 Nov 2026). Pricing had

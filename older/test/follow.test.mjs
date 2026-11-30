@@ -131,7 +131,7 @@ test("without the follow-up books in the run nothing is started and nothing chan
 const FARMC = { holders: 2000, vol: 15_000, mc: 30_000 }, trailRows = (e) => e.versions.filter((v) => v.policy === "trail");
 test("FARM-90K exists, is off unless a run lists it, and its rule is the holder pattern inside $10K–$45K", () => {
   assert.deepEqual(S.FARM, { family: "FARM-90K", holders: [1800, 2800], vol_max_usd: 40_000, mc: [10_000, 45_000], target_usd: 90_000 }); assert.ok(S.FAMILIES.includes("FARM-90K")); assert.ok(!S.booksOf("").includes("FARM-90K")); assert.ok(!S.booksOf("older-11").includes("FARM-90K"));
-  assert.deepEqual(S.agesOf("FARM-90K").map((a) => a[0]), ["A0"]); assert.deepEqual(S.editBooks("VOL100K", "+FARM-90K"), ["VOL100K", "FARM-90K"]); assert.deepEqual(S.booksOf("FARM"), ["FARM-90K"]);
+  assert.deepEqual(S.agesOf("FARM-90K").map((a) => a[0]), ["A0"]); assert.deepEqual(S.editBooks("VOL100K", "+FARM-90K"), ["VOL100K", "FARM-90K"]); assert.deepEqual(S.booksOf("FARM"), ["FARM-90K", "FARM-21K"]);
   const m = { holders: 2000, vol: 15_000, mc: 30_000 }; assert.equal(isFarm(m), true); assert.equal(isFarm({ ...m, holders: 1800 }), true); assert.equal(isFarm({ ...m, holders: 2800 }), true);
   for (const bad of [{ holders: 1799 }, { holders: 2801 }, { vol: 40_000 }, { mc: 10_000 }, { mc: 45_000 }, { holders: null }, { vol: null }, { mc: null }]) assert.equal(isFarm({ ...m, ...bad }), false, JSON.stringify(bad));
 });
@@ -185,4 +185,22 @@ test("REMOVED (owner 30 Nov 12:09 UK): with the live run's switch on, the follow
   const P = await import("../src/page.mjs"); const run = { books: [...S.booksOf("FOLLOW"), ...S.NEW_BOOKS], newcoins: true };
   const on = P.booksApi([], { stop: 0.25, run }); assert.ok(on.order.includes("CONFIRM-15"));
   P.PAGE_OPTS.removed = true; try { const off = P.booksApi([], { stop: 0.25, run }); for (const k of S.REMOVED.cards) assert.ok(!off.order.includes(k), k); assert.ok(off.order.includes("NEW-5M") && off.order.includes("5M-FEE107")); } finally { P.PAGE_OPTS.removed = false; }
+});
+
+test("FARM-21K (owner 30 Nov 2026): the holder pattern only at $10K–21K, every row sold at $85K, the wallet row keeps only a 70% stop under the buy price (no trail, no half at 2×), in every mode", async () => {
+  const { BOOK_MODE } = await import("../src/book.mjs");
+  assert.deepEqual(S.FARM_LOW, { family: "FARM-21K", holders: [1800, 2800], vol_max_usd: 40_000, mc: [10_000, 21_000], target_usd: 85_000, safety_stop: 0.7 });
+  assert.equal(isFarm({ holders: 2000, vol: 15_000, mc: 15_000 }, S.FARM_LOW), true); assert.equal(isFarm({ holders: 2000, vol: 15_000, mc: 25_000 }, S.FARM_LOW), false); assert.equal(isFarm({ holders: 2000, vol: 15_000, mc: 21_000 }, S.FARM_LOW), false);
+  for (const mode of ["sleep", "surf", "trench"]) {
+    BOOK_MODE.row = true; const w = world({ books: [...POOL, "FARM-90K", "FARM-21K"] }); w.eng.setMode(mode); const C = { holders: 2000, vol: 15_000, mc: 17_000 };
+    w.add(A, T0, C); w.add(B, T0, { ...C, mc: 30_000 }); w.t = T0 + 20; await w.pass(); w.t = T0 + 301; await w.pass(); await w.price(1.1); BOOK_MODE.row = false;
+    const [e] = w.of("FARM-21K"); assert.ok(e, mode); assert.equal(e.mint, A); assert.equal(w.of("FARM-21K").length, 1, "the $30K coin is not FARM-21K's"); assert.equal(e.status, "filled");
+    assert.ok(Math.abs(e.tp - 85 / 17) < 1e-9, "target $85K from $17K"); assert.equal(w.nc.stats.farms["FARM-21K"].bought, 1);
+    const row = () => e.versions.find((v) => v.policy === "mode"); assert.ok(row(), "the wallet row");
+    w.setMc(A, 50_000); await w.price(11); assert.equal(row().status, "open", mode + ": nearly 3×, no half"); assert.ok(!row().half);
+    w.setMc(A, 20_000); await w.price(11); assert.equal(row().status, "open", mode + ": −60% from the high, no trail");
+    w.setMc(A, 4_000); await w.price(11); assert.equal(row().reason, "buy-stop", mode + ": the 70% safety stop");
+  }
+  BOOK_MODE.row = true; const w = world({ books: [...POOL, "FARM-21K"] }); w.eng.setMode("sleep"); w.add(A, T0, { holders: 2000, vol: 15_000, mc: 17_000 }); w.t = T0 + 20; await w.pass(); w.t = T0 + 301; await w.pass(); await w.price(1.1); BOOK_MODE.row = false;
+  const [e] = w.of("FARM-21K"); w.setMc(A, 90_000); await w.price(11); assert.equal(e.versions.find((v) => v.policy === "mode").reason, "target", "sold at $85K");
 });
