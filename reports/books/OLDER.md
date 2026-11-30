@@ -3513,3 +3513,33 @@ Fine. 3db3f54 started 21:28 (1992001 pushed ~21:45, not yet in the data), RSS 97
 - 1992001 (other chat's HIT50-ALL fixes) started 21:45:54 UK; RSS 664 MB, heap 442 MB; no log errors. engine.screen / engine.hit_all counters no longer appear in the published status after that restart.
 - Entries 3335 (+20, all filled). HIT50-NOW (+HIT50-ALL): geeg 3317 at $55.5K ran 5.76× but 20% trail sold at −0.2% (h20 −0.2%); 3324 −8%; LONGCAT 3334 −7%. HIT100-NOW geeg 3326 max 2.48×, t20 +3%. No research buys published. NEW: geeg NEW-20M 4.98× max but t20 −15%; Call NEW-20M +4%; ENERGY NEW-5M +7% / NEW-10M 0%; VC NEW-5M +3%; PQCWALLET −20/−26/−34%; brainrot −11/−13%; FIONA −20/−20%. NEW-FOUND: FUGGLER 3332 −16%; counters reached 25, passed 15.
 - New at $100K (19): bought only geeg FFGY (NEW-20M). Out: Winston EXLZ & RIKU & Pois & ROCKET 71SC (met-dbc, low holders then low volume), ML-KEM ($1.7M peak; volume $11K at 5 m, holders 107 at 10 m), 复仇者联盟5 / Pnut / CATE (volume under the line at all looks), Patty ($319K; Jupiter top holders at 5 m, then fees at 10/15 m), SpaceX GQCd (Jupiter top holders all looks), CATEPAW 6dFV (volume, then holders 190), WINSTON 8xhL (top 10 74%, then volume), geeg KmxZ (Jupiter top 48%), CAGEPURSE (volume <$1.3K), INFINITE B66J (pump.fun; top holders, then mc $1.9K), HAEQ / C2SD / TP / Turtle / ANCIENTINF (1–29 holders: not tradeable memes).
+
+### 30 Nov 22:30 UK — A and B (chat …ZhL7, owner's go 22:02 "carry on")
+**A — costs beside paper (since the HIT screen, 29 Nov 23:40 UK; 0.2 SOL stake; rule results only, no hand sales; entries.json 21:51)**
+Jupiter /swap/v2/order platform fee: 50 bps per side on tokens < 24 h (docs). HIT books are priced on pool state → fee ADDED here. NEW books are priced with /swap/v2/order quotes → the docs say the fee is inside the quote, so NOT added again (to be confirmed: entries.json will carry `jfee` after the observability deploy). "+1%/+2% more" = unmeasured extra cost per round trip (priority fees, slippage, failed tx) — sensitivity only, not measured.
+    book         exit    n   paper +Jupiter +1% more +2% more  pricing
+    NEW-5M       h20     101   -2.38    -2.38    -2.58    -2.78  Jupiter quote (fee already inside)
+    NEW-5M       t20     101   -2.50    -2.50    -2.70    -2.90  Jupiter quote (fee already inside)
+    NEW-5M       wallet  100   -2.96    -2.96    -3.16    -3.36  Jupiter quote (fee already inside)
+    HIT50-NOW    h20      64   -0.23    -0.36    -0.48    -0.61  pool state (fee added)
+    HIT50-NOW    t20      64   -0.24    -0.36    -0.49    -0.62  pool state (fee added)
+    NEW-10M      h20      64   -1.12    -1.12    -1.25    -1.38  Jupiter quote (fee already inside)
+    NEW-10M      t20      64   -0.85    -0.85    -0.98    -1.10  Jupiter quote (fee already inside)
+    NEW-10M      wallet   64   -1.56    -1.56    -1.68    -1.81  Jupiter quote (fee already inside)
+    HIT50-NOW    wallet   62   -1.19    -1.31    -1.43    -1.55  pool state (fee added)
+    NEW-20M      h20      32   +0.49    +0.49    +0.43    +0.36  Jupiter quote (fee already inside)
+    NEW-20M      t20      32   +0.37    +0.37    +0.31    +0.25  Jupiter quote (fee already inside)
+    NEW-20M      wallet   31   +0.30    +0.30    +0.24    +0.18  Jupiter quote (fee already inside)
+    NEW-15M      h20      28   +0.22    +0.22    +0.17    +0.11  Jupiter quote (fee already inside)
+    NEW-15M      t20      28   +0.09    +0.09    +0.03    -0.02  Jupiter quote (fee already inside)
+    NEW-15M      wallet   28   +0.07    +0.07    +0.01    -0.04  Jupiter quote (fee already inside)
+    NEW5M-FEE    h20      13   -0.31    -0.31    -0.33    -0.36  Jupiter quote (fee already inside)
+    NEW5M-FEE    t20      13   -0.31    -0.31    -0.33    -0.36  Jupiter quote (fee already inside)
+    NEW5M-FEE    wallet   13   -0.31    -0.31    -0.33    -0.36  Jupiter quote (fee already inside)
+    NEW-FOUND    h20       5   -0.12    -0.12    -0.13    -0.14  Jupiter quote (fee already inside)
+    NEW-FOUND    t20       5   -0.12    -0.12    -0.13    -0.14  Jupiter quote (fee already inside)
+    NEW-FOUND    wallet    4   -0.09    -0.09    -0.10    -0.11  Jupiter quote (fee already inside)
+- Read: only NEW-20M (+0.49 h20, 32 buys) and NEW-15M (+0.22 h20, 28 buys) stay positive with 1% extra; both are small samples. HIT50-NOW wallet −1.19 paper → −1.31 with Jupiter. NEW-5M is the biggest loser (−2.38 h20, 101 buys).
+- Publisher bug found: the wallet row's result is published under the key "NaN" (POLICY_KEY has no "mode"); now also published as `wallet` (kept "NaN" for old readers).
+**Observability** — branch observability-3011 (4e13f62, 400 tests pass, key check 0), NOT deployed (push to older-11-review needs the owner's own "go deploy"): counters screen / hit_all / back / manual initialised at start (they were created lazily, so after the 21:45 restart they were absent = nothing had happened, not broken); entries.json gains GMGN `gate.sells`, `research`, `hit_all`, hand-sale totals `man`, `wallet`, `jfee`. Reviewed 1992001: give-back on no-reading research, no late retry for research, REFUSED from the frozen verdict, wallet counts HIT50-ALL rows once — OK.
+**B** — branch live-mock (4eab096): src/live/controller.mjs + 12 fault tests (journal before submit; one inventory + one open order per coin; simultaneous rule/hand sell sends once; partial sales; timeout ≠ failure, no replacement until resolved; unknown → failed keeps fee; expired only when final; restart blocks buys until reconciled; daily loss pauses buys but not exits; liquidate vs pause; research/mode/book/limits refused). Pilot limits 0.02 SOL, 3 positions incl. pending, 0.06 SOL open, 0.1 SOL/day, HIT50-NOW, SLEEP. Not wired to the engine; no key, no signer, no network.
