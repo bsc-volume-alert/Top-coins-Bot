@@ -185,7 +185,7 @@ export class Engine {
       if (needs.length === e.families.length) { g.verdict = timely ? "fail" : "no reading"; if (!timely) G.no_reading++; return g.rule; }
       e.families = e.families.filter((f) => !needs.includes(f)); e.flags.push(g.rule); }
     if (timely) this._judgeAll(e, false); else { g.verdict = "no reading"; G.no_reading++; if (g.reading) this._judgeAll(e, true); } // a reading that is already here but arrived after the buy time is a late label at once
-    const sv = this._hitScreen(e, timely), ra = this._hitAll(e, sv, timely); if (sv) { if (sv.books.length === e.families.length) { if (ra === "research") return null; return sv.why; } e.families = e.families.filter((f) => !sv.books.includes(f)); e.flags.push(sv.why); } // THE HIT SCREEN (spec HITSCREEN)
+    const sv = this._hitScreen(e, timely), ra = this._hitAll(e, sv, timely); if (sv) { if (sv.books.length === e.families.length) { if (ra === "research") { if (g.verdict === "no reading") this._giveBack(e, c, e.research.from); return null; } return sv.why; } /* a research buy keeps the book's give-back as before (ChatGPT review 30 Nov 21:39, point 4) */ e.families = e.families.filter((f) => !sv.books.includes(f)); e.flags.push(sv.why); } // THE HIT SCREEN (spec HITSCREEN)
     if (ra === "beside" && !e.families.includes(S.HIT_ALL.family)) e.families.push(S.HIT_ALL.family);
     return null; }
   /** HIT50-ALL (spec HIT_ALL): every HIT50-NOW signal bought on paper. Freezes the decision evidence on the entry (e.hit_all, written once).
@@ -193,7 +193,7 @@ export class Engine {
    *  "beside": HIT50-NOW buys it for the wallet (or another book still does) — HIT50-ALL is added beside it. null: not a HIT50-NOW signal / book off. */
   _hitAll(e, sv, timely) { const A = S.HIT_ALL; if (!this.mode || this.inactive.has(A.family) || !e.families.includes(A.of) || e.hit_all) return null;
     const r = timely ? e.gate?.reading : null, num = (x) => (x == null || !Number.isFinite(+x) ? null : +x);
-    e.hit_all = { v: 1, t: this.clock(), mode: this.mode, screen: sv && sv.books.includes(A.of) ? "fail" : "pass", why: sv && sv.books.includes(A.of) ? sv.why : null, timely,
+    e.hit_all = { v: 2, t: this.clock(), mode: this.mode, screen: sv && sv.books.includes(A.of) ? (r && r.sells_1h != null && r.top10 != null ? "fail" : "unknown") : "pass", why: sv && sv.books.includes(A.of) ? sv.why : null, timely,
       sells: num(r?.sells_1h), top10: num(r?.top10), holders: num(r?.holders), fresh: num(r?.fresh_wallets), phish: num(r?.phishing), from: [...e.families] };
     const M = (this.stats.hit_all ||= { signals: 0, research: 0, beside: 0 }); M.signals++;
     if (sv && sv.books.length === e.families.length) { e.research = { why: sv.why, from: [...e.families], mode: this.mode }; e.families = [A.family]; e.flags.push(`RESEARCH ONLY — HIT50-ALL on paper, not your wallet (${sv.why})`); M.research++; return "research"; }
@@ -201,7 +201,7 @@ export class Engine {
   /** label mode: a reading (or an error) has just arrived for this entry */
   _labelArrived(e, mint, supply) { const g = e.gate, G = this._G();
     if (g.reading) { if (g.at_buy && g.verdict === "no reading" && e.status !== "cancelled") this._judgeAll(e, true); else if (g.at_buy && !g.late && !g.timely) { g.late = true; G.late++; } return; } // before the buy: judged at the buy
-    if (!g.retried && this.readGateLate && e.status !== "cancelled") { g.retried = true; g.first_error = g.error; G.retries++; // one ordinary, queued request: late is better than missing
+    if (!g.retried && this.readGateLate && e.status !== "cancelled" && !e.research /* a research buy never adds the late retry its cancelled buy would not have made */) { g.retried = true; g.first_error = g.error; G.retries++; // one ordinary, queued request: late is better than missing
       let p; try { p = Promise.resolve(this.readGateLate(mint)); } catch (err) { p = Promise.reject(err); }
       p.then((info) => { g.resp_t = this.clock(); g.ms = Math.max(0, Math.round((g.resp_t - g.req_t) * 1000)); g.reading = parseInfo(info, supply, this._pump(mint)); g.error = undefined; G.answered++; this._labelArrived(e, mint, supply); this.store?.saveEntry(e); },
         (err) => { g.error = String(err?.message || err).slice(0, 160); G.retry_errors++; this.store?.saveEntry(e); }); } }
@@ -211,7 +211,7 @@ export class Engine {
    *  is a FRESH signal, not the old one: the book is held on this coin until its rule has been seen NOT firing once (_decide),
    *  so a rule that stays true from one trade to the next (a volume level, a run of new highs) cannot re-ask on every trade.
    *  A coin that FAILED the gates keeps its mark: that is a decision about the coin, unchanged. */
-  _giveBack(e, c) { const g = c.groups?.[e.ag]; for (const f of e.families) { if (g?.done) delete g.done[f]; (c.gateHold ||= {})[e.ag + "|" + f] = true; }
+  _giveBack(e, c, fams = e.families) { const g = c.groups?.[e.ag]; for (const f of fams) { if (g?.done) delete g.done[f]; (c.gateHold ||= {})[e.ag + "|" + f] = true; }
     e.attempt_returned = true; e.flags.push("no reading from the provider: this does not count as the book's one buy of this coin — it may buy on a fresh signal later"); this._G().attempts_returned++; this.store?.dropDecisions?.(e.id); }
   /** the stream is current again at t. For each open live position whose pool state is trusted now:
    *    1. its DUE CLOCK TRANSITIONS are run first (advance): a maximum-hold or clock-book deadline that passed during the

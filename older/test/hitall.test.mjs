@@ -38,3 +38,13 @@ test("HIT50-ALL research cards: WIDE-EXTRA takes what WIDE adds over the SLEEP s
   const u = await run(mk(Promise.reject(new Error("no answer")))), ju = booksApi(u, { stop: 0.2, run: run2 });
   assert.equal(ju.books["HIT50-UNKNOWN"].length, u.filter((x) => x.status === "filled").length); assert.equal(ju.books["HIT50-WIDE-EXTRA"].length, 0);
 });
+
+test("HIT50-ALL review fixes (ChatGPT 30 Nov 21:39): the wallet counts a passed buy once (HIT50-ALL's copy is never w=1); fixed h20 / t20 on every HIT50-ALL row; a missing reading is 'unknown', gives the book's mark back and adds no late retry", async () => {
+  const L = await run(mk(info(1200, 0.2, 600))), j = booksApi(L, { stop: 0.3, sellable: true }), id = L.find((x) => x.status === "filled").id;
+  assert.equal(j.books["HIT50-NOW"].find((r) => r.id === id).w, 1); assert.equal(j.books["HIT50-ALL"].find((r) => r.id === id).w, 0, "the copy is not the wallet's");
+  const fx = j.books["HIT50-ALL"].find((r) => r.id === id).fx; assert.ok(fx && "h20" in fx && "t20" in fx, "fixed exits whatever the stop chosen");
+  const calls = async (on) => { const e = mk(Promise.reject(new Error("no answer")), on); let n = 0; e.readGateLate = () => { n++; return Promise.reject(new Error("x")); }; const u = await run(e); await new Promise((r) => setTimeout(r, 20)); return { n, u }; };
+  const off = await calls(false), on = await calls(true), r = on.u.find((x) => x.research);
+  assert.equal(on.n, off.n, "the same provider calls with the research book on and off");
+  if (r) { assert.equal(r.hit_all.screen, "unknown"); assert.equal(r.attempt_returned, true, "HIT50-NOW's one buy is given back as before"); }
+});

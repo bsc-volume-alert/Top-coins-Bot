@@ -94,7 +94,7 @@ test("the page: Held now shows the coin with an Axiom link only, and every book 
 });
 
 test("the page: a Total box at the top — every buy once, his hand sale where he sold it all, the rule's sale everywhere else (owner 28 Nov 2026 23:21 UK)", () => {
-  for (const x of ['<div class="card" id="total"', "function TOTAL(j)", " TOTAL(j);", "since your first hand sale", "last 24 hours", "if(t.fill_t==null||seen[t.id])return;seen[t.id]=1;", ">live now</span>", "if(t.w!==0&&t.hx!=null&&!(t.man&&t.man.closed)){LV.n++;"]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
+  for (const x of ['<div class="card" id="total"', "function TOTAL(j)", " TOTAL(j);", "since your first hand sale", "last 24 hours", "if(t.fill_t==null||seen[t.id]||((t.fb||k)==='HIT50-ALL'&&!t.rs))return;/* HIT50-ALL's copy of a wallet buy: counted under its real book */seen[t.id]=1;", ">live now</span>", "if(t.w!==0&&t.hx!=null&&!(t.man&&t.man.closed)){LV.n++;"]) assert.ok(BOOKS_PAGE.includes(x), "the page has: " + x);
   assert.ok(BOOKS_PAGE.indexOf('id="total"') < BOOKS_PAGE.indexOf('id="held"'), "above Held now");
 });
 
