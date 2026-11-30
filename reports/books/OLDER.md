@@ -3181,3 +3181,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Instagram 6QLbK2: NEW-5M 02:37 $16K +35% (3.94×) — ratio 0.58, NEW5M-FEE skipped it; BACK50 at $50K 02:53 (with HIT50-NOW) −11%. BACK tally 9 closed: +11, +45, −9, +31, +27, −21, −15, −10, −11.
 - TikTok NEW-15M +87%, NEW-20M −3%. HEPE HypWz8 HIT50-NOW −9% (phishing 30% — the SURF screen passes it as top10 30% <35%). Scatter NEW-5M −1% (0.58), NEW-10M −10%. Screen skipped GTAVI 3EyonJ (4,607 sells).
 - FEE LINE LIVE SO FAR (NEW-5M since 00:52, 9 coins): kept ≥1.07 — Orange −21, BOOK2 −20, lolcoin −26, HEPE −25, TikTok −10 (avg −20%); skipped — Kidmas −50, "30" +99, Instagram +35, Scatter −1 (avg +21%). Opposite of the history so far; 9 coins is noise-level but flag it at the 100-coin review.
+
+### 30 Nov 03:44 UK — check (data 03:33)
+- Fine: 655d56a up 160 min, RSS 900 MB. SURF. GMGN limited 6 (was 2), Jupiter errors 221. No paused-book buy.
+- NEW5M-FEE: saddog 1.07 −19%; Calloor 1.11 +26% (first win). Tally (7): −27, −19, −26, −17, −12, −19, +26.
+- FEE LINE TALLY (NEW-5M since 00:52, 12 coins): kept ≥1.07 — Orange −21, BOOK2 −20, lolcoin −26, HEPE −25, TikTok −10, saddog −20, Calloor +21 (avg −14%); skipped — Kidmas −50, "30" +99, Instagram +35, Scatter −1, Facebook −12 (avg +14%).
+- Screen skipped TWY 82H8ET at $86K (top10 11.3% — the 14% floor). NEW-10M Facebook −29%, Calloor −19%.
