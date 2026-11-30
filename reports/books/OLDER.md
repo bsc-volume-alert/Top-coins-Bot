@@ -3194,3 +3194,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - NEW5M-FEE: motion 1.23 −3% (NEW-5M −10%), Calloor CPcLVe 1.34 −26%. Tally (9): −27, −19, −26, −17, −12, −19, +26, −3, −26.
 - FEE LINE TALLY (NEW-5M since 00:52, 15 coins): kept (9) avg −15%; skipped (6: Kidmas −50, "30" +99, Instagram +35, Scatter −1, Facebook −12, NET −10) avg +10%.
 - SLEEP screen skipped HIT50-NOW Claude AI (top10 76%), puzzquad (top10 44%), GTAVI 3qksaV (4,646 sells), JENSEN (3,007 sells).
+
+### 30 Nov 04:48 UK — check (data 04:44)
+- Fine: 655d56a up 230 min, RSS 903 MB (flat). SLEEP (since 01:08). GMGN limited 6 (unchanged). No paused-book buy; no HIT100-NOW in SLEEP.
+- Calloor CPcLVe NEW-10M $14K −36% — the coin then ran to 5.35× of that buy (its NEW-5M / NEW5M-FEE −28/−26%): the 20% stop sold before the run.
+- q-chain 5VwKnR NEW-5M +8% (ratio 0.97 → skipped by the fee line), NEW-10M open.
+- SLEEP screen skipped COMM (3,341 sells, top10 35%), Batman (top10 82%).
+- FEE LINE TALLY (16): kept (9) avg −15%; skipped (7, + q-chain +8) avg +11%. NEW5M-FEE (9) unchanged.
