@@ -3114,3 +3114,11 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - SURF h30: ChatGPT right that +0.72 vs +0.62 is noise (second half −0.03). Neutral, not better.
 - BACK without best 3 ≈ −0.095 SOL (confirmed).
 - Proposed (owner's word): NEW-5M fee cards 1.0 and 1.07 (views; NEW-5M keeps buying = control) with the reading timing recorded; shadow tracking of HIT coins the screen rejects; SURF back to h20 or keep (his choice).
+
+### 30 Nov 00:33 UK — check (data 00:29)
+- Fine: 3b21082 up 35 min, RSS 978 MB (down from 1,125 at 5 min). SLEEP. GMGN limited 1, Jupiter errors 79 (none limited). No paused-book buy.
+- HIT SCREEN live: skipped oalgo (top10 80.2%) and USAID GSiRur (top10 11.8% — the 14% floor; same name as a past rug). HIT50-NOW RSA-2048 (top10 24%) −13%.
+- BACK50 #2955 小白 D5mRKn: NEW-5M bought 00:09 ($41.6K), sold −5%; at $50.8K 00:13 bought back (with HIT50-NOW) → −15%. BACK tally 7 closed: +11, +45, −9, +31, +27, −21, −15.
+- NEW: PORN NEW-15M +32% (2.20×), NEW-10M 0%, NEW-20M −24%; 小白 −5/−21/−20%; BAMBI −33/−20%; 4SOL −33%.
+- Fee line ≥1.07 on NEW-5M so far (live): kept UI +80, SATOSHI −23, PORN −26, BAMBI −33 (1.12); skipped MM −27, Inverse −27, claus −24, nothing −46, 小白 −5 (0.79), 4SOL −33 (0.95).
+- Owner 00:29: asked for the ChatGPT prompt on the NEW research (given). Proposed fee cards 1.0 / 1.07 awaiting his go.
