@@ -3154,3 +3154,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Hand sales: the 150 are overlapping per-book sales; only 18 wallet coins are distinct positions; studying only his sales is selection-biased — must use every wallet position (sold by hand, held, never watched).
 - Proposes one exit to test: 20% trail until the half-at-2× sale fills, then 30% on the rest (not computable from the stored figures — needs price paths → a new exit row).
 - Proposals for the owner's go: (1) new exit row "half at 2×, 20% before / 30% after" on new buys, beside h20; (2) CONFIRM-15 unpaused as a research comparison only (never the wallet's first buy); (3) wallet exit study on all wallet positions.
+
+### 30 Nov 01:36 UK — check (data 01:32)
+- Fine: 655d56a up 35 min, RSS 850 MB (down from 1,022). SURF. GMGN limited 0. No paused-book buy.
+- NEW5M-FEE first buys: Orange GW3iUK ratio 1.08 → −27% (its NEW-5M −21%); BOOK2 EoJKoD 1.10 → −19% (NEW-5M −20%). Fill timing works (bought within the same minute as NEW-5M).
+- NEW-5M under 1.07: Kidmas 0.96 −50% (skipped by the fee book). NEW-15M oai −2%, NEW-20M oai −26%, NEW-10M Orange −24%.
+- HIT screen skipped GTAVI (top10 38%, phishing 10%, 4,531 sells) and CNN (top10 81%).
+- Owner 01:21 asked for tomorrow's list (given): finish the bot (overnight review, decide new exit row / CONFIRM-15 test / wallet exit study / SURF exit, push 2FA, tidy page), run 4–5 days to 200 NEW5M-FEE coins, then live at 0.1 SOL only with a dedicated bot wallet (key in server .env typed by him, never on the site), limits, kill switch, dry run first.
