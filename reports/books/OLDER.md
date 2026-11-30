@@ -3356,3 +3356,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Rule search: 31 of the top 100 first-half rules stayed positive, but shuffled data gives 0–53 — indistinguishable from chance.
 - Conclusion: no proven FAST rule; sample too small. Only lead: low fees per $10K volume (same lead as GBGER note 29 Nov).
 - 13:2x UK (owner "add them to the trench"): FAST-3M and FAST-5M un-paused, buy only in TRENCH (spec TRENCH_ONLY = FARM-21K, FAST-3M, FAST-5M); FAST-1M stays paused and is off the page (REMOVED). FLOW/SPEED/ACTIVE/QUIET cards kept (they read FAST-3M/5M buys).
+
+## Check 30 Nov 2026, 13:22 UK
+- Fine. 7d0ac1f up 15 min, 758 MB; then 6733285 started 13:22:09 (FAST-3M/5M TRENCH only; FAST-1M off the page). Mode SLEEP. Buying: NEW-5M/10M/15M/20M, HIT50-NOW, BACK50, BACK100. Jupiter limited 0, GMGN 0. No paused-book buy.
+- New buys: LIE NEW-5M −3%; 悟 GSEX2R NEW-5M +10%, NEW-10M −10%; sel NEW-5M −26%; RED AGWk4i HIT50-NOW −8% (NEW-5M, NEW-10M open). No new $100K coin (runners 150).
+- Live map given to owner: 13 real books on the page (7 buy in SLEEP; +HIT100-NOW in SURF; +HIT100-NOW, FARM-21K, FAST-3M, FAST-5M in TRENCH; FEE-COINS record only), 20 views that buy nothing.
