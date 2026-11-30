@@ -3122,3 +3122,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - NEW: PORN NEW-15M +32% (2.20×), NEW-10M 0%, NEW-20M −24%; 小白 −5/−21/−20%; BAMBI −33/−20%; 4SOL −33%.
 - Fee line ≥1.07 on NEW-5M so far (live): kept UI +80, SATOSHI −23, PORN −26, BAMBI −33 (1.12); skipped MM −27, Inverse −27, claus −24, nothing −46, 小白 −5 (0.79), 4SOL −33 (0.95).
 - Owner 00:29: asked for the ChatGPT prompt on the NEW research (given). Proposed fee cards 1.0 / 1.07 awaiting his go.
+
+### 30 Nov 00:45 UK — ChatGPT on the NEW research, checked on ONE frozen cohort (ids ≤2940, last buy 29 Nov 23:29; exports/NEW_cohort_2940.txt + NEW_cohort_ids_2940.json; tools/newcohort.py)
+- ChatGPT right: two tables came from a later snapshot (to id 2960) — kept 126 / rejected 182 / 308 coins / NEW-5M 252. On the frozen cohort: 303 coins, ≥1.07 124 (+4.30), <1.07 179 (−10.61); first NEW buy per coin by book NEW-5M 248 / 10M 47 / 15M 5 / 20M 3. Outcome split (frozen): kept runners 17 avg +75.4%, 1.5–3× 44 +16.3%, never 1.5× 63 −18.1%; rejected 24 −7.9%, 54 +1.6%, 101 −20.0%.
+- Band 1.0 to <1.07 loses in both periods: 50 coins −3.24 (after), 30 −1.85 (before) → 1.07 primary, 1.0 secondary (ChatGPT agrees now).
+- Runner share differs by period (ChatGPT right): before 23.3% vs 7.1%; after 13.7% vs 13.4%. The "dip first" story is unproven.
+- Live-night overlap (ChatGPT right): MM 2938, Inverse 2939, UI 2940 are inside the cohort. Truly new NEW-5M buys (ids >2940): kept SATOSHI −23, PORN −26, BAMBI −33; skipped claus −24, nothing −46, 小白 −5, 4SOL −33.
+- ChatGPT asks for a separately priced paper arm (bought only after the reading arrives, actual arrival times recorded), not only a card. Proposal for owner's go: (1) cards NEW5M-FEE107 (primary) + NEW5M-FEE100 over NEW-5M's buys; (2) paper book NEW5M-FEE that waits for the Jupiter reading, prices a fresh routed quote and buys only at ≥1.07 (never the wallet's first buy: NEW-5M buys first); (3) h20 frozen. Checkpoints 100 / 200 coins (~4.4 days at 108 per 57 h), no automatic switch.
