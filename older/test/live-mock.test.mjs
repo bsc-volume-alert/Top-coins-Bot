@@ -73,11 +73,43 @@ test("daily loss limit pauses new buys (persisted) but sales still work", async 
   assert.equal((await lc.sell({ mint: A })).ok, true, "exits are not stopped");
 });
 
-test("liquidate all sells every position; pausing buys is separate", async () => {
+test("sell everything sells every position and pauses buys; pausing alone sells nothing", async () => {
   const { lc } = mk(); await ready(lc); await buyA(lc, A); await buyA(lc, B); const out = await lc.liquidateAll();
-  assert.equal(out.filter(([, r]) => r.ok).length, 2); assert.equal(lc.positions().length, 0); assert.equal(lc.paused, false);
+  assert.equal(out.filter(([, r]) => r.ok).length, 2); assert.equal(lc.positions().length, 0); assert.equal(lc.paused, true, "sell everything also pauses new buys until he resumes them"); assert.equal(lc._meta("flat"), null, "flat: the instruction has cleared");
 });
 
 test("no key, no signer: the module never reads the environment", async () => {
   const src = (await import("node:fs")).readFileSync(new URL("../src/live/controller.mjs", import.meta.url), "utf8"); const banned = ["process" + "." + "e" + "nv", "sec" + "retKey", "Key" + "pair", "private" + "Key"]; for (const w of banned) assert.ok(!src.includes(w), w); /* words split so the repo key check stays at 0 */
+});
+
+// ChatGPT's review (30 Nov 2026, of 407f08b): each reproduced defect, now a test
+test("a confirmation is applied once, even when two resolve() calls race", async () => {
+  const { lc, ex } = mk(); await ready(lc); ex.next("unknown"); const r = await buyA(lc); ex.settle(r.id, "ok");
+  await Promise.all([lc.resolve(r.id), lc.resolve(r.id), lc.resolve(r.id)]); const inv = lc.inventory(A);
+  assert.equal(inv.tok, 20000); assert.ok(Math.abs(inv.prin - 0.02) < 1e-12, "principal counted once");
+});
+test("fees of failed transactions count in the day's loss", async () => {
+  const { lc, ex } = mk({ limits: { daily_loss_sol: 0.00002 } }); await ready(lc);
+  for (const m of [A, B, C]) { ex.next("fail"); await buyA(lc, m); } assert.ok(lc.dayLoss() >= 0.00002 - 1e-12, "two failed fees counted"); assert.match((await buyA(lc, D)).why, /daily loss|paused/, "the limit is reached by fees alone"); assert.equal(lc._meta("paused").why, "daily loss limit");
+});
+test("a buy from yesterday sold today counts its cost, not its proceeds, as today's result", async () => {
+  const { lc, at } = mk(); await ready(lc); await buyA(lc); at(T + 86400); lc.ex.next("ok", { px: 0.05 }); await lc.sell({ mint: A });
+  assert.ok(lc.dayLoss() > 0.018, "about 0.019 SOL lost today, not a profit");
+});
+test("sell everything finishes: a pending part-sale, then the rest, then a late buy — until flat", async () => {
+  const { lc, ex } = mk(); await ready(lc); await buyA(lc, A); ex.next("unknown"); const half = await lc.sell({ mint: A, frac: 0.5 }); ex.next("unknown"); const late = await buyA(lc, B);
+  await lc.liquidateAll(); assert.ok(lc._meta("flat")); ex.settle(half.id, "ok"); ex.settle(late.id, "ok");
+  await lc.step(); await lc.step(); assert.equal(lc.positions().length, 0, "nothing left"); assert.equal(lc._meta("flat"), null);
+});
+test("one real buy per signal: replaying an old paper signal buys nothing", async () => {
+  const { lc } = mk(); await ready(lc); assert.equal((await buyA(lc, A, { signal: "paper 7" })).ok, true); await lc.sell({ mint: A });
+  assert.match((await buyA(lc, A, { signal: "paper 7" })).why, /already used/);
+});
+test("the wallet reserve: no buy that would leave less than 0.03 SOL; no buy before the balance is read", async () => {
+  const { lc } = mk(); await ready(lc); assert.match((await buyA(lc, A, { walletSol: 0.045 })).why, /reserve/); assert.match((await buyA(lc, A, { walletSol: null })).why, /not read yet/);
+  assert.equal((await buyA(lc, A, { walletSol: 0.3 })).ok, true);
+});
+test("token amounts are whole raw units: a 25% sale of an odd quantity sells a whole number", async () => {
+  const { lc, ex } = mk(); ex.tokPerSol = 1e6 + 1.5; await ready(lc); await buyA(lc); const tok = lc.inventory(A).tok; assert.ok(Number.isInteger(tok));
+  await lc.sell({ mint: A, frac: 0.25 }); assert.ok(Number.isInteger(lc.inventory(A).tok)); assert.equal(ex.sent.at(-1).tok_in, Math.floor(tok * 0.25));
 });

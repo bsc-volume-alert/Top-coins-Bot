@@ -12,7 +12,7 @@ const TOKEN_PROGRAMS = [SPL_TOKEN, TOKEN_2022];
 export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = {}, clock, rpc = null, address = null } = {}) {
   const lc = new LiveController({ path: dir + "/live.db", executor: makeExecutor(), limits, clock, log });
   const link = new Map(); // mint → paper entry id (the paper wallet buy this real position follows)
-  for (const o of lc.db.prepare("SELECT mint, why FROM orders WHERE side='buy' AND state='confirmed'").all()) { const m = /paper (\d+)/.exec(o.why || ""); if (m) link.set(o.mint, Number(m[1])); } // after a restart: which paper buy each position follows
+  for (const o of lc.db.prepare("SELECT mint, signal FROM orders WHERE side='buy' AND state='confirmed' ORDER BY id").all()) { const m = /paper (\d+)/.exec(o.signal || ""); if (m) link.set(o.mint, Number(m[1])); } // after a restart: which paper buy each position follows
   const acted = new Map(Object.entries(lc._meta("acted") || {})); // mint → "half" | "all": what the paper wallet row has already been followed for (kept in the journal: a restart never sells the half twice)
   const mark = (mint, tag) => { acted.set(mint, tag); lc._meta("acted", Object.fromEntries(acted)); };
   const stats = { signals: 0, bought: 0, refused: {}, sold: 0, errors: 0, last: null };
@@ -20,14 +20,14 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
   let ready = lc.reconcile().then((r) => { log(`[live] ON — wallet journal reconciled: ${r.ready ? "ready" : "WAITING on " + r.unresolved.join(", ")}`); return r; });
   async function onFill(e) { if (e.research || !e.fill || !e.families?.length) return; await ready; stats.signals++;
     const book = e.families.find((f) => lc.L.books.includes(f)); if (!book) return;
-    const r = await lc.buy({ mint: e.mint, book, mode: engine.mode, research: !!e.research, valueOf });
-    if (r.ok) { lc.db.prepare("UPDATE orders SET why=? WHERE id=?").run(`paper ${e.id}`, r.id); link.set(e.mint, e.id); stats.bought++; log(`[live] BUY ${e.mint.slice(0, 6)} ${book} (paper ${e.id}) confirmed`); }
+    const r = await lc.buy({ mint: e.mint, book, mode: engine.mode, research: !!e.research, valueOf, signal: `paper ${e.id}`, ...(rpc && address ? { walletSol: bal.sol } : {}) }); /* signal: one real buy per paper buy, ever; walletSol: the reserve check (only when the balance is read) */
+    if (r.ok) { link.set(e.mint, e.id); stats.bought++; log(`[live] BUY ${e.mint.slice(0, 6)} ${book} (paper ${e.id}) confirmed`); }
     else { stats.refused[r.why] = (stats.refused[r.why] || 0) + 1; if (r.state) log(`[live] buy ${e.mint.slice(0, 6)} ${r.state}: ${r.why}`); }
     stats.last = { t: Date.now() / 1000, mint: e.mint, ok: r.ok, why: r.why ?? null }; }
   async function onHand(id, frac) { const e = engine.entries.get(id); if (!e || link.get(e.mint) !== id) return null; const r = await lc.sell({ mint: e.mint, frac, by: "hand" }); log(`[live] HAND SALE ${Math.round(frac * 100)}% ${e.mint.slice(0, 6)}: ${r.ok ? "confirmed" : r.state + " " + (r.why || "")}`); if (r.ok) stats.sold++; return r; }
   let busy = false;
   async function tick() { if (busy) return; busy = true; try { await ready;
-      for (const o of lc.unresolved()) await lc.resolve(o.id);
+      await lc.step(); // open orders resolved; a sell-everything instruction carried on until flat
       for (const p of lc.positions()) { const e = engine.entries.get(link.get(p.mint)); if (!e) continue; const v = e.versions?.find((x) => x.policy === "mode"), done = acted.get(p.mint);
         let frac = 0, tag = null; if (!v || (!live(v) && v.status === "closed")) { frac = 1; tag = "all"; } else if (v.half && done !== "half" && done !== "all") { frac = 0.5; tag = "half"; }
         if (e.manual?.closed && done !== "all") { frac = 1; tag = "all"; } // he sold the paper buy by hand in full
@@ -38,8 +38,13 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
   const bal = { sol: null, token_accounts: null, t: null, err: null }; const rpcUrl = rpc || null;
   const call = async (method, params) => { const r = await fetch(rpcUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(10000) }); const j = await r.json(); if (j.error) throw new Error(j.error.message); return j.result; };
   async function balance() { if (!rpcUrl || !address) return; try { const b = await call("getBalance", [address]); let n = 0;
-      for (const prog of TOKEN_PROGRAMS) { const t = await call("getTokenAccountsByOwner", [address, { programId: prog }, { encoding: "jsonParsed" }]); n += (t?.value || []).filter((a) => Number(a.account?.data?.parsed?.info?.tokenAmount?.amount || 0) > 0).length; }
-      bal.sol = b?.value != null ? b.value / 1e9 : null; bal.token_accounts = n; bal.t = Date.now() / 1000; bal.err = null; } catch (x) { bal.err = String(x.message || x).slice(0, 100); } }
+      const held = {}; for (const prog of TOKEN_PROGRAMS) { const t = await call("getTokenAccountsByOwner", [address, { programId: prog }, { encoding: "jsonParsed" }]); for (const a of t?.value || []) { const i = a.account?.data?.parsed?.info, amt = Number(i?.tokenAmount?.amount || 0); if (amt > 0 && i?.mint) { held[i.mint] = (held[i.mint] || 0) + amt; n++; } } }
+      bal.sol = b?.value != null ? b.value / 1e9 : null; bal.token_accounts = n; bal.t = Date.now() / 1000; bal.err = null;
+      // THE WALLET AGAINST THE JOURNAL (ChatGPT review 30 Nov): every coin the journal holds (with no order open) must be in the wallet in that
+      // amount, and the wallet must hold no coin the journal does not know. A difference pauses new buys and is shown; sales go on.
+      const diff = []; for (const p of lc.positions()) if (!lc.open(p.mint) && (held[p.mint] || 0) !== p.tok) diff.push(`${p.mint.slice(0, 6)}: wallet ${held[p.mint] || 0}, journal ${p.tok}`);
+      for (const m of Object.keys(held)) if (!lc.inventory(m)?.tok && !lc.open(m)) diff.push(`${m.slice(0, 6)}: in the wallet (${held[m]}), not in the journal`);
+      bal.mismatch = diff.length ? diff : null; if (diff.length && !lc.paused) { lc.pauseBuys(true, "wallet differs from the journal"); log(`[live] WALLET DIFFERS FROM THE JOURNAL — new buys paused: ${diff.join("; ")}`); } } catch (x) { bal.err = String(x.message || x).slice(0, 100); } }
   if (rpcUrl && address) { balance(); const bt = setInterval(balance, 120000); bt.unref?.(); }
   const timer = setInterval(tick, 1000); timer.unref?.();
   const view = () => ({ on: true, ready: lc.ready, paused: lc._meta("paused"), limits: lc.L, positions: lc.positions().map((p) => ({ ...p, paper: link.get(p.mint) ?? null, value: valueOf(p.mint) })),

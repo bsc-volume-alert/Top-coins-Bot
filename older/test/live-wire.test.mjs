@@ -27,5 +27,5 @@ test("his hand sale of that paper buy sells the same share for real; a hand sale
 });
 test("pause stops new buys; sell everything empties the wallet", async () => {
   const { engine, L } = mk(); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); L.pause(true); await L.onFill(paper(2, { mint: "B" }));
-  assert.equal(L.lc.positions().length, 1); assert.equal((await L.liquidate()).ok, true); assert.equal(L.lc.positions().length, 0); assert.equal(L.view().paused?.why, "page");
+  assert.equal(L.lc.positions().length, 1); assert.equal((await L.liquidate()).ok, true); assert.equal(L.lc.positions().length, 0); assert.equal(L.view().paused?.why, "sell everything");
 });

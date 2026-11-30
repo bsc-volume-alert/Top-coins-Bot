@@ -74,3 +74,11 @@ test("restart: an order journalled but never signed is closed as never sent; buy
   let lc = new LiveController({ path, executor: new JupiterExecutor({ wallet: w, fetchImpl: f }), clock: () => 1.8e9 }); lc.db.prepare("INSERT INTO orders (mint, side, by, book, sol_in, state, t) VALUES (?,?,?,?,?, 'planned', ?)").run(MINT, "buy", "rule", "HIT50-NOW", 0.02, 1.8e9); lc.close();
   lc = new LiveController({ path, executor: new JupiterExecutor({ wallet: w, fetchImpl: f }), clock: () => 1.8e9 + 5 }); assert.equal((await lc.reconcile()).ready, true); assert.match(lc.orders(MINT)[0].why, /never sent/);
 });
+test("a whole-process restart after a send that timed out: a NEW executor resolves it from the journal's signed transaction alone", async () => {
+  const w = loadWallet(wfile()), path = join(mkdtempSync(join(tmpdir(), "lr2-")), "l.db");
+  const a = fakeJup(w, { exec: [new Error("timeout")] }); let lc = new LiveController({ path, executor: new JupiterExecutor({ wallet: w, fetchImpl: a.f }), clock: () => 1.8e9 }); await lc.reconcile();
+  const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" }); assert.equal(b.state, "unknown"); lc.close();
+  const z = fakeJup(w, { exec: [{ status: "Success", signature: "S9", inputAmountResult: "20000000", outputAmountResult: "777" }] }); // a fresh process: nothing in memory
+  lc = new LiveController({ path, executor: new JupiterExecutor({ wallet: w, fetchImpl: z.f }), clock: () => 1.8e9 + 60 }); const rc = await lc.reconcile();
+  assert.equal(rc.ready, true); assert.equal(lc.inventory(MINT).tok, 777); assert.equal(z.calls.filter(([u]) => /\/order/.test(u)).length, 0, "no new order: only the same signed transaction asked about");
+});
