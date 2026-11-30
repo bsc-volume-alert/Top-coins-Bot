@@ -3381,3 +3381,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine. 6733285 up 100 min, 989 MB (+146 in 30 min). Mode SLEEP. Jupiter limited 0, GMGN 0. No paused/FAST/FARM-21K buy.
 - New: PEELY DvnHdX NEW-20M +19%; 1492 NEW-10M −22%; LUNG NEW-5M −29%, NEW-10M −20%; QUANT NEW-5M −35%. Screen skipped PEELY 83SMZA (HIT50-NOW). No new $100K coin.
 - 14:47–14:49 owner asked why INFINITE (NEW-10M +391%) was not in his held box: wallet = HIT50-NOW's first buy at 14:05, sold by the 20% stop at −7.4% before the run. Offered: test "wallet re-entry when a NEW book buys a coin the wallet already sold" on history (waiting for "test it").
+
+## Check 30 Nov 2026, 15:41 UK
+- Fine. 6733285 up 140 min, 864 MB (down from 989). Mode SLEEP. Jupiter limited 0, GMGN limited 1, feed reconnects 2. No paused/FAST/FARM-21K buy.
+- New: SLOP NEW-5M −32%, NEW-10M −19%, NEW-15M −26%; INFINITE AAQ7WY NEW-5M −12%, NEW-10M +17%, NEW-20M −20% (HIT50-NOW screened out, BACK100 cancelled — wallet held). Screen skipped NYHROX FsENdx, INFINITE AAQ7WY, GROKTIMUS BoRT3X (HIT50-NOW). Runners 150 (bought 3).
+- 15:40 owner asked about DKo57oeA…pump: job dko2 (coin_notes) — no note, no buy, 0 pool bars: the bot never saw the coin (not on Jupiter's newest list while polled, no pump.fun pool trades). Asked him for its age / market cap to tell which.
