@@ -3394,3 +3394,7 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Would the rules have bought it if seen: NEW-5M at 5 min — mc $81.7K ✓, top 10 18.9% (16–30%) ✓, fees 63 SOL ✓, holders/volume very likely ✓ → most likely a NEW-5M buy at ~$82K (peak 2.3× from there). HIT50-NOW: never (over $50K from the first second — "first seen over" 9 times since 13:22). HIT100-NOW: possible only if the pool had been followed (crossed $100K at 2 min).
 - Not yet proven: WHY both watchers missed it. Leading lead: the 3-second create-and-migrate launch. Proposed (waiting for his word): a missed-coin checker comparing Jupiter's top new coins with what the bot saw, logging every miss with its launch pattern; then fix the cause.
 - 16:15 UK: canonical-pool check — SLOP graduated to GqC6zJ… which is NOT its canonical PumpSwap pool (6x8g4H…), so the pool feed's canonical rule would reject it even if the event arrived. ChatGPT prompt: exports/CHATGPT_missed_SLOP_prompt_3011.md; probe: exports/MISSED_SLOP_probe_3011.txt.
+
+## Check 30 Nov 2026, 16:15 UK
+- Fine. 6733285 up 165 min, 843 MB. Mode SLEEP. Jupiter limited 0, GMGN limited 2, feed reconnects 2 (unchanged). No paused/FAST/FARM-21K buy.
+- New: Biscuit HmdAVD NEW-5M −13%, NEW-10M −25%, NEW-20M −19%; Cap NEW-5M −27%; bort NEW-5M +46%, NEW-10M −44%; BUCKET HIT50-NOW −12%, NEW-10M −27%, NEW-15M +19%; NAT NEW-5M open. Screen skipped (HIT50-NOW): TRENCHCALF HNSbmS, GROKTIMUS 4kV7qR, CASHBULL DpbR6Z, Biscuit CDR9H8. No new $100K coin (150).
