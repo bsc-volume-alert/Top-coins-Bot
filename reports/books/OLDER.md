@@ -3435,3 +3435,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Disc: feed 1,092 (old 1,078, known 9, new 3); top-list checks 103, 398 young seen, 376 known, 3 new; too_old 21. The late misses at 18:03 (DELIA, NAT, AI, Build) are the one-off restart effect (c29c932 did not save the seen list; f7c24ea does from now on).
 - Other buys: SOLMAS DswWXa HIT50-NOW −14%; Alon AisoMA HIT50-NOW + NEW-5M open. No new $100K coin.
 - 18:06 combined HIT review prompt for ChatGPT: exports/CHATGPT_hit_all_prompt_3011.md. Page: artifact "HIT Books Rules" (rules, criteria matrix, P&L per book).
+
+## Check 30 Nov 2026, 19:04 UK
+- Fine. f7c24ea up 60 min, 869 MB. Mode SLEEP. Jupiter limited 0 (32,327 credits/h), GMGN limited 0, feed reconnects 0. No paused/FAST/FARM-21K buy; no new NEW-FOUND buy (disc: feed 1,210 / old 1,189 / known 12 / new 3; top-list checks 155, 603 young seen, 580 known, 3 new; too_old 25).
+- HIT50-NOW: PUMPDOG FDcA9q +93%, DOG G4nA4t +6%, Q ARLZKF +2%, pump.alon XCTtqA −2%, Vu 7rG45d −20%. Screen skipped 6: GROKTIMUS 6sPeRd (top 10 39.6%, 2,581 sells), JDood EJqVcb (top 10 11.0%), RSI 9vCWZr (48.3%, 3,728), FOMO FzqKds (49.5%, 3,863), SSI HPRi7p (10.6%), FUTURE Hkvapw (11.8%).
+- NEW: Alon AisoMA NEW-10M +48% (NEW-15M −15%, NEW-20M −37%); Alon 3FvPSy −22/−23/−44%; DOG DntFgN NEW-5M +10%, NEW-10M −15%; DOG G4nA4t NEW-5M −21%; SXSI 4PrVij −37/−14%; SXSI G4Pyyd −20%; BC −51%; BOB −21%. No new $100K coin.
