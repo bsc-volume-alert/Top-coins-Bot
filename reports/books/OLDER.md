@@ -3579,3 +3579,13 @@ Not pump.fun: Raydium LaunchLab / stonkfun launch 29 Nov 19:15 UTC; peaked $27.5
 
 ### Check 30 Nov 23:25 UK (data 23:18)
 Fine. f0283b8 (other session's live wiring; LIVE off — state live.on false, no real trades in the log), up 35 min, RSS 796 MB (down from 819). TRENCH. Entries 3390 (+22, all filled): XORA NEW-5M +62%, HIT50-NOW −13%, NEW-10M −20%, NEW-15M −29%, NEW-20M open; MOG V2Fzvg HIT50-NOW +24%; PQC 7H7Jvv HIT50-NOW −4%, NEW-5M +4%, NEW-10M −22%, NEW-15M +24%, NEW-20M −21%; Trump HIT50-NOW +7%; NIGLON HIT50-NOW +5%; Larpinu 65VrKx NEW-10M −42%; PQC 6tLsXn NEW-5M −39%; PQC BmJGkD NEW-5M −26%, NEW-10M −46%; Snowball DwwjTc FARM-21K open. HIT50-ALL research buys (screen refusals, paper): GI HW2gsg top 10 11.1%, snipers 39.7% → peak 1.05×, h20 −16%; GTA 7 VII AztvZY top 10 82.9%, bundlers 80% → open, peak 1.43×; RSI AzcRzc top 10 37.4%, bundlers 54% → peak 1.12×, h20 −22%; Larpinu 27LTFy top 10 52.3%, insiders 57% → open, peak 1.16×. Runners 150, none new. Jupiter 31.6K credits/h, 0 limited.
+
+### 30 Nov 23:40 UK — ChatGPT's review of live-mock 407f08b checked and fixed (chat …ZhL7)
+Fixed on deploy-ready 5e39a1c (431 tests pass on Node 22.23, key check 0; NOT deployed, LIVE still off):
+1. Confirmation applied twice by racing resolve() — now a state-guarded transaction (test: 3 racing resolves → 20,000 tokens, 0.02 principal).
+2. Failed-tx fees outside the loss limit — now counted (test). 3. Overnight sale counted as profit — day loss now uses each sale's cost basis + open positions' unrealised losses (unknown value = 0).
+4. Sell-everything left half/late fills — now a durable "flat" instruction carried on every second until flat (test with a pending half + a late buy).
+5. Startup without wallet check — the bot now compares the real wallet (public RPC, every 2 min) with the journal; any difference pauses new buys. No buy before the balance is read; 0.03 SOL reserve.
+6. Duplicate signals — one real buy per paper buy id (unique index). 7. Fractional token amounts — whole raw units.
+8. Recovery after a full restart — already journalled since 2677117 (signed tx + request id before send); new test with a fresh executor and nothing in memory.
+Not fixed (open, owner to decide): signer still uses our own transaction parser (passed on the real JUP trades) and does not resolve lookup-table accounts; live exits follow the paper wallet row, not their own fill price; dashboard live controls are on plain HTTP with the URL key (can force sales, cannot withdraw); signer runs inside the bot process (no OS-user isolation); withdrawals to Phantom are not built at all.
