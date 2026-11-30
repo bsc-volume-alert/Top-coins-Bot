@@ -152,7 +152,7 @@ if (NEWCOINS) { const { NewCoins } = await import("./newcoin.mjs");
   // THE RUNNERS WATCHER (runwatch.mjs; owner's go 28 Nov 2026 21:31 UK): coins the pool feed cannot see, read once a minute in Jupiter's background floor lane. Recording only.
   if (process.env.OLDER_RUNWATCH !== "0") { const { RunWatch } = await import("./runwatch.mjs"); const rw = new RunWatch({ engine, store, log, prices: (m, o) => J.prices(m, o), onHit: (mint, cap, t, below, ev) => newcoins.runnerHit(mint, cap, t, below, "price", ev) });
     newcoins.watcher = rw; setInterval(() => { try { rw.tick(); } catch (e) { log("[runners watch] " + e.message); } }, 5000).unref?.(); }
-  log(`[new coins] started: the newest coins are read every 20 s and measured at 5, 10, 15 and 20 minutes old${back ? `; ${back} open new-coin buys back on the quote list` : ""}`); }
+  log(`[new coins] started: the newest coins are read every ${(await import("./spec.mjs")).NEW_LOOK_S} s and measured at 5, 10, 15 and 20 minutes old${back ? `; ${back} open new-coin buys back on the quote list` : ""}`); }
 // TRANSFER RESTRICTIONS are read from the chain for BOTH observation methods, whether or not the sampled adapter is on (ninth
 // review, A): coins with a position first, then coins a decision is waiting on, then — every RISK_REFRESH_S — coins we hold,
 // because a fee can be raised while a position is open. One getMultipleAccounts call per round (risk.riskReadOnce). Until a

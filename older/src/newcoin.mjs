@@ -61,7 +61,7 @@ const USDK = (v) => (v == null ? "?" : "$" + (v >= 1000 ? Math.round(v / 1000) +
 const fresh = () => ({ since: null, looks: 0, look_errors: 0, looks_no_overlap: 0, seen: 0, no_creation: 0, by_launchpad: {}, last_look: null, last_error: null, checks: {}, disc: freshDisc() });
 // DISCOVERY BEYOND THE NEWEST-COINS LIST (spec FOUND): coins handed in by the pool feed (any quote token) and by the reconciliation of Jupiter's
 // top lists — how many, how many the list had already shown us (known), how many were new to us, and the last misses with how they launched
-const freshDisc = () => ({ feed: 0, feed_known: 0, feed_new: 0, rec_passes: 0, rec_errors: 0, rec_seen: 0, rec_known: 0, rec_new: 0, too_old: 0, no_creation: 0, not_returned: 0, misses: [] });
+const freshDisc = () => ({ feed: 0, feed_known: 0, feed_new: 0, rec_passes: 0, rec_errors: 0, rec_seen: 0, rec_known: 0, rec_new: 0, too_old: 0, old: 0, no_creation: 0, not_returned: 0, misses: [] });
 const freshCheck = () => ({ reached: 0, too_late: 0, search_failed: 0, not_answered: 0, measured: 0,
   mc: 0, holders: 0, vol: 0, top_jup: 0, mc_holders: 0, mc_vol: 0, candidates: 0, // each rule on its own, two pairs, and all three provider-side rules together
   no_figure: { mc: 0, holders: 0, vol: 0, top_jup: 0 },
@@ -81,7 +81,7 @@ export class NewCoins {
   }
   k(family) { return (this.stats.checks[family] ||= freshCheck()); }
   load() { if (!this.file || !existsSync(this.file)) { this.stats.since = this.now(); return; }
-    try { const j = JSON.parse(readFileSync(this.file, "utf8")); if (j?.v !== 1) throw new Error("unknown format"); this.stats = { ...fresh(), ...j.stats }; this.stats.disc = { ...freshDisc(), ...(j.stats?.disc || {}) }; for (const f of Object.keys(this.stats.checks)) this.stats.checks[f] = { ...freshCheck(), ...this.stats.checks[f] };
+    try { const j = JSON.parse(readFileSync(this.file, "utf8")); if (j?.v !== 1) throw new Error("unknown format"); this.stats = { ...fresh(), ...j.stats }; this.stats.disc = { ...freshDisc(), ...(j.stats?.disc || {}) }; if (j.stats?.disc && j.stats.disc.old == null) { const D = this.stats.disc; D.misses = (D.misses || []).filter((m) => m.age_s <= 3 * 3600); D.old = D.too_old - D.misses.filter((m) => m.late).length; D.too_old -= D.old; } // first version (17:14–17:3x) counted old coins as late misses for (const f of Object.keys(this.stats.checks)) this.stats.checks[f] = { ...freshCheck(), ...this.stats.checks[f] };
       for (const c of j.young || []) if (c?.mint && c.created > 0) this.young.set(c.mint, { mint: c.mint, created: c.created, launchpad: c.launchpad ?? null, symbol: c.symbol ?? null, done: c.done || {}, farm: c.farm || undefined, src: c.src || undefined, quote: c.quote || undefined });
       for (const p of j.follow || []) if (p?.id != null && p.mint && Array.isArray(p.left) && p.left.length) this.pending.set(p.id, { ...p, left: new Set(p.left) });
       this.hitq = new Map((j.hitq || []).filter((h) => h?.mint && this.now() - h.t <= S.RUN_WINDOW_S).map((h) => [h.mint, { t: h.t, mc: h.mc, under: h.under ?? null, pk: h.pk ?? h.mc, pk_t: h.pk_t ?? h.t, src: h.src || "pool", ev: h.ev }])); } // crossings seen before the coin's first look (runnerHit)
@@ -402,6 +402,7 @@ export class NewCoins {
   /** take a found coin into the age-point queue if it is still young enough (its age from Jupiter's first pool, never the pool time) */
   admit(tok, src, extra = {}) { const D = this.stats.disc, now = this.now(), created = tok.first_pool?.created ?? null;
     if (!(created > 0)) { D.no_creation++; return false; } const age = now - created;
+    if (age > 3 * 3600) { D.old = (D.old || 0) + 1; this.seenAt.set(tok.mint, now); return false; } // an old coin whose pool the feed met again (a trade on a pool it had not seen yet): not a miss, counted only
     const miss = { t: Math.round(now), mint: tok.mint, sym: tok.symbol ?? null, lp: tok.launchpad ?? null, src, age_s: Math.round(age), mc: tok.mcap == null ? null : Math.round(tok.mcap), quote: extra.quote ?? null, grad_s: tok.graduated_at && created ? Math.round(tok.graduated_at - created) : null };
     if (age > this.maxAt + S.NEW_CHECK_LATE_S) { D.too_old++; miss.late = true; } else { this.young.set(tok.mint, { mint: tok.mint, created, launchpad: tok.launchpad ?? null, symbol: tok.symbol ?? null, done: {}, src, quote: extra.quote ?? undefined }); if (src === "feed") D.feed_new++; else D.rec_new++; }
     this.seenAt.set(tok.mint, now); D.misses.push(miss); if (D.misses.length > S.FOUND.keep_misses) D.misses.shift(); this.keep({ book: S.FOUND.family, kind: "discovered", ...miss }); this.dirty = true; return !miss.late; }
