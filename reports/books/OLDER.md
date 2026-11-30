@@ -3448,3 +3448,7 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 ## Check 30 Nov 2026, 19:36 UK
 - Fine. f7c24ea up 90 min, 891 MB. Mode SLEEP. Jupiter limited 0 (31,932 credits/h), GMGN 0, feed reconnects 0. No paused/FAST/FARM-21K buy; no new NEW-FOUND buy (disc: feed 1,306 / old 1,283 / known 15 / new 3; checks 209, 744 young seen, 721 known, 3 new; too_old 25).
 - New: SI Fmnrgh HIT50-NOW +24%; INFINITY F8gioD HIT50-NOW −17%; DOG DntFgN NEW-20M +44%, NEW-15M −16%; PUMPCAT NEW-20M −16%; VIRAL NEW-5M −20%; ANOMALY NEW-5M −28%; MOG NEW-5M −36%. Screen skipped ALLIN B99Xvp (top 10 11.7%). No new $100K coin.
+
+### 30 Nov 19:57 UK — ChatGPT's answer to the combined HIT review (exports/CHATGPT_hit_all_answer_3011.md)
+- Keep the screens and h20 (h30 −1.88 net on screened buys; t20 −0.16 vs h20 −0.70 inside SLEEP, 7 of 168 differ); no fee minimum helps inside SLEEP; nothing survived its search control (35,386 patterns, 499 shuffles); fresh ≥15% = forward flag only; HIT100-NOW coverage only; BACK small test; wait books stay paused, test a 5+10-min fallback when no book filled the coin; remove the FEE2 views. Corrections: fresh <1% 104 buys; bundlers ≥30% in SLEEP 96 buys −2.25; INFINITE NEW-10M h20 +253% (t20 +390%). Export gaps: GMGN sells, timestamps, wallet eligibility, dev holding, hand-sale legs.
+- The 19:55 prompt (HIT50_REVIEW_prompt_3011_1955.md) was updated with this as section 0 and refocused on HIT50-WIDE, the runner/rug curve and exits.

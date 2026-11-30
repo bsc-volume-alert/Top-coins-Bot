@@ -1,5 +1,10 @@
 You are reviewing a PAPER-trading bot for brand-new Solana pump.fun memecoins (0.5 SOL a buy, nothing real). I want a detailed, independent and sceptical analysis of its biggest book, HIT50-NOW, and of the ideas below. Facts and statistics only — do not agree with me for the sake of it. Re-check every number from the data; mark each conclusion PROVEN / LIKELY / NOT PROVEN, with the number of buys behind it.
 
+═══ 0. A FIRST REVIEW ALREADY DONE (ChatGPT, 30 Nov 19:57, on the 17:14 export) — build on it, do not repeat it ═══
+Full answer: https://github.com/bsc-volume-alert/Top-coins-Bot/blob/older-coins/reports/books/exports/CHATGPT_hit_all_answer_3011.md
+Its conclusions: keep the SLEEP/SURF screens and the h20 exit (h30 gained +0.79 on the 33 screened runners but lost 2.67 on the other 135; plain t20 was slightly better inside SLEEP, −0.16 vs −0.70, only 7 of 168 outcomes differ); no fee minimum helps inside SLEEP; no new rule survived a 35,386-pattern search with 499 shuffled repeats; fresh wallets ≥15% is the best FORWARD FLAG (26 buys, 10 runners, +2.89, +0.54 without best 3) but not an entry rule; HIT100-NOW kept for coverage only; BACK50/100 a small test (13 coins); paused wait books stay paused, but test ONE fallback check at 5 and 10 min only when no book has filled the coin (JENSEN case); remove the two FEE2 views; NORMAL is not the screen (no 14% floor, 4 rugs). Corrections it made: fresh <1% = 104 buys; bundlers ≥30% inside SLEEP = 96 buys −2.25; INFINITE NEW-10M was +390% on t20 but +253% on h20; h30 was not worse in every screened third. Data gaps it named: the export lacks GMGN's sells (the live screen's figure), decision/fill/sale timestamps, wallet eligibility, dev holding and hand-sale legs — so re-entry and hand-selling cannot be tested yet.
+This new prompt adds what we found AFTER it (sections 3A, 3B, 3C, 3D, 3F below — what removes the rugs, the 143-line grid, my "safe card", the runners' profile, and the most-runners-per-rug search with "HIT50-WIDE").
+
 ═══ 1. WHAT HIT50-NOW DOES TODAY ═══
 - Coins: pump.fun coins that moved to their own SOL-paired PumpSwap pool, where the bot saw the move live; it must see the coin UNDER $50K first, then buys the first trade at $50K, at once; up to 8 hours after the move; one buy per coin.
 - Safety: token read on chain (no transfer restrictions), GMGN reading must arrive in time, banned names never bought.
@@ -64,10 +69,11 @@ F) MOST RUNNERS FOR EACH NUMBER OF RUGS (search of up to 3 conditions over sells
 - Bot code: https://github.com/bsc-volume-alert/Top-coins-Bot/tree/older-11-review/older/src — spec.mjs (HIT, HITSCREEN, SURF_WIDE, BACK), engine.mjs (_hitScreen, _backFrom), book.mjs (modeStop, the wallet row), page.mjs (VIEWS, h50Class)
 - Running notes and history: https://github.com/bsc-volume-alert/Top-coins-Bot/blob/older-coins/reports/books/OLDER.md
 
-═══ 5. WHAT I WANT FROM YOU ═══
-1. Re-check sections 2 and 3 from the CSV; say exactly where they are wrong.
-2. Buying: is there any rule (any readings, up to 3 conditions) that keeps MORE runners than the current screen with 0–2 rugs, AND survives an honest test — fitted on the older half by time, tested on the newer half, with a shuffle control that repeats the whole search? Judge HIT50-WIDE the same way. Report only what survives.
-3. Selling — the real money: 22 of 59 runners lost on the 20% stop. Using the ret_ columns, which exit keeps the most of the runners' gains without letting the losers cost more? Is there a smarter exit than one fixed trailing stop (e.g. a wider stop for the first minutes, then tighter; half at 1.5×; a stop under the buy price for the first 5 minutes)? Say which can be computed from this data and which needs price paths we do not record yet.
-4. BACK50 / BACK100 and "wallet buys again after its stop sells": worth more weight? How would you test re-entry on this data?
-5. Fresh wallets 15%+ and holders under 250 inside the screen: real or chance (permutation test)?
-6. A final plan: the exact HIT50-NOW / HIT100-NOW / BACK rules you would run (screen + exit), what to add as buy-nothing test cards, and what to measure over the next 2–3 days. Plain English, tables, every claim with its count and PROVEN / LIKELY / NOT PROVEN.
+═══ 5. WHAT I WANT FROM YOU (focus on what the first review did not cover) ═══
+1. Re-check sections 3A, 3B, 3C, 3D and 3F from the new CSV (to 19:15); say exactly where they are wrong.
+2. HIT50-WIDE (sells <2,500 + top 10 <50% + holders <1,000): 0 rugs and 43 of 59 runners vs the screen's 35. Put it through the SAME search control the first review used (thresholds chosen on the older half, tested on the newer, full search repeated on shuffled outcomes). Is "holders under 1,000" a better rug line than "top 10 at least 14%"? Does it keep its 0 rugs in each third? What does it cost on h20 and t20?
+3. The runner–rug trade-off curve (3F): is there an honest point that keeps 40+ runners with 0–2 rugs? Report only what survives the control.
+4. Exits for the 22 runners that lost on the 20% stop: from the ret_ columns, compare t20, h20, h25, t25, b20, b30 on screened buys, runners vs the rest, and say which can be judged from this data and which needs the price paths we do not record yet (we plan to record them).
+5. Which exact test cards (buy nothing) to add now — e.g. HIT50-WIDE, fresh ≥15% — and the minimum number of new coins before judging each.
+6. A short final plan: keep / change / test, each with its count and PROVEN / LIKELY / NOT PROVEN.
+Plain English, tables, every claim with its count.
