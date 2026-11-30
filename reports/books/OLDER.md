@@ -3187,3 +3187,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - NEW5M-FEE: saddog 1.07 −19%; Calloor 1.11 +26% (first win). Tally (7): −27, −19, −26, −17, −12, −19, +26.
 - FEE LINE TALLY (NEW-5M since 00:52, 12 coins): kept ≥1.07 — Orange −21, BOOK2 −20, lolcoin −26, HEPE −25, TikTok −10, saddog −20, Calloor +21 (avg −14%); skipped — Kidmas −50, "30" +99, Instagram +35, Scatter −1, Facebook −12 (avg +14%).
 - Screen skipped TWY 82H8ET at $86K (top10 11.3% — the 14% floor). NEW-10M Facebook −29%, Calloor −19%.
+
+### 30 Nov 04:16 UK — check (data 04:13)
+- Fine: 655d56a up 200 min, RSS 901 MB (flat). MODE IS SLEEP since 01:08 (owner switched back; the 01:36–03:44 notes saying SURF were wrong — mode log: surf 00:25, sleep 01:08). GMGN limited 6. No paused-book buy.
+- Coin HWp3aP — reached $100K: HIT50-NOW 03:36 $51K +34% (3.13×; top10 14.2% — just over the floor), NEW-10M +18%, NEW-15M −20%, NEW-20M −3%. BACK100 at $102K 03:49 CANCELLED by the SLEEP screen (Jupiter sells 5,782; GMGN top10 17.3%).
+- NEW5M-FEE: motion 1.23 −3% (NEW-5M −10%), Calloor CPcLVe 1.34 −26%. Tally (9): −27, −19, −26, −17, −12, −19, +26, −3, −26.
+- FEE LINE TALLY (NEW-5M since 00:52, 15 coins): kept (9) avg −15%; skipped (6: Kidmas −50, "30" +99, Instagram +35, Scatter −1, Facebook −12, NET −10) avg +10%.
+- SLEEP screen skipped HIT50-NOW Claude AI (top10 76%), puzzquad (top10 44%), GTAVI 3qksaV (4,646 sells), JENSEN (3,007 sells).
