@@ -25,13 +25,14 @@ export class Store {
       CREATE TABLE IF NOT EXISTS nc_runners (mint TEXT PRIMARY KEY, t REAL, mc REAL, created REAL, peak REAL, peak_t REAL, j TEXT) WITHOUT ROWID;
       CREATE TABLE IF NOT EXISTS nc_watch (mint TEXT PRIMARY KEY, done INTEGER DEFAULT 0, j TEXT) WITHOUT ROWID;
       CREATE INDEX IF NOT EXISTS entries_mint ON entries(mint);`); // nc_checks: EVERY measurement of a new coin at an age point (newcoin.mjs) — also the ones under the market-cap line and the ones the provider did not answer; read by the coin lookup on the page
+    try { db.exec("ALTER TABLE entries ADD COLUMN research INTEGER DEFAULT 0"); } catch {} // HIT50-ALL research buys (spec HIT_ALL): never the paper wallet's position (page walletOf)
     db.prepare("INSERT OR IGNORE INTO meta VALUES ('spec', ?)").run(SPEC_VER);
     this.q = {
       bar: db.prepare("INSERT OR REPLACE INTO bars VALUES (?,?,?,?,?,?,?,?,?,?,?)"),
       barBf: db.prepare("INSERT INTO bars VALUES (?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(mint, m) DO UPDATE SET o=excluded.o, h=excluded.h, l=excluded.l, c=excluded.c, v=excluded.v, nb=excluded.nb, ns=excluded.ns, buyers=excluded.buyers, src=excluded.src WHERE bars.src <> 'live'"),
       dec: db.prepare("INSERT OR IGNORE INTO decisions VALUES (?,?,?,?,?,?)"),
       note: db.prepare("INSERT INTO notes (mint, ag, family, t, reason, detail) VALUES (?,?,?,?,?,?)"),
-      ent: db.prepare("INSERT OR REPLACE INTO entries (id, mint, status, done, decision_t, json) VALUES (?,?,?,?,?,?)"),
+      ent: db.prepare("INSERT OR REPLACE INTO entries (id, mint, status, done, decision_t, json, research) VALUES (?,?,?,?,?,?,?)"),
       feed: db.prepare("INSERT INTO feed (t, ev, detail) VALUES (?,?,?)"),
       coin: db.prepare("INSERT INTO coins (mint, pool, create_ts, create_src, pump_origin, first_seen, info) VALUES (?,?,?,?,?,?,?) ON CONFLICT(mint) DO UPDATE SET pool=COALESCE(coins.pool, excluded.pool), create_ts=COALESCE(coins.create_ts, excluded.create_ts), create_src=COALESCE(coins.create_src, excluded.create_src), pump_origin=COALESCE(coins.pump_origin, excluded.pump_origin), info=COALESCE(excluded.info, coins.info)"),
       last: db.prepare("UPDATE coins SET last_px=?, last_t=? WHERE mint=?"),
@@ -49,7 +50,7 @@ export class Store {
   /** older-11: a buy cancelled for want of a provider reading does not use up the book's one buy (engine._giveBack): its marks go */
   dropDecisions(entryId) { return this.db.prepare("DELETE FROM decisions WHERE entry_id = ?").run(entryId).changes; }
   saveNote(mint, n) { this.q.note.run(mint, n.ag, n.family, n.t, n.reason, JSON.stringify(n.detail ?? null)); if (n.family === "SLOW-BUILD" || n.family === "LOW4H-LIQ25K" || (n.family === "SECOND-WAVE" && n.reason !== "window not covered")) this.q.dec.run(mint, n.ag, n.family, n.t, null, JSON.stringify({ rejected: n.reason, ...n.detail })); }
-  saveEntry(e) { const done = e.status === "cancelled" || (e.status === "filled" && e.versions.every((v) => v.status === "closed") && e.runner.horizonDone && entryDone(e)) ? 1 : 0; /* entryDone: also not while the owner's own sale of the buy is still open */ this.q.ent.run(e.id, e.mint, e.status, done, e.decisionT, JSON.stringify(e)); }
+  saveEntry(e) { const done = e.status === "cancelled" || (e.status === "filled" && e.versions.every((v) => v.status === "closed") && e.runner.horizonDone && entryDone(e)) ? 1 : 0; /* entryDone: also not while the owner's own sale of the buy is still open */ this.q.ent.run(e.id, e.mint, e.status, done, e.decisionT, JSON.stringify(e), e.research ? 1 : 0); }
   /** `pumpOrigin` column = launchpad/origin label; `info` = the launchpad-neutral record (venues, token program, sources, mode, risk…) */
   saveCoin(mint, { pool = null, createTs = null, createSrc = null, pumpOrigin = null, firstSeen = null, info = null } = {}) { this.q.coin.run(mint, pool, createTs, createSrc, pumpOrigin, firstSeen, info ? JSON.stringify(info) : null); }
   /** a coin changed observation method (sampled → live): pool and record are overwritten, not merged */
@@ -136,7 +137,7 @@ export class Store {
   lastAlive() { const r = this.db.prepare("SELECT v FROM meta WHERE k='alive'").get(); return r ? Number(r.v) : null; }
   allEntries() { return this.db.prepare("SELECT json FROM entries").all().map((r) => JSON.parse(r.json)); }
   /** every buy's number, whether it is finished and when it was decided — no buy is read (the site, web.mjs: which buys it still has to read) */
-  entryFlags() { return this.db.prepare("SELECT id, done, decision_t t, mint, status FROM entries ORDER BY id").all(); } // mint + status: the paper wallet (page.mjs walletOf)
+  entryFlags() { return this.db.prepare("SELECT id, done, decision_t t, mint, status, research FROM entries ORDER BY id").all(); } // mint + status: the paper wallet (page.mjs walletOf)
   /** the buys with these numbers, in id order */
   entriesOfMint(mint) { return this.db.prepare("SELECT json FROM entries WHERE mint = ?").all(mint).map((r) => JSON.parse(r.json)); } // BACK50/100 (engine._backFrom): every buy of one coin
   entriesByIds(ids) { const out = []; for (let i = 0; i < ids.length; i += 400) { const part = ids.slice(i, i + 400); for (const r of this.db.prepare(`SELECT json FROM entries WHERE id IN (${part.map(() => "?").join(",")}) ORDER BY id`).all(...part)) out.push(JSON.parse(r.json)); } return out; }

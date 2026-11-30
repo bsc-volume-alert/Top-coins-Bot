@@ -5,7 +5,7 @@ import * as S from "../src/spec.mjs";
 import { booksApi, topicOf, TOPICS, VIEWS, VIEW_NAMES, BOOKS_PAGE } from "../src/page.mjs";
 
 test("every topic has its own name and colour; none uses the colours that mean up, down, sold by you or NEW", () => {
-  assert.deepEqual(TOPICS.map((t) => t.key), ["vol", "looks", "slices", "follow", "hit", "farm", "pool", "found"]);
+  assert.deepEqual(TOPICS.map((t) => t.key), ["vol", "looks", "slices", "follow", "hit", "farm", "pool", "found", "research"]);
   assert.equal(new Set(TOPICS.map((t) => t.color)).size, TOPICS.length); assert.equal(new Set(TOPICS.map((t) => t.label)).size, TOPICS.length);
   for (const t of TOPICS) { assert.match(t.color, /^#[0-9a-f]{6}$/); assert.ok(!["#39ff9c", "#ff4d7a", "#ffb84d", "#c8ff4d"].includes(t.color)); }
   assert.equal(TOPICS[0].color, "#c58bff", "the volume test keeps its purple"); assert.ok(BOOKS_PAGE.includes("--grp:#c58bff"));

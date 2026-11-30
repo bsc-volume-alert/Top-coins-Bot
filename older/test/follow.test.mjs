@@ -184,7 +184,7 @@ test("NEW5M-FEE buys a NEW-5M coin once its 1-hour volume is in, only at 1.07+ S
 test("REMOVED (owner 30 Nov 12:09 UK): with the live run's switch on, the follow-up books and their views have no card; the rows stay", async () => {
   const P = await import("../src/page.mjs"); const run = { books: [...S.booksOf("FOLLOW"), ...S.NEW_BOOKS], newcoins: true };
   const on = P.booksApi([], { stop: 0.25, run }); assert.ok(on.order.includes("CONFIRM-15"));
-  P.PAGE_OPTS.removed = true; try { const off = P.booksApi([], { stop: 0.25, run }); for (const k of S.REMOVED.cards) assert.ok(!off.order.includes(k), k); assert.ok(off.order.includes("NEW-5M") && off.order.includes("5M-FEE107")); } finally { P.PAGE_OPTS.removed = false; }
+  P.PAGE_OPTS.removed = true; try { const off = P.booksApi([], { stop: 0.25, run }); for (const k of S.REMOVED.cards) assert.ok(!off.order.includes(k), k); assert.ok(off.order.includes("NEW-5M") && off.order.includes("5M-H300")); } finally { P.PAGE_OPTS.removed = false; }
 });
 
 test("FARM-21K (owner 30 Nov 2026): the holder pattern only at $10K–21K, bought only in TRENCH (12:49 UK), every row sold at $85K, the wallet row keeps only a 70% stop under the buy price (no trail, no half at 2×) whatever the mode later", async () => {

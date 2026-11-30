@@ -76,7 +76,8 @@ export const PAUSED = { t: 1795934824, since: "29 Nov, 06:47", books: ["FARM-90K
 // coins waiting cost ~12–14 SOL; two independent searches (Claude, ChatGPT 554,557 masks) found no rule that holds on later coins. Undo = empty the list.
 export const REMOVED = { since: "30 Nov, 12:10", cards: ["CONFIRM-15", "CONFIRM-20", "CONFIRM-30", "WAIT5-UP", "NEW5M-FEE", "CONFIRM-15-FEE1", "CONFIRM-20-FEE1", "CONFIRM-30-FEE1", "FARM-90K",
   /* 30 Nov 12:58 UK (owner: "remove all these lot completely… remove rug 450 as well"; VOL100K analysis exports/VOL100K_research_3011.txt: no profitable rule) */ "VOL100K", "VOL300K", "VOL500K", "VOL-CONTROL", "VOL-BARE", "VOL-OPER", "VOL-REST", "HIT50-5M", "HIT50-10M", "HIT100-5M", "HIT100-10M", "RUG950", "RUG450",
-  /* 30 Nov 13:19 UK: FAST-1M (no unique runner; the owner's hand sales on it lost) */ "FAST-1M"] }; // FARM-90K added 30 Nov 12:49 UK (owner: "remove, obviously we don't need farm 90k"; its profitable part under $21K is FARM-21K)
+  /* 30 Nov 13:19 UK: FAST-1M (no unique runner; the owner's hand sales on it lost) */ "FAST-1M",
+  /* 30 Nov 21:00 UK (views review exports/VIEWS_review_3011.txt; ChatGPT build plan step 5, owner's go 20:36): views that did not hold up — page only, buying untouched */ "20M-FEE1", "5M-LOWCONC", "5M-LOWCONC-SNIP", "BUNDLED-RUNNER", "5M-FEE107", "5M-FEE100", "HIT50-NOW-FEE2", "HIT-ALL-FEE2", "TOP10-16-20", "LIQUID-SMALLCAP"] }; // FARM-90K added 30 Nov 12:49 UK (owner: "remove, obviously we don't need farm 90k"; its profitable part under $21K is FARM-21K)
 // TRENCH ONLY (owner 30 Nov 2026 12:49 UK "keep the other one in trench mode for now"): these books buy only while the mode is TRENCH; a buy already held keeps its own sale rules in every mode
 // + FAST-3M / FAST-5M (owner 30 Nov 13:19 UK "add them to the trench"; exports/FAST_research_3011.txt: 4 runners no live book bought, losers on the rules' sales) — un-paused, buy only in TRENCH
 export const TRENCH_ONLY = ["FARM-21K", "FAST-3M", "FAST-5M"];
@@ -98,7 +99,7 @@ export const MODE_OLD = { safe: "sleep", degen: "surf" }, TRENCH_GUARD = 0.6, MO
 // SURF WIDER (owner 29 Nov 2026 23:47 UK "go"): in SURF the wallet row of a HIT50-NOW / HIT100-NOW / BACK buy trails 30% (half at 2× kept); a buy
 // a NEW book shares stays at 20%. History to 29 Nov 06:06, screened HIT buys (123): half at 2× + 20% +0.62 SOL, + 30% +0.72, + 25% −0.99, + 40% −6.14;
 // the NEW books' wallet buys (410): + 20% −7.48, + 30% −19.17 — so the NEW books stay at 20%. SLEEP stays 20%; TRENCH stays the rug guard.
-export const SURF_WIDE = { stop: 0.3, books: ["HIT50-NOW", "HIT100-NOW", "BACK50", "BACK100"] };
+export const SURF_WIDE = { stop: 0.3, books: ["HIT50-NOW", "HIT100-NOW", "BACK50", "BACK100", "HIT50-ALL"] }; // HIT50-ALL: its research buys sell like HIT50-NOW
 export const MODES = { modes: ["sleep", "surf", "trench"], start: "surf", safe_off: ["HIT50-5M", "HIT50-10M", "HIT100-NOW", "HIT100-5M", "HIT100-10M", "CONFIRM-15", "CONFIRM-20", "CONFIRM-30", "WAIT5-UP", "FAST-1M", "FAST-3M", "FAST-5M", "VOL300K", "VOL500K", "RUG950"] };
 export const H50SPLIT = { t: 1795923840, since: "29 Nov, 03:44", book: "HIT50-NOW", sells: 2500, danger_sells: 5000, top10: 0.35,
   exits: { t20: ["trail", 0.20], h30: ["scale", 0.30] }, cards: { "HIT50-NORMAL": "normal", "HIT50-RISKY": "risky", "HIT50-DANGER": "danger" } };
@@ -215,6 +216,16 @@ export const FARM_BOOKS = [FARM.family, FARM_LOW.family];
 // The newest-coins list itself is now read every NEW_LOOK_S = 5 s on its own clock (it holds only 30 coins; 61 were launched in SLOP's minute).
 export const FOUND = { family: "NEW-FOUND", since: "30 Nov, 17:30", recon_every_s: 60, lists: ["toptraded", "toptrending"], interval: "5m", limit: 100, pending_every_s: 10, keep_misses: 40 };
 export const FOUND_BOOKS = [FOUND.family];
+// HIT50-ALL, THE RESEARCH SHADOW (owner's go 30 Nov 2026 20:36 UK, after ChatGPT's build plan): every HIT50-NOW signal is bought on paper.
+// A coin the HIT screen passes is HIT50-NOW's ordinary wallet buy and carries HIT50-ALL beside it; a coin the screen refuses (or that had no
+// reading in time) is bought by HIT50-ALL ALONE as a RESEARCH buy (e.research): never the wallet's position, never in the wallet totals, never
+// the "first buy" BACK50/100 look at, no chain check of its fill, no extra provider call (the audit and statistics were already asked at the
+// signal). It sells by the same wallet rules (mode row) and shows in Held now with a RESEARCH label so he can sell it by hand; his sales stay
+// beside the rule's results, as for every buy. The decision evidence (mode, screen verdict, readings, in time or not) is frozen at the buy.
+// The cards (page VIEWS, group "hra") are fixed now: S = sells <2,500 and 14% <= top 10 <35% (the SLEEP screen, in every mode).
+export const HIT_ALL = { family: "HIT50-ALL", of: "HIT50-NOW", since: "30 Nov, 21:00", sells: 2500, top10_min: 0.14, top10_max: 0.35,
+  wide: { sells: 2500, top10_max: 0.5, holders_max: 1000 }, fresh_min: 0.15, review: { extra: 150, fresh: 50, control: 100 } };
+export const RESEARCH_BOOKS = [HIT_ALL.family];
 // THE LATEST RULE CHANGE (owner 27 Nov 2026 17:17 UK: "can we have something since the rule change… the accurate pricing… an idea
 // of how we're actually doing"). Every card and the top of the page show the result of buys made SINCE this moment beside the
 // older totals. t = the start of the first process that ran with the 16% top-10 floor (14:34:48 UK, 27 Nov 2026). Pricing had
@@ -311,7 +322,7 @@ export const FAMILIES = ["AGE-DOUBLE", "LOW4H", "CONT", "SLOW-BUILD", "HH-BREAK"
   "HIT50-NOW", "HIT50-5M", "HIT50-10M", "HIT100-NOW", "HIT100-5M", "HIT100-10M", // the six HIT books (27 Nov 2026) — see HIT below; A0 only
   ...BACK_BOOKS, // BACK50 / BACK100 (29 Nov 2026) — see BACK above; A0 only
   ...FOLLOW_BOOKS, // the four follow-up books (27 Nov 2026) — see FOLLOW_BOOKS above; A0 only
-  ...FARM_BOOKS, ...FOUND_BOOKS]; // FARM-90K (27 Nov 2026) — see FARM above; A0 only
+  ...FARM_BOOKS, ...FOUND_BOOKS, ...RESEARCH_BOOKS]; // FARM-90K (27 Nov 2026) — see FARM above; A0 only
 // ANY-AGE BOOKS (older-8, owner's decisions 21 Nov 2026 21:11 UK). Migrated coins only (this feed sees nothing else), any age after
 // migration: the first 8 hours (A0) and the four age groups. One entry per family per coin per age group, as everywhere.
 // VOL: USD volume over the last VOL_WIN_S seconds (exact observations, rolling) ≥ the threshold; the -UP version also needs the
@@ -356,7 +367,7 @@ export const HIT_BOOKS = HIT.map((x) => x[0]), HIT_LINES = [...new Set(HIT.map((
 // THE BOOKS ADDED ON THE DAY OF THAT CHANGE (owner, same message: "highlight the new projects in a different colour so we can
 // actually see them… then we can work on the older ones") — marked NEW on the page, with every view (all written that day).
 export const NEW_TODAY = { day: "27 Nov", books: [...HIT_BOOKS, ...FOLLOW_BOOKS, ...FARM_BOOKS] };
-export const agesOf = (family) => (NEW_BOOKS.includes(family) || HIT_BOOKS.includes(family) || BACK_BOOKS.includes(family) || FOLLOW_BOOKS.includes(family) || FARM_BOOKS.includes(family) || FOUND_BOOKS.includes(family) ? [AGE_YOUNG] : ANY_AGE.has(family) ? ALL_AGES : AGES);
+export const agesOf = (family) => (NEW_BOOKS.includes(family) || HIT_BOOKS.includes(family) || BACK_BOOKS.includes(family) || FOLLOW_BOOKS.includes(family) || FARM_BOOKS.includes(family) || FOUND_BOOKS.includes(family) || RESEARCH_BOOKS.includes(family) ? [AGE_YOUNG] : ANY_AGE.has(family) ? ALL_AGES : AGES);
 export const POLICIES = ["trail", "scale", "buy"];   // trail = the original pure trailing stop; scale = sell half at 2× cost, trail the rest; buy = the stop from the BUY PRICE (below)
 // THE STOP FROM THE BUY PRICE (owner 26 Nov 2026 11:45–11:55 UK: "stop from the buy price… just as a comparison tool… just keep
 // it open… it'll just sell if it reaches its own price. Simple as that"). A third exit beside the two trailing ones, on the
@@ -470,7 +481,7 @@ export const REBUY_MAX_PER_DAY = 50;
 // VOL100K: the VOL rule at $100,000 of volume in 5 minutes, any age after migration, $40K–$2M at the buy (owner, 24 Nov).
 export const NEW_IN_11 = ["VOL100K", "DIP15K"];
 export const BOOKS_11 = ["HH-BREAK", "HH-BREAK-4H", "VOL100K", "VOL300K", "VOL500K", "FAST-1M", "FAST-3M", "FAST-5M", "RUG450", "RUG950", "LOW4H", "SLOW-BUILD", "DIP15K"];
-export const BOOKS_LEGACY = FAMILIES.filter((f) => !NEW_IN_11.includes(f) && !NEW_BOOKS.includes(f) && !HIT_BOOKS.includes(f) && !BACK_BOOKS.includes(f) && !FOLLOW_BOOKS.includes(f) && !FARM_BOOKS.includes(f) && !FOUND_BOOKS.includes(f)); // the new-coin books are never part of "legacy": they buy only when a run switches them on
+export const BOOKS_LEGACY = FAMILIES.filter((f) => !NEW_IN_11.includes(f) && !NEW_BOOKS.includes(f) && !HIT_BOOKS.includes(f) && !BACK_BOOKS.includes(f) && !FOLLOW_BOOKS.includes(f) && !FARM_BOOKS.includes(f) && !FOUND_BOOKS.includes(f) && !RESEARCH_BOOKS.includes(f)); // the new-coin books are never part of "legacy": they buy only when a run switches them on
 /** the active books for a run name; throws on an unknown book or a clock book without the book whose buys it shares */
 // THE YOUNGEST AGE OF THE "OLDER" BOOKS IN A RUN (older-11; a run sets it with OLDER_MIN_AGE_H, main.mjs). MIN_AGE_S (8 hours)
 // stays the age-group boundary and the default. A run may evaluate the books that normally start at 8 hours from an earlier
@@ -482,7 +493,7 @@ export const MIN_AGE_11_S = 6 * 3600;
 export const RUNS = { "older-11": { books: "older-11", gates: "older-11", rebuy: false, min_age_h: MIN_AGE_11_S / 3600 } };
 // A GROUP WORD in a book list stands for its books (27 Nov 2026 — so a list typed on a phone stays short): HIT = the six HIT
 // books, FOLLOW = the four follow-up books.
-export const BOOK_GROUPS = { HIT: HIT_BOOKS, FOLLOW: FOLLOW_BOOKS, FARM: FARM_BOOKS, FOUND: FOUND_BOOKS };
+export const BOOK_GROUPS = { HIT: HIT_BOOKS, FOLLOW: FOLLOW_BOOKS, FARM: FARM_BOOKS, FOUND: FOUND_BOOKS, RESEARCH: RESEARCH_BOOKS };
 /** a run's book list after a change typed as "+A,B" (add) or "-A,B" (take off); group words allowed. `current` = the list now. */
 export function editBooks(current, change) { const ch = (change ?? "").trim(), sign = ch[0]; if (sign !== "+" && sign !== "-") return booksOf(ch);
   if (!(current ?? "").trim()) throw new Error("this run has no book list of its own yet: give the whole list once");

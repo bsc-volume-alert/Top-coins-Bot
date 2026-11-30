@@ -185,8 +185,19 @@ export class Engine {
       if (needs.length === e.families.length) { g.verdict = timely ? "fail" : "no reading"; if (!timely) G.no_reading++; return g.rule; }
       e.families = e.families.filter((f) => !needs.includes(f)); e.flags.push(g.rule); }
     if (timely) this._judgeAll(e, false); else { g.verdict = "no reading"; G.no_reading++; if (g.reading) this._judgeAll(e, true); } // a reading that is already here but arrived after the buy time is a late label at once
-    const sv = this._hitScreen(e, timely); if (sv) { if (sv.books.length === e.families.length) return sv.why; e.families = e.families.filter((f) => !sv.books.includes(f)); e.flags.push(sv.why); } // THE HIT SCREEN (spec HITSCREEN)
+    const sv = this._hitScreen(e, timely), ra = this._hitAll(e, sv, timely); if (sv) { if (sv.books.length === e.families.length) { if (ra === "research") return null; return sv.why; } e.families = e.families.filter((f) => !sv.books.includes(f)); e.flags.push(sv.why); } // THE HIT SCREEN (spec HITSCREEN)
+    if (ra === "beside" && !e.families.includes(S.HIT_ALL.family)) e.families.push(S.HIT_ALL.family);
     return null; }
+  /** HIT50-ALL (spec HIT_ALL): every HIT50-NOW signal bought on paper. Freezes the decision evidence on the entry (e.hit_all, written once).
+   *  "research": the screen refused every book of this buy — it becomes HIT50-ALL's research buy alone (e.research), never the wallet's.
+   *  "beside": HIT50-NOW buys it for the wallet (or another book still does) — HIT50-ALL is added beside it. null: not a HIT50-NOW signal / book off. */
+  _hitAll(e, sv, timely) { const A = S.HIT_ALL; if (!this.mode || this.inactive.has(A.family) || !e.families.includes(A.of) || e.hit_all) return null;
+    const r = timely ? e.gate?.reading : null, num = (x) => (x == null || !Number.isFinite(+x) ? null : +x);
+    e.hit_all = { v: 1, t: this.clock(), mode: this.mode, screen: sv && sv.books.includes(A.of) ? "fail" : "pass", why: sv && sv.books.includes(A.of) ? sv.why : null, timely,
+      sells: num(r?.sells_1h), top10: num(r?.top10), holders: num(r?.holders), fresh: num(r?.fresh_wallets), phish: num(r?.phishing), from: [...e.families] };
+    const M = (this.stats.hit_all ||= { signals: 0, research: 0, beside: 0 }); M.signals++;
+    if (sv && sv.books.length === e.families.length) { e.research = { why: sv.why, from: [...e.families], mode: this.mode }; e.families = [A.family]; e.flags.push(`RESEARCH ONLY — HIT50-ALL on paper, not your wallet (${sv.why})`); M.research++; return "research"; }
+    M.beside++; return "beside"; }
   /** label mode: a reading (or an error) has just arrived for this entry */
   _labelArrived(e, mint, supply) { const g = e.gate, G = this._G();
     if (g.reading) { if (g.at_buy && g.verdict === "no reading" && e.status !== "cancelled") this._judgeAll(e, true); else if (g.at_buy && !g.late && !g.timely) { g.late = true; G.late++; } return; } // before the buy: judged at the buy
@@ -377,7 +388,7 @@ export class Engine {
    *  rule (the mode row, or for an older buy the 20% half-at-2× row) closed. null: no such buy, or it is still held (then nothing is bought back). */
   _backFrom(mint) { const seen = new Map(); for (const e of this.entries.values()) if (e.mint === mint) seen.set(e.id, e);
     try { for (const e of this.store?.entriesOfMint?.(mint) || []) if (!seen.has(e.id)) seen.set(e.id, e); } catch {}
-    const all = [...seen.values()], nb = all.filter((e) => e.status === "filled" && e.fill && e.families.some((f) => S.NEW_BOOKS.includes(f))).sort((a, b) => a.fill.t - b.fill.t)[0]; if (!nb) return null;
+    const all = [...seen.values()].filter((e) => !e.research) /* HIT50-ALL research buys are never the wallet's position */, nb = all.filter((e) => e.status === "filled" && e.fill && e.families.some((f) => S.NEW_BOOKS.includes(f))).sort((a, b) => a.fill.t - b.fill.t)[0]; if (!nb) return null;
     const live = (v) => v && (v.status === "open" || v.status === "selling" || v.status === "scaling"), rowOf = (e) => (e.versions || []).find((v) => v.policy === "mode") || (e.versions || []).find((v) => v.policy === "scale" && v.stop === S.MODE_STOP);
     const row = rowOf(nb), hand = !!nb.manual?.closed, ruled = row && !live(row); if (!hand && !ruled) return null;
     // owner 29 Nov 2026 23:11 UK (ChatGPT's point): never while the wallet still holds this coin — its first buy, or a BACK buy (so BACK100 never adds while BACK50 holds)
