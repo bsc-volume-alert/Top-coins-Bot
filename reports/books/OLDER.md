@@ -3323,3 +3323,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - THE ONE ROBUST FINDING — MARKET CAP AT BUY (the book's own idea: a $90K target from a low cap = a big multiple): mc <$21K 28 buys +9.67 (thirds +5.92/+1.89/+1.86; without best 3 +3.91; 13 runners, 6 rugs). Line sweep all positive: <15K +8.18 (13), <18K +9.59 (17), <20K +8.42 (23), <21K +9.67 (28), <22K +9.74 (34), <23K +7.74, <25K +5.24 (middle third −3.44). NONE of the 28 coins was bought by a live book. Caveat: repeated-name clusters (Gold, SPACEXLIFE, BARRON, MICROAI, Artcoin) — not independent.
 - FORWARD CHECK since the pause (looks 30 Nov 02:56–12:09, not used to pick the line): 45 FARM-pattern coins; 9 at <$21K; 2 reached $100K — Kibo 14f9kS from $15.4K and 2030 F1dWX2 from $13.8K (≈6–7×, the $90K target would have filled). Worst case the other 7 lose everything → still ≈ +1.3 SOL.
 - Proposal (owner's word): FARM-90K back on, only market cap $10K–21K (same holder/volume rules, same $90K target).
+
+## 30 Nov 2026, 12:39 UK — FARM-21K built (commit 487bfa5, owner "go")
+- Rule: holders 1,800–2,800; under $40K ever traded; market cap $10K–21K at the first 5/10/15/20-min look showing it; one buy per coin; buys in every mode; 0.5 SOL paper (wallet).
+- Sale: every row sells everything at an $85K market cap (target). Wallet row: no trailing stop, no half at 2×, only a safety stop 70% under the buy price, same in SLEEP/SURF/TRENCH. Research rows keep their own stops (for comparison).
+- Evidence: FARM-90K history, buys under $21K: 28 buys, h20 +9.67 SOL (thirds +5.92/+1.89/+1.86; without best 3 coins +3.91); no-stop estimate at $85K ≈ +9.92; none bought by a live book. Forward since the pause: 9 such coins, 2 reached $100K.
+- FARM-90K stays paused (card and history kept). Snowball unban: left to the owner on the page.
+- Review at 50 buys, decide at 100.
