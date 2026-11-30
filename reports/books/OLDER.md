@@ -3257,3 +3257,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Every PAIR of readings (3 thresholds each, both sides) × 12 exits, chosen on the first half of the 488 follow-up buys, tested on the second: 12,870 combos were profitable on the first half; the top 15 ALL lost on the second (e.g. fresh <7.5% & look age ≥316 s [b50] +8.24 → −14.36). Only 15 of the top 200 stayed positive (≈ chance). A runner-score model (readings on the runner side of the median) also lost on the second half (−0.31 to −5.90).
 - The one theme among the survivors: HIGH BUNDLERS (≥46%) — 11 of the 15. Checked over thirds of time on ALL_books_buys_3011: follow-up books bundlers ≥46% h20 104 buys +1.34 (thirds −0.75/+1.39/+0.69, without best 3 −0.74) vs all follow-up −14.99; NEW-5M bundlers ≥46% −1.18 (105) vs all −7.91; NEW-15M/20M +0.79 (13) vs −12.14. A loss-reducer across books, not yet a proven profit. Earlier NEW research: bundlers ≥41% +5.15 after the rule change but −0.85 before.
 - Verdict for the owner: no permutation is profitable out of sample; best candidate = bundlers ≥46% as a test card (follow-up + NEW books).
+
+### 30 Nov 08:36 UK — check (data 08:30)
+- Fine: db8b3ed up 100 min, RSS 762 MB. SLEEP. GMGN limited 2. No paused-book buy.
+- NEW-5M LIZO −28% (ratio 0.79, skipped by the fee line; bundlers 30%). NEW-10M PEPE −8% (then 2.36×).
+- SLEEP screen skipped RUSTLESMOM (top10 6%, 7,004 sells), VENOM (top10 72%).
+- FEE LINE (25 NEW-5M coins): kept (11) avg −15%; skipped (14) avg −3%.
