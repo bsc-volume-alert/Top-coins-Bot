@@ -3546,3 +3546,9 @@ Jupiter /swap/v2/order platform fee: 50 bps per side on tokens < 24 h (docs). HI
 
 ### Check 30 Nov 22:20 UK (data 22:11)
 Fine. 2ed8a21 started 22:00 (later page-only pushes 88f4aa2, cfe4810 after it), RSS 962 MB at 5 min. TRENCH. Entries 3344 (+16, all filled): FIONA NEW-5M −20%, NEW-10M −20%; brainrot NEW-10M −13%; 4XHMfX FAST-3M+5M −23%; FUGGLER NEW-FOUND −16%; LONGCAT HIT50-NOW+ALL −7%; VC NEW-5M +3%, NEW-10M −23%, NEW-15M −20%, NEW-20M open; SHEP NEW-5M −21%, NEW-10M −38%; Chat NEW-5M +31%, NEW-10M +1%; jersen HIT50-NOW+ALL −5%. FIRST HIT50-ALL RESEARCH BUY: Milton FDnGEk #3340 at $50.1K 21:57 — refused (top 10 9.99%, snipers 43.8%, fees 1.49 SOL); not the wallet; peak 1.36×, then rugged (−95% on stops of 40%+; 20% trail −2%). Runners 150, none new. Jupiter 31.9K credits/h, 0 limited.
+
+### 30 Nov 22:45 UK — Going live (owner 22:11: "go live on very small figures"; chat …ZhL7)
+- Bot wallet created on the droplet 22:17 UK by scripts/new-wallet.mjs: address 5oyKtoSiGVX6VjYQ1fffnvjH5JvqxYKmZ2MdJY6LP31h; key file /root/live-wallet/bot-wallet.json (0700/0600), never printed. Not funded yet.
+- Branch live-mock 77ec7d1 (419 tests pass, key check 0), NOT wired into the bot: src/live/controller.mjs (journal, one inventory/order per coin, reconciliation), src/live/signer.mjs (checks before signing: our slot, ≤2 signers, System transfers capped, no token authority change/approval), src/live/jupexec.mjs (Jupiter /swap/v2/order with taker → sign → /execute; unknown outcomes re-asked with the same signed tx; no RPC), scripts/live-test.mjs (one hand test trade ≤0.02 SOL).
+- Next: fund ~0.05 SOL → one 0.01 SOL test on JUP (0 bps Jupiter fee) → wire HIT50-NOW wallet buys in SLEEP + wallet-row/hand sales behind LIVE switch (needs "go deploy").
+- Droplet notes from his login banner: "System restart required", 31 updates (1 security); last login 29 Nov 21:36 from 162.243.188.66 (a DigitalOcean address — check it was his DO web console).
