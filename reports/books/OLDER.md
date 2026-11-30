@@ -3464,3 +3464,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Exits inside SLEEP (178): t20 +0.14, h20 −0.39, h25 −2.52, t25 −2.13, b20 −22.45, b30 −36.42; no fixed exit rescues the 14 screened runners that lost on h20. Smarter exits need price paths.
 - Fresh ≥15% inside SLEEP (now 27 buys, 11 runners, +3.01, +0.66 w/o best 3): adjusted p≈0.15 — flag only. Holders <250 weaker.
 - Plan: keep screens + h20 (compare t20); research cards HIT50-WIDE-EXTRA (WIDE passes, screen fails; judge after 150 new coins) and HIT50-FRESH15 (judge after 50 tagged + 100 controls). KEY: a view over filled buys cannot test coins the screen rejected — needs a shadow paper record of ALL first-touch candidates. Log GMGN sells, timestamps, sale quantities, price paths.
+
+### 30 Nov 20:32 UK — ChatGPT approved the HIT50-ALL shadow plan with changes (exports/CHATGPT_build_plan_answer_3011_2032.md)
+- research_only flag excluded from walletOf (lowest-id filled entry), _backFrom, hand-sale endpoints, wallet totals, entry/fill callbacks (no Jupiter snapshot, GMGN audit, chain verification), one-buy marks and rebuy logic; reuse the same signal and GMGN reading; shadow fills must not change pool state used by other simulations. Reconcile candidates → safety exclusions → pricing cancellations → shadow fills.
+- Cards use one fixed SLEEP predicate in every mode; unknown/late readings counted apart (never in the control); screen-passed vs HIT50-NOW filled vs wallet position kept distinct; GMGN primary, Jupiter beside it (GMGN-WIDE is a new hypothesis — history was Jupiter); scoring starts at the validated activation time; h20 primary, t20 secondary, 24-h runner horizon; no early stopping or resets.
+- Immutable decision snapshot (signal id, raw readings, provider times, verdict, mode, live fill / wallet inclusion, experiment version).
+- Price paths: every committed pool-state change for 24 h, deduplicated by pool, disk-backed compressed chunks, bounded 32 MiB queue, gaps marked; replay must reproduce t20/h20 first.
+- Build order: candidate logging + isolation → shadow fills + cards → path capture. Tidy views = page only.
