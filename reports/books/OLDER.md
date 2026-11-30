@@ -3103,3 +3103,14 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - CIRG F3whvW (owner's chart): bought NEW-10M 23:36 $27.6K −20% (1.72×), NEW-20M 23:46 $33.5K +7%. Fees per $10K vol 0.91 / 0.87.
 - Fee-per-volume line (≥1.07) on tonight's NEW-5M: kept UI +80%, SATOSHI −23%, PORN −26%; would skip MM −27%, Inverse −27%, claus −24% (1.01), nothing −46%.
 - eyQ3pB…SBB (owner's lookup): skipped correctly — GMGN top10 88.4%, Jupiter 89.2%, dev 85%, snipers 85%, 61 holders at $146K.
+
+### 30 Nov 00:30 UK — ChatGPT's verdict on the final rule set, checked
+- Agrees: SLEEP as a frozen experiment; A card only; paused books stay paused; delayed HIT books never back as duplicates.
+- Fee ratio (NEW first buys, ≥1.07): runner SHARE equal (17/124 = 13.7% vs 24/179 = 13.4% — ChatGPT right). The gain is how they trade under h20: kept runners avg +75% vs rejected runners −8%; kept 1.5–3× +16% vs +1%; never-1.5× −18% vs −20%. = the rejected coins dip first and the 20% stop sells them before they run.
+- ChatGPT's shuffle worry is already covered: the audit re-ran the WHOLE search (every reading × 7 thresholds × both sides) inside each of the 60 shuffles.
+- 1.0 vs 1.07: 1.0 is weaker (after +1.05, no best 3 −2.14; before +2.16, −2.17); 1.07 after +4.30 / +1.10, before +4.00 / −0.32. ChatGPT prefers 1.0 for simplicity, not results.
+- SOL/USD drift small: median ratio by day 1.00 / 1.04 / 1.03 (27/28/29 Nov).
+- NEW-10M/15M/20M unique wallet coins since the rule change: 48 / 5 / 3 (NEW-5M 252). BACK sources: Kimchi from NEW-15M (+45%), SOLBRO BACK100 from NEW-10M (+31%) — the two best BACK trades → keep them.
+- SURF h30: ChatGPT right that +0.72 vs +0.62 is noise (second half −0.03). Neutral, not better.
+- BACK without best 3 ≈ −0.095 SOL (confirmed).
+- Proposed (owner's word): NEW-5M fee cards 1.0 and 1.07 (views; NEW-5M keeps buying = control) with the reading timing recorded; shadow tracking of HIT coins the screen rejects; SURF back to h20 or keep (his choice).
