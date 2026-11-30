@@ -3444,3 +3444,7 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 ### 30 Nov 19:38 UK — owner's "safe card": HIT50-NOW + bundlers 18–32% + fresh 3–15% (407 HIT50-NOW buys to 19:0x)
 - Card alone: 77 buys, 1 rug, 4 runners (5% vs 14% for the book), h20 −0.56 (thirds −0.7/−0.1/+0.2), without best 3 −1.67. Card + SLEEP screen: 44 buys, 0 rugs, 4 runners, −0.72; SLEEP screen alone: 178 buys, 0 rugs, 35 runners, −0.39. Random picks of 44 screened coins do as well 75% of the time — no edge over the screen; it removes runners, not rugs.
 - Insiders: 0% insiders = 222 buys with 44 of the 53 rugs (−19% a buy); inside the screen no rugs, 0% insiders +0.66 (87 buys, 21 runners). GMGN holders: 2,000+ = 74 buys with 36 rugs (−39% a buy); inside the screen under 250 holders 41 buys, 14 runners, +0.60. Rugs = fake-holder coins (many holders, no insiders, no fresh wallets) — all already removed by the screen.
+
+## Check 30 Nov 2026, 19:36 UK
+- Fine. f7c24ea up 90 min, 891 MB. Mode SLEEP. Jupiter limited 0 (31,932 credits/h), GMGN 0, feed reconnects 0. No paused/FAST/FARM-21K buy; no new NEW-FOUND buy (disc: feed 1,306 / old 1,283 / known 15 / new 3; checks 209, 744 young seen, 721 known, 3 new; too_old 25).
+- New: SI Fmnrgh HIT50-NOW +24%; INFINITY F8gioD HIT50-NOW −17%; DOG DntFgN NEW-20M +44%, NEW-15M −16%; PUMPCAT NEW-20M −16%; VIRAL NEW-5M −20%; ANOMALY NEW-5M −28%; MOG NEW-5M −36%. Screen skipped ALLIN B99Xvp (top 10 11.7%). No new $100K coin.
