@@ -3344,3 +3344,14 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - + top 10 ≥28%: 27 buys +0.30 (thirds +0.49/+0.11/−0.30; without best 3 −0.83) — too small and fading.
 - Rule search: 14 of the top 100 first-half rules stayed positive on the second half (shuffle 0–5): weak signal, nothing clearly profitable. 13 runners no live book bought.
 - Conclusion: no profitable VOL100K rule. VOL300K (5 buys) and VOL500K (3) too few to analyse. Proposed: remove all three + the Volume Test tab; next analysis RUG450.
+- 13:02 UK commit 7d0ac1f (owner "remove all these lot completely… remove rug 450 as well"): REMOVED from the page VOL100K, VOL300K, VOL500K, the Volume Test tab (VOL-CONTROL/BARE/OPER/REST), HIT50-5M/10M, HIT100-5M/10M, RUG950, RUG450. All already paused; the wallet total keeps their coins (realb is the run's books, not the page's).
+
+### 30 Nov 13:03 UK — FAST-1M / 3M / 5M full analysis, rules only (exports/FAST_research_3011.txt, tools/fastres.py)
+- Rules (spec FAST): price crosses 2× the lowest pool price of the last 1 / 3 / 5 minutes. 75 buys (50 coins) 25 Nov 14:09 → 29 Nov 15:57; paused 29 Nov 23:40. About 12 coins a day.
+- Every book negative on every exit: FAST-1M h20 −1.29 (31 buys), FAST-3M −1.53 (42), FAST-5M t20 −0.76 (46; last third +0.41). All together h20 −1.58; one buy per coin −0.94. Few rugs (3) — the losses are many small stops.
+- 8 coins went 3×+, averaging only +14% on the 20% stop (Air 8.2×, Solve 8.4× both sold at a loss); 4 not bought by a live book.
+- Runners vs duds: runners had lower fees per $10K volume (median 1.5 vs 13 vs rugs 451), more traders (312 vs 169), slower move (180 s vs 60 s for rugs), lower 1-min share of 5-min buyers.
+- Fees per $10K volume < 1: 25 buys h20 +0.78 / t30 +1.30 (each third positive at t30), but without the best 3 −0.70 / −0.89. Before the 28 Nov fit −0.26 (19), after +1.03 (6).
+- The four experiment rules (FLOW/SPEED/ACTIVE/QUIET, fitted to 28 Nov 09:40): after the fit only 2–3 coins each, all carried by one coin (B9wbjD +205%). Not evidence.
+- Rule search: 31 of the top 100 first-half rules stayed positive, but shuffled data gives 0–53 — indistinguishable from chance.
+- Conclusion: no proven FAST rule; sample too small. Only lead: low fees per $10K volume (same lead as GBGER note 29 Nov).
