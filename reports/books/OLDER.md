@@ -3422,3 +3422,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - SLEEP screen (live): 168 buys, 0 rugs, 33 runners, h20 −0.70 / h30 −2.58. + fees ≥5: 99 buys, 19 runners, h20 −2.60 — worse; the screened coins with fees <5 made +1.90 (69 buys, 14 runners).
 - SURF screen: 186 buys, 3 rugs, 37 runners, h20 −1.49; + fees ≥5: 99 buys, 0 rugs, 19 runners, h20 −2.60 — cuts the 3 rugs but costs half the runners and money.
 - Told him: the data says no to both as automatic rules while the screen is on; a 30% stop only pays when he sells the runners by hand.
+
+## Check 30 Nov 2026, 17:58 UK
+- Fine. c29c932 started 17:27:53, 904 MB at 30 min. Mode SLEEP. Jupiter limited 0 (credits/h 31,039, up from ~26,600 — the 5-s list and the top-list checks), GMGN limited 1, feed reconnects 0. No paused/FAST/FARM-21K buy.
+- NEW-FOUND: feed 730 (old 724 — counted only; 6 known; 2 new earlier), top-list checks 72, 298 young coins seen, 285 known, 0 new; 10 "too late" — but NAT, OHSHIT, DELIA, GIVE, Biscuit, AI had been SEEN before the 17:27 restart: seenAt was memory only → false misses. Fixed (seen list saved over a restart), commit after 18:00. No NEW-FOUND buy yet.
+- New buys: 7 HIT50-NOW in 4 min 17:10–17:14 (J4guNh −6%, Gxnwtf −5%, PFPL2 −23%, OHSHIT AHJEdT −10%, 3f4KqJ −21%, SOL G6LX7s −8%, E4JUoe −27%); Gxnwtf NEW-20M +124% (NEW-5M −23%, NEW-15M −28%); BENI HIT50-NOW +3%; NEW-5M: PFPL2 −8%, OHSHIT C75dWV −22% (NEW-10M −24%), BUNK −17%, GRAFO −48%, AI BJtRaz −21%. Screen skipped: PQC, addog, Anthropic 6r9DsA, AI BJpD6f. No new $100K coin.
+- 17:57: ChatGPT prompt for the HIT50-NOW rules (30% stop / 5 SOL fee): exports/CHATGPT_hit50_rules_prompt_3011.md with fresh export ALL_live_buys_with_views_3011_1800.csv.
