@@ -3330,3 +3330,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Evidence: FARM-90K history, buys under $21K: 28 buys, h20 +9.67 SOL (thirds +5.92/+1.89/+1.86; without best 3 coins +3.91); no-stop estimate at $85K ≈ +9.92; none bought by a live book. Forward since the pause: 9 such coins, 2 reached $100K.
 - FARM-90K stays paused (card and history kept). Snowball unban: left to the owner on the page.
 - Review at 50 buys, decide at 100.
+
+## Check 30 Nov 2026, 12:49 UK
+- Published data 12:40 (state 12:38, still 7b62181 before the 12:39 restart; log shows "FARM-21K ON" 12:39:48 and a clean start 12:39:53). RSS 919 MB at 25 min before the restart. Mode SLEEP (since 01:08). Publish job f21a queued.
+- New buys: ZAZU HqKamk — #3123 NEW-5M $19K 12:24 −22%; #3124 NEW-10M $13K 12:29 −17%. No HIT/BACK buys; no new $100K coin (runners 150).
+- Snowball (banned; owner asked to unban): FARM-90K bought it 9 times — 5 lost the whole stake (rugs, even at the 20% trail), 2 about 0, 1 +8%, 1 (#955, max 3.2×) about 0 at h20. Only 1 of the 9 was under $21K (#1438, −100%). Since the ban, 4 Snowball coins at $15K–19.8K would have been FARM-21K buys. Told the owner before he unbans.
