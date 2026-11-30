@@ -3355,3 +3355,4 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - The four experiment rules (FLOW/SPEED/ACTIVE/QUIET, fitted to 28 Nov 09:40): after the fit only 2–3 coins each, all carried by one coin (B9wbjD +205%). Not evidence.
 - Rule search: 31 of the top 100 first-half rules stayed positive, but shuffled data gives 0–53 — indistinguishable from chance.
 - Conclusion: no proven FAST rule; sample too small. Only lead: low fees per $10K volume (same lead as GBGER note 29 Nov).
+- 13:2x UK (owner "add them to the trench"): FAST-3M and FAST-5M un-paused, buy only in TRENCH (spec TRENCH_ONLY = FARM-21K, FAST-3M, FAST-5M); FAST-1M stays paused and is off the page (REMOVED). FLOW/SPEED/ACTIVE/QUIET cards kept (they read FAST-3M/5M buys).
