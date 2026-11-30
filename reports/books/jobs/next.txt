@@ -1,1 +1,1 @@
-dko3 coin_probe.mjs DB DKo57oeA89eD1YLZv6R8Cfee8CP17XnoL8kAC9AUpump
+ncm1 nc_minute.mjs DB 1796052625 10
