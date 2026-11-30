@@ -3232,3 +3232,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: restarted 06:49:51 on db8b3ed (log "[web] :8793 / [feed] up"; state.json still shows 655d56a until the next dump). RSS 957 MB before the restart. SLEEP. GMGN limited 6. No paused-book buy.
 - NEW: Retard 4CwyVz NEW-5M +49% (3.03×; ratio 1.05 → skipped by the fee line), NEW-10M −26%, NEW-20M −4%; cyber NEW-5M −30% (0.88), NEW-10M +24%; TITS NEW-5M −23% (0.75).
 - FEE LINE (24 NEW-5M coins since 00:52): kept ≥1.07 (11) avg −15%; skipped (13) avg −1%. NEW5M-FEE (11): 1 win. Live so far the line has not helped — note for the 100-coin review.
+
+### 30 Nov 07:31 UK — check (data 07:20)
+- Fine: db8b3ed up 30 min (started 06:49:45), RSS 751 MB. SLEEP. GMGN limited 0, Jupiter errors 4. No paused-book buy.
+- Quiet half-hour: only HIT50-NOW Chadmas −20% (top10 21%). The NEW books are looking (744 looks since 06:50) — none passed (mostly top holders / holders).
+- 07:15: exported ALL_books_buys_3011.csv (2,823 buys, all readings, all 24 exits) and FOLLOW_books_buys.csv; owner sending ChatGPT a full-analysis prompt with the GitHub raw links (repo is public).
