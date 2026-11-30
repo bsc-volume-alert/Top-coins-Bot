@@ -3269,3 +3269,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - BACK50 #3082 PEPE 8oZ3A4 (with HIT50-NOW) $51K 08:31 → +14% (1.78×; from NEW-10M #3078 −8%). BACK tally 12 closed: +11, +45, −9, +31, +27, −21, −15, −10, −11, +76, −7, +14.
 - HIT50-NOW BUBBLE 12CPvP open (1.89×). SLEEP screen skipped TESLA (5,086 sells).
 - 08:45 (owner): his hand selling measured on 72 wallet coins (export to 29 Nov): median sale 2.07× (30 at 1–2×, 18 at 2–3×, 16 at 3–5×, 4 at 5×+, 4 under 1×); median 24 min after the buy; median 57% of the peak. "Sell all at 2×/3×, otherwise stop 50% under the buy" on all 1,268 wallet coins ≈ −190 / −254 SOL vs h20 −56 → his edge = the bot's 20% stop on most coins + stepping in only on runners. Needs price paths to automate.
+
+### 30 Nov 09:39 UK — check (data 09:31)
+- Fine: db8b3ed up 160 min, RSS 793 MB. SLEEP. GMGN limited 3. No paused-book buy.
+- HIT50-NOW BUBBLE 12CPvP +48% (1.89×; top10 32%). Screen skipped Grok AI EKww2g (4,788 sells).
+- NEW5M-FEE: 止痛药 D5Yb4K 1.12 +12% (NEW-5M +12%); RIKU CST6ai 1.09 −12% (NEW-5M −13%, then 2.0×). Tally (13): −27, −19, −26, −17, −12, −19, +26, −3, −26, −14, −16, +12, −12.
+- NEW: RIKU CST6ai NEW-10M +52% (bundlers 55%); RIKU GfvXgw NEW-5M −31% (0.91, skipped); 止痛药 NEW-10M −32%.
+- FEE LINE (27 NEW-5M coins): kept (13) avg −13%; skipped (15) avg −5%.
