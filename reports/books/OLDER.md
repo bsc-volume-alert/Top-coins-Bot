@@ -3376,3 +3376,8 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 ## Check 30 Nov 2026, 14:36 UK
 - Fine. 6733285 up 70 min, 843 MB (+141 in 30 min). Mode SLEEP. Jupiter limited 0, GMGN 0. No paused/FAST/FARM-21K buy.
 - New: INFINITE daKZvB — HIT50-NOW −7%, NEW-5M −23%, NEW-10M +391% (at $18K), NEW-15M −14%, NEW-20M +63%; BACK100 cancelled (wallet held it — correct). INFINITE Fu1qKC — HIT50-NOW +3%, NEW-5M +15%, NEW-10M −12%, NEW-15M +36%. PEELY NEW-5M +18%, NEW-10M −12%, NEW-15M open. Screen skipped HULKED TBBW3s (HIT50-NOW). Earlier skips: HULKED mDtXU4 top10 81%, Blade 3mPV9J top10 37% — neither ran. Runners 150 (bought 2).
+
+## Check 30 Nov 2026, 15:09 UK
+- Fine. 6733285 up 100 min, 989 MB (+146 in 30 min). Mode SLEEP. Jupiter limited 0, GMGN 0. No paused/FAST/FARM-21K buy.
+- New: PEELY DvnHdX NEW-20M +19%; 1492 NEW-10M −22%; LUNG NEW-5M −29%, NEW-10M −20%; QUANT NEW-5M −35%. Screen skipped PEELY 83SMZA (HIT50-NOW). No new $100K coin.
+- 14:47–14:49 owner asked why INFINITE (NEW-10M +391%) was not in his held box: wallet = HIT50-NOW's first buy at 14:05, sold by the 20% stop at −7.4% before the run. Offered: test "wallet re-entry when a NEW book buys a coin the wallet already sold" on history (waiting for "test it").
