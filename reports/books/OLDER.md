@@ -3096,3 +3096,10 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - It works for NEW-5M only (≥1.07: 108 +3.53, halves +2.60/+0.93); NEW-10M −1.06, NEW-15M −2.76, NEW-20M −2.13 even with it — no exit or reading made 10M/15M/20M positive.
 - Did NOT hold out of sample: bundlers ≥41% (+5.15 after, −0.85 before), bot wallets ≥54%. Other readings (top10 within 16–30%, snipers, holders, insiders, liquidity, mc) — no stable split.
 - Caveat: the Jupiter 1-h volume arrives ~0.25–1 s after the buy today (entry.mk) — a live rule would have to wait for it before buying.
+
+### 30 Nov 00:05 UK — check (data 23:59, forced by job sm2959)
+- 3b21082 LIVE (started 23:50:31), SLEEP; buying HIT50-NOW, NEW-5M/10M/15M/20M, BACK50, BACK100 — pauses applied. RSS 1,125 MB at 5 min up (host 2.3 GB free) — watch. Publish gap 23:37→23:59 = the two restarts (publisher waits 10 min after each).
+- No buy yet on the new screen. Old-rule SLEEP skips 23:20–23:40: Simpsons (top10 80%, 5,033 Jup sells), Mercedes (top10 80%). crackcoin HIT50-NOW −21% (top10 30.1%).
+- CIRG F3whvW (owner's chart): bought NEW-10M 23:36 $27.6K −20% (1.72×), NEW-20M 23:46 $33.5K +7%. Fees per $10K vol 0.91 / 0.87.
+- Fee-per-volume line (≥1.07) on tonight's NEW-5M: kept UI +80%, SATOSHI −23%, PORN −26%; would skip MM −27%, Inverse −27%, claus −24% (1.01), nothing −46%.
+- eyQ3pB…SBB (owner's lookup): skipped correctly — GMGN top10 88.4%, Jupiter 89.2%, dev 85%, snipers 85%, 61 holders at $146K.
