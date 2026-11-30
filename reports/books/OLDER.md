@@ -3289,3 +3289,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 
 ### 30 Nov 11:15 UK — check (data 11:12)
 - Fine: db8b3ed up 260 min, RSS 812 MB (flat). SLEEP. GMGN limited 3. No paused-book buy. Quiet: one buy — HIT50-NOW "If" H3xb2N −17% (top10 30%).
+
+### 30 Nov 11:46 UK — check (data 11:43)
+- Fine: db8b3ed up 290 min, RSS 813 MB (flat). SLEEP. GMGN limited 3. No paused-book buy.
+- XSTR 6Be232: NEW-5M −22% (ratio 1.06, skipped by the fee line; bundlers 53%), NEW-10M −37%, NEW-15M −24%, NEW-20M +37%. ABTC NEW-5M −22% (0.95). PUMPGASM NEW-10M +12%.
+- SLEEP screen skipped PUMPGASM 9Bb9Dw (top10 12.9% — the 14% floor), mihao (top10 45%, 3,964 sells), CI (5,962 sells).
+- FEE LINE (32 NEW-5M coins): kept (13) avg −13%; skipped (19) avg −8%.
