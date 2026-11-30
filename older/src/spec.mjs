@@ -74,7 +74,9 @@ export const PAUSED = { t: 1795934824, since: "29 Nov, 06:47", books: ["FARM-90K
 // views are not shown and make no new buy (all in PAUSED above). Nothing is deleted: their buys stay in the database and in
 // reports/books/exports/FOLLOW_books_buys.csv. Why: 21 follow-up runners were all bought first, cheaper, by NEW-5M/10M/20M (live); on the same 168
 // coins waiting cost ~12–14 SOL; two independent searches (Claude, ChatGPT 554,557 masks) found no rule that holds on later coins. Undo = empty the list.
-export const REMOVED = { since: "30 Nov, 12:10", cards: ["CONFIRM-15", "CONFIRM-20", "CONFIRM-30", "WAIT5-UP", "NEW5M-FEE", "CONFIRM-15-FEE1", "CONFIRM-20-FEE1", "CONFIRM-30-FEE1"] };
+export const REMOVED = { since: "30 Nov, 12:10", cards: ["CONFIRM-15", "CONFIRM-20", "CONFIRM-30", "WAIT5-UP", "NEW5M-FEE", "CONFIRM-15-FEE1", "CONFIRM-20-FEE1", "CONFIRM-30-FEE1", "FARM-90K"] }; // FARM-90K added 30 Nov 12:49 UK (owner: "remove, obviously we don't need farm 90k"; its profitable part under $21K is FARM-21K)
+// TRENCH ONLY (owner 30 Nov 2026 12:49 UK "keep the other one in trench mode for now"): these books buy only while the mode is TRENCH; a buy already held keeps its own sale rules in every mode
+export const TRENCH_ONLY = ["FARM-21K"];
 export const HITSCREEN = { sells: 2500, top10_min: 0.14, top10_max: 0.35, phish_max: 0.09, sleep_books: ["HIT50-NOW", "BACK50", "BACK100"], trade_books: ["HIT50-NOW", "HIT100-NOW"], since: "29 Nov, 23:40" };
 // SAFE / DEGEN — the owner's switch at the top of the page (29 Nov 2026 07:27 UK: "the website to press safe and it's safe mode… safe mode and
 // degen mode… make it a bit fun right at the top"). Only NEW BUYS change; selling, stakes (0.5 SOL), records and every card stay as they are.

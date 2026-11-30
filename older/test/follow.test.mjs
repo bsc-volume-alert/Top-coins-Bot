@@ -187,20 +187,22 @@ test("REMOVED (owner 30 Nov 12:09 UK): with the live run's switch on, the follow
   P.PAGE_OPTS.removed = true; try { const off = P.booksApi([], { stop: 0.25, run }); for (const k of S.REMOVED.cards) assert.ok(!off.order.includes(k), k); assert.ok(off.order.includes("NEW-5M") && off.order.includes("5M-FEE107")); } finally { P.PAGE_OPTS.removed = false; }
 });
 
-test("FARM-21K (owner 30 Nov 2026): the holder pattern only at $10K–21K, every row sold at $85K, the wallet row keeps only a 70% stop under the buy price (no trail, no half at 2×), in every mode", async () => {
+test("FARM-21K (owner 30 Nov 2026): the holder pattern only at $10K–21K, bought only in TRENCH (12:49 UK), every row sold at $85K, the wallet row keeps only a 70% stop under the buy price (no trail, no half at 2×) whatever the mode later", async () => {
   const { BOOK_MODE } = await import("../src/book.mjs");
-  assert.deepEqual(S.FARM_LOW, { family: "FARM-21K", holders: [1800, 2800], vol_max_usd: 40_000, mc: [10_000, 21_000], target_usd: 85_000, safety_stop: 0.7 });
+  assert.deepEqual(S.FARM_LOW, { family: "FARM-21K", holders: [1800, 2800], vol_max_usd: 40_000, mc: [10_000, 21_000], target_usd: 85_000, safety_stop: 0.7 }); assert.deepEqual(S.TRENCH_ONLY, ["FARM-21K"]); assert.ok(S.REMOVED.cards.includes("FARM-90K"));
   assert.equal(isFarm({ holders: 2000, vol: 15_000, mc: 15_000 }, S.FARM_LOW), true); assert.equal(isFarm({ holders: 2000, vol: 15_000, mc: 25_000 }, S.FARM_LOW), false); assert.equal(isFarm({ holders: 2000, vol: 15_000, mc: 21_000 }, S.FARM_LOW), false);
-  for (const mode of ["sleep", "surf", "trench"]) {
-    BOOK_MODE.row = true; const w = world({ books: [...POOL, "FARM-90K", "FARM-21K"] }); w.eng.setMode(mode); const C = { holders: 2000, vol: 15_000, mc: 17_000 };
-    w.add(A, T0, C); w.add(B, T0, { ...C, mc: 30_000 }); w.t = T0 + 20; await w.pass(); w.t = T0 + 301; await w.pass(); await w.price(1.1); BOOK_MODE.row = false;
-    const [e] = w.of("FARM-21K"); assert.ok(e, mode); assert.equal(e.mint, A); assert.equal(w.of("FARM-21K").length, 1, "the $30K coin is not FARM-21K's"); assert.equal(e.status, "filled");
+  const C = { holders: 2000, vol: 15_000, mc: 17_000 };
+  for (const mode of ["sleep", "surf"]) { const w = world({ books: [...POOL, "FARM-21K"] }); w.eng.setMode(mode); w.add(A, T0, C); w.t = T0 + 20; await w.pass(); w.t = T0 + 301; await w.pass(); assert.equal(w.of("FARM-21K").length, 0, mode + ": not bought outside TRENCH"); }
+  for (const later of ["trench", "sleep", "surf"]) {
+    BOOK_MODE.row = true; const w = world({ books: [...POOL, "FARM-90K", "FARM-21K"] }); w.eng.setMode("trench");
+    w.add(A, T0, C); w.add(B, T0, { ...C, mc: 30_000 }); w.t = T0 + 20; await w.pass(); w.t = T0 + 301; await w.pass(); await w.price(1.1); BOOK_MODE.row = false; w.eng.setMode(later);
+    const [e] = w.of("FARM-21K"); assert.ok(e, later); assert.equal(e.mint, A); assert.equal(w.of("FARM-21K").length, 1, "the $30K coin is not FARM-21K's"); assert.equal(e.status, "filled");
     assert.ok(Math.abs(e.tp - 85 / 17) < 1e-9, "target $85K from $17K"); assert.equal(w.nc.stats.farms["FARM-21K"].bought, 1);
     const row = () => e.versions.find((v) => v.policy === "mode"); assert.ok(row(), "the wallet row");
-    w.setMc(A, 50_000); await w.price(11); assert.equal(row().status, "open", mode + ": nearly 3×, no half"); assert.ok(!row().half);
-    w.setMc(A, 20_000); await w.price(11); assert.equal(row().status, "open", mode + ": −60% from the high, no trail");
-    w.setMc(A, 4_000); await w.price(11); assert.equal(row().reason, "buy-stop", mode + ": the 70% safety stop");
+    w.setMc(A, 50_000); await w.price(11); assert.equal(row().status, "open", later + ": nearly 3×, no half"); assert.ok(!row().half);
+    w.setMc(A, 20_000); await w.price(11); assert.equal(row().status, "open", later + ": −60% from the high, no trail");
+    w.setMc(A, 4_000); await w.price(11); assert.equal(row().reason, "buy-stop", later + ": the 70% safety stop");
   }
-  BOOK_MODE.row = true; const w = world({ books: [...POOL, "FARM-21K"] }); w.eng.setMode("sleep"); w.add(A, T0, { holders: 2000, vol: 15_000, mc: 17_000 }); w.t = T0 + 20; await w.pass(); w.t = T0 + 301; await w.pass(); await w.price(1.1); BOOK_MODE.row = false;
+  BOOK_MODE.row = true; const w = world({ books: [...POOL, "FARM-21K"] }); w.eng.setMode("trench"); w.add(A, T0, C); w.t = T0 + 20; await w.pass(); w.t = T0 + 301; await w.pass(); await w.price(1.1); BOOK_MODE.row = false;
   const [e] = w.of("FARM-21K"); w.setMc(A, 90_000); await w.price(11); assert.equal(e.versions.find((v) => v.policy === "mode").reason, "target", "sold at $85K");
 });

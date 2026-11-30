@@ -358,7 +358,7 @@ export class Engine {
   // SAFE / DEGEN (spec MODES): SAFE adds the later / follow-up books to the books that make no new buy, on top of the run's own list and
   // the paused books (kept in _base); DEGEN goes back to exactly that list. the HIT screen is applied at the buy (_hitScreen).
   setMode(m, t = Date.now() / 1000) { m = S.MODE_OLD[m] || m; if (!S.MODES.modes.includes(m)) return { ok: false, why: "unknown mode" }; if (!this._base) this._base = new Set(this.inactive);
-    this.inactive = new Set(this._base); if (m === "sleep") for (const f of S.MODES.safe_off) this.inactive.add(f); const was = this.mode || null; this.mode = m; setBookMode(m);
+    this.inactive = new Set(this._base); if (m === "sleep") for (const f of S.MODES.safe_off) this.inactive.add(f); if (m !== "trench") for (const f of S.TRENCH_ONLY) this.inactive.add(f); const was = this.mode || null; this.mode = m; setBookMode(m);
     // leaving TRENCH: the 20% stop takes over FROM NOW — every wallet row still held starts its high again from the next price (owner 16:15 UK)
     if (was === "trench" && m !== "trench") for (const e of this.entries.values()) for (const v of e.versions || []) if (v.policy === "mode" && v.status === "open") { v.peak = null; v.modeT = t; } this.modeT = was === m ? (this.modeT ?? t) : t; return { ok: true, mode: m, was, t: this.modeT }; }
   // THE HIT SCREEN (spec HITSCREEN, owner 29 Nov 2026 23:36 UK): checked at the buy on GMGN's reading. SLEEP: HIT50-NOW and BACK50/100 buy only
