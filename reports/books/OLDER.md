@@ -3263,3 +3263,9 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - NEW-5M LIZO −28% (ratio 0.79, skipped by the fee line; bundlers 30%). NEW-10M PEPE −8% (then 2.36×).
 - SLEEP screen skipped RUSTLESMOM (top10 6%, 7,004 sells), VENOM (top10 72%).
 - FEE LINE (25 NEW-5M coins): kept (11) avg −15%; skipped (14) avg −3%.
+
+### 30 Nov 09:07 UK — check (data 09:01)
+- Fine: db8b3ed up 130 min, RSS 704 MB. SLEEP. GMGN limited 3. No paused-book buy.
+- BACK50 #3082 PEPE 8oZ3A4 (with HIT50-NOW) $51K 08:31 → +14% (1.78×; from NEW-10M #3078 −8%). BACK tally 12 closed: +11, +45, −9, +31, +27, −21, −15, −10, −11, +76, −7, +14.
+- HIT50-NOW BUBBLE 12CPvP open (1.89×). SLEEP screen skipped TESLA (5,086 sells).
+- 08:45 (owner): his hand selling measured on 72 wallet coins (export to 29 Nov): median sale 2.07× (30 at 1–2×, 18 at 2–3×, 16 at 3–5×, 4 at 5×+, 4 under 1×); median 24 min after the buy; median 57% of the peak. "Sell all at 2×/3×, otherwise stop 50% under the buy" on all 1,268 wallet coins ≈ −190 / −254 SOL vs h20 −56 → his edge = the bot's 20% stop on most coins + stepping in only on runners. Needs price paths to automate.
