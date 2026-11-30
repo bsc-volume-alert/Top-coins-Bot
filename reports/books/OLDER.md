@@ -3209,3 +3209,11 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - SLEEP screen skipped Anthropic SoD6UB (top10 55%, 3,188 sells), Coinbase (top10 60%, 3,446 sells).
 - FEE LINE TALLY (NEW-5M since 00:52, 19 coins): kept (10) avg −15%; skipped (9) avg +4%. NEW5M-FEE (10): −27, −19, −26, −17, −12, −19, +26, −3, −26, −14.
 - Pattern tonight: Calloor CPcLVe (5.35×) and DUCK (5.88×) both sold by the 20% stop at a loss before running — supports testing the "20% before 2×, 30% after" row and the wallet exit study.
+
+### 30 Nov 05:57 UK — check (data 05:44)
+- Fine: 655d56a up 290 min, RSS 918 MB (flat). SLEEP (since 01:08). GMGN limited 6. No paused-book buy.
+- DUCK 7jx6yA: BACK50 #3051 (with HIT50-NOW) bought $51.5K 05:11 → +76% (3.45×). BACK100 #3052 bought $105K 05:14:59 → −7% (from NEW-5M #3044 "the 20% stop sold it").
+- TO INVESTIGATE (possible bug): BACK100 #3052 should have been blocked if BACK50 #3051 still held at 05:14:59 (its half at 2× needs ~$103K, i.e. after that moment). A local test with the wallet row on blocks it (blocked_held 1), so check on the server: job `coin_state.mjs DB 7jx6yAoM1EpShvFTeS6YsVAq9Myr3LWGapQERQgHpump` and the wallet row of #3051 (when it sold). Cost here −7% (small).
+- HIT50-NOW WIN 8Q9iP6 −27% (top10 14.7%, ratio 0.01). SLEEP screen skipped TikTok FDCNio (10,803 sells), MBENCH (top10 3.0%, 7,498 sells), FOMO (3,106 sells).
+- NEW5M-FEE: OSCAR 1.25 −16% (NEW-5M −11%). Tally (11): −27, −19, −26, −17, −12, −19, +26, −3, −26, −14, −16. FEE LINE (20 NEW-5M coins): kept (11) avg −15%; skipped (9) avg +4%.
+- BACK tally (11 closed): +11, +45, −9, +31, +27, −21, −15, −10, −11, +76, −7.
