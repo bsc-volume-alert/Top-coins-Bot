@@ -3286,3 +3286,6 @@ Columns 24h / 12h / 6h auto sell / you + auto together / you alone. Tap a headin
 - Fine: db8b3ed up 220 min, RSS 802 MB (flat). SLEEP. GMGN limited 3. No paused-book buy.
 - NEW-5M BRRR −14% (0.95), ACTII −17% (0.98; bundlers 46%) — both skipped by the fee line. FEE LINE (30 coins): kept (13) avg −13%; skipped (17) avg −6%.
 - SLEEP screen skipped HIT50-NOW GTA 6 (top10 58%, 4,026 sells), JPILL (top10 57%) and BACK100 RIKU CST6ai at $103K (5,225 sells).
+
+### 30 Nov 11:15 UK — check (data 11:12)
+- Fine: db8b3ed up 260 min, RSS 812 MB (flat). SLEEP. GMGN limited 3. No paused-book buy. Quiet: one buy — HIT50-NOW "If" H3xb2N −17% (top10 30%).
