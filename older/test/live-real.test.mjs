@@ -39,7 +39,7 @@ test("refuses: not a signer, too many signers, a transfer over the order, a non-
   assert.throws(() => signTx(tx([w.address], [OTHER, SPL_TOKEN], [{ prog: SPL_TOKEN, acc: [1, 1, 0], data: [4, 1, 0, 0, 0, 0, 0, 0, 0] }]), w, opt), /delegate approval/);
 });
 
-const fakeJup = (w, { exec = [{ status: "Success", signature: "S", inputAmountResult: "20000000", outputAmountResult: "123456" }], order = {} } = {}) => { const calls = [];
+const fakeJup = (w, { exec = [{ status: "Success", signature: "S".padEnd(88, "x"), inputAmountResult: "20000000", outputAmountResult: "123456" }], order = {} } = {}) => { const calls = [];
   const f = async (url, init) => { calls.push([url, init?.method]); const u = new URL(url);
     if (u.pathname.endsWith("/order")) { const buy = u.searchParams.get("inputMint") === WSOL, amt = u.searchParams.get("amount");
       const body = { inputMint: u.searchParams.get("inputMint"), outputMint: u.searchParams.get("outputMint"), inAmount: amt, outAmount: "123456", feeBps: 50, requestId: "R1", taker: u.searchParams.get("taker"),
@@ -50,7 +50,7 @@ const fakeJup = (w, { exec = [{ status: "Success", signature: "S", inputAmountRe
 const MINT = "MintAAApump";
 
 test("a real-path buy and sale through the controller: order → check → sign → journal → execute; tokens and SOL from Jupiter's reply", async () => {
-  const w = loadWallet(wfile()), { f, calls } = fakeJup(w, { exec: [{ status: "Success", signature: "S1", inputAmountResult: "20000000", outputAmountResult: "123456" }, { status: "Success", signature: "S2", inputAmountResult: "123456", outputAmountResult: "21000000" }] });
+  const w = loadWallet(wfile()), { f, calls } = fakeJup(w, { exec: [{ status: "Success", signature: "S1".padEnd(88, "x"), inputAmountResult: "20000000", outputAmountResult: "123456" }, { status: "Success", signature: "S2".padEnd(88, "x"), inputAmountResult: "123456", outputAmountResult: "21000000" }] });
   const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f }), clock: () => 1.8e9 }); await lc.reconcile();
   const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" }); assert.equal(b.ok, true, b.why); assert.equal(lc.inventory(MINT).tok, 123456);
   assert.ok(lc.orders(MINT)[0].payload.includes("signedTransaction"), "the signed transaction is in the journal");
@@ -64,7 +64,7 @@ test("a reply that does not match the request is never signed or sent (and is a 
     const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" }); assert.equal(b.state, "failed", JSON.stringify(order)); assert.equal(calls.filter(([u]) => /execute/.test(u)).length, 0, "nothing executed"); }
 });
 test("execute times out: unknown; asking again with the SAME signed transaction resolves it — no new order is made", async () => {
-  const w = loadWallet(wfile()), { f, calls } = fakeJup(w, { exec: [new Error("timeout"), { status: "Success", signature: "S1", inputAmountResult: "20000000", outputAmountResult: "500" }] });
+  const w = loadWallet(wfile()), { f, calls } = fakeJup(w, { exec: [new Error("timeout"), { status: "Success", signature: "S1".padEnd(88, "x"), inputAmountResult: "20000000", outputAmountResult: "500" }] });
   const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f }), clock: () => 1.8e9 }); await lc.reconcile();
   const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" }); assert.equal(b.state, "unknown");
   assert.equal(await lc.resolve(b.id), "confirmed"); assert.equal(lc.inventory(MINT).tok, 500); assert.equal(calls.filter(([u]) => /\/order/.test(u)).length, 1, "one order only");
@@ -78,7 +78,50 @@ test("a whole-process restart after a send that timed out: a NEW executor resolv
   const w = loadWallet(wfile()), path = join(mkdtempSync(join(tmpdir(), "lr2-")), "l.db");
   const a = fakeJup(w, { exec: [new Error("timeout")] }); let lc = new LiveController({ path, executor: new JupiterExecutor({ wallet: w, fetchImpl: a.f }), clock: () => 1.8e9 }); await lc.reconcile();
   const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" }); assert.equal(b.state, "unknown"); lc.close();
-  const z = fakeJup(w, { exec: [{ status: "Success", signature: "S9", inputAmountResult: "20000000", outputAmountResult: "777" }] }); // a fresh process: nothing in memory
+  const z = fakeJup(w, { exec: [{ status: "Success", signature: "S9".padEnd(88, "x"), inputAmountResult: "20000000", outputAmountResult: "777" }] }); // a fresh process: nothing in memory
   lc = new LiveController({ path, executor: new JupiterExecutor({ wallet: w, fetchImpl: z.f }), clock: () => 1.8e9 + 60 }); const rc = await lc.reconcile();
   assert.equal(rc.ready, true); assert.equal(lc.inventory(MINT).tok, 777); assert.equal(z.calls.filter(([u]) => /\/order/.test(u)).length, 0, "no new order: only the same signed transaction asked about");
+});
+
+// ChatGPT final review (1 Dec 2026): each signer / executor point as a test
+const cu = (k, v) => { const b = Buffer.alloc(k === 2 ? 5 : 9); b[0] = k; if (k === 2) b.writeUInt32LE(v, 1); else b.writeBigUInt64LE(BigInt(v), 1); return [...b]; };
+const CB = "ComputeBudget" + "111111111111111111111111111111";
+test("signer: the SUM of System transfers is capped, the priority fee is capped, burns refused, a malformed transaction refused", () => {
+  const w = loadWallet(wfile()), opt = { maxLamportsOut: 25_000_000 };
+  assert.throws(() => signTx(tx([w.address], [OTHER, SYS], [{ prog: SYS, acc: [0, 1], data: transfer(15_000_000) }, { prog: SYS, acc: [0, 1], data: transfer(15_000_000) }]), w, opt), /in all are more/);
+  assert.throws(() => signTx(tx([w.address], [OTHER, CB], [{ prog: CB, acc: [], data: cu(2, 1_400_000) }, { prog: CB, acc: [], data: cu(3, 5_000_000) }]), w, opt), /priority fee/);
+  assert.doesNotThrow(() => signTx(tx([w.address], [OTHER, CB], [{ prog: CB, acc: [], data: cu(2, 300_000) }, { prog: CB, acc: [], data: cu(3, 100_000) }]), w, opt));
+  assert.throws(() => signTx(tx([w.address], [OTHER, SPL_TOKEN], [{ prog: SPL_TOKEN, acc: [1, 1, 0], data: [8, 1, 0, 0, 0, 0, 0, 0, 0] }]), w, opt), /burn/);
+  assert.throws(() => signTx(Buffer.from(tx([w.address], [OTHER], [])).subarray(0, 60).toString("base64"), w, opt));
+});
+test("signer: the transaction id is ours only when the wallet signs first; with Jupiter's gas payer first it is left for Jupiter's answer", () => {
+  const w = loadWallet(wfile()); assert.ok(signTx(tx([w.address], [OTHER], []), w, { maxLamportsOut: 0 }).txid); assert.equal(signTx(tx([GAS, w.address], [OTHER], []), w, { maxLamportsOut: 0 }).txid, null);
+});
+const RPC = "https://rpc.test/";
+const fakeAll = (w, { exec, chain = {}, order = {} } = {}) => { const j = fakeJup(w, { exec, order }); const calls = j.calls;
+  const f = async (url, init) => { if (url === RPC) { const b = JSON.parse(init.body); calls.push(["rpc:" + b.method]); const r = chain[b.method]; const out = typeof r === "function" ? r(b.params) : r ?? null; return { ok: true, status: 200, text: async () => JSON.stringify({ result: out }) }; } return j.f(url, init); };
+  return { f, calls }; };
+const txMeta = (w, { solDelta, tokDelta, fee = 5000, err = null, mint = MINT }) => ({ meta: { err, fee, preBalances: [1e9], postBalances: [1e9 + solDelta * 1e9], preTokenBalances: [{ owner: w.address, mint, uiTokenAmount: { amount: "0" } }], postTokenBalances: [{ owner: w.address, mint, uiTokenAmount: { amount: String(tokDelta) } }] }, transaction: { message: { accountKeys: [{ pubkey: w.address }] } } });
+test("executor: a success is read back from the chain — real tokens, real SOL spent (fees + deposit), real fee; the journal keeps Jupiter's real tx id", async () => {
+  const w = loadWallet(wfile()), sig = "Q".repeat(88), { f } = fakeAll(w, { exec: [{ status: "Success", signature: sig, inputAmountResult: "20000000", outputAmountResult: "123456" }], chain: { getTransaction: () => txMeta(w, { solDelta: -0.0222, tokDelta: 123000 }) } });
+  const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f, rpc: RPC, chainWaitMs: 0 }), clock: () => 1.8e9 }); await lc.reconcile();
+  const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" }); assert.equal(b.ok, true, b.why); const o = lc.orders(MINT)[0];
+  assert.equal(lc.inventory(MINT).tok, 123000, "the tokens that arrived"); assert.ok(Math.abs(lc.inventory(MINT).cost - 0.0222) < 1e-12, "what really left the wallet"); assert.equal(o.sig, sig); assert.equal(o.chain, 1);
+});
+test("executor: Jupiter says success but the chain says it failed → failed, with the fee", async () => {
+  const w = loadWallet(wfile()), { f } = fakeAll(w, { exec: [{ status: "Success", signature: "Z".repeat(88), outputAmountResult: "5" }], chain: { getTransaction: () => txMeta(w, { solDelta: -0.000005, tokDelta: 0, err: { InstructionError: [2, "x"] } }) } });
+  const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f, rpc: RPC, chainWaitMs: 0 }), clock: () => 1.8e9 }); await lc.reconcile();
+  const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" }); assert.equal(b.state, "failed"); assert.equal(lc.inventory(MINT), null); assert.ok(lc.orders(MINT)[0].fee_sol > 0);
+});
+test("executor: an unknown order whose blockhash expired and that is nowhere on the chain becomes final → expired; nothing new is sent", async () => {
+  const w = loadWallet(wfile()), { f, calls } = fakeAll(w, { exec: [new Error("timeout")], chain: { getSignatureStatuses: { value: [null] }, isBlockhashValid: { value: false }, getSignaturesForAddress: [] } });
+  const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f, rpc: RPC, chainWaitMs: 0 }), clock: () => 1.8e9 + 200 }); await lc.reconcile();
+  const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" }); assert.equal(b.state, "unknown"); assert.equal(await lc.resolve(b.id), "expired");
+  assert.equal(calls.filter(([u]) => /\/order/.test(u)).length, 1);
+});
+test("executor: refuses a reply missing a field, a buy with price impact over 10%, and a buy far worse than the paper price", async () => {
+  const w = loadWallet(wfile());
+  for (const [order, extra] of [[{ inputMint: undefined }, {}], [{ requestId: undefined }, {}], [{ priceImpactPct: "0.25" }, {}], [{}, { min_tok: 200000 }]]) { const { f, calls } = fakeJup(w, { order });
+    const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f }), clock: () => 1.8e9 }); await lc.reconcile();
+    const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep", ...extra }); assert.equal(b.state, "failed", JSON.stringify(order) + JSON.stringify(extra)); assert.equal(calls.filter(([u]) => /execute/.test(u)).length, 0); }
 });
