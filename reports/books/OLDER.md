@@ -4029,3 +4029,6 @@ SLEEP. Three quick trail losses: DRUSKI DiFVEj NEW-5M −19.4% (15 s; paper −2
 
 ### Check 1 Dec 21:21 UK (data 21:20)
 SLEEP. SHEEP GKnRLK NEW-5M +54.3% (+0.028; paper +55%) — SHEEP went on to $153K (runners bought 3). FSG EajySr re-bought 21:06 (HIT50-NOW/BACK50), trail 21:08:58: 0.05 → 0.0403 = −19.4% (paper −17%; the trade row merges it with the 17:27 buy). GROKTIMUS B8Tx7w HIT50-NOW −12.1% (paper −9%); WOLF AaDqYA NEW-5M −6.3% (paper −7%; first sale 21:10:38 failed — Jupiter no quotes — sold 6 s later); Ape 3qgNUR NEW-5M −30.7% (paper −22%). AST second half 0.0824 at 21:17 (3.2× its cost). Live total −0.179 SOL / 152. Wallet 1.7700 SOL at 21:17, 1 token account, no mismatch; errors 3 (the retried sale). RSS 968 MB at 230 min. Entries 3785.
+
+### Check 1 Dec 21:38 UK (data 21:31)
+SLEEP. stonker Fj1Ynt NEW-5M +36.8% (+0.019; paper +45%). LION 9K3onR buy failed (Jupiter no quotes; paper −19%). AST second half 0.0845 at 21:27. Live total −0.158 SOL / 154. Wallet 1.7890 SOL at 21:27, 1 token account, no mismatch. RSS 969 MB at 240 min. Entries 3790.
