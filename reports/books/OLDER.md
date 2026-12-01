@@ -3791,3 +3791,11 @@ LIVE STOPPED: "[live] STOPPED on the page" 09:47:22 (twice), then a restart onto
 - Real trades: JBeB5M NEW-5M (paper 3575) buy 10:10:00 (0.8 s) → sell 10:12:30 trail (0.9 s) +0.0023 (+4.5%; paper +18%); Phoenix NEW-5M (paper 3576) buy 10:11:29 (1.1 s) → sell 10:11:39 trail (0.9 s) −0.0216 (−42%; paper −36%). Real comes out ~6–13 points under paper (fees + the ~0.002 token-account deposit + slippage on a 0.05 stake).
 - Totals since live start: 6 real orders confirmed, result −0.0130 SOL, wallet 0.3359 SOL, no coins, no mismatch, RSS 851 MB, mode SLEEP.
 - Paper 3565–3576: research GROKTIMUS 2.9× (t20 +36%), GATEBREAKE 3.55× (top10 10.3%; t20 −9%), FIGHT 2.2×; LB01 NEW-5M 2.7× / NEW-10M 3.3× (both ended −4/−14% on the 20% trail), Mochi −55%, Complain −37%.
+
+### Check 1 Dec 10:26 UK (data 10:19)
+LIVE started again on the page 10:06:56 (885cee2 at 10:09: PAPER/LIVE buttons only change the view; START/STOP alone trades). Two more real round trips:
+| coin | book | buy | sold | SOL in → out | live | paper | gap |
+|---|---|---|---|---|---|---|---|
+| JBeB5M | NEW-5M ($22K) | 10:10:00 | 10:12:30 (trail) | 0.05152 → 0.05385 | +4.7% | +18.0% | −13.4 |
+| Phoenix 3KKnTe | NEW-5M ($15K) | 10:11:29 | 10:11:39 (trail, 10 s) | 0.05152 → 0.02993 | −43.2% | −35.9% | −7.3 |
+(snowfall HIT50-NOW +12.4% vs +18.7%, gap −6.3.) Average gap so far ≈ −9 points over 3 trades — wider on the small NEW-5M caps ($15–22K). Live total −0.0130 SOL (day loss 0.013 of 0.3). Wallet 0.3359 SOL at 10:13, 0 token accounts, no mismatch (0.3551 + 0.0023 − 0.0216 ✓). A re-buy of JBeB5M at 10:14:59 was refused by the signer ("swap pays into an account not shown to be the bot wallet's") — fixed by 76c92e3 at 10:21 (not yet running). RSS 851 MB at 5 min. SLEEP. Paper: Mochi NEW-5M −55%, Complain NEW-10M −37%, LB01 NEW-10M −4%, NEW-20M +7%, research LB01 −24%.
