@@ -4043,3 +4043,8 @@ SLEEP. Phoenix Cb9AbX NEW-5M −27% (paper −24%); coded AGA3r7 HIT50-NOW −6.
 
 ### Check 1 Dec 22:11 UK (data 22:01)
 SLEEP. USEFUL 9vkSgd NEW-5M −11.8% (paper not closed separately); SANTAHAT A6xPvC HIT50-NOW −0.3% (paper −0%); FI 6EnWZb NEW-5M −20.1% (13 s; paper −21%). AST second half 0.0914 at 21:57. Live total −0.186 SOL / 164. Wallet 1.7545 SOL at 21:57, 1 token account, no mismatch, no new errors. RSS 990 MB at 270 min. Entries 3806.
+
+### Check 22:23 UK 1 Dec (data 22:21)
+- 373acf2 since 17:27, RSS 1,008 MB, mode SLEEP. LIVE on, not paused, no mismatch. Wallet 1.7483 SOL + 1 held (8f7kmP ~0.102, ~2× its buy). 170 trades, −0.1815 SOL since live start.
+- Orders 185–196: 4L28B7 +14%; GfEFia +2%; A6xPvC ≈ flat; 9vkSgd −9%; 4V8c3Q −19%; 6EnWZb −17%. 9HSQbR buy lost ("Failed to get quotes" after retry). No slippage failures, no refusals to sign.
+- Running counts: price-impact refusals 2; buy quote failures lost 3; sale quote failures (sold next tick) 2; on-chain slippage failures 2.
