@@ -3919,3 +3919,8 @@ LIVE running (8319571; the owner had the 85%-of-paper minimum-tokens floor switc
 
 ### Check 1 Dec 16:17 UK (data 16:16)
 WALLET TOPPED UP: 1.7546 SOL at 16:10 (was 0.123 at 15:54 — ≈ +1.63 SOL added). MODE: SURF 16:01, TRENCH since 16:03 (no automatic sales except the 60% rug guard; FARM-21K/FAST books buy). 26fe3e6 started 15:56 (floor off). Live orders: Gold 7HFZF6 FARM-21K bought 16:03:41 (0.05 SOL) — owner's HAND SALE 100% requested 16:13:11 (result next check); GmkP3x NEW-10M bought 16:13:32 (log). DAY LOSS 0.277 of 0.3 (counts the open Gold buy as spent) — the stop is about one losing trade away; when it trips live stops new buys for the day. RSS 780 MB at 20 min.
+
+### Check 1 Dec 16:31 UK (data 16:26; chat …ZhL7)
+- Fine. 26fe3e6 since 15:56 (ATH-within-6 h column, 85% floor off), RSS 806 MB, mode TRENCH (owner's choice), LIVE on, no mismatch, nothing held. Owner topped up 1.7 SOL (wallet 1.7975 at the last read).
+- Real since id 76: FARM-21K 7HFZF6 (3669) 16:03:41 → SOLD BY OWNER 16:13:11, back 0.0643 (+25%); GmkP3x (3672) 16:13:31 → rule sale 16:24:17, back 0.0301 (≈ −42%; TRENCH rug guard).
+- Totals: 32 round trips, −0.2343 SOL; day loss 0.2343 of 0.3 — owner told it will pause buys soon; waiting for his new figure. Also waiting "go deploy" of babf7da (SURF 50% trail + 1 s page refresh).
