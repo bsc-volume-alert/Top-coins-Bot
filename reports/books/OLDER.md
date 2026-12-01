@@ -3849,3 +3849,9 @@ LIVE started (11f770e). New closed trades: TTerminal 9d23Vg HIT50-NOW 12:17:31 �
 
 ### Check 1 Dec 12:58 UK (data 12:48)
 LIVE started (11f770e). Quiet: no trade closed since 12:33. Log: BUY WoW DbdibS NEW-5M ($14K) 12:48:12 (after the state snapshot — next check). Live total −0.0929 SOL (15 round trips). Wallet 0.2560 SOL at 12:48 before that buy, 0 token accounts, no mismatch. RSS 895 MB at 70 min. SLEEP.
+
+### Check 1 Dec 13:04 UK (data 12:58; chat …ZhL7)
+- Fine. 11f770e, LIVE on, RSS 790 MB, SLEEP, no mismatch, no new alerts, nothing held. Day's real loss 0.1007 of the 0.3 SOL stop.
+- Real since id 37: PUMPTRA HIT50-NOW+BACK50 (3604, a BACK re-buy, allowed) 12:31:38 (0.7 s) → trail 12:33:39 (1.1 s) −0.0094 (−9.2%; paper −4%); WoW NEW-5M (3606) 12:48:11 (0.8 s) → 12:49:37 (0.6 s) −0.0077 (−15%; paper −10.9%).
+- Totals: 16 round trips, −0.1007 SOL, wallet 0.2482 SOL (−29% of the 0.3489 start). Winners 3 of 16.
+- Paper research: MrBeast (2,502 sells, just over the limit) −96%; FIGHT −44%; TLOAF 2.2× peak but −12.5% at the 20% trail.
