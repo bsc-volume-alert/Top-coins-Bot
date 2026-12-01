@@ -3610,3 +3610,10 @@ Fine. f0283b8, up 95 min, RSS 934 MB (+32 in 30 min). TRENCH. LIVE off, no real 
 
 ### 1 Dec 00:33 UK — HIT screen: phishing exception removed (3975dfb, on top of the other session's f0283b8)
 After ELBOCA (4NgxkT, HIT50-NOW 00:00 in TRENCH: top 10 57.2%, phishing 0.05%, sells 1,474, snipers 17.7%, bundlers 18.4%, 20 min after migration). The exception (SURF/TRENCH: top 10 ≥35% allowed if phishing <9%, set 29 Nov 23:11–23:36) was never tested on its own; on the 407-buy history it added ~8 coins: 3 rugs, 2 runners, ≈ −1.1 SOL vs 0 rugs for the strict screen. Now every mode: sells <2,500 AND top 10 14% to <35% (BACK still unscreened in SURF/TRENCH). Refused coins go to HIT50-ALL research on paper. Owner: "Don't want these risky coins."
+
+### Check 1 Dec 00:38 UK (data 00:29; chat …ZhL7)
+- Mode still TRENCH; deploy-ready 3718e06 still waiting for his exact "go deploy". f0283b8, RSS 815 MB, no errors, LIVE off.
+- Screen skips 14 (HIT50-NOW 10, HIT100-NOW 4); HIT50-ALL 21 signals, 10 research. Three of the new research refusals were JUST over the sells limit: GTA 7 VII copy 2,506, م 2,512 (h20 0%), Microsoft 3,022 (top 10 56%). The three GTA 7 VII research buys are three different coins with the same name (checked mints), not a repeat-buy bug.
+- HIT50-NOW passes: pork ran 4.86× but h20 +1% (the 20% trail sold early); SNGGLE +2%; ELBOCA open (top 10 57%, passed only via TRENCH's phishing rule). HIT100-NOW pork −11%.
+- NEW: SNGGLE NEW-5M +52% (2.02×), NEW-10M +8% (2.30×), NEW-15M +14%; pork NEW-5M +13% (2.85×); Burncoin +15%; losers TRENCHMAS −33%, MINERVA −40%, SORRYLESS −32%, PORK −21/−22%, pork NEW-10M −23% / NEW-15M −18%, SNGGLE NEW-20M −16%. TRENCH wallet rows again far worse (SNGGLE −61..−89%).
+- New at $100K: pork 5C4K (bought by NEW-5M/10M/15M; NEW-20M out on Jupiter top holders), XTEN ($1.25M traded, 2,339 holders — fees at 5 m, then Jupiter top holders), 景甜 (volume $14–63K), geeg/Datacat/SNGGLE/pork GjKW/MOG/XORA (holders/volume tiny), OTF ($2.5M, 1,084 holders, ZERO volume — not tradeable), OKKO/EUL/ABRCOIN (1 holder).
