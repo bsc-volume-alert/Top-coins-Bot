@@ -4026,3 +4026,6 @@ SLEEP. Three quick trail losses: DRUSKI DiFVEj NEW-5M −19.4% (15 s; paper −2
 ### Check 21:20 UK 1 Dec (data 21:10)
 - 373acf2 since 17:27, RSS 968 MB, mode SLEEP. LIVE on, not paused, no mismatch. Wallet 1.7035 SOL + 3 held (8f7kmP ~0.078, B8Tx7w ~0.053, EajySr ~0.044) ≈ 1.88 SOL in all. 146 trades, −0.1534 SOL since live start.
 - Orders 159–168: GKnRLK +59% (0.0795); 8XcfR8 ≈ flat; DiFVEj −17%, 6AfaiB −20%. No slippage failures, no refusals to sign.
+
+### Check 1 Dec 21:21 UK (data 21:20)
+SLEEP. SHEEP GKnRLK NEW-5M +54.3% (+0.028; paper +55%) — SHEEP went on to $153K (runners bought 3). FSG EajySr re-bought 21:06 (HIT50-NOW/BACK50), trail 21:08:58: 0.05 → 0.0403 = −19.4% (paper −17%; the trade row merges it with the 17:27 buy). GROKTIMUS B8Tx7w HIT50-NOW −12.1% (paper −9%); WOLF AaDqYA NEW-5M −6.3% (paper −7%; first sale 21:10:38 failed — Jupiter no quotes — sold 6 s later); Ape 3qgNUR NEW-5M −30.7% (paper −22%). AST second half 0.0824 at 21:17 (3.2× its cost). Live total −0.179 SOL / 152. Wallet 1.7700 SOL at 21:17, 1 token account, no mismatch; errors 3 (the retried sale). RSS 968 MB at 230 min. Entries 3785.
