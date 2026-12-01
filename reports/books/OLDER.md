@@ -3931,3 +3931,8 @@ LESSON (TRENCH live): a coin not watched can go from +50% to −43% before the r
 
 ### Check 1 Dec 16:51 UK (data 16:46)
 LIVE running, TRENCH. woofmas AdTtT5 NEW-5M ($19K) bought 16:27:05, not sold by hand, RUG GUARD sold it 16:39:12: 0.05153 → 0.01847 = −66.1% (the paper 20% trail sold at +0.5%). FORTFINITE DDLgQG HIT50-NOW buy refused (price impact 20.7%; paper +1%). Live total −0.2674 SOL over 33 round trips — DAY LOSS 0.267 of 0.3: one more ordinary loss trips the stop. In TRENCH live: two unwatched coins lost −42.9% and −66.1% where the paper 20% trail made +14.7% and +0.5%. Wallet 1.7644 SOL at 16:46, 0 token accounts. RSS 909 MB at 50 min. Research: MrBeast BMzdSD (refused) −95%.
+
+### 17:02 UK 1 Dec — why MICHAEL, FORTFINITE, PR, BATTLE are on paper but not live (data 16:57)
+- BATTLE (16:50:06) and MICHAEL (16:58): live paused 16:50:06 "daily loss limit" — FARM-21K D4hkgp buy-stop sale 16:48:55 took day loss to 0.322 > 0.3.
+- FORTFINITE (16:39:18, order 83): refused, Jupiter priceImpact −20.7% (in $3.66, out $2.90). Coin went $51K→$104K in 75 s; Jupiter's USD price for the token lags, so a pumping coin reads as a big loss. The paper-based minimum-tokens check already guards the real price — proposal: drop the USD price-impact gate (or refuse only above 50%).
+- PR: bought live 15:05:23 (order 68), sold 15:09:29 (order 70) for 0.0422 (−15.5%) when the SLEEP 20% trail hit (peak 1.10×, low 0.82×). Mode changed to TRENCH at 16:03; the paper wallet row is worked out with the CURRENT mode, so under TRENCH's rug guard (0.6×) PR shows as still held. Paper rewrites its past when the mode changes; live cannot. Proposal: a paper wallet row keeps the mode in force when it closed.
