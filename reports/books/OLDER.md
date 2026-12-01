@@ -4015,3 +4015,7 @@ Live by book for buys after the switch to SLEEP (17:50, closed only): NEW-5M 10 
 
 ### Check 1 Dec 20:47 UK (data 20:40)
 SLEEP, quiet. No closed trades in the snapshot; DiFVEj trail-sold 20:38:37 (after the snapshot). AST second half 0.0744 at 20:37 (cost 0.0258, ~2.9×). Live total −0.157 SOL / 136. Wallet 1.8008 SOL at 20:37, 1 token account, no mismatch, no new errors. RSS 963 MB at 190 min. Entries 3767.
+
+### Check 20:49 UK 1 Dec (data 20:40)
+- 373acf2 since 17:27, RSS 963 MB, mode SLEEP. LIVE on, not paused, no mismatch. Wallet 1.8008 SOL + 1 held (8f7kmP ~0.074). 136 trades, −0.1565 SOL since live start. Quiet half hour.
+- Orders 155–158: GWuKuE −26% (8 s hold), 31uWDV −25%. No slippage failures, no refusals to sign.
