@@ -4065,3 +4065,8 @@ SLEEP. AGI DmvG4o HIT50-NOW +18.5% (paper +23%); 2027 7qAXni NEW-5M −4.7% (pap
 
 ### Check 1 Dec 23:18 UK (data 23:12)
 SLEEP. FOMOGUY 4vNoLa HIT50-NOW +92.4% (+0.0476; half at 2× 22:52:37 then trail); Erosion 5Bg1tY NEW-5M +20.4%; PUMPCEMBER 8ixLXG HIT50-NOW −10.5% (paper −18%). A Buffett-named copycat wave from 23:01 (9 coins in 6 min): BUFFET DUYGpJ +13.8% (paper +8%); BUFFETT 9XbasU −15.6% (paper −22%); BUFFETT 9HYeQm NEW-5M −40.4% (16 s; paper −25%); BUFFET Fms4Xq refused (price impact 54.7%; paper −35%); BUFFETTCOIN 4bv1Vy NEW-5M bought 23:07:26, half at 2× 23:08:46, rest trail 23:09:38 (after snapshot). Research: Warren GB8rZp HIT50-ALL +117%. Live total −0.295 SOL / 195 (4bv1Vy counted as spent). Wallet 1.7365 SOL at 23:07, 1 token account, no mismatch, no new errors. RSS 1009 MB at 340 min. Entries 3845.
+
+### Check 23:27 UK 1 Dec (data 23:22)
+- 373acf2 since 17:27, RSS 1,009 MB, mode SLEEP. LIVE on, not paused, no mismatch. Wallet 1.8017 SOL, nothing held. 205 trades, −0.1945 SOL since live start.
+- Orders 213–232 (210–212 outside the published last-20 list): 4bv1Vy half at 2× 0.0513 + rest 0.0720 = 0.1234 from 0.05 (+147%); FfEp6U +43% (0.0714); DUYGpJ +17%; 8ixLXG −8%; 9XbasU −13%; EKqghY −19%; HRPzFN −27%, BVRciq −29% (both sold within 10 s of buying); 9HYeQm −37%. Fms4Xq refused at 54.7% price impact.
+- Running counts: price-impact refusals 3; buy quote failures lost 3; sale quote failures (sold next tick) 2; on-chain slippage failures 2.
