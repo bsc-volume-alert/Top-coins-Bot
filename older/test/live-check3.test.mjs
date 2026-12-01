@@ -217,7 +217,7 @@ test("wallet check (1 Dec 13:10 UK): a coin traded in the last minute is not com
   } finally { globalThis.fetch = realFetch; }
 });
 test("market cap bought → sold (owner 1 Dec 14:06 UK): the paper buy's market cap moved by the real price change", async () => {
-  const { ex, engine, L } = mk(); L.lc._meta("first_start", { t: 1 }); const e = paper(1, { mc: 40000 }); engine.entries.set(1, e); await L.onFill(e);
+  const { ex, engine, L } = mk(); L.lc._meta("first_start", { t: 1 }); const e = paper(1, { signalMc: 40000 }); engine.entries.set(1, e); await L.onFill(e);
   ex.next("ok", { px: 1.2 }); await L.sell(M, 1); const t = L.view().trades[0];
   assert.equal(t.mc_buy, 40000); assert.ok(Math.abs(t.mc_pct - 20) < 0.2, String(t.mc_pct)); assert.ok(Math.abs(t.mc_sold - 48000) < 100, String(t.mc_sold));
 });
