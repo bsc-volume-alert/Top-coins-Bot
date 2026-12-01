@@ -3913,3 +3913,6 @@ LIVE running, quiet: no live order since 15:16 (one later-book buy, SI NEW-20M, 
 - Real since id 72: 9LV6Wd (3663) 15:39:03 → trail 15:39:27, back 0.0383 (≈ −26%); Ddao1f (3665) 15:45:53 → 15:46:15, back 0.0392 (≈ −24%).
 - Totals: 30 round trips, −0.2257 SOL.
 - Owner asked for a 50% trail in SLEEP (15:58). Told him the facts: on the 28 coins live traded today the paper result is t20 −13.2%, t30 −24.2%, t40 −33.1%, t50 −43.6%; on all 101 paper wallet buys today t20 −11.2%, t50 −37.9% (and the spec's 410-buy history: 20% −7.48 SOL, 30% −19.17 SOL). Advised: keep 20%, stop live NEW-5M/10M (keep HIT50-NOW + BACK), or pause and read the ATH 6 h column. Waiting for his decision.
+
+### Check 1 Dec 16:00 UK (data 15:54)
+LIVE running (8319571; the owner had the 85%-of-paper minimum-tokens floor switched off at 15:17 — 56ce83e, not yet running). Closed: Kota 9LV6Wd NEW-10M 15:39:03 → 15:39:27: −24.0% live vs −21.8% paper (−2.2); Mirumi Ddao1f NEW-5M 15:45:53 → 15:46:15: −24.7% vs −13.6% (−11.1). Live total −0.2257 SOL over 30 round trips — DAY LOSS 0.226 of 0.3 (≈1–2 more average losers to the stop). Wallet 0.1232 SOL at 15:54 — only ≈1 more 0.05 buy above the reserve (0.03 + 0.056 a buy). RSS 875 MB. SLEEP. Research ABR −31%.
