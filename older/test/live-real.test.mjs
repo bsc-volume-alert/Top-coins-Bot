@@ -57,7 +57,7 @@ test("refuses: not a signer, too many signers, a transfer over the order, a non-
 const fakeJup = (w, { exec = [{ status: "Success", signature: "S".padEnd(88, "x"), inputAmountResult: "20000000", outputAmountResult: "123456" }], order = {} } = {}) => { const calls = [];
   const f = async (url, init) => { calls.push([url, init?.method]); const u = new URL(url);
     if (u.pathname.endsWith("/order")) { const buy = u.searchParams.get("inputMint") === WSOL, amt = u.searchParams.get("amount");
-      const body = { inputMint: u.searchParams.get("inputMint"), outputMint: u.searchParams.get("outputMint"), inAmount: amt, outAmount: "123456", feeBps: 50, requestId: "R1", taker: u.searchParams.get("taker"),
+      const body = { inputMint: u.searchParams.get("inputMint"), outputMint: u.searchParams.get("outputMint"), inAmount: amt, outAmount: "123456", feeBps: 50, priceImpactPct: "-0.001", requestId: "R1", taker: u.searchParams.get("taker"),
         transaction: swapTx([w.address], buy ? Number(amt) : 1_000_000, [], { inAmount: amt, sell: !buy, mint: buy ? u.searchParams.get("outputMint") : u.searchParams.get("inputMint") }), ...order };
       return { ok: true, status: 200, text: async () => JSON.stringify(body) }; }
     const r = exec.length > 1 ? exec.shift() : exec[0]; if (r instanceof Error) throw r; return { ok: true, status: 200, text: async () => JSON.stringify(r) }; };
@@ -162,4 +162,10 @@ test("ChatGPT re-check: blockhash dead, our signature found in the wallet's hist
 test("every order asks Jupiter for its own router only (DFlow / OKX / JupiterZ excluded: transactions the signer cannot check)", async () => {
   const w = loadWallet(wfile()), { f, calls } = fakeJup(w); const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f }), clock: () => 1.8e9 }); await lc.reconcile();
   await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" }); const u = calls.find(([x]) => /\/order/.test(x))[0]; assert.match(u, /excludeRouters=jupiterz,dflow,okx/);
+});
+test("price impact is read by FIELD NAME (ChatGPT check of b691c0b): priceImpact −0.149 = 0.149% passes; priceImpactPct −0.149 = 14.9% refused; priceImpactPct −1 = 100% refused; none = refused", async () => {
+  const w = loadWallet(wfile());
+  for (const [order, ok] of [[{ priceImpact: -0.149 }, true], [{ priceImpactPct: "-0.149" }, false], [{ priceImpactPct: "-1" }, false], [{ priceImpactPct: "-0.0112" }, true], [{ priceImpactPct: "" }, false]]) {
+    const { f } = fakeJup(w, { order }); const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f }), clock: () => 1.8e9 }); await lc.reconcile();
+    const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" }); assert.equal(b.state !== "failed", ok, JSON.stringify(order) + " " + (b.why || "")); }
 });

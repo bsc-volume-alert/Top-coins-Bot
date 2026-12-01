@@ -26,11 +26,14 @@ export class JupiterExecutor {
     // ONLY JUPITER'S OWN ROUTER (Metis, program JUP6…) — owner 1 Dec 10:52 UK: a sale came back through DFlow's program, the signer could not check it
     // and refused; the next try 6 s later went through Jupiter. Excluding the other routers means every order is one the signer can verify.
     const q = await this._json(`/swap/v2/order?inputMint=${inMint}&outputMint=${outMint}&amount=${amt}&taker=${this.w.address}&excludeRouters=jupiterz,dflow,okx`, { method: "GET" });
-    const ri = Math.abs(Number(q?.priceImpactPct ?? q?.priceImpact ?? 0)), imp = ri < 1 ? ri * 100 : ri; // a fraction (0.03) or a percentage (3): read as percent
+    // PRICE IMPACT BY FIELD NAME, never by size (ChatGPT check of b691c0b): priceImpact is in percentage points; priceImpactPct (deprecated) is a
+    // decimal ratio (× 100). Missing, blank or not a number → refused for a buy (unknown is not small).
+    const num = (x) => (x === null || x === undefined || String(x).trim() === "" ? null : Number(x)), pI = num(q?.priceImpact), pP = num(q?.priceImpactPct);
+    const imp = Number.isFinite(pI) ? Math.abs(pI) : Number.isFinite(pP) ? Math.abs(pP) * 100 : null, raw = `priceImpact=${q?.priceImpact ?? "-"} priceImpactPct=${q?.priceImpactPct ?? "-"} in=${q?.inUsdValue ?? "-"} out=${q?.outUsdValue ?? "-"} outAmount=${q?.outAmount ?? "-"}`;
     const bad = !q?.transaction ? `no transaction in the reply${q?.errorMessage ? " (" + q.errorMessage + ")" : ""}` : !q.requestId ? "no request id"
       : q.inputMint !== inMint ? "input mint differs or missing" : q.outputMint !== outMint ? "output mint differs or missing" : String(q.inAmount) !== String(amt) ? `amount differs or missing (${q.inAmount} for ${amt})`
       : q.taker != null && q.taker !== this.w.address ? "taker differs" : !(Number(q.outAmount) > 0) ? "no output" : Number(q.feeBps) > this.maxFeeBps ? `fee ${q.feeBps} bps over ${this.maxFeeBps}`
-      : buy && imp > this.maxImpact ? `price impact ${imp.toFixed(1)}% over ${this.maxImpact}%` // a sale is never refused for price impact: an exit must stay possible
+      : buy && imp == null ? `no readable price impact in the reply (${raw})` : buy && imp > this.maxImpact ? `price impact ${imp.toFixed(1)}% over ${this.maxImpact}% (${raw})` // the raw fields are kept in the journal for checking // a sale is never refused for price impact: an exit must stay possible
       : buy && o.min_tok && Number(q.outAmount) < o.min_tok ? `price has moved: ${q.outAmount} tokens for ${amt} lamports, the paper buy implies at least ${Math.floor(o.min_tok)}` : null;
     if (bad) throw new Error("order refused: " + bad);
     const maxOut = buy ? Number(amt) + 5_000_000 /* the SOL being swapped (wrapped) + rent/tips up to 0.005 SOL, all transfers together */ : 5_000_000;
