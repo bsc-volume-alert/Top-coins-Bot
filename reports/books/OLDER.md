@@ -3843,3 +3843,6 @@ LIVE started (11f770e), books * (all). New real trades: JIMBO Fb4k2F NEW-5M ($10
 - Real since id 29: JIMBO NEW-5M 11:58:23 (1.0 s) → trail 12:01:32 (0.9 s) +0.0069 (+13.4%; paper t20 +27%, max 1.54×); GROKCHI NEW-10M 12:12:53 (1.1 s) → 12:13:05 (0.8 s) −0.0080 (−15.4%; paper −13%); PUMPTRA NEW-5M 12:15:03 (0.9 s) → 12:18:03 (0.7 s) −0.0070 (−13.6%; paper −6.7%); TTerminal HIT50-NOW 12:17:31 (0.9 s) → 12:24:05 (0.6 s) −0.0034 (−6.6%; paper −2.5%).
 - Totals: 14 real round trips, −0.0905 SOL, wallet 0.2584 SOL (from 0.3489). Winners 3 (snowfall, JBeB5M, JIMBO). Real comes out 1–14 points under paper; average real loss per trade ≈ −0.0065 SOL (−13%).
 - New at $100K: TCC $17.5M (market cap/holders — check), HKLTU $316K (holders); 1-holder fakes ~$540K.
+
+### Check 1 Dec 12:41 UK (data 12:38)
+LIVE started (11f770e). New closed trades: TTerminal 9d23Vg HIT50-NOW 12:17:31 → 12:24:05: −6.8% live vs −2.5% paper (gap −4.3); PUMPTRA FcLgkc re-bought as BACK50 (HIT50-NOW+BACK50 at $50K, allowed) 12:31:38 → 12:33:39: ≈ −7.6% vs −4.0% (gap −3.6). 7 later-book buys correctly not copied. Live total −0.0929 SOL over 15 round trips (day loss 0.093 of 0.3); average gap −4.6 points. Wallet 0.2560 SOL at 12:38, 0 token accounts, no mismatch (room for ~4 buys). RSS 892 MB at 60 min. SLEEP. Research: MrBeast A2Qify (refused) −96% rug; TLOAF −13%; FIGHT 8WZU5k open.
