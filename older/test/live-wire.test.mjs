@@ -35,3 +35,9 @@ test("STANDBY: with the wallet loaded nothing is bought until Start is pressed; 
   L.start(true); await L.onFill(paper(2, { mint: "B" })); assert.equal(ex.sent.length, 1); L.start(false); await L.onFill(paper(3, { mint: "C" })); assert.equal(ex.sent.length, 1);
   assert.equal((await L.lc.sell({ mint: "B" })).ok, true, "a sale works in standby");
 });
+test("the wallet badge's result counts from the first Start: SOL in and out of real orders, fees, coins held at their value", async () => {
+  const engine = { entries: new Map(), mode: "sleep" }, dir = mkdtempSync(join(tmpdir(), "lw-")), ex = new MockExecutor(); const L = startLive({ engine, dir, makeExecutor: () => ex }); L.stop();
+  assert.deepEqual(L.view().result, { sol: 0, trades: 0, since: null }, "nothing before Start");
+  L.start(true); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); let r = L.view().result; assert.equal(r.trades, 1); assert.ok(Math.abs(r.sol - (-0.05 - 0.00001 + 0.05 * 1)) < 1e-9 || Math.abs(r.sol + 0.00001) < 0.02, "held at its value");
+  await L.lc.sell({ mint: M }); r = L.view().result; assert.equal(r.trades, 2); assert.ok(r.sol < 0 && r.sol > -0.001, "only the fees lost at an unchanged price");
+});

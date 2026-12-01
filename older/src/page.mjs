@@ -442,6 +442,7 @@ footer{padding:16px;color:var(--mut);font-size:12px;text-align:center}
 <div class="card" id="size" style="padding:10px 14px;display:none;border-color:var(--amb)"></div>
 <div class="card" id="pstrip" style="padding:10px 14px;display:none;border-color:#ffd166"></div>
 <div class="card" id="trading" style="padding:10px 14px;display:none;border-color:#3ddc97"></div>
+<div id="walletbadge" style="display:none;position:fixed;top:8px;right:10px;z-index:50;background:#1b1530;border:2px solid #ffb020;border-radius:10px;padding:6px 12px;text-align:right;box-shadow:0 2px 10px #0008"></div>
 <div class="card" id="realbox" style="padding:10px 14px;display:none;border:2px solid #ffb020"></div>
 <div class="card" id="total" style="padding:10px 14px;display:none;border-color:var(--acc)"></div>
 <div class="card" id="held" style="padding:10px 14px;display:none;border-color:var(--up)"></div>
@@ -461,7 +462,7 @@ footer{padding:16px;color:var(--mut);font-size:12px;text-align:center}
 // REAL MONEY BOX (src/live/wire.mjs; owner 30 Nov 2026): shown only when LIVE trading is on. Real positions, the last orders, and two buttons:
 // pause / resume NEW buys, and sell every real position. Nothing here is paper.
 function REALQ(p,m){var q=new URLSearchParams();if(key)q.set('k',key);return fetch(p+'?'+q+(m||''),m===undefined?{}:{method:'POST'}).then(function(r){return r.json()})}
-function REAL(){var q=new URLSearchParams();if(key)q.set('k',key);fetch('/api/real?'+q).then(function(r){return r.json()}).then(function(v){var el=document.getElementById('realbox');if(!el)return;if(!v||!v.on){el.style.display='none';return}el.style.display='';
+function REAL(){var q=new URLSearchParams();if(key)q.set('k',key);fetch('/api/real?'+q).then(function(r){return r.json()}).then(function(v){BADGE(v);var el=document.getElementById('realbox');if(!el)return;if(!v||!v.on){el.style.display='none';return}el.style.display='';
  var sol=function(x){return x==null?'—':(+x).toFixed(4)},sc=function(s){return s?'<a href="https://solscan.io/tx/'+s+'" target="_blank">tx</a>':''},ag=function(t){return t?new Date(t*1000).toLocaleTimeString('en-GB',{timeZone:'Europe/London'}):''};
  var P=(v.positions||[]).map(function(p){return '<tr><td><a class="coin" href="https://axiom.trade/t/'+p.mint+'" target="_blank">'+esc(p.mint.slice(0,6))+'</a></td><td>'+sol(p.prin)+'</td><td>'+sol(p.value)+'</td><td>paper '+(p.paper||'?')+'</td></tr>'}).join('');
  var O=(v.orders||[]).slice(0,8).map(function(o){return '<tr><td>'+ag(o.t)+'</td><td>'+o.side+' · '+o.by+'</td><td>'+esc(o.mint.slice(0,6))+'</td><td>'+o.state+'</td><td>'+(o.side==='buy'?sol(o.sol_in):sol(o.sol_out))+'</td><td>'+sc(o.sig)+'</td><td class="mut small">'+esc(o.why||'')+'</td></tr>'}).join('');
@@ -472,6 +473,12 @@ function REAL(){var q=new URLSearchParams();if(key)q.set('k',key);fetch('/api/re
 
   (P?'<div class="tbl" style="margin-top:6px"><table><thead><tr><th>coin</th><th>SOL in</th><th>worth now (est.)</th><th>follows</th></tr></thead><tbody>'+P+'</tbody></table></div>':'<div class="mut small" style="margin-top:6px">no real position held</div>')+
   (O?'<div class="tbl" style="margin-top:6px"><table><thead><tr><th>time</th><th>order</th><th>coin</th><th>state</th><th>SOL</th><th></th><th></th></tr></thead><tbody>'+O+'</tbody></table></div>':'')}).catch(function(){})}
+// THE WALLET BADGE (owner 1 Dec 2026 01:40 UK: "the wallet balance on the top right hand side so we know how much we got"): always on screen while
+// live trading is set up — the real SOL balance, the result since live trading started (from the real wallet's own orders: SOL back − SOL in,
+// fees included; coins still held at their value now) and LIVE / STANDBY. It counts from zero at Start: the paper books are untouched.
+function BADGE(v){var b=document.getElementById('walletbadge');if(!b)return;if(!v||!v.on){b.style.display='none';return}b.style.display='';var W=v.wallet||{},R=v.result||{};
+ var f=function(x){return x==null?'\u2014':(x>=0?'+':'')+(+x).toFixed(4)};
+ b.innerHTML='<div style="font-size:11px;color:#ffb020;font-weight:700">REAL WALLET \u00b7 '+(v.started?'<span style="color:var(--up)">LIVE</span>':'STANDBY')+'</div><div style="font-size:20px;font-weight:700">'+(W.sol!=null?(+W.sol).toFixed(4)+' SOL':'\u2026')+'</div><div class="small" style="color:'+((R.sol||0)>=0?'var(--up)':'var(--dn)')+'">'+f(R.sol)+' SOL since live start \u00b7 '+(R.trades||0)+' trades</div>'}
 function REALP(on){REALQ('/api/real/pause','&on='+on).then(REAL)}
 function REALST(on){if(on&&!window.confirm('Start LIVE trading with real money?'))return;REALQ('/api/real/start','&on='+on).then(REAL)}
 function REALS(){if(!window.confirm('Sell EVERY real position now?'))return;REALQ('/api/real/sellall','').then(REAL)}
