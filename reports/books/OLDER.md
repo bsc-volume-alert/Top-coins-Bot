@@ -4040,3 +4040,6 @@ SLEEP. stonker Fj1Ynt NEW-5M +36.8% (+0.019; paper +45%). LION 9K3onR buy failed
 
 ### Check 1 Dec 21:55 UK (data 21:51)
 SLEEP. Phoenix Cb9AbX NEW-5M −27% (paper −24%); coded AGA3r7 HIT50-NOW −6.9% (5 s; paper −19%). OFFCUT Debu7u HIT50-NOW refused (price impact 48.8%; paper −8%). USEFUL 9vkSgd NEW-5M bought 21:47:49, trail-sold 21:48:13 (after the snapshot; counted as spent). AST second half 0.0907 at 21:47 (3.5× its cost). Live total −0.222 SOL / 159 (USEFUL counted as spent). Wallet 1.7195 SOL at 21:47, 2 token accounts, no mismatch, no new errors. RSS 990 MB at 260 min. Entries 3802.
+
+### Check 1 Dec 22:11 UK (data 22:01)
+SLEEP. USEFUL 9vkSgd NEW-5M −11.8% (paper not closed separately); SANTAHAT A6xPvC HIT50-NOW −0.3% (paper −0%); FI 6EnWZb NEW-5M −20.1% (13 s; paper −21%). AST second half 0.0914 at 21:57. Live total −0.186 SOL / 164. Wallet 1.7545 SOL at 21:57, 1 token account, no mismatch, no new errors. RSS 990 MB at 270 min. Entries 3806.
