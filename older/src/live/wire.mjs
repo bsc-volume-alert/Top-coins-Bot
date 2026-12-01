@@ -120,7 +120,10 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
       // a pause made by a difference is lifted by itself once the wallet and the journal agree again (his own pause is never lifted).
       const recent = (m) => { const o = lc.db.prepare("SELECT MAX(done_t) d FROM orders WHERE mint=?").get(m); return o?.d != null && Date.now() / 1000 - o.d < 60; };
       const diff = []; for (const p of lc.positions()) if (!lc.open(p.mint) && !recent(p.mint) && (held[p.mint] || 0) !== p.tok) diff.push(`${p.mint.slice(0, 6)}: wallet ${held[p.mint] || 0}, journal ${p.tok}`);
-      for (const m of Object.keys(held)) if (!lc.inventory(m)?.tok && !lc.open(m) && !recent(m)) diff.push(`${m.slice(0, 6)}: in the wallet (${held[m]}), not in the journal`);
+      // A TOKEN THE BOT NEVER TRADED IS NOT A DIFFERENCE (1 Dec 23:17 UK: 159 raw units of USDC — $0.0002 of dust sent to the wallet — paused
+      // every buy for the night). Only coins with an order in the journal are compared; anything else is listed as "foreign" and left alone.
+      const traded = (m) => !!lc.db.prepare("SELECT 1 FROM orders WHERE mint=? LIMIT 1").get(m); bal.foreign = Object.keys(held).filter((m) => !traded(m)).map((m) => `${m.slice(0, 6)} ${held[m]}`);
+      for (const m of Object.keys(held)) if (traded(m) && !lc.inventory(m)?.tok && !lc.open(m) && !recent(m)) diff.push(`${m.slice(0, 6)}: in the wallet (${held[m]}), not in the journal`);
       const was = bal.pending; bal.pending = diff.length ? diff.join("; ") : null; const confirmed = diff.length && was === bal.pending;
       bal.mismatch = confirmed ? diff : null;
       if (confirmed && !lc.paused) { lc.pauseBuys(true, "wallet differs from the journal"); log(`[live] WALLET DIFFERS FROM THE JOURNAL (two reads) — new buys paused: ${diff.join("; ")}`); }

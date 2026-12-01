@@ -241,3 +241,14 @@ test("the 85% floor is OFF unless limits.floor is true (owner 1 Dec 15:17 UK: ju
   const { ex, engine, L } = mk(); const e = paper(1, { fill: { t: 1, tok: 100, exec: "reconstructed-pool-state" } }); engine.entries.set(1, e); await L.onFill(e);
   assert.equal(ex.sent[0].min_tok, null);
 });
+test("wallet check (1 Dec 23:17 UK): dust of a token the bot never traded (USDC 159 raw) is listed as foreign and never pauses buying; a traded coin left over still does", async () => {
+  const realFetch = globalThis.fetch; let held = [];
+  globalThis.fetch = async (u, init) => { const b = JSON.parse(init.body); const r = b.method === "getBalance" ? { context: { slot: 1 }, value: 0.3e9 } : { value: String(b.params?.[1]?.programId).startsWith("Tokenkeg") ? held.map(([mint, amount]) => ({ account: { data: { parsed: { info: { mint, tokenAmount: { amount: String(amount) } } } } } })) : [] }; return { json: async () => ({ result: r }) }; };
+  try { const ex = new MockExecutor(), engine = { entries: new Map(), mode: "sleep" };
+    const L = startLive({ engine, dir: mkdtempSync(join(tmpdir(), "c3f-")), makeExecutor: () => ex, rpc: "http://rpc.test/", address: "W" }); L.stop(); L.start(true); await new Promise((r) => setTimeout(r, 20));
+    held = [["EPjFWdUSDC", 159]]; await L.balanceNow(); await L.balanceNow(); await L.balanceNow(); assert.equal(L.lc.paused, false, "foreign dust: not paused");
+    const e = paper(1, { mint: "B" }); engine.entries.set(1, e); await L.onFill(e); e.versions[0].status = "closed"; await L.tick(); assert.equal(L.lc.inventory("B").tok, 0);
+    L.lc.db.prepare("UPDATE orders SET done_t = done_t - 120").run(); held = [["EPjFWdUSDC", 159], ["B", 7]];
+    await L.balanceNow(); await L.balanceNow(); assert.equal(L.lc.paused, true, "a coin the bot traded, still in the wallet after its sale: paused");
+  } finally { globalThis.fetch = realFetch; }
+});
