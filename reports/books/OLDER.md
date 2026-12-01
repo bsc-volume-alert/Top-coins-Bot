@@ -3936,3 +3936,8 @@ LIVE running, TRENCH. woofmas AdTtT5 NEW-5M ($19K) bought 16:27:05, not sold by 
 - BATTLE (16:50:06) and MICHAEL (16:58): live paused 16:50:06 "daily loss limit" — FARM-21K D4hkgp buy-stop sale 16:48:55 took day loss to 0.322 > 0.3.
 - FORTFINITE (16:39:18, order 83): refused, Jupiter priceImpact −20.7% (in $3.66, out $2.90). Coin went $51K→$104K in 75 s; Jupiter's USD price for the token lags, so a pumping coin reads as a big loss. The paper-based minimum-tokens check already guards the real price — proposal: drop the USD price-impact gate (or refuse only above 50%).
 - PR: bought live 15:05:23 (order 68), sold 15:09:29 (order 70) for 0.0422 (−15.5%) when the SLEEP 20% trail hit (peak 1.10×, low 0.82×). Mode changed to TRENCH at 16:03; the paper wallet row is worked out with the CURRENT mode, so under TRENCH's rug guard (0.6×) PR shows as still held. Paper rewrites its past when the mode changes; live cannot. Proposal: a paper wallet row keeps the mode in force when it closed.
+
+### Check 17:04 UK 1 Dec (data 16:57)
+- Commit 26fe3e6 (started 15:56), RSS 808 MB, mode TRENCH. LIVE on but PAUSED since 16:50:06 — daily loss 0.322 > 0.3. Wallet 1.7099 SOL, no mismatch, nothing held, no hand queue, 0 "refused to sign" lines.
+- Real orders 81–85: woofmas (NEW-5M) bought 16:27:05, sold 16:39:12 by TRENCH rug guard: 0.0515 → 0.0185 (−64%). FORTFINITE 16:39 refused (price impact −20.7%, see above). Gold (FARM-21K) bought 16:48:18 for 0.0545, sold 16:48:54 by buy-stop for ~0 SOL (−100%, MC −100%) — a rug inside 36 s.
+- Total since live start: 68 orders-trades counted, −0.3220 SOL. Waiting: new daily-loss figure, "go deploy" (babf7da + price-impact and paper-mode fixes, not yet written).
