@@ -3626,3 +3626,6 @@ Fine. 3975dfb (strict screen) started 00:34, RSS 680 MB at 15 min. TRENCH. LIVE 
 - Since the restart: 1 HIT50 signal (LMSM, passed: sells 888, top 10 23%; ran 2.54× but h20 0%), 0 skips. Before it: unnamed HIT50-NOW 3439 −15%.
 - NEW: LMSM NEW-5M ran 5.04× but h20 −4%; LMSM NEW-10M +35%; Burncoin NEW-10M +39%; der +3%; losers joe −20%, MICHAEL −12%, der −20%, bleb −44%, shift −33/−37%, SORRYLESS −13%, unnamed −25/−43/−22%. Several runners (LMSM 5.04×, pork 4.86×) sold near break-even by h20: the 20% trail exits before the run.
 - New at $100K: FOMO ($1.34M traded, 760 holders) and م ($504K) out ONLY on Jupiter top holders; USOI/StonkCat (holders 1–2K, volume $16–68K too low); pork 00:50 (volume); SORRY/Kibo/MEMECARD/CATE/INFINITE/GTA (mc/holders small); WLFI (holders then volume); LOOPDROP ($506K, volume ~0); GROKARDS/ICR/TRX/Nidalhasan (1–3 holders).
+
+### Check 1 Dec 01:32 UK (data 01:25)
+Fine. 3975dfb up 50 min, RSS 838 MB (+158 in 35 min). TRENCH. LIVE off. No HIT wallet buy with top 10 ≥35% since the strict screen (no bug). Entries 3455 (+11, 10 filled): LMSM 8i7J5P reached $100K+ (wallet NEW-5M −4%; NEW-10M +35%, NEW-15M +9%, NEW-20M +3%, HIT50-NOW −0%, HIT100-NOW −17%); der NEW-10M +3%; bleb NEW-5M −44%; shift NEW-5M −33%, NEW-10M −37%; ch HIT100-NOW cancelled. No new research buy. Runner tool: bought 3 of 150.
