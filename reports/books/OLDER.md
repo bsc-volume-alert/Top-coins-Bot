@@ -3904,3 +3904,6 @@ LIVE running (8319571 since 15:14; RSS 1,107 MB at 10 min — high start, watch)
 - Real since id 59: AzDpJp (3647) 14:54:43 → trail 14:55:29, back 0.0365 (≈ −29%); DACCbq (3649) 14:57:52 → 14:59:25, back 0.0402 (≈ −22%); DOG NEW-10M (3651) HqfrNR 15:04:33 → SOLD BY OWNER 15:05:10 −0.0001 (−0.2%; paper −32%: his sale saved 0.016); PR NEW-FOUND (3654) 15:05:23 (2.2 s) → 15:09:29 −0.0093 (−18%; paper −16%); JACKET NEW-5M (3660) 15:15:53 → 15:16:23 −0.0220 (−41%; paper −37%, high 1.19× after 17 s).
 - Refused: AOC2028, MoonInu (floor, both lost on paper); 4d3hHc (Jupiter "Failed to get quotes").
 - Totals: 28 round trips, −0.2001 SOL. ATH 6 h for buys before 15:14 counts only from 15:14 (PR shows 0.79×).
+
+### Check 1 Dec 15:43 UK (data 15:34)
+LIVE running, quiet: no live order since 15:16 (one later-book buy, SI NEW-20M, correctly not copied). Live total −0.2001 SOL (day loss 0.200 of 0.3). Wallet 0.1488 SOL at 15:28, 0 token accounts, no mismatch. 8319571 up 20 min, RSS 710 MB (down from 1,107 — fine). SLEEP.
