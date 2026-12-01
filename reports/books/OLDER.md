@@ -3778,3 +3778,6 @@ LIVE: started, still 0 real buys (1 signal, refused by the signer at 08:37). The
 - Paper since 3562: FIGHT research (4,046 sells) 1.55×; snowfall HIT50-NOW 1.30× peak (the live trade).
 - New at $100K 09:03–09:23: FLOPHAT $453K (volume), KRUSTY $406K (holders), CHOC $155K (holders; the coin live was refused on at 08:37), BULLISH $112K, CATIMUS $103K (Jupiter top 5–6%); 1-holder fakes (FLOPHAT copy $313K).
 - Waiting: owner's "go deploy" of a059696 (live Held now drawn exactly like the paper rows).
+
+### Check 1 Dec 09:47 UK (data 09:39)
+LIVE: started (09:28:53), no new orders since snowfall. Wallet 0.3551 SOL at 09:39:22, 0 token accounts (the empty account was closed), no mismatch: 0.3489 → 0.3551 = +0.0062 SOL, matching the ledger. First trade: paper +18.66% → live +12.4% of 0.05 (≈6.2 points of slippage + costs) → live break-even ≈ paper +6% at 0.05 SOL a buy (one trade; to re-measure over 10–20 trades). RSS 763 MB at 30 min. SLEEP. Research: Kitty −23%, GATEBREAKE −9%. a059696 (page only) pushed 09:36.
