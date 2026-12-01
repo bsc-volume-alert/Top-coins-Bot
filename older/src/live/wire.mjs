@@ -48,11 +48,19 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
   if (rpcUrl && address) { balance(); const bt = setInterval(balance, 120000); bt.unref?.(); }
   const timer = setInterval(tick, 1000); timer.unref?.();
   const view = () => ({ on: true, started: lc.standby ? null : lc._meta("started") || { t: null }, ready: lc.ready, paused: lc._meta("paused"), limits: lc.L, positions: lc.positions().map((p) => ({ ...p, paper: link.get(p.mint) ?? null, value: valueOf(p.mint) })),
-    orders: lc.db.prepare("SELECT id, mint, side, by, state, sig, t, done_t, sol_in, sol_out, fee_sol, why FROM orders ORDER BY id DESC LIMIT 20").all(), day_loss: +lc.dayLoss(valueOf).toFixed(4), stats, wallet: { address, ...bal }, result: result() });
+    orders: lc.db.prepare("SELECT id, mint, side, by, state, sig, t, done_t, sol_in, sol_out, fee_sol, why FROM orders ORDER BY id DESC LIMIT 20").all(), day_loss: +lc.dayLoss(valueOf).toFixed(4), stats, wallet: { address, ...bal }, result: result(), trades: trades() });
   /** the real result since live trading was first started: every confirmed order's SOL (back − in − fees), failed fees, and coins still held at their value now */
+  /** THE LIVE LEDGER (owner 1 Dec 01:44 UK: "the moment we click live trading, everything becomes zero… whatever comes in the wallet"): one line
+   *  per coin traded since live trading first started — SOL in, SOL back, fees, result (coins still held at their value now), each order's tx */
+  function trades() { const st = lc._meta("first_start"); if (!st) return []; const by = new Map();
+    for (const o of lc.db.prepare("SELECT * FROM orders WHERE t >= ? ORDER BY id").all(st.t)) { let r = by.get(o.mint); if (!r) by.set(o.mint, (r = { mint: o.mint, book: o.book, t: o.t, sol_in: 0, sol_out: 0, fees: 0, orders: [] }));
+      if (o.state === "confirmed") { if (o.side === "buy") r.sol_in += o.sol_in || 0; else r.sol_out += o.sol_out || 0; } if (o.state === "confirmed" || o.state === "failed") r.fees += o.fee_sol || 0;
+      r.orders.push({ side: o.side, by: o.by, state: o.state, sig: o.sig, t: o.t, sol: o.side === "buy" ? o.sol_in : o.sol_out, why: o.state === "failed" ? o.why : undefined }); }
+    return [...by.values()].map((r) => { const inv = lc.inventory(r.mint), held = inv?.tok > 0, v = held ? valueOf(r.mint) : 0; const res = r.sol_out + (v ?? 0) - r.sol_in - r.fees;
+      return { ...r, held, value: held ? v : null, result: +res.toFixed(6), pct: r.sol_in > 0 ? +((res / r.sol_in) * 100).toFixed(1) : null, paper: link.get(r.mint) ?? null }; }).sort((a, b) => b.t - a.t); }
   function result() { const st = lc._meta("first_start"); if (!st) return { sol: 0, trades: 0, since: null }; let sol = 0, trades = 0;
     for (const o of lc.db.prepare("SELECT * FROM orders WHERE t >= ? AND state IN ('confirmed','failed')").all(st.t)) { sol -= o.fee_sol || 0; if (o.state === "confirmed") { trades++; sol += o.side === "sell" ? o.sol_out || 0 : -(o.sol_in || 0); } }
     for (const p of lc.positions()) { const v = valueOf(p.mint); if (v != null) sol += v; }
     return { sol: +sol.toFixed(6), trades, since: st.t }; }
-  return { onFill, onHand, tick, view, start: (on) => (on && !lc._meta("first_start") && lc._meta("first_start", { t: Date.now() / 1000 }), lc.start(on, "page"), log(`[live] ${on ? "STARTED" : "STOPPED"} on the page`), { ok: true, started: !!on }), pause: (on) => (lc.pauseBuys(on, "page"), { ok: true, paused: !!on }), liquidate: async () => ({ ok: true, results: await lc.liquidateAll() }), lc, stop: () => clearInterval(timer) };
+  return { onFill, onHand, tick, view, sell: async (mint, frac) => { const r = await lc.sell({ mint, frac, by: "hand" }); log(`[live] HAND SALE (live page) ${Math.round(frac * 100)}% ${mint.slice(0, 6)}: ${r.ok ? "confirmed" : r.state + " " + (r.why || "")}`); return r; }, start: (on) => (on && !lc._meta("first_start") && lc._meta("first_start", { t: Date.now() / 1000 }), lc.start(on, "page"), log(`[live] ${on ? "STARTED" : "STOPPED"} on the page`), { ok: true, started: !!on }), pause: (on) => (lc.pauseBuys(on, "page"), { ok: true, paused: !!on }), liquidate: async () => ({ ok: true, results: await lc.liquidateAll() }), lc, stop: () => clearInterval(timer) };
 }

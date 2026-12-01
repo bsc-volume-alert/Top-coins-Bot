@@ -41,3 +41,9 @@ test("the wallet badge's result counts from the first Start: SOL in and out of r
   L.start(true); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); let r = L.view().result; assert.equal(r.trades, 1); assert.ok(Math.abs(r.sol - (-0.05 - 0.00001 + 0.05 * 1)) < 1e-9 || Math.abs(r.sol + 0.00001) < 0.02, "held at its value");
   await L.lc.sell({ mint: M }); r = L.view().result; assert.equal(r.trades, 2); assert.ok(r.sol < 0 && r.sol > -0.001, "only the fees lost at an unchanged price");
 });
+test("the LIVE view's ledger: one line per coin since the first Start, SOL in/back/fees/result, and a real hand sale from it", async () => {
+  const engine = { entries: new Map(), mode: "sleep" }, dir = mkdtempSync(join(tmpdir(), "lw-")), ex = new MockExecutor(); const L = startLive({ engine, dir, makeExecutor: () => ex }); L.stop();
+  assert.deepEqual(L.view().trades, []); L.start(true); const e = paper(1); engine.entries.set(1, e); await L.onFill(e);
+  let t = L.view().trades; assert.equal(t.length, 1); assert.equal(t[0].held, true); assert.equal(t[0].sol_in, 0.05);
+  assert.equal((await L.sell(M, 1)).ok, true); t = L.view().trades[0]; assert.equal(t.held, false); assert.ok(t.sol_out > 0.049); assert.equal(t.orders.length, 2); assert.ok(t.result < 0 && t.result > -0.001);
+});
