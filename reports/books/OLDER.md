@@ -3846,3 +3846,6 @@ LIVE started (11f770e), books * (all). New real trades: JIMBO Fb4k2F NEW-5M ($10
 
 ### Check 1 Dec 12:41 UK (data 12:38)
 LIVE started (11f770e). New closed trades: TTerminal 9d23Vg HIT50-NOW 12:17:31 → 12:24:05: −6.8% live vs −2.5% paper (gap −4.3); PUMPTRA FcLgkc re-bought as BACK50 (HIT50-NOW+BACK50 at $50K, allowed) 12:31:38 → 12:33:39: ≈ −7.6% vs −4.0% (gap −3.6). 7 later-book buys correctly not copied. Live total −0.0929 SOL over 15 round trips (day loss 0.093 of 0.3); average gap −4.6 points. Wallet 0.2560 SOL at 12:38, 0 token accounts, no mismatch (room for ~4 buys). RSS 892 MB at 60 min. SLEEP. Research: MrBeast A2Qify (refused) −96% rug; TLOAF −13%; FIGHT 8WZU5k open.
+
+### Check 1 Dec 12:58 UK (data 12:48)
+LIVE started (11f770e). Quiet: no trade closed since 12:33. Log: BUY WoW DbdibS NEW-5M ($14K) 12:48:12 (after the state snapshot — next check). Live total −0.0929 SOL (15 round trips). Wallet 0.2560 SOL at 12:48 before that buy, 0 token accounts, no mismatch. RSS 895 MB at 70 min. SLEEP.
