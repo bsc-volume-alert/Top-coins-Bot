@@ -3663,3 +3663,6 @@ Fine. 3975dfb up 120 min, RSS 910 MB (+17 in 30 min). SURF since 01:46. LIVE off
 - Screen very active: 12 skips, HIT50-ALL 13 signals / 11 research. Refused: fomo (top 10 61%) h20 −97%; BUFFER (12.9%) −26%; DOOKY (6.7%) −6%; WLFI (35.7%) +1%; GROKTIMUS/Rockstar/MrBeast (3,153 / 6,012 / 8,053 sells) open. No HIT50-NOW pass.
 - NEW: Upcember NEW-5M +27%, then NEW-10M −32%; Pepe −23/−16%.
 - New at $100K, none bought: Bubba ($222K traded; fees at every look), Snowball/Decembear (2,000+ holders but volume $13–62K), MONA (Jupiter top holders), whel/blunt/Gold/shift/der/Foid (small), Winston/MEME/CAGEPURSE (1 holder), LMSM $558K (5 holders at 5/10 m, then volume).
+
+### Check 1 Dec 03:08 UK (data 03:06)
+Fine. 3975dfb up 150 min, RSS 933 MB (+23 in 30 min). SURF. LIVE off. No screen or mode bug. Quiet: entries 3484 (+5, 4 filled): jack HIT50-NOW +6%; GROKTIMUS HIT100-NOW cancelled. Research (refused, paper): Rockstar (6,012 sells) −95% rug; MrBeast 8zoWjR (8,053 sells) −96% rug; FOMO ChhC4R (top 10 76%) open; GROKTIMUS closed +50% (peak 2.1×, refused for 3,153 sells); WLFI GNCGin +0.5%. Tally 23 research buys: 2 past 3×, 6 rugs.
