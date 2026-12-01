@@ -3873,3 +3873,9 @@ LIVE STILL PAUSED (since 13:10:38, wallet vs journal). Wallet now matches: 0.217
 
 ### Check 1 Dec 14:16 UK (data 14:06)
 LIVE RESUMED by itself: ad8a8d4 started 13:46:22; "[live] wallet and journal agree again — buys resumed" 13:46:29. New: BUY 6iLpuV NEW-5M (paper 3626) 14:02:31; the owner's HAND SALE 100% requested on the LIVE page 14:03:18 (figures next check). Live total −0.1315 SOL over 19 closed round trips before that. Wallet 0.2174 SOL at 14:00, 0 token accounts. The other session also pushed b213d72 (SELL 50% / SELL ALL buttons) and 4142e41 (page). RSS 689 MB at 15 min. SLEEP. Paper: Guardians NEW-5M −17%, 페페 NEW-15M −32%, NEW-20M −5%.
+
+### Check 1 Dec 14:10 UK (done 14:25; data 14:13; chat …ZhL7)
+- Fine. Deploys: ad8a8d4 13:46 (false-pause fix + every live row drawn by the paper row code with now/high/market cap/liquidity + REAL·speed column) — the bot lifted the 13:10 false pause itself at 13:46:29; 4142e41 14:08 (big SELL 50% / SELL ALL buttons, MC bought → sold %); b691c0b 14:21 (MC bought from the paper page's own source; was blank). RSS 844 MB, SLEEP, no mismatch, alerts 0 (owner cleared them).
+- Real since id 47: Путин NEW-5M (3626) 14:02:30 (0.7 s) → SOLD BY OWNER 14:03:18 (1.1 s) +0.0197 SOL (+38%, MC +38%) — best real trade; paper NEW-5M max 1.55×.
+- CATMAN (BcMhKq, NEW-5M 14:13:55, $23K MC) refused: price impact 14.9% > 10% — paper never rose above 1.00×, now 0.50×. The 10% cap has refused 3 coins today, all fell.
+- Totals: 20 round trips, −0.1118 SOL, day loss 0.1118 of 0.3, wallet 0.2371 SOL (14:22). Paused 13:10–13:46 missed AIWRLD (HIT50-NOW, 1.18× max) and others.
