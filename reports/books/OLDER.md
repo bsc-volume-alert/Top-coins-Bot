@@ -3689,3 +3689,6 @@ LIVE: armed, NOT started (standby since the 03:23 stop). Signals 12, bought 0, r
 - Quiet: 4 paper buys (CI −24/−21%, Shawty −8%; research MUGFOLD top 10 67% −13%). Screen skips 2.
 - BIGGEST MISS OF THE NIGHT: ABR (2nd coin of the name) peaked $14.67M. NEW-FOUND measured it at all four looks (1,148→2,033 holders, $167K traded) and refused it ONLY on Jupiter's top-holders figure. Same single reason tonight: Christmax $6.24M, CATIMUS, STEADY, FOMO, MONA, Optimus, JINGWA, Moneymax, XTEN. → The Jupiter top-holders rule (NEW looks need 15–35% by Jupiter's figure) needs a proper study: the coins it kept out vs the ones it let in, with outcomes.
 - Other $100K coins: small holders/volume or 1-holder copies.
+
+### Check 1 Dec 04:44 UK (data 04:36)
+LIVE: armed, not started; signals 18, bought 0, errors 0, no positions or new orders; wallet 0.349 SOL, no mismatch. Paper fine: 47769df up 80 min, RSS 871 MB. SURF. Quiet: entries 3507 (+6): Shawty NEW-5M −8%, NEW-10M −22%, NEW-15M −64%; CI NEW-20M −21%; MUGFOLD HIT100-NOW −24% (its HIT50 signal was refused at top 10 67%; at $100K GMGN read it inside the screen); WALL NEW-5M −18%. No research buy, no new coin at $100K.
