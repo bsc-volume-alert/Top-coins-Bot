@@ -3952,3 +3952,8 @@ DAILY LOSS STOP TRIPPED 16:50:06 — new buys paused (6 signals refused since, i
 
 ### 17:28 UK 1 Dec — deployed 373acf2 (owner "go deploy")
 - Price impact refused only over 40% (unreadable passes); quote asked once more after 250 ms on failure; max_positions/max_open_sol 1000 — only the wallet and its 0.03 SOL reserve limit buys; no daily loss limit (4ae42fa). Slippage cap 30% and signer checks unchanged. Paper "Held now" unchanged (any rule still holding).
+
+### Check 17:39 UK 1 Dec (data 17:37; the 17:18 publish was 20 min old during the 17:27 restart)
+- Commit 373acf2 started 17:27, RSS 1,099 MB, mode TRENCH. LIVE on, NOT paused, no mismatch, limits 1000 positions / no daily limit. Wallet 1.5462 SOL (17:31), 2 held (pumpGk, CWQ24k; pumpGk sold 17:33 by rug guard per log). 0 "refused to sign".
+- Real orders 86–95: DARKAGE (HIT50-NOW) sold by hand 0.0515 → 0.1026 (+99%, ATH6 3.37×). FSG (NEW-5M) hand −43%. TAILER −60% and Crowd −55% (NEW-5M, TRENCH rug guard). Log after 17:33: FARM-21K ELZTMw bought + hand sale requested; BCZTor buy failed on chain "6001 Slippage tolerance exceeded" (30% cap); HIT50-NOW 8kVvtv bought 17:37.
+- Since live start: 78 trades, −0.4562 SOL (day loss 0.4562, no limit now).
