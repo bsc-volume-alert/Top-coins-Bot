@@ -3766,3 +3766,6 @@ LIVE = PAPER running (d5d19b4 started 08:36): limits books *, modes sleep/surf/t
 - ChatGPT's check of 56ed5f1 (NO-GO for new buys): reserve, per-coin exits, fee backfill, signer mint/recipient binding, alerts — all fixed in 5ec2826 (474 tests; real Jupiter reply + our two real swaps as fixtures).
 - Paper since 3560: Haruka NEW-20M (flat), CHOC NEW-10M 1.13×. Haruka (the 08:29 coin) went on to $1.03M — paper NEW books had bought it.
 - New at $100K 08:33–08:59: GoGoGo $714K (holders out, Jupiter top 68–94%), SEEN $320K (volume/holders), Haruka copies $197–359K, SUl/SUI/EARLY 1-holder fakes ~$540K, small others.
+
+### Check 1 Dec 09:13 UK (data 09:03)
+LIVE: started, still 0 real buys (1 signal, refused by the signer at 08:37). The other session fixed it: ca660b4 08:49 (signer accepts Jupiter's second route form, the one CHOC got), f4f2291 08:53, 5ec2826 09:05 (reserve counts in-flight buys at stake + 0.006 SOL) — not yet running in the 09:03 data (d5d19b4, RSS 655 MB at 25 min). Wallet 0.349 SOL, no positions. SLEEP. No new paper entries 08:54–09:03.
