@@ -4022,3 +4022,7 @@ SLEEP, quiet. No closed trades in the snapshot; DiFVEj trail-sold 20:38:37 (afte
 
 ### Check 1 Dec 21:04 UK (data 21:00)
 SLEEP. Three quick trail losses: DRUSKI DiFVEj NEW-5M −19.4% (15 s; paper −20%); DRAFT 6AfaiB HIT50-NOW −22.5% (7 s; paper −15%); ROSCOE 8XcfR8 NEW-5M −4.2% (paper −26%). SHEEP GKnRLK NEW-5M bought 20:56:01, trail-sold 20:59:28 (after the snapshot; counted as spent in the total). AST second half 0.0760 at 20:57. Live total −0.230 SOL / 143 (includes SHEEP's 0.0515 as spent). Wallet 1.7255 SOL at 20:57, 2 token accounts, no mismatch, no new errors. RSS 968 MB at 210 min. Entries 3775.
+
+### Check 21:20 UK 1 Dec (data 21:10)
+- 373acf2 since 17:27, RSS 968 MB, mode SLEEP. LIVE on, not paused, no mismatch. Wallet 1.7035 SOL + 3 held (8f7kmP ~0.078, B8Tx7w ~0.053, EajySr ~0.044) ≈ 1.88 SOL in all. 146 trades, −0.1534 SOL since live start.
+- Orders 159–168: GKnRLK +59% (0.0795); 8XcfR8 ≈ flat; DiFVEj −17%, 6AfaiB −20%. No slippage failures, no refusals to sign.
