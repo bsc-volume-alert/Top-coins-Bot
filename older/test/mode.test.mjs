@@ -52,16 +52,16 @@ test("TRENCH: the wallet row holds through a 30% fall that sells the 20% rows, a
 });
 test("leaving TRENCH: the 20% stop takes over from that moment (its high starts again), and SURF sells on it", () => {
   const { e, en, row } = pool("trench"); let t = T0 + 800; for (const mc of [150_000, 180_000, 125_000, 125_000]) { swap(e, t, mc); t += 5; } assert.equal(row().status, "open");
-  e.setMode("surf", t); assert.equal(row().peak, null, "the high starts again"); swap(e, t, 125_000); t += 5; swap(e, t, 120_000); t += 5; assert.equal(row().status, "open", "4% under the new high: held");
+  e.setMode("sleep", t); assert.equal(row().peak, null, "the high starts again"); /* SURF now trails 50% (1 Dec 16:02 UK): the 20% check runs in SLEEP */ swap(e, t, 125_000); t += 5; swap(e, t, 120_000); t += 5; assert.equal(row().status, "open", "4% under the new high: held");
   for (const mc of [95_000, 95_000, 95_000]) { swap(e, t, mc); t += 5; } assert.notEqual(row().status, "open", "24% under the new high: the 20% stop sells");
 });
 test("SURF and SLEEP: the wallet row is half at 2× + 20% — it sells half at 2×", () => {
   const { e, row } = pool("surf"); let t = T0 + 800; for (const mc of [150_000, 210_000, 230_000, 230_000, 230_000]) { swap(e, t, mc); t += 5; } assert.ok(row().half || row().status === "scaling", "half sold (or being sold) at 2×");
 });
-test("SURF WIDER (29 Nov 23:47 UK): the wallet row of a HIT / BACK buy trails 30% in SURF, 20% in SLEEP; a NEW-book buy stays 20%; TRENCH is the rug guard", async () => {
+test("SURF 50% (owner 1 Dec 16:02 UK): in SURF every wallet buy trails 50%; SLEEP stays 20%; TRENCH is the rug guard", async () => {
   const { modeStop } = await import("../src/book.mjs"); const v = { stop: 0.2 };
-  assert.equal(modeStop({ families: ["HIT50-NOW"] }, v, "surf"), 0.3); assert.equal(modeStop({ families: ["HIT100-NOW"] }, v, "surf"), 0.3); assert.equal(modeStop({ families: ["HIT50-NOW", "BACK50"] }, v, "surf"), 0.3);
-  assert.equal(modeStop({ families: ["HIT50-NOW"] }, v, "sleep"), 0.2); assert.equal(modeStop({ families: ["NEW-5M"] }, v, "surf"), 0.2); assert.equal(modeStop({ families: ["NEW-5M", "HIT50-NOW"] }, v, "surf"), 0.2);
+  for (const f of [["HIT50-NOW"], ["HIT100-NOW"], ["NEW-5M"], ["NEW-5M", "HIT50-NOW"], ["BACK50"]]) assert.equal(modeStop({ families: f }, v, "surf"), 0.5, f.join("+"));
+  assert.equal(modeStop({ families: ["HIT50-NOW"] }, v, "sleep"), 0.2); assert.equal(modeStop({ families: ["NEW-5M"] }, v, "sleep"), 0.2);
   assert.equal(modeStop({ families: ["HIT50-NOW"] }, v, "trench"), S.TRENCH_GUARD);
 });
 

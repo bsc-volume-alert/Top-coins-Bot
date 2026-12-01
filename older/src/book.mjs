@@ -30,7 +30,7 @@ export function newEntry({ mint, pool, ag, t, families, features, mc, px, eviden
 export const BOOK_MODE = { m: "surf", row: false }; // row: the live run carries the wallet row (main.mjs); tests and replays do not unless they ask
 export const setBookMode = (m) => { BOOK_MODE.m = m; };
 /** the wallet row's stop in the current mode (spec MODES, SURF_WIDE): TRENCH the rug guard; SURF 30% for a HIT50/100-NOW or BACK buy no NEW book shares; else the row's own 20% */
-export const modeStop = (e, v, m = BOOK_MODE.m) => m === "trench" ? S.TRENCH_GUARD : m === "surf" && (e?.families || []).some((f) => S.SURF_WIDE.books.includes(f)) && !(e?.families || []).some((f) => S.NEW_BOOKS.includes(f)) ? S.SURF_WIDE.stop : v.stop;
+export const modeStop = (e, v, m = BOOK_MODE.m) => m === "trench" ? S.TRENCH_GUARD : m === "surf" ? S.SURF_STOP : v.stop; // SURF: 50% for every buy (owner 1 Dec 16:02 UK)
 export const versionsFor = (e, family, policy = "trail") => e.versions.filter((v) => v.stall === S.clockTag(family) && v.policy === policy);
 export function setNextId(n) { NEXT = Math.max(NEXT, n); }
 const live = (v) => v.status === "open" || v.status === "scaling" || v.status === "selling";
