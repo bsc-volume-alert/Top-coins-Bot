@@ -132,3 +132,9 @@ test("TRANSACTION SPEED (owner 1 Dec 08:31 UK): every confirmed order in the liv
   const { engine, L, clk } = mk(); L.lc._meta("first_start", { t: 1 }); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); await L.sell(M, 1);
   const t = L.view().trades[0]; assert.equal(t.orders.length, 2); for (const o of t.orders) assert.equal(typeof o.secs, "number");
 });
+test("the signer reads Jupiter's second route form (bb64facc31c4af14, a real reply of 1 Dec 08:47 UK): amounts match the reply", () => {
+  const d = Buffer.from("bb64facc31c4af14" + "80f0fa0200000000" + "d9fd132f2e000000" + "39070a00000001000000c10110270001", "hex"), r = jupRoute(d);
+  assert.equal(r.inAmount, 50_000_000n); assert.equal(r.quotedOut, 198_358_334_937n); assert.equal(r.slippageBps, 1849);
+  const d2 = Buffer.from("bb64facc31c4af14" + "002d310100000000" + "f8d92d0613000000" + "39070a00000001000000c10110270001", "hex"); assert.equal(jupRoute(d2).inAmount, 20_000_000n); assert.equal(jupRoute(d2).quotedOut, 81_708_046_840n);
+  assert.equal(jupRoute(Buffer.from("aa64facc31c4af14" + "00".repeat(32), "hex")), null, "an unknown form is not read as a route");
+});

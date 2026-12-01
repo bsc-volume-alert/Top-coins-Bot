@@ -15,8 +15,11 @@ const JUP6 = "JUP6LkbZbjS1jKKwapdHNy74" + "zcZ3tLUZoi5QNyVTaV4", JUP_ORDER_ENGIN
 // 1 byte, then in_amount (u64), quoted_out_amount (u64), slippage_bps (u16). A buy must carry exactly the amount ordered and a minimum out
 // (quoted × (1 − slippage)) no lower than the paper buy allows. A sale may also use another Jupiter instruction (an exit must stay possible;
 // its SOL is still capped below).
-const ROUTE = "d19853937cfed8e9";
-export function jupRoute(data) { if (data.length < 27 || data.subarray(0, 8).toString("hex") !== ROUTE) return null; return { inAmount: data.readBigUInt64LE(9), quotedOut: data.readBigUInt64LE(17), slippageBps: data.readUInt16LE(25) }; }
+// A second form (1 Dec 08:47 UK, Jupiter's reply for a pump.fun coin, read from the droplet with nothing signed): 8-byte name bb64facc31c4af14,
+// then in_amount, quoted_out_amount, slippage_bps, platform_fee_bps (u8) with no extra byte — checked against the reply's own inAmount,
+// outAmount, slippage and fee. Offsets per form: where in_amount starts.
+const ROUTES = { d19853937cfed8e9: 9, bb64facc31c4af14: 8 };
+export function jupRoute(data) { const at = data.length >= 27 ? ROUTES[data.subarray(0, 8).toString("hex")] : undefined; if (at == null || data.length < at + 18) return null; return { inAmount: data.readBigUInt64LE(at), quotedOut: data.readBigUInt64LE(at + 8), slippageBps: data.readUInt16LE(at + 16) }; }
 const PKCS8 = Buffer.from("302e020100300506032b657004220420", "hex");
 
 export function loadWallet(file) { const k = JSON.parse(readFileSync(file, "utf8")); if (!Array.isArray(k) || k.length !== 64) throw new Error("wallet file is not a 64-byte Solana key");
