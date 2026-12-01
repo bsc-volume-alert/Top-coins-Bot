@@ -3907,3 +3907,9 @@ LIVE running (8319571 since 15:14; RSS 1,107 MB at 10 min — high start, watch)
 
 ### Check 1 Dec 15:43 UK (data 15:34)
 LIVE running, quiet: no live order since 15:16 (one later-book buy, SI NEW-20M, correctly not copied). Live total −0.2001 SOL (day loss 0.200 of 0.3). Wallet 0.1488 SOL at 15:28, 0 token accounts, no mismatch. 8319571 up 20 min, RSS 710 MB (down from 1,107 — fine). SLEEP.
+
+### Check 1 Dec 15:59 UK (data 15:54; chat …ZhL7)
+- WARNING: day's real loss 0.2257 of 0.3; wallet 0.1232 SOL. 26fe3e6 (ATH-within-6 h column + 85% floor off) pushed 15:55 — not yet in this data (8319571, RSS 875 MB). LIVE on, SLEEP, no mismatch.
+- Real since id 72: 9LV6Wd (3663) 15:39:03 → trail 15:39:27, back 0.0383 (≈ −26%); Ddao1f (3665) 15:45:53 → 15:46:15, back 0.0392 (≈ −24%).
+- Totals: 30 round trips, −0.2257 SOL.
+- Owner asked for a 50% trail in SLEEP (15:58). Told him the facts: on the 28 coins live traded today the paper result is t20 −13.2%, t30 −24.2%, t40 −33.1%, t50 −43.6%; on all 101 paper wallet buys today t20 −11.2%, t50 −37.9% (and the spec's 410-buy history: 20% −7.48 SOL, 30% −19.17 SOL). Advised: keep 20%, stop live NEW-5M/10M (keep HIT50-NOW + BACK), or pause and read the ATH 6 h column. Waiting for his decision.
