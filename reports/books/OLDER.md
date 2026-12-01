@@ -3916,3 +3916,6 @@ LIVE running, quiet: no live order since 15:16 (one later-book buy, SI NEW-20M, 
 
 ### Check 1 Dec 16:00 UK (data 15:54)
 LIVE running (8319571; the owner had the 85%-of-paper minimum-tokens floor switched off at 15:17 — 56ce83e, not yet running). Closed: Kota 9LV6Wd NEW-10M 15:39:03 → 15:39:27: −24.0% live vs −21.8% paper (−2.2); Mirumi Ddao1f NEW-5M 15:45:53 → 15:46:15: −24.7% vs −13.6% (−11.1). Live total −0.2257 SOL over 30 round trips — DAY LOSS 0.226 of 0.3 (≈1–2 more average losers to the stop). Wallet 0.1232 SOL at 15:54 — only ≈1 more 0.05 buy above the reserve (0.03 + 0.056 a buy). RSS 875 MB. SLEEP. Research ABR −31%.
+
+### Check 1 Dec 16:17 UK (data 16:16)
+WALLET TOPPED UP: 1.7546 SOL at 16:10 (was 0.123 at 15:54 — ≈ +1.63 SOL added). MODE: SURF 16:01, TRENCH since 16:03 (no automatic sales except the 60% rug guard; FARM-21K/FAST books buy). 26fe3e6 started 15:56 (floor off). Live orders: Gold 7HFZF6 FARM-21K bought 16:03:41 (0.05 SOL) — owner's HAND SALE 100% requested 16:13:11 (result next check); GmkP3x NEW-10M bought 16:13:32 (log). DAY LOSS 0.277 of 0.3 (counts the open Gold buy as spent) — the stop is about one losing trade away; when it trips live stops new buys for the day. RSS 780 MB at 20 min.
