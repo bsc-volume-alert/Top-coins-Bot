@@ -418,14 +418,14 @@ a.coin{color:var(--tx);text-decoration:none;border-bottom:1px dotted var(--acc)}
 footer{padding:16px;color:var(--mut);font-size:12px;text-align:center}
 #totop{position:fixed;right:14px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:5;width:54px;height:54px;border-radius:50%;border:1px solid var(--acc);background:rgba(18,10,42,.92);color:var(--acc);font:inherit;font-size:11px;font-weight:800;line-height:1.1;cursor:pointer;display:none;box-shadow:0 4px 14px rgba(0,0,0,.5)}#totop b{display:block;font-size:20px;line-height:1}
 #modebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 10px;padding:10px 12px;border-radius:14px;border:2px solid #333;background:#12101f}
-#modebar .mb{font-size:20px;font-weight:800;line-height:1;padding:12px 18px;border-radius:12px;border:2px solid #444;background:#1c1930;color:#bbb;cursor:pointer;letter-spacing:.5px}
+#modebar .mb{font-size:14px;font-weight:800;line-height:1;padding:8px 12px;border-radius:12px;border:2px solid #444;background:#1c1930;color:#bbb;cursor:pointer;letter-spacing:.5px}
 #modebar .mb.sleep.on{background:#0f5132;border-color:#3ddc97;color:#eafff4;box-shadow:0 0 14px rgba(61,220,151,.5)}
 #modebar .mb.surf.on{background:linear-gradient(90deg,#ff3d81,#ff9f1c);border-color:#ffd166;color:#fff;box-shadow:0 0 16px rgba(255,61,129,.6)}
 #modebar .mb.trench.on{background:linear-gradient(90deg,#1aa3ff,#5ad1ff);border-color:#b8ecff;color:#04263a;box-shadow:0 0 16px rgba(90,209,255,.7)}
 #modebar.sleep{border-color:#3ddc97}#modebar.surf{border-color:#ff3d81}#modebar.trench{border-color:#5ad1ff}#modebar .what{flex:1;min-width:220px}
 body.liveview .card:not(#realbox){display:none!important}
-.vbtn{border:0;border-radius:12px;padding:9px 18px;font-size:15px;font-weight:800;letter-spacing:1px;cursor:pointer;color:#fff;opacity:.55;transition:all .2s}
-.vbtn.on{opacity:1;transform:scale(1.06);box-shadow:0 0 16px var(--glow)}
+.vbtn{flex:1;border:0;border-radius:14px;padding:16px 10px;font-size:20px;font-weight:800;letter-spacing:1px;cursor:pointer;color:#fff;opacity:.55;transition:all .2s}
+.vbtn.on{opacity:1;box-shadow:0 0 16px var(--glow)}
 .vbtn.paper{background:linear-gradient(135deg,#3a7bfd,#7b5cff);--glow:#7b5cff}
 .vbtn.live{background:linear-gradient(135deg,#ff8a00,#ff2d7a);--glow:#ff2d7a}
 .vbtn.live.on{animation:livepulse 1.6s ease-in-out infinite}
@@ -436,6 +436,7 @@ body.liveview .card:not(#realbox){display:none!important}
 .sbtn.mid{background:linear-gradient(135deg,#ffb020,#ff6d00)}
 .sbtn.dump{background:#2a1020;color:#ff8a8a;border:1px solid #ff5252}
 </style></head><body>
+<div id="walletbadge" style="display:none;margin:6px 0 8px"></div>
 <div id="modebar" class="mut small">mode: loading…</div>
 <header><div><h1>Older coins — paper books <a id="tbl" href="#">full table →</a></h1><div id="sub">loading…</div></div>
 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="mut small" id="tick"></span>
@@ -454,7 +455,6 @@ body.liveview .card:not(#realbox){display:none!important}
 <div class="card" id="size" style="padding:10px 14px;display:none;border-color:var(--amb)"></div>
 <div class="card" id="pstrip" style="padding:10px 14px;display:none;border-color:#ffd166"></div>
 <div class="card" id="trading" style="padding:10px 14px;display:none;border-color:#3ddc97"></div>
-<div id="walletbadge" style="display:none;position:fixed;top:8px;right:10px;z-index:50;background:#1b1530;border:2px solid #ffb020;border-radius:10px;padding:6px 12px;text-align:right;box-shadow:0 2px 10px #0008"></div>
 <div class="card" id="realbox" style="padding:10px 14px;display:none;border:2px solid #ffb020"></div>
 <div class="card" id="total" style="padding:10px 14px;display:none;border-color:var(--acc)"></div>
 <div class="card" id="held" style="padding:10px 14px;display:none;border-color:var(--up)"></div>
@@ -491,12 +491,13 @@ function REAL(){var q=new URLSearchParams();if(key)q.set('k',key);fetch('/api/re
 // fees included; coins still held at their value now) and LIVE / STANDBY. It counts from zero at Start: the paper books are untouched.
 function BADGE(v){var b=document.getElementById('walletbadge');if(!b)return;if(!v||!v.on){b.style.display='none';return}b.style.display='';var W=v.wallet||{},R=v.result||{};
  var f=function(x){return x==null?'\u2014':(x>=0?'+':'')+(+x).toFixed(4)};
- b.innerHTML='<div style="font-size:11px;color:#ffb020;font-weight:700">REAL WALLET \u00b7 '+(v.started?'<span style="color:var(--up)">LIVE</span>':'STANDBY')+'</div><div style="font-size:20px;font-weight:700">'+(W.sol!=null?(+W.sol).toFixed(4)+' SOL':'\u2026')+'</div><div class="small" style="color:'+((R.sol||0)>=0?'var(--up)':'var(--dn)')+'">'+f(R.sol)+' SOL since live start \u00b7 '+(R.trades||0)+' trades</div>'+'<div style="margin-top:8px;display:flex;gap:8px;justify-content:flex-end"><button class="vbtn paper'+(v.started?'':' on')+'" onclick="GOPAPER()">\ud83d\udcc4 PAPER</button><button class="vbtn live'+(v.started?' on':'')+'" onclick="GOLIVE()">\ud83d\ude80 GO LIVE</button></div><div class="small" style="margin-top:4px"><a href="#" onclick="VIEWSET(LIVEV?0:1);return false" style="color:#bbb">show the '+(LIVEV?'paper':'live')+' page</a></div>'}
+ /* owner 1 Dec 07:28 UK: PAPER and GO LIVE as two big buttons across the top, the wallet line under them, the modes smaller below — nothing floats over the page */
+ b.innerHTML='<div style="display:flex;gap:10px"><button class="vbtn paper'+(v.started?'':' on')+'" onclick="GOPAPER()">\ud83d\udcc4 PAPER</button><button class="vbtn live'+(v.started?' on':'')+'" onclick="GOLIVE()">\ud83d\ude80 GO LIVE</button></div><div style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:8px;padding:8px 12px;border:2px solid #ffb020;border-radius:12px;background:#1b1530"><span style="font-size:11px;color:#ffb020;font-weight:700">REAL WALLET \u00b7 '+(v.started?'<span style="color:var(--up)">LIVE</span>':'STANDBY')+'</span><b style="font-size:20px">'+(W.sol!=null?(+W.sol).toFixed(4)+' SOL':'\u2026')+'</b><span class="small" style="color:'+((R.sol||0)>=0?'var(--up)':'var(--dn)')+'">'+f(R.sol)+' SOL since live start \u00b7 '+(R.trades||0)+' trades</span><a class="small" href="#" onclick="VIEWSET(LIVEV?0:1);return false" style="color:#bbb;margin-left:auto">show the '+(LIVEV?'paper':'live')+' page</a></div>'}
 // PAPER / LIVE VIEW (owner 1 Dec 01:44 UK): LIVE shows only the real wallet - every figure from zero at the first Start; PAPER is the page as before. Nothing is deleted either way.
 var LIVEV=0;try{LIVEV=localStorage.getItem('liveview')==='1'?1:0}catch(e){}function VIEWAPPLY(){document.body.classList.toggle('liveview',!!LIVEV)}function VIEWSET(on){LIVEV=on?1:0;try{localStorage.setItem('liveview',String(LIVEV))}catch(e){}VIEWAPPLY();REAL()}setTimeout(VIEWAPPLY,0);
 // GO LIVE / PAPER (owner 1 Dec 03:11 UK): GO LIVE starts real buying (with a confirmation) and shows the live page; PAPER stops real buying
 // (coins already held are still sold by their rules) and shows the paper page. Paper trading itself always runs.
-function GOLIVE(){if(!window.confirm('GO LIVE: start buying with REAL money? (1 coin at a time, 0.05 SOL a buy, HIT50-NOW in SLEEP mode only)'))return;REALQ('/api/real/start','&on=1').then(function(r){if(r&&r.ok===false){window.alert(r.why||'refused');return}VIEWSET(1)})}
+function GOLIVE(){if(!window.confirm('GO LIVE: start buying with REAL money? (0.05 SOL a buy, as many coins as the wallet allows, HIT50-NOW in SLEEP mode only)'))return;REALQ('/api/real/start','&on=1').then(function(r){if(r&&r.ok===false){window.alert(r.why||'refused');return}VIEWSET(1)})}
 function GOPAPER(){REALQ('/api/real/start','&on=0').then(function(){VIEWSET(0)})}
 function REALSELL(m,f){if(!window.confirm('Sell '+(f<1?f*100+'%':'ALL')+' of this coin for real?'))return;REALQ('/api/real/sell','&mint='+m+'&frac='+f).then(function(r){if(!r.ok)window.alert('Not sold: '+(r.why||'refused'));REAL()})}
 function REALP(on){REALQ('/api/real/pause','&on='+on).then(REAL)}
