@@ -3941,3 +3941,6 @@ LIVE running, TRENCH. woofmas AdTtT5 NEW-5M ($19K) bought 16:27:05, not sold by 
 - Commit 26fe3e6 (started 15:56), RSS 808 MB, mode TRENCH. LIVE on but PAUSED since 16:50:06 — daily loss 0.322 > 0.3. Wallet 1.7099 SOL, no mismatch, nothing held, no hand queue, 0 "refused to sign" lines.
 - Real orders 81–85: woofmas (NEW-5M) bought 16:27:05, sold 16:39:12 by TRENCH rug guard: 0.0515 → 0.0185 (−64%). FORTFINITE 16:39 refused (price impact −20.7%, see above). Gold (FARM-21K) bought 16:48:18 for 0.0545, sold 16:48:54 by buy-stop for ~0 SOL (−100%, MC −100%) — a rug inside 36 s.
 - Total since live start: 68 orders-trades counted, −0.3220 SOL. Waiting: new daily-loss figure, "go deploy" (babf7da + price-impact and paper-mode fixes, not yet written).
+
+### Check 1 Dec 17:08 UK (data 17:07)
+DAILY LOSS STOP TRIPPED 16:50:06 — new buys paused (6 signals refused since, incl. GVzhPx FAST-3M paper +71%). Cause: Gold D4hkgp FARM-21K ($14K) bought 16:48:19, buy-stop sold 16:48:55 for ~0 SOL = −100% (−0.0546; rugged in 36 s; paper 3687 also −100%). Live total −0.3220 SOL / 68 counted; day_loss 0.322 of 0.3. No positions, 0 token accounts, no mismatch, 0 errors. Wallet 1.7099 SOL at 17:06. Mode still TRENCH. 26fe3e6 up 70 min, RSS 769 MB. Entries 3697. No new $100K runners bought.
