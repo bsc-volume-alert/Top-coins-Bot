@@ -3984,3 +3984,7 @@ SLEEP. R.I.P-ALFRED 9gxrX9 HIT50-NOW trail sold 18:29:09: live +10.1% (+0.0052; 
 
 ### Check 1 Dec 19:04 UK (data 18:58)
 SLEEP — good stretch. GROKTIMUS DD7ZQY NEW-FOUND bought 18:37:58, trail sold 18:38:17: +84.5% (+0.0436). POPE 7SHxue HIT50-NOW trail −16.6% (paper −18%). SWORDCAT J3jd3f HIT50-NOW bought 18:45, half sold at 2× 18:50:42 (0.0499 back); rest worth 0.0795 at 18:57. AST 8f7kmP HIT50-NOW worth 0.0958 at 18:57 (+86%), half sold at 2× 18:58:45. Live total −0.217 SOL / 103 (from −0.371 at 18:38). Wallet 1.6392 SOL at 18:57, 2 token accounts, no mismatch, no new errors. RSS 979 MB at 90 min. Entries 3731.
+
+### Check 19:14 UK 1 Dec (data 19:09)
+- 373acf2 since 17:27, RSS 979 MB, mode SLEEP. LIVE on, not paused, no mismatch. Wallet 1.8025 SOL + 2 held (8f7kmP 0.0509 after its half; 4uELyS 0.0653). 111 trades, −0.1131 SOL since live start (−0.3711 at 18:42).
+- Orders 118–132: Harvestia (NEW-5M) half at 2× + trail = 0.1427 from 0.0515 (+177%, ATH6 3.53×); SWORDCAT (HIT50-NOW) 0.1362 (+164%, ATH6 5.57×); DD7ZQY 0.0951 (+90% in 19 s); 7SHxue −14%; 6RaLz2 −22%. FN6eT7 half-sale quote failed once ("Failed to get quotes" — sales are not retried inside the order; the next tick sold it 6 s later). No slippage failures, no refusals to sign.
