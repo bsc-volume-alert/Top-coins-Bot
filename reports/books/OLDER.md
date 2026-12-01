@@ -3885,3 +3885,10 @@ LIVE running (b691c0b since 14:22; 2a4e568 pushed 14:31). FIRST LIVE HAND SALE: 
 
 ### Check 1 Dec 14:51 UK (data was 23 min old at 14:50 — sysmem job queued; fresh data 14:51)
 Server fine: 36f6d6d started 14:44:55 (several restarts from the other session's page pushes), RSS 854 MB, RAM 2.8 GB free. LIVE running. Closed: pDOGE HbSWbd NEW-5M 14:25:30 → 14:25:43: −21.1% live vs −23.7% paper (+2.6); paper 3642 coin 14:39:26 → 14:40:50: −10.9% vs −13.7% (+2.8); p(doomer) 3EJvcA NEW-5M 14:44:50 → 14:45:45: −22.0% vs −15.5% (−6.5). Refused: pDOGE re-buy (price impact 14.9%), SI CzbHjc 14:47:59 (new signer guard: the swap's minimum tokens under what the paper buy allows — a slippage limit). Live total −0.1423 SOL over 23 round trips (day loss 0.142 of 0.3). Wallet 0.2066 SOL at 14:49, 0 token accounts, no mismatch. SLEEP.
+
+### Check 1 Dec 14:56 UK (data 14:50; chat …ZhL7)
+- Fine. 36f6d6d since 14:44:55 (smaller side-by-side SELL buttons; 2a4e568 hand sale bound to its position + reserve 0.0575/buy; 7b946c6 price impact by field name with raw fields kept). LIVE on, RSS 854 MB, SLEEP, no mismatch. Day loss 0.1423 of 0.3; wallet 0.2066 SOL.
+- Price-impact refusals (old code, all read from priceImpactPct ≈ −0.149/−0.140 ≈ 14–15%): CATMAN NEW-5M −21% at the 20% trail on paper (saved), Bonnie NEW-5M −6.7% (saved), pDOGE NEW-5M +27.5% (missed). The next refusal will show Jupiter's raw fields.
+- SI HIT50-NOW 14:47:59 refused by the signer's minimum-tokens floor (62.45bn vs 63.50bn allowed, 1.7% short) — paper SI never rose (max 0.98×, −23%): saved.
+- Real since id 49: HbSWbd NEW-5M (3636) 14:25:30 → 14:25:43 trail, back 0.0410 (≈ −18%); 7YbPUu NEW-5M (3642) 14:39:26 (3.0 s) → 14:40:50, −0.0070 (−13.5%, MC $26.9K → $23.3K; paper −13.7%); p(doomer) NEW-5M (3644) 14:44:50 (1.6 s) → 14:45:45, −0.0115 (−22.3%, MC $23.3K → $18.1K; paper −15.5%).
+- Totals: 23 round trips, −0.1423 SOL.
