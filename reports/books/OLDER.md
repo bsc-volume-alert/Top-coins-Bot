@@ -3620,3 +3620,9 @@ After ELBOCA (4NgxkT, HIT50-NOW 00:00 in TRENCH: top 10 57.2%, phishing 0.05%, s
 
 ### Check 1 Dec 01:00 UK (data 00:54)
 Fine. 3975dfb (strict screen) started 00:34, RSS 680 MB at 15 min. TRENCH. LIVE off ("[live] off (paper only)"). Entries 3444 (+17, 15 filled): Burncoin NEW-5M +15%, NEW-10M +39%; SNGGLE NEW-20M −16%; PORK GjKWAi NEW-5M −21%, NEW-10M −22%; pork NEW-15M −18%; SORRYLESS NEW-5M −32%, NEW-10M −13%; joe NEW-5M −20%; 3VmR3a HIT50-NOW −15%, NEW-5M −25%, NEW-10M −43%, NEW-20M pending; MICHAEL NEW-5M −12%; der NEW-5M −20%. Research: م 9x9znB (top 10 3.79%) peak 3.83× after a 20% stop-out, h20 −0% (11 research buys: 2 that ran past 3×, 1 rug). HIT100-NOW م cancelled (screen).
+
+### Check 1 Dec 01:10 UK (data 01:04; chat …ZhL7)
+- The other chat deployed 3975dfb at 00:34 UK (owner 00:33: HIT screen top 10 14% to under 35% in EVERY mode; TRENCH/SURF phishing exception removed after ELBOCA). Restart clean, RSS 780 MB, no errors. Mode still TRENCH. deploy-ready rebased onto it → 84938de (432 tests pass, key check 0), still waiting for "go deploy". LIVE off.
+- Since the restart: 1 HIT50 signal (LMSM, passed: sells 888, top 10 23%; ran 2.54× but h20 0%), 0 skips. Before it: unnamed HIT50-NOW 3439 −15%.
+- NEW: LMSM NEW-5M ran 5.04× but h20 −4%; LMSM NEW-10M +35%; Burncoin NEW-10M +39%; der +3%; losers joe −20%, MICHAEL −12%, der −20%, bleb −44%, shift −33/−37%, SORRYLESS −13%, unnamed −25/−43/−22%. Several runners (LMSM 5.04×, pork 4.86×) sold near break-even by h20: the 20% trail exits before the run.
+- New at $100K: FOMO ($1.34M traded, 760 holders) and م ($504K) out ONLY on Jupiter top holders; USOI/StonkCat (holders 1–2K, volume $16–68K too low); pork 00:50 (volume); SORRY/Kibo/MEMECARD/CATE/INFINITE/GTA (mc/holders small); WLFI (holders then volume); LOOPDROP ($506K, volume ~0); GROKARDS/ICR/TRX/Nidalhasan (1–3 holders).
