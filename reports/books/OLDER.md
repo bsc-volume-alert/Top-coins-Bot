@@ -4032,3 +4032,8 @@ SLEEP. SHEEP GKnRLK NEW-5M +54.3% (+0.028; paper +55%) — SHEEP went on to $153
 
 ### Check 1 Dec 21:38 UK (data 21:31)
 SLEEP. stonker Fj1Ynt NEW-5M +36.8% (+0.019; paper +45%). LION 9K3onR buy failed (Jupiter no quotes; paper −19%). AST second half 0.0845 at 21:27. Live total −0.158 SOL / 154. Wallet 1.7890 SOL at 21:27, 1 token account, no mismatch. RSS 969 MB at 240 min. Entries 3790.
+
+### Check 21:52 UK 1 Dec (data 21:51)
+- 373acf2 since 17:27, RSS 990 MB, mode SLEEP. LIVE on, not paused, no mismatch. Wallet 1.7195 SOL + 2 held (8f7kmP ~0.091, 9vkSgd just bought). 159 trades, −0.2216 SOL since live start.
+- Orders 169–184: Fj1Ynt +41% (0.0707); AGA3r7, AaDqYA ≈ −4%; B8Tx7w −9%; EajySr −19%; Cb9AbX −22%; 3qgNUR −29%. Missed buys: Debu7u refused at 48.8% price impact (over 40%); 9K3onR "Failed to get quotes" after the retry. AaDqYA sale quote failed once, sold 6 s later. No slippage failures, no refusals to sign.
+- Running counts: price-impact refusals 2; buy quote failures lost 2; sale quote failures (sold next tick) 2; on-chain slippage failures 2.
