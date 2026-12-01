@@ -3769,3 +3769,6 @@ LIVE = PAPER running (d5d19b4 started 08:36): limits books *, modes sleep/surf/t
 
 ### Check 1 Dec 09:13 UK (data 09:03)
 LIVE: started, still 0 real buys (1 signal, refused by the signer at 08:37). The other session fixed it: ca660b4 08:49 (signer accepts Jupiter's second route form, the one CHOC got), f4f2291 08:53, 5ec2826 09:05 (reserve counts in-flight buys at stake + 0.006 SOL) — not yet running in the 09:03 data (d5d19b4, RSS 655 MB at 25 min). Wallet 0.349 SOL, no positions. SLEEP. No new paper entries 08:54–09:03.
+
+### Check 1 Dec 09:31 UK (data 09:29) — FIRST REAL TRADE
+5ec2826 started 09:09 (signer fix running), live started (re-pressed on the page 09:28:53). FIRST REAL ROUND TRIP: snowfall CNKLwx, HIT50-NOW (paper 3564, $53K). Buy 09:20:43 0.05 SOL, confirmed https://solscan.io/tx/3soFG45v6jtRB2zcJpribb1eqxeacbefwS3QEMcbunUMawLBdw99bvMNEmXheSspcxzLFTi7Zj84dS8pCq9u68sv ; sale of all 09:23:55 (20% trail) 0.0577 SOL back, confirmed https://solscan.io/tx/3Li3kCaPvKMfrnF5awYbnEHc7GRawwNteMg2jjKr4hqu6hXDeLRjKvRKrQENB7ir68dqf4SWWkydCqWHM9j8JjpX . Live result +0.0062 SOL (≈ +12% after costs); paper row +19%. Wallet read 09:23:22 (before the sale) 0.297 SOL + 1 token account — expected ≈0.355 after it. Stats: 1 bought, 1 sold, 0 refused, 0 errors. RSS 751 MB at 15 min. SLEEP. Paper research: FIGHT 7Z9S51 +24%.
