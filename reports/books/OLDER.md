@@ -3657,3 +3657,9 @@ Fine. 3975dfb up 120 min, RSS 910 MB (+17 in 30 min). SURF since 01:46. LIVE off
 - Units: paper pool-state tokens are WHOLE tokens (decoder ÷10^6); real orders RAW → value was 10^6× too high and the buy price guard ineffective. Now converted (PAPER_UNIT 1e6; coins whose real decimals ≠ 6 get no paper-derived value/guard).
 - Also fixed with tests: no confirmed fill without a chain receipt; zero-token receipt = failed (SOL counted lost); unreadable matching tx never expired; every state change guarded; unknown answers keep their signature; hand sales are journal rows (paper button / LIVE page / unresolved buy); retry waits from the journal; reserve = balance + cash since it was read; ledger uses real spend; signer checks exact v0 structure, allows large SOL transfers only into the swap's own wrapped SOL, requires a swap instruction.
 - Config: 1 position (0.05 SOL). Real buying is STARTED only by a push of spec LIVE.start on his "go live"; the http page can stop, pause and sell, not start.
+
+### Check 1 Dec 02:47 UK (data 02:46; chat …ZhL7)
+- Fine. 3975dfb since 00:34, RSS 934 MB, no errors, mode SURF, LIVE off; deploy-ready 5ea9d56 waits for ChatGPT's verdict and "go deploy".
+- Screen very active: 12 skips, HIT50-ALL 13 signals / 11 research. Refused: fomo (top 10 61%) h20 −97%; BUFFER (12.9%) −26%; DOOKY (6.7%) −6%; WLFI (35.7%) +1%; GROKTIMUS/Rockstar/MrBeast (3,153 / 6,012 / 8,053 sells) open. No HIT50-NOW pass.
+- NEW: Upcember NEW-5M +27%, then NEW-10M −32%; Pepe −23/−16%.
+- New at $100K, none bought: Bubba ($222K traded; fees at every look), Snowball/Decembear (2,000+ holders but volume $13–62K), MONA (Jupiter top holders), whel/blunt/Gold/shift/der/Foid (small), Winston/MEME/CAGEPURSE (1 holder), LMSM $558K (5 holders at 5/10 m, then volume).
