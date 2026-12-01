@@ -50,7 +50,7 @@ test("the LIVE view's ledger: one line per coin since the first Start, SOL in/ba
 
 test("UNITS (ChatGPT re-check): paper pool-state positions are in WHOLE tokens (raw ÷ 10^6), real orders in RAW units — value and the buy guard convert", async () => {
   const { COST } = await import("../src/book.mjs"); const engine = { entries: new Map(), mode: "sleep" }, dir = mkdtempSync(join(tmpdir(), "lw-")), ex = new MockExecutor(); ex.tokPerSol = 500_000_000; // 0.05 SOL → 25,000,000 raw = 25 whole tokens
-  const L = startLive({ engine, dir, makeExecutor: () => ex, limits: { stake_sol: 0.05, max_open_sol: 0.05 } }); L.stop(); L.start(true);
+  const L = startLive({ engine, dir, makeExecutor: () => ex, limits: { stake_sol: 0.05, max_open_sol: 0.05, floor: true } }); L.stop(); L.start(true);
   // the paper buy: 0.2 SOL bought 100 WHOLE tokens (0.002 SOL each); its open row is now worth 1.0025× → 0.002005 SOL per whole token
   const e = paper(1, { fill: { t: 1, tok: 100, exec: "reconstructed-pool-state" }, versions: [{ policy: "mode", status: "open", half: false, lastX: 1 }, { policy: "trail", status: "open", half: false, tok: 100, lastX: 0.2005 * 1.0025 / COST }] });
   engine.entries.set(1, e); await L.onFill(e); assert.equal(L.lc.inventory(M).tok, 25_000_000);

@@ -42,7 +42,9 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
       const before = lc.db.prepare("SELECT id FROM orders WHERE mint=? AND side='buy' AND signal IS NOT NULL AND signal != ?").get(e.mint, `paper ${e.id}`);
       if (earlier || before) { stats.refused["not the paper wallet's buy (the coin's first buy came earlier)"] = (stats.refused["not the paper wallet's buy (the coin's first buy came earlier)"] || 0) + 1; return; } }
     // P0-13: the real buy may not give much fewer tokens than the paper buy's price implies (15% at most): the price must not have run away
-    const min_tok = e.fill?.exec === "reconstructed-pool-state" && e.fill?.tok > 0 ? (e.fill.tok / STAKE_SOL) * lc.L.stake_sol * PAPER_UNIT * 0.85 : null; // paper whole tokens per SOL → RAW units for this stake, 15% worse allowed
+    // THE 85% FLOOR IS OFF unless limits.floor is true (owner 1 Dec 15:17 UK: "just buy it… we need to see the all-time high after 4 to 6 hours…
+    // in case one runs" — it refused SI, AOC2028, MoonInu: all lost on paper, but it does not stop rugs). Jupiter's slippage cap (30%) and the signer stay.
+    const min_tok = lc.L.floor === true && e.fill?.exec === "reconstructed-pool-state" && e.fill?.tok > 0 ? (e.fill.tok / STAKE_SOL) * lc.L.stake_sol * PAPER_UNIT * 0.85 : null; // paper whole tokens per SOL → RAW units for this stake, 15% worse allowed
     const r = await lc.buy({ mint: e.mint, book, mode: engine.mode, research: !!e.research, valueOf, signal: `paper ${e.id}`, min_tok, ...(rpc && address ? { walletSol: balNow() } : {}) }); /* signal: one real buy per paper buy, ever; walletSol: the reserve check (fails closed when the balance is stale) */
     if (r.ok) { stats.bought++; balance(); log(`[live] BUY ${e.mint.slice(0, 6)} ${book} (paper ${e.id}) confirmed`); }
     else { stats.refused[r.why] = (stats.refused[r.why] || 0) + 1; if (r.state) log(`[live] buy ${e.mint.slice(0, 6)} ${r.state}: ${r.why}`); }

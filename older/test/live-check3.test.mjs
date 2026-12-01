@@ -237,3 +237,7 @@ test("5ec2826 finding 2: the reserve covers everything the signer lets a buy cos
   let n = 0; for (let k = 0; k < 10; k++) { ex.next("unknown"); const r = await lc.buy({ mint: "N" + k, book: "HIT50-NOW", mode: "sleep", walletSol: 0.3489, valueOf: () => 0.05 }); if (["unknown", "submitted"].includes(r.state)) n++; }
   assert.ok(0.3489 - n * 0.0571 >= 0.03, `${n} buys at the most each may cost leave ${(0.3489 - n * 0.0571).toFixed(4)}`);
 });
+test("the 85% floor is OFF unless limits.floor is true (owner 1 Dec 15:17 UK: just buy it)", async () => {
+  const { ex, engine, L } = mk(); const e = paper(1, { fill: { t: 1, tok: 100, exec: "reconstructed-pool-state" } }); engine.entries.set(1, e); await L.onFill(e);
+  assert.equal(ex.sent[0].min_tok, null);
+});
