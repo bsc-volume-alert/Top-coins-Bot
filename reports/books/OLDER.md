@@ -4001,3 +4001,6 @@ SLEEP, quiet. huh FLVZeG HIT50-NOW bought 19:26:00, trail sold 19:26:25: −19.3
 
 ### Check 1 Dec 19:55 UK (data 19:49)
 SLEEP. fomo DbnbX8 HIT50-NOW bought 19:29:40, sold 19:44:17 for 0.0023: −95.6% (−0.0492; paper −93%) — a one-step rug the trail could not catch. Pontra 4Wy5fa NEW-5M +22.2%; Ice 8TPHVR NEW-5M −19.6% (paper −24%); charity 8qe7mX HIT50-NOW −3.3% (paper −1%). EMONALD 5TVdv9 buy failed (Jupiter no quotes; paper −11%). AST second half 0.0582 at 19:47. Live total −0.178 SOL / 126. Wallet 1.7460 SOL at 19:47, 1 token account, no mismatch. RSS 981 MB at 140 min. Entries 3751.
+
+### Check 1 Dec 20:12 UK (data 20:09)
+SLEEP. Kota 5eLRxK NEW-10M +75.9% (+0.0391; paper +57%); charity 8qe7mX re-bought as BACK100 19:52:28, trail +2.2% (paper +10%) — charity reached $109K (runners bought 2); BULLCEMBER BsKJL2 NEW-5M −15% (paper −15%). GWuKuE trail-sold 20:08:42 (after snapshot). AST second half 0.0637 at 20:07. Live total −0.137 SOL / 132. Wallet 1.8311 SOL at 20:07, 1 token account, no mismatch, no new errors. RSS 1001 MB at 160 min. Entries 3760.
