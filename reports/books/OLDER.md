@@ -3823,3 +3823,6 @@ LIVE started; 35e630d running since 10:59:46 (Jupiter's own router only; live = 
 
 ### Check 1 Dec 11:35 UK (data 11:28)
 LIVE started; 90a4874 (page) running since 11:18. New: AQUA Jw4kb5 NEW-5M ($13K) bought 11:22:40, sold 11:23:30: −17.2% live vs −14.1% paper (gap −3.1). Dante 2DgimY NEW-5M buy 11:12:34 REFUSED by the new price-impact guard (17.6% over the 10% limit) — no SOL spent; paper −21%. Live total −0.0533 SOL over 8 round trips (day loss 0.053 of 0.3); gaps average −4.3 points. Wallet 0.2527 SOL read 11:22:57 while AQUA was held (≈0.296 expected after its sale). RSS 842 MB at 5 min. SLEEP. 7 of 8 live round trips were NEW-5M; 6 of those lost.
+
+### Check 1 Dec 11:51 UK (data 11:48; state 11:43)
+LIVE started; 11f770e (page) since 11:37. New: Bibi BayhZP NEW-5M ($19K) bought 11:35:13, sold 11:35:34 (21 s): −33.8% live vs −31.7% paper (gap −2.1). A re-buy of AQUA (NEW-10M) was correctly refused ("not the paper wallet's buy"). Log after the state snapshot: 8JYYdD NEW-5M bought 11:44:37, sold 11:46:21 (figures next check). Live total −0.0702 SOL over 9 round trips (day loss 0.070 of 0.3); gaps average −4.1 points. 8 of 9 live trades were NEW-5M; 7 of those lost. Wallet 0.2787 SOL at 11:42, 0 token accounts, no mismatch. RSS 793 MB. SLEEP.
