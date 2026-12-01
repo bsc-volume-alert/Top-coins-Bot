@@ -3895,3 +3895,6 @@ Server fine: 36f6d6d started 14:44:55 (several restarts from the other session's
 
 ### Check 1 Dec 15:09 UK (data 15:02)
 LIVE running (36f6d6d, RSS 706 MB). Closed: SPERM AzDpJp NEW-5M 14:54:43 → 14:55:29: −30.0% live vs −28.2% paper (−1.8); BF DACCbq HIT50-NOW 14:57:52 → 14:59:25: −22.6% vs −19.3% (−3.3). Live total −0.1686 SOL over 25 round trips (day loss 0.169 of 0.3) — at today's pace (≈ −0.017 SOL an hour of trading) the 0.3 daily stop would be reached in roughly 7–8 hours. Wallet 0.1401 SOL read 14:59:01 before BF's sale (≈0.180 expected after). SLEEP.
+
+### Check 1 Dec 15:26 UK (data 15:24)
+LIVE running (8319571 since 15:14; RSS 1,107 MB at 10 min — high start, watch). DAY LOSS 0.200 of 0.3. Closed: DOG HqfrNR NEW-10M 15:04:33 → owner's HAND SALE 15:05:10: ≈ +2.7% live vs −32% paper (his sale saved ≈35 points); PR 8if22B NEW-FOUND 15:05:23 → 15:09:29: −18.0% vs −15.7% (−2.3); JACKET CmhFz1 NEW-5M 15:15:53 → 15:16:23: −40.6% vs −37.2% (−3.4). Refused: AOC2028 HIT50-NOW and MoonInu HIT50-NOW (swap minimum under the paper buy's; paper −18% / −20%), SI NEW-5M (Jupiter gave no quote; paper −4%). Live total −0.2001 SOL over 28 round trips; the owner's two hand sales are the only clear wins (Путин +39.4%, DOG +2.7% vs −32% paper). Wallet 0.1488 SOL at 15:18, 0 token accounts. SLEEP. Research: SPERM HbAVSK (refused) +153%.
