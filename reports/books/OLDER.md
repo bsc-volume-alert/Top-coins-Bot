@@ -4051,3 +4051,6 @@ SLEEP. USEFUL 9vkSgd NEW-5M −11.8% (paper not closed separately); SANTAHAT A6x
 
 ### Check 1 Dec 22:27 UK (data 22:21)
 SLEEP. 2027 4V8c3Q NEW-10M −21.4% (paper −16%); SI GfEFia HIT50-NOW −0.9% (paper −1%); GOAT 4L28B7 NEW-5M +10.2% (paper +12%). TOAST 9HSQbR buy failed (Jupiter no quotes). AST 8f7kmP second half was worth 0.102 at 22:17 (~4× its 0.0258 cost) and the trail sold it at 22:19:32 (after the snapshot). Live total −0.181 SOL / 170. Wallet 1.7483 SOL at 22:17, 1 token account, no mismatch, no new errors. RSS 1008 MB at 290 min. Entries 3815.
+
+### Check 1 Dec 22:44 UK (data 22:41)
+SLEEP. AST 8f7kmP final: half at 2× 18:58 (0.0503) + second half trail-sold 22:19:30 for 0.0219 = 0.0721 for 0.0515 → +40% (paper wallet +43%). The coin peaked 4.09× (second half worth 0.102 at 22:17) then dropped in one step below the buy price — paper's trail sold at the same ~0.86×, so no bot fault, but ~0.08 SOL of open value was given back in 2 min. Three FOMOGUY coins (BEfCCJ −6.7%, DZnjid −5.7% HIT50-NOW; 3fHNF7 NEW-10M −25.3%) all trail-sold. Live total −0.281 SOL / 177 (−0.181 at 22:21 counted AST at its 0.102 value). Wallet 1.7123 SOL at 22:35, no positions, no mismatch, no new errors. RSS 1009 MB at 310 min. Entries 3822.
