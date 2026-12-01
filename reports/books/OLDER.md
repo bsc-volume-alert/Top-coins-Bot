@@ -3991,3 +3991,6 @@ SLEEP — good stretch. GROKTIMUS DD7ZQY NEW-FOUND bought 18:37:58, trail sold 1
 
 ### Check 1 Dec 19:21 UK (data 19:19)
 SLEEP — strong. Closed: AST 8f7kmP +99.9% (+0.0515; rest still held, worth 0.0527 at 19:17); SWORDCAT J3jd3f +164.3% (+0.0846); Harvestia FN6eT7 NEW-5M +176.9% (+0.0911; paper 3735 +194%); duh 4uELyS +29.7% (paper +32%); ADA 6RaLz2 −24.8% (paper −22%); CLAUDIA 7UzoJq −13.3% (paper −9%); Potatos G2Sv5G NEW-5M −13.8% (paper −9%). One SALE failed 19:06:04 (Jupiter HTTP 400 no quotes) and went through 6 s later. Live total −0.124 SOL / 116 (from −0.217). Wallet 1.8554 SOL at 19:17, 1 token account, no mismatch; errors 2. RSS 979 MB at 110 min. Entries 3742.
+
+### Check 1 Dec 19:38 UK (data 19:29)
+SLEEP, quiet. huh FLVZeG HIT50-NOW bought 19:26:00, trail sold 19:26:25: −19.3% (paper −18%). AST 8f7kmP second half still held, 0.0534 at 19:27 (cost 0.0258). Live total −0.133 SOL / 118. Wallet 1.8454 SOL at 19:27, 1 token account, no mismatch, no new errors. RSS 980 MB at 120 min. Entries 3744.
