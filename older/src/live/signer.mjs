@@ -9,7 +9,7 @@ import { createPrivateKey, createPublicKey, sign } from "node:crypto";
 import { b58 } from "../../scripts/new-wallet.mjs";
 import { SPL_TOKEN as TOKEN, TOKEN_2022 as TOKEN22 } from "../risk.mjs";
 const SYSTEM = "11111111111111111111111111111111", COMPUTE = "ComputeBudget" + "111111111111111111111111111111", ATA = "ATokenGPvbdGVxr1b2hvZbsiqW5" + "xWH25efTNsLJA8knL"; // (split so the repo key check stays at 0) // (split so the repo key check stays at 0)
-const JUP6 = "JUP6LkbZbjS1jKKwapdHNy74" + "zcZ3tLUZoi5QNyVTaV4", JUP_ORDER_ENGINE = "61DFfeTKM7trxYcPQCM78bJ" + "794ddZprZpAwAnLiwTpYH";
+const JUP6 = "JUP6LkbZbjS1jKKwapdHNy74" + "zcZ3tLUZoi5QNyVTaV4";
 // THE SWAP INSTRUCTION (ChatGPT check of 47769df, finding 5: "any program outside a short list counted as a swap"). Only Jupiter's own program
 // counts. Its route instruction as the bot's two real swaps used it (read from the chain 1 Dec 07:46 UK, both trades): 8-byte name d19853937cfed8e9,
 // 1 byte, then in_amount (u64), quoted_out_amount (u64), slippage_bps (u16). A buy must carry exactly the amount ordered and a minimum out
@@ -18,8 +18,12 @@ const JUP6 = "JUP6LkbZbjS1jKKwapdHNy74" + "zcZ3tLUZoi5QNyVTaV4", JUP_ORDER_ENGIN
 // A second form (1 Dec 08:47 UK, Jupiter's reply for a pump.fun coin, read from the droplet with nothing signed): 8-byte name bb64facc31c4af14,
 // then in_amount, quoted_out_amount, slippage_bps, platform_fee_bps (u8) with no extra byte — checked against the reply's own inAmount,
 // outAmount, slippage and fee. Offsets per form: where in_amount starts.
-const ROUTES = { d19853937cfed8e9: 9, bb64facc31c4af14: 8 };
-export function jupRoute(data) { const at = data.length >= 27 ? ROUTES[data.subarray(0, 8).toString("hex")] : undefined; if (at == null || data.length < at + 18) return null; return { inAmount: data.readBigUInt64LE(at), quotedOut: data.readBigUInt64LE(at + 8), slippageBps: data.readUInt16LE(at + 16) }; }
+// ACCOUNT ROLES (ChatGPT check of 56ed5f1, finding 5), from Jupiter's published instruction definitions (jup-ag/rfq-v2-sdk aggregator.json):
+//   shared_accounts_route_v2 (d198…): 1 user_transfer_authority, 2 source_token_account, 5 destination_token_account, 6 source_mint, 7 destination_mint
+//   route_v2 (bb64…):                  0 user_transfer_authority, 1 user_source_token_account, 2 user_destination_token_account, 3 source_mint,
+//                                      4 destination_mint, 7 destination_token_account (optional: Jupiter's own program id when absent)
+const ROUTES = { d19853937cfed8e9: { at: 9, form: "shared_accounts_route_v2", auth: 1, src: 2, dst: 5, srcMint: 6, dstMint: 7 }, bb64facc31c4af14: { at: 8, form: "route_v2", auth: 0, src: 1, dst: 2, srcMint: 3, dstMint: 4, dstAlt: 7 } };
+export function jupRoute(data) { const f = data.length >= 27 ? ROUTES[data.subarray(0, 8).toString("hex")] : undefined; if (!f || data.length < f.at + 18) return null; return { ...f, inAmount: data.readBigUInt64LE(f.at), quotedOut: data.readBigUInt64LE(f.at + 8), slippageBps: data.readUInt16LE(f.at + 16) }; }
 const PKCS8 = Buffer.from("302e020100300506032b657004220420", "hex");
 
 export function loadWallet(file) { const k = JSON.parse(readFileSync(file, "utf8")); if (!Array.isArray(k) || k.length !== 64) throw new Error("wallet file is not a 64-byte Solana key");
@@ -41,7 +45,8 @@ export function parseTx(buf) { const [ns, a] = sv(buf, 0); let o = a + 64 * ns; 
   return { v0, sigCount: ns, sigOffset: a, sigs, msg, header, keys, ix, blockhash, lookups }; }
 
 /** the checks before signing; returns null when it may be signed, else the reason. o.side / o.inAmount / o.minOut bind the swap to the order. */
-export function checkTx(t, { address, maxLamportsOut, maxPriorityLamports = 3_000_000, maxLooseLamports = 2_000_000, side = null, inAmount = null, minOut = null, maxSlippageBps = 3000 }) {
+export function checkTx(t, { address, maxLamportsOut, maxPriorityLamports = 3_000_000, maxLooseLamports = 2_000_000, side = null, inAmount = null, minOut = null, maxSlippageBps = 3000, inMint = null, outMint = null, loaded = null }) {
+  const key = (i) => (i < t.keys.length ? t.keys[i] : loaded ? loaded[i - t.keys.length] ?? null : null); // an account by its slot: static, or loaded from a lookup table (resolved by the executor)
   if (!t.v0) return "not a v0 transaction (Jupiter sends v0)";
   let total = 0, loose = 0, cuLimit = null, cuPrice = 0, routes = [], other = 0;
   const me = t.keys.indexOf(address); if (me < 0 || me >= t.header.sigs) return "the bot wallet is not a signer of this transaction";
@@ -61,11 +66,23 @@ export function checkTx(t, { address, maxLamportsOut, maxPriorityLamports = 3_00
       if (k === 3 || k === 12) return "a token transfer outside the swap"; if (k === 9 && x.acc[1] !== me) return "an account is closed to someone else's wallet"; continue; }
     if (x.program === COMPUTE) { const k = x.data[0]; if (k === 2 && x.data.length >= 5) cuLimit = x.data.readUInt32LE(1); if (k === 3 && x.data.length >= 9) cuPrice = Number(x.data.readBigUInt64LE(1)); continue; }
     if (x.program === ATA) { if (x.acc.length >= 4 && x.acc[2] !== me) return "a token account created for someone else"; continue; }
-    if (x.program === JUP6 || (side === "sell" && x.program === JUP_ORDER_ENGINE)) { const r = x.program === JUP6 ? jupRoute(x.data) : null; if (r) routes.push(r); else other++; continue; }
+    if (x.program === JUP6) { const r = jupRoute(x.data); if (r) routes.push({ ...r, acc: x.acc }); else other++; continue; } // ChatGPT check of 56ed5f1: an instruction the bot cannot read is refused for sales too
     return `program ${String(x.program).slice(0, 8)}… is not allowed (only Jupiter, System, Token, token accounts, compute budget)`; }
   if (routes.length + other !== 1) return routes.length + other ? "more than one swap instruction" : "no swap instruction: this is not a swap";
-  if (side === "buy" && !routes.length) return "a buy must use Jupiter's route instruction the bot knows";
+  if (!routes.length) return "Jupiter's instruction is not one the bot can check (refused, buy or sale)";
   const r = routes[0];
+  // THE SWAP IS THIS ORDER'S SWAP: signed by us, from the mint we sell, to the mint we buy, into an account of OURS
+  if (inMint || outMint) { const A = r.acc, at = (k) => A[r[k]];
+    if (at("auth") !== me) return "the swap's authority is not the bot wallet";
+    if (key(at("srcMint")) !== inMint) return `the swap sells ${key(at("srcMint")) ?? "an unresolved mint"}, not ${inMint}`;
+    if (key(at("dstMint")) !== outMint) return `the swap buys ${key(at("dstMint")) ?? "an unresolved mint"}, not ${outMint}`;
+    // where the coins/SOL go: a token account this transaction creates for OUR wallet for exactly that mint (the token-account program makes its
+    // address from owner + mint), or — a sale's wrapped SOL — one closed here to our wallet with our signature
+    const dst = at("dst"), made = t.ix.some((x) => x.program === ATA && x.acc.length >= 4 && x.acc[1] === dst && x.acc[2] === me && key(x.acc[3]) === outMint);
+    const closed = t.ix.some((x) => (x.program === TOKEN || x.program === TOKEN22) && x.data[0] === 9 && x.acc[0] === dst && x.acc[1] === me && x.acc[2] === me);
+    if (!made && !(side === "sell" && closed)) return "the swap pays into an account that is not shown to be the bot wallet's";
+    if (r.dstAlt != null && A[r.dstAlt] != null && key(A[r.dstAlt]) !== JUP6 && A[r.dstAlt] !== dst) return "the swap names a different account to receive";
+    if (side === "buy" && !ours.has(at("src"))) return "a buy must spend from the wrapped SOL created here for the bot wallet"; }
   if (r && inAmount != null && r.inAmount !== BigInt(inAmount)) return `the swap spends ${r.inAmount}, not the ${inAmount} ordered`;
   if (r && side === "buy") { if (r.slippageBps > maxSlippageBps) return `slippage ${r.slippageBps} bps is over ${maxSlippageBps}`;
     if (minOut != null && (r.quotedOut * BigInt(10000 - r.slippageBps)) / 10000n < BigInt(Math.floor(minOut))) return `the swap's minimum ${(r.quotedOut * BigInt(10000 - r.slippageBps)) / 10000n} tokens is under the ${Math.floor(minOut)} the paper buy allows`; }

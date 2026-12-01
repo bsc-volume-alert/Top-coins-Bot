@@ -44,7 +44,7 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
     stats.last = { t: Date.now() / 1000, mint: e.mint, ok: r.ok, why: r.why ?? null }; }
   // HIS HAND SALES (ChatGPT re-check): every request is its OWN row in the journal (table hand) — from the paper button or the LIVE page, while
   // the buy is still unresolved or another order is open — and is sent as soon as it can; one row's update never touches another
-  lc.db.exec("CREATE TABLE IF NOT EXISTS hand (id INTEGER PRIMARY KEY, mint TEXT, frac REAL, t REAL, state TEXT, order_id INTEGER, why TEXT)"); try { lc.db.exec("ALTER TABLE hand ADD COLUMN tries INTEGER"); } catch {}
+  lc.db.exec("CREATE TABLE IF NOT EXISTS hand (id INTEGER PRIMARY KEY, mint TEXT, frac REAL, t REAL, state TEXT, order_id INTEGER, why TEXT)"); try { lc.db.exec("ALTER TABLE hand ADD COLUMN tries INTEGER"); } catch {} try { lc.db.exec("ALTER TABLE hand ADD COLUMN acked INTEGER"); } catch {}
   // A REQUEST'S LIFE (ChatGPT check of 47769df, findings 2 and 3): waiting → claimed by ONE order in the same journal transaction that creates
   // the order, before anything is signed or sent (state 'sent', order_id) → followed through THAT order: confirmed → 'done'; failed or
   // expired → 'waiting' again (the journal's failure wait applies), given up after HAND_TRIES orders; unknown → stays with its order.
@@ -58,7 +58,7 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
       else if (o.state === "failed" || o.state === "expired") { if ((h.tries || 1) >= HAND_TRIES) lc.db.prepare("UPDATE hand SET state='dropped', why=? WHERE id=? AND state='sent'").run(`gave up after ${HAND_TRIES} tries: ${String(o.why || o.state).slice(0, 80)}`, h.id), log(`[live] HAND SALE ${h.mint.slice(0, 6)} given up after ${HAND_TRIES} tries`);
         else lc.db.prepare("UPDATE hand SET state='waiting', order_id=NULL, why=? WHERE id=? AND state='sent'").run(`order ${h.order_id} ${o.state}: ${String(o.why || "").slice(0, 80)} — tried again`, h.id); } } }
   async function handSale(mint, frac, from) { const id = lc.db.prepare("INSERT INTO hand (mint, frac, t, state, tries) VALUES (?,?,?, 'waiting', 0)").run(mint, frac, Date.now() / 1000).lastInsertRowid;
-    log(`[live] HAND SALE ${Math.round(frac * 100)}% ${mint.slice(0, 6)} requested (${from})`); await sendHand(lc.db.prepare("SELECT * FROM hand WHERE id=?").get(id)); const h = lc.db.prepare("SELECT * FROM hand WHERE id=?").get(id);
+    log(`[live] HAND SALE ${Math.round(frac * 100)}% ${mint.slice(0, 6)} requested (${from})`); await runMint(mint, () => sendHand(lc.db.prepare("SELECT * FROM hand WHERE id=?").get(id))); /* on the coin's own slot: if the coin is busy it waits for the next second */ const h = lc.db.prepare("SELECT * FROM hand WHERE id=?").get(id);
     return { ok: h.state === "sent" || h.state === "done", done: h.state === "done", queued: h.state === "waiting", state: h.state, why: h.why ?? undefined }; }
   async function sendHand(h) { if (!h || h.state !== "waiting" || lc.open(h.mint) || !lc.retryDue(h.mint)) return;
     if (!(lc.inventory(h.mint)?.tok > 0)) { if (!pendingBuy(h.mint, null)) lc.db.prepare("UPDATE hand SET state='dropped', why=? WHERE id=? AND state='waiting'").run("nothing held", h.id); return; }
@@ -72,15 +72,27 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
   // failed/expired means the half has been dealt with — kept in the same journal as the inventory, so a timeout, a crash or a later re-buy of
   // the same coin (a new paper id) can never repeat or block it
   const halfDone = (mint, pid) => !!lc.db.prepare("SELECT id FROM orders WHERE mint=? AND side='sell' AND by=? AND state NOT IN ('failed','expired')").get(mint, `rule-half paper ${pid}`);
-  let busy = false;
-  async function tick() { if (busy) return; busy = true; try { await ready;
-      await lc.step(); // open orders resolved (readiness restored when none is left); a sell-everything instruction carried on until flat
-      followHand(); for (const h of waiting()) await sendHand(h); // each waiting hand sale on its own row, each sent order followed to its end
-      for (const p of lc.positions()) { if (lc.open(p.mint) || !lc.retryDue(p.mint) || queue().some((h) => h.mint === p.mint)) continue; /* his waiting hand sale goes first */ const pid = paperOf(p.mint), e = engine.entries.get(pid); if (!e) continue; const v = e.versions?.find((x) => x.policy === "mode");
-        let frac = 0, by = null; if (!v || (!live(v) && v.status === "closed") || e.manual?.closed) { frac = 1; by = `rule-all paper ${pid}`; } else if (v.half && !halfDone(p.mint, pid)) { frac = 0.5; by = `rule-half paper ${pid}`; }
-        if (!frac) continue; const r = await lc.sell({ mint: p.mint, frac, by });
-        if (r.ok) { stats.sold++; log(`[live] SALE ${frac < 1 ? "half" : "all"} ${p.mint.slice(0, 6)} (${v?.reason || "rule"})`); } else if (!["unknown", "submitted", "planned"].includes(r.state)) { stats.errors++; log(`[live] sale ${p.mint.slice(0, 6)} ${r.state || "refused"}: ${r.why}`); } }
-    } catch (x) { stats.errors++; log(`[live] tick error: ${String(x.message || x).slice(0, 160)}`); } finally { busy = false; } }
+  // EACH COIN ON ITS OWN (ChatGPT check of 56ed5f1, finding 3: one coin's slow recovery held up every other coin's exit): every piece of work
+  // for a coin — resolving its open order, his hand sale, the rule's sale — runs under that coin's own slot; a coin whose slot is busy is
+  // skipped this second and tried the next; other coins go on at once. One open order per coin is still the controller's rule.
+  const inflight = new Map();
+  const runMint = (mint, fn) => { if (inflight.has(mint)) return inflight.get(mint); const p = (async () => { try { await fn(); } catch (x) { stats.errors++; log(`[live] ${mint.slice(0, 6)} error: ${String(x.message || x).slice(0, 160)}`); } finally { inflight.delete(mint); } })(); inflight.set(mint, p); return p; };
+  async function exitOne(p) { if (lc.open(p.mint) || !lc.retryDue(p.mint) || queue().some((h) => h.mint === p.mint)) return; /* his waiting hand sale goes first */ const pid = paperOf(p.mint), e = engine.entries.get(pid); if (!e) return; const v = e.versions?.find((x) => x.policy === "mode");
+    let frac = 0, by = null; if (!v || (!live(v) && v.status === "closed") || e.manual?.closed) { frac = 1; by = `rule-all paper ${pid}`; } else if (v.half && !halfDone(p.mint, pid)) { frac = 0.5; by = `rule-half paper ${pid}`; }
+    if (!frac) return; const r = await lc.sell({ mint: p.mint, frac, by });
+    if (r.ok) { stats.sold++; log(`[live] SALE ${frac < 1 ? "half" : "all"} ${p.mint.slice(0, 6)} (${v?.reason || "rule"})`); } else if (!["unknown", "submitted", "planned"].includes(r.state)) { stats.errors++; log(`[live] sale ${p.mint.slice(0, 6)} ${r.state || "refused"}: ${r.why}`); } }
+  let lastFee = 0;
+  async function coin(mint, flat) { // everything for one coin, in order: its open order resolved → his hand sales → the rule's sale (or sell-everything)
+    for (const o of lc.unresolved().filter((x) => x.mint === mint)) await lc.resolve(o.id);
+    followHand(); for (const h of waiting().filter((x) => x.mint === mint)) await sendHand(h);
+    const p = lc.inventory(mint); if (!(p?.tok > 0) || lc.open(mint)) return;
+    if (flat) { if (lc.retryDue(mint)) await lc.sell({ mint, frac: 1, by: "liquidate" }); } else await exitOne(p); }
+  async function tick() { await ready; const flat = !!lc._meta("flat"), jobs = [];
+    const mints = new Set([...lc.unresolved().map((o) => o.mint), ...waiting().map((h) => h.mint), ...lc.positions().map((p) => p.mint)]);
+    for (const m of mints) if (!inflight.has(m)) jobs.push(runMint(m, () => coin(m, flat))); // a busy coin is left for the next second; the others go on now
+    if (Date.now() - lastFee > 30000 && lc.backfillFees) { lastFee = Date.now(); jobs.push(lc.backfillFees().catch(() => null)); } // fees not yet read from the chain (finding 4)
+    await Promise.all(jobs); followHand();
+    if (!lc.ready && !lc.unresolved().length) lc.ready = true; if (flat && !lc.positions().length && !lc.unresolved().length) lc._meta("flat", null); }
   // THE WALLET ITSELF (owner 30 Nov 2026 22:38 UK: no Solscan, no Termius): SOL balance and token accounts read from a public RPC every
   // 2 minutes and published with the rest — so every check can compare the journal with the real wallet. Read-only; no Helius.
   const bal = { sol: null, slot: null, token_accounts: null, t: null, err: null }; const rpcUrl = rpc || null;
@@ -96,7 +108,14 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
   if (rpcUrl && address) { balance(); const bt = setInterval(balance, 120000); bt.unref?.(); }
   const timer = setInterval(tick, 1000); timer.unref?.();
   const view = () => ({ on: true, started: lc.standby ? null : lc._meta("started") || { t: null }, ready: lc.ready, paused: lc._meta("paused"), limits: lc.L, positions: lc.positions().map((p) => ({ ...p, paper: link.get(p.mint) ?? null, value: valueOf(p.mint) })),
-    hand_queue: queue(), balance_fresh: balOk(), orders: lc.db.prepare("SELECT id, mint, side, by, state, sig, t, done_t, sol_in, sol_out, fee_sol, why FROM orders ORDER BY id DESC LIMIT 20").all(), day_loss: +lc.dayLoss(valueOf).toFixed(4), stats, wallet: { address, ...bal }, result: result(), trades: trades() });
+    hand_queue: queue(), alerts: alerts(), balance_fresh: balOk(), orders: lc.db.prepare("SELECT id, mint, side, by, state, sig, t, done_t, sol_in, sol_out, fee_sol, why FROM orders ORDER BY id DESC LIMIT 20").all(), day_loss: +lc.dayLoss(valueOf).toFixed(4), stats, wallet: { address, ...bal }, result: result(), trades: trades() });
+  /** ALERTS ON THE LIVE PAGE until he presses "seen" (ChatGPT check of 56ed5f1, finding 6): a hand sale given up, a trade the signer refused,
+   *  a failed trade whose fee is still being read from the chain */
+  function alerts() { const a = [];
+    for (const h of lc.db.prepare("SELECT * FROM hand WHERE state='dropped' AND why != 'nothing held' AND COALESCE(acked,0)=0 ORDER BY id DESC LIMIT 20").all()) a.push({ kind: "hand", id: h.id, mint: h.mint, t: h.t, why: `your ${Math.round(h.frac * 100)}% sale was given up: ${h.why}` });
+    for (const o of lc.db.prepare("SELECT * FROM orders WHERE state='failed' AND why LIKE '%refused to sign%' AND COALESCE(acked,0)=0 ORDER BY id DESC LIMIT 20").all()) a.push({ kind: "order", id: o.id, mint: o.mint, t: o.t, why: `${o.side} not made — ${o.why}` });
+    for (const o of lc.db.prepare("SELECT * FROM orders WHERE fee_pending=1 ORDER BY id DESC LIMIT 20").all()) a.push({ kind: "info", id: o.id, mint: o.mint, t: o.t, why: `${o.side} failed; its fee is still being read from the chain (counted as ${o.fee_sol} SOL until then)` });
+    return a; }
   /** the real result since live trading was first started: every confirmed order's SOL (back − in − fees), failed fees, and coins still held at their value now */
   /** THE LIVE LEDGER (owner 1 Dec 01:44 UK: "the moment we click live trading, everything becomes zero… whatever comes in the wallet"): one line
    *  per coin traded since live trading first started — SOL in, SOL back, fees, result (coins still held at their value now), each order's tx */
@@ -111,7 +130,7 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
     for (const o of lc.db.prepare("SELECT * FROM orders WHERE t >= ? AND state IN ('confirmed','failed')").all(st.t)) { sol -= o.fee_sol || 0; if (o.state === "confirmed") { trades++; sol += o.side === "sell" ? o.sol_out || 0 : -(o.sol_spent ?? (o.sol_in || 0)); } } // fee_sol is 0 for chain-read orders (inside the figures) and the fee for the rest
     for (const p of lc.positions()) { const v = valueOf(p.mint); if (v != null) sol += v; }
     return { sol: +sol.toFixed(6), trades, since: st.t }; }
-  return { onFill, onHand, tick, view, sell: (mint, frac) => handSale(mint, frac, "LIVE page"), /* the same per-row queue as the paper button */ start: (on) => (on && !lc._meta("first_start") && lc._meta("first_start", { t: Date.now() / 1000 }), lc.start(on, "page"), log(`[live] ${on ? "STARTED" : "STOPPED"} on the page`), { ok: true, started: !!on }), pause: (on) => { if (!on && bal.mismatch) return { ok: false, why: "the wallet still differs from the journal: " + bal.mismatch.join("; ") }; lc.pauseBuys(on, "page"); return { ok: true, paused: !!on }; }, /* P0-09: no resume over a wallet difference */ liquidate: async () => ({ ok: true, results: await lc.liquidateAll() }), lc, stop: () => clearInterval(timer) };
+  return { onFill, onHand, tick, view, sell: (mint, frac) => handSale(mint, frac, "LIVE page"), /* the same per-row queue as the paper button */ start: (on) => (on && !lc._meta("first_start") && lc._meta("first_start", { t: Date.now() / 1000 }), lc.start(on, "page"), log(`[live] ${on ? "STARTED" : "STOPPED"} on the page`), { ok: true, started: !!on }), pause: (on) => { if (!on && bal.mismatch) return { ok: false, why: "the wallet still differs from the journal: " + bal.mismatch.join("; ") }; lc.pauseBuys(on, "page"); return { ok: true, paused: !!on }; }, /* P0-09: no resume over a wallet difference */ liquidate: async () => { lc._meta("flat", { t: Date.now() / 1000 }); lc.pauseBuys(true, "sell everything"); await tick(); return { ok: true }; }, ack: (kind, id) => { if (kind === "hand") lc.db.prepare("UPDATE hand SET acked=1 WHERE id=?").run(Number(id)); else if (kind === "order") lc.db.prepare("UPDATE orders SET acked=1 WHERE id=?").run(Number(id)); return { ok: true }; }, lc, stop: () => clearInterval(timer) };
 }
 
 /** STARTUP (ChatGPT re-check 1 Dec 2026: a comment once swallowed this block's code and live trading could not start — so it lives here,

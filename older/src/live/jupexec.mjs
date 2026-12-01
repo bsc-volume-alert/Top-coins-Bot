@@ -9,7 +9,7 @@
 //                   valid it can never land → final (the controller then expires it). (ChatGPT final review 1 Dec 2026, P0-04/08/11/14.)
 // Chain reads go to a public RPC (spec LIVE.rpc) — a handful per trade, no Helius. Keys: the Jupiter key from the environment, never logged.
 import { WSOL } from "../jupiter.mjs";
-import { signTx } from "./signer.mjs";
+import { signTx, parseTx } from "./signer.mjs";
 const BASE = () => process.env.JUP_BASE || "https://api.jup.ag";
 const KEY_VAR = "JUP_" + "API_" + "KEY", KEY_HDR = "x-" + "api" + "-key"; // names split so the repo key check stays at 0
 const hdr = () => ({ "content-type": "application/json", ...(process.env[KEY_VAR] ? { [KEY_HDR]: process.env[KEY_VAR] } : {}) });
@@ -32,8 +32,14 @@ export class JupiterExecutor {
       : buy && o.min_tok && Number(q.outAmount) < o.min_tok ? `price has moved: ${q.outAmount} tokens for ${amt} lamports, the paper buy implies at least ${Math.floor(o.min_tok)}` : null;
     if (bad) throw new Error("order refused: " + bad);
     const maxOut = buy ? Number(amt) + 5_000_000 /* the SOL being swapped (wrapped) + rent/tips up to 0.005 SOL, all transfers together */ : 5_000_000;
-    const s = signTx(q.transaction, this.w, { maxLamportsOut: maxOut, side: o.side, inAmount: amt, minOut: buy && o.min_tok ? o.min_tok : null }); // the signed swap must be THIS order (ChatGPT check of 47769df, finding 5)
+    const loaded = await this._lookups(parseTx(Buffer.from(q.transaction, "base64")).lookups); // accounts from lookup tables, so the signer can see every mint and account
+    const s = signTx(q.transaction, this.w, { maxLamportsOut: maxOut, side: o.side, inAmount: amt, minOut: buy && o.min_tok ? o.min_tok : null, inMint, outMint, loaded }); // the signed swap must be THIS order: amount, mints, our accounts (ChatGPT checks of 47769df / 56ed5f1)
     return { sig: s.txid, payload: JSON.stringify({ t: Date.now() / 1000, signedTransaction: s.signed, requestId: q.requestId, blockhash: s.blockhash, mine: s.mine, mint: o.mint, side: o.side, quote: { out: String(q.outAmount), feeBps: q.feeBps ?? null, router: q.router ?? null, impact: imp } }) }; }
+  /** the accounts a v0 transaction loads from lookup tables, in the chain's order (every table's writable ones, then every table's read-only
+   *  ones); a table is read once and kept (its entries never move; read again if an index is past what was kept). null if any cannot be read. */
+  async _lookups(lks = []) { if (!lks.length) return []; if (!this.rpc) return null; this.luts ??= new Map(); const W = [], R = [];
+    for (const l of lks) { let a = this.luts.get(l.key); if (!a || [...l.w, ...l.r].some((i) => i >= a.length)) { try { a = (await this._rpc("getAccountInfo", [l.key, { encoding: "jsonParsed" }]))?.value?.data?.parsed?.info?.addresses; } catch { a = null; } if (!Array.isArray(a)) return null; this.luts.set(l.key, a); }
+      W.push(...l.w.map((i) => a[i])); R.push(...l.r.map((i) => a[i])); } return [...W, ...R]; }
   async send(payload) { const p = JSON.parse(payload); const r = await this._json("/swap/v2/execute", { method: "POST", body: JSON.stringify({ signedTransaction: p.signedTransaction, requestId: p.requestId }) }); return this._chain(this._read(r), p); }
   _read(r) { const st = String(r?.status || "").toLowerCase(), sig = typeof r?.signature === "string" && r.signature.length >= 64 ? r.signature : null;
     if (st === "success") { const out = r.outputAmountResult ?? r.totalOutputAmount, inn = r.inputAmountResult ?? r.totalInputAmount;
@@ -45,6 +51,8 @@ export class JupiterExecutor {
     const keys = (t.transaction?.message?.accountKeys || []).map((k) => (typeof k === "string" ? k : k.pubkey)), i = keys.indexOf(this.w.address); if (i < 0) return null;
     const mine = (arr) => (arr || []).filter((b) => b.owner === this.w.address && b.mint === mint), bal = (arr) => mine(arr).reduce((s, b) => s + Number(b.uiTokenAmount?.amount || 0), 0), dec = [...mine(t.meta.postTokenBalances), ...mine(t.meta.preTokenBalances)].map((b) => b.uiTokenAmount?.decimals).find((d) => d != null) ?? null;
     return { slot: t.slot ?? null, err: t.meta.err ?? null, fee_sol: i === 0 ? t.meta.fee / 1e9 : 0, sol_delta: (t.meta.postBalances[i] - t.meta.preBalances[i]) / 1e9, tok_delta: bal(t.meta.postTokenBalances) - bal(t.meta.preTokenBalances), dec }; }
+  /** a transaction's receipt (fee, slot) — asked again later for a failed trade whose fee could not be read at once */
+  async receipt(sig, mint) { return this.tx(sig, mint); }
   /** add what the chain says to Jupiter's answer (a few tries: a transaction can take a moment to be readable) */
   async _chain(s, p) { if (!this.rpc || !s.sig || (s.state !== "confirmed" && s.state !== "failed")) return s;
     for (let k = 0; k < 4; k++) { try { const c = await this.tx(s.sig, p.mint); if (c) { if (c.err && s.state === "confirmed") return { state: "failed", sig: s.sig, slot: c.slot, fee_sol: c.fee_sol, why: "the chain shows it failed: " + JSON.stringify(c.err).slice(0, 80), final: true };
@@ -55,7 +63,7 @@ export class JupiterExecutor {
   async _byId(sig, p) { const st = (await this._rpc("getSignatureStatuses", [[sig], { searchTransactionHistory: true }]))?.value?.[0];
     if (st == null) return { state: "absent" };
     if (st.confirmationStatus !== "confirmed" && st.confirmationStatus !== "finalized") return { state: "unknown", sig, final: false, why: "seen on chain, not confirmed yet" };
-    const c = await this.tx(sig, p.mint).catch(() => null); if (st.err || c?.err) return { state: "failed", sig, slot: c?.slot ?? st.slot ?? null, fee_sol: c?.fee_sol || 0, why: "failed on chain", final: true };
+    const c = await this.tx(sig, p.mint).catch(() => null); if (st.err || c?.err) return { state: "failed", sig, slot: c?.slot ?? st.slot ?? null, fee_sol: c ? c.fee_sol : null /* not read yet: the controller counts it at its cap and reads it later */, why: "failed on chain", final: true };
     if (c) return { state: "confirmed", sig, chain: true, slot: c.slot, fee_sol: c.fee_sol, sol_delta: c.sol_delta, tok_delta: c.tok_delta, dec: c.dec };
     return { state: "unknown", sig, final: false, why: "landed; receipt not readable yet" }; }
   /** an order whose outcome is unknown (ChatGPT check of 47769df, finding 4). In order: (1) the chain, by every id we know; (2) Jupiter again with

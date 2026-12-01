@@ -85,6 +85,7 @@ export function startWeb({ port, store, engine, status, run = () => null, sell =
       if (u.pathname === "/api/real/pause") return j(200, L.pause(u.searchParams.get("on") !== "0"));
       if (u.pathname === "/api/real/sell") { const m = u.searchParams.get("mint") || "", fr = Number(u.searchParams.get("frac")); if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(m) || !(fr > 0 && fr <= 1)) return j(400, { ok: false, why: "which coin / share?" }); Promise.resolve(L.sell(m, fr)).then((r) => j(r.ok ? 200 : 409, r), (x) => j(500, { ok: false, why: String(x?.message || x).slice(0, 160) })); return; }
       if (u.pathname === "/api/real/start") { const on = u.searchParams.get("on") !== "0"; if (on && !L.pageStart) return j(403, { ok: false, why: "Start is given by Claude on your \"go live\" (the page is plain http). Stop, pause and selling work here." }); return j(200, L.start(on)); }
+      if (u.pathname === "/api/real/ack") return j(200, L.ack ? L.ack(u.searchParams.get("kind"), u.searchParams.get("id")) : { ok: false }); // an alert he has seen (ChatGPT check of 56ed5f1, finding 6)
       if (u.pathname === "/api/real/sellall") { Promise.resolve(L.liquidate()).then((r) => j(200, r), (x) => j(500, { ok: false, why: String(x?.message || x).slice(0, 160) })); return; }
       return j(404, { ok: false, why: "unknown" }); }
     if (u.pathname === "/api/mode") { const j = (code, o) => { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(o)); };

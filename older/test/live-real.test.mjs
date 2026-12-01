@@ -19,15 +19,22 @@ const SYS = "11111111111111111111111111111111";
 function tx(signers, others, ix) { const keys = [...signers, ...others], msg = [0x80, signers.length, 0, 1, keys.length]; for (const k of keys) msg.push(...d58(k)); msg.push(...Buffer.alloc(32), ix.length);
   for (const x of ix) { msg.push(keys.indexOf(x.prog), x.acc.length, ...x.acc, x.data.length, ...x.data); } msg.push(0); return Buffer.concat([Buffer.from([signers.length]), Buffer.alloc(64 * signers.length), Buffer.from(msg)]).toString("base64"); }
 const transfer = (lam) => { const b = Buffer.alloc(12); b.writeUInt32LE(2, 0); b.writeBigUInt64LE(BigInt(lam), 4); return [...b]; };
-const OTHER = loadWallet(wfile()).address, GAS = WSOL; // any other address; the gas payer stands in as a second signer
+const OTHER = loadWallet(wfile()).address, GAS = loadWallet(wfile()).address, DST = loadWallet(wfile()).address; // any other addresses; GAS stands in for Jupiter's gas payer (a second signer); DST = the account the swap pays into
 const CB = "ComputeBudget" + "111111111111111111111111111111";
 const DEX = "JUP6LkbZbjS1jKKwapdHNy74" + "zcZ3tLUZoi5QNyVTaV4"; // Jupiter's program (the only swap program the signer accepts)
 const ATAP = "ATokenGPvbdGVxr1b2hvZbsiqW5" + "xWH25efTNsLJA8knL";
 /** Jupiter's route instruction as the bot's real swaps carry it: name, 1 byte, in_amount, quoted_out_amount, slippage_bps, then the route */
 const route = (inAmount, quoted = 123456, slip = 50) => { const b = Buffer.alloc(40); Buffer.from("d19853937cfed8e9", "hex").copy(b, 0); b[8] = 9; b.writeBigUInt64LE(BigInt(inAmount), 9); b.writeBigUInt64LE(BigInt(quoted), 17); b.writeUInt16LE(slip, 25); return [...b]; };
-/** a swap-shaped transaction like the real ones: our wrapped-SOL account created for us, our SOL wrapped into it (transfer + SyncNative), Jupiter's route */
-const swapTx = (signers, lam, extra = [], { inAmount = lam, quoted = 123456, slip = 50 } = {}) => { const me = signers.findIndex((k) => k !== GAS); const keys = [OTHER, SYS, SPL_TOKEN, DEX, CB, ATAP], at = (k) => signers.length + keys.indexOf(k);
-  return tx(signers, keys, [{ prog: ATAP, acc: [me, at(OTHER), me, at(SYS), at(SYS), at(SPL_TOKEN)], data: [1] }, { prog: SYS, acc: [me, at(OTHER)], data: transfer(lam) }, { prog: SPL_TOKEN, acc: [at(OTHER)], data: [17] }, { prog: DEX, acc: [me, at(OTHER)], data: route(inAmount, quoted, slip) }, ...extra]); };
+const MINT = loadWallet(wfile()).address; // a real-format address stands in for the coin
+/** a swap like the real ones (shared_accounts_route_v2 roles): a BUY — our wrapped-SOL account created for us, our SOL wrapped into it, the coin's
+ *  token account created for us, Jupiter's route from the one to the other, the wrapped SOL closed back to us; a SALE — our wrapped-SOL account
+ *  created for us, the route from our coin account into it, closed to us */
+const swapTx = (signers, lam, extra = [], { inAmount = lam, quoted = 123456, slip = 50, sell = false, mint = MINT } = {}) => { const me = signers.findIndex((k) => k !== GAS);
+  const keys = [OTHER, DST, SYS, SPL_TOKEN, DEX, CB, ATAP, WSOL, mint], at = (k) => signers.length + keys.indexOf(k);
+  const roles = (src, dst, sm, dm) => [at(DEX), me, src, src, dst, dst, at(sm), at(dm), at(SPL_TOKEN), at(SPL_TOKEN), at(DEX), at(DEX)];
+  if (sell) return tx(signers, keys, [{ prog: ATAP, acc: [me, at(DST), me, at(WSOL), at(SYS), at(SPL_TOKEN)], data: [1] }, { prog: DEX, acc: roles(at(OTHER), at(DST), mint, WSOL), data: route(inAmount, quoted, slip) }, { prog: SPL_TOKEN, acc: [at(DST), me, me], data: [9] }, ...extra]);
+  return tx(signers, keys, [{ prog: ATAP, acc: [me, at(OTHER), me, at(WSOL), at(SYS), at(SPL_TOKEN)], data: [1] }, { prog: SYS, acc: [me, at(OTHER)], data: transfer(lam) }, { prog: SPL_TOKEN, acc: [at(OTHER)], data: [17] },
+    { prog: ATAP, acc: [me, at(DST), me, at(mint), at(SYS), at(SPL_TOKEN)], data: [1] }, { prog: DEX, acc: roles(at(OTHER), at(DST), WSOL, mint), data: route(inAmount, quoted, slip) }, { prog: SPL_TOKEN, acc: [at(OTHER), me, me], data: [9] }, ...extra]); };
 
 test("the wallet file loads, its address matches, and the private half is never exposed", () => {
   const w = loadWallet(wfile()); assert.equal(w.address.length >= 43, true); assert.deepEqual(Object.keys(w).sort(), ["address", "pub", "sign"]);
@@ -51,11 +58,11 @@ const fakeJup = (w, { exec = [{ status: "Success", signature: "S".padEnd(88, "x"
   const f = async (url, init) => { calls.push([url, init?.method]); const u = new URL(url);
     if (u.pathname.endsWith("/order")) { const buy = u.searchParams.get("inputMint") === WSOL, amt = u.searchParams.get("amount");
       const body = { inputMint: u.searchParams.get("inputMint"), outputMint: u.searchParams.get("outputMint"), inAmount: amt, outAmount: "123456", feeBps: 50, requestId: "R1", taker: u.searchParams.get("taker"),
-        transaction: swapTx([w.address], buy ? Number(amt) : 1_000_000, [], { inAmount: amt }), ...order };
+        transaction: swapTx([w.address], buy ? Number(amt) : 1_000_000, [], { inAmount: amt, sell: !buy, mint: buy ? u.searchParams.get("outputMint") : u.searchParams.get("inputMint") }), ...order };
       return { ok: true, status: 200, text: async () => JSON.stringify(body) }; }
     const r = exec.length > 1 ? exec.shift() : exec[0]; if (r instanceof Error) throw r; return { ok: true, status: 200, text: async () => JSON.stringify(r) }; };
   return { f, calls }; };
-const MINT = "MintAAApump";
+
 
 test("a real-path buy and sale through the controller: order → check → sign → journal → execute; tokens and SOL from Jupiter's reply", async () => {
   const w = loadWallet(wfile()), { f, calls } = fakeJup(w, { exec: [{ status: "Success", signature: "S1".padEnd(88, "x"), inputAmountResult: "20000000", outputAmountResult: "123456" }, { status: "Success", signature: "S2".padEnd(88, "x"), inputAmountResult: "123456", outputAmountResult: "21000000" }] });

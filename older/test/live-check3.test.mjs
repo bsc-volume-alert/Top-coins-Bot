@@ -19,8 +19,8 @@ test("finding 2: one hand half-sale is ONE sale even when it confirms while its 
   ex.submit = async (order) => { const p = sub(order); await gate; return p; }; // the submit response is held back
   const pending = L.sell(M, 0.5); await new Promise((r) => setTimeout(r, 5));
   const o = L.lc.orders(M).at(-1); assert.equal(o.side, "sell"); ex.settle(o.id, "ok");
-  await L.tick(); await L.tick(); // the sale confirms on the chain while the submit has not answered
-  release(); await pending; await L.tick();
+  const t1 = L.tick(); await new Promise((r) => setTimeout(r, 5)); // the sale confirms on the chain while the submit has not answered (the tick does not wait on that coin)
+  release(); await pending; await t1; await L.tick(); await L.tick();
   assert.equal(ex.sent.filter((x) => x.side === "sell").length, 1, "one sale for one request"); assert.ok(Math.abs(L.lc.inventory(M).tok - tok / 2) <= 1, "half left");
   assert.equal(L.lc.db.prepare("SELECT state FROM hand").get().state, "done");
 });
@@ -86,7 +86,7 @@ test("finding 4: id unknown — the wallet history search must reach back past t
 });
 
 // ── the signer (finding 5) ──
-const { signTx, parseTx, jupRoute } = await import("../src/live/signer.mjs");
+const { signTx, parseTx, jupRoute, checkTx: checkTxF } = await import("../src/live/signer.mjs");
 const B58 = "123456789" + "ABCDEFGHJKLMNPQRSTUVWXYZ" + "abcdefghijkmnopqrstuvwxyz", d58 = (s) => { let n = 0n; for (const c of s) n = n * 58n + BigInt(B58.indexOf(c)); return Buffer.from(n.toString(16).padStart(64, "0"), "hex"); };
 const SYS = "11111111111111111111111111111111", TOK = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss" + "623VQ5DA", ATAP = "ATokenGPvbdGVxr1b2hvZbsiqW5" + "xWH25efTNsLJA8knL", JUP = "JUP6LkbZbjS1jKKwapdHNy74" + "zcZ3tLUZoi5QNyVTaV4", MEMO = "MemoSq4gqABAXKb96qnH8Tys" + "NcWxMyWCqXgDLGmfcHr", CB = "ComputeBudget" + "111111111111111111111111111111";
 function tx(signers, others, ix, ver = 0x80) { const keys = [...signers, ...others], msg = [ver, signers.length, 0, 1, keys.length]; for (const k of keys) msg.push(...d58(k)); msg.push(...Buffer.alloc(32), ix.length);
@@ -137,4 +137,52 @@ test("the signer reads Jupiter's second route form (bb64facc31c4af14, a real rep
   assert.equal(r.inAmount, 50_000_000n); assert.equal(r.quotedOut, 198_358_334_937n); assert.equal(r.slippageBps, 1849);
   const d2 = Buffer.from("bb64facc31c4af14" + "002d310100000000" + "f8d92d0613000000" + "39070a00000001000000c10110270001", "hex"); assert.equal(jupRoute(d2).inAmount, 20_000_000n); assert.equal(jupRoute(d2).quotedOut, 81_708_046_840n);
   assert.equal(jupRoute(Buffer.from("aa64facc31c4af14" + "00".repeat(32), "hex")), null, "an unknown form is not read as a route");
+});
+
+// ── ChatGPT's check of 56ed5f1 ──
+test("56ed5f1 finding 2: the reserve holds with many buys in flight (ChatGPT's case: 0.3489 SOL, buys pending, each costing up to 0.0535)", async () => {
+  const ex = new MockExecutor(), lc = new LiveController({ executor: ex, clock: () => 1.8e9, limits: { stake_sol: 0.05, max_positions: 20, max_open_sol: 1, daily_loss_sol: 1, standby: false } }); lc.ready = true;
+  let n = 0; for (let k = 0; k < 10; k++) { ex.next("unknown"); const r = await lc.buy({ mint: "M" + k, book: "HIT50-NOW", mode: "sleep", walletSol: 0.3489, valueOf: () => 0.05 }); if (["unknown", "submitted"].includes(r.state)) n++; }
+  assert.ok(0.3489 - n * 0.0535 >= 0.03, `${n} buys in flight would leave ${(0.3489 - n * 0.0535).toFixed(4)} SOL`); assert.equal(n, 5);
+});
+test("56ed5f1 finding 3: one coin's slow recovery does not hold up another coin's exit", async () => {
+  const { ex, engine, L } = mk(); const a = paper(1, { mint: "A" }), b = paper(2, { mint: "B" }); engine.entries.set(1, a); engine.entries.set(2, b);
+  await L.onFill(a); ex.next("unknown"); await L.onFill(b); const bo = L.lc.orders("B")[0];
+  const st = ex.status.bind(ex); let hang; const gate = new Promise((r) => (hang = r)); ex.status = async (sig, id) => { if (id === bo.id) await gate; return st(sig, id); };
+  a.versions[0].status = "closed"; const t = L.tick(); await new Promise((r) => setTimeout(r, 20));
+  assert.equal(L.lc.inventory("A").tok, 0, "A sold while B's recovery is still waiting"); hang(); await t;
+});
+test("56ed5f1 finding 4: a failed trade whose receipt is not readable yet is counted at the fee cap, then corrected from the chain — never a silent 0", async () => {
+  const ex = new MockExecutor(); let readable = false; ex.receipt = async () => (readable ? { fee_sol: 0.001, slot: 9 } : null);
+  const lc = new LiveController({ executor: ex, clock: () => 1.8e9, limits: { standby: false } }); lc.ready = true;
+  ex.next("unknown"); const r = await lc.buy({ mint: M, book: "HIT50-NOW", mode: "sleep", valueOf: () => 0.02 }); lc.db.prepare("UPDATE orders SET sig='S1' WHERE id=?").run(r.id);
+  lc._settle(r.id, { state: "failed", sig: "S1", fee_sol: null, why: "failed on chain" }); let o = lc.orders(M)[0]; assert.equal(o.fee_pending, 1); assert.equal(o.fee_sol, 0.003); assert.ok(lc.dayLoss() >= 0.003);
+  await lc.backfillFees(); assert.equal(lc.orders(M)[0].fee_pending, 1, "still unreadable: still pending"); readable = true; await lc.backfillFees(); o = lc.orders(M)[0]; assert.equal(o.fee_pending, 0); assert.equal(o.fee_sol, 0.001);
+});
+test("56ed5f1 finding 6: a hand sale given up after 8 tries is an ALERT on the LIVE page until he presses seen", async () => {
+  const { ex, engine, L, clk } = mk(); const e = paper(1); engine.entries.set(1, e); await L.onFill(e);
+  for (let k = 0; k < 12; k++) ex.next("fail"); await L.sell(M, 1); for (let k = 0; k < 12; k++) { clk.now += 130; await L.tick(); }
+  const al = L.view().alerts; assert.equal(al.length, 1); assert.match(al[0].why, /given up/); L.ack("hand", al[0].id); assert.equal(L.view().alerts.length, 0);
+});
+
+// ── 56ed5f1 finding 5: the REAL Jupiter transaction, and ChatGPT's two changes to it ──
+import { readFileSync } from "node:fs";
+test("56ed5f1 finding 5: Jupiter's real buy (route_v2, lookup tables resolved) passes; the same transaction paying into another account, or buying another mint, is refused", () => {
+  const fx = JSON.parse(readFileSync(new URL("./fixtures/jup-buy-route-v2.json", import.meta.url), "utf8")), J = (a) => a.join("");
+  const mint = J(fx.mint), wallet = J(fx.wallet), tx = Buffer.from(J(fx.tx), "base64"), loaded = fx.loaded.map(J), WS = "So111111111111111111" + "11111111111111111111112";
+  const t = parseTx(tx), opt = { address: wallet, maxLamportsOut: 55_000_000, side: "buy", inAmount: 50_000_000n, inMint: WS, outMint: mint, loaded };
+  assert.equal(checkTxF(t, opt), null, "the real transaction passes every check");
+  assert.match(checkTxF(t, { ...opt, loaded: null }), /unresolved mint/, "lookup tables not read: refused");
+  assert.match(checkTxF(t, { ...opt, outMint: WS.replace("2", "3") }), /buys/, "another mint expected: refused");
+  const route = t.ix.find((x) => jupRoute(Buffer.from(x.data))), pos = tx.indexOf(Buffer.from(route.acc));
+  { const b = Buffer.from(tx); b[pos + 2] = route.acc[1]; assert.match(checkTxF(parseTx(b), opt), /not shown to be the bot wallet's/, "destination account changed"); }
+  { const b = Buffer.from(tx); b[pos + 4] = route.acc[3]; assert.match(checkTxF(parseTx(b), opt), /buys .*not/, "output mint changed"); }
+  { const b = Buffer.from(tx); b[pos + 0] = route.acc[1]; assert.match(checkTxF(parseTx(b), opt), /authority/, "authority changed"); }
+});
+test("the bot's two REAL swaps of 30 Nov (shared_accounts_route_v2) pass the new checks: the buy as a buy of JUP, the sale as a sale of JUP into wrapped SOL", () => {
+  const fx = JSON.parse(readFileSync(new URL("./fixtures/real-swaps-30nov.json", import.meta.url), "utf8")), J = (a) => a.join(""), WS = "So111111111111111111" + "11111111111111111111112", jup = J(fx.jup), wallet = J(fx.wallet);
+  const b = parseTx(Buffer.from(J(fx.buy.raw), "base64")), s = parseTx(Buffer.from(J(fx.sell.raw), "base64"));
+  assert.equal(checkTxF(b, { address: wallet, maxLamportsOut: 15_000_000, side: "buy", inAmount: 10_000_000n, inMint: WS, outMint: jup, loaded: fx.buy.loaded.map(J) }), null);
+  assert.equal(checkTxF(s, { address: wallet, maxLamportsOut: 5_000_000, side: "sell", inAmount: 2_895_835n, inMint: jup, outMint: WS, loaded: fx.sell.loaded.map(J) }), null);
+  assert.match(checkTxF(s, { address: wallet, maxLamportsOut: 5_000_000, side: "sell", inAmount: 2_895_835n, inMint: WS, outMint: jup, loaded: fx.sell.loaded.map(J) }), /sells/, "the sale is not a buy");
 });
