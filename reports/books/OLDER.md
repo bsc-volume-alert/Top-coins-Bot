@@ -3855,3 +3855,6 @@ LIVE started (11f770e). Quiet: no trade closed since 12:33. Log: BUY WoW DbdibS 
 - Real since id 37: PUMPTRA HIT50-NOW+BACK50 (3604, a BACK re-buy, allowed) 12:31:38 (0.7 s) → trail 12:33:39 (1.1 s) −0.0094 (−9.2%; paper −4%); WoW NEW-5M (3606) 12:48:11 (0.8 s) → 12:49:37 (0.6 s) −0.0077 (−15%; paper −10.9%).
 - Totals: 16 round trips, −0.1007 SOL, wallet 0.2482 SOL (−29% of the 0.3489 start). Winners 3 of 16.
 - Paper research: MrBeast (2,502 sells, just over the limit) −96%; FIGHT −44%; TLOAF 2.2× peak but −12.5% at the 20% trail.
+
+### Check 1 Dec 13:15 UK (data 13:09)
+LIVE started (11f770e). Closed: WoW DbdibS NEW-5M 12:48:11 → 12:49:37: −15.5% live vs −10.9% paper (gap −4.6); BAG 7j6FAL HIT50-NOW 13:05:00 → 13:05:22 (22 s): −22.3% vs −22.4% (gap +0.1). OPEN: BAG 4g7EmE NEW-5M (at $99K) bought 13:06:55. Closed live total ≈ −0.112 SOL over 17 round trips; average gap −4.3 points. NOTE: live "result"/day_loss shows −0.163 — it counts the open BAG buy's 0.0515 SOL as spent until sold, so the 0.3 daily stop is measured on that figure. Wallet 0.1856 SOL at 13:08 with BAG held — room for ~2 more buys above the 0.03 reserve. RSS 794 MB at 90 min. SLEEP. Research: DOGE 9maU4z −54%, BAG 4g7EmE +12%.
