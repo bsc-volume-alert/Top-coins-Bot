@@ -236,7 +236,7 @@ export const LIVE = { on: true /* 30 Nov 23:33 UK (owner: "a button on the websi
   rpc: "https://api.mainnet-beta.solana.com" /* public, free: the wallet balance only, every 2 minutes (no Helius) */,
   limits: { stake_sol: 0.05, max_positions: 1, max_open_sol: 0.05 /* ChatGPT re-check 1 Dec: ONE position for the first round trips (owner wants 5 later) */, daily_loss_sol: 0.1, reserve_sol: 0.03 },
   start: false /* STARTING real buying is done HERE, by a push on his "go live" — the page is plain http with its key in the URL (ChatGPT: no public Start).
-                  The page may still STOP, pause buys and sell. true = started (kept over restarts); false = standby. */, page_start: false /* fees measured 0.0016 SOL per round trip: 3.2% at 0.05 */ };
+                  The page may still STOP, pause buys and sell. true = started (kept over restarts); false = standby. */, page_start: true /* owner 1 Dec 03:11 UK: "a button that says go live" — on the page, with a confirmation (risk bounded by the limits: 1 coin × 0.05 SOL, no withdrawals) */ /* fees measured 0.0016 SOL per round trip: 3.2% at 0.05 */ };
 // THE LATEST RULE CHANGE (owner 27 Nov 2026 17:17 UK: "can we have something since the rule change… the accurate pricing… an idea
 // of how we're actually doing"). Every card and the top of the page show the result of buys made SINCE this moment beside the
 // older totals. t = the start of the first process that ran with the 16% top-10 floor (14:34:48 UK, 27 Nov 2026). Pricing had
