@@ -3892,3 +3892,6 @@ Server fine: 36f6d6d started 14:44:55 (several restarts from the other session's
 - SI HIT50-NOW 14:47:59 refused by the signer's minimum-tokens floor (62.45bn vs 63.50bn allowed, 1.7% short) — paper SI never rose (max 0.98×, −23%): saved.
 - Real since id 49: HbSWbd NEW-5M (3636) 14:25:30 → 14:25:43 trail, back 0.0410 (≈ −18%); 7YbPUu NEW-5M (3642) 14:39:26 (3.0 s) → 14:40:50, −0.0070 (−13.5%, MC $26.9K → $23.3K; paper −13.7%); p(doomer) NEW-5M (3644) 14:44:50 (1.6 s) → 14:45:45, −0.0115 (−22.3%, MC $23.3K → $18.1K; paper −15.5%).
 - Totals: 23 round trips, −0.1423 SOL.
+
+### Check 1 Dec 15:09 UK (data 15:02)
+LIVE running (36f6d6d, RSS 706 MB). Closed: SPERM AzDpJp NEW-5M 14:54:43 → 14:55:29: −30.0% live vs −28.2% paper (−1.8); BF DACCbq HIT50-NOW 14:57:52 → 14:59:25: −22.6% vs −19.3% (−3.3). Live total −0.1686 SOL over 25 round trips (day loss 0.169 of 0.3) — at today's pace (≈ −0.017 SOL an hour of trading) the 0.3 daily stop would be reached in roughly 7–8 hours. Wallet 0.1401 SOL read 14:59:01 before BF's sale (≈0.180 expected after). SLEEP.
