@@ -3725,3 +3725,6 @@ LIVE: armed, not started; signals 39, bought 0, errors 0; wallet 0.349 SOL. Pape
 - The sells limit saved money again: research buys FIGHT (5,642 sells) −97% and GTA6 Coin (6,699) −96%; GROKTIMUS (3,401) −28%, xoxa (3,335) −25%. Screen skips 18 since 03:15 (HIT50 13, HIT100 5); no HIT50-NOW pass this half-hour.
 - NEW: KarenBench NEW-10M +27% (5M ran 2.06× but −27%), NEW-20M +9%, NEW-15M −24%; DEBT ran 2.29× but −24%; Orange −20%.
 - New at $100K: a KRUSTY (06:04) peaked $3.5M — NEW looks out on Jupiter top holders at 5/10/20 m (volume at 15 m), 303→953 holders. Others: Duckcat/JENSEN (holders 1–2K, volume too low), MONERO "$2.6B" and HBAR (not real prices), small or 1-holder copies.
+
+### Check 1 Dec 06:52 UK (data 06:47)
+LIVE: armed, not started; signals 42, bought 0, errors 0; wallet 0.349 SOL. Paper fine: 47769df up 210 min, RSS 878 MB (flat). SURF. Entries 3548 (+7): KarenBench NEW-15M −24%, NEW-20M +9%; Orange NEW-5M −20%. Research (all refused for sells over 2,500 unless noted): GTA6 Coin −96% rug; FIGHT AykftU −97% rug (second FIGHT rug); GROKTIMUS 3VC5xg −28%; xoxa −25%; PIGOGO (top 10 10.9%) open. The sells screen has now refused 5 coins that rugged −95% or worse tonight (Rockstar, MrBeast, NVIDIA, FIGHT ×2, GTA6 Coin — 6).
