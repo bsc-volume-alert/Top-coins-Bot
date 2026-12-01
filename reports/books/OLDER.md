@@ -3642,3 +3642,9 @@ Still open (owner's call): HTTPS/login for the page; lookup-table accounts not r
 
 ### Check 1 Dec 02:04 UK (data 01:55)
 Fine. 3975dfb up 80 min, RSS 893 MB (+55 in 30 min). MODE SURF since 01:46 UK (was TRENCH). LIVE off. No HIT wallet buy with top 10 ≥35% (no bug). Entries 3464 (+9, all filled): 4wmT5v FAST-3M+5M +52% (01:35, in TRENCH — correct); Foid NEW-5M +51%, NEW-10M −20%; Bubba NEW-5M +1%, NEW-10M −13%; monke NEW-5M −11%. Research (screen refusals, paper): RSI 42uX1L (3,810 sells, top 10 31%) peak 1.81×, h20 −39%; WLFI AcA7pc (top 10 42%) −35%; Samsung GJqW1n (top 10 45%) −95% rug. Tally 14 research buys: 2 past 3×, 2 rugs; the screen saved money on all three tonight.
+
+### Check 1 Dec 02:16 UK (data 02:15; chat …ZhL7)
+- Fine. 3975dfb since 00:34, RSS 913 MB, no errors. Mode now SURF (he changed it from TRENCH); live buying needs SLEEP. LIVE off; deploy-ready b8534b6 (final-review fixes, 446 tests) waits for "go deploy".
+- The screen earned its keep: research buys it refused — Samsung (2,919 sells, top 10 45%) h20 −95%, NVIDIA (5,874 sells, top 10 50%) h20 −97%. Screen skips 5, HIT50-ALL 6 signals / 4 research.
+- HIT50-NOW (+BACK50) Foid −16% (passed). NEW: Foid NEW-5M +51% (3.19×), then NEW-10M −20%, NEW-15M −18%, NEW-20M −43%; Bubba −13%, monke −11%, der −27/−33%. FAST (SURF doesn't buy FAST; this one 01:35 was before the switch?) +52%.
+- New at $100K, none bought: OPTIMUS ($1.75M traded, 1,010 holders), JINGWA ($1.05M), TABITHA — all out ONLY on Jupiter top holders; MONA ($1.08M) on Jupiter top holders then fees; the rest small/1-holder copies.
