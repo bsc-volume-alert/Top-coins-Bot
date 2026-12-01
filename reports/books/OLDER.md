@@ -3968,3 +3968,6 @@ Owner switched TRENCH → SLEEP at 17:50:15. 373acf2 up 30 min, RSS 839 MB. Clos
 - 373acf2 since 17:27, RSS 933 MB, mode now SLEEP. LIVE on, not paused, no mismatch, nothing held. Wallet 1.6283 SOL (18:07). 92 trades, −0.4035 SOL since live start (better than −0.4562 at 17:39).
 - Orders 96–112: CWQ24k hand 0.05 → 0.0874 (+75%); EI trail +23.6% (0.0656, ATH6 2.58×); ELZTMw and 3SGauS hand ≈ flat; RUGNALD trail −20%; CATJAM trail −40%; 8kVvtv −62%; pumpGk −65% (rug guard).
 - On-chain "Slippage tolerance exceeded" (30% cap): 2 so far — BCZTor buy 17:36 (lost) and 8kVvtv sale 17:40 (retried, sold 6 s later). Price-impact refusal: 1 — B3qzCE 18:01 at 40.1% (just over the 40% cap).
+
+### Check 1 Dec 18:14 UK (data 18:08)
+SLEEP since 17:50. BXBL B3qzCE HIT50-NOW refused 18:01 (price impact 40.1%; paper −19%). Both bought 18:06:37, sold by the 20% trail within a minute: CATJAM 8xyVuQ NEW-5M live −40.5% (paper −28%), RUGNALD GvFe42 NEW-10M live −20% (paper −7%) — live 12–13 points worse than paper on fast drops. Live total −0.4035 SOL / 92. Wallet 1.6283 SOL at 18:07, 0 token accounts, no mismatch, no new errors. RSS 933 MB at 40 min. Entries 3720.
