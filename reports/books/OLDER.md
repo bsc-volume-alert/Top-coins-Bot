@@ -3700,3 +3700,9 @@ LIVE: armed, not started; signals 18, bought 0, errors 0, no positions or new or
 
 ### Check 1 Dec 05:16 UK (data 05:06)
 LIVE: armed, not started; signals 24, bought 0, errors 0; wallet 0.349 SOL, no mismatch. Paper fine: 47769df up 110 min, RSS 872 MB (flat). SURF. Entries 3517 (+10, 8 filled): Billie NEW-5M +43%; Pump 6EvkkC NEW-5M +36%, NEW-10M −18%, NEW-15M −23%, NEW-20M −12%; HOE NEW-5M −20%; HIT100-NOW cancelled ×2 (LMSM, shay). Research: panthrum (top 10 8.9%) −5%; shay 6VSA12 (GMGN top 10 read 100% — odd reading) peak 2.5×, h20 −6%.
+
+### Check 1 Dec 05:33 UK (data 05:26; chat …ZhL7)
+- Fine (bot). 47769df since 03:15, RSS 876 MB, no errors, mode SURF. REAL MONEY: standby, wallet 0.34890335 SOL, 0 coins, no mismatch, no orders; refusals "not started" now 4 (KRUSTY and FOLD added).
+- KRUSTY (HIT50-NOW, passed: 570 sells, top 10 21%) ran to 7.66× — yet h20 +11.1%, and the SURF wallet row (30% trail) −5.1%: both trails sold on an early dip before the run. FOLD +7% (h20). A live buy in SLEEP would have made about +11% on KRUSTY. KRUSTY NEW-5M +93% (2.22×).
+- Screen: 9 skips; research shay ×2 (top 10 100% / 85%) −6% / −33%; KRUSTY research copy UNKNOWN (late reading).
+- New at $100K, none bought: INFINITE ($1.4–1.9M traded; Jupiter top holders), Motes ($1.2M; Jupiter top holders, then fees), Pikachu (2,059 holders, volume $15–62K), TABITHA/SOLBRO/Datacat (volume), KRUSTY (bought), others small or 1 holder.
