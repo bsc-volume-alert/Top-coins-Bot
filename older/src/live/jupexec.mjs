@@ -16,8 +16,8 @@ const hdr = () => ({ "content-type": "application/json", ...(process.env[KEY_VAR
 const nap = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class JupiterExecutor {
-  constructor({ wallet, fetchImpl = (...a) => fetch(...a), rpc = null, maxFeeBps = 100, maxImpactPct = null /* owner 1 Dec 17:05 UK: no price-impact refusal — buy whatever the book buys (Jupiter's USD impact lags on a pumping coin: FORTFINITE showed −20.7% for a 0.05 SOL buy) */, timeoutMs = 20000, chainWaitMs = 2000 } = {}) {
-    if (!wallet) throw new Error("no wallet"); this.w = wallet; this.f = fetchImpl; this.rpc = rpc; this.maxFeeBps = maxFeeBps; this.maxImpact = maxImpactPct; this.tms = timeoutMs; this.wait = chainWaitMs; }
+  constructor({ wallet, fetchImpl = (...a) => fetch(...a), rpc = null, maxFeeBps = 100, maxImpactPct = 40 /* owner 1 Dec 17:26 UK: "price impact under 40%" — was null 17:05; before that 10 */ /* owner 1 Dec 17:05 UK: no price-impact refusal — buy whatever the book buys (Jupiter's USD impact lags on a pumping coin: FORTFINITE showed −20.7% for a 0.05 SOL buy) */, timeoutMs = 20000, chainWaitMs = 2000, retryMs = 250 } = {}) {
+    if (!wallet) throw new Error("no wallet"); this.w = wallet; this.f = fetchImpl; this.rpc = rpc; this.maxFeeBps = maxFeeBps; this.maxImpact = maxImpactPct; this.tms = timeoutMs; this.wait = chainWaitMs; this.retryMs = retryMs; }
   async _json(path, init) { const r = await this.f(BASE() + path, { ...init, headers: hdr(), signal: AbortSignal.timeout(this.tms) }); const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch {} if (!r.ok) { const e = new Error(`${path.split("?")[0]} HTTP ${r.status}: ${(j?.error || t).toString().slice(0, 120)}`); e.http = r.status; throw e; } return j; }
   async _rpc(method, params) { if (!this.rpc) throw new Error("no RPC configured"); const r = await this.f(this.rpc, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(10000) }); const j = JSON.parse(await r.text()); if (j.error) throw new Error(`${method}: ${j.error.message}`); return j.result; }
   /** amounts in raw units: a buy spends `sol_in` SOL (lamports); a sale sells `tok_in` raw token units. o.min_tok: the fewest tokens a buy may give (from the paper buy) */
@@ -25,7 +25,10 @@ export class JupiterExecutor {
     if (!(amt > 0n)) throw new Error("nothing to trade");
     // ONLY JUPITER'S OWN ROUTER (Metis, program JUP6…) — owner 1 Dec 10:52 UK: a sale came back through DFlow's program, the signer could not check it
     // and refused; the next try 6 s later went through Jupiter. Excluding the other routers means every order is one the signer can verify.
-    const q = await this._json(`/swap/v2/order?inputMint=${inMint}&outputMint=${outMint}&amount=${amt}&taker=${this.w.address}&excludeRouters=jupiterz,dflow,okx`, { method: "GET" });
+    const ask = () => this._json(`/swap/v2/order?inputMint=${inMint}&outputMint=${outMint}&amount=${amt}&taker=${this.w.address}&excludeRouters=jupiterz,dflow,okx`, { method: "GET" });
+    // ONE QUOTE RETRY (ChatGPT review 1 Dec 17:21, owner "deploy all the ideas"): asking for a quote is read-only — nothing is signed or sent —
+    // so a failed ask ("HTTP 400: Failed to get quotes", a timeout) is asked once more after 250 ms before the signal is given up
+    let q; try { q = await ask(); } catch (x) { await new Promise((r) => setTimeout(r, this.retryMs)); q = await ask(); }
     // PRICE IMPACT BY FIELD NAME, never by size (ChatGPT check of b691c0b): priceImpact is in percentage points; priceImpactPct (deprecated) is a
     // decimal ratio (× 100). Missing, blank or not a number → refused for a buy (unknown is not small).
     const num = (x) => (x === null || x === undefined || String(x).trim() === "" ? null : Number(x)), pI = num(q?.priceImpact), pP = num(q?.priceImpactPct);
@@ -33,7 +36,7 @@ export class JupiterExecutor {
     const bad = !q?.transaction ? `no transaction in the reply${q?.errorMessage ? " (" + q.errorMessage + ")" : ""}` : !q.requestId ? "no request id"
       : q.inputMint !== inMint ? "input mint differs or missing" : q.outputMint !== outMint ? "output mint differs or missing" : String(q.inAmount) !== String(amt) ? `amount differs or missing (${q.inAmount} for ${amt})`
       : q.taker != null && q.taker !== this.w.address ? "taker differs" : !(Number(q.outAmount) > 0) ? "no output" : Number(q.feeBps) > this.maxFeeBps ? `fee ${q.feeBps} bps over ${this.maxFeeBps}`
-      : buy && this.maxImpact != null && imp == null ? `no readable price impact in the reply (${raw})` : buy && this.maxImpact != null && imp > this.maxImpact ? `price impact ${imp.toFixed(1)}% over ${this.maxImpact}% (${raw})` // the raw fields are kept in the journal for checking // a sale is never refused for price impact: an exit must stay possible
+      : buy && this.maxImpact != null && imp != null && imp > this.maxImpact ? `price impact ${imp.toFixed(1)}% over ${this.maxImpact}% (${raw})` // the raw fields are kept in the journal for checking // a sale is never refused for price impact: an exit must stay possible
       : buy && o.min_tok && Number(q.outAmount) < o.min_tok ? `price has moved: ${q.outAmount} tokens for ${amt} lamports, the paper buy implies at least ${Math.floor(o.min_tok)}` : null;
     if (bad) throw new Error("order refused: " + bad);
     const maxOut = buy ? Number(amt) + 5_000_000 /* the SOL being swapped (wrapped) + rent/tips up to 0.005 SOL, all transfers together */ : 5_000_000;

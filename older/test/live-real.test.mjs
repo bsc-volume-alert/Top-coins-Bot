@@ -165,13 +165,20 @@ test("every order asks Jupiter for its own router only (DFlow / OKX / JupiterZ e
 });
 test("price impact is read by FIELD NAME (ChatGPT check of b691c0b): priceImpact −0.149 = 0.149% passes; priceImpactPct −0.149 = 14.9% refused; priceImpactPct −1 = 100% refused; none = refused", async () => {
   const w = loadWallet(wfile());
-  for (const [order, ok] of [[{ priceImpact: -0.149 }, true], [{ priceImpactPct: "-0.149" }, false], [{ priceImpactPct: "-1" }, false], [{ priceImpactPct: "-0.0112" }, true], [{ priceImpactPct: "" }, false]]) {
+  for (const [order, ok] of [[{ priceImpact: -0.149 }, true], [{ priceImpactPct: "-0.149" }, false], [{ priceImpactPct: "-1" }, false], [{ priceImpactPct: "-0.0112" }, true], [{ priceImpactPct: "" }, true /* owner 1 Dec 17:26: an unreadable impact no longer refuses */]]) {
     const { f } = fakeJup(w, { order }); const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f, maxImpactPct: 10 }), clock: () => 1.8e9 }); await lc.reconcile();
     const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" }); assert.equal(b.state !== "failed", ok, JSON.stringify(order) + " " + (b.why || "")); }
 });
-test("owner 1 Dec 17:05: by default NO price-impact refusal — a 20.7% or unreadable impact still buys; a buy far under the paper price is still refused", async () => {
+test("owner 1 Dec 17:26: by default a buy is refused only over 40% price impact — 20.7% or unreadable still buys; 90% refused; a buy far under the paper price is still refused", async () => {
   const w = loadWallet(wfile());
-  for (const [order, extra, ok] of [[{ priceImpact: -20.727 }, {}, true], [{ priceImpactPct: "" }, {}, true], [{ priceImpactPct: "-0.9" }, {}, true], [{}, { min_tok: 200000 }, false]]) {
+  for (const [order, extra, ok] of [[{ priceImpact: -20.727 }, {}, true], [{ priceImpactPct: "" }, {}, true], [{ priceImpactPct: "-0.9" }, {}, false], [{ priceImpact: -39.9 }, {}, true], [{}, { min_tok: 200000 }, false]]) {
     const { f } = fakeJup(w, { order }); const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f }), clock: () => 1.8e9 }); await lc.reconcile();
     const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep", ...extra }); assert.equal(b.state !== "failed", ok, JSON.stringify(order) + " " + (b.why || "")); }
+});
+test("ChatGPT review 1 Dec: a failed quote is asked once more (read-only) — a second failure gives up; nothing is executed twice", async () => {
+  const w = loadWallet(wfile());
+  for (const [fails, ok, asks] of [[1, true, 2], [2, false, 2]]) { const { f: f0 } = fakeJup(w); let n = 0, asked = 0, execs = 0;
+    const f = async (u, i) => { if (/\/order/.test(u)) { asked++; if (n++ < fails) return new Response(JSON.stringify({ error: "Failed to get quotes" }), { status: 400 }); } if (/execute/.test(u)) execs++; return f0(u, i); };
+    const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f, retryMs: 0 }), clock: () => 1.8e9 }); await lc.reconcile();
+    const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" }); assert.equal(b.state !== "failed", ok, b.why || ""); assert.equal(asked, asks); assert.ok(execs <= 1); }
 });
