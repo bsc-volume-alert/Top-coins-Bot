@@ -201,7 +201,7 @@ export function observe(e, st, t, cov) {
     else if (!m.closed && m.tok > 0) { const val = liqValue(st, m.tok); if (val != null) { m.lastX = (m.got + val) / COST; m.lastT = q ? (sellQuote(st, m.tok)?.t ?? t) : t; } } }
   const full = liqValue(st, e.fill.tok), age = t - e.fill.t;
   if (full != null) { const ls = lastSaleT(e); if (ls !== null && t <= ls + S.NEW_FOLLOW_S) trackHigh(e, t, full / COST, false); } // EVERY book (owner 26 Nov 2026 07:34 UK: "can we do all the books, please?"): from a buy's first sale to two hours after its latest one, what the whole original holding would fetch — a real quote for a new-coin buy, the pool's own price after every trade for a pool-priced one (so never an estimate there)
-  if (full != null) { const x = full / COST; if (age <= S.RUNNER_HORIZON_S) { if (x > e.runner.maxX) e.runner.maxX = x; for (const k of S.RUNNER_X) if (x >= k && !e.runner.reached[k]) e.runner.reached[k] = Math.round(age); } }
+  if (full != null) { const x = full / COST; if (age <= S.RUNNER_HORIZON_S) { if (x > e.runner.maxX) e.runner.maxX = x; if (age <= 6 * 3600 && x > (e.runner.max6 ?? 0)) { e.runner.max6 = x; e.runner.max6T = Math.round(age); } /* the highest within 6 hours of the buy (owner 1 Dec 15:06 UK) */ for (const k of S.RUNNER_X) if (x >= k && !e.runner.reached[k]) e.runner.reached[k] = Math.round(age); } }
   for (const v of e.versions) {
     if ((v.status === "selling" || v.status === "scaling") && v.schedT <= t) { execSell(e, v, st, t, t - v.schedT, cov, q ? v.schedT : null); if (v.status === "closed") continue; } // overdue order: first trustworthy state
     if (v.status !== "open" && v.status !== "scaling") continue;

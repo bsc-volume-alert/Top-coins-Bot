@@ -492,7 +492,7 @@ export class Engine {
   /** NEW-COIN BOOKS: the value of a buy whose every row is sold, ESTIMATED from the provider's price (spec NEW_RUNNER_S) — it
    *  only feeds the 24-hour "how high did it go" measurement of that buy, never a peak, a stop or a sale. x = value / cost. */
   runnerEstimate(id, x, t) { const e = this.entries.get(id); if (!e || e.status !== "filled" || !(x >= 0) || !isFinite(x) || exposure(e) !== 0 || manualOpen(e)) return false; const age = t - e.fill.t; if (age > S.RUNNER_HORIZON_S || e.runner.horizonDone) return false;
-    e.runner.est = true; e.runner.estT = t; e.runner.lastX = +x.toFixed(4); let ch = e.pop === S.NEW_POP ? trackHigh(e, t, x, true) : false; if (x > e.runner.maxX) { e.runner.maxX = x; e.runner.maxEst = true; ch = true; } for (const k of S.RUNNER_X) if (x >= k && !e.runner.reached[k]) { e.runner.reached[k] = Math.round(age); ch = true; }
+    e.runner.est = true; e.runner.estT = t; e.runner.lastX = +x.toFixed(4); let ch = e.pop === S.NEW_POP ? trackHigh(e, t, x, true) : false; if (x > e.runner.maxX) { e.runner.maxX = x; e.runner.maxEst = true; ch = true; } if (age <= 6 * 3600 && x > (e.runner.max6 ?? 0)) { e.runner.max6 = x; e.runner.max6T = Math.round(age); ch = true; } /* the highest within 6 hours of the buy (owner 1 Dec 15:06 UK) */ for (const k of S.RUNNER_X) if (x >= k && !e.runner.reached[k]) { e.runner.reached[k] = Math.round(age); ch = true; }
     if (ch) this.dirty.add(e.id); return true; }
   /** a real sell quote for the whole original holding of a sold-out new-coin buy (newcoin.mjs, spec NEW_CONFIRM_X): what the
    *  estimated high would actually have fetched. Kept as the highest CONFIRMED value; the track's bucket takes the real figure. */
