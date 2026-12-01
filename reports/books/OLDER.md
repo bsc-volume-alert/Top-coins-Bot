@@ -3781,3 +3781,6 @@ LIVE: started, still 0 real buys (1 signal, refused by the signer at 08:37). The
 
 ### Check 1 Dec 09:47 UK (data 09:39)
 LIVE: started (09:28:53), no new orders since snowfall. Wallet 0.3551 SOL at 09:39:22, 0 token accounts (the empty account was closed), no mismatch: 0.3489 → 0.3551 = +0.0062 SOL, matching the ledger. First trade: paper +18.66% → live +12.4% of 0.05 (≈6.2 points of slippage + costs) → live break-even ≈ paper +6% at 0.05 SOL a buy (one trade; to re-measure over 10–20 trades). RSS 763 MB at 30 min. SLEEP. Research: Kitty −23%, GATEBREAKE −9%. a059696 (page only) pushed 09:36.
+
+### Check 1 Dec 10:04 UK (data 09:57)
+LIVE STOPPED: "[live] STOPPED on the page" 09:47:22 (twice), then a restart onto a059696 at 09:47:25 — now READY but NOT started. 1 signal since (LB01 Lifevs NEW-5M 09:48, paper −14%) refused: not started. Wallet 0.3551 SOL at 09:51, 0 token accounts, no mismatch; live total +0.0062 SOL (1 round trip). RSS 799 MB at 5 min. SLEEP. Research: FIGHT 6L1M2s −32%, GROKTIMUS CvZMCe +36%.
