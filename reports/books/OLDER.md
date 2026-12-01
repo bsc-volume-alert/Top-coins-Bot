@@ -3867,3 +3867,6 @@ LIVE PAUSED since 13:10:38: "WALLET DIFFERS FROM THE JOURNAL — new buys paused
 - Real since id 41 (all coins named BAG — a run of same-named launches): HIT50-NOW 13:05:00 (1.2 s) → 13:05:22 (0.9 s) −0.0111 (−21.6%; paper −22%); NEW-5M 13:06:55 → 13:10:26 +0.0014 (+2.6%; paper +8.8%); NEW-5M 13:10:37 → 13:10:51 −0.0211 (−40.9%; paper −36%).
 - Totals: 19 round trips, −0.1315 SOL; day loss 0.1315 of 0.3; wallet 0.2174 SOL. RSS 893 MB, SLEEP.
 - New at $100K: ZEC $1.29M (holders), CS $610K, GRAM $424K, PUMPTRA $262K (volume).
+
+### Check 1 Dec 13:53 UK (data 13:39)
+LIVE STILL PAUSED (since 13:10:38, wallet vs journal). Wallet now matches: 0.2174 SOL at 13:38, 0 token accounts, no positions. 4 buys refused while paused (incl. AIWRLD HIT50-NOW paper −6%, 페페 NEW-10M paper −18%). The other session pushed ad8a8d4 at 13:38 (wallet check ignores coins traded in the last minute — the public reader lags); not yet running in the 13:39 data (11f770e). Live total −0.1315 SOL over 19 round trips. RSS 897 MB at 120 min. SLEEP.
