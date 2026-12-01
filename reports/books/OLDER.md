@@ -3898,3 +3898,9 @@ LIVE running (36f6d6d, RSS 706 MB). Closed: SPERM AzDpJp NEW-5M 14:54:43 → 14:
 
 ### Check 1 Dec 15:26 UK (data 15:24)
 LIVE running (8319571 since 15:14; RSS 1,107 MB at 10 min — high start, watch). DAY LOSS 0.200 of 0.3. Closed: DOG HqfrNR NEW-10M 15:04:33 → owner's HAND SALE 15:05:10: ≈ +2.7% live vs −32% paper (his sale saved ≈35 points); PR 8if22B NEW-FOUND 15:05:23 → 15:09:29: −18.0% vs −15.7% (−2.3); JACKET CmhFz1 NEW-5M 15:15:53 → 15:16:23: −40.6% vs −37.2% (−3.4). Refused: AOC2028 HIT50-NOW and MoonInu HIT50-NOW (swap minimum under the paper buy's; paper −18% / −20%), SI NEW-5M (Jupiter gave no quote; paper −4%). Live total −0.2001 SOL over 28 round trips; the owner's two hand sales are the only clear wins (Путин +39.4%, DOG +2.7% vs −32% paper). Wallet 0.1488 SOL at 15:18, 0 token accounts. SLEEP. Research: SPERM HbAVSK (refused) +153%.
+
+### Check 1 Dec 15:28 UK (data 15:19; chat …ZhL7)
+- WARNING: day's real loss 0.2001 SOL (stop at 0.3); wallet 0.1488 SOL. 8319571 since 15:14 (ATH 6 h line). LIVE on, RSS 1,107 MB (up from ~850; watch), SLEEP, no mismatch. Floor-off (56ce83e) and LIVE-SKIP card wait for the owner.
+- Real since id 59: AzDpJp (3647) 14:54:43 → trail 14:55:29, back 0.0365 (≈ −29%); DACCbq (3649) 14:57:52 → 14:59:25, back 0.0402 (≈ −22%); DOG NEW-10M (3651) HqfrNR 15:04:33 → SOLD BY OWNER 15:05:10 −0.0001 (−0.2%; paper −32%: his sale saved 0.016); PR NEW-FOUND (3654) 15:05:23 (2.2 s) → 15:09:29 −0.0093 (−18%; paper −16%); JACKET NEW-5M (3660) 15:15:53 → 15:16:23 −0.0220 (−41%; paper −37%, high 1.19× after 17 s).
+- Refused: AOC2028, MoonInu (floor, both lost on paper); 4d3hHc (Jupiter "Failed to get quotes").
+- Totals: 28 round trips, −0.2001 SOL. ATH 6 h for buys before 15:14 counts only from 15:14 (PR shows 0.79×).
