@@ -3870,3 +3870,6 @@ LIVE PAUSED since 13:10:38: "WALLET DIFFERS FROM THE JOURNAL — new buys paused
 
 ### Check 1 Dec 13:53 UK (data 13:39)
 LIVE STILL PAUSED (since 13:10:38, wallet vs journal). Wallet now matches: 0.2174 SOL at 13:38, 0 token accounts, no positions. 4 buys refused while paused (incl. AIWRLD HIT50-NOW paper −6%, 페페 NEW-10M paper −18%). The other session pushed ad8a8d4 at 13:38 (wallet check ignores coins traded in the last minute — the public reader lags); not yet running in the 13:39 data (11f770e). Live total −0.1315 SOL over 19 round trips. RSS 897 MB at 120 min. SLEEP.
+
+### Check 1 Dec 14:16 UK (data 14:06)
+LIVE RESUMED by itself: ad8a8d4 started 13:46:22; "[live] wallet and journal agree again — buys resumed" 13:46:29. New: BUY 6iLpuV NEW-5M (paper 3626) 14:02:31; the owner's HAND SALE 100% requested on the LIVE page 14:03:18 (figures next check). Live total −0.1315 SOL over 19 closed round trips before that. Wallet 0.2174 SOL at 14:00, 0 token accounts. The other session also pushed b213d72 (SELL 50% / SELL ALL buttons) and 4142e41 (page). RSS 689 MB at 15 min. SLEEP. Paper: Guardians NEW-5M −17%, 페페 NEW-15M −32%, NEW-20M −5%.
