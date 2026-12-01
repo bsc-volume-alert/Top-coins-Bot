@@ -33,12 +33,12 @@ export function parseTx(buf) { const [ns, a] = sv(buf, 0); let o = a + 64 * ns; 
   for (let i = 0; i < ns; i++) sigs.push(buf.subarray(a + 64 * i, a + 64 * (i + 1)));
   let p = 0; const v0 = (msg[0] & 0x80) !== 0; if (v0 && msg[0] !== 0x80) throw new Error(`unsupported transaction version ${msg[0] & 0x7f}`); if (v0) p++; /* ChatGPT check of 47769df: only v0 is parsed as v0 */ const header = { sigs: msg[p], roSigned: msg[p + 1], roUnsigned: msg[p + 2] }; p += 3;
   const [nk, b] = sv(msg, p); p += b; const keys = []; for (let i = 0; i < nk; i++) { keys.push(b58(msg.subarray(p, p + 32))); p += 32; } const blockhash = b58(msg.subarray(p, p + 32)); p += 32;
-  const [ni, c] = sv(msg, p); p += c; const ix = [];
+  const [ni, c] = sv(msg, p); p += c; const ix = [], lookups = []; // lookups: each address-lookup table's key and the indexes it loads (writable, then read-only)
   for (let i = 0; i < ni; i++) { const prog = msg[p++]; const [na, d] = sv(msg, p); p += d; const acc = [...msg.subarray(p, p + na)]; p += na; const [dl, e] = sv(msg, p); p += e; ix.push({ program: keys[prog] ?? null, acc, data: msg.subarray(p, p + dl) }); p += dl; }
   if (v0) { if (p >= msg.length) throw new Error("malformed transaction: v0 without its lookup-table section"); const [nl, f] = sv(msg, p); p += f; // ChatGPT re-check: the mandatory count byte
-    for (let i = 0; i < nl; i++) { p += 32; const [nw, g] = sv(msg, p); p += g + nw; const [nr, h] = sv(msg, p); p += h + nr; } }
+    for (let i = 0; i < nl; i++) { const key = b58(msg.subarray(p, p + 32)); p += 32; const [nw, g] = sv(msg, p); p += g; const w = [...msg.subarray(p, p + nw)]; p += nw; const [nr, h] = sv(msg, p); p += h; const r = [...msg.subarray(p, p + nr)]; p += nr; lookups.push({ key, w, r }); } }
   if (p !== msg.length || ns > 8 || nk > 256) throw new Error("malformed transaction"); // a reply cut short, padded or garbled is never signed
-  return { v0, sigCount: ns, sigOffset: a, sigs, msg, header, keys, ix, blockhash }; }
+  return { v0, sigCount: ns, sigOffset: a, sigs, msg, header, keys, ix, blockhash, lookups }; }
 
 /** the checks before signing; returns null when it may be signed, else the reason. o.side / o.inAmount / o.minOut bind the swap to the order. */
 export function checkTx(t, { address, maxLamportsOut, maxPriorityLamports = 3_000_000, maxLooseLamports = 2_000_000, side = null, inAmount = null, minOut = null, maxSlippageBps = 3000 }) {
