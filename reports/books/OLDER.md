@@ -3837,3 +3837,9 @@ LIVE started (11f770e). New: Bibi 8JYYdD NEW-5M ($24K) bought 11:44:37, sold 11:
 
 ### Check 1 Dec 12:24 UK (data 12:18)
 LIVE started (11f770e), books * (all). New real trades: JIMBO Fb4k2F NEW-5M ($10K) 11:58:23 → 12:01:32: ≈ +13.4% live vs +27.3% paper (gap −13.9); GROKCHI GgnJtQ NEW-10M 12:12:53 → 12:13:05: ≈ −15.9% vs −13.0% (gap −2.9); PUMPTRA FcLgkc NEW-5M 12:15:03 → 12:18:03: ≈ −14.0% vs −6.7% (gap −7.3). OPEN: TTerminal 9d23Vg HIT50-NOW bought 12:17:31 (0.05 SOL). Live closed total ≈ −0.087 SOL over 13 round trips (day loss 0.088 of 0.3); average gap −4.7 points. Wallet 0.1657 SOL read 12:18:03 with 2 token accounts (TTerminal held + PUMPTRA being sold) — ≈0.21 expected after the sale; room for ~3 more 0.05 buys above the reserve. 4 later-book buys correctly not copied. RSS 873 MB at 40 min. SLEEP.
+
+### Check 1 Dec 12:33 UK (data 12:28; chat …ZhL7)
+- Fine. 11f770e since 11:37:57, LIVE on, RSS 785 MB, SLEEP, no mismatch, no new alerts; first-buy rule has now kept 6 later buys off the real wallet.
+- Real since id 29: JIMBO NEW-5M 11:58:23 (1.0 s) → trail 12:01:32 (0.9 s) +0.0069 (+13.4%; paper t20 +27%, max 1.54×); GROKCHI NEW-10M 12:12:53 (1.1 s) → 12:13:05 (0.8 s) −0.0080 (−15.4%; paper −13%); PUMPTRA NEW-5M 12:15:03 (0.9 s) → 12:18:03 (0.7 s) −0.0070 (−13.6%; paper −6.7%); TTerminal HIT50-NOW 12:17:31 (0.9 s) → 12:24:05 (0.6 s) −0.0034 (−6.6%; paper −2.5%).
+- Totals: 14 real round trips, −0.0905 SOL, wallet 0.2584 SOL (from 0.3489). Winners 3 (snowfall, JBeB5M, JIMBO). Real comes out 1–14 points under paper; average real loss per trade ≈ −0.0065 SOL (−13%).
+- New at $100K: TCC $17.5M (market cap/holders — check), HKLTU $316K (holders); 1-holder fakes ~$540K.
