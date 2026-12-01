@@ -383,7 +383,7 @@ export class Engine {
     if (s == null || t == null) why = "no sells / top-10 reading in time";
     else if (s >= H.sells) why = `${Math.round(s).toLocaleString("en-GB")} sells in the last hour (limit under ${H.sells.toLocaleString("en-GB")})`;
     else if (t < H.top10_min) why = `top 10 ${(t * 100).toFixed(1)}% (needs at least ${H.top10_min * 100}%)`;
-    else if (t >= H.top10_max && (sleep || p == null || p >= H.phish_max)) why = sleep ? `top 10 ${(t * 100).toFixed(1)}% (SLEEP needs under ${H.top10_max * 100}%)` : `top 10 ${(t * 100).toFixed(1)}% with phishing ${p == null ? "unknown" : (p * 100).toFixed(1) + "%"} (needs under ${H.phish_max * 100}%)`;
+    else if (t >= H.top10_max) why = `top 10 ${(t * 100).toFixed(1)}% (needs under ${H.top10_max * 100}% in every mode — the phishing exception was removed 1 Dec 00:33 UK)`;
     if (!why) return null; M.skipped++; for (const f of mine) M.by[f] = (M.by[f] || 0) + 1; if (sleep) this.stats.safeSkipped = (this.stats.safeSkipped || 0) + 1;
     return { books: mine, why: `${sleep ? "SLEEP" : (this.mode || "surf").toUpperCase()} screen: ${mine.join(" + ")} not bought — ${why}` }; }
   /** BACK50 / BACK100 (spec BACK): the earliest NEW-book buy of this coin, if its position is SOLD — his hand sale of all of it, or the wallet's

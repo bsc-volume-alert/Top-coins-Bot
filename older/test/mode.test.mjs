@@ -29,8 +29,9 @@ test("SAFE: HIT50-NOW skips a DANGER / RISKY coin, with the reason written on th
 test("SURF (the HIT screen, 29 Nov 23:36 UK): HIT50-NOW skips DANGER, top 10 under 14%, and top 10 35%+ with phishing 9%+", async () => {
   for (const [s, t, p] of [[6000, 0.2, 0.01], [1200, 0.10, 0.01], [1200, 0.4, 0.12], [1200, 0.4, null]]) { const a = await run(mk(info(s, t, p), "surf")); assert.equal(a.filter((x) => x.status === "filled").length, 0, `${s} sells, top 10 ${t}, phishing ${p}: not bought`); }
 });
-test("SURF: HIT50-NOW buys a NORMAL coin with top 10 at least 14%, and a concentrated one with phishing under 9%", async () => {
-  for (const [s, t, p] of [[1200, 0.22, null], [1200, 0.45, 0.02]]) { const a = await run(mk(info(s, t, p), "surf")); assert.equal(a.filter((x) => x.status === "filled").length, 1, `${s} sells, top 10 ${t}, phishing ${p}: bought`); }
+test("SURF: HIT50-NOW buys a NORMAL coin with top 10 from 14% to under 35%; a concentrated one is skipped even with phishing under 9% (exception removed 1 Dec 00:33 UK)", async () => {
+  for (const [s, t, p] of [[1200, 0.22, null]]) { const a = await run(mk(info(s, t, p), "surf")); assert.equal(a.filter((x) => x.status === "filled").length, 1, `${s} sells, top 10 ${t}, phishing ${p}: bought`); }
+  for (const m of ["surf", "trench"]) { const a = await run(mk(info(1200, 0.45, 0.02), m)); assert.equal(a.filter((x) => x.status === "filled").length, 0, `${m}: top 10 45% with phishing 2%: not bought`); }
 });
 test("SLEEP: a concentrated coin with low phishing is still skipped (SLEEP is NORMAL + 14% only)", async () => {
   const a = await run(mk(info(1200, 0.45, 0.02), "sleep")); assert.equal(a.filter((x) => x.status === "filled").length, 0);

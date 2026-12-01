@@ -70,6 +70,8 @@ export const PAUSED = { t: 1795934824, since: "29 Nov, 06:47", books: ["FARM-90K
 // HIT50/100-NOW trading screen + top 10 ≥14%: 123 buys +0.62, 22 runners, 1 rug (14% is the best line: 12% / 16% / 18% give −0.08 / −0.43 / −0.01).
 //   SLEEP        HIT50-NOW, BACK50, BACK100: sells in the last hour under 2,500 AND top 10 from 14% to under 35%.
 //   SURF/TRENCH  HIT50-NOW, HIT100-NOW: sells under 2,500 AND top 10 at least 14% AND (top 10 under 35% OR phishing under 9%).
+// 1 Dec 2026 00:33 UK (owner: "don't want these risky coins", after ELBOCA: top 10 57%, phishing 0.05%, bought in TRENCH): the phishing exception is REMOVED —
+// top 10 must be 14% to under 35% in every mode (on the 407-buy history it added ~8 coins: 3 rugs, 2 runners, about −1.1 SOL). phish_max is kept only as a record.
 // REMOVED FROM THE PAGE (owner 30 Nov 2026 12:09 UK: "remove them all… let's not have too many books for no reason"): the follow-up books and their
 // views are not shown and make no new buy (all in PAUSED above). Nothing is deleted: their buys stay in the database and in
 // reports/books/exports/FOLLOW_books_buys.csv. Why: 21 follow-up runners were all bought first, cheaper, by NEW-5M/10M/20M (live); on the same 168
