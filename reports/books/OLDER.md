@@ -3666,3 +3666,9 @@ Fine. 3975dfb up 120 min, RSS 910 MB (+17 in 30 min). SURF since 01:46. LIVE off
 
 ### Check 1 Dec 03:08 UK (data 03:06)
 Fine. 3975dfb up 150 min, RSS 933 MB (+23 in 30 min). SURF. LIVE off. No screen or mode bug. Quiet: entries 3484 (+5, 4 filled): jack HIT50-NOW +6%; GROKTIMUS HIT100-NOW cancelled. Research (refused, paper): Rockstar (6,012 sells) −95% rug; MrBeast 8zoWjR (8,053 sells) −96% rug; FOMO ChhC4R (top 10 76%) open; GROKTIMUS closed +50% (peak 2.1×, refused for 3,153 sells); WLFI GNCGin +0.5%. Tally 23 research buys: 2 past 3×, 6 rugs.
+
+### Check 1 Dec 03:23 UK (data 03:25; chat …ZhL7)
+- DEPLOYED 47769df at 03:14 (owner "go deploy" 03:14). Restart 03:15:07 clean, RSS 674 MB. Log: "[live] LIVE TRADING READY — wallet 5oyK…P31h; HIT50-NOW in sleep only; 0.05 SOL a buy, 1 position(s); STANDBY until Start" and "journal reconciled: ready". Wallet read 0.34890335 SOL, 0 coins, no mismatch, balance fresh. He tested GO LIVE 03:23:09 and PAPER 03:23:29 (both logged). Mode SURF → no real buy possible. Display check: result "since" showed null at 03:25 although first_start should be set — re-check next publish (display only).
+- Buys: jack HIT50-NOW (passed: 496 sells, top 10 23%) ran 2.28×, h20 +6%; jack NEW-5M +28%, HIT100 −18%, NEW-10M −21%, NEW-15M −8%. Research: FOMO (top 10 76.5%) −8%.
+- New at $100K: Cursor ($1.17M traded; Jupiter top holders, then fees), POKEMON ($2.8M; holders 31 at 5 m, then fees), FOMO & MONA ($1.4–1.6M; Jupiter top holders all looks), jack (bought NEW-5M), others small/1 holder.
+- ChatGPT refused the last review prompt ("cybersecurity requests"); a plain code-review wording was given to him.
