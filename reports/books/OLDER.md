@@ -4059,3 +4059,6 @@ SLEEP. AST 8f7kmP final: half at 2× 18:58 (0.0503) + second half trail-sold 22:
 - 373acf2 since 17:27, RSS 1,009 MB, mode SLEEP. LIVE on, not paused, no mismatch. Wallet 1.6547 SOL (read 22:47:33, just after the 5Bg1tY buy) + 2 held (4vNoLa ~0.060, 5Bg1tY just bought). Result −0.3166 SOL over 183 trades — this counts held coins with no price yet as fully lost; with the two held coins at today's value it is ≈ −0.21.
 - 8f7kmP closed 22:19: half sold 18:58 for 0.0503 + the rest for 0.0219 → 0.0722 from 0.05 (+44%), but it had been worth ~0.102 at 22:17 and fell ~78% in two minutes.
 - Orders 197–209: DmvG4o +22% (0.0610); 7qAXni, BEfCCJ, DZnjid ≈ −2–3%; 3fHNF7 −23%. No quote failures, no slippage failures, no refusals to sign.
+
+### Check 1 Dec 23:01 UK (data 22:52)
+SLEEP. AGI DmvG4o HIT50-NOW +18.5% (paper +23%); 2027 7qAXni NEW-5M −4.7% (paper −1%). Held at 22:47: FOMOGUY 4vNoLa HIT50-NOW (bought 22:41, 0.0605, +17%). Erosion 5Bg1tY NEW-5M bought 22:47:32, trail-sold 22:51:36 (after snapshot; counted as spent). SANTAHAT A6xPvC reached $103K (runners bought 4; its BACK100 cancelled). Research: fomo EJS9Mt HIT50-ALL −97% (not a wallet buy). Live total −0.317 SOL / 183. Wallet 1.6547 SOL at 22:47, 2 token accounts, no mismatch, no new errors. RSS 1009 MB at 320 min. Entries 3830.
