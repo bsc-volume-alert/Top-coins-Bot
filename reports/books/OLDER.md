@@ -4037,3 +4037,6 @@ SLEEP. stonker Fj1Ynt NEW-5M +36.8% (+0.019; paper +45%). LION 9K3onR buy failed
 - 373acf2 since 17:27, RSS 990 MB, mode SLEEP. LIVE on, not paused, no mismatch. Wallet 1.7195 SOL + 2 held (8f7kmP ~0.091, 9vkSgd just bought). 159 trades, −0.2216 SOL since live start.
 - Orders 169–184: Fj1Ynt +41% (0.0707); AGA3r7, AaDqYA ≈ −4%; B8Tx7w −9%; EajySr −19%; Cb9AbX −22%; 3qgNUR −29%. Missed buys: Debu7u refused at 48.8% price impact (over 40%); 9K3onR "Failed to get quotes" after the retry. AaDqYA sale quote failed once, sold 6 s later. No slippage failures, no refusals to sign.
 - Running counts: price-impact refusals 2; buy quote failures lost 2; sale quote failures (sold next tick) 2; on-chain slippage failures 2.
+
+### Check 1 Dec 21:55 UK (data 21:51)
+SLEEP. Phoenix Cb9AbX NEW-5M −27% (paper −24%); coded AGA3r7 HIT50-NOW −6.9% (5 s; paper −19%). OFFCUT Debu7u HIT50-NOW refused (price impact 48.8%; paper −8%). USEFUL 9vkSgd NEW-5M bought 21:47:49, trail-sold 21:48:13 (after the snapshot; counted as spent). AST second half 0.0907 at 21:47 (3.5× its cost). Live total −0.222 SOL / 159 (USEFUL counted as spent). Wallet 1.7195 SOL at 21:47, 2 token accounts, no mismatch, no new errors. RSS 990 MB at 260 min. Entries 3802.
