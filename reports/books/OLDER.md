@@ -3994,3 +3994,7 @@ SLEEP — strong. Closed: AST 8f7kmP +99.9% (+0.0515; rest still held, worth 0.0
 
 ### Check 1 Dec 19:38 UK (data 19:29)
 SLEEP, quiet. huh FLVZeG HIT50-NOW bought 19:26:00, trail sold 19:26:25: −19.3% (paper −18%). AST 8f7kmP second half still held, 0.0534 at 19:27 (cost 0.0258). Live total −0.133 SOL / 118. Wallet 1.8454 SOL at 19:27, 1 token account, no mismatch, no new errors. RSS 980 MB at 120 min. Entries 3744.
+
+### Check 19:46 UK 1 Dec (data 19:39)
+- 373acf2 since 17:27, RSS 981 MB, mode SLEEP. LIVE on, not paused, no mismatch. Wallet 1.7538 SOL + 3 held (8f7kmP ~0.055, DbnbX8 ~0.057, 8TPHVR just bought). 122 trades, −0.1651 SOL since live start (−0.1131 at 19:14; held coins not counted until sold).
+- Orders 133–144: 4uELyS +34% (0.0668), Pontra/4Wy5fa +22% (0.0629, ATH6 1.74×); 7UzoJq −11%, G2Sv5G −11%, FLVZeG −17% (all trail within ~25 s of buying). 5TVdv9 buy lost: "Failed to get quotes" even after the one retry. No slippage failures, no refusals to sign.
