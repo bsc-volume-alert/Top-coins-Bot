@@ -221,3 +221,19 @@ test("market cap bought → sold (owner 1 Dec 14:06 UK): the paper buy's market 
   ex.next("ok", { px: 1.2 }); await L.sell(M, 1); const t = L.view().trades[0];
   assert.equal(t.mc_buy, 40000); assert.ok(Math.abs(t.mc_pct - 20) < 0.2, String(t.mc_pct)); assert.ok(Math.abs(t.mc_sold - 48000) < 100, String(t.mc_sold));
 });
+test("5ec2826 finding 1: a queued hand sale of a position sold out meanwhile is closed — it never sells the NEXT position in the same coin", async () => {
+  const ex = new MockExecutor(), engine = { entries: new Map(), mode: "sleep" };
+  const L = startLive({ engine, dir: mkdtempSync(join(tmpdir(), "c3h-")), makeExecutor: () => ex, limits: { books: ["*"], modes: ["sleep"], stake_sol: 0.05, max_positions: 20, max_open_sol: 1, daily_loss_sol: 1 } }); L.stop(); L.start(true);
+  const a = paper(1, { families: ["HIT50-NOW"] }); engine.entries.set(1, a); await L.onFill(a);
+  a.versions[0].status = "closed"; ex.next("unknown"); await L.tick(); const sale = L.lc.orders(M).at(-1); assert.equal(sale.side, "sell");
+  const q = await L.onHand(1, 0.5); assert.equal(q.queued, true, "queued behind the open sale");
+  ex.settle(sale.id, "ok"); await L.tick(); assert.equal(L.lc.inventory(M).tok, 0);
+  const b = paper(2, { families: ["BACK50"] }); engine.entries.set(2, b); await L.onFill(b); const tok = L.lc.inventory(M).tok; assert.ok(tok > 0, "the new position");
+  await L.tick(); await L.tick(); assert.equal(L.lc.inventory(M).tok, tok, "the new position is untouched"); assert.equal(L.lc.db.prepare("SELECT state FROM hand").get().state, "dropped");
+});
+test("5ec2826 finding 2: the reserve covers everything the signer lets a buy cost (stake + 0.0075)", async () => {
+  const ex = new MockExecutor(), lc = new LiveController({ executor: ex, clock: () => 1.8e9, limits: { stake_sol: 0.05, max_positions: 20, max_open_sol: 1, daily_loss_sol: 1, standby: false } }); lc.ready = true;
+  assert.match((await lc.buy({ mint: "Z", book: "HIT50-NOW", mode: "sleep", walletSol: 0.0861, valueOf: () => 0.05 })).why || "", /reserve/, "ChatGPT's 0.0861 case is refused (0.0861 − 0.0575 < 0.03)");
+  let n = 0; for (let k = 0; k < 10; k++) { ex.next("unknown"); const r = await lc.buy({ mint: "N" + k, book: "HIT50-NOW", mode: "sleep", walletSol: 0.3489, valueOf: () => 0.05 }); if (["unknown", "submitted"].includes(r.state)) n++; }
+  assert.ok(0.3489 - n * 0.0571 >= 0.03, `${n} buys at the most each may cost leave ${(0.3489 - n * 0.0571).toFixed(4)}`);
+});

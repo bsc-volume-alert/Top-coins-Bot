@@ -49,7 +49,7 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
     stats.last = { t: Date.now() / 1000, mint: e.mint, ok: r.ok, why: r.why ?? null }; }
   // HIS HAND SALES (ChatGPT re-check): every request is its OWN row in the journal (table hand) — from the paper button or the LIVE page, while
   // the buy is still unresolved or another order is open — and is sent as soon as it can; one row's update never touches another
-  lc.db.exec("CREATE TABLE IF NOT EXISTS hand (id INTEGER PRIMARY KEY, mint TEXT, frac REAL, t REAL, state TEXT, order_id INTEGER, why TEXT)"); try { lc.db.exec("ALTER TABLE hand ADD COLUMN tries INTEGER"); } catch {} try { lc.db.exec("ALTER TABLE hand ADD COLUMN acked INTEGER"); } catch {}
+  lc.db.exec("CREATE TABLE IF NOT EXISTS hand (id INTEGER PRIMARY KEY, mint TEXT, frac REAL, t REAL, state TEXT, order_id INTEGER, why TEXT)"); try { lc.db.exec("ALTER TABLE hand ADD COLUMN tries INTEGER"); } catch {} try { lc.db.exec("ALTER TABLE hand ADD COLUMN acked INTEGER"); } catch {} try { lc.db.exec("ALTER TABLE hand ADD COLUMN pos INTEGER"); } catch {}
   // A REQUEST'S LIFE (ChatGPT check of 47769df, findings 2 and 3): waiting → claimed by ONE order in the same journal transaction that creates
   // the order, before anything is signed or sent (state 'sent', order_id) → followed through THAT order: confirmed → 'done'; failed or
   // expired → 'waiting' again (the journal's failure wait applies), given up after HAND_TRIES orders; unknown → stays with its order.
@@ -62,10 +62,16 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
       if (o.state === "confirmed") lc.db.prepare("UPDATE hand SET state='done' WHERE id=? AND state='sent'").run(h.id);
       else if (o.state === "failed" || o.state === "expired") { if ((h.tries || 1) >= HAND_TRIES) lc.db.prepare("UPDATE hand SET state='dropped', why=? WHERE id=? AND state='sent'").run(`gave up after ${HAND_TRIES} tries: ${String(o.why || o.state).slice(0, 80)}`, h.id), log(`[live] HAND SALE ${h.mint.slice(0, 6)} given up after ${HAND_TRIES} tries`);
         else lc.db.prepare("UPDATE hand SET state='waiting', order_id=NULL, why=? WHERE id=? AND state='sent'").run(`order ${h.order_id} ${o.state}: ${String(o.why || "").slice(0, 80)} — tried again`, h.id); } } }
-  async function handSale(mint, frac, from) { const id = lc.db.prepare("INSERT INTO hand (mint, frac, t, state, tries) VALUES (?,?,?, 'waiting', 0)").run(mint, frac, Date.now() / 1000).lastInsertRowid;
+  async function handSale(mint, frac, from) { const id = lc.db.prepare("INSERT INTO hand (mint, frac, t, state, tries, pos) VALUES (?,?,?, 'waiting', 0, ?)").run(mint, frac, Date.now() / 1000, lastBuy(mint)).lastInsertRowid; // pos: the position the request is for (its latest buy order)
     log(`[live] HAND SALE ${Math.round(frac * 100)}% ${mint.slice(0, 6)} requested (${from})`); await runMint(mint, () => sendHand(lc.db.prepare("SELECT * FROM hand WHERE id=?").get(id))); /* on the coin's own slot: if the coin is busy it waits for the next second */ const h = lc.db.prepare("SELECT * FROM hand WHERE id=?").get(id);
     return { ok: h.state === "sent" || h.state === "done", done: h.state === "done", queued: h.state === "waiting", state: h.state, why: h.why ?? undefined }; }
-  async function sendHand(h) { if (!h || h.state !== "waiting" || lc.open(h.mint) || !lc.retryDue(h.mint)) return;
+  // A REQUEST BELONGS TO ITS POSITION (ChatGPT check of 5ec2826, finding 1: a queued half-sale of a position that was then sold out was carried
+  // out on the NEXT position in the same coin). Each request keeps the id of the position's latest buy order; a later buy of the coin means
+  // its position is gone — the request is closed, never carried over.
+  function lastBuy(mint) { return lc.db.prepare("SELECT MAX(id) m FROM orders WHERE mint=? AND side='buy' AND state NOT IN ('failed','expired')").get(mint)?.m ?? null; }
+  async function sendHand(h) { if (!h || h.state !== "waiting") return;
+    if (h.pos != null && (lastBuy(h.mint) ?? 0) > h.pos) { lc.db.prepare("UPDATE hand SET state='dropped', why=? WHERE id=? AND state='waiting'").run("nothing held", h.id); log(`[live] hand sale ${h.mint.slice(0, 6)} closed: its position was sold out before it could be sent (a newer buy of the coin is not touched)`); return; }
+    if (lc.open(h.mint) || !lc.retryDue(h.mint)) return;
     if (!(lc.inventory(h.mint)?.tok > 0)) { if (!pendingBuy(h.mint, null)) lc.db.prepare("UPDATE hand SET state='dropped', why=? WHERE id=? AND state='waiting'").run("nothing held", h.id); return; }
     const claim = (oid) => lc.db.prepare("UPDATE hand SET state='sent', order_id=?, tries=COALESCE(tries,0)+1 WHERE id=? AND state='waiting'").run(oid, h.id).changes === 1;
     const r = await lc.sell({ mint: h.mint, frac: h.frac, by: "hand", claim }); if (r.ok) stats.sold++;

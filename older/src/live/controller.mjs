@@ -16,7 +16,7 @@ export const LIMITS = { // engineering-pilot limits (ChatGPT review 30 Nov 21:5x
   stake_sol: 0.02, max_positions: 3 /* pending buys included */, max_open_sol: 0.06, daily_loss_sol: 0.1 /* fees included */,
   books: ["HIT50-NOW"], modes: ["sleep"], order_timeout_s: 30, expire_s: 90,
   reserve_sol: 0.03 /* never buy if the wallet would hold less than this after the buy: fees, deposits and exits are paid from it (ChatGPT review 30 Nov: a total-spending cap) */ };
-const BUY_PAD = 0.006 /* the most a buy costs above its stake: network + priority fee (capped at 0.003) + token account deposit (~0.0021) */, EXIT_PAD = 0.004 /* a sale's fees */, FEE_CAP = 0.003 /* a failed trade's fee before the chain receipt is read */, DAY = 86400, dayOf = (t) => Math.floor(t / DAY);
+const BUY_PAD = 0.0075 /* the most a buy may cost above its stake, as the SIGNER allows it (ChatGPT check of 5ec2826, finding 2): priority fee cap 0.003 + other small transfers cap 0.002 + token-account deposit ~0.00204 + base fees ~0.00001 = 0.00705, rounded up */, EXIT_PAD = 0.004 /* a sale's fees */, FEE_CAP = 0.003 /* a failed trade's fee before the chain receipt is read */, DAY = 86400, dayOf = (t) => Math.floor(t / DAY);
 
 export class LiveController {
   constructor({ path = ":memory:", executor, limits = {}, clock = () => Date.now() / 1000, log = () => {} } = {}) {
