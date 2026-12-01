@@ -3826,3 +3826,8 @@ LIVE started; 90a4874 (page) running since 11:18. New: AQUA Jw4kb5 NEW-5M ($13K)
 
 ### Check 1 Dec 11:51 UK (data 11:48; state 11:43)
 LIVE started; 11f770e (page) since 11:37. New: Bibi BayhZP NEW-5M ($19K) bought 11:35:13, sold 11:35:34 (21 s): −33.8% live vs −31.7% paper (gap −2.1). A re-buy of AQUA (NEW-10M) was correctly refused ("not the paper wallet's buy"). Log after the state snapshot: 8JYYdD NEW-5M bought 11:44:37, sold 11:46:21 (figures next check). Live total −0.0702 SOL over 9 round trips (day loss 0.070 of 0.3); gaps average −4.1 points. 8 of 9 live trades were NEW-5M; 7 of those lost. Wallet 0.2787 SOL at 11:42, 0 token accounts, no mismatch. RSS 793 MB. SLEEP.
+
+### Check 1 Dec 12:00 UK (data 11:53; chat …ZhL7)
+- Fine. 11f770e since 11:37:57 (Sold rows big format), LIVE on, RSS 869 MB, SLEEP, no mismatch, no new alerts. First-buy rule working: 2 NEW-10M later buys not bought for real. Waiting "go deploy" of 06185b5 (every live row drawn by the paper row code + REAL · speed column).
+- Real since id 25: Bibi (BayhZP) NEW-5M 11:35:13 (1.0 s) → trail 11:35:34 (0.8 s) −0.0169 (−32.8%; paper t20 −31.7%, max 1.19×); Bibi (8JYYdD, another coin) NEW-5M 11:44:37 (0.6 s) → trail 11:46:20 (0.8 s) −0.0089 (−17.3%; paper −18%, max 1.05×). Real now tracks paper within ~1 point when the trail sells.
+- Totals: 10 real round trips, −0.0791 SOL, wallet 0.2698 SOL. 2 winners (snowfall HIT50-NOW +12%, JBeB5M +4.5%); NEW-5M real buys 1 win in 8 today — paper NEW-5M today has the same shape (most dip 15–40% before any rise, the 20% trail sells them).
