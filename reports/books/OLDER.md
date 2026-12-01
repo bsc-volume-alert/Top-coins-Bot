@@ -3692,3 +3692,8 @@ LIVE: armed, NOT started (standby since the 03:23 stop). Signals 12, bought 0, r
 
 ### Check 1 Dec 04:44 UK (data 04:36)
 LIVE: armed, not started; signals 18, bought 0, errors 0, no positions or new orders; wallet 0.349 SOL, no mismatch. Paper fine: 47769df up 80 min, RSS 871 MB. SURF. Quiet: entries 3507 (+6): Shawty NEW-5M −8%, NEW-10M −22%, NEW-15M −64%; CI NEW-20M −21%; MUGFOLD HIT100-NOW −24% (its HIT50 signal was refused at top 10 67%; at $100K GMGN read it inside the screen); WALL NEW-5M −18%. No research buy, no new coin at $100K.
+
+### Check 1 Dec 05:02 UK (data 04:56; chat …ZhL7)
+- Fine. 47769df since 03:15, RSS 872 MB, no errors, mode SURF. REAL MONEY: standby, wallet 0.34890335 SOL, 0 coins, no mismatch, no real orders.
+- Paper: NEW winners Billie NEW-5M +43% (1.78×), Pump NEW-5M +36% (2.28×); losers Shawty −22/−64%, WALL −18%, HOE −20%, Pump NEW-10M −18%; HIT100 MUGFOLD −24%. Research panthrum (top 10 8.9%) open. Screen skips 4.
+- New at $100K, none bought: UPSTREAM $1.2M (volume $4K at 5 m, holders, then volume $81K at 20 m), "？" ($1.96M traded; Jupiter top holders every look), INFINITE $432K (volume, then Jupiter top holders), JENSEN (volume / Jupiter top holders), ABR 3rd copy (Jupiter top holders, then fees), others small or 1 holder.
