@@ -3974,3 +3974,7 @@ SLEEP since 17:50. BXBL B3qzCE HIT50-NOW refused 18:01 (price impact 40.1%; pape
 
 ### Check 1 Dec 18:30 UK (data 18:28)
 SLEEP. EMOTES CutfYb NEW-5M bought 18:08:38, trail sold 18:10:48: live +46.2% (+0.0238) vs paper +32% — live BETTER this time. Held: R.I.P-ALFRED 9gxrX9 HIT50-NOW bought 18:22:17, value 0.0711 at 18:28 (~+38%). Live total −0.360 SOL / 95. Wallet 1.6006 SOL at 18:27, 1 token account, no mismatch, no new errors. RSS 981 MB at 60 min. Entries 3725.
+
+### Check 18:42 UK 1 Dec (data 18:38)
+- 373acf2 since 17:27, RSS 1,000 MB, mode SLEEP. LIVE on, not paused, no mismatch. Wallet 1.6058 SOL with 1 held (8f7kmP bought 18:37, worth 0.0549). 97 trades, −0.3711 SOL since live start (−0.4035 at 18:10).
+- Orders 113–117: CutfYb 0.05 → 0.0753 (+46%, trail); R.I.P-ALFRED (HIT50-NOW) 0.0515 → 0.0567 (+10%, trail; ATH6 2.84×). No new slippage failures or price-impact refusals; 0 "refused to sign".
