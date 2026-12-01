@@ -45,7 +45,7 @@ export function parseTx(buf) { const [ns, a] = sv(buf, 0); let o = a + 64 * ns; 
   return { v0, sigCount: ns, sigOffset: a, sigs, msg, header, keys, ix, blockhash, lookups }; }
 
 /** the checks before signing; returns null when it may be signed, else the reason. o.side / o.inAmount / o.minOut bind the swap to the order. */
-export function checkTx(t, { address, maxLamportsOut, maxPriorityLamports = 3_000_000, maxLooseLamports = 2_000_000, side = null, inAmount = null, minOut = null, maxSlippageBps = 3000, inMint = null, outMint = null, loaded = null }) {
+export function checkTx(t, { address, maxLamportsOut, maxPriorityLamports = 3_000_000, maxLooseLamports = 2_000_000, side = null, inAmount = null, minOut = null, maxSlippageBps = 3000, inMint = null, outMint = null, loaded = null, ownAccounts = null }) { // ownAccounts: token accounts the CHAIN says belong to our wallet for outMint (read by the executor)
   const key = (i) => (i < t.keys.length ? t.keys[i] : loaded ? loaded[i - t.keys.length] ?? null : null); // an account by its slot: static, or loaded from a lookup table (resolved by the executor)
   if (!t.v0) return "not a v0 transaction (Jupiter sends v0)";
   let total = 0, loose = 0, cuLimit = null, cuPrice = 0, routes = [], other = 0;
@@ -80,7 +80,8 @@ export function checkTx(t, { address, maxLamportsOut, maxPriorityLamports = 3_00
     // address from owner + mint), or — a sale's wrapped SOL — one closed here to our wallet with our signature
     const dst = at("dst"), made = t.ix.some((x) => x.program === ATA && x.acc.length >= 4 && x.acc[1] === dst && x.acc[2] === me && key(x.acc[3]) === outMint);
     const closed = t.ix.some((x) => (x.program === TOKEN || x.program === TOKEN22) && x.data[0] === 9 && x.acc[0] === dst && x.acc[1] === me && x.acc[2] === me);
-    if (!made && !(side === "sell" && closed)) return "the swap pays into an account that is not shown to be the bot wallet's";
+    const own = !!ownAccounts && ownAccounts.includes(key(dst)); // a coin bought before: its token account already exists (owner 1 Dec 10:14 UK, JBeB5M re-buy) — the chain says it is ours, for this mint
+    if (!made && !own && !(side === "sell" && closed)) return "the swap pays into an account that is not shown to be the bot wallet's";
     if (r.dstAlt != null && A[r.dstAlt] != null && key(A[r.dstAlt]) !== JUP6 && A[r.dstAlt] !== dst) return "the swap names a different account to receive";
     if (side === "buy" && !ours.has(at("src"))) return "a buy must spend from the wrapped SOL created here for the bot wallet"; }
   if (r && inAmount != null && r.inAmount !== BigInt(inAmount)) return `the swap spends ${r.inAmount}, not the ${inAmount} ordered`;

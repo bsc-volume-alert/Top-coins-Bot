@@ -186,3 +186,13 @@ test("the bot's two REAL swaps of 30 Nov (shared_accounts_route_v2) pass the new
   assert.equal(checkTxF(s, { address: wallet, maxLamportsOut: 5_000_000, side: "sell", inAmount: 2_895_835n, inMint: jup, outMint: WS, loaded: fx.sell.loaded.map(J) }), null);
   assert.match(checkTxF(s, { address: wallet, maxLamportsOut: 5_000_000, side: "sell", inAmount: 2_895_835n, inMint: WS, outMint: jup, loaded: fx.sell.loaded.map(J) }), /sells/, "the sale is not a buy");
 });
+test("a re-buy into the coin's token account that already exists (no create in the transaction) is signed only when the chain says that account is the wallet's, for that mint", () => {
+  const fx = JSON.parse(readFileSync(new URL("./fixtures/jup-buy-route-v2.json", import.meta.url), "utf8")), J = (a) => a.join("");
+  const mint = J(fx.mint), wallet = J(fx.wallet), loaded = fx.loaded.map(J), WS = "So111111111111111111" + "11111111111111111111112";
+  const t = parseTx(Buffer.from(J(fx.tx), "base64")); const route = t.ix.find((x) => jupRoute(Buffer.from(x.data))), dst = route.acc[2];
+  t.ix = t.ix.filter((x) => !(x.program === "ATokenGPvbdGVxr1b2hvZbsiqW5" + "xWH25efTNsLJA8knL" && x.acc[1] === dst)); // as Jupiter sends it when the account exists
+  const opt = { address: wallet, maxLamportsOut: 55_000_000, side: "buy", inAmount: 50_000_000n, inMint: WS, outMint: mint, loaded };
+  assert.match(checkTxF(t, opt), /not shown to be the bot wallet's/);
+  assert.equal(checkTxF(t, { ...opt, ownAccounts: [t.keys[dst]] }), null);
+  assert.match(checkTxF(t, { ...opt, ownAccounts: ["SomeoneElse"] }), /not shown/);
+});

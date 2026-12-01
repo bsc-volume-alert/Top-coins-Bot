@@ -33,13 +33,17 @@ export class JupiterExecutor {
     if (bad) throw new Error("order refused: " + bad);
     const maxOut = buy ? Number(amt) + 5_000_000 /* the SOL being swapped (wrapped) + rent/tips up to 0.005 SOL, all transfers together */ : 5_000_000;
     const loaded = await this._lookups(parseTx(Buffer.from(q.transaction, "base64")).lookups); // accounts from lookup tables, so the signer can see every mint and account
-    const s = signTx(q.transaction, this.w, { maxLamportsOut: maxOut, side: o.side, inAmount: amt, minOut: buy && o.min_tok ? o.min_tok : null, inMint, outMint, loaded }); // the signed swap must be THIS order: amount, mints, our accounts (ChatGPT checks of 47769df / 56ed5f1)
+    const ownAccounts = await this._own(outMint); // the wallet's existing token accounts for the coin it is buying (or wrapped SOL it is selling into), from the chain
+    const s = signTx(q.transaction, this.w, { maxLamportsOut: maxOut, side: o.side, inAmount: amt, minOut: buy && o.min_tok ? o.min_tok : null, inMint, outMint, loaded, ownAccounts }); // the signed swap must be THIS order: amount, mints, our accounts (ChatGPT checks of 47769df / 56ed5f1)
     return { sig: s.txid, payload: JSON.stringify({ t: Date.now() / 1000, signedTransaction: s.signed, requestId: q.requestId, blockhash: s.blockhash, mine: s.mine, mint: o.mint, side: o.side, quote: { out: String(q.outAmount), feeBps: q.feeBps ?? null, router: q.router ?? null, impact: imp } }) }; }
   /** the accounts a v0 transaction loads from lookup tables, in the chain's order (every table's writable ones, then every table's read-only
    *  ones); a table is read once and kept (its entries never move; read again if an index is past what was kept). null if any cannot be read. */
   async _lookups(lks = []) { if (!lks.length) return []; if (!this.rpc) return null; this.luts ??= new Map(); const W = [], R = [];
     for (const l of lks) { let a = this.luts.get(l.key); if (!a || [...l.w, ...l.r].some((i) => i >= a.length)) { try { a = (await this._rpc("getAccountInfo", [l.key, { encoding: "jsonParsed" }]))?.value?.data?.parsed?.info?.addresses; } catch { a = null; } if (!Array.isArray(a)) return null; this.luts.set(l.key, a); }
       W.push(...l.w.map((i) => a[i])); R.push(...l.r.map((i) => a[i])); } return [...W, ...R]; }
+  /** the wallet's token accounts for one mint, as the chain reports them (owner and mint checked); [] when it has none or they cannot be read */
+  async _own(mint) { if (!this.rpc) return []; try { const r = await this._rpc("getTokenAccountsByOwner", [this.w.address, { mint }, { encoding: "jsonParsed" }]);
+      return (r?.value || []).filter((a) => a.account?.data?.parsed?.info?.owner === this.w.address && a.account?.data?.parsed?.info?.mint === mint).map((a) => a.pubkey); } catch { return []; } }
   async send(payload) { const p = JSON.parse(payload); const r = await this._json("/swap/v2/execute", { method: "POST", body: JSON.stringify({ signedTransaction: p.signedTransaction, requestId: p.requestId }) }); return this._chain(this._read(r), p); }
   _read(r) { const st = String(r?.status || "").toLowerCase(), sig = typeof r?.signature === "string" && r.signature.length >= 64 ? r.signature : null;
     if (st === "success") { const out = r.outputAmountResult ?? r.totalOutputAmount, inn = r.inputAmountResult ?? r.totalInputAmount;
