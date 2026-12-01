@@ -3879,3 +3879,6 @@ LIVE RESUMED by itself: ad8a8d4 started 13:46:22; "[live] wallet and journal agr
 - Real since id 47: Путин NEW-5M (3626) 14:02:30 (0.7 s) → SOLD BY OWNER 14:03:18 (1.1 s) +0.0197 SOL (+38%, MC +38%) — best real trade; paper NEW-5M max 1.55×.
 - CATMAN (BcMhKq, NEW-5M 14:13:55, $23K MC) refused: price impact 14.9% > 10% — paper never rose above 1.00×, now 0.50×. The 10% cap has refused 3 coins today, all fell.
 - Totals: 20 round trips, −0.1118 SOL, day loss 0.1118 of 0.3, wallet 0.2371 SOL (14:22). Paused 13:10–13:46 missed AIWRLD (HIT50-NOW, 1.18× max) and others.
+
+### Check 1 Dec 14:34 UK (data 14:27; state 14:23)
+LIVE running (b691c0b since 14:22; 2a4e568 pushed 14:31). FIRST LIVE HAND SALE: Путин 6iLpuV NEW-5M ($34K) bought 14:02:30, the owner sold 100% on the LIVE page 14:03:18 (48 s): 0.05152 → 0.07124 = +39.4% live vs +22.4% on the paper rule — his hand sale beat the rule by 17 points. Two buys refused by the price-impact guard (over 10%): CATMAN 14:13 (14.9%; paper −21%) and Bonnie 14:20 (14.0%; paper −7%) — both would have lost. Log after the snapshot: HbSWbd NEW-5M bought 14:25:31, sold 14:25:44 (figures next check). Live total −0.1118 SOL over 20 closed round trips. Wallet 0.2371 SOL at 14:22, 0 token accounts. RSS 869 MB at 1 min. SLEEP. Paper: Путин HIT50-NOW −13%, NEW-10M −18%, NEW-15M −27%, NEW-20M −20%.
