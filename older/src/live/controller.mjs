@@ -58,6 +58,7 @@ export class LiveController {
     if (research) return why("research buy: never the wallet");
     if (!this.ready) return why("not reconciled since start");
     if (this.standby) return why("live trading not started (press Start on the page)");
+    if (this._meta("paused")?.why === "daily loss limit" && !(L.daily_loss_sol != null && this.dayLoss(valueOf) >= L.daily_loss_sol)) this.pauseBuys(false); // the limit was removed or raised: its pause lifts itself
     if (this.paused) return why("new buys paused");
     if (this._meta("flat")) return why("selling everything: no new buys");
     if (signal != null && this.db.prepare("SELECT id FROM orders WHERE signal=?").get(String(signal))) return why("this signal was already used (one real buy per signal)");
@@ -68,7 +69,7 @@ export class LiveController {
     const c = this._committed(); if (c.n >= L.max_positions) return why(`${c.n} positions/pending: limit ${L.max_positions}`);
     if (c.sol + L.stake_sol > L.max_open_sol + 1e-9) return why(`open ${c.sol.toFixed(3)} SOL + ${L.stake_sol}: limit ${L.max_open_sol}`);
     if (walletSol !== undefined) { if (walletSol == null) return why("wallet balance not read yet (or older than 5 minutes)"); const pend = this.unresolved().filter((o) => o.side === "buy").reduce((a, o) => a + o.sol_in + BUY_PAD, 0), held = this.positions().length; walletSol = walletSol - pend - EXIT_PAD * held; /* ChatGPT check of 56ed5f1, finding 2: EVERY buy still in flight is reserved at its stake + the most its fees and token account can cost; each coin held keeps its sale's fees */ if (walletSol - L.stake_sol - BUY_PAD < L.reserve_sol) return why(`wallet ${walletSol.toFixed(4)} SOL: a buy would leave less than the ${L.reserve_sol} SOL reserve`); }
-    if (this.dayLoss(valueOf) >= L.daily_loss_sol) { this.pauseBuys(true, "daily loss limit"); return why("daily loss limit reached: new buys paused"); }
+    if (L.daily_loss_sol != null && this.dayLoss(valueOf) >= L.daily_loss_sol) { this.pauseBuys(true, "daily loss limit"); return why("daily loss limit reached: new buys paused"); }
     return this._send({ mint, side: "buy", by: "rule", book, sol_in: L.stake_sol, tok_in: null, signal: signal == null ? null : String(signal), min_tok });
   }
   /** a sale — by the rule or by hand, the same path: one order per coin, the quantity from the CONFIRMED inventory */

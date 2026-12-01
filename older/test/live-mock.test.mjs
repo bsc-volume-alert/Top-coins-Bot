@@ -113,3 +113,9 @@ test("token amounts are whole raw units: a 25% sale of an odd quantity sells a w
   const { lc, ex } = mk(); ex.tokPerSol = 1e6 + 1.5; await ready(lc); await buyA(lc); const tok = lc.inventory(A).tok; assert.ok(Number.isInteger(tok));
   await lc.sell({ mint: A, frac: 0.25 }); assert.ok(Number.isInteger(lc.inventory(A).tok)); assert.equal(ex.sent.at(-1).tok_in, Math.floor(tok * 0.25));
 });
+test("owner 1 Dec 17:05: daily_loss_sol null = no daily limit, and an old daily-loss pause lifts itself", async () => {
+  const { lc } = mk({ limits: { daily_loss_sol: 0.03 } }); await ready(lc); await buyA(lc, A); await buyA(lc, B);
+  assert.match((await buyA(lc, C, { valueOf: () => 0.001 })).why, /daily loss/); assert.equal(lc.paused, true);
+  lc.L.daily_loss_sol = null; const r = await buyA(lc, C, { valueOf: () => 0.001 }); assert.ok(!/daily loss|paused/.test(r.why || ""), r.why); assert.equal(lc.paused, false);
+  lc.pauseBuys(true, "page"); assert.match((await buyA(lc, D, { valueOf: () => 0.001 })).why, /paused/, "a pause from the page is never lifted");
+});

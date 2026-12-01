@@ -139,7 +139,7 @@ test("executor: an unknown order whose blockhash expired and that is nowhere on 
 test("executor: refuses a reply missing a field, a buy with price impact over 10%, and a buy far worse than the paper price", async () => {
   const w = loadWallet(wfile());
   for (const [order, extra] of [[{ inputMint: undefined }, {}], [{ requestId: undefined }, {}], [{ priceImpactPct: "0.25" }, {}], [{}, { min_tok: 200000 }]]) { const { f, calls } = fakeJup(w, { order });
-    const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f }), clock: () => 1.8e9 }); await lc.reconcile();
+    const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f, maxImpactPct: 10 }), clock: () => 1.8e9 }); await lc.reconcile();
     const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep", ...extra }); assert.equal(b.state, "failed", JSON.stringify(order) + JSON.stringify(extra)); assert.equal(calls.filter(([u]) => /execute/.test(u)).length, 0); }
 });
 test("ChatGPT re-check: Jupiter 'Success' but the chain receipt can't be read → stays OPEN (never a confirmed fill on Jupiter's word alone)", async () => {
@@ -166,6 +166,12 @@ test("every order asks Jupiter for its own router only (DFlow / OKX / JupiterZ e
 test("price impact is read by FIELD NAME (ChatGPT check of b691c0b): priceImpact −0.149 = 0.149% passes; priceImpactPct −0.149 = 14.9% refused; priceImpactPct −1 = 100% refused; none = refused", async () => {
   const w = loadWallet(wfile());
   for (const [order, ok] of [[{ priceImpact: -0.149 }, true], [{ priceImpactPct: "-0.149" }, false], [{ priceImpactPct: "-1" }, false], [{ priceImpactPct: "-0.0112" }, true], [{ priceImpactPct: "" }, false]]) {
-    const { f } = fakeJup(w, { order }); const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f }), clock: () => 1.8e9 }); await lc.reconcile();
+    const { f } = fakeJup(w, { order }); const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f, maxImpactPct: 10 }), clock: () => 1.8e9 }); await lc.reconcile();
     const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" }); assert.equal(b.state !== "failed", ok, JSON.stringify(order) + " " + (b.why || "")); }
+});
+test("owner 1 Dec 17:05: by default NO price-impact refusal — a 20.7% or unreadable impact still buys; a buy far under the paper price is still refused", async () => {
+  const w = loadWallet(wfile());
+  for (const [order, extra, ok] of [[{ priceImpact: -20.727 }, {}, true], [{ priceImpactPct: "" }, {}, true], [{ priceImpactPct: "-0.9" }, {}, true], [{}, { min_tok: 200000 }, false]]) {
+    const { f } = fakeJup(w, { order }); const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f }), clock: () => 1.8e9 }); await lc.reconcile();
+    const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep", ...extra }); assert.equal(b.state !== "failed", ok, JSON.stringify(order) + " " + (b.why || "")); }
 });
