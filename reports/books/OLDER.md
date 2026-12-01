@@ -3749,3 +3749,8 @@ LIVE TRADING STARTED: log "[live] STARTED on the page" 07:41:35 (after a start/s
 
 ### Check 1 Dec 08:17 UK (data 08:12)
 LIVE: STARTED (since 07:41:35, kept over the 07:51 restart). Limits now (other session): 0.05 SOL a buy, up to 20 positions, max 1 SOL open, daily loss 0.3 SOL, HIT50-NOW in SLEEP only, reserve 0.03 SOL. Wallet 0.349 SOL ≈ 6 buys before the reserve. No live signal since the restart, no orders, no errors. 56ed5f1 up 15 min, RSS 684 MB. SLEEP since 07:21. Paper: no new entries 07:46–08:12.
+
+### Check 1 Dec 08:34 UK (data 08:32; chat …ZhL7)
+- Fine. 56ed5f1 since 07:51, RSS 848 MB, no errors, mode SLEEP. REAL MONEY: LIVE (owner pressed STOP/START 08:20–08:21), ready, wallet 0.34890335 SOL, 0 coins, no mismatch, no real orders. 3 paper signals since 07:52, none a live book (live = HIT50-NOW only until ba2107f/d5d19b4 "live = paper" is deployed).
+- Paper since 3552: MUUNGKEY HIT50-NOW 07:09 (SURF, before live) ran 2.59×; Orange BACK50 1.85×; Haruka NEW-5M 08:18 2.27× (+NEW-10M 1.22×, NEW-15M 1.25×) — the coin that made the owner ask why live did not buy; research SODF (top10 85%) 1.73×, GROKTIMUS (4,434 sells) 1.63×; xoxa HIT100 cancelled.
+- New at $100K 07:04–08:29 (36): biggest real ones TAPEGLOVE $512K (volume/holders out, Jupiter top 10%), GRINCHMAS $457K (Jupiter top 4% at 5 m, then market cap), Haruka $273K (paper bought), Flokimas $240K, KRUSTY copies $108–217K, Decembull $191K — almost all out on volume or holders at the looks; Jupiter-top-holders refusals: AGORA (13–14%) $108K, AGI (8–12%) $101K, CATIMUS (4%) $101K, Q币 (80%) $106K, Grinch (12–13%) $140K — none ran far. 1-holder fakes at ~$540K (KRUSTY, XDC, PWOC, OKKZ, USYC).
