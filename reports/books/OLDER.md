@@ -3728,3 +3728,9 @@ LIVE: armed, not started; signals 39, bought 0, errors 0; wallet 0.349 SOL. Pape
 
 ### Check 1 Dec 06:52 UK (data 06:47)
 LIVE: armed, not started; signals 42, bought 0, errors 0; wallet 0.349 SOL. Paper fine: 47769df up 210 min, RSS 878 MB (flat). SURF. Entries 3548 (+7): KarenBench NEW-15M −24%, NEW-20M +9%; Orange NEW-5M −20%. Research (all refused for sells over 2,500 unless noted): GTA6 Coin −96% rug; FIGHT AykftU −97% rug (second FIGHT rug); GROKTIMUS 3VC5xg −28%; xoxa −25%; PIGOGO (top 10 10.9%) open. The sells screen has now refused 5 coins that rugged −95% or worse tonight (Rockstar, MrBeast, NVIDIA, FIGHT ×2, GTA6 Coin — 6).
+
+### Check 1 Dec 07:09 UK (data 07:05; chat …ZhL7)
+- Fine. 47769df since 03:15, RSS 886 MB, no errors, mode SURF. REAL MONEY: standby (not started), wallet 0.34890335 SOL, 0 coins, no mismatch, no new orders (only JUP test ids 1–2). Refused "not started" still 4 (SURF signals don't reach live).
+- HIT50-NOW signals all stopped by the screen: PIGOGO (top10 10.9% < 14%), GROKTIMUS (3,924 sells), INFQUEUE (7,528 sells), SpaceX (8,152 sells). Entry 3553 (07:07, HIT50-NOW+BACK50) not yet published.
+- Research buys: PIGOGO 3548 ran 2.21× (peak $116K; h50 +55%, t20 −16%) — screen skip on top10 10.9% cost a winner here; GROKTIMUS 3549 −37%. PIGOGO NEW 3550 cancelled.
+- New at $100K: two more KRUSTY copies — ANHg peaked $916K (looks: holders 93→808, volume $2–8K, Jupiter top 6–7%; out on holders/volume) and 2uYJ peaked $615K (Jupiter top 4–5%, volume $9K→$89K; out on volume at 5–20 m — would also fail Jupiter ≥15%). KINGKOOP (Jupiter top 3.8%) peaked only $101K. Others 1–2 holder fakes (TEL, SKYDROP, MONERO, Greed) or small (jack, NVDA, KRUSTY 5pfW).
