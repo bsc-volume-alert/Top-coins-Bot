@@ -196,3 +196,10 @@ test("a re-buy into the coin's token account that already exists (no create in t
   assert.equal(checkTxF(t, { ...opt, ownAccounts: [t.keys[dst]] }), null);
   assert.match(checkTxF(t, { ...opt, ownAccounts: ["SomeoneElse"] }), /not shown/);
 });
+test("LIVE = THE PAPER WALLET: only a coin's FIRST buy (or a BACK buy) is bought for real — NEW-10M / 15M / 20M buying the same coin later are not", async () => {
+  const ex = new MockExecutor(), engine = { entries: new Map(), mode: "sleep" };
+  const L = startLive({ engine, dir: mkdtempSync(join(tmpdir(), "c3w-")), makeExecutor: () => ex, limits: { books: ["*"], modes: ["sleep", "surf", "trench"], stake_sol: 0.05, max_positions: 20, max_open_sol: 1, daily_loss_sol: 1 } }); L.stop(); L.start(true);
+  const a = paper(1, { mint: "J", families: ["NEW-5M"] }); engine.entries.set(1, a); await L.onFill(a); a.versions[0].status = "closed"; await L.tick(); assert.equal(L.lc.inventory("J").tok, 0);
+  const b = paper(2, { mint: "J", families: ["NEW-10M"] }); engine.entries.set(2, b); await L.onFill(b); assert.equal(ex.sent.filter((x) => x.side === "buy").length, 1, "NEW-10M's later buy of the same coin: not the wallet's");
+  const c = paper(3, { mint: "J", families: ["BACK50"] }); engine.entries.set(3, c); await L.onFill(c); assert.equal(ex.sent.filter((x) => x.side === "buy").length, 2, "a BACK buy is the wallet's");
+});

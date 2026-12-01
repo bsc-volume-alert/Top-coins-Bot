@@ -7,7 +7,7 @@
 //   The page shows real positions and orders; "pause buys" and "sell everything" are separate buttons.
 import { LiveController } from "./controller.mjs";
 import { COST } from "../book.mjs";
-import { STAKE_SOL } from "../spec.mjs";
+import { STAKE_SOL, BACK_BOOKS } from "../spec.mjs";
 // UNITS (ChatGPT re-check 1 Dec 2026): the paper engine prices pool-state buys in WHOLE tokens — the pool decoder divides raw amounts by 10^6
 // (decoder.mjs applyEvent, baseDec 6) — while real orders count RAW units. One paper unit = 10^6 raw units; a coin whose real decimals are not 6
 // gets no paper-derived value or price guard (null), rather than a wrong one.
@@ -36,6 +36,11 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
     // every buy that carries the paper WALLET ROW (policy "mode": made by a book active in the current mode, not research) is bought for real;
     // its sales follow that same row (half at 2× / 20% or 30% trail / TRENCH rug guard). One real position per coin, as the paper wallet.
     const any = lc.L.books.includes("*"), book = any ? ((e.versions || []).some((v) => v.policy === "mode") ? e.families[0] : null) : e.families.find((f) => lc.L.books.includes(f)); if (!book) return;
+    // THE PAPER WALLET'S BUY OF A COIN IS ITS FIRST (page walletOf: the coin's earliest non-research buy) or a BACK50/100 buy — owner 1 Dec 10:25 UK,
+    // JBeB5M: NEW-5M's buy was sold, then NEW-10M / 15M / 20M bought the same coin on paper; those are not the wallet's, so not bought for real
+    if (any && !(e.families || []).some((f) => BACK_BOOKS.includes(f))) { const earlier = [...engine.entries.values()].some((x) => x.mint === e.mint && x.id < e.id && !x.research && x.fill);
+      const before = lc.db.prepare("SELECT id FROM orders WHERE mint=? AND side='buy' AND signal IS NOT NULL AND signal != ?").get(e.mint, `paper ${e.id}`);
+      if (earlier || before) { stats.refused["not the paper wallet's buy (the coin's first buy came earlier)"] = (stats.refused["not the paper wallet's buy (the coin's first buy came earlier)"] || 0) + 1; return; } }
     // P0-13: the real buy may not give much fewer tokens than the paper buy's price implies (15% at most): the price must not have run away
     const min_tok = e.fill?.exec === "reconstructed-pool-state" && e.fill?.tok > 0 ? (e.fill.tok / STAKE_SOL) * lc.L.stake_sol * PAPER_UNIT * 0.85 : null; // paper whole tokens per SOL → RAW units for this stake, 15% worse allowed
     const r = await lc.buy({ mint: e.mint, book, mode: engine.mode, research: !!e.research, valueOf, signal: `paper ${e.id}`, min_tok, ...(rpc && address ? { walletSol: balNow() } : {}) }); /* signal: one real buy per paper buy, ever; walletSol: the reserve check (fails closed when the balance is stale) */
