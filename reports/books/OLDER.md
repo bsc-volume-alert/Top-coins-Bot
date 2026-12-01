@@ -4012,3 +4012,6 @@ SLEEP. Kota 5eLRxK NEW-10M +75.9% (+0.0391; paper +57%); charity 8qe7mX re-bough
 ### Check 1 Dec 20:30 UK (data 20:30)
 SLEEP. Bungus GWuKuE NEW-5M −28.3% (8 s; paper −26%); Uni 31uWDV NEW-5M −29.4% (paper −26%). AST second half 0.0685 at 20:27 (cost 0.0258). Live total −0.162 SOL / 136. Wallet 1.8008 SOL at 20:27, 1 token account, no mismatch, no new errors. RSS 963 MB at 180 min. Entries 3765.
 Live by book for buys after the switch to SLEEP (17:50, closed only): NEW-5M 10 trades 4 won +0.063; HIT50-NOW 10, 4 won +0.053; NEW-10M 3, 2 won +0.065; NEW-FOUND 1 won +0.044; BACK100 +0.002; FAST-3M/FARM-21K −0.0005 each (hand). Total ≈ +0.225 SOL in SLEEP vs the −0.39 before it.
+
+### Check 1 Dec 20:47 UK (data 20:40)
+SLEEP, quiet. No closed trades in the snapshot; DiFVEj trail-sold 20:38:37 (after the snapshot). AST second half 0.0744 at 20:37 (cost 0.0258, ~2.9×). Live total −0.157 SOL / 136. Wallet 1.8008 SOL at 20:37, 1 token account, no mismatch, no new errors. RSS 963 MB at 190 min. Entries 3767.
