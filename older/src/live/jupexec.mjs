@@ -23,7 +23,9 @@ export class JupiterExecutor {
   /** amounts in raw units: a buy spends `sol_in` SOL (lamports); a sale sells `tok_in` raw token units. o.min_tok: the fewest tokens a buy may give (from the paper buy) */
   async prepare(o) { const buy = o.side === "buy", inMint = buy ? WSOL : o.mint, outMint = buy ? o.mint : WSOL, amt = BigInt(Math.floor(buy ? o.sol_in * 1e9 : o.tok_in));
     if (!(amt > 0n)) throw new Error("nothing to trade");
-    const q = await this._json(`/swap/v2/order?inputMint=${inMint}&outputMint=${outMint}&amount=${amt}&taker=${this.w.address}`, { method: "GET" });
+    // ONLY JUPITER'S OWN ROUTER (Metis, program JUP6…) — owner 1 Dec 10:52 UK: a sale came back through DFlow's program, the signer could not check it
+    // and refused; the next try 6 s later went through Jupiter. Excluding the other routers means every order is one the signer can verify.
+    const q = await this._json(`/swap/v2/order?inputMint=${inMint}&outputMint=${outMint}&amount=${amt}&taker=${this.w.address}&excludeRouters=jupiterz,dflow,okx`, { method: "GET" });
     const ri = Math.abs(Number(q?.priceImpactPct ?? q?.priceImpact ?? 0)), imp = ri < 1 ? ri * 100 : ri; // a fraction (0.03) or a percentage (3): read as percent
     const bad = !q?.transaction ? `no transaction in the reply${q?.errorMessage ? " (" + q.errorMessage + ")" : ""}` : !q.requestId ? "no request id"
       : q.inputMint !== inMint ? "input mint differs or missing" : q.outputMint !== outMint ? "output mint differs or missing" : String(q.inAmount) !== String(amt) ? `amount differs or missing (${q.inAmount} for ${amt})`

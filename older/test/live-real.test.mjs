@@ -159,3 +159,7 @@ test("ChatGPT re-check: blockhash dead, our signature found in the wallet's hist
   const lc = new LiveController({ executor: ex, clock: () => 1.8e9 + 200 }); await lc.reconcile(); const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" });
   assert.notEqual(await lc.resolve(b.id), "expired"); assert.ok(["unknown", "submitted"].includes(lc.orders(MINT)[0].state));
 });
+test("every order asks Jupiter for its own router only (DFlow / OKX / JupiterZ excluded: transactions the signer cannot check)", async () => {
+  const w = loadWallet(wfile()), { f, calls } = fakeJup(w); const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f }), clock: () => 1.8e9 }); await lc.reconcile();
+  await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" }); const u = calls.find(([x]) => /\/order/.test(x))[0]; assert.match(u, /excludeRouters=jupiterz,dflow,okx/);
+});
