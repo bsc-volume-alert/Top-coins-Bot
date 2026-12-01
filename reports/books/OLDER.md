@@ -3760,3 +3760,9 @@ LIVE: started (restarted on the page 08:21:14), no real trades yet: 3 live signa
 
 ### Check 1 Dec 08:56 UK (data 08:54)
 LIVE = PAPER running (d5d19b4 started 08:36): limits books *, modes sleep/surf/trench, 0.05 SOL a buy, 20 positions, 1 SOL open, daily loss 0.3. FIRST REAL BUY ATTEMPT FAILED SAFELY: order 3, 08:37:46, buy CHOC EdBBRN (paper NEW-10M) — "not sent: refused to sign: a buy must use Jupiter's route instruction the bot knows" (signer.mjs safety check rejected the Jupiter transaction). No SOL spent; wallet 0.349 SOL, no positions, no mismatch. If Jupiter returns that route type often, live will miss most buys — the other session needs to look at which instruction it was. RSS 708 MB at 15 min. SLEEP. Paper: Haruka NEW-20M −26%; CHOC NEW-10M −10%.
+
+### Check 1 Dec 09:06 UK (data 09:01; chat …ZhL7)
+- PROBLEM (known, fix waiting for "go deploy" of 5ec2826): live buys are refused before signing — Jupiter sends a second route form (route_v2). Only one so far: EdBBRN (CHOC, NEW-10M, 08:37), nothing spent. d5d19b4 since 08:36 (live = paper in every mode), RSS 775 MB, mode SLEEP, LIVE started, wallet 0.34890335 SOL, no mismatch.
+- ChatGPT's check of 56ed5f1 (NO-GO for new buys): reserve, per-coin exits, fee backfill, signer mint/recipient binding, alerts — all fixed in 5ec2826 (474 tests; real Jupiter reply + our two real swaps as fixtures).
+- Paper since 3560: Haruka NEW-20M (flat), CHOC NEW-10M 1.13×. Haruka (the 08:29 coin) went on to $1.03M — paper NEW books had bought it.
+- New at $100K 08:33–08:59: GoGoGo $714K (holders out, Jupiter top 68–94%), SEEN $320K (volume/holders), Haruka copies $197–359K, SUl/SUI/EARLY 1-holder fakes ~$540K, small others.
