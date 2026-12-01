@@ -4004,3 +4004,7 @@ SLEEP. fomo DbnbX8 HIT50-NOW bought 19:29:40, sold 19:44:17 for 0.0023: −95.6%
 
 ### Check 1 Dec 20:12 UK (data 20:09)
 SLEEP. Kota 5eLRxK NEW-10M +75.9% (+0.0391; paper +57%); charity 8qe7mX re-bought as BACK100 19:52:28, trail +2.2% (paper +10%) — charity reached $109K (runners bought 2); BULLCEMBER BsKJL2 NEW-5M −15% (paper −15%). GWuKuE trail-sold 20:08:42 (after snapshot). AST second half 0.0637 at 20:07. Live total −0.137 SOL / 132. Wallet 1.8311 SOL at 20:07, 1 token account, no mismatch, no new errors. RSS 1001 MB at 160 min. Entries 3760.
+
+### Check 20:17 UK 1 Dec (data 20:09)
+- 373acf2 since 17:27, RSS 1,001 MB, mode SLEEP. LIVE on, not paused, no mismatch. Wallet 1.8311 SOL + 1 held (8f7kmP ~0.064). 132 trades, −0.1370 SOL since live start.
+- Orders 145–154: 5eLRxK 0.0906 (+81%); 8qe7mX bought twice (19:47 and 19:52, the second a BACK buy), 0.0498 and 0.0539 back; 8TPHVR −17%; BsKJL2 −12%; DbnbX8 sold 19:44 for 0.0023 (−95%, rugged while held). No slippage failures, no refusals to sign.
