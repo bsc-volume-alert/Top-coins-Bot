@@ -48,10 +48,14 @@ test("the LIVE view's ledger: one line per coin since the first Start, SOL in/ba
   assert.equal((await L.sell(M, 1)).ok, true); t = L.view().trades[0]; assert.equal(t.held, false); assert.ok(t.sol_out > L.lc.L.stake_sol * 0.99); assert.equal(t.orders.length, 2); assert.ok(t.result < 0 && t.result > -0.001);
 });
 
-test("the real value of a held coin = REAL tokens × the paper position's price per token (not the paper multiple × stake)", async () => {
-  const { COST } = await import("../src/book.mjs"); const engine = { entries: new Map(), mode: "sleep" }, dir = mkdtempSync(join(tmpdir(), "lw-")), ex = new MockExecutor(); const L = startLive({ engine, dir, makeExecutor: () => ex }); L.stop(); L.start(true);
-  const e = paper(1, { versions: [{ policy: "mode", status: "open", half: false, lastX: 1.5 }, { policy: "trail", status: "open", half: false, tok: COST * 1e6, lastX: 1.5 }] }); engine.entries.set(1, e); await L.onFill(e);
-  const t = L.view().trades[0]; assert.ok(Math.abs(t.value - L.lc.inventory(M).tok * 1.5 / 1e6) < 1e-9, "tokens × price per token");
+test("UNITS (ChatGPT re-check): paper pool-state positions are in WHOLE tokens (raw ÷ 10^6), real orders in RAW units — value and the buy guard convert", async () => {
+  const { COST } = await import("../src/book.mjs"); const engine = { entries: new Map(), mode: "sleep" }, dir = mkdtempSync(join(tmpdir(), "lw-")), ex = new MockExecutor(); ex.tokPerSol = 500_000_000; // 0.05 SOL → 25,000,000 raw = 25 whole tokens
+  const L = startLive({ engine, dir, makeExecutor: () => ex, limits: { stake_sol: 0.05, max_open_sol: 0.05 } }); L.stop(); L.start(true);
+  // the paper buy: 0.2 SOL bought 100 WHOLE tokens (0.002 SOL each); its open row is now worth 1.0025× → 0.002005 SOL per whole token
+  const e = paper(1, { fill: { t: 1, tok: 100, exec: "reconstructed-pool-state" }, versions: [{ policy: "mode", status: "open", half: false, lastX: 1 }, { policy: "trail", status: "open", half: false, tok: 100, lastX: 0.2005 * 1.0025 / COST }] });
+  engine.entries.set(1, e); await L.onFill(e); assert.equal(L.lc.inventory(M).tok, 25_000_000);
+  const t = L.view().trades[0]; assert.ok(Math.abs(t.value - 25 * 0.2005 * 1.0025 / 100) < 1e-9, `25 whole tokens × price: ${t.value}`); assert.ok(t.value < 0.06, "not a million times too high");
+  assert.ok(Math.abs(ex.sent[0].min_tok - (100 / 0.2) * 0.05 * 1e6 * 0.85) < 1, `buy guard in raw units: ${ex.sent[0].min_tok}`);
 });
 test("the half at 2× is sold ONCE per position even if its first sale timed out and confirmed later; a re-buy of the coin gets its own half", async () => {
   const { engine, L, ex } = mk(); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); const tok = L.lc.inventory(M).tok;
@@ -78,3 +82,48 @@ test("readiness comes back by itself once old orders are resolved after a restar
   ex.next("unknown"); await L.onFill(paper(1)); L.lc.close(); L = startLive({ engine, dir, makeExecutor: () => ex }); L.stop(); await L.tick(); assert.equal(L.lc.ready, false);
   ex.settle(L.lc.unresolved()[0].id, "ok"); await L.tick(); assert.equal(L.lc.ready, true);
 });
+
+// ChatGPT re-check (1 Dec 2026, fd122cf): each reproduction as a test
+import { bootLive } from "../src/live/wire.mjs";
+import { writeFileSync } from "node:fs";
+import { generateKeyPairSync } from "node:crypto";
+test("STARTUP: bootLive (the code main.mjs runs) loads the wallet and comes up in STANDBY; LIVE=0 keeps it off", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "boot-")), { publicKey, privateKey } = generateKeyPairSync("ed25519");
+  writeFileSync(dir + "/bot-wallet.json", JSON.stringify([...privateKey.export({ format: "der", type: "pkcs8" }).subarray(-32), ...publicKey.export({ format: "der", type: "spki" }).subarray(-32)]));
+  const logs = [], engine = { entries: new Map(), mode: "sleep" }; const L = await bootLive({ engine, log: (x) => logs.push(x), env: { LIVE_DIR: dir }, spec: { on: true, limits: { stake_sol: 0.05, max_positions: 1 } } });
+  assert.ok(L, logs.join(" | ")); L.stop(); assert.match(logs.join(" "), /LIVE TRADING READY/); assert.equal(L.lc.standby, true); assert.equal(L.lc.L.max_positions, 1);
+  assert.equal(await bootLive({ engine, env: { LIVE: "0", LIVE_DIR: dir }, spec: { on: true } }), null);
+  const bad = []; assert.equal(await bootLive({ engine, log: (x) => bad.push(x), env: { LIVE_DIR: dir + "/none" }, spec: { on: true } }), null); assert.match(bad.join(" "), /NOT started/);
+});
+test("a stale 'can never land' answer cannot overwrite a confirmed order", async () => {
+  const { lc, ex } = mkc(); ex.next("unknown"); const r = await lc.buy(B0); ex.settle(r.id, "ok"); await lc.resolve(r.id);
+  ex.settle(r.id, "dropped"); lc.db.prepare("UPDATE orders SET state='unknown' WHERE id=? AND 0").run(r.id); await lc.resolve(r.id); assert.equal(lc.orders(M)[0].state, "confirmed");
+  const s = lc._settle ? lc._settle(r.id, { state: "unknown", final: true }) : null; assert.equal(lc.orders(M)[0].state, "confirmed"); assert.ok(lc.inventory(M).tok > 0);
+});
+test("hand sales never vanish: LIVE-page sale while another order is open, a sale while the buy is unresolved, two requests in a row", async () => {
+  const { engine, L, ex } = mk(); const e = paper(1); engine.entries.set(1, e); ex.next("unknown"); await L.onFill(e); // buy unresolved
+  const h0 = await L.onHand(1, 0.5); assert.equal(h0.queued, true, "kept while the buy is unresolved");
+  ex.settle(L.lc.orders(M)[0].id, "ok"); await L.tick(); const tok = L.lc.inventory(M).tok; assert.ok(tok > 0);
+  ex.next("unknown"); const a = await L.sell(M, 0.5), b = await L.sell(M, 1); assert.equal(a.state, "sent", "the first goes out"); assert.equal(b.queued, true, "the second waits while the first is open");
+  assert.equal(L.view().hand_queue.length, 1, "kept"); for (const o of L.lc.unresolved()) ex.settle(o.id, "ok"); for (let k = 0; k < 4; k++) await L.tick();
+  assert.equal(L.view().hand_queue.length, 0); assert.equal(L.lc.inventory(M).tok, 0, "every request carried out");
+});
+test("a sale that fails LATER (found while resolving) also waits before the next try", async () => {
+  const { engine, L, ex } = mk(); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); e.versions[0].status = "closed";
+  ex.next("unknown"); await L.tick(); ex.settle(L.lc.orders(M).at(-1).id, "fail"); await L.tick(); await L.tick(); await L.tick();
+  assert.equal(ex.sent.filter((x) => x.side === "sell").length, 1, "no new sale straight after the late failure");
+});
+test("the reserve counts trades made after the balance was read (ChatGPT's case: 0.09 read, buy 0.05, sell half for 0.025 → 0.065; a second buy must be refused)", async () => {
+  const { cashSince } = await import("../src/live/wire.mjs"); const { lc } = mkc({ limits: { stake_sol: 0.05, max_positions: 5, max_open_sol: 1 } }); const t0 = lc.clock() - 1;
+  assert.equal((await lc.buy({ ...B0, walletSol: 0.09 })).ok, true); lc.ex.next("ok", { px: 1 }); await lc.sell({ mint: M, frac: 0.5 });
+  const now = 0.09 + cashSince(lc, t0); assert.ok(Math.abs(now - 0.065) < 0.0001, `balance now ${now}`);
+  assert.match((await lc.buy({ ...B0, mint: "B", walletSol: now })).why || "", /reserve/);
+});
+test("the LIVE page shows a LOSS when the chain says the round trip lost (real SOL spent vs requested stake)", async () => {
+  const { engine, L } = mk(); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); const id = L.lc.orders(M)[0].id;
+  L.lc.db.prepare("UPDATE orders SET sol_spent=0.0522, chain=1, fee_sol=0 WHERE id=?").run(id); await L.lc.sell({ mint: M }); const s = L.lc.orders(M).at(-1).id; L.lc.db.prepare("UPDATE orders SET sol_out=0.0512, chain=1, fee_sol=0 WHERE id=?").run(s);
+  const t = L.view().trades[0]; assert.ok(Math.abs(t.result + 0.001) < 1e-9, `result ${t.result}`); assert.ok(L.view().result.sol < 0);
+});
+const B0 = { mint: M, book: "HIT50-NOW", mode: "sleep", valueOf: () => 0.02 };
+function mkc(o = {}) { let now = 1.8e9; const ex = new MockExecutor(); const lc = new LiveController({ executor: ex, clock: () => now, ...o }); lc.ready = true; return { lc, ex }; }
+import { LiveController } from "../src/live/controller.mjs";

@@ -496,7 +496,7 @@ function BADGE(v){var b=document.getElementById('walletbadge');if(!b)return;if(!
 var LIVEV=0;try{LIVEV=localStorage.getItem('liveview')==='1'?1:0}catch(e){}function VIEWAPPLY(){document.body.classList.toggle('liveview',!!LIVEV)}function VIEWSET(on){LIVEV=on?1:0;try{localStorage.setItem('liveview',String(LIVEV))}catch(e){}VIEWAPPLY();REAL()}setTimeout(VIEWAPPLY,0);
 function REALSELL(m,f){if(!window.confirm('Sell '+(f<1?f*100+'%':'ALL')+' of this coin for real?'))return;REALQ('/api/real/sell','&mint='+m+'&frac='+f).then(function(r){if(!r.ok)window.alert('Not sold: '+(r.why||'refused'));REAL()})}
 function REALP(on){REALQ('/api/real/pause','&on='+on).then(REAL)}
-function REALST(on){if(on&&!window.confirm('Start LIVE trading with real money?'))return;REALQ('/api/real/start','&on='+on).then(REAL)}
+function REALST(on){if(on&&!window.confirm('Start LIVE trading with real money?'))return;REALQ('/api/real/start','&on='+on).then(function(r){if(r&&r.ok===false)window.alert(r.why||'refused');REAL()})}
 function REALS(){if(!window.confirm('Sell EVERY real position now?'))return;REALQ('/api/real/sellall','').then(REAL)}
 setTimeout(REAL,800);setInterval(REAL,5000); // after the page script has read its key
 

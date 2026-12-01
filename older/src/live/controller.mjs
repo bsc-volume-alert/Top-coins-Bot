@@ -27,7 +27,7 @@ export class LiveController {
                state TEXT, sig TEXT, t REAL, sub_t REAL, done_t REAL, sol_out REAL, tok_out REAL, fee_sol REAL, why TEXT, payload TEXT); /* payload: the SIGNED transaction + request id (no key) — kept so its outcome can be asked again after a restart */
              CREATE TABLE IF NOT EXISTS inv (mint TEXT PRIMARY KEY, tok REAL, cost REAL, book TEXT, t REAL, prin REAL); /* cost = SOL paid incl. fees; prin = the stake still at risk (the limits count this) */
              CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);`);
-    for (const c of ["signal TEXT", "basis REAL", "sol_spent REAL", "chain INTEGER"]) try { db.exec("ALTER TABLE orders ADD COLUMN " + c); } catch {} // signal: the paper buy that asked (one real buy per signal, ever); basis: the cost of the tokens a sale sold (for the day's result)
+    for (const c of ["signal TEXT", "basis REAL", "sol_spent REAL", "chain INTEGER", "fee_paid REAL", "dec INTEGER"]) try { db.exec("ALTER TABLE orders ADD COLUMN " + c); } catch {} // signal: the paper buy that asked (one real buy per signal, ever); basis: the cost of the tokens a sale sold (for the day's result)
     db.exec("CREATE UNIQUE INDEX IF NOT EXISTS orders_signal ON orders(signal) WHERE signal IS NOT NULL");
     this.ready = false; // set by reconcile(): no new buy before it
   }
@@ -78,57 +78,64 @@ export class LiveController {
     if (!(frac > 0 && frac <= 1)) return { ok: false, why: "fraction 0–1" };
     return this._send({ mint, side: "sell", by, book: inv.book, sol_in: null, tok_in: frac >= 1 ? inv.tok : Math.floor(inv.tok * frac) }); // whole raw units (ChatGPT review: no fractional token amounts)
   }
+  /** may a sale of this coin be tried now? After n failed sales in a row (read from the journal, so failures found later count too):
+   *  wait 5 s, 10 s, 20 s … up to 2 minutes after the last one (ChatGPT re-check 1 Dec 2026) */
+  retryDue(mint) { let n = 0, last = null; for (const o of this.db.prepare("SELECT state, done_t FROM orders WHERE mint=? AND side='sell' ORDER BY id DESC LIMIT 12").all(mint)) { if (o.state !== "failed") break; n++; last ??= o.done_t; }
+    return !n || this.clock() >= last + Math.min(120, 5 * 2 ** (n - 1)); }
   /** SELL EVERYTHING (ChatGPT review 30 Nov: must finish): a durable instruction to become flat — new buys stop; every position without an
    *  open order is sold now, and step() keeps selling (late fills, the rest after a pending part-sale) until nothing is held and nothing
    *  is open; then the instruction clears (buys stay paused until he resumes them). */
   async liquidateAll() { this._meta("flat", { t: this.clock() }); this.pauseBuys(true, "sell everything"); return this.flatten(); }
-  async flatten() { const out = []; for (const p of this.positions()) if (!this.open(p.mint)) out.push([p.mint, await this.sell({ mint: p.mint, frac: 1, by: "liquidate" })]); if (!this.positions().length && !this.unresolved().length) this._meta("flat", null); return out; }
+  async flatten() { const out = []; for (const p of this.positions()) if (!this.open(p.mint) && this.retryDue(p.mint)) out.push([p.mint, await this.sell({ mint: p.mint, frac: 1, by: "liquidate" })]); if (!this.positions().length && !this.unresolved().length) this._meta("flat", null); return out; }
   /** the regular step (the live wiring calls it every second): resolve open orders, then finish a sell-everything instruction */
   async step() { for (const o of this.unresolved()) await this.resolve(o.id); if (!this.ready && !this.unresolved().length) this.ready = true; /* ChatGPT P0-05: ready again once nothing is left unresolved */ if (this._meta("flat")) await this.flatten(); }
   async _send(o) { const t = this.clock();
     const id = this.db.prepare("INSERT INTO orders (mint, side, by, book, sol_in, tok_in, state, t, signal) VALUES (?,?,?,?,?,?, 'planned', ?, ?)").run(o.mint, o.side, o.by, o.book, o.sol_in, o.tok_in, t, o.signal ?? null).lastInsertRowid; // JOURNAL FIRST
     if (this.ex.prepare) { // the real executor: prepare (quote + sign) → journal the signed transaction → send
-      let p; try { p = await this.ex.prepare({ id, ...o }); } catch (x) { this.db.prepare("UPDATE orders SET state='failed', done_t=?, fee_sol=0, why=? WHERE id=?").run(this.clock(), "not sent: " + String(x.message || x).slice(0, 110), id); return { ok: false, id, state: "failed", why: String(x.message || x) }; } // nothing was sent: a refusal before sending is a clean failure
-      this.db.prepare("UPDATE orders SET state='submitted', sig=?, payload=?, sub_t=? WHERE id=?").run(p.sig, p.payload, this.clock(), id);
-      let s; try { s = await this.ex.send(p.payload); } catch (x) { this.db.prepare("UPDATE orders SET state='unknown', why=? WHERE id=?").run(String(x.message || x).slice(0, 120), id); return { ok: false, id, state: "unknown", why: "outcome unknown — will be resolved before anything else is sent for this coin" }; }
+      let p; try { p = await this.ex.prepare({ id, ...o }); } catch (x) { this.db.prepare("UPDATE orders SET state='failed', done_t=?, fee_sol=0, why=? WHERE id=? AND state='planned'").run(this.clock(), "not sent: " + String(x.message || x).slice(0, 110), id); return { ok: false, id, state: "failed", why: String(x.message || x) }; } // nothing was sent: a refusal before sending is a clean failure
+      this.db.prepare("UPDATE orders SET state='submitted', sig=?, payload=?, sub_t=? WHERE id=? AND state='planned'").run(p.sig, p.payload, this.clock(), id);
+      let s; try { s = await this.ex.send(p.payload); } catch (x) { this.db.prepare("UPDATE orders SET state='unknown', why=? WHERE id=? AND state IN ('planned','submitted')").run(String(x.message || x).slice(0, 120), id); return { ok: false, id, state: "unknown", why: "outcome unknown — will be resolved before anything else is sent for this coin" }; }
       this._settle(id, s); const f = this.db.prepare("SELECT * FROM orders WHERE id=?").get(id); return { ok: f.state === "confirmed", id, state: f.state, why: f.why }; }
     let r; try { r = await this.ex.submit({ id, ...o }); }
     catch (x) { // a throw or timeout is NOT proof of failure: the transaction may still land
-      this.db.prepare("UPDATE orders SET state='unknown', sub_t=?, why=? WHERE id=?").run(this.clock(), String(x.message || x).slice(0, 120), id);
+      this.db.prepare("UPDATE orders SET state='unknown', sub_t=?, why=? WHERE id=? AND state IN ('planned','submitted')").run(this.clock(), String(x.message || x).slice(0, 120), id);
       return { ok: false, id, state: "unknown", why: "outcome unknown — will be resolved before anything else is sent for this coin" }; }
-    this.db.prepare("UPDATE orders SET state='submitted', sig=?, sub_t=? WHERE id=?").run(r.sig, this.clock(), id);
+    this.db.prepare("UPDATE orders SET state='submitted', sig=?, sub_t=? WHERE id=? AND state='planned'").run(r.sig, this.clock(), id);
     await this.resolve(id); const f = this.db.prepare("SELECT * FROM orders WHERE id=?").get(id); return { ok: f.state === "confirmed", id, state: f.state, why: f.why }; }
   /** the real executor's answer in the controller's terms (raw units → tokens / SOL) */
   /** the executor's answer in the controller's terms. When the chain was read (s.chain): a buy's tokens are the tokens that arrived and its
    *  cost is the SOL that left the wallet (fees and the token-account deposit included); a sale's SOL is what came in (its fee already
    *  taken off, a returned deposit included) — so no fee is counted twice (ChatGPT final review 1 Dec, P0-11/12). */
   _norm(o, s) { if (s.state !== "confirmed") return s;
-    if (s.chain) return o.side === "buy" ? { ...s, tok_out: Math.max(0, Math.round(s.tok_delta)), sol_spent: Math.max(0, -s.sol_delta), fee_sol: 0, fee_paid: s.fee_sol } : { ...s, tok_sold: Math.max(0, Math.round(-s.tok_delta)), sol_out: Math.max(0, s.sol_delta), fee_sol: 0, fee_paid: s.fee_sol };
+    if (s.chain) { // the chain's receipt must show the trade it was meant to be (ChatGPT re-check): a buy brings tokens in; a sale takes tokens out
+      if (o.side === "buy" && !(s.tok_delta > 0)) return { state: "failed", final: true, sig: s.sig, fee_sol: Math.max(0, -s.sol_delta), why: "the chain receipt shows no tokens received — the SOL that left is counted as lost" };
+      if (o.side === "sell" && !(s.tok_delta < 0)) return { state: "unknown", sig: s.sig, why: "the chain receipt shows no tokens leaving" };
+      return o.side === "buy" ? { ...s, tok_out: Math.round(s.tok_delta), sol_spent: -s.sol_delta, fee_sol: 0, fee_paid: s.fee_sol } : { ...s, tok_sold: Math.round(-s.tok_delta), sol_out: s.sol_delta /* net of its fee; may be negative */, fee_sol: 0, fee_paid: s.fee_sol }; }
     if (s.out_raw == null) return s; return o.side === "buy" ? { ...s, tok_out: Number(s.out_raw) } : { ...s, tok_sold: s.in_raw != null ? Number(s.in_raw) : o.tok_in, sol_out: Number(s.out_raw) / 1e9 }; }
-  _settle(id, s) { const o = this.db.prepare("SELECT * FROM orders WHERE id=?").get(id); s = this._norm(o, s);
+  _settle(id, s) { const o = this.db.prepare("SELECT * FROM orders WHERE id=?").get(id); if (s.sig) this.db.prepare("UPDATE orders SET sig=COALESCE(sig, ?) WHERE id=?").run(s.sig, id); /* ChatGPT re-check: a signature that comes with an unknown answer is kept */ s = this._norm(o, s);
     if (s.state === "confirmed") return this._apply(o, s);
     if (s.state === "failed") return this.db.prepare("UPDATE orders SET state='failed', done_t=?, fee_sol=?, why=?, sig=COALESCE(?, sig) WHERE id=? AND state IN ('planned','submitted','unknown')").run(this.clock(), s.fee_sol || 0, s.why || "failed", s.sig ?? null, id);
-    if (o.state !== "unknown" && this.clock() - (o.sub_t ?? o.t) > this.L.order_timeout_s) this.db.prepare("UPDATE orders SET state='unknown' WHERE id=?").run(id); }
+    if (o.state !== "unknown" && this.clock() - (o.sub_t ?? o.t) > this.L.order_timeout_s) this.db.prepare("UPDATE orders SET state='unknown' WHERE id=? AND state='submitted'").run(id); }
   /** resolve one open order from the executor's status. An order with no signature can only be resolved by its id (mock) or expiry. */
   async resolve(id) { const o = this.db.prepare("SELECT * FROM orders WHERE id=?").get(id); if (!o || !["planned", "submitted", "unknown"].includes(o.state)) return o?.state;
-    let s; try { s = this._norm(o, await this.ex.status(o.sig, o.id, o.payload)); } catch { s = { state: "unknown" }; }
+    let s; try { s = await this.ex.status(o.sig, o.id, o.payload); if (s?.sig) this.db.prepare("UPDATE orders SET sig=COALESCE(sig, ?) WHERE id=?").run(s.sig, o.id); s = this._norm(o, s); } catch { s = { state: "unknown" }; }
     if (s.state === "confirmed") { this._apply(o, s); return "confirmed"; }
     if (s.state === "failed") { this.db.prepare("UPDATE orders SET state='failed', done_t=?, fee_sol=?, why=?, sig=COALESCE(?, sig) WHERE id=? AND state IN ('planned','submitted','unknown')").run(this.clock(), s.fee_sol || 0, s.why || "failed", s.sig ?? null, id); return "failed"; }
-    if (s.final) /* the executor says it can never land (its blockhash expired and the chain has nothing): that, not the clock, decides */ { this.db.prepare("UPDATE orders SET state='expired', done_t=? WHERE id=?").run(this.clock(), id); return "expired"; } // expired only when the executor says it can no longer land
-    if (o.state !== "unknown" && this.clock() - (o.sub_t ?? o.t) > this.L.order_timeout_s) this.db.prepare("UPDATE orders SET state='unknown' WHERE id=?").run(id);
+    if (s.final) /* the executor says it can never land (its blockhash expired and the chain has nothing): that, not the clock, decides */ { this.db.prepare("UPDATE orders SET state='expired', done_t=? WHERE id=? AND state IN ('planned','submitted','unknown')").run(this.clock(), id); return "expired"; } // expired only when the executor says it can no longer land
+    if (o.state !== "unknown" && this.clock() - (o.sub_t ?? o.t) > this.L.order_timeout_s) this.db.prepare("UPDATE orders SET state='unknown' WHERE id=? AND state='submitted'").run(id);
     return this.db.prepare("SELECT state FROM orders WHERE id=?").get(id).state; }
   /** apply a confirmation ONCE (ChatGPT review 30 Nov: two resolve() calls could both apply it): the order moves from open to confirmed
    *  only if it is still open, in the same transaction as the inventory change; a second call changes nothing. Raw units are whole numbers. */
   _apply(o, s) { const t = this.clock(); let done = false; this.db.transaction(() => {
       const inv = this.inventory(o.mint);
       const sold = o.side === "sell" ? Math.min(Math.floor(s.tok_sold ?? o.tok_in), inv?.tok || 0) : 0, basis = o.side === "sell" && inv && inv.tok > 0 ? inv.cost * (sold / inv.tok) : null;
-      const ch = this.db.prepare("UPDATE orders SET state='confirmed', done_t=?, sol_out=?, tok_out=?, fee_sol=?, basis=?, sig=COALESCE(?, sig), sol_spent=?, chain=? WHERE id=? AND state IN ('planned','submitted','unknown')").run(t, s.sol_out ?? null, s.tok_out != null ? Math.floor(s.tok_out) : null, s.fee_sol || 0, basis, s.sig ?? null, s.sol_spent ?? null, s.chain ? 1 : 0, o.id); // sig: the REAL transaction id (Jupiter's / the chain's), ChatGPT P0-08
+      const ch = this.db.prepare("UPDATE orders SET state='confirmed', done_t=?, sol_out=?, tok_out=?, fee_sol=?, basis=?, sig=COALESCE(?, sig), sol_spent=?, chain=?, fee_paid=?, dec=? WHERE id=? AND state IN ('planned','submitted','unknown')").run(t, s.sol_out ?? null, s.tok_out != null ? Math.floor(s.tok_out) : null, s.fee_sol || 0, basis, s.sig ?? null, s.sol_spent ?? null, s.chain ? 1 : 0, s.fee_paid ?? null, s.dec ?? null, o.id); // sig: the REAL transaction id (Jupiter's / the chain's), ChatGPT P0-08
       if (!ch.changes) return; done = true;
       if (o.side === "buy") this.db.prepare("INSERT OR REPLACE INTO inv VALUES (?,?,?,?,?,?)").run(o.mint, (inv?.tok || 0) + Math.floor(s.tok_out), (inv?.cost || 0) + (s.sol_spent ?? o.sol_in + (s.fee_sol || 0)), o.book, inv?.t ?? t, (inv?.prin || 0) + o.sol_in); // cost: what really left the wallet when the chain was read
       else { const left = (inv?.tok || 0) - sold, k = inv && inv.tok > 0 ? left / inv.tok : 0; this.db.prepare("UPDATE inv SET tok=?, cost=?, prin=? WHERE mint=?").run(left > 0 ? left : 0, (inv?.cost || 0) * k, (inv?.prin || 0) * k, o.mint); } })();
     return done; }
   /** after a start: every unresolved order is asked about; new buys only when none is left unresolved */
-  async reconcile() { for (const o of this.unresolved()) { if (this.ex.prepare && o.state === "planned" && !o.payload) { this.db.prepare("UPDATE orders SET state='failed', done_t=?, fee_sol=0, why=? WHERE id=?").run(this.clock(), "never sent (stopped before signing)", o.id); continue; } /* a two-step order with no signed transaction in the journal was never sent */ await this.resolve(o.id); } const left = this.unresolved(); this.ready = left.length === 0; return { ready: this.ready, unresolved: left.map((o) => o.id) }; }
+  async reconcile() { for (const o of this.unresolved()) { if (this.ex.prepare && o.state === "planned" && !o.payload) { this.db.prepare("UPDATE orders SET state='failed', done_t=?, fee_sol=0, why=? WHERE id=? AND state='planned'").run(this.clock(), "never sent (stopped before signing)", o.id); continue; } /* a two-step order with no signed transaction in the journal was never sent */ await this.resolve(o.id); } const left = this.unresolved(); this.ready = left.length === 0; return { ready: this.ready, unresolved: left.map((o) => o.id) }; }
   close() { this.db.close(); }
 }
 

@@ -20,12 +20,17 @@ function tx(signers, others, ix) { const keys = [...signers, ...others], msg = [
   for (const x of ix) { msg.push(keys.indexOf(x.prog), x.acc.length, ...x.acc, x.data.length, ...x.data); } msg.push(0); return Buffer.concat([Buffer.from([signers.length]), Buffer.alloc(64 * signers.length), Buffer.from(msg)]).toString("base64"); }
 const transfer = (lam) => { const b = Buffer.alloc(12); b.writeUInt32LE(2, 0); b.writeBigUInt64LE(BigInt(lam), 4); return [...b]; };
 const OTHER = loadWallet(wfile()).address, GAS = WSOL; // any other address; the gas payer stands in as a second signer
+const CB = "ComputeBudget" + "111111111111111111111111111111";
+const DEX = loadWallet(wfile()).address; // stands in for Jupiter's / a DEX's program
+/** a swap-shaped transaction: our SOL wrapped into a WSOL account (transfer + SyncNative) and a swap instruction */
+const swapTx = (signers, lam, extra = []) => { const me = signers.findIndex((k) => k !== GAS); const keys = [OTHER, SYS, SPL_TOKEN, DEX, CB], at = (k) => signers.length + keys.indexOf(k);
+  return tx(signers, keys, [{ prog: SYS, acc: [me, at(OTHER)], data: transfer(lam) }, { prog: SPL_TOKEN, acc: [at(OTHER)], data: [17] }, { prog: DEX, acc: [me, at(OTHER)], data: [1, 2, 3] }, ...extra]); };
 
 test("the wallet file loads, its address matches, and the private half is never exposed", () => {
   const w = loadWallet(wfile()); assert.equal(w.address.length >= 43, true); assert.deepEqual(Object.keys(w).sort(), ["address", "pub", "sign"]);
 });
 test("signs at the wallet's own slot; the signature verifies; a gas payer's slot is left alone", () => {
-  const w = loadWallet(wfile()), b = tx([GAS, w.address], [OTHER, SYS], [{ prog: SYS, acc: [1, 2], data: transfer(20_000_000) }]);
+  const w = loadWallet(wfile()), b = swapTx([GAS, w.address], 20_000_000);
   const s = signTx(b, w, { maxLamportsOut: 25_000_000 }), t = parseTx(Buffer.from(s.signed, "base64"));
   assert.ok(t.sigs[0].equals(Buffer.alloc(64)), "slot 0 (gas payer) untouched"); assert.ok(verify(null, t.msg, createPublicKey({ key: Buffer.concat([Buffer.from("302a300506032b6570032100", "hex"), w.pub]), format: "der", type: "spki" }), t.sigs[1]));
 });
@@ -33,7 +38,7 @@ test("refuses: not a signer, too many signers, a transfer over the order, a non-
   const w = loadWallet(wfile()), opt = { maxLamportsOut: 25_000_000 };
   assert.throws(() => signTx(tx([OTHER], [w.address, SYS], []), w, opt), /not a signer/);
   assert.throws(() => signTx(tx([w.address, OTHER, GAS], [SYS], []), w, opt), /3 signers/);
-  assert.throws(() => signTx(tx([w.address], [OTHER, SYS], [{ prog: SYS, acc: [0, 1], data: transfer(1_000_000_000) }]), w, opt), /more than this order allows/);
+  assert.throws(() => signTx(tx([w.address], [OTHER, SYS], [{ prog: SYS, acc: [0, 1], data: transfer(1_000_000_000) }]), w, opt), /more than this order allows|wrapped SOL/);
   assert.throws(() => signTx(tx([w.address], [OTHER, SYS], [{ prog: SYS, acc: [0, 1], data: [1, 0, 0, 0, ...Buffer.alloc(32)] }]), w, opt), /only transfers/);
   assert.throws(() => signTx(tx([w.address], [OTHER, SPL_TOKEN], [{ prog: SPL_TOKEN, acc: [1, 0], data: [6, 2, 1, ...Buffer.alloc(32)] }]), w, opt), /authority change/);
   assert.throws(() => signTx(tx([w.address], [OTHER, SPL_TOKEN], [{ prog: SPL_TOKEN, acc: [1, 1, 0], data: [4, 1, 0, 0, 0, 0, 0, 0, 0] }]), w, opt), /delegate approval/);
@@ -43,7 +48,7 @@ const fakeJup = (w, { exec = [{ status: "Success", signature: "S".padEnd(88, "x"
   const f = async (url, init) => { calls.push([url, init?.method]); const u = new URL(url);
     if (u.pathname.endsWith("/order")) { const buy = u.searchParams.get("inputMint") === WSOL, amt = u.searchParams.get("amount");
       const body = { inputMint: u.searchParams.get("inputMint"), outputMint: u.searchParams.get("outputMint"), inAmount: amt, outAmount: "123456", feeBps: 50, requestId: "R1", taker: u.searchParams.get("taker"),
-        transaction: tx([w.address], [OTHER, SYS], [{ prog: SYS, acc: [0, 1], data: transfer(buy ? Number(amt) : 2_039_280) }]), ...order };
+        transaction: swapTx([w.address], buy ? Number(amt) : 1_000_000), ...order };
       return { ok: true, status: 200, text: async () => JSON.stringify(body) }; }
     const r = exec.length > 1 ? exec.shift() : exec[0]; if (r instanceof Error) throw r; return { ok: true, status: 200, text: async () => JSON.stringify(r) }; };
   return { f, calls }; };
@@ -85,17 +90,19 @@ test("a whole-process restart after a send that timed out: a NEW executor resolv
 
 // ChatGPT final review (1 Dec 2026): each signer / executor point as a test
 const cu = (k, v) => { const b = Buffer.alloc(k === 2 ? 5 : 9); b[0] = k; if (k === 2) b.writeUInt32LE(v, 1); else b.writeBigUInt64LE(BigInt(v), 1); return [...b]; };
-const CB = "ComputeBudget" + "111111111111111111111111111111";
 test("signer: the SUM of System transfers is capped, the priority fee is capped, burns refused, a malformed transaction refused", () => {
   const w = loadWallet(wfile()), opt = { maxLamportsOut: 25_000_000 };
-  assert.throws(() => signTx(tx([w.address], [OTHER, SYS], [{ prog: SYS, acc: [0, 1], data: transfer(15_000_000) }, { prog: SYS, acc: [0, 1], data: transfer(15_000_000) }]), w, opt), /in all are more/);
-  assert.throws(() => signTx(tx([w.address], [OTHER, CB], [{ prog: CB, acc: [], data: cu(2, 1_400_000) }, { prog: CB, acc: [], data: cu(3, 5_000_000) }]), w, opt), /priority fee/);
-  assert.doesNotThrow(() => signTx(tx([w.address], [OTHER, CB], [{ prog: CB, acc: [], data: cu(2, 300_000) }, { prog: CB, acc: [], data: cu(3, 100_000) }]), w, opt));
+  assert.throws(() => signTx(swapTx([w.address], 15_000_000, [{ prog: SYS, acc: [0, 1], data: transfer(15_000_000) }]), w, { ...opt, maxLooseLamports: 20_000_000 }), /in all are more/);
+  assert.throws(() => signTx(tx([w.address], [OTHER, SYS], [{ prog: SYS, acc: [0, 1], data: transfer(50_000_000) }]), w, { maxLamportsOut: 55_000_000 }), /wrapped SOL|not a swap/, "ChatGPT's case: an unrelated 0.05 SOL transfer inside the allowance is refused");
+  assert.throws(() => signTx(tx([w.address], [OTHER], []), w, opt), /not a swap/);
+  { const b = Buffer.from(tx([w.address], [OTHER], []), "base64"); assert.throws(() => signTx(b.subarray(0, b.length - 1).toString("base64"), w, opt), /malformed/, "v0 without its lookup-table count byte"); }
+  assert.throws(() => signTx(swapTx([w.address], 1_000_000, [{ prog: CB, acc: [], data: cu(2, 1_400_000) }, { prog: CB, acc: [], data: cu(3, 5_000_000) }]), w, opt), /priority fee/);
+  assert.doesNotThrow(() => signTx(swapTx([w.address], 1_000_000, [{ prog: CB, acc: [], data: cu(2, 300_000) }, { prog: CB, acc: [], data: cu(3, 100_000) }]), w, opt));
   assert.throws(() => signTx(tx([w.address], [OTHER, SPL_TOKEN], [{ prog: SPL_TOKEN, acc: [1, 1, 0], data: [8, 1, 0, 0, 0, 0, 0, 0, 0] }]), w, opt), /burn/);
   assert.throws(() => signTx(Buffer.from(tx([w.address], [OTHER], [])).subarray(0, 60).toString("base64"), w, opt));
 });
 test("signer: the transaction id is ours only when the wallet signs first; with Jupiter's gas payer first it is left for Jupiter's answer", () => {
-  const w = loadWallet(wfile()); assert.ok(signTx(tx([w.address], [OTHER], []), w, { maxLamportsOut: 0 }).txid); assert.equal(signTx(tx([GAS, w.address], [OTHER], []), w, { maxLamportsOut: 0 }).txid, null);
+  const w = loadWallet(wfile()); assert.ok(signTx(swapTx([w.address], 1000), w, { maxLamportsOut: 5000 }).txid); assert.equal(signTx(swapTx([GAS, w.address], 1000), w, { maxLamportsOut: 5000 }).txid, null);
 });
 const RPC = "https://rpc.test/";
 const fakeAll = (w, { exec, chain = {}, order = {} } = {}) => { const j = fakeJup(w, { exec, order }); const calls = j.calls;
@@ -124,4 +131,21 @@ test("executor: refuses a reply missing a field, a buy with price impact over 10
   for (const [order, extra] of [[{ inputMint: undefined }, {}], [{ requestId: undefined }, {}], [{ priceImpactPct: "0.25" }, {}], [{}, { min_tok: 200000 }]]) { const { f, calls } = fakeJup(w, { order });
     const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f }), clock: () => 1.8e9 }); await lc.reconcile();
     const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep", ...extra }); assert.equal(b.state, "failed", JSON.stringify(order) + JSON.stringify(extra)); assert.equal(calls.filter(([u]) => /execute/.test(u)).length, 0); }
+});
+test("ChatGPT re-check: Jupiter 'Success' but the chain receipt can't be read → stays OPEN (never a confirmed fill on Jupiter's word alone)", async () => {
+  const w = loadWallet(wfile()), { f } = fakeAll(w, { exec: [{ status: "Success", signature: "Y".repeat(88), outputAmountResult: "500" }], chain: { getTransaction: null } });
+  const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f, rpc: RPC, chainWaitMs: 0 }), clock: () => 1.8e9 }); await lc.reconcile();
+  const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" }); assert.notEqual(lc.orders(MINT)[0].state, "confirmed"); assert.equal(lc.inventory(MINT), null); assert.ok(lc.orders(MINT)[0].sig, "its id is kept");
+});
+test("ChatGPT re-check: a chain receipt with NO tokens received → the buy is failed (its SOL counted lost), not a 0-token position", async () => {
+  const w = loadWallet(wfile()), { f } = fakeAll(w, { exec: [{ status: "Success", signature: "X".repeat(88), outputAmountResult: "500" }], chain: { getTransaction: () => txMeta(w, { solDelta: -0.05, tokDelta: 0 }) } });
+  const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f, rpc: RPC, chainWaitMs: 0 }), clock: () => 1.8e9 }); await lc.reconcile();
+  const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" }); assert.equal(b.state, "failed"); assert.equal(lc.inventory(MINT), null); assert.ok(lc.orders(MINT)[0].fee_sol >= 0.05);
+});
+test("ChatGPT re-check: blockhash dead, our signature found in the wallet's history but its receipt unreadable → NOT expired", async () => {
+  const w = loadWallet(wfile()); let mine = null;
+  const { f } = fakeAll(w, { order: { transaction: swapTx([GAS, w.address], 20_000_000) } /* Jupiter pays the fee: our id is unknown */, exec: [new Error("timeout")], chain: { getSignatureStatuses: { value: [null] }, isBlockhashValid: { value: false }, getSignaturesForAddress: () => [{ signature: "W".repeat(88), blockTime: null }], getTransaction: (p) => (p[1].encoding === "json" ? { transaction: { signatures: ["W".repeat(88), mine] } } : null) } });
+  const ex = new JupiterExecutor({ wallet: w, fetchImpl: f, rpc: RPC, chainWaitMs: 0 }); const prep = ex.prepare.bind(ex); ex.prepare = async (o) => { const r = await prep(o); mine = JSON.parse(r.payload).mine; return r; };
+  const lc = new LiveController({ executor: ex, clock: () => 1.8e9 + 200 }); await lc.reconcile(); const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" });
+  assert.notEqual(await lc.resolve(b.id), "expired"); assert.ok(["unknown", "submitted"].includes(lc.orders(MINT)[0].state));
 });
