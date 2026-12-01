@@ -3629,3 +3629,8 @@ Fine. 3975dfb (strict screen) started 00:34, RSS 680 MB at 15 min. TRENCH. LIVE 
 
 ### Check 1 Dec 01:32 UK (data 01:25)
 Fine. 3975dfb up 50 min, RSS 838 MB (+158 in 35 min). TRENCH. LIVE off. No HIT wallet buy with top 10 ≥35% since the strict screen (no bug). Entries 3455 (+11, 10 filled): LMSM 8i7J5P reached $100K+ (wallet NEW-5M −4%; NEW-10M +35%, NEW-15M +9%, NEW-20M +3%, HIT50-NOW −0%, HIT100-NOW −17%); der NEW-10M +3%; bleb NEW-5M −44%; shift NEW-5M −33%, NEW-10M −37%; ch HIT100-NOW cancelled. No new research buy. Runner tool: bought 3 of 150.
+
+### Check 1 Dec 01:43 UK (data 01:35; chat …ZhL7)
+- Fine. 3975dfb since 00:34, RSS 891 MB, no errors, mode TRENCH, LIVE off. deploy-ready fe32b90 (adds the top-right wallet badge with the result since live start) waits for "go deploy".
+- Quiet half-hour, 5 buys: LMSM NEW-20M +3%, Bubba NEW-5M +1%; research: RSI copy (3,810 sells), WLFI (reading came after the buy → UNKNOWN, correctly not counted as a fail; it showed 2,746 sells / top 10 42%). HIT100-NOW ch (top 10 11%) — the new every-mode floor refused it for HIT100 only after the buy? (1 HIT100 skip recorded).
+- New at $100K, none bought: MoonBoy $687K (volume $13K/$48K), GROKTIMUS $489K (volume $11–25K), INFINITE $427K (holders, volume, then Jupiter top holders at 20 m), RSI/shift/WLFI/HYDRA/LMSM copies (holders/volume tiny), ANCIENTINF $1.45M and ETHFI ($152M "cap", 3–113 holders) not real, BLINK/CORTEX/moon (1–3 holders), ch (market cap, 16–31 holders).
