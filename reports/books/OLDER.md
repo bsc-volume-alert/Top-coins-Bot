@@ -3944,3 +3944,8 @@ LIVE running, TRENCH. woofmas AdTtT5 NEW-5M ($19K) bought 16:27:05, not sold by 
 
 ### Check 1 Dec 17:08 UK (data 17:07)
 DAILY LOSS STOP TRIPPED 16:50:06 — new buys paused (6 signals refused since, incl. GVzhPx FAST-3M paper +71%). Cause: Gold D4hkgp FARM-21K ($14K) bought 16:48:19, buy-stop sold 16:48:55 for ~0 SOL = −100% (−0.0546; rugged in 36 s; paper 3687 also −100%). Live total −0.3220 SOL / 68 counted; day_loss 0.322 of 0.3. No positions, 0 token accounts, no mismatch, 0 errors. Wallet 1.7099 SOL at 17:06. Mode still TRENCH. 26fe3e6 up 70 min, RSS 769 MB. Entries 3697. No new $100K runners bought.
+
+### 17:22 UK 1 Dec — corrections and deploy 4ae42fa
+- Deployed 4ae42fa (running since 17:08): daily_loss_sol null (no daily limit; old pause lifts itself), no price-impact refusal (maxImpactPct null). Also carries 7647f54 SURF 50% and babf7da 1 s refresh. Live bought DPFiX2 17:15 and EjMFSj 17:18 (NEW-5M).
+- CORRECTION 1: the minimum-tokens floor vs paper was already off since 56ce83e (15:18); the 3 "paper buy allows" refusals were all before 15:18. Only the 30% slippage cap remains.
+- CORRECTION 2 (PR): not a mode re-calculation. The wallet (mode) row sold PR at 15:09, same as live. Paper "Held now" lists a coin while ANY paper stop row still holds it (heldX, owner's 28 Nov request), so PR shows there from a wider test row. Live follows the wallet row only — consistent; no fix needed.
