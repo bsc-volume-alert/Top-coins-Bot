@@ -3971,3 +3971,6 @@ Owner switched TRENCH → SLEEP at 17:50:15. 373acf2 up 30 min, RSS 839 MB. Clos
 
 ### Check 1 Dec 18:14 UK (data 18:08)
 SLEEP since 17:50. BXBL B3qzCE HIT50-NOW refused 18:01 (price impact 40.1%; paper −19%). Both bought 18:06:37, sold by the 20% trail within a minute: CATJAM 8xyVuQ NEW-5M live −40.5% (paper −28%), RUGNALD GvFe42 NEW-10M live −20% (paper −7%) — live 12–13 points worse than paper on fast drops. Live total −0.4035 SOL / 92. Wallet 1.6283 SOL at 18:07, 0 token accounts, no mismatch, no new errors. RSS 933 MB at 40 min. Entries 3720.
+
+### Check 1 Dec 18:30 UK (data 18:28)
+SLEEP. EMOTES CutfYb NEW-5M bought 18:08:38, trail sold 18:10:48: live +46.2% (+0.0238) vs paper +32% — live BETTER this time. Held: R.I.P-ALFRED 9gxrX9 HIT50-NOW bought 18:22:17, value 0.0711 at 18:28 (~+38%). Live total −0.360 SOL / 95. Wallet 1.6006 SOL at 18:27, 1 token account, no mismatch, no new errors. RSS 981 MB at 60 min. Entries 3725.
