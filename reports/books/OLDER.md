@@ -3746,3 +3746,6 @@ OVERNIGHT HIT50-ALL (21:57 → 07:17, ~40 refused coins, paper): 10 rugged −95
 
 ### Check 1 Dec 07:55 UK (data 07:46)
 LIVE TRADING STARTED: log "[live] STARTED on the page" 07:41:35 (after a start/stop at 07:40). MODE SLEEP since 07:21 — so real HIT50-NOW buys are now possible (0.05 SOL, 1 position, 0.1 SOL daily loss stop). No real order yet; wallet 0.349 SOL, no mismatch, no errors. Bot restarted 07:35 on 3a5ea0f (RSS 631 MB at 5 min); the other session pushed 56ed5f1 at 07:50 (hand-sale fix) — another restart follows; check that Start survives it. Paper: xoxa HIT100-NOW cancelled; research SODF D45pNG (top 10 85%) open peak 1.73×; INFQUEUE (7,528 sells) −72%; SpaceX 6JDih4 (8,152 sells) open peak 1.75×.
+
+### Check 1 Dec 08:17 UK (data 08:12)
+LIVE: STARTED (since 07:41:35, kept over the 07:51 restart). Limits now (other session): 0.05 SOL a buy, up to 20 positions, max 1 SOL open, daily loss 0.3 SOL, HIT50-NOW in SLEEP only, reserve 0.03 SOL. Wallet 0.349 SOL ≈ 6 buys before the reserve. No live signal since the restart, no orders, no errors. 56ed5f1 up 15 min, RSS 684 MB. SLEEP since 07:21. Paper: no new entries 07:46–08:12.
