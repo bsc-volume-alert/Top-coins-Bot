@@ -3998,3 +3998,6 @@ SLEEP, quiet. huh FLVZeG HIT50-NOW bought 19:26:00, trail sold 19:26:25: −19.3
 ### Check 19:46 UK 1 Dec (data 19:39)
 - 373acf2 since 17:27, RSS 981 MB, mode SLEEP. LIVE on, not paused, no mismatch. Wallet 1.7538 SOL + 3 held (8f7kmP ~0.055, DbnbX8 ~0.057, 8TPHVR just bought). 122 trades, −0.1651 SOL since live start (−0.1131 at 19:14; held coins not counted until sold).
 - Orders 133–144: 4uELyS +34% (0.0668), Pontra/4Wy5fa +22% (0.0629, ATH6 1.74×); 7UzoJq −11%, G2Sv5G −11%, FLVZeG −17% (all trail within ~25 s of buying). 5TVdv9 buy lost: "Failed to get quotes" even after the one retry. No slippage failures, no refusals to sign.
+
+### Check 1 Dec 19:55 UK (data 19:49)
+SLEEP. fomo DbnbX8 HIT50-NOW bought 19:29:40, sold 19:44:17 for 0.0023: −95.6% (−0.0492; paper −93%) — a one-step rug the trail could not catch. Pontra 4Wy5fa NEW-5M +22.2%; Ice 8TPHVR NEW-5M −19.6% (paper −24%); charity 8qe7mX HIT50-NOW −3.3% (paper −1%). EMONALD 5TVdv9 buy failed (Jupiter no quotes; paper −11%). AST second half 0.0582 at 19:47. Live total −0.178 SOL / 126. Wallet 1.7460 SOL at 19:47, 1 token account, no mismatch. RSS 981 MB at 140 min. Entries 3751.
