@@ -90,10 +90,10 @@ import { generateKeyPairSync } from "node:crypto";
 test("STARTUP: bootLive (the code main.mjs runs) loads the wallet and comes up in STANDBY; LIVE=0 keeps it off", async () => {
   const dir = mkdtempSync(join(tmpdir(), "boot-")), { publicKey, privateKey } = generateKeyPairSync("ed25519");
   writeFileSync(dir + "/bot-wallet.json", JSON.stringify([...privateKey.export({ format: "der", type: "pkcs8" }).subarray(-32), ...publicKey.export({ format: "der", type: "spki" }).subarray(-32)]));
-  const logs = [], engine = { entries: new Map(), mode: "sleep" }; const L = await bootLive({ engine, log: (x) => logs.push(x), env: { LIVE_DIR: dir }, spec: { on: true, limits: { stake_sol: 0.05, max_positions: 1 } } });
+  const logs = [], engine = { entries: new Map(), mode: "sleep" }; const L = await bootLive({ engine, log: (x) => logs.push(x), env: { LIVE_DIR: dir }, spec: { on: true, rpc: "http://127.0.0.1:9/", limits: { stake_sol: 0.05, max_positions: 1 } } });
   assert.ok(L, logs.join(" | ")); L.stop(); assert.match(logs.join(" "), /LIVE TRADING READY/); assert.equal(L.lc.standby, true); assert.equal(L.lc.L.max_positions, 1);
-  assert.equal(await bootLive({ engine, env: { LIVE: "0", LIVE_DIR: dir }, spec: { on: true } }), null);
-  const bad = []; assert.equal(await bootLive({ engine, log: (x) => bad.push(x), env: { LIVE_DIR: dir + "/none" }, spec: { on: true } }), null); assert.match(bad.join(" "), /NOT started/);
+  assert.equal(await bootLive({ engine, env: { LIVE: "0", LIVE_DIR: dir }, spec: { on: true } }), null); assert.equal(await bootLive({ engine, env: { LIVE_DIR: dir }, spec: { on: true } }), null, "no chain reader: not started");
+  const bad = []; assert.equal(await bootLive({ engine, log: (x) => bad.push(x), env: { LIVE_DIR: dir + "/none" }, spec: { on: true, rpc: "http://127.0.0.1:9/" } }), null); assert.match(bad.join(" "), /NOT started/);
 });
 test("a stale 'can never land' answer cannot overwrite a confirmed order", async () => {
   const { lc, ex } = mkc(); ex.next("unknown"); const r = await lc.buy(B0); ex.settle(r.id, "ok"); await lc.resolve(r.id);
@@ -105,7 +105,7 @@ test("hand sales never vanish: LIVE-page sale while another order is open, a sal
   const h0 = await L.onHand(1, 0.5); assert.equal(h0.queued, true, "kept while the buy is unresolved");
   ex.settle(L.lc.orders(M)[0].id, "ok"); await L.tick(); const tok = L.lc.inventory(M).tok; assert.ok(tok > 0);
   ex.next("unknown"); const a = await L.sell(M, 0.5), b = await L.sell(M, 1); assert.equal(a.state, "sent", "the first goes out"); assert.equal(b.queued, true, "the second waits while the first is open");
-  assert.equal(L.view().hand_queue.length, 1, "kept"); for (const o of L.lc.unresolved()) ex.settle(o.id, "ok"); for (let k = 0; k < 4; k++) await L.tick();
+  assert.equal(L.view().hand_queue.length, 2, "kept: one in flight with its order, one waiting"); for (const o of L.lc.unresolved()) ex.settle(o.id, "ok"); for (let k = 0; k < 4; k++) await L.tick();
   assert.equal(L.view().hand_queue.length, 0); assert.equal(L.lc.inventory(M).tok, 0, "every request carried out");
 });
 test("a sale that fails LATER (found while resolving) also waits before the next try", async () => {

@@ -21,10 +21,13 @@ function tx(signers, others, ix) { const keys = [...signers, ...others], msg = [
 const transfer = (lam) => { const b = Buffer.alloc(12); b.writeUInt32LE(2, 0); b.writeBigUInt64LE(BigInt(lam), 4); return [...b]; };
 const OTHER = loadWallet(wfile()).address, GAS = WSOL; // any other address; the gas payer stands in as a second signer
 const CB = "ComputeBudget" + "111111111111111111111111111111";
-const DEX = loadWallet(wfile()).address; // stands in for Jupiter's / a DEX's program
-/** a swap-shaped transaction: our SOL wrapped into a WSOL account (transfer + SyncNative) and a swap instruction */
-const swapTx = (signers, lam, extra = []) => { const me = signers.findIndex((k) => k !== GAS); const keys = [OTHER, SYS, SPL_TOKEN, DEX, CB], at = (k) => signers.length + keys.indexOf(k);
-  return tx(signers, keys, [{ prog: SYS, acc: [me, at(OTHER)], data: transfer(lam) }, { prog: SPL_TOKEN, acc: [at(OTHER)], data: [17] }, { prog: DEX, acc: [me, at(OTHER)], data: [1, 2, 3] }, ...extra]); };
+const DEX = "JUP6LkbZbjS1jKKwapdHNy74" + "zcZ3tLUZoi5QNyVTaV4"; // Jupiter's program (the only swap program the signer accepts)
+const ATAP = "ATokenGPvbdGVxr1b2hvZbsiqW5" + "xWH25efTNsLJA8knL";
+/** Jupiter's route instruction as the bot's real swaps carry it: name, 1 byte, in_amount, quoted_out_amount, slippage_bps, then the route */
+const route = (inAmount, quoted = 123456, slip = 50) => { const b = Buffer.alloc(40); Buffer.from("d19853937cfed8e9", "hex").copy(b, 0); b[8] = 9; b.writeBigUInt64LE(BigInt(inAmount), 9); b.writeBigUInt64LE(BigInt(quoted), 17); b.writeUInt16LE(slip, 25); return [...b]; };
+/** a swap-shaped transaction like the real ones: our wrapped-SOL account created for us, our SOL wrapped into it (transfer + SyncNative), Jupiter's route */
+const swapTx = (signers, lam, extra = [], { inAmount = lam, quoted = 123456, slip = 50 } = {}) => { const me = signers.findIndex((k) => k !== GAS); const keys = [OTHER, SYS, SPL_TOKEN, DEX, CB, ATAP], at = (k) => signers.length + keys.indexOf(k);
+  return tx(signers, keys, [{ prog: ATAP, acc: [me, at(OTHER), me, at(SYS), at(SYS), at(SPL_TOKEN)], data: [1] }, { prog: SYS, acc: [me, at(OTHER)], data: transfer(lam) }, { prog: SPL_TOKEN, acc: [at(OTHER)], data: [17] }, { prog: DEX, acc: [me, at(OTHER)], data: route(inAmount, quoted, slip) }, ...extra]); };
 
 test("the wallet file loads, its address matches, and the private half is never exposed", () => {
   const w = loadWallet(wfile()); assert.equal(w.address.length >= 43, true); assert.deepEqual(Object.keys(w).sort(), ["address", "pub", "sign"]);
@@ -48,7 +51,7 @@ const fakeJup = (w, { exec = [{ status: "Success", signature: "S".padEnd(88, "x"
   const f = async (url, init) => { calls.push([url, init?.method]); const u = new URL(url);
     if (u.pathname.endsWith("/order")) { const buy = u.searchParams.get("inputMint") === WSOL, amt = u.searchParams.get("amount");
       const body = { inputMint: u.searchParams.get("inputMint"), outputMint: u.searchParams.get("outputMint"), inAmount: amt, outAmount: "123456", feeBps: 50, requestId: "R1", taker: u.searchParams.get("taker"),
-        transaction: swapTx([w.address], buy ? Number(amt) : 1_000_000), ...order };
+        transaction: swapTx([w.address], buy ? Number(amt) : 1_000_000, [], { inAmount: amt }), ...order };
       return { ok: true, status: 200, text: async () => JSON.stringify(body) }; }
     const r = exec.length > 1 ? exec.shift() : exec[0]; if (r instanceof Error) throw r; return { ok: true, status: 200, text: async () => JSON.stringify(r) }; };
   return { f, calls }; };

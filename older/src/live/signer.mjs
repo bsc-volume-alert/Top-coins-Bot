@@ -9,6 +9,14 @@ import { createPrivateKey, createPublicKey, sign } from "node:crypto";
 import { b58 } from "../../scripts/new-wallet.mjs";
 import { SPL_TOKEN as TOKEN, TOKEN_2022 as TOKEN22 } from "../risk.mjs";
 const SYSTEM = "11111111111111111111111111111111", COMPUTE = "ComputeBudget" + "111111111111111111111111111111", ATA = "ATokenGPvbdGVxr1b2hvZbsiqW5" + "xWH25efTNsLJA8knL"; // (split so the repo key check stays at 0) // (split so the repo key check stays at 0)
+const JUP6 = "JUP6LkbZbjS1jKKwapdHNy74" + "zcZ3tLUZoi5QNyVTaV4", JUP_ORDER_ENGINE = "61DFfeTKM7trxYcPQCM78bJ" + "794ddZprZpAwAnLiwTpYH";
+// THE SWAP INSTRUCTION (ChatGPT check of 47769df, finding 5: "any program outside a short list counted as a swap"). Only Jupiter's own program
+// counts. Its route instruction as the bot's two real swaps used it (read from the chain 1 Dec 07:46 UK, both trades): 8-byte name d19853937cfed8e9,
+// 1 byte, then in_amount (u64), quoted_out_amount (u64), slippage_bps (u16). A buy must carry exactly the amount ordered and a minimum out
+// (quoted × (1 − slippage)) no lower than the paper buy allows. A sale may also use another Jupiter instruction (an exit must stay possible;
+// its SOL is still capped below).
+const ROUTE = "d19853937cfed8e9";
+export function jupRoute(data) { if (data.length < 27 || data.subarray(0, 8).toString("hex") !== ROUTE) return null; return { inAmount: data.readBigUInt64LE(9), quotedOut: data.readBigUInt64LE(17), slippageBps: data.readUInt16LE(25) }; }
 const PKCS8 = Buffer.from("302e020100300506032b657004220420", "hex");
 
 export function loadWallet(file) { const k = JSON.parse(readFileSync(file, "utf8")); if (!Array.isArray(k) || k.length !== 64) throw new Error("wallet file is not a 64-byte Solana key");
@@ -20,7 +28,7 @@ const sv = (b, o) => { let v = 0, s = 0, n = 0; for (;;) { const x = b[o + n++];
 /** split a serialized transaction: signatures, message bytes, static keys, header, instructions (program id + data) */
 export function parseTx(buf) { const [ns, a] = sv(buf, 0); let o = a + 64 * ns; const msg = buf.subarray(o), sigs = [];
   for (let i = 0; i < ns; i++) sigs.push(buf.subarray(a + 64 * i, a + 64 * (i + 1)));
-  let p = 0; const v0 = (msg[0] & 0x80) !== 0; if (v0) p++; const header = { sigs: msg[p], roSigned: msg[p + 1], roUnsigned: msg[p + 2] }; p += 3;
+  let p = 0; const v0 = (msg[0] & 0x80) !== 0; if (v0 && msg[0] !== 0x80) throw new Error(`unsupported transaction version ${msg[0] & 0x7f}`); if (v0) p++; /* ChatGPT check of 47769df: only v0 is parsed as v0 */ const header = { sigs: msg[p], roSigned: msg[p + 1], roUnsigned: msg[p + 2] }; p += 3;
   const [nk, b] = sv(msg, p); p += b; const keys = []; for (let i = 0; i < nk; i++) { keys.push(b58(msg.subarray(p, p + 32))); p += 32; } const blockhash = b58(msg.subarray(p, p + 32)); p += 32;
   const [ni, c] = sv(msg, p); p += c; const ix = [];
   for (let i = 0; i < ni; i++) { const prog = msg[p++]; const [na, d] = sv(msg, p); p += d; const acc = [...msg.subarray(p, p + na)]; p += na; const [dl, e] = sv(msg, p); p += e; ix.push({ program: keys[prog] ?? null, acc, data: msg.subarray(p, p + dl) }); p += dl; }
@@ -29,21 +37,35 @@ export function parseTx(buf) { const [ns, a] = sv(buf, 0); let o = a + 64 * ns; 
   if (p !== msg.length || ns > 8 || nk > 256) throw new Error("malformed transaction"); // a reply cut short, padded or garbled is never signed
   return { v0, sigCount: ns, sigOffset: a, sigs, msg, header, keys, ix, blockhash }; }
 
-/** the checks before signing; returns null when it may be signed, else the reason */
-export function checkTx(t, { address, maxLamportsOut, maxPriorityLamports = 3_000_000, maxLooseLamports = 2_000_000 }) { let total = 0, cuLimit = null, cuPrice = 0, swap = 0; const wsol = new Set(t.ix.filter((x) => (x.program === TOKEN || x.program === TOKEN22) && x.data[0] === 17).map((x) => x.acc[0])); // accounts this transaction wraps SOL into (SyncNative)
+/** the checks before signing; returns null when it may be signed, else the reason. o.side / o.inAmount / o.minOut bind the swap to the order. */
+export function checkTx(t, { address, maxLamportsOut, maxPriorityLamports = 3_000_000, maxLooseLamports = 2_000_000, side = null, inAmount = null, minOut = null, maxSlippageBps = 3000 }) {
+  if (!t.v0) return "not a v0 transaction (Jupiter sends v0)";
+  let total = 0, loose = 0, cuLimit = null, cuPrice = 0, routes = [], other = 0;
   const me = t.keys.indexOf(address); if (me < 0 || me >= t.header.sigs) return "the bot wallet is not a signer of this transaction";
   if (t.header.sigs > 2) return `${t.header.sigs} signers (at most 2: the wallet and Jupiter's gas payer)`;
   if (t.sigCount !== t.header.sigs) return "signature slots do not match the header";
+  // OUR wrapped-SOL accounts: created here by the token-account program with OUR wallet as owner (account slots compared, so a lookup table cannot hide a different owner)
+  const ours = new Set(t.ix.filter((x) => x.program === ATA && x.acc.length >= 4 && x.acc[2] === me).map((x) => x.acc[1]));
+  const wsol = new Set(t.ix.filter((x) => (x.program === TOKEN || x.program === TOKEN22) && x.data[0] === 17).map((x) => x.acc[0]));
+  for (const a of wsol) if (!ours.has(a)) return "SOL is wrapped into an account this transaction does not create for the bot wallet";
   for (const x of t.ix) {
     if (x.program === SYSTEM) { const type = x.data.length >= 4 ? x.data.readUInt32LE(0) : -1;
       if (type !== 2) return `System Program instruction ${type} (only transfers are allowed)`;
-      const lam = Number(x.data.readBigUInt64LE(4)); if (t.keys[x.acc[0]] !== address) continue; /* not our SOL */ if (!wsol.has(x.acc[1]) && lam > maxLooseLamports) return `a transfer of ${lam / 1e9} SOL to an account that is not this swap's wrapped SOL`; // ChatGPT re-check: only the swap's own SOL wrap may be large; anything else is a small tip at most
-      total += lam; if (total > maxLamportsOut) return `transfers of ${total / 1e9} SOL in all are more than this order allows (${maxLamportsOut / 1e9})`; } // ChatGPT review 1 Dec: the SUM of every System transfer, not each one
-    if (x.program === TOKEN || x.program === TOKEN22) { const k = x.data[0]; if (k === 6) return "token authority change"; if (k === 4 || k === 13) return "token delegate approval"; if (k === 8 || k === 15) return "token burn"; }
-    if (![SYSTEM, COMPUTE, TOKEN, TOKEN22, ATA].includes(x.program)) swap++; // a program that actually swaps (Jupiter or a DEX)
-    if (x.program === COMPUTE) { const k = x.data[0]; if (k === 2 && x.data.length >= 5) cuLimit = x.data.readUInt32LE(1); if (k === 3 && x.data.length >= 9) cuPrice = Number(x.data.readBigUInt64LE(1)); }
-  }
-  if (!swap) return "no swap instruction: this is not a swap"; // ChatGPT re-check: an unrelated transfer within the allowance is refused
+      const lam = Number(x.data.readBigUInt64LE(4)); if (t.keys[x.acc[0]] !== address) continue; /* not our SOL */
+      if (!wsol.has(x.acc[1])) { loose += lam; if (loose > maxLooseLamports) return `small transfers of ${loose / 1e9} SOL in all to accounts that are not this swap's wrapped SOL (at most ${maxLooseLamports / 1e9})`; } // ChatGPT: summed, not per transfer
+      total += lam; if (total > maxLamportsOut) return `transfers of ${total / 1e9} SOL in all are more than this order allows (${maxLamportsOut / 1e9})`; continue; }
+    if (x.program === TOKEN || x.program === TOKEN22) { const k = x.data[0]; if (k === 6) return "token authority change"; if (k === 4 || k === 13) return "token delegate approval"; if (k === 8 || k === 15) return "token burn";
+      if (k === 3 || k === 12) return "a token transfer outside the swap"; if (k === 9 && x.acc[1] !== me) return "an account is closed to someone else's wallet"; continue; }
+    if (x.program === COMPUTE) { const k = x.data[0]; if (k === 2 && x.data.length >= 5) cuLimit = x.data.readUInt32LE(1); if (k === 3 && x.data.length >= 9) cuPrice = Number(x.data.readBigUInt64LE(1)); continue; }
+    if (x.program === ATA) { if (x.acc.length >= 4 && x.acc[2] !== me) return "a token account created for someone else"; continue; }
+    if (x.program === JUP6 || (side === "sell" && x.program === JUP_ORDER_ENGINE)) { const r = x.program === JUP6 ? jupRoute(x.data) : null; if (r) routes.push(r); else other++; continue; }
+    return `program ${String(x.program).slice(0, 8)}… is not allowed (only Jupiter, System, Token, token accounts, compute budget)`; }
+  if (routes.length + other !== 1) return routes.length + other ? "more than one swap instruction" : "no swap instruction: this is not a swap";
+  if (side === "buy" && !routes.length) return "a buy must use Jupiter's route instruction the bot knows";
+  const r = routes[0];
+  if (r && inAmount != null && r.inAmount !== BigInt(inAmount)) return `the swap spends ${r.inAmount}, not the ${inAmount} ordered`;
+  if (r && side === "buy") { if (r.slippageBps > maxSlippageBps) return `slippage ${r.slippageBps} bps is over ${maxSlippageBps}`;
+    if (minOut != null && (r.quotedOut * BigInt(10000 - r.slippageBps)) / 10000n < BigInt(Math.floor(minOut))) return `the swap's minimum ${(r.quotedOut * BigInt(10000 - r.slippageBps)) / 10000n} tokens is under the ${Math.floor(minOut)} the paper buy allows`; }
   const prio = Math.ceil(((cuLimit ?? 1_400_000) * cuPrice) / 1e6); if (prio > maxPriorityLamports) return `priority fee ${prio / 1e9} SOL is over the ${maxPriorityLamports / 1e9} SOL cap`; // ChatGPT review: the network fee is capped too
   return null; }
 

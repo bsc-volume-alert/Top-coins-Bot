@@ -32,7 +32,7 @@ export class JupiterExecutor {
       : buy && o.min_tok && Number(q.outAmount) < o.min_tok ? `price has moved: ${q.outAmount} tokens for ${amt} lamports, the paper buy implies at least ${Math.floor(o.min_tok)}` : null;
     if (bad) throw new Error("order refused: " + bad);
     const maxOut = buy ? Number(amt) + 5_000_000 /* the SOL being swapped (wrapped) + rent/tips up to 0.005 SOL, all transfers together */ : 5_000_000;
-    const s = signTx(q.transaction, this.w, { maxLamportsOut: maxOut });
+    const s = signTx(q.transaction, this.w, { maxLamportsOut: maxOut, side: o.side, inAmount: amt, minOut: buy && o.min_tok ? o.min_tok : null }); // the signed swap must be THIS order (ChatGPT check of 47769df, finding 5)
     return { sig: s.txid, payload: JSON.stringify({ t: Date.now() / 1000, signedTransaction: s.signed, requestId: q.requestId, blockhash: s.blockhash, mine: s.mine, mint: o.mint, side: o.side, quote: { out: String(q.outAmount), feeBps: q.feeBps ?? null, router: q.router ?? null, impact: imp } }) }; }
   async send(payload) { const p = JSON.parse(payload); const r = await this._json("/swap/v2/execute", { method: "POST", body: JSON.stringify({ signedTransaction: p.signedTransaction, requestId: p.requestId }) }); return this._chain(this._read(r), p); }
   _read(r) { const st = String(r?.status || "").toLowerCase(), sig = typeof r?.signature === "string" && r.signature.length >= 64 ? r.signature : null;
@@ -44,26 +44,42 @@ export class JupiterExecutor {
   async tx(sig, mint) { const t = await this._rpc("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "confirmed" }]); if (!t?.meta) return null;
     const keys = (t.transaction?.message?.accountKeys || []).map((k) => (typeof k === "string" ? k : k.pubkey)), i = keys.indexOf(this.w.address); if (i < 0) return null;
     const mine = (arr) => (arr || []).filter((b) => b.owner === this.w.address && b.mint === mint), bal = (arr) => mine(arr).reduce((s, b) => s + Number(b.uiTokenAmount?.amount || 0), 0), dec = [...mine(t.meta.postTokenBalances), ...mine(t.meta.preTokenBalances)].map((b) => b.uiTokenAmount?.decimals).find((d) => d != null) ?? null;
-    return { err: t.meta.err ?? null, fee_sol: i === 0 ? t.meta.fee / 1e9 : 0, sol_delta: (t.meta.postBalances[i] - t.meta.preBalances[i]) / 1e9, tok_delta: bal(t.meta.postTokenBalances) - bal(t.meta.preTokenBalances), dec }; }
+    return { slot: t.slot ?? null, err: t.meta.err ?? null, fee_sol: i === 0 ? t.meta.fee / 1e9 : 0, sol_delta: (t.meta.postBalances[i] - t.meta.preBalances[i]) / 1e9, tok_delta: bal(t.meta.postTokenBalances) - bal(t.meta.preTokenBalances), dec }; }
   /** add what the chain says to Jupiter's answer (a few tries: a transaction can take a moment to be readable) */
   async _chain(s, p) { if (!this.rpc || !s.sig || (s.state !== "confirmed" && s.state !== "failed")) return s;
-    for (let k = 0; k < 4; k++) { try { const c = await this.tx(s.sig, p.mint); if (c) { if (c.err && s.state === "confirmed") return { state: "failed", sig: s.sig, fee_sol: c.fee_sol, why: "the chain shows it failed: " + JSON.stringify(c.err).slice(0, 80), final: true };
+    for (let k = 0; k < 4; k++) { try { const c = await this.tx(s.sig, p.mint); if (c) { if (c.err && s.state === "confirmed") return { state: "failed", sig: s.sig, slot: c.slot, fee_sol: c.fee_sol, why: "the chain shows it failed: " + JSON.stringify(c.err).slice(0, 80), final: true };
           if (!c.err && s.state === "failed") s = { ...s, state: "confirmed" }; // the chain is the judge
-          return s.state === "failed" ? { ...s, fee_sol: c.fee_sol } : { ...s, chain: true, fee_sol: c.fee_sol, sol_delta: c.sol_delta, tok_delta: c.tok_delta, dec: c.dec }; } } catch {} if (this.wait) await nap(this.wait); }
+          return s.state === "failed" ? { ...s, slot: c.slot, fee_sol: c.fee_sol } : { ...s, chain: true, slot: c.slot, fee_sol: c.fee_sol, sol_delta: c.sol_delta, tok_delta: c.tok_delta, dec: c.dec }; } } catch {} if (this.wait) await nap(this.wait); }
     return s.state === "confirmed" ? { state: "unknown", sig: s.sig, why: "Jupiter says done; the chain receipt could not be read yet" } : s; } // ChatGPT re-check: never a confirmed fill without the chain's receipt — it stays open and is asked again
-  async status(sig, id, payload) { if (!payload) return { state: "unknown", final: false }; const p = JSON.parse(payload);
-    if (sig && this.rpc) { try { const st = (await this._rpc("getSignatureStatuses", [[sig], { searchTransactionHistory: true }]))?.value?.[0];
-        if (st && (st.confirmationStatus === "confirmed" || st.confirmationStatus === "finalized")) { const c = await this.tx(sig, p.mint).catch(() => null);
-          if (st.err || c?.err) return { state: "failed", sig, fee_sol: c?.fee_sol || 0, why: "failed on chain", final: true };
-          if (c) return { state: "confirmed", sig, chain: true, fee_sol: c.fee_sol, sol_delta: c.sol_delta, tok_delta: c.tok_delta, dec: c.dec }; return { state: "unknown", sig, final: false, why: "landed; receipt not readable yet" }; } } catch {} }
-    try { const s = await this.send(payload); if (s.state !== "unknown") return s; } catch {}
-    if (this.rpc && p.blockhash) { try { const v = await this._rpc("isBlockhashValid", [p.blockhash, { commitment: "processed" }]); if (v?.value === false) {
-          // before calling it expired: did it land under an id we never learnt (Jupiter's gas payer signs first)? look for OUR signature in the wallet's recent transactions
-          if (!sig && p.mine) { const list = (await this._rpc("getSignaturesForAddress", [this.w.address, { limit: 1000 }])) || []; // the wallet's history back to before the order (a small bot wallet: 1,000 is all of it for weeks)
-            for (const x of list) { if (p.t && x.blockTime != null && x.blockTime < p.t - 120) break; /* newest first: older than the order itself cannot be it */ const t = await this._rpc("getTransaction", [x.signature, { encoding: "json", maxSupportedTransactionVersion: 0, commitment: "confirmed" }]).catch(() => null);
-              if (t == null) return { state: "unknown", final: false, why: "a wallet transaction could not be read: cannot rule out that it landed" }; // ChatGPT re-check: unreadable ≠ absent
-              if (t.transaction?.signatures?.includes(p.mine)) { const c = await this.tx(x.signature, p.mint).catch(() => null); if (!c) return { state: "unknown", sig: x.signature, final: false, why: "it landed; receipt not readable yet" };
-                if (c.err) return { state: "failed", sig: x.signature, fee_sol: c.fee_sol, final: true, why: "failed on chain" }; return { state: "confirmed", sig: x.signature, chain: true, fee_sol: c.fee_sol, sol_delta: c.sol_delta, tok_delta: c.tok_delta, dec: c.dec }; } } }
-          return { state: "unknown", final: true, why: "its blockhash has expired: it can no longer land" }; } } catch {} }
-    return { state: "unknown", final: false }; }
+  /** one transaction by its id on the chain. "absent" ONLY when the read succeeded and the chain has nothing; a failed read THROWS */
+  async _byId(sig, p) { const st = (await this._rpc("getSignatureStatuses", [[sig], { searchTransactionHistory: true }]))?.value?.[0];
+    if (st == null) return { state: "absent" };
+    if (st.confirmationStatus !== "confirmed" && st.confirmationStatus !== "finalized") return { state: "unknown", sig, final: false, why: "seen on chain, not confirmed yet" };
+    const c = await this.tx(sig, p.mint).catch(() => null); if (st.err || c?.err) return { state: "failed", sig, slot: c?.slot ?? st.slot ?? null, fee_sol: c?.fee_sol || 0, why: "failed on chain", final: true };
+    if (c) return { state: "confirmed", sig, chain: true, slot: c.slot, fee_sol: c.fee_sol, sol_delta: c.sol_delta, tok_delta: c.tok_delta, dec: c.dec };
+    return { state: "unknown", sig, final: false, why: "landed; receipt not readable yet" }; }
+  /** an order whose outcome is unknown (ChatGPT check of 47769df, finding 4). In order: (1) the chain, by every id we know; (2) Jupiter again with
+   *  the SAME signed transaction (it cannot land twice) — any id it gives is kept; (3) only when the chain SAYS the blockhash is dead can it be
+   *  final, and then only on proof read AFTER that: our id absent on the chain, or (id unknown) the wallet's whole history back past the order
+   *  searched without finding our signature. Any read that fails, or a search that stops short, leaves it unknown — with every id learnt. */
+  async status(sig, id, payload) { if (!payload) return { state: "unknown", final: false }; const p = JSON.parse(payload); let known = sig || null;
+    const unknown = (why) => ({ state: "unknown", sig: known, final: false, ...(why ? { why } : {}) });
+    if (known && this.rpc) { try { const r = await this._byId(known, p); if (r.state !== "absent") return r; } catch {} }
+    try { const s = await this.send(payload); if (s?.sig) known ??= s.sig; if (s && s.state !== "unknown") return s; } catch {}
+    if (!this.rpc || !p.blockhash) return unknown();
+    let valid; try { valid = (await this._rpc("isBlockhashValid", [p.blockhash, { commitment: "processed" }]))?.value; } catch { return unknown("blockhash check failed"); }
+    if (valid !== false) return unknown();
+    // the blockhash is dead: whatever was going to land has landed. Every read from here on is AFTER that moment.
+    if (known) { let r; try { r = await this._byId(known, p); } catch { return unknown("chain read failed after expiry: cannot rule out that it landed"); }
+      return r.state === "absent" ? { state: "unknown", sig: known, final: true, why: "its blockhash has expired and the chain has no such transaction" } : r; }
+    if (!p.mine) return unknown("no signature to look for");
+    let before = null; for (let page = 0; page < 5; page++) { let list; try { list = (await this._rpc("getSignaturesForAddress", [this.w.address, { limit: 1000, ...(before ? { before } : {}) }])) || []; } catch { return unknown("wallet history could not be read"); }
+      for (const x of list) { if (p.t && x.blockTime != null && x.blockTime < p.t - 120) return { state: "unknown", final: true, why: "its blockhash has expired and the wallet's history since before the order does not have it" }; // newest first: past the order's time, the search is complete
+        let t; try { t = await this._rpc("getTransaction", [x.signature, { encoding: "json", maxSupportedTransactionVersion: 0, commitment: "confirmed" }]); } catch { t = null; }
+        if (t == null) return unknown("a wallet transaction could not be read: cannot rule out that it landed");
+        if (t.transaction?.signatures?.includes(p.mine)) { known = x.signature; let r; try { r = await this._byId(x.signature, p); } catch { return unknown("it landed; receipt not readable yet"); } return r.state === "absent" ? unknown("it landed; receipt not readable yet") : r; } }
+      if (list.length < 1000) return { state: "unknown", final: true, why: "its blockhash has expired and the wallet's whole history does not have it" }; // the end of the history: complete
+      before = list.at(-1).signature; }
+    return unknown("wallet history too long to search completely"); }
+
 }
