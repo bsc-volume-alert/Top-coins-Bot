@@ -4048,3 +4048,6 @@ SLEEP. USEFUL 9vkSgd NEW-5M −11.8% (paper not closed separately); SANTAHAT A6x
 - 373acf2 since 17:27, RSS 1,008 MB, mode SLEEP. LIVE on, not paused, no mismatch. Wallet 1.7483 SOL + 1 held (8f7kmP ~0.102, ~2× its buy). 170 trades, −0.1815 SOL since live start.
 - Orders 185–196: 4L28B7 +14%; GfEFia +2%; A6xPvC ≈ flat; 9vkSgd −9%; 4V8c3Q −19%; 6EnWZb −17%. 9HSQbR buy lost ("Failed to get quotes" after retry). No slippage failures, no refusals to sign.
 - Running counts: price-impact refusals 2; buy quote failures lost 3; sale quote failures (sold next tick) 2; on-chain slippage failures 2.
+
+### Check 1 Dec 22:27 UK (data 22:21)
+SLEEP. 2027 4V8c3Q NEW-10M −21.4% (paper −16%); SI GfEFia HIT50-NOW −0.9% (paper −1%); GOAT 4L28B7 NEW-5M +10.2% (paper +12%). TOAST 9HSQbR buy failed (Jupiter no quotes). AST 8f7kmP second half was worth 0.102 at 22:17 (~4× its 0.0258 cost) and the trail sold it at 22:19:32 (after the snapshot). Live total −0.181 SOL / 170. Wallet 1.7483 SOL at 22:17, 1 token account, no mismatch, no new errors. RSS 1008 MB at 290 min. Entries 3815.
