@@ -3949,3 +3949,6 @@ DAILY LOSS STOP TRIPPED 16:50:06 — new buys paused (6 signals refused since, i
 - Deployed 4ae42fa (running since 17:08): daily_loss_sol null (no daily limit; old pause lifts itself), no price-impact refusal (maxImpactPct null). Also carries 7647f54 SURF 50% and babf7da 1 s refresh. Live bought DPFiX2 17:15 and EjMFSj 17:18 (NEW-5M).
 - CORRECTION 1: the minimum-tokens floor vs paper was already off since 56ce83e (15:18); the 3 "paper buy allows" refusals were all before 15:18. Only the 30% slippage cap remains.
 - CORRECTION 2 (PR): not a mode re-calculation. The wallet (mode) row sold PR at 15:09, same as live. Paper "Held now" lists a coin while ANY paper stop row still holds it (heldX, owner's 28 Nov request), so PR shows there from a wider test row. Live follows the wallet row only — consistent; no fix needed.
+
+### 17:28 UK 1 Dec — deployed 373acf2 (owner "go deploy")
+- Price impact refused only over 40% (unreadable passes); quote asked once more after 250 ms on failure; max_positions/max_open_sol 1000 — only the wallet and its 0.03 SOL reserve limit buys; no daily loss limit (4ae42fa). Slippage cap 30% and signer checks unchanged. Paper "Held now" unchanged (any rule still holding).
