@@ -3924,3 +3924,7 @@ WALLET TOPPED UP: 1.7546 SOL at 16:10 (was 0.123 at 15:54 — ≈ +1.63 SOL adde
 - Fine. 26fe3e6 since 15:56 (ATH-within-6 h column, 85% floor off), RSS 806 MB, mode TRENCH (owner's choice), LIVE on, no mismatch, nothing held. Owner topped up 1.7 SOL (wallet 1.7975 at the last read).
 - Real since id 76: FARM-21K 7HFZF6 (3669) 16:03:41 → SOLD BY OWNER 16:13:11, back 0.0643 (+25%); GmkP3x (3672) 16:13:31 → rule sale 16:24:17, back 0.0301 (≈ −42%; TRENCH rug guard).
 - Totals: 32 round trips, −0.2343 SOL; day loss 0.2343 of 0.3 — owner told it will pause buys soon; waiting for his new figure. Also waiting "go deploy" of babf7da (SURF 50% trail + 1 s page refresh).
+
+### Check 1 Dec 16:33 UK (data 16:26)
+LIVE running, TRENCH. Closed: Gold 7HFZF6 FARM-21K 16:03:41 → owner's HAND SALE 16:13:11: 0.05152 → 0.06431 = +25.6% (paper wallet row still open). TUMBLEDORE GmkP3x NEW-10M ($14K) bought 16:13:31, peaked 1.50× (paper), not sold by hand; in TRENCH the only automatic sale is the 60% rug guard, which sold it at 16:24:17: 0.05153 → 0.03007 = −42.9% (the paper 20% trail would have sold at +14.7% at 16:17). Live total −0.2343 SOL over 32 round trips — day loss 0.234 of 0.3. Wallet 1.7975 SOL at 16:26, 0 token accounts, no mismatch. RSS 806 MB at 30 min. Research: fomo hvX4ua (refused) −96%.
+LESSON (TRENCH live): a coin not watched can go from +50% to −43% before the rug guard acts; TRENCH needs the owner at the screen.
