@@ -4,10 +4,10 @@ for (const f of ["/root/older/.env", "/root/tracker/.env"]) if (existsSync(f)) f
 const { parseTx, jupRoute } = await import("../src/live/signer.mjs");
 const W = "5oyKtoSiGVX6VjYQ1fffnvjH5JvqxYKmZ2MdJY6LP31h", WSOL = "So11111111111111111111111111111111111111112", KV = "JUP_" + "API_" + "KEY";
 const mints = process.argv.slice(2);
-for (const mint of mints) for (const [inM, outM, amt] of [[WSOL, mint, 50_000_000]]) {
+for (const mint of mints) for (const [inM, outM, amt] of [[WSOL, mint, 50_000_000], [WSOL, mint, 20_000_000]]) {
   const r = await fetch(`https://api.jup.ag/swap/v2/order?inputMint=${inM}&outputMint=${outM}&amount=${amt}&taker=${W}`, { headers: process.env[KV] ? { ["x-" + "api-key"]: process.env[KV] } : {} }); const q = await r.json();
   console.log("ORDER", mint.slice(0, 6), "http", r.status, "router", q.router, "mode", q.mode, "swapType", q.swapType, "in", q.inAmount, "out", q.outAmount, "feeBps", q.feeBps, "slip", q.slippageBps, "err", q.errorMessage || q.error || "");
   if (!q.transaction) continue; const t = parseTx(Buffer.from(q.transaction, "base64"));
   console.log(" signers", t.header.sigs, "keys", t.keys.length, "wallet at", t.keys.indexOf(W));
-  for (const x of t.ix) console.log("  ix", x.program, "acc", JSON.stringify(x.acc), "len", x.data.length, "head", Buffer.from(x.data).subarray(0, 12).toString("hex"), "route?", JSON.stringify(jupRoute(Buffer.from(x.data)), (k, v) => (typeof v === "bigint" ? String(v) : v)));
+  for (const x of t.ix) console.log("  ix", x.program, "acc", JSON.stringify(x.acc), "len", x.data.length, "data", Buffer.from(x.data).toString("hex"), "route?", JSON.stringify(jupRoute(Buffer.from(x.data)), (k, v) => (typeof v === "bigint" ? String(v) : v)));
 }
