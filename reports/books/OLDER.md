@@ -3683,3 +3683,9 @@ LIVE TRADING ARMED by the other session (commits b9da5fc…47769df, 01:46–03:1
 
 ### Check 1 Dec 04:12 UK (data 04:05)
 LIVE: armed, NOT started (standby since the 03:23 stop). Signals 12, bought 0, refused 2 (not started), errors 0, no positions, no new orders. Wallet 0.349 SOL, 0 token accounts, no mismatch. Paper fine: 47769df up 50 min, RSS 861 MB. SURF. No screen bug. Entries 3501 (+10, all filled): SHT NEW-10M −2%, NEW-15M −44%, NEW-20M +23%; SNIBBU NEW-5M −0%, NEW-10M −47%; RUG FvUt8m HIT50-NOW −10%; RETURDED NEW-5M −14%; CI NEW-10M −24%. Research (refused only by the removed phishing exception): LMSM 8JDn5T top 10 74% −1%; MUGFOLD top 10 67% −13%. No new coin at $100K.
+
+### Check 1 Dec 04:30 UK (data 04:25; chat …ZhL7)
+- Fine (bot). 47769df since 03:15, RSS 864 MB, no errors, mode SURF. REAL MONEY: standby, ready, wallet 0.34890335 SOL, 0 coins, no mismatch; no real orders; refusals still only "not started" (2).
+- Quiet: 4 paper buys (CI −24/−21%, Shawty −8%; research MUGFOLD top 10 67% −13%). Screen skips 2.
+- BIGGEST MISS OF THE NIGHT: ABR (2nd coin of the name) peaked $14.67M. NEW-FOUND measured it at all four looks (1,148→2,033 holders, $167K traded) and refused it ONLY on Jupiter's top-holders figure. Same single reason tonight: Christmax $6.24M, CATIMUS, STEADY, FOMO, MONA, Optimus, JINGWA, Moneymax, XTEN. → The Jupiter top-holders rule (NEW looks need 15–35% by Jupiter's figure) needs a proper study: the coins it kept out vs the ones it let in, with outcomes.
+- Other $100K coins: small holders/volume or 1-holder copies.
