@@ -62,7 +62,7 @@ export class LiveController {
     if (this._meta("flat")) return why("selling everything: no new buys");
     if (signal != null && this.db.prepare("SELECT id FROM orders WHERE signal=?").get(String(signal))) return why("this signal was already used (one real buy per signal)");
     if (!L.modes.includes(mode)) return why(`mode ${mode}: live buying only in ${L.modes.join("/")}`);
-    if (!L.books.includes(book)) return why(`${book} is not a live book`);
+    if (!L.books.includes("*") && !L.books.includes(book)) return why(`${book} is not a live book`); /* "*": every paper wallet buy (owner 1 Dec 08:26 UK) */
     if (this.open(mint)) return why("an order for this coin is still open");
     if ((this.inventory(mint)?.tok || 0) > 0) return why("already held (one position per coin)");
     const c = this._committed(); if (c.n >= L.max_positions) return why(`${c.n} positions/pending: limit ${L.max_positions}`);

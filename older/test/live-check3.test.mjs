@@ -120,3 +120,11 @@ test("finding 5: ChatGPT's transaction (25 transfers of 0.002 SOL + a Memo, no s
   assert.throws(() => signTx(realBuy(w.address, { extra: [{ prog: TOK, acc: [1, 1, 0], data: [3, 1, 0, 0, 0, 0, 0, 0, 0] }] }), w, opt), /token transfer outside the swap/);
   assert.throws(() => signTx(realBuy(w.address, { extra: [{ prog: JUP, acc: [0], data: route(10_000_000, 1) }] }), w, opt), /more than one swap/);
 });
+
+test("LIVE = PAPER (owner 1 Dec 08:26 UK): with books '*' every paper WALLET buy in any mode is bought for real; research and a buy with no wallet row are not; one position per coin", async () => {
+  const ex = new MockExecutor(), engine = { entries: new Map(), mode: "trench" };
+  const L = startLive({ engine, dir: mkdtempSync(join(tmpdir(), "c3p-")), makeExecutor: () => ex, limits: { books: ["*"], modes: ["sleep", "surf", "trench"], stake_sol: 0.05, max_positions: 20, max_open_sol: 1, daily_loss_sol: 0.3 } }); L.stop(); L.start(true);
+  await L.onFill(paper(1, { mint: "A", families: ["NEW-5M"] })); engine.mode = "surf"; await L.onFill(paper(2, { mint: "B", families: ["HIT100-NOW"] })); engine.mode = "sleep"; await L.onFill(paper(3, { mint: "C", families: ["BACK50"] }));
+  await L.onFill(paper(4, { mint: "D", research: { why: "x" } })); await L.onFill(paper(5, { mint: "E", versions: [{ policy: "trail", status: "open" }] })); await L.onFill(paper(6, { mint: "A", families: ["NEW-10M"] }));
+  assert.deepEqual(L.lc.positions().map((p) => p.mint).sort(), ["A", "B", "C"]); assert.equal(ex.sent.length, 3);
+});

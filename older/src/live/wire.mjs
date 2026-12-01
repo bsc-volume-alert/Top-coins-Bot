@@ -32,7 +32,10 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
   // ChatGPT re-check: the cached balance + every journalled cash movement SINCE it was read (a recent balance can predate the last trades)
   const balNow = () => (balOk() ? bal.sol + cashSince(lc, bal.t, bal.slot) : null); // P0-09: a balance older than 5 minutes, or a failed read, is no balance
   async function onFill(e) { if (e.research || !e.fill || !e.families?.length) return; await ready; stats.signals++;
-    const book = e.families.find((f) => lc.L.books.includes(f)); if (!book) return;
+    // LIVE = PAPER (owner 1 Dec 08:26 UK: "keep the same dynamics for sleep, trench and surf for live and paper — identical"): with books "*"
+    // every buy that carries the paper WALLET ROW (policy "mode": made by a book active in the current mode, not research) is bought for real;
+    // its sales follow that same row (half at 2× / 20% or 30% trail / TRENCH rug guard). One real position per coin, as the paper wallet.
+    const any = lc.L.books.includes("*"), book = any ? ((e.versions || []).some((v) => v.policy === "mode") ? e.families[0] : null) : e.families.find((f) => lc.L.books.includes(f)); if (!book) return;
     // P0-13: the real buy may not give much fewer tokens than the paper buy's price implies (15% at most): the price must not have run away
     const min_tok = e.fill?.exec === "reconstructed-pool-state" && e.fill?.tok > 0 ? (e.fill.tok / STAKE_SOL) * lc.L.stake_sol * PAPER_UNIT * 0.85 : null; // paper whole tokens per SOL → RAW units for this stake, 15% worse allowed
     const r = await lc.buy({ mint: e.mint, book, mode: engine.mode, research: !!e.research, valueOf, signal: `paper ${e.id}`, min_tok, ...(rpc && address ? { walletSol: balNow() } : {}) }); /* signal: one real buy per paper buy, ever; walletSol: the reserve check (fails closed when the balance is stale) */
