@@ -203,3 +203,16 @@ test("LIVE = THE PAPER WALLET: only a coin's FIRST buy (or a BACK buy) is bought
   const b = paper(2, { mint: "J", families: ["NEW-10M"] }); engine.entries.set(2, b); await L.onFill(b); assert.equal(ex.sent.filter((x) => x.side === "buy").length, 1, "NEW-10M's later buy of the same coin: not the wallet's");
   const c = paper(3, { mint: "J", families: ["BACK50"] }); engine.entries.set(3, c); await L.onFill(c); assert.equal(ex.sent.filter((x) => x.side === "buy").length, 2, "a BACK buy is the wallet's");
 });
+test("wallet check (1 Dec 13:10 UK): a coin traded in the last minute is not compared, a difference must show on two reads, and a pause it made lifts itself once they agree", async () => {
+  const realFetch = globalThis.fetch; let tok = 0, sol = 0.3;
+  globalThis.fetch = async (u, init) => { const b = JSON.parse(init.body); const r = b.method === "getBalance" ? { context: { slot: 1 }, value: sol * 1e9 } : { value: tok && String(b.params?.[1]?.programId).startsWith("Tokenkeg") ? [{ account: { data: { parsed: { info: { mint: "A", tokenAmount: { amount: String(tok) } } } } } }] : [] }; return { json: async () => ({ result: r }) }; };
+  try { const ex = new MockExecutor(), engine = { entries: new Map(), mode: "sleep" };
+    const L = startLive({ engine, dir: mkdtempSync(join(tmpdir(), "c3m-")), makeExecutor: () => ex, rpc: "http://rpc.test/", address: "W" }); L.stop(); L.start(true); await new Promise((r) => setTimeout(r, 20));
+    const e = paper(1, { mint: "A" }); engine.entries.set(1, e); await L.onFill(e); await new Promise((r) => setTimeout(r, 20));
+    assert.equal(L.lc.paused, false, "the read straight after the buy (wallet 0) does not pause");
+    L.lc.db.prepare("UPDATE orders SET done_t = done_t - 120").run(); // a minute later, still 0 in the wallet
+    await L.balanceNow(); assert.equal(L.lc.paused, false, "one read is not enough"); await L.balanceNow(); assert.equal(L.lc.paused, true, "two reads in a row: paused");
+    tok = L.lc.inventory("A").tok; await L.balanceNow(); assert.equal(L.lc.paused, false, "they agree again: resumed by itself");
+    L.pause(true); tok = 0; await L.balanceNow(); await L.balanceNow(); tok = L.lc.inventory("A").tok; await L.balanceNow(); assert.equal(L.lc.paused, true, "his own pause is never lifted");
+  } finally { globalThis.fetch = realFetch; }
+});
