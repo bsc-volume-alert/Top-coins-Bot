@@ -128,3 +128,7 @@ test("LIVE = PAPER (owner 1 Dec 08:26 UK): with books '*' every paper WALLET buy
   await L.onFill(paper(4, { mint: "D", research: { why: "x" } })); await L.onFill(paper(5, { mint: "E", versions: [{ policy: "trail", status: "open" }] })); await L.onFill(paper(6, { mint: "A", families: ["NEW-10M"] }));
   assert.deepEqual(L.lc.positions().map((p) => p.mint).sort(), ["A", "B", "C"]); assert.equal(ex.sent.length, 3);
 });
+test("TRANSACTION SPEED (owner 1 Dec 08:31 UK): every confirmed order in the live ledger carries how long it took (order made → confirmed)", async () => {
+  const { engine, L, clk } = mk(); L.lc._meta("first_start", { t: 1 }); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); await L.sell(M, 1);
+  const t = L.view().trades[0]; assert.equal(t.orders.length, 2); for (const o of t.orders) assert.equal(typeof o.secs, "number");
+});
