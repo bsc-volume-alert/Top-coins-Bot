@@ -3988,3 +3988,6 @@ SLEEP — good stretch. GROKTIMUS DD7ZQY NEW-FOUND bought 18:37:58, trail sold 1
 ### Check 19:14 UK 1 Dec (data 19:09)
 - 373acf2 since 17:27, RSS 979 MB, mode SLEEP. LIVE on, not paused, no mismatch. Wallet 1.8025 SOL + 2 held (8f7kmP 0.0509 after its half; 4uELyS 0.0653). 111 trades, −0.1131 SOL since live start (−0.3711 at 18:42).
 - Orders 118–132: Harvestia (NEW-5M) half at 2× + trail = 0.1427 from 0.0515 (+177%, ATH6 3.53×); SWORDCAT (HIT50-NOW) 0.1362 (+164%, ATH6 5.57×); DD7ZQY 0.0951 (+90% in 19 s); 7SHxue −14%; 6RaLz2 −22%. FN6eT7 half-sale quote failed once ("Failed to get quotes" — sales are not retried inside the order; the next tick sold it 6 s later). No slippage failures, no refusals to sign.
+
+### Check 1 Dec 19:21 UK (data 19:19)
+SLEEP — strong. Closed: AST 8f7kmP +99.9% (+0.0515; rest still held, worth 0.0527 at 19:17); SWORDCAT J3jd3f +164.3% (+0.0846); Harvestia FN6eT7 NEW-5M +176.9% (+0.0911; paper 3735 +194%); duh 4uELyS +29.7% (paper +32%); ADA 6RaLz2 −24.8% (paper −22%); CLAUDIA 7UzoJq −13.3% (paper −9%); Potatos G2Sv5G NEW-5M −13.8% (paper −9%). One SALE failed 19:06:04 (Jupiter HTTP 400 no quotes) and went through 6 s later. Live total −0.124 SOL / 116 (from −0.217). Wallet 1.8554 SOL at 19:17, 1 token account, no mismatch; errors 2. RSS 979 MB at 110 min. Entries 3742.
