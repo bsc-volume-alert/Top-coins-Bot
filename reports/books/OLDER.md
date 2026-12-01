@@ -3719,3 +3719,9 @@ Since the phishing exception was removed (00:33), coins refused ONLY for top 10 
 
 ### Check 1 Dec 06:19 UK (data 06:17)
 LIVE: armed, not started; signals 39, bought 0, errors 0; wallet 0.349 SOL. Paper fine: 47769df up 180 min, RSS 877 MB (flat). SURF. Quiet: entries 3541 (+5): DEBT NEW-5M −24%; KarenBench 9o1UbH NEW-5M −27%, NEW-10M open. Research: FIGHT (5,642 sells) −97% rug; GTA6 Coin (6,699 sells) open; NOF still open (peak 2.19×). No 100% top-10 reading this half hour. No new coin at $100K.
+
+### Check 1 Dec 06:37 UK (data 06:37; chat …ZhL7)
+- Fine. 47769df since 03:15, RSS 878 MB, no errors, mode SURF. REAL MONEY: standby, wallet 0.34890335 SOL, 0 coins, no mismatch, no orders.
+- The sells limit saved money again: research buys FIGHT (5,642 sells) −97% and GTA6 Coin (6,699) −96%; GROKTIMUS (3,401) −28%, xoxa (3,335) −25%. Screen skips 18 since 03:15 (HIT50 13, HIT100 5); no HIT50-NOW pass this half-hour.
+- NEW: KarenBench NEW-10M +27% (5M ran 2.06× but −27%), NEW-20M +9%, NEW-15M −24%; DEBT ran 2.29× but −24%; Orange −20%.
+- New at $100K: a KRUSTY (06:04) peaked $3.5M — NEW looks out on Jupiter top holders at 5/10/20 m (volume at 15 m), 303→953 holders. Others: Duckcat/JENSEN (holders 1–2K, volume too low), MONERO "$2.6B" and HBAR (not real prices), small or 1-holder copies.
