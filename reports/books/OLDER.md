@@ -3784,3 +3784,10 @@ LIVE: started (09:28:53), no new orders since snowfall. Wallet 0.3551 SOL at 09:
 
 ### Check 1 Dec 10:04 UK (data 09:57)
 LIVE STOPPED: "[live] STOPPED on the page" 09:47:22 (twice), then a restart onto a059696 at 09:47:25 — now READY but NOT started. 1 signal since (LB01 Lifevs NEW-5M 09:48, paper −14%) refused: not started. Wallet 0.3551 SOL at 09:51, 0 token accounts, no mismatch; live total +0.0062 SOL (1 round trip). RSS 799 MB at 5 min. SLEEP. Research: FIGHT 6L1M2s −32%, GROKTIMUS CvZMCe +36%.
+
+### Check 1 Dec 10:09 UK (done 10:21; data 10:19; chat …ZhL7)
+- PROBLEM: re-buy of JBeB5M at 10:14:59 refused to sign ("pays into an account not shown to be the bot wallet's") — the coin's token account already existed so Jupiter sent no create. Fix 76c92e3 (chain-checked existing account) waiting for "go deploy". Nothing spent.
+- Live was STOPPED 09:47:22 by the old PAPER button (owner switching view) → no real buys 09:47–10:06 (missed LB01 NEW-5M/10M runs on paper). Owner restarted 10:06:56. 885cee2 (10:09): PAPER/LIVE buttons only change the view; START/STOP only in the REAL MONEY box, both confirmed. Kept STARTED over that restart.
+- Real trades: JBeB5M NEW-5M (paper 3575) buy 10:10:00 (0.8 s) → sell 10:12:30 trail (0.9 s) +0.0023 (+4.5%; paper +18%); Phoenix NEW-5M (paper 3576) buy 10:11:29 (1.1 s) → sell 10:11:39 trail (0.9 s) −0.0216 (−42%; paper −36%). Real comes out ~6–13 points under paper (fees + the ~0.002 token-account deposit + slippage on a 0.05 stake).
+- Totals since live start: 6 real orders confirmed, result −0.0130 SOL, wallet 0.3359 SOL, no coins, no mismatch, RSS 851 MB, mode SLEEP.
+- Paper 3565–3576: research GROKTIMUS 2.9× (t20 +36%), GATEBREAKE 3.55× (top10 10.3%; t20 −9%), FIGHT 2.2×; LB01 NEW-5M 2.7× / NEW-10M 3.3× (both ended −4/−14% on the 20% trail), Mochi −55%, Complain −37%.
