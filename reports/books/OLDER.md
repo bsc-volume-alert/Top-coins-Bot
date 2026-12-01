@@ -3963,3 +3963,8 @@ Owner removed the daily loss limit (4ae42fa, 17:05) and the position/open-SOL ca
 
 ### Check 1 Dec 17:58 UK (data 17:58)
 Owner switched TRENCH → SLEEP at 17:50:15. 373acf2 up 30 min, RSS 839 MB. Closed since 17:33: RoundHead pumpGk NEW-5M guard −65.9%; FORTFINITE ELZTMw FARM-21K you −1%; BECKY 8kVvtv HIT50-NOW guard −63.1% (first sale attempt 17:40:08 failed on slippage 6001, retried and sold 6 s later); CWQ24k NEW-10M YOU +69.6% (+0.036); 3SGauS FAST-3M you −0.9%; EI FDwh8c NEW-5M trail (SLEEP) +23.6% (+0.0125). Live total −0.372 SOL / 88 (better than −0.456 at 17:32). Wallet 1.6596 SOL at 17:57, 0 token accounts, no mismatch; 1 error (the slippage sale). Entries 3716.
+
+### Check 18:10 UK 1 Dec (data 18:08)
+- 373acf2 since 17:27, RSS 933 MB, mode now SLEEP. LIVE on, not paused, no mismatch, nothing held. Wallet 1.6283 SOL (18:07). 92 trades, −0.4035 SOL since live start (better than −0.4562 at 17:39).
+- Orders 96–112: CWQ24k hand 0.05 → 0.0874 (+75%); EI trail +23.6% (0.0656, ATH6 2.58×); ELZTMw and 3SGauS hand ≈ flat; RUGNALD trail −20%; CATJAM trail −40%; 8kVvtv −62%; pumpGk −65% (rug guard).
+- On-chain "Slippage tolerance exceeded" (30% cap): 2 so far — BCZTor buy 17:36 (lost) and 8kVvtv sale 17:40 (retried, sold 6 s later). Price-impact refusal: 1 — B3qzCE 18:01 at 40.1% (just over the 40% cap).
