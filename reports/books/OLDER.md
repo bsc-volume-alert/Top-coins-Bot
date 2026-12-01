@@ -3772,3 +3772,9 @@ LIVE: started, still 0 real buys (1 signal, refused by the signer at 08:37). The
 
 ### Check 1 Dec 09:31 UK (data 09:29) — FIRST REAL TRADE
 5ec2826 started 09:09 (signer fix running), live started (re-pressed on the page 09:28:53). FIRST REAL ROUND TRIP: snowfall CNKLwx, HIT50-NOW (paper 3564, $53K). Buy 09:20:43 0.05 SOL, confirmed https://solscan.io/tx/3soFG45v6jtRB2zcJpribb1eqxeacbefwS3QEMcbunUMawLBdw99bvMNEmXheSspcxzLFTi7Zj84dS8pCq9u68sv ; sale of all 09:23:55 (20% trail) 0.0577 SOL back, confirmed https://solscan.io/tx/3Li3kCaPvKMfrnF5awYbnEHc7GRawwNteMg2jjKr4hqu6hXDeLRjKvRKrQENB7ir68dqf4SWWkydCqWHM9j8JjpX . Live result +0.0062 SOL (≈ +12% after costs); paper row +19%. Wallet read 09:23:22 (before the sale) 0.297 SOL + 1 token account — expected ≈0.355 after it. Stats: 1 bought, 1 sold, 0 refused, 0 errors. RSS 751 MB at 15 min. SLEEP. Paper research: FIGHT 7Z9S51 +24%.
+
+### Check 1 Dec 09:37 UK (data 09:24; chat …ZhL7)
+- Fine. 5ec2826 since 09:09, RSS 751 MB, mode SLEEP, LIVE started, ready, no mismatch. FIRST REAL TRADE: snowfall (CNKLwx…, HIT50-NOW, paper 3564) bought 09:20:43 (1.2 s, tx 3soFG45v6j…) for 0.0515 SOL all-in, sold 09:23:55 by the wallet row's 20% trail (0.7 s, tx 3Li3kCaPvK…) for 0.0577 → +0.0062 SOL (+12%). Wallet 0.3489 → 0.3551 (owner's screen 09:27). Only alert: the old refused EdBBRN buy (08:37).
+- Paper since 3562: FIGHT research (4,046 sells) 1.55×; snowfall HIT50-NOW 1.30× peak (the live trade).
+- New at $100K 09:03–09:23: FLOPHAT $453K (volume), KRUSTY $406K (holders), CHOC $155K (holders; the coin live was refused on at 08:37), BULLISH $112K, CATIMUS $103K (Jupiter top 5–6%); 1-holder fakes (FLOPHAT copy $313K).
+- Waiting: owner's "go deploy" of a059696 (live Held now drawn exactly like the paper rows).
