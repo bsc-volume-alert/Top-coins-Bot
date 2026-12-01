@@ -3716,3 +3716,6 @@ Since the phishing exception was removed (00:33), coins refused ONLY for top 10 
 - Fine. 47769df since 03:15, RSS 877 MB, no errors, mode SURF. REAL MONEY: standby, wallet 0.34890335 SOL, 0 coins, no mismatch, no orders.
 - Paper: KRUSTY NEW-15M +10%, NEW-10M −5%, NEW-20M −17%; FOLD HIT100 −18%. Research: PVE refused (top 10 100%) ran 2.29×, h20 +79%; NOF refused (top 10 80%) 2.19×, open. Screen skips 13.
 - New at $100K: GTA 6 Coin ($1.57M traded), 100 A ($1.89M), KINGKOOP ($1.19M) — out only on Jupiter top holders, BUT each peaked at just $100–102K. Note for the Jupiter study: many coins refused on that rule touched $100K and stopped; the ones that ran far (ABR $14.7M, Christmax $6.2M) are the cost. HBAR "$526M" with 3–104 holders = not a real price.
+
+### Check 1 Dec 06:19 UK (data 06:17)
+LIVE: armed, not started; signals 39, bought 0, errors 0; wallet 0.349 SOL. Paper fine: 47769df up 180 min, RSS 877 MB (flat). SURF. Quiet: entries 3541 (+5): DEBT NEW-5M −24%; KarenBench 9o1UbH NEW-5M −27%, NEW-10M open. Research: FIGHT (5,642 sells) −97% rug; GTA6 Coin (6,699 sells) open; NOF still open (peak 2.19×). No 100% top-10 reading this half hour. No new coin at $100K.
