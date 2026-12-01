@@ -3861,3 +3861,9 @@ LIVE started (11f770e). Closed: WoW DbdibS NEW-5M 12:48:11 → 12:49:37: −15.5
 
 ### Check 1 Dec 13:31 UK (data 13:29)
 LIVE PAUSED since 13:10:38: "WALLET DIFFERS FROM THE JOURNAL — new buys paused: WQ6nek: wallet 0, journal 269110651760" — the wallet read just after the WQ6nek buy showed 0 tokens (likely read before the buy settled). The sale 14 s later went through. Now wallet 0.2174 SOL at 13:28, 0 token accounts — looks consistent again, but the pause stays until resumed on the page; 2 buys refused since ("new buys paused"). Closed: BAG 4g7EmE NEW-5M 13:06:55 → 13:10:26: +2.7% live vs +8.8% paper (gap −6.1); BAG WQ6nek NEW-5M 13:10:37 → 13:10:51: −42.1% vs −36.0% (gap −6.1). Live total −0.1315 SOL over 19 round trips (day loss 0.13 of 0.3); average gap −4.5 points. RSS 893 MB at 110 min. SLEEP. Paper while paused: BAG 7Xo33S NEW-5M +29%, BAG 6qzRLH NEW-5M −57% (many BAG copycats).
+
+### Check 1 Dec 13:36 UK (data 13:28; chat …ZhL7)
+- PROBLEM: new real buys PAUSED since 13:10:38 — "wallet differs from the journal" was a false alarm: the balance was read one second after the WQ6nek buy confirmed and the public reader did not show the tokens yet. Wallet and journal agree now (mismatch null) but the pause stays until "resume buys". Fix 32/31 commit ready (no compare for a coin traded in the last 60 s; two reads needed; the bot lifts its own mismatch pause) — waiting "go deploy" together with 06185b5. Owner can press "resume buys" now.
+- Real since id 41 (all coins named BAG — a run of same-named launches): HIT50-NOW 13:05:00 (1.2 s) → 13:05:22 (0.9 s) −0.0111 (−21.6%; paper −22%); NEW-5M 13:06:55 → 13:10:26 +0.0014 (+2.6%; paper +8.8%); NEW-5M 13:10:37 → 13:10:51 −0.0211 (−40.9%; paper −36%).
+- Totals: 19 round trips, −0.1315 SOL; day loss 0.1315 of 0.3; wallet 0.2174 SOL. RSS 893 MB, SLEEP.
+- New at $100K: ZEC $1.29M (holders), CS $610K, GRAM $424K, PUMPTRA $262K (volume).
