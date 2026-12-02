@@ -4403,3 +4403,10 @@ bdf8a48 (started 14:36:43). MODE TRENCH again since 15:03:56 — under bdf8a48 T
 - Owner's hand sales: BUFFETT AYqrdN HIT50-NOW +39.5% (16:23:41); SPD-01 14j16L NEW-5M −7.8% (16:24:18).
 - Buffet GRzEcY NEW-5M bought 16:31:04, sold by the trail 16:31:39 at −56.4% (fell straight through the stop in 35 s).
 - Refusals: 12 "not the paper wallet's buy", 0 signer refusals, 0 errors.
+
+### Check 16:52 UK 2 Dec (data 16:50, state 16:46:54) — new since 16:35
+- bdf8a48, SURF, live on, not paused, no mismatch, 0 errors, rss 1,069 MB at 130 min. Wallet 0.6716 SOL at 16:44:58. Live total −1.366 SOL (387 trades).
+- Owner's hand sales: FAST-3M CMfGCU (no name in data) −42.3% (16:33:59, 2 min after buy); FAST-3M 6hTLdz −12.1% (16:35:09); GRASS BndTnV HIT50-NOW −1.3% (16:39:00).
+- Held: ishoespeed BvDo9v NEW-5M (bought 16:40:06); half sold by rule 16:44:05 (0.0539 SOL back for the half), rest open.
+- Failed buys: Buffett 4io8C9 "6001 Slippage tolerance exceeded" (sent, failed on chain); Theo DbW2bc no Jupiter quote.
+- FAST-3M books now buying live (first live FAST-3M trades seen this check).
