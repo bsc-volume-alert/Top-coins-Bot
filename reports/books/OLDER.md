@@ -4556,3 +4556,30 @@ Data: older-data published 18:15 UK. status.live.trades: 199 coins with real mon
 - **WALLET 0.4710 SOL at 18:45:01 — UNDER 0.5.** Live total −1.514 SOL (422 trades).
 - Owner's hand sales 18:40–18:41: 2027 E34jN7 HIT50-NOW −22%; GROKAMI 9myCGH BACK100 −8.1%.
 - Held: MUSKDI 7FTXti HIT50-NOW (bought 18:43:57, value 0.0528 ≈ +2%); Anything G7XKxz NEW-5M (bought 18:45:00, no price yet).
+
+## ChatGPT review of the live analysis — 2 Dec 19:05 UK (owner pasted it)
+I re-ran its main figures from our data and they reproduce:
+- Real first 99 buys: −0.213. Next 100 (from 2 Dec 00:35:30 UK): −1.236.
+- TRENCH buys 2 Dec 00:00–09:00 UK: 32 coins, −0.716. Paper h20 on the same coins: −0.190 raw.
+- Hand sales without the best three: −0.083.
+
+Its corrections, accepted:
+1. The 0.89 SOL is all 50 automatic TRENCH sales, daytime included. The night window alone is about 0.49 SOL.
+2. My exit totals include an extra −2.2 points a trade on top of paper. The raw paper figure for h20 on all 199 coins is −0.61.
+3. My HIT screen counts (292 / 149 / 128) were for all graduated-pool books. HIT50 only is 249 / 132 / 122.
+4. My "rug" label describes the coin's later path, not what the trailing stop lost. Fewer rugs is not the same goal as smaller losses.
+
+Its further findings:
+- Paper tracks real well enough to judge a rule's direction: rank correlation 0.906, the same win-or-lose result on 97% of SLEEP sales, median gap −2.4 points. It cannot confirm a 1–2% edge.
+- About 6,500–12,000 rules were searched per group, with the threshold picked on the first half only. Every rule picked from the real trades lost in the second half. Nothing survived correction for testing so many rules.
+- The HIT50 screen plus sells ≥ 700 plus fresh ≥ 1.3% comes to −0.005 SOL on 122 coins once costs are taken off. It keeps only 23 of the screen's 48 runners. It is a paper-test candidate, not a profit.
+- SLEEP (h20) is the best of the recorded exits. Choosing the exit by book, or by readings at the buy, did worse in the second half (−0.70 against −0.56).
+- Time stops, break-even stops and partial take-profits cannot be replayed from the CSVs, because there is no price path.
+
+Its recommendation:
+- Pause live buys, and keep paper running with SLEEP as the control.
+- Add a safeguard so TRENCH cannot be left running unattended.
+- Forward-test one frozen HIT50 flag against the unfiltered book.
+- Record price paths and the owner's hold/sell decisions before testing a runner-tail exit.
+
+My view: the statistics support all of it. There is no rule with a positive record in both halves at real cost, so every further live buy has a negative expected result at present. Pausing is the owner's decision.
