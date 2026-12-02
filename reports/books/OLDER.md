@@ -4872,3 +4872,8 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - The bundlers band refused HIT50-NOW on MoonMan (35.5%), which HIT100-NOW then bought at $100K. BUFFVAULT was refused for 3,109 sells.
 - Still no HIT50-NOW wallet buy since 19:24. 0 refused to sign; 0 lookup diagnostics.
 - Owner's CONFIRM mode is still being specified: his decision on the safety net is awaited.
+
+### Check 23:37 UK 2 Dec (data 23:27, state 23:24:03) — new since 23:19
+- 58bc3da (no CONFIRM deploy yet), SLEEP, live on, not paused, no mismatch, rss 1,018 MB at 240 min.
+- **WALLET 0.1059 SOL at 23:24:00** — after the 0.03 reserve, room for ONE more 0.05 buy, then buying stops for lack of SOL. Live total −1.931 SOL (510 trades).
+- Held: CHUD 12WCpy NEW-5M bought 23:22:21, no price yet at the snapshot.
