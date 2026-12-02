@@ -1,1 +1,1 @@
-mts1545 montra_scan.mjs DB 1 gas
+mts1550 montra_scan.mjs DB 2 1

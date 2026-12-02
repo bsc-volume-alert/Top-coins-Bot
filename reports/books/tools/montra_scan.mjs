@@ -5,7 +5,8 @@
 // Layout proven by job elt1534 (BOZO): Uniswap V4 PoolManager 0xe2e1…; pool currency0 = native HYPE, currency1 = token; Montra
 // hook 0x6b12…; Swap amount0 < 0 = buy (trader pays HYPE), > 0 = sell; hook event 0x15730ea8 data = [isBuy, amount, fee, share]
 // with fee = 1% of the HYPE leg. Market cap (HYPE) = 1e9 supply / (sqrtPriceX96/2^96)^2. Changes nothing; GMGN ≤ 10 calls.
-// usage: node montra_scan.mjs DB [hours of launches, default 2] [gas]   (launches end 20 min before now so each has its 20 min)
+// usage: node montra_scan.mjs DB [hours of launches, default 2] [hours ago the window ends, default 0] [gas]
+// v2 (15:50 UK): peaks/thresholds now ignore the creator's own launch-transaction buy (it alone lifts a coin to ~$5–20K); fee rate shown   (launches end 20 min before now so each has its 20 min)
 import { readFileSync } from "node:fs";
 try { for (const l of readFileSync("/root/older/.env", "utf8").split("\n")) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/); if (m && process.env[m[1]] == null) process.env[m[1]] = m[2].replace(/^["']|["']$/g, ""); } } catch {}
 const RPC = process.env.ELYS_RPC || "https://rpc.elysium.kinetiq.xyz";
@@ -14,7 +15,7 @@ const LAUNCHERS = ["0x38d3ef3a06d18fa3286fb5deafe611be725fcd15", "0xb3ff8ab07f05
 const T_TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef", T_INIT = "0xdd466e674ea557f56295e2d0218a125ea4b4f0f6f3307b95f85e6110838d6438";
 const T_SWAP = "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f", T_FEE = "0x15730ea868812d088dd2b9d6e2b8b49c155ac9c26e899e6041cd67fbfb9806b8";
 const ZERO = "0x" + "0".repeat(40), EXCL = new Set([PM, HOOK, ZERO, ...LAUNCHERS]);
-const HOURS = Math.min(Number(process.argv[3]) || 2, 6), GAS = process.argv.includes("gas");
+const HOURS = Math.min(Number(process.argv[3]) || 2, 6), AGO = Math.min(Number(process.argv[4]) || 0, 48), GAS = process.argv.includes("gas");
 const LOOKS = [1, 5, 10, 15, 20], SNIPE = [1, 3, 10], TH = [5000, 10000, 20000, 50000, 100000];
 const nap = (ms) => new Promise((r) => setTimeout(r, ms)), t0 = Date.now();
 let rpcId = 0, rpcCalls = 0;
@@ -38,15 +39,16 @@ const pc = (x) => (x == null || !isFinite(x) ? "-" : (x * 100).toFixed(1) + "%")
 const med = (a) => { const v = a.filter((x) => x != null && isFinite(x)).sort((x, y) => x - y); return v.length ? v[Math.floor(v.length / 2)] : null; };
 
 // ---------- 0. chain clock ----------
-const latest = num(await rpc("eth_blockNumber", []));
+const head = num(await rpc("eth_blockNumber", [])), agoB = Math.ceil((AGO * 3600) / 0.101);
+const latest = head; // events are followed to the head; only the launch window moves back
 const span = Math.ceil((HOURS * 3600 + 20 * 60 + 120) / 0.101);
-const startB = latest - span, launchEndB = latest - Math.ceil((20 * 60 + 30) / 0.101);
+const startB = latest - agoB - span, launchEndB = latest - agoB - Math.ceil((20 * 60 + 30) / 0.101);
 const anchors = []; for (let b = startB; b < latest; b += 3000) anchors.push(b); anchors.push(latest);
 const anc = []; for (const b of anchors) { const h = await rpc("eth_getBlockByNumber", [hex(b), false]); anc.push([b, num(h.timestamp)]); }
 const ts = (b) => { let i = anc.findIndex((a) => a[0] >= b); if (i < 0) i = anc.length - 1; if (i === 0) i = 1; const [b0, t0_] = anc[i - 1], [b1, t1] = anc[i]; return t0_ + ((b - b0) * (t1 - t0_)) / Math.max(1, b1 - b0); };
 const blockAt = (sec) => { for (let i = 1; i < anc.length; i++) if (anc[i][1] >= sec) { const [b0, s0] = anc[i - 1], [b1, s1] = anc[i]; return Math.floor(b0 + ((sec - s0) * (b1 - b0)) / Math.max(1e-9, s1 - s0)); } return latest; };
 const bt = (anc.at(-1)[1] - anc[0][1]) / (anc.at(-1)[0] - anc[0][0]);
-console.log(`montra_scan · RPC ${RPC} · launches ${ukDT(ts(startB))} → ${ukDT(ts(launchEndB))} UK (${HOURS} h) · followed to ${ukDT(ts(latest))} · block time ${bt.toFixed(3)} s`);
+console.log(`montra_scan v2 · RPC ${RPC} · launches ${ukDT(ts(startB))} → ${ukDT(ts(launchEndB))} UK (${HOURS} h) · followed to ${ukDT(ts(latest))} · block time ${bt.toFixed(3)} s`);
 
 // ---------- 1. HYPE/USD (Hyperliquid public 5-minute candles; GMGN WHYPE as fallback) ----------
 let candles = [];
@@ -88,7 +90,7 @@ console.log(`events: swaps ${nSw} on the PoolManager (all pools) · Montra fee e
 for (const c of coins.values()) {
   c.ev.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const lookB = LOOKS.map((m) => blockAt(c.t + m * 60)), snipeB = SNIPE.map((s) => blockAt(c.t + s)), end20 = lookB.at(-1);
-  const bal = new Map(); let mc = c.mc0, buys = 0, sells = 0, vol = 0, fee = 0, share = 0, li = 0, peak20 = c.mc0 || 0, peak20B = c.block, peakAll = c.mc0 || 0, peakAllB = c.block;
+  const bal = new Map(); c.mcAfterCreator = c.mc0; let mc = c.mc0, buys = 0, sells = 0, vol = 0, fee = 0, share = 0, li = 0, peak20 = 0, peak20B = c.block, peakAll = 0, peakAllB = c.block;
   const buyers = new Set(), snipers = SNIPE.map(() => new Set()), perBlock = new Map(); c.looks = []; c.reach = {}; c.creatorBuyH = 0; c.creatorPct = 0; c.creator = null; c.txs = new Set();
   const snap = () => { const hs = [...bal.entries()].filter(([a, v]) => v > 1e-9 && !EXCL.has(a)); const top = hs.map((x) => x[1]).sort((a, b) => b - a).slice(0, 10).reduce((s, v) => s + v, 0);
     const p = usd(c.t); return { mcH: mc, mc$: mc * p, holders: hs.length, top10: top / 1e9, creator: c.creator ? (bal.get(c.creator) || 0) / 1e9 : 0, buys, sells, buyers: buyers.size, volH: vol, vol$: vol * p, feeH: fee, fee$: fee * p, shareH: share }; };
@@ -96,7 +98,7 @@ for (const c of coins.values()) {
     while (li < LOOKS.length && e[0] > lookB[li]) c.looks.push(snap()), li++;
     if (e[2] === "s") { const a0 = e[3]; if (e[4]) mc = e[4];
       if (e[5] === c.tx) { if (a0 < 0) c.creatorBuyH += -a0; } else if (a0 < 0) buys++; else sells++;
-      vol += Math.abs(a0); if (e[0] <= end20) c.txs.add(e[5]);
+      vol += Math.abs(a0); if (e[0] <= end20) c.txs.add(e[5]); if (e[5] === c.tx) { c.mcAfterCreator = mc; continue; }
       if (mc > peakAll) { peakAll = mc; peakAllB = e[0]; } if (e[0] <= end20 && mc > peak20) { peak20 = mc; peak20B = e[0]; }
       const m$ = mc * usd(ts(e[0])); for (const th of TH) if (m$ >= th && c.reach[th] == null) c.reach[th] = ts(e[0]) - c.t; }
     else if (e[2] === "f") { fee += e[3]; share += e[4]; }
@@ -107,7 +109,8 @@ for (const c of coins.values()) {
   while (li < LOOKS.length) c.looks.push(snap()), li++;
   const p = usd(c.t); c.peak20$ = peak20 * p; c.peak20Min = (ts(peak20B) - c.t) / 60; c.peakAll$ = peakAll * p; c.peakAllMin = (ts(peakAllB) - c.t) / 60;
   c.snipers = snipers.map((s) => s.size); c.groups = [...perBlock.values()].filter((s) => s.size >= 3).length; c.groupWallets = [...perBlock.values()].filter((s) => s.size >= 3).reduce((s, x) => s + x.size, 0);
-  c.mc0$ = (c.mc0 || 0) * p; c.creatorBuy$ = c.creatorBuyH * p; c.totVol$ = vol * p; c.totFee$ = fee * p; c.ev = null; }
+  if (!peakAll) { c.peakAll$ = c.peak20$ = (c.mcAfterCreator || c.mc0) * p; c.peakAllMin = c.peak20Min = 0; }
+  c.mc0$ = (c.mc0 || 0) * p; c.mcAfterCreator$ = (c.mcAfterCreator || 0) * p; c.creatorBuy$ = c.creatorBuyH * p; c.totVol$ = vol * p; c.totFee$ = fee * p; c.ev = null; }
 
 // ---------- 5. report ----------
 const all = [...coins.values()], n = all.length;
@@ -134,7 +137,7 @@ for (const c of win.slice(0, 40)) {
   const rr = TH.filter((th) => c.reach[th] != null).map((th) => `${k$(th)} @${(c.reach[th] / 60).toFixed(1)}m`).join(" ");
   console.log(`\n${c.sym} ${c.token} · launched ${ukT(c.t)} UK · peak ${k$(c.peakAll$)} at ${c.peakAllMin.toFixed(1)} min (in first 20 min ${k$(c.peak20$)} at ${c.peak20Min.toFixed(1)}) · reached ${rr}`);
   console.log(`  creator ${c.creator} bought ${pc(c.creatorPct)} for ${c.creatorBuyH.toFixed(2)} HYPE (${k$(c.creatorBuy$)}) in the launch tx · snipers ≤1s ${c.snipers[0]} ≤3s ${c.snipers[1]} ≤10s ${c.snipers[2]} · same-block groups (3+ buyers, first 5 min) ${c.groups} (${c.groupWallets} wallets)`);
-  console.log(`  total so far: volume ${k$(c.totVol$)} · launchpad fees ${k$(c.totFee$)}${c.gasH != null ? ` · trader gas in first 20 min ${c.gasH.toFixed(4)} HYPE over ${c.gasN} tx` : ""}`);
+  console.log(`  start ${k$(c.mc0$)} → after creator's launch buy ${k$(c.mcAfterCreator$)} · total so far: volume ${k$(c.totVol$)} · launchpad fees ${k$(c.totFee$)} (${pc(c.totFee$ / c.totVol$)} of volume)${c.gasH != null ? ` · trader gas in first 20 min ${c.gasH.toFixed(4)} HYPE over ${c.gasN} tx` : ""}`);
   c.looks.forEach((x, i) => console.log(`  ${String(LOOKS[i]).padStart(2)} min: mcap ${k$(x.mc$).padEnd(7)} holders ${String(x.holders).padStart(4)} top10 ${pc(x.top10).padStart(6)} creator ${pc(x.creator).padStart(6)} buys ${String(x.buys).padStart(4)} sells ${String(x.sells).padStart(4)} buyers ${String(x.buyers).padStart(4)} vol ${k$(x.vol$).padEnd(7)} fees ${k$(x.fee$)}`)); }
 
 // ---------- 6. GMGN freshness check on the top coins ----------

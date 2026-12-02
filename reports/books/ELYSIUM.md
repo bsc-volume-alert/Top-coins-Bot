@@ -30,3 +30,18 @@ Elysian NOT yet identified (not among the named ones). Many copycat tickers (10 
 FINDING: the GMGN API answer for this coin looks STALE (holders 23, mc ≈ $2.8K, launchpad progress 1 while the website showed 831
 holders and $86.8K). GMGN's bundler figure is 0 while the chain shows coordinated same-block buying. Not safe to gate on GMGN's
 Elysium API readings until re-checked; our own on-chain readings (holders, top 10, early buyers, same-block groups) work.
+
+## Montra on-chain layout (job elt1534, BOZO) — 2 Dec 15:35 UK
+- Montra coin = Uniswap V4 pool on PoolManager 0xe2e1…23f1, currency0 = native HYPE, currency1 = token, hook 0x6b12…f8ec (dynamic-fee flag, tick spacing 200). Supply 1e9.
+- V4 Swap amount0 < 0 = buy (trader pays HYPE), > 0 = sell. Market cap (HYPE) = 1e9 / (sqrtPriceX96/2^96)^2. Start ≈ 42.3 HYPE (≈ $2.8K at HYPE $66).
+- Hook event 0x15730ea8… data = [isBuy, amount, fee, share]; share = 40% of fee. Fee is DYNAMIC: EGG 1.0% of volume, EQUATOR 2.0%, small coins up to ~3% (Axiom shows "Tax 1%" on EGG).
+- Creator can buy in the launch transaction (BOZO 32% for 19.8 HYPE; EGG 75.1% for 127.8 HYPE).
+
+## First Montra scan (job mts1545: launches 14:18–15:19 UK, followed to 15:39) — HYPE $66
+- 728 Montra launches in the hour. 80% got NO buy after the creator in 20 min. Peak ≥$20K: 3 (0.4%); ≥$100K: 2 (0.3%).
+- All Montra volume $494K/h; launchpad fees $7.8K/h (1.6% of volume — dynamic fee).
+- v1 counted the creator's own launch buy in the peak (it alone lifts many coins to $5–20K at minute 0); v2 ignores it.
+- EGG 0xcb0b…b6b5 (15:19:02): creator bought 75.1% for $8.5K in the launch tx and held 3.7% at 1 min. Looks: 1m $53K/45 holders/top10 37%; 5m $80K/105/31.5%/vol $74K/fees $744; 10m $177K/267/12.8%; 15m $196K/326/12.5%; peak $216K at 13.0 min; 20m $169K/316/12.7%, vol $213K, fees $2.1K. Snipers ≤1s 1, ≤3s 3, ≤10s 6.
+  - REFEREE: Axiom at 20 min: 323 holders, top10 12.68%, ATH $216K → ours 316 / 12.7% / $216.1K. GMGN API now 354 holders, top10 12.6% (fresh this time). GMGN total_fee 2.15, trade_fee 1.88 — HYPE? Our trader gas in the first 300 tx = 0.358 HYPE, so GMGN "fees" is probably trader gas (unproven).
+- EQUATOR 0x3fa2…4cc3 (14:44): 55 wallets bought within 1 s (2 same-block groups, 58 wallets), $117K at 1.3 min, $2.8K by 5 min, 6 holders left — bundled pump-and-dump. GMGN API: 8 holders, snipers 0 (misses it).
+- PONZI 0x7bb6…f12f (15:00): $13.5K at 1.3 min, slow, $22K at 35 min; 10 same-block groups.
