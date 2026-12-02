@@ -4392,3 +4392,8 @@ bdf8a48 (started 14:36:43). MODE TRENCH again since 15:03:56 — under bdf8a48 T
 ### Check 16:12 UK 2 Dec (run by the owner; data 16:07)
 - bdf8a48, RSS 915 MB, mode SLEEP. LIVE on, not paused, no mismatch. Wallet 0.7465 SOL, nothing held. 365 trades, result −1.2909.
 - Orders 397–401: BadBunny ≈ flat (0.0511, 20% trail); G −55% (bought 16:02:41, the 20% trail sold 16:03:15 — it fell past the stop in one move); FOREVER buy lost (no Jupiter quote). 0 refusals, 0 lookup diagnostics. Running counts: buy quote failures lost 10.
+
+### Check 16:24 UK 2 Dec (data 16:23)
+- bdf8a48, RSS 1,017 MB, mode now SURF (60% trail). LIVE on, not paused, no mismatch. Wallet 0.6077 SOL + 2 held (SPD-01 no price; BUFFETT ~0.048) ≈0.70 in all. 375 trades, result −1.3820.
+- Orders 402–411: BALUN by hand +7%; KINDNESS by hand −10%; BULLCEMBER −16% and SPEEDY −42% (20% trail in SLEEP). 0 refusals, 0 lookup diagnostics.
+- Since live start: wallet 2.05 SOL in (0.35 + 1.7) → ≈0.70 now incl. held coins.
