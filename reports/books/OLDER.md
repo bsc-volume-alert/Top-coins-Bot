@@ -4858,3 +4858,7 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
   - sells: BUFFETT, BFT's Legacy, SpaceX.
   - no reading in time: UFO.
 - **Still no HIT50-NOW wallet buy since 19:24.**
+
+### Check 23:19 UK 2 Dec (data 23:17, state 23:14:03) — new since the last entry
+- 58bc3da (no CONFIRM deploy yet), SLEEP, live on, not paused, no mismatch, rss 1,022 MB at 230 min. Wallet 0.1574 SOL at 23:14:00 (UNDER 0.5), nothing held. Live total −1.880 SOL (509 trades).
+- CLOUT BHyQZ2 NEW-10M −24.9% (trail, 25 s); MoonMan 2NKSno HIT100-NOW +13.8% (trail, 3 s after the buy).
