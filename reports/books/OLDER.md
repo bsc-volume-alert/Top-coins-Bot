@@ -4301,3 +4301,6 @@ Restarted onto 192aa82 at 11:54:59; live ON again 11:55:07 ("wallet journal reco
 - 192aa82 since 11:55, RSS 819 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 0.9436 SOL, nothing held. 317 trades, result −1.0938.
 - Orders 346–350, all sold by the owner's hand: 3htCqL +5%, BtXaHg −20%, Ggec5n −20%. 0 refusals to sign; 0 lookup-table diagnostic lines (no failed reads since the fix).
 - Owner's 12:37 screenshot (paper Held now): of 9 wallet coins live bought 5 (duh +34%, EI +24%, 2027 −5%, PR −15%, 6NkaU1 −23% by hand); missed GVzhPxhx and BATTLE (old 0.3 SOL daily limit, since removed), OFFCUT (48.8% impact), HIPE (no Jupiter quote). Paper Held now lists any coin a WIDER paper stop still holds — not the wallet row live follows.
+
+### Check 2 Dec 12:48 UK (data 12:45)
+192aa82, TRENCH, quiet: no live orders since 12:22. No positions. Live total −1.094 SOL / 317. Wallet 0.9436 SOL at 12:45, 1 token account (dust), no mismatch, 0 errors. RSS 851 MB at 50 min. Entries 4039.
