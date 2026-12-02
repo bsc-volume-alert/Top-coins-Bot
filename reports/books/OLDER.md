@@ -4108,3 +4108,8 @@ Same lesson as 1 Dec 16:27–16:39: TRENCH unwatched = rug-guard sales at −40�
 
 ### Check 2 Dec 02:02 UK (data 01:55)
 Still TRENCH (since 01:21:42). PQB HpRQLN NEW-5M bought 01:50:06, rug guard 01:50:26: −69.8% (−0.036; paper −42%) — 5th rug-guard loss in TRENCH tonight (5 of 5). Held: SANTA 8BBVWB NEW-5M since 01:31 (still no value read); 4DRZLW NEW-5M bought 01:54:54. Live total −0.451 SOL / 234. Wallet 1.5806 SOL at 01:54, 2 token accounts, no mismatch, 0 errors. RSS 943 MB at 100 min. Entries 3901.
+
+### Check 02:07 UK 2 Dec (data 02:05) — TRENCH losing fast
+- 64ef493 since 00:13, RSS 943 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 1.4973 SOL + 2 held (8BBVWB, 6AvxCB; no price yet). Result −0.5345 over 237 trades (≈ −0.43 with the two held at cost). Wallet fell 1.7760 → 1.4973 since 00:54.
+- Orders 256–266: five TRENCH rug-guard sales, every one a big loss: D1FkzW 0.0254 (−49%), GjnoQp 0.0194 (−61%), 54JFD3 0.0237 (−53%), HpRQLN 0.0156 (−69%), 4DRZLW 0.0198 (−60%). The rug guard triggers at 0.6× (−40%) but the real sales land 9–29 points lower — these coins fall too fast for the guard. 5pSJVa buy lost ("Failed to get quotes").
+- Running counts: price-impact refusals 3; buy quote failures lost 5; sale quote failures 2; on-chain slippage failures 2.
