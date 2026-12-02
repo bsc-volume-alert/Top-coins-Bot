@@ -4252,3 +4252,6 @@ Still TRENCH. Kibo CHTRyf FARM-21K still held at 10:29 (31 min, no value read, n
 ### Check 10:34 UK 2 Dec (data 10:32)
 - 64ef493, RSS 913 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 0.8051 SOL + 3 held (CHTRyf, 4wwpWc no price; 6NkaU1 ~0.052) ≈0.95 SOL in all. 294 trades, result −1.1806 (held coins without a price counted as lost). Orders 324–326: three buys, no sales. No new refusals.
 - Owner asked for the site link 10:03; the key I sent (old tracker key) was wrong — this site's key is WEB_KEY in /root/older/.env; gave him the Safari-history and Termius one-liner routes.
+
+### Check 2 Dec 10:49 UK (data 10:42)
+Still TRENCH. Hold 4wwpWc NEW-5M rug guard −55.1% (paper −36%). Kibo CHTRyf FARM-21K still held at 10:39 (39 min, no value read). 6NkaU1 FAST-3M 0.0462 (−10%). 6fZGmy HIT50-NOW bought 10:41:35. Live total −1.163 SOL / 295. Wallet 0.8284 SOL at 10:38, 3 token accounts, no mismatch, 0 errors. RSS 836 MB at 625 min. Entries 4011.
