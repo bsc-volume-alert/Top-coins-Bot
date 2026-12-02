@@ -1,3 +1,4 @@
+// v3 (15:30 UK): every launch looked up (no 400 cap), launches per hour, GMGN launchpad name per launcher, raw GMGN stat fields.
 // READ-ONLY market research (owner 2 Dec 2026 15:13 UK: "go ahead… market research… very important we get this data"): Elysium
 // (Kinetiq L2, chain 99901). v2 (15:25 UK): the explorer API was not where the docs said, so everything comes from the free
 // public RPC (https://rpc.elysium.kinetiq.xyz), which answered. Steps:
@@ -43,11 +44,14 @@ for (const u of ["https://elysium.kinetiq.xyz/api?module=block&action=eth_block_
 const from = latest - BACK; const mints = (await logsRange({ topics: [TRANSFER, ZERO_T] }, from, latest, 2000)).filter((l) => l.topics.length === 3);
 const firstMint = new Map(); for (const l of mints) { const a = low(l.address); if (!firstMint.has(a)) firstMint.set(a, l); }
 console.log(`\n== LAUNCH SCAN: ${firstMint.size} tokens minted in the last ${BACK} blocks (${mints.length} mint transfers) ==`);
-const launched = []; let txLook = 0;
-for (const [a, l] of firstMint) { if (txLook >= 400) break; txLook++; let to = null, sender = null; try { const tx = await rpc("eth_getTransactionByHash", [l.transactionHash]); to = low(tx.to); sender = low(tx.from); } catch {}
-  launched.push({ addr: a, block: num(l.blockNumber), tx: l.transactionHash, launcher: to, sender, sym: await symbol(a) }); }
+const launched = []; const needSym = want.some((w) => !/^0x/i.test(w));
+for (const [a, l] of firstMint) { let to = null, sender = null; try { const tx = await rpc("eth_getTransactionByHash", [l.transactionHash]); to = low(tx.to); sender = low(tx.from); } catch {}
+  launched.push({ addr: a, block: num(l.blockNumber), tx: l.transactionHash, launcher: to, sender, sym: needSym ? await symbol(a) : null }); }
+for (const x of launched.slice(-60)) if (!x.sym) x.sym = await symbol(x.addr);
 const byL = new Map(); for (const x of launched) byL.set(x.launcher, (byL.get(x.launcher) || 0) + 1);
-console.log("launches per contract called (launcher = launchpad):"); for (const [l, n] of [...byL.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15)) console.log(`  ${l} · ${n} tokens · e.g. ${launched.filter((x) => x.launcher === l).slice(0, 4).map((x) => x.sym).join(", ")}`);
+const hours = (latest - from) * 0.101 / 3600; console.log(`launches per contract called (launcher = launchpad) — ${(firstMint.size / hours).toFixed(0)} launches/hour overall:`);
+const topL = [...byL.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15);
+for (const [l, n] of topL) { const ex = launched.filter((x) => x.launcher === l).slice(-3); for (const x of ex) if (!x.sym) x.sym = await symbol(x.addr); console.log(`  ${l} · ${n} tokens (${(n / hours).toFixed(1)}/h) · e.g. ${ex.map((x) => x.sym + "@" + x.addr).join(", ")}`); }
 // ---------- 2. per coin ----------
 const pickers = want.map((w) => { const m = w.match(/^(0x[0-9a-f]+)\.\.([0-9a-f]+)$/i); if (m) return (x) => x.addr.startsWith(low(m[1])) && x.addr.endsWith(low(m[2]));
   if (/^0x[0-9a-fA-F]{40}$/.test(w)) return (x) => x.addr === low(w); return (x) => (x.sym || "").toUpperCase() === w.toUpperCase(); });
@@ -82,9 +86,12 @@ async function gm(path, q) { if (!gcall || gmCalls >= 12) return { err: "skipped
 const probe = targets[0] || launched[launched.length - 1]; let gmChain = null;
 if (probe) { console.log(`\n== GMGN API test on ${probe.sym} ${probe.addr} ==`);
   for (const ch of ["elysium", "elys", "ely", "kinetiq", "99901", "hyperevm"]) { const r = await gm("/v1/token/info", { chain: ch, address: probe.addr }); console.log(`chain="${ch}": ` + (r.ok ? "ANSWERED" : r.err)); if (r.ok) { gmChain = ch; break; } } }
-if (gmChain) for (const t of targets.slice(0, 5)) { const r = await gm("/v1/token/info", { chain: gmChain, address: t.addr }); if (!r.ok) { console.log(`${t.sym}: GMGN ${r.err}`); continue; }
+if (gmChain) { console.log("\n== GMGN launchpad name per launcher (one recent token each) ==");
+  for (const [l] of topL.slice(0, 6)) { const x = launched.filter((y) => y.launcher === l).slice(-1)[0]; if (!x) continue; const r = await gm("/v1/token/info", { chain: gmChain, address: x.addr });
+    console.log(`  ${l} → ${r.ok ? `launchpad "${r.ok.launchpad ?? "-"}" platform "${r.ok.launchpad_platform ?? "-"}" status ${r.ok.launchpad_status ?? "-"} progress ${r.ok.launchpad_progress ?? "-"} (${x.sym})` : r.err}`); } }
+if (gmChain) for (const t of targets.slice(0, 2)) { const r = await gm("/v1/token/info", { chain: gmChain, address: t.addr }); if (!r.ok) { console.log(`${t.sym}: GMGN ${r.err}`); continue; }
   let g = null; try { g = parseInfo(r.ok, null, false); } catch {}
   console.log(`${t.sym}: GMGN top10 ${pc(g?.top10)} · bundlers ${pc(g?.bundlers)} · snipers ${pc(g?.snipers)} · insiders ${pc(g?.insiders)} · phishing ${pc(g?.phishing)} · fresh ${pc(g?.fresh_wallets)} · dev ${pc(g?.dev_hold)} · holders ${g?.holders ?? "-"} · sniper wallets ${g?.sniper_wallets ?? "-"} · bundler wallets ${g?.bundler_wallets ?? "-"} · launchpad ${g?.launchpad ?? "-"}`);
   if (t.ours) console.log(`${t.sym}: OURS  top10 wallets ${pc(t.ours.top10w)} · holders ${t.ours.holders} · buyers ≤10 blocks ${t.ours.early10} · ≤30 ${t.ours.early30} · 3+ same-block groups ${t.ours.groups} · fresh ${t.ours.fresh}/30`);
-  if (t === targets[0]) console.log("GMGN raw fields: " + Object.keys(r.ok).slice(0, 70).join(", ")); }
+  if (t === targets[0]) { const J = (v) => JSON.stringify(v ?? null).slice(0, 900); console.log("GMGN stat: " + J(r.ok.stat)); console.log("GMGN wallet_tags_stat: " + J(r.ok.wallet_tags_stat)); console.log("GMGN dev: " + J(r.ok.dev)); console.log(`GMGN launchpad ${r.ok.launchpad} · platform ${r.ok.launchpad_platform} · status ${r.ok.launchpad_status} · progress ${r.ok.launchpad_progress} · holders ${r.ok.holder_count} · liquidity ${r.ok.liquidity} · price ${r.ok.price?.price ?? JSON.stringify(r.ok.price).slice(0,120)} · supply ${r.ok.total_supply} · circ ${r.ok.circulating_supply}`); } }
 console.log(`\ncalls: RPC ${rpcCalls} · GMGN ${gmCalls} · ${((Date.now() - t0) / 1000).toFixed(0)} s`);
