@@ -4093,3 +4093,6 @@ SLEEP, losing run: 7 trail sales since 00:30, none won. BUFFETT 3zFYHL HIT50-NOW
 ### Check 01:03 UK 2 Dec (data 00:54)
 - 64ef493 since 00:13, RSS 1,017 MB, mode SLEEP. LIVE on, not paused, no mismatch (USDC dust listed as foreign). Wallet 1.7760 SOL, nothing held. 223 trades, −0.2559 SOL since live start (−0.1945 at 23:59).
 - Orders 234–250 since the fix: 9 round trips, none won much — B9eCGg hand +3%, GKe6FT ≈ flat, E8cEaZ −2%, 7QhD3E −5%, 49QyM8 −6%, 9bno4e −9%, 3zFYHL/55WCm2/HJbh7N −25 to −26% (all trail, most within 30 s). No quote or slippage failures, no refusals to sign.
+
+### Check 2 Dec 01:13 UK (data 01:04)
+SLEEP, quiet. No trades since 00:52. UNCRUSTABLES HuCQrR HIT50-NOW buy failed (Jupiter no quotes; paper −13%). Live total −0.256 SOL / 223. Wallet 1.7760 SOL at 01:04, 1 token account (dust), no positions, no mismatch, 0 errors. RSS 822 MB at 50 min. Entries 3890.
