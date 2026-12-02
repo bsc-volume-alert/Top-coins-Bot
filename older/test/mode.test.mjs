@@ -44,11 +44,12 @@ import { path, H } from "./helpers.mjs";
 const pool = (mode) => { BOOK_MODE.row = true; const M = "MintAAApump", e = mkEngine(); e.feedUp(T0); e.coin(M, { pool: "PoolA", createTs: T0 - 2 * H }); e.setBooks(S.booksOf("older-11")); e.setMode(mode);
   path(e, T0, T0 + 600, () => 100_000, 60, { sol: 10 }); for (let k = 0; k < 4; k++) swap(e, T0 + 600 + k * 30, 100_000, { sol: 300 }); swap(e, T0 + 760, 100_000); swap(e, T0 + 762, 100_000);
   const en = [...e.entries.values()].find((x) => x.families.includes("VOL100K")); BOOK_MODE.row = false; return { e, en, row: () => en.versions.find((v) => v.policy === "mode"), t20: () => en.versions.find((v) => v.policy === "trail" && v.stop === 0.2) }; };
-test("TRENCH: the wallet row holds through a 30% fall that sells the 20% rows, and sells only on the 60% rug guard", () => {
+test("TRENCH (owner 2 Dec 14:01 UK): the wallet row sells NOTHING automatically — it holds through a 30% fall and through a 67% fall; no rug guard", () => {
   const { e, en, row, t20 } = pool("trench"); assert.ok(en && en.status === "filled"); assert.ok(row(), "a new buy carries the wallet row");
   let t = T0 + 800; for (const mc of [150_000, 180_000, 125_000, 125_000]) { swap(e, t, mc); t += 5; }
   assert.equal(t20().status === "open", false, "the 20% research row has sold"); assert.equal(row().status, "open", "the wallet row holds in TRENCH");
-  for (const mc of [60_000, 60_000, 60_000]) { swap(e, t, mc); t += 5; } assert.notEqual(row().status, "open", "a fall of more than 60% from the high: the rug guard sells"); assert.match(String(row().reason), /rug guard/);
+  for (const mc of [60_000, 60_000, 60_000]) { swap(e, t, mc); t += 5; } assert.equal(row().status, "open", "a fall of more than 60% from the high: still held — no rug guard");
+  for (const mc of [250_000, 250_000, 250_000]) { swap(e, t, mc); t += 5; } assert.ok(row().status === "open" && !row().half, "2.5x in TRENCH: no half sold");
 });
 test("leaving TRENCH: the 20% stop takes over from that moment (its high starts again), and SURF sells on it", () => {
   const { e, en, row } = pool("trench"); let t = T0 + 800; for (const mc of [150_000, 180_000, 125_000, 125_000]) { swap(e, t, mc); t += 5; } assert.equal(row().status, "open");
@@ -58,9 +59,9 @@ test("leaving TRENCH: the 20% stop takes over from that moment (its high starts 
 test("SURF and SLEEP: the wallet row is half at 2× + 20% — it sells half at 2×", () => {
   const { e, row } = pool("surf"); let t = T0 + 800; for (const mc of [150_000, 210_000, 230_000, 230_000, 230_000]) { swap(e, t, mc); t += 5; } assert.ok(row().half || row().status === "scaling", "half sold (or being sold) at 2×");
 });
-test("SURF 50% (owner 1 Dec 16:02 UK): in SURF every wallet buy trails 50%; SLEEP stays 20%; TRENCH is the rug guard", async () => {
+test("SURF 60% (owner 2 Dec 14:01 UK; was 50%): in SURF every wallet buy trails 60%; SLEEP stays 20%", async () => {
   const { modeStop } = await import("../src/book.mjs"); const v = { stop: 0.2 };
-  for (const f of [["HIT50-NOW"], ["HIT100-NOW"], ["NEW-5M"], ["NEW-5M", "HIT50-NOW"], ["BACK50"]]) assert.equal(modeStop({ families: f }, v, "surf"), 0.5, f.join("+"));
+  for (const f of [["HIT50-NOW"], ["HIT100-NOW"], ["NEW-5M"], ["NEW-5M", "HIT50-NOW"], ["BACK50"]]) assert.equal(modeStop({ families: f }, v, "surf"), 0.6, f.join("+"));
   assert.equal(modeStop({ families: ["HIT50-NOW"] }, v, "sleep"), 0.2); assert.equal(modeStop({ families: ["NEW-5M"] }, v, "sleep"), 0.2);
   assert.equal(modeStop({ families: ["HIT50-NOW"] }, v, "trench"), S.TRENCH_GUARD);
 });

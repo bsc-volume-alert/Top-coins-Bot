@@ -201,10 +201,10 @@ test("FARM-21K (owner 30 Nov 2026): the holder pattern only at $10K–21K, bough
     const row = () => e.versions.find((v) => v.policy === "mode"); assert.ok(row(), "the wallet row");
     w.setMc(A, 50_000); await w.price(11); assert.equal(row().status, "open", later + ": nearly 3×, no half"); assert.ok(!row().half);
     w.setMc(A, 20_000); await w.price(11); assert.equal(row().status, "open", later + ": −60% from the high, no trail");
-    w.setMc(A, 4_000); await w.price(11); assert.equal(row().reason, "buy-stop", later + ": the 70% safety stop");
+    w.setMc(A, 4_000); await w.price(11); if (later === "trench") assert.equal(row().status, "open", "TRENCH (owner 2 Dec 14:01 UK): nothing automatic, not even the safety stop"); else assert.equal(row().reason, "buy-stop", later + ": the 70% safety stop");
   }
   BOOK_MODE.row = true; const w = world({ books: [...POOL, "FARM-21K"] }); w.eng.setMode("trench"); w.add(A, T0, C); w.t = T0 + 20; await w.pass(); w.t = T0 + 301; await w.pass(); await w.price(1.1); BOOK_MODE.row = false;
-  const [e] = w.of("FARM-21K"); w.setMc(A, 90_000); await w.price(11); assert.equal(e.versions.find((v) => v.policy === "mode").reason, "target", "sold at $85K");
+  const [e] = w.of("FARM-21K"); w.setMc(A, 90_000); await w.price(11); assert.equal(e.versions.find((v) => v.policy === "mode").status, "open", "TRENCH (owner 2 Dec 14:01 UK): the wallet row has no target sale — he sells"); assert.ok(e.versions.some((v) => v.policy !== "mode" && v.reason === "target"), "the other rows are sold at $85K");
 });
 
 test("NEW-FOUND (owner 30 Nov 2026 17:10 UK, after the missed SLOP): a coin the newest-coins list never showed — handed in by the pool feed (any quote token) or found on Jupiter's top lists — is measured at the same looks and bought by NEW-FOUND only; a coin the list showed is only counted", async () => {

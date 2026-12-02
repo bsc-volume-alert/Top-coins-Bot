@@ -98,7 +98,7 @@ export const HITSCREEN = { sells: 2500, top10_min: 0.14, top10_max: 0.35, phish_
 // trading by hand. Buying: SLEEP as below; SURF and TRENCH every running book. Selling (the WALLET row, policy "mode", see book.mjs): SLEEP and
 // SURF = half at 2×, the rest on a 20% trailing stop; TRENCH = no automatic sale except a rug guard (TRENCH_GUARD below the row's high). Leaving
 // TRENCH: the 20% stop (and half at 2×) take over from that moment — the high starts again from the price then. Old names are read as the new.
-export const MODE_OLD = { safe: "sleep", degen: "surf" }, TRENCH_GUARD = 0.6, MODE_STOP = 0.2, SURF_STOP = 0.5; // SURF_STOP (owner 1 Dec 16:02 UK): in SURF every wallet buy trails 50% (half at 2× kept) — he trades actively by hand in SURF; SLEEP stays 20%
+export const MODE_OLD = { safe: "sleep", degen: "surf" }, TRENCH_GUARD = 0.6, MODE_STOP = 0.2, SURF_STOP = 0.6; /* owner 2 Dec 14:01 UK: SURF trails 60% (was 50%); TRENCH sells nothing automatically — the rug guard is gone */ // SURF_STOP (owner 1 Dec 16:02 UK): in SURF every wallet buy trails 50% (half at 2× kept) — he trades actively by hand in SURF; SLEEP stays 20%
 // SURF WIDER (owner 29 Nov 2026 23:47 UK "go"): in SURF the wallet row of a HIT50-NOW / HIT100-NOW / BACK buy trails 30% (half at 2× kept); a buy
 // a NEW book shares stays at 20%. History to 29 Nov 06:06, screened HIT buys (123): half at 2× + 20% +0.62 SOL, + 30% +0.72, + 25% −0.99, + 40% −6.14;
 // the NEW books' wallet buys (410): + 20% −7.48, + 30% −19.17 — so the NEW books stay at 20%. SLEEP stays 20%; TRENCH stays the rug guard.

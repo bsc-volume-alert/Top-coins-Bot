@@ -26,11 +26,11 @@ export function newEntry({ mint, pool, ag, t, families, features, mc, px, eviden
     status: "pending", fill: null, versions, runner: { maxX: null, horizonDone: false, partial: false, reached: {} }, flags: [] };
 }
 // THE WALLET ROW (spec MODES, 29 Nov 2026): one extra row per buy, policy "mode", whose rule follows the mode the owner has chosen on the
-// page at each moment — SLEEP / SURF: half at 2×, the rest on a 20% trail; TRENCH: no sale but the rug guard. The research rows are untouched.
+// page at each moment — SLEEP: half at 2×, the rest on a 20% trail; SURF: half at 2×, the rest on a 60% trail; TRENCH: no automatic sale at all (owner 2 Dec 14:01 UK). The research rows are untouched.
 export const BOOK_MODE = { m: "surf", row: false }; // row: the live run carries the wallet row (main.mjs); tests and replays do not unless they ask
 export const setBookMode = (m) => { BOOK_MODE.m = m; };
 /** the wallet row's stop in the current mode (spec MODES, SURF_WIDE): TRENCH the rug guard; SURF 30% for a HIT50/100-NOW or BACK buy no NEW book shares; else the row's own 20% */
-export const modeStop = (e, v, m = BOOK_MODE.m) => m === "trench" ? S.TRENCH_GUARD : m === "surf" ? S.SURF_STOP : v.stop; // SURF: 50% for every buy (owner 1 Dec 16:02 UK)
+export const modeStop = (e, v, m = BOOK_MODE.m) => m === "trench" ? S.TRENCH_GUARD : m === "surf" ? S.SURF_STOP : v.stop; // SURF: 60% for every buy (owner 2 Dec 14:01 UK; was 50%); the trench value is never used — TRENCH sells nothing automatically
 export const versionsFor = (e, family, policy = "trail") => e.versions.filter((v) => v.stall === S.clockTag(family) && v.policy === policy);
 export function setNextId(n) { NEXT = Math.max(NEXT, n); }
 const live = (v) => v.status === "open" || v.status === "scaling" || v.status === "selling";
@@ -210,6 +210,9 @@ export function observe(e, st, t, cov) {
     if (!(v.maxEq >= (v.got + val) / COST)) v.maxEq = (v.got + val) / COST; // DISPLAY ONLY: the best the row was actually worth (banked half + what is still held); maxX is the full original position
     const before = q && v.lastT != null ? { t: v.lastT, x: v.lastX } : null; // routed quotes only: what the look BEFORE this one showed (kept on the row if this look triggers the stop)
     v.lastX = (v.got + val) / COST; v.lastT = q ? (sellQuote(st, v.tok)?.t ?? t) : t; // what this row would be worth if sold now (banked half included); for a routed quote, the time of THAT quantity's own quote — another quantity's newer reply never makes it look current
+    // TRENCH = NOTHING AUTOMATIC (owner 2 Dec 14:01 UK: "trench mode is just me… I buy, I sell"): the wallet row is valued and its high kept, but
+    // no rug guard, no stop, no half at 2×, no target sale — only his hand sale (and the 24-hour limit every buy has). Every book, FARM-21K included.
+    if (v.policy === "mode" && BOOK_MODE.m === "trench") continue;
     // THE TARGET SALE (spec FARM; e.tp = a multiple of cost, set on a buy of a book that has one — no other buy has it): the row
     // is sold the moment the WHOLE original position is worth e.tp × its cost. A row whose half-sale is waiting is left to it.
     if (e.tp != null && v.status === "open" && full != null && full >= e.tp * COST) { trigger(v, t, "target", val); if (q) v.trig = { peak: v.peak, level: e.tp * COST * (v.tok / e.fill.tok), seen: val, before }; continue; }
