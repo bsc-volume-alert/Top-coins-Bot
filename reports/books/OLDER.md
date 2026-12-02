@@ -4378,3 +4378,7 @@ bdf8a48 (started 14:36:43). MODE TRENCH again since 15:03:56 — under bdf8a48 T
 - Owner sold all four by hand 15:20–15:22 (LIVE page): Unity −17.4% (paper t20 −7.3%), FAIL −1.3% (t20 −20%), AICOIN AB7z2w +6.3% (t20 −14%), USELESS −39.9% in 3 min (t20 −12.6%; bought at $45.6K, sold $27.4K).
 - New live buys: AICOIN 7vmLpZ NEW-15M 15:27:59 (bought $53.7K; paper t20 −22.5%) held; Hhk4ju HIT50-NOW 15:32:38 (log only, after snapshot).
 - Live total −1.320 SOL (356 trades). Wallet 0.7170 SOL at 15:30:51.
+
+### Check 15:52 UK 2 Dec (data 15:49)
+- bdf8a48, RSS 996 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 0.7760 SOL, nothing held. 361 trades, result −1.2614 (−1.2936 at 15:20).
+- Orders 382–396, all sales by the owner's hand: Pear +17%, AICOIN +15% then +13% (bought twice), FAIL +2%, pumpv2 −8%, Unity −15%, USELESS −38%. Missed buys: WARREN refused at 76.7% price impact (cap 40%); BRK no Jupiter quote. 0 refusals to sign, 0 lookup diagnostics. Running counts: price-impact refusals 5; buy quote failures lost 9.
