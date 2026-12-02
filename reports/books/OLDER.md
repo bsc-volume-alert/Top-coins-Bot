@@ -4752,3 +4752,8 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
   - Plato: −55%.
   - PLATO (2nd coin): +8%.
 - 0 refused to sign; 0 lookup diagnostics; no errors.
+
+### Check 20:13 UK 2 Dec (data 20:04, state 20:04:02) — new since 19:56
+- 58bc3da, SLEEP, live on, not paused, no mismatch, 0 errors, rss 861 MB at 40 min.
+- **WALLET 0.2785 SOL at 20:03:58 — UNDER 0.5**, nothing held. Live total −1.759 SOL (462 trades).
+- Three NEW-5M buys of three different "PLATO" coins in 3 min, all sold by the 20% trail: PLATO 4hHSic −19.5% (21 s); Plato 5hcC4M −54.7% (9 s); PLATO DpcJds +8.2% (2 min). Net ≈ −0.033 SOL.
