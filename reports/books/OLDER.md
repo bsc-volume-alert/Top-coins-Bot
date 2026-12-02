@@ -4311,3 +4311,8 @@ Restarted onto 192aa82 at 11:54:59; live ON again 11:55:07 ("wallet journal reco
 ### Check 13:12 UK 2 Dec (data 13:02)
 - b750931 (paper page: paper first, last 15 real trades) running since 12:52:12, RSS 1,092 MB, mode TRENCH. LIVE on, started, not paused, no mismatch. Wallet 0.9109 SOL, nothing held. 319 trades, result −1.1265.
 - Orders 351–352: PJ.2.1 −62% (rug guard, 1.5 min). 0 refusals, 0 lookup diagnostics.
+
+### 13:16 UK 2 Dec — owner asked about 7Eeq12… = BPROP (BlastieProp)
+- Not bought, paper or live. Probe job e7q1313: launched 00:33 UK on stonkfun / Raydium LaunchLab (not pump.fun), stayed under $16K for ~12 h, graduated to its Raydium pool at 12:42 UK and then ran (1 h +557%; $52–76K at 13:15, but −71% in the last 5 min). The bot measured it 4 times as a new coin at creation (when it was ~$3–13K) and never again: our books that buy a migration (HIT50/HIT100) only watch pump.fun coins moving to their own SOL pool, so a LaunchLab graduation is outside every book.
+- Profile at the probe: 914 holders, top 10 19%, bundlers 22% (310 wallets), bots 47%, phishing 10%, fees 43 SOL, twitter blastielab.
+- Option for the owner: a research paper book on LaunchLab graduations (paper only) to see whether they are worth adding.
