@@ -4458,3 +4458,42 @@ bdf8a48 (started 14:36:43). MODE TRENCH again since 15:03:56 — under bdf8a48 T
 - rss 1,247 MB only 5 min after the restart (was 893 MB at 35 min this afternoon) — watch it.
 - jelq 2ZxSEv NEW-5M bought 17:52:56, sold by the SLEEP 20% trail 17:53:24 at −22.2%. TRENCH Ervept NEW-5M sold by owner's hand 17:54:25 at −16.3%.
 - Wallet 0.6476 SOL at 18:07:35, nothing held. Live total −1.390 SOL (408 trades). No live buys since 17:53.
+
+## LIVE WALLET FULL ANALYSIS — 2 Dec 18:30 UK (owner 18:17: "full data analysis… all the tokens that have gone live")
+Data: older-data published 18:15 UK. status.live.trades: 199 coins with real money since live start (1 Dec 08:37 UK), all closed. The paper "ret" variants of the same buys are used for the what-if numbers: t = trail, h = half at 2× + trail, b = stop measured from the buy. They are adjusted by the measured live-vs-paper gap, which is a median of −2.1 points on 153 rule sales (paper tracks real fills closely). Stake 0.05 SOL.
+- **Overall:** 199 coins, −1.440 SOL, average −13.7%, median −18%, 24% won. Without the best coin (Kibo +0.134): −1.575.
+- **By who sold:**
+  - Owner by hand: 46 coins, **+0.214**, 41% won. Hand sales beat the SLEEP rule on 34 of 46 coins; the SLEEP rule on the same 46 coins would have made −0.197.
+  - Rule sales in SLEEP: 99 coins, −0.212.
+  - Rule sales in TRENCH (the old buy-stop): 33 coins, −0.914.
+  - Trench rug guard: 17 coins, −0.387.
+  - SURF trail: 4 coins, −0.142.
+- **Trench while not watching:** 50 coins bought in TRENCH and not sold by hand made −1.301. The SLEEP rule on the same 50 coins would have made −0.412. **About 0.89 SOL of the 1.44 SOL loss came from TRENCH running unattended.**
+- **The night of 2 Dec, 00:00–09:00 UK:** 41 coins, −0.777. The SLEEP rule on the same coins would have made −0.294.
+- **No exit rule makes these 199 buys profitable.** What each rule would have made on all 199 coins:
+  - h20 (SLEEP): −0.83, the best of all the rules.
+  - t20: −0.98.
+  - t30: −0.99.
+  - h40: −1.72.
+  - h50: −2.59.
+  - h60 (SURF): −3.27.
+  - b70 (hold to −70% from the buy): −7.07.
+  - Wider trails catch the big runners but lose more on the majority, which die at 1.0–1.5×: 119 of 199 never passed 1.5×, and they made −2.06 live.
+- **By book:**
+  - NEW-5M: 99 coins, −1.002. Under every exit rule, best t20 at −0.45. Coins bought under $20K market cap: 77 coins, −0.786.
+  - HIT50-NOW: 68 coins, −0.261. Close to break-even under the rules: t30 +0.05, h30 −0.05, h20 −0.18.
+  - The other books: 32 coins, −0.18 together.
+- **Runners (peak ≥ 2× after the buy):** 46 coins, +0.66 live. Peak ≥ 10×: 7 coins, +0.393.
+  - Biggest misses: BUFFETT peaked 17.5×, sold by hand after 2 minutes for +39% (h60 would have made +344%). ishoespeed peaked 17.8×, sold by hand for +217% (h20 would have made −9%). SWORDCAT peaked 21×, sold by the trail for +164%. Pear peaked 11.2×, hand +14%. Appix0 peaked 16.8×, rug guard +165%.
+  - Two Buffett copies, R.I.P-Buffett and RIP.BUFFETT, show peaks of 13× and 8.8× but lost −97% under the trench rug guard. Their paper trail versions also read −97%. The peak figures on these two are suspect; check them before using them.
+- **Small-sample hints (back-test only; not a rule yet):**
+  - HIT coins with 700 or more holders: 13 coins, +0.094 under the SLEEP rule.
+  - Sells in the last hour between 1,000 and 2,500: 29 coins, +0.024.
+  - Market cap $60–100K at the buy: 9 coins, +0.069.
+  - Buys between 19:00 and 24:00 UK: 45 coins, +0.062. This is the only positive time slot.
+- **Conclusions:**
+  1. The entries are the main problem. Even the best exit rule loses on these coins.
+  2. Unattended TRENCH was the single biggest avoidable loss, about 0.89 SOL.
+  3. Hand selling is the only positive part of the record, but quick hand sales (median hold 3.6 minutes) cut BUFFETT and Pear short.
+  4. SURF's 60% trail is the worst automatic rule on this set, about 2.4 SOL worse than SLEEP.
+  5. NEW-5M at low market caps is the biggest losing book.
