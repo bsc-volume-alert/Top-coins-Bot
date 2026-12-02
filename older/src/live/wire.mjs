@@ -76,7 +76,7 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
     if (lc.open(h.mint) || !lc.retryDue(h.mint)) return;
     if (!(lc.inventory(h.mint)?.tok > 0)) { if (!pendingBuy(h.mint, null)) lc.db.prepare("UPDATE hand SET state='dropped', why=? WHERE id=? AND state='waiting'").run("nothing held", h.id); return; }
     const claim = (oid) => lc.db.prepare("UPDATE hand SET state='sent', order_id=?, tries=COALESCE(tries,0)+1 WHERE id=? AND state='waiting'").run(oid, h.id).changes === 1;
-    const r = await lc.sell({ mint: h.mint, frac: h.frac, by: "hand", claim }); if (r.ok) stats.sold++;
+    const r = await lc.sell({ mint: h.mint, frac: h.frac, by: "hand", claim }); if (r.ok) { stats.sold++; balance(); } /* the wallet is read straight after a sale too (owner 2 Dec 13:41 UK) */
     if (r.id == null) lc.db.prepare("UPDATE hand SET why=? WHERE id=? AND state='waiting'").run(String(r.why || "").slice(0, 100), h.id); // refused before any order existed: still waiting
     followHand(); }
   async function onHand(id, frac) { const e = engine.entries.get(id); if (!e) return null; if (paperOf(e.mint) !== id && !pendingBuy(e.mint, id)) return null; return handSale(e.mint, frac, "paper button"); }
@@ -93,7 +93,7 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
   async function exitOne(p) { if (lc.open(p.mint) || !lc.retryDue(p.mint) || queue().some((h) => h.mint === p.mint)) return; /* his waiting hand sale goes first */ const pid = paperOf(p.mint), e = engine.entries.get(pid); if (!e) return; const v = e.versions?.find((x) => x.policy === "mode");
     let frac = 0, by = null; if (!v || (!live(v) && v.status === "closed") || e.manual?.closed) { frac = 1; by = `rule-all paper ${pid}`; } else if (v.half && !halfDone(p.mint, pid)) { frac = 0.5; by = `rule-half paper ${pid}`; }
     if (!frac) return; const r = await lc.sell({ mint: p.mint, frac, by });
-    if (r.ok) { stats.sold++; log(`[live] SALE ${frac < 1 ? "half" : "all"} ${p.mint.slice(0, 6)} (${v?.reason || "rule"})`); } else if (!["unknown", "submitted", "planned"].includes(r.state)) { stats.errors++; log(`[live] sale ${p.mint.slice(0, 6)} ${r.state || "refused"}: ${r.why}`); } }
+    if (r.ok) { stats.sold++; balance(); log(`[live] SALE ${frac < 1 ? "half" : "all"} ${p.mint.slice(0, 6)} (${v?.reason || "rule"})`); } else if (!["unknown", "submitted", "planned"].includes(r.state)) { stats.errors++; log(`[live] sale ${p.mint.slice(0, 6)} ${r.state || "refused"}: ${r.why}`); } }
   let lastFee = 0;
   async function coin(mint, flat) { // everything for one coin, in order: its open order resolved → his hand sales → the rule's sale (or sell-everything)
     for (const o of lc.unresolved().filter((x) => x.mint === mint)) await lc.resolve(o.id);
