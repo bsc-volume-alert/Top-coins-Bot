@@ -4349,3 +4349,6 @@ Other session pushed 552c9e5 at 14:08 (owner 14:01): SURF trails 60% (half at 2�
 ### Check 14:16 UK 2 Dec (data 14:02)
 - a6cfc59 since 13:42:27 — working: the wallet was read 13:57:06, one second after the EPEP sale. 552c9e5 (modes: SURF 60%, TRENCH nothing automatic) pushed ~14:07, not yet in this publish. RSS 1,202 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 0.8788 SOL, nothing held. 333 trades, result −1.1586.
 - Orders 359–366: GROKIA sold by hand 0.0942 (+83%); SIE by hand +10%; BwgcBr by hand −5%; KVT −57% and EPEP −73% (rug guard — EPEP was bought 13:53 on a later signal, after the owner asked about it). 0 refusals, 0 lookup diagnostics.
+
+### Check 2 Dec 14:28 UK (data 14:19)
+Restarted onto 552c9e5 at 14:09:35 (TRENCH now sells nothing automatically); live ON 14:09:46, not paused, TRENCH. Blueberry J5WZ83 NEW-5M rug guard 14:09:30 (last one under the old code): −63.7% (paper −12%). Tradition Bp2yV1 HIT50-NOW YOU −12.6% (2 min; paper −18%). Chip 8wdogW NEW-5M bought 14:11:38, hand sale asked 14:15:31; 9RH8ur NEW-5M bought 14:17:19, hand sale asked 14:19:15 (both after the snapshot). Live total −1.250 SOL / 338. Wallet 0.7879 SOL at 14:13, 2 token accounts, no mismatch, 0 errors. RSS 800 MB at 5 min. Entries 4072.
