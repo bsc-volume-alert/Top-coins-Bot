@@ -4286,3 +4286,7 @@ Still TRENCH; owner active. Other session pushed 192aa82 at 11:53 (pre-sign read
 
 ### 12:06 UK 2 Dec — deployed 192aa82 (stage 1 Jellykit fix, owner "go deploy" 11:53)
 - Running since 11:54:59; LIVE started, ready, not paused, no mismatch. Buys confirmed since: 3htCqL 11:58, BtXaHg 12:04. Wallet 0.9144 SOL at 11:59.
+
+### Check 12:09 UK 2 Dec (data 12:05)
+- 192aa82 (stage 1) since 11:54:59, RSS 837 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 0.9144 SOL + 1 held (3htCqL ~0.048; owner requested its hand sale 12:04). 312 trades, result −1.0749.
+- Orders 337–345: hand sales by the owner — 3iRfra +30% (0.0648, a BACK re-buy), 2X5bmu −13%, 6NkaU1 −23%, AaZTX9 −44%; FcjP3G −61% (rug guard). No refusals to sign, no lookup failures logged since the deploy.
