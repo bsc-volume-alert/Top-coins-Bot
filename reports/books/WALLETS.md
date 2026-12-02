@@ -93,3 +93,28 @@
 - Exits are NOT the other books' trailing stops; a fourth variant (d) using the bot's standard exit is added so the two can be compared.
 - Not built from this chat: the paper-bot chat was mid-change (commit 17:21, awaiting his paste). A ready-to-paste brief was given
   to him at 17:26 and 17:58.
+
+## 2 Dec 2026, 12:33–13:00 UK — Pois (CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump): buyers from the floor to $250K
+- Asked: "analyse the wallets buying 0–250k". Four reads (all fast path, none missing): 24 Nov→now (333,617 tx, 39,430 trades),
+  25 Oct→24 Nov (36,600 tx; nothing traded 25 Oct–10 Nov), band 24–28 Nov, and the first leg 9–15 Nov with holdings and funders.
+- **Timeline (UTC):** dead at ~$2.2K until 10 Nov 15:11 · slow buying to ~$11K by midday 12 Nov · first crowd spike 12 Nov 18:00–24:00
+  to $77K (475 wallets), back to ~$19K · base $17–45K · second spike 15 Nov 12:00–13:00, **first $250K at 12:55:38** (1,187 wallets
+  in six hours) · $70–215K range 16–28 Nov · breakout 28 Nov 21:20 from $115K, through $250K at 22:18:49 · ~$1.04M at the read.
+- **Band = 10 Nov 15:11 → 15 Nov 12:55:38:** 975 buying wallets, 1,786 SOL. By first entry:
+  floor under $10K — 53 wallets, 95 SOL in, 40 winners / 4 losers, profit 2,562 SOL, still hold 12.5% of supply;
+  first spike 12 Nov — 446 wallets, 817 SOL, 190 / 150, +1,899 SOL, hold 10.0%;
+  base $15–45K — 192 wallets, 208 SOL, 115 / 28, +373 SOL, hold 0.8%;
+  second spike 15 Nov — 284 wallets, 666 SOL, 131 / 93, +689 SOL, hold 5.6%.
+  Band buyers still hold 28.9% of supply (checked on-chain 12:41 UK). Profit = sells − buys + holdings at the last price.
+- **Not a WOOPY.** Largest single buy was 3.3% of supply (1 SOL at $2.2K). No wallet took the supply; no fixed-interval buys; none of
+  the 123 WOOPY wallets traded it. The floor buyers are separate, mostly old busy wallets (13 of the top 20 by profit have 3,000+
+  transactions) with different funders.
+- **Correction to the WOOPY notes:** funder `6LY1JzAF…zkzF` is also the first funder of `ELBzYGCE…`, a wallet created 13 May 2026 with
+  1,620 transactions that behaves nothing like the WOOPY ring. So that funder is probably a shared service; a funder match alone is
+  NOT evidence of the WOOPY operator. `5tzFkiKs…` funded 9 Pois band wallets created 2024–2026 — same reading (a common source).
+- **Earliest visible sign:** 11 Nov 13:13–13:27 — four separate wallets bought ~1 SOL each, 10.5% of supply in 14 minutes, on a coin
+  with 12 trades in the previous 17 days, at $2.7–3.4K. Entry after that ($3.4K): 2x in 22 h, 3x in 25 h, 20x in 29 h, worst dip −8%.
+  The SUPPLY30/20 single-wallet rule would NOT have fired on Pois. The "several wallets together" trigger would, at about 10% in 15 min.
+- Saved: `wallets/db/early_winners.csv` — 41 Pois band wallets with profit ≥ 20 SOL, to match against later coins.
+- Paper bot: Pois is not in the published entries (its pool dates from Sept 2025, past the 90-day age limit). SUPPLY books are not
+  in the published data as of 2 Dec 12:35 — not built yet.
