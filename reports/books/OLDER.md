@@ -4631,3 +4631,22 @@ My view: the statistics support all of it. There is no rule with a positive reco
 - THREE RUGS in 9 min, sold by the 60% trail at −95–97%: casino AHGVyg NEW-5M (18:57:45→18:58:19, 34 s), Freddie c3SxrV HIT50-NOW (19:03:37→19:04:56), BFT's Legacy 9vRgb7 HIT50-NOW (19:03:35→19:06:50). ≈ −0.143 SOL.
 - Owner's hand sales: TOY 51ornw NEW-5M −30.9%; Gemini 3UqJMS HIT50-NOW +6%.
 - Held: Twin B4SgZ7 HIT50-NOW (bought 19:15:08), +45% at the snapshot.
+
+## HIT50-NOW BUNDLERS 10% TO UNDER 30% — deployed 58bc3da, 2 Dec 19:30 UK (owner 19:21: "the bundle should be between 10 and 30%… top 10 under 35%, over 14")
+- **The new screen**, in every mode: sells in the last hour under 2,500, top 10 from 14% to under 35%, AND bundlers from 10% to under 30%. HIT50-NOW only; HIT100-NOW is unchanged. No bundlers reading in time means the coin is not bought. Coins the screen refuses stay HIT50-ALL research on paper. Bundlers and snipers are now frozen on the HIT50-ALL evidence for the next analysis (the owner asked to watch snipers).
+- **Paper since 26 Nov, inside the old screen** (SLEEP h20, raw):
+
+  | | Buys | Result | Halves | Without best 3 |
+  |---|---|---|---|---|
+  | Old screen | 253 | −2.2% | +6.0 / −4.9 | −0.53 SOL |
+  | With bundlers 10–30% | 79 | +6.8% | +14.7 / +2.4 | +0.03 SOL |
+  | Same, but top 10 under 30% | 74 | +7.6% | | |
+
+  - The bundler band keeps 18 of the 48 runners of 3× or more.
+  - Top 10 30–35% inside the band is only 5 buys (−6%), too few to judge. The owner kept 35%.
+- **Real HIT50 buys:** the new rule keeps 26 at −0.083 SOL and removes 48 at −0.306.
+  - Of the 15 real HIT50 losses of 40% or more, it removes 8: BECKY, fomo, PQB, R.I.P-Buffett, Goonberg, SPEEDY, croccat, BFT's Legacy (bundlers 34–65%).
+  - It still buys 7: WBH 15%, RIP.BUFFETT 14%, DAYBREAK 15%, 2027 19%, JELLYKIT 25%, EPEP 30%, Freddie 17%. Top 10 under 30% would also remove 2027.
+- **Runners it removes:** Appix0 (bundlers 48%, +165% real), FOMOGUY, AST, Forever, GAMBLE, Twin.
+- **Runners it keeps:** SWORDCAT 28.6%, BUFFETT 27.1%, Pear 23.7%, GROKIA 16.0%, DARKAGE 13.8%, BIBBLOOP 18.0%.
+- **Warning:** the band was picked on the same data. This is a forward test; judge it on the buys from 19:30 2 Dec onwards.
