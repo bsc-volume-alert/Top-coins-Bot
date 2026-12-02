@@ -4127,3 +4127,7 @@ Still TRENCH. No sales since 02:10. Held: CYBERCAB 94mqkn NEW-10M bought 02:31:5
 ### Check 2 Dec 02:53 UK (data 02:45)
 Still TRENCH, quiet: no new live orders. CYBERCAB 94mqkn NEW-10M held since 02:31:54, still no value read (same as SANTA, which went unread 39 min then sold −89%); paper says the coin was $27K at the buy and $16K at 02:41 (~−40%). Live total −0.545 SOL / 240. Wallet 1.4867 SOL at 02:44, 2 token accounts, no mismatch, 0 errors. RSS 945 MB at 150 min. Entries 3914.
 Point for the other session: live positions bought on NEW-5M/10M sometimes show value None for the whole hold — the page cannot show the owner a price to sell on.
+
+### Check 03:10 UK 2 Dec (data 03:06)
+- 64ef493, RSS 946 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 1.3527 SOL + 3 held (CDJjWM no price, CZiKhM ~0.036, 9dAgTk ~0.049). 244 trades, result −0.5940.
+- Order 271: 94mqkn −59% (rug guard). TRENCH since 01:30: 8 sales, all losses (−25% to −89%). Wallet 1.776 (00:54) → 1.353 now.
