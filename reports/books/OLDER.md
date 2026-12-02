@@ -4424,3 +4424,9 @@ bdf8a48 (started 14:36:43). MODE TRENCH again since 15:03:56 — under bdf8a48 T
 - bdf8a48, RSS 934 MB, mode SURF. LIVE on, not paused, no mismatch. Wallet 0.7050 SOL + 1 held (KAERU, bought 17:14, no price yet). 395 trades, result −1.3324.
 - Orders 426–433: ishoespeed — half at 2× 0.0539 + the rest sold by hand 16:50 for 0.1092 = 0.163 from 0.05 (+227%); hand sales qINU +2%, meme −18%, CI −23%. 0 refusals, 0 lookup diagnostics.
 - Site link: owner pasted his working link 17:26 (key from /root/older/.env); saved to memory.
+
+### Check 17:41 UK 2 Dec (data 17:38, state 17:36:55) — new since 17:28
+- SURF, live on, not paused, no mismatch, 0 errors, rss 1,115 MB at 180 min. Wallet 0.6709 SOL at 17:35:30, nothing held. Live total −1.367 SOL (400 trades).
+- KAERU EonPPq NEW-10M (bought 17:14:38) sold by the 60% trail 17:25:07 at −78% (0.0113 back).
+- croccat 5W16WU HIT50-NOW bought 17:30:20, sold by the trail 17:32:57 at −97.1% (0.0015 back) — rugged within 3 min.
+- 米娅 Br4QcT HIT50-NOW sold by owner's hand 17:35:28 at +8.9%.
