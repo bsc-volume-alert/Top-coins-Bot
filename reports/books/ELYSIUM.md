@@ -45,3 +45,12 @@ Elysium API readings until re-checked; our own on-chain readings (holders, top 1
   - REFEREE: Axiom at 20 min: 323 holders, top10 12.68%, ATH $216K → ours 316 / 12.7% / $216.1K. GMGN API now 354 holders, top10 12.6% (fresh this time). GMGN total_fee 2.15, trade_fee 1.88 — HYPE? Our trader gas in the first 300 tx = 0.358 HYPE, so GMGN "fees" is probably trader gas (unproven).
 - EQUATOR 0x3fa2…4cc3 (14:44): 55 wallets bought within 1 s (2 same-block groups, 58 wallets), $117K at 1.3 min, $2.8K by 5 min, 6 holders left — bundled pump-and-dump. GMGN API: 8 holders, snipers 0 (misses it).
 - PONZI 0x7bb6…f12f (15:00): $13.5K at 1.3 min, slow, $22K at 35 min; 10 same-block groups.
+
+## Second Montra scan (job mts1550, v2: launches 12:24–14:26 UK, followed to 15:46) — HYPE $66
+- 1,410 launches (705/h); 77% no buy after the creator. Peak (creator's launch buy excluded): ≥$20K 18 (1.3%), ≥$50K 4 (0.3%), ≥$100K 1 (BOZO). Volume $1.59M, launchpad fees $30.4K (1.9%).
+- Fee tiers per coin are exactly 1%, 2% or 3% of volume (e.g. SLVR/PERRIX/GEM/AETHER/KICK 3%; PROOF/CHRB/ZNODES/GATE 2%; BOZO/ZOMO/RAT/USA 1%) — probably chosen at launch (unproven).
+- BOZO 0xdabf…c435 (14:13): creator 31.9% for $1.3K, sold all by 5 min. 1m $10.7K/18 holders/top10 47%; 5m $28.2K/96/31.5%; 10m $42.3K/153/27.4%; 15m $47.3K/194/26.7%; 20m $75.7K/251/26.7%, vol $36K, fees $366; $100K at 20.8 min, peak $161.6K at 33.5 min (GMGN ath_mc $162.5K). 10 same-block groups (34 wallets).
+- PATTERN A "bundle farm" (8 of the 18 $20K+ coins: USA, BOZO#2 0x736b, PERRIX, GEM, CHRB, PlayDUG, AETHER, RAT 0xbd69 variant): 20–131 same-block groups (38–599 wallets) in the first 5 min, 75–100 holders already at 1 min, top10 only ~10%, peak $23–48K at 1.5–5.5 min, then holders 0–6 and $2.8K by 10 min. Buyers ≈150–190, sells ≈ buys. => many same-block groups + instant 75+ holders = dump within 10 min.
+- PATTERN B real growth (BOZO, ZOMO, CASHCAT, PROOF): holders rise steadily every look (BOZO 18→96→153→194→251), buys > sells, few same-block groups, creator sold out early, top10 25–40% falling slowly.
+- Same creator 0xc3e8…fa64 launched both RAT coins (13:00 and 13:08).
+- GMGN API freshness is inconsistent: EGG fresh (354 holders) but BOZO stale again (22 holders vs ~500). GMGN total_fee BOZO 0.40 / EGG 2.15 — unit still unproven.
