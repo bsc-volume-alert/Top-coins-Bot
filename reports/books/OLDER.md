@@ -4221,3 +4221,8 @@ Still TRENCH, quiet: no live orders since 07:51. Held: CZiKhM FAST-3M 0.1362 (2.
 
 ### Check 2 Dec 08:55 UK (data 08:50)
 Still TRENCH; no live buys or sales since 07:51. Two NEW refusal kinds: Jellykit As3rxG HIT50-NOW 08:22:57 "refused to sign: the swap sells an unresolved mint, not SOL" (signer check; paper −19%); HAKIMI 3HR4nE NEW-5M 08:25 "wallet balance not read yet (or older than 5 minutes)" (paper −29%) — wallet reads at 07:58, 08:18, 08:48 are 20–30 min apart, so the 5-min freshness rule can block buys. Both refusals saved money this time. Held: CZiKhM FAST-3M 0.1362 (2.6×); Kibo 5YHq9q FARM-21K (no value read, 66 min). Live total −0.887 SOL / 285. Wallet 1.0136 SOL at 08:48, 3 token accounts, no mismatch, 0 errors. RSS 847 MB at 515 min. Entries 4000.
+
+### Check 09:00 UK 2 Dec (data 08:50)
+- 64ef493, RSS 847 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 1.0136 SOL + 2 held. 285 trades, result −0.8868. No sales since 07:51.
+- NEW REFUSAL TO SIGN: As3rxG buy 08:22:57 — "the swap sells an unresolved mint, not So111…": the signer could not see the route's mint because the lookup-table read (public RPC getAccountInfo) failed or came back empty, so it refused, as designed. One buy lost; nothing at risk. Proposed fix (not written): read a lookup table a second time before refusing.
+- CZiKhM (FAST-3M, paper 3917): value frozen at 0.136187 since 07:19 (~1.5 h). Its paper price is not updating, so the rug guard is acting on a stale price — if the coin falls, live will not sell it until a fresh price arrives. A hand sale is the owner's call.
