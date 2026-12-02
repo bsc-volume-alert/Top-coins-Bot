@@ -4270,3 +4270,6 @@ Still TRENCH. JELLYKIT 6fZGmy HIT50-NOW rug guard 10:43:12 (1.5 min): −42% (pa
 - GVzhPxhx (FAST-3M 1 Dec 17:02:57): MISSED — live paused by the 0.3 SOL daily-loss limit (16:50–17:08).
 - OFFCUT (Debu7u, 21:41:25): MISSED — refused at 48.8% price impact (cap 40%).
 - Social (3iRfra 10:43:36): caught, held. duh (4uELyS): caught, sold +34%. EI (FDwh8c 17:52): caught, sold +24%. MI: research, never the wallet's.
+
+### Check 2 Dec 11:23 UK (data 11:22)
+Still TRENCH. OWNER HAND SALE: Kibo CHTRyf FARM-21K sold by YOU 11:12:22 for 0.1874 = +253.3% (+0.134) — so this FARM-21K token was sellable (the three earlier zero-SOL buy-stop sales were sales of coins that had already gone to nothing). Rug guard sales where paper did much better: Social 3iRfra NEW-5M −23.3% (paper t20 +52%); Obvious FpCthv NEW-5M −10.7% (paper +87%). EDITOOR 6krwyS buy failed (no quotes; paper −32%). Held: 6NkaU1 FAST-3M 0.0365 (−29%). Live total −1.024 SOL / 302 (from −1.238). Wallet 0.9765 SOL at 11:18, 2 token accounts, no mismatch, 0 errors. RSS 1050 MB at 665 min. Entries 4019.
