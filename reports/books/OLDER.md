@@ -4583,3 +4583,7 @@ Its recommendation:
 - Record price paths and the owner's hold/sell decisions before testing a runner-tail exit.
 
 My view: the statistics support all of it. There is no rule with a positive record in both halves at real cost, so every further live buy has a negative expected result at present. Pausing is the owner's decision.
+
+### Check 19:05 UK 2 Dec (data 18:57, state 18:55:45) — new since 18:47
+- d93c947, SURF, live on, not paused, no mismatch, 0 errors, rss 1,100 MB at 45 min. Wallet 0.5512 SOL at 18:54:43, nothing held (the 0.4710 at 18:45 was read while 2 coins were held; no top-up). Live total −1.486 SOL (428 trades).
+- All sold by owner's hand: MUSKDI 7FTXti +0.6%; Anything G7XKxz −34.5% (sold 1.5 min after buy); charitypump 9RDrQt NEW-5M −41.4%; GORK 7f3rqW NEW-5M +30.9%.
