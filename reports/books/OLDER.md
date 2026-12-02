@@ -4587,3 +4587,22 @@ My view: the statistics support all of it. There is no rule with a positive reco
 ### Check 19:05 UK 2 Dec (data 18:57, state 18:55:45) — new since 18:47
 - d93c947, SURF, live on, not paused, no mismatch, 0 errors, rss 1,100 MB at 45 min. Wallet 0.5512 SOL at 18:54:43, nothing held (the 0.4710 at 18:45 was read while 2 coins were held; no top-up). Live total −1.486 SOL (428 trades).
 - All sold by owner's hand: MUSKDI 7FTXti +0.6%; Anything G7XKxz −34.5% (sold 1.5 min after buy); charitypump 9RDrQt NEW-5M −41.4%; GORK 7f3rqW NEW-5M +30.9%.
+
+### Check 2 Dec 19:09 UK (data published 19:05:46, 3 min old)
+- d93c947 since 18:10:31. Memory 1,031 MB. Mode SURF. LIVE on, **not paused**, no alerts, no mismatch.
+- **Wallet 0.3876 SOL, down from 0.5886 at 18:30.** Result −1.598 SOL. Owner told to pause buys at 19:07, on my recommendation. Not paused yet in this data.
+- Trades 18:30–19:05, 11 coins, −0.161 SOL:
+  - Rug pulls, where the price fell in a single jump and the trail sale landed after the pool was emptied:
+    - casino (NEW-5M 18:57): −95% in 34 s.
+    - Freddie (HIT50-NOW 19:03): −97%.
+    - BFT's Legacy (HIT50-NOW 19:03, the same second as Freddie): sold by the trail 19:06:51 at −97%. Still listed as held in this data.
+  - Owner's hand sales:
+    - 2027: −22%.
+    - GROKAMI: −8%.
+    - MUSKDI: +1%.
+    - Anything: −34%. It later peaked at 7.76×.
+    - charitypump: −41%.
+    - GORK: +31%.
+    - TOY: −31%.
+    - Gemini: +6%.
+- Buy quote failures lost: 13 (GROKAMI 18:15). 0 refused to sign, 0 lookup diagnostics.
