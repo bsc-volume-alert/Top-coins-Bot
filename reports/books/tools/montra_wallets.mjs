@@ -3,15 +3,15 @@
 // and from that: FRESH wallets, INSIDERS (linked to the creator by funding or by tokens sent from the creator) and LINKED groups
 // (several buyers funded by the same wallet; Axiom's "phishing" rule is unpublished, this is our closest measure).
 // Sources: public Elysium RPC + the Etherscan-style explorer API (txlist / txlistinternal). Changes nothing.
-// usage: node montra_wallets.mjs DB <token[:label]> … [buyers=40] [top=20]
+// usage: node montra_wallets.mjs DB <token[-label]> … [b40 = first buyers] [t20 = top holders]   (job runner allows only letters, digits . _ -)
 const RPC = process.env.ELYS_RPC || "https://rpc.elysium.kinetiq.xyz", EXP = "https://elysium.kinetiq.xyz/api";
 const PM = "0xe2e105d3f7209a9da11f83ccf3e7398a753823f1", HOOK = "0x6b1216a40b65c83e9c9e18a562c446697b8cf8ec";
 const LAUNCHERS = ["0x38d3ef3a06d18fa3286fb5deafe611be725fcd15", "0xb3ff8ab07f055530aebbae8d73e03d12e6e49d94"];
 const T_TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef", ZERO_T = "0x" + "0".repeat(64), ZERO = "0x" + "0".repeat(40);
 const EXCL = new Set([PM, HOOK, ZERO, ...LAUNCHERS]);
-const opt = (k, d) => { const a = process.argv.find((x) => x.startsWith(k + "=")); return a ? Number(a.split("=")[1]) : d; };
-const NB = opt("buyers", 40), NT = opt("top", 20), BUDGET_MS = 13 * 60 * 1000, t0 = Date.now();
-const targets = process.argv.slice(3).filter((a) => /^0x[0-9a-f]{40}/i.test(a)).map((a) => { const [addr, label] = a.split(":"); return { addr: addr.toLowerCase(), label: label || "" }; });
+const opt = (k, d) => { const a = process.argv.find((x) => new RegExp("^" + k + "\\d+$").test(x)); return a ? Number(a.slice(k.length)) : d; };
+const NB = opt("b", 40), NT = opt("t", 20), BUDGET_MS = 13 * 60 * 1000, t0 = Date.now();
+const targets = process.argv.slice(3).filter((a) => /^0x[0-9a-f]{40}/i.test(a)).map((a) => { const [addr, ...lab] = a.split("-"); const label = lab.join("-"); return { addr: addr.toLowerCase(), label: label || "" }; });
 const nap = (ms) => new Promise((r) => setTimeout(r, ms));
 let rpcN = 0, expN = 0, exp429 = 0, rid = 0;
 async function rpc(m, p) { rpcN++; for (let i = 0; i < 3; i++) { try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++rid, method: m, params: p }), signal: AbortSignal.timeout(30000) });
