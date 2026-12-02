@@ -4781,3 +4781,8 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - **WALLET 0.1785 SOL at 20:43:59 — UNDER 0.5**, nothing held (≈3 buys left). Live total −1.859 SOL (472 trades).
 - Milo 6PXL6U NEW-5M −39.3% (trail, 74 s); SNOWFALL 22QLka NEW-5M −40.4% (trail, 6 s after the buy).
 - NEW-5M live since 19:24: 12 trades, 3 small wins, ≈ −0.14 SOL.
+
+### Check 21:04 UK 2 Dec (data 20:55, state 20:54:02) — new since 20:47
+- 58bc3da, SLEEP, live on, not paused, no mismatch, 0 errors, rss 968 MB at 90 min.
+- **WALLET 0.1611 SOL at 20:53:59 — UNDER 0.5**, nothing held (≈2 buys left before the 0.03 reserve). Live total −1.876 SOL (474 trades).
+- NVDGE CZKNVJ NEW-5M −33.8% (trail, 29 s). NEW-5M live since 19:24: 13 trades, 3 small wins, ≈ −0.16 SOL.
