@@ -4101,3 +4101,7 @@ SLEEP, quiet. No trades since 00:52. UNCRUSTABLES HuCQrR HIT50-NOW buy failed (J
 - 64ef493 since 00:13, RSS 941 MB, mode now TRENCH (changed since 00:54). LIVE on, not paused, no mismatch (USDC dust foreign). Wallet 1.6512 SOL + 2 held (D1FkzW, 8BBVWB; no price yet). Result −0.3806 over 227 trades counts those two as lost; ≈ −0.28 with them at cost.
 - Orders 251–255: 5czTDn −40% (0.0298); HuCQrR buy lost ("Failed to get quotes" after retry). No slippage failures, no refusals to sign.
 - Running counts: price-impact refusals 3; buy quote failures lost 4; sale quote failures (sold next tick) 2; on-chain slippage failures 2.
+
+### Check 2 Dec 01:45 UK (data 01:45)
+MODE SWITCHED SLEEP → TRENCH at 01:21:42. Four buys since, all sold only by the rug guard: OKCAT 5czTDn NEW-5M −42.2% (paper t20 −29%); BuffettWheel D1FkzW NEW-5M −50.7% (paper −26%); caT GjnoQp NEW-5M −62.4% (paper −20%); PQB 54JFD3 HIT50-NOW −54.1% (paper −15%). −0.108 SOL in 25 min; the paper 20% trail would have lost about −0.045. Held: SANTA 8BBVWB NEW-5M since 01:31 (no value read). Live total −0.415 SOL / 232. Wallet 1.6165 SOL at 01:44, 2 token accounts (SANTA + dust), no mismatch, 0 errors. RSS 941 MB at 90 min. Research: RIPBUFFETT EuHxA9 −96%. Entries 3900.
+Same lesson as 1 Dec 16:27–16:39: TRENCH unwatched = rug-guard sales at −40…−66%.
