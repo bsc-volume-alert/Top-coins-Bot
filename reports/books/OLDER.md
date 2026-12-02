@@ -4164,3 +4164,8 @@ Still TRENCH. R.I.P-Buffett 9dAgTk HIT50-NOW was worth 0.6216 (12×) at 04:44 �
 
 ### Check 2 Dec 05:06 UK (data 04:57)
 R.I.P-BUFFETT 9dAgTk HIT50-NOW: peaked 13.2× ($660K mc, 1 h 42 min after the buy), worth 0.6216 at 04:44, then crashed in one step; the rug guard sold at 04:45:34 for 0.00168 SOL = −96.7% (−0.050). A +0.57 SOL open gain became a full loss — TRENCH has no profit-taking, and the 60% guard cannot catch a one-step rug. TRENCH closed since 01:21: 21, 2 wins, −0.542 SOL. Held at 04:54: CZiKhM FAST-3M 0.1818 (3.5×); RIP.BUFFETT ASieCK HIT50-NOW 0.2117 (4.1×); Gma2G6 HIT50-NOW bought 04:57:13. Live total −0.506 SOL / 267. Wallet 1.1321 SOL at 04:54, 3 token accounts, no mismatch, 0 errors. RSS 952 MB at 280 min. Entries 3953.
+
+### Check 05:17 UK 2 Dec (data 05:07) — two big holders rugged to zero
+- 64ef493, RSS 856 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 1.0307 SOL + 3 held (CZiKhM ~0.182 at 3.6×, Gma2G6 ~0.053, A9HwEv no price) ≈1.31 SOL in all (≈1.98 at 04:37).
+- 9dAgTk, worth ~0.485 (9.7×) at 04:37, sold 04:45:34 by the rug guard for 0.0017 (−97%): the pool was drained in one move, so the 0.6× guard sold after the coin was already worthless. ASieCK, ~0.117 (2.3×) at 04:37, same: 0.0017 at 05:03. Also 856bcD −49%, 8AYRTq −66%.
+- LESSON (real money): in TRENCH a winner carries no locked gain — the rug guard only works if the coin falls gradually; a drained pool goes straight to zero. Two winners worth ~0.60 SOL gave back everything within 30 minutes. TRENCH since 01:30: 19 sales, 2 wins.
