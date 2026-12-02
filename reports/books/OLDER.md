@@ -4842,3 +4842,19 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 ### Check 22:45 UK 2 Dec (data 22:36, state 22:34:02) — new since the LIBSOL entry
 - 58bc3da, SLEEP, live on, not paused, no mismatch, rss 1,012 MB at 190 min. Wallet 0.1716 SOL at 22:33:59 (UNDER 0.5), nothing held. Live total −1.866 SOL (503 trades).
 - BTV AUxujs NEW-5M −20.4% (trail, 3 min); Leash 9w223M NEW-5M −24.1% (trail, 27 s).
+
+### Check 2 Dec 22:53 UK (data published 22:44:01, 9 min old)
+- 58bc3da. Memory 1,014 MB. Mode SLEEP. LIVE on, not paused, no alerts, no mismatch.
+- **Wallet 0.1636 SOL, nothing held.** Result −1.874 SOL.
+- Real trades since 22:14, all sold by the SLEEP trail, together −0.028:
+  - FAST-3M coin (no name): 0%.
+  - LIBSOL (HIT100-NOW): +6%.
+  - BTV: −20%.
+  - Leash: −24%.
+  - SGI: −16%.
+- LIBSOL was bought by HIT100-NOW with bundlers 75%. The bundlers band covers HIT50-NOW only, as deployed.
+- The screen refused 8 HIT50-NOW signals:
+  - top 10: BTV, JEW, DURN, DONTCALL.
+  - sells: BUFFETT, BFT's Legacy, SpaceX.
+  - no reading in time: UFO.
+- **Still no HIT50-NOW wallet buy since 19:24.**
