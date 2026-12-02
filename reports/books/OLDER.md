@@ -4283,3 +4283,6 @@ Still TRENCH; owner active. MRG AaZTX9 NEW-5M bought 11:27:10; owner asked hand 
 
 ### Check 2 Dec 11:57 UK (data 11:53)
 Still TRENCH; owner active. Other session pushed 192aa82 at 11:53 (pre-sign reads paid-first with fallback, after the Jellykit miss) — not running yet at 11:49 (still 64ef493). Hand sales both went through: MRG AaZTX9 NEW-5M −46.1% (paper −26%); 6NkaU1 FAST-3M −25.2%. BEL-0 2X5bmu HIT50-NOW bought 11:47:43, sold by YOU 11:48:53: −15.6% (paper −16%). Hanukkah FcjP3G NEW-5M rug guard −62.3% (paper −22%). Held: Social 3iRfra HIT50-NOW (re-bought 11:43 at $50K) 0.0737 (+47%). Live total −1.063 SOL / 310. Wallet 0.8577 SOL at 11:48, 3 token accounts, no mismatch, 0 errors. RSS 1058 MB at 695 min. Entries 4025.
+
+### 12:06 UK 2 Dec — deployed 192aa82 (stage 1 Jellykit fix, owner "go deploy" 11:53)
+- Running since 11:54:59; LIVE started, ready, not paused, no mismatch. Buys confirmed since: 3htCqL 11:58, BtXaHg 12:04. Wallet 0.9144 SOL at 11:59.
