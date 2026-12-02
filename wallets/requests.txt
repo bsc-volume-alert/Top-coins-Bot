@@ -15,3 +15,5 @@
 CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump label=POIS days=8 mc=250000 max=400000 top=150 hold=3000
 # Pois earlier history (30 days before the first read): when did it lift off the floor, and who bought then
 CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump label=POIS-before from=2026-10-25T00:00:00Z to=2026-11-24T12:34:30Z mc=250000 max=1500000 hold=0 top=0 run=2
+# Pois band only (24 Nov to the sustained $250K cross, 28 Nov 22:18:49 UTC): holdings NOW for every band buyer, age + funder for the top 150
+CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump label=POIS-band from=2026-11-24T12:34:30Z to=2026-11-28T22:18:49Z mc=100000000 top=150 hold=3000 run=3
