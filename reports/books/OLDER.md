@@ -4388,3 +4388,7 @@ bdf8a48 (started 14:36:43). MODE TRENCH again since 15:03:56 — under bdf8a48 T
 - Since 15:34, all sold by owner's hand: Pear Hhk4ju +13.6% (paper t20 −18%), AICOIN 7vmLpZ +11.6% (paper −23%), pumpv2 9jNEeu −10.6% (paper NEW-10M −21%; its NEW-15M paper buy is +56%).
 - Failed buys: WARREN price impact 76.7% (cap 40%); BRK and HSCQuR "Failed to get quotes" (Jupiter). 6 refusals "not the paper wallet's buy".
 - Owner's hand selling beat paper t20 on 5 of the last 7 live trades.
+
+### Check 16:12 UK 2 Dec (run by the owner; data 16:07)
+- bdf8a48, RSS 915 MB, mode SLEEP. LIVE on, not paused, no mismatch. Wallet 0.7465 SOL, nothing held. 365 trades, result −1.2909.
+- Orders 397–401: BadBunny ≈ flat (0.0511, 20% trail); G −55% (bought 16:02:41, the 20% trail sold 16:03:15 — it fell past the stop in one move); FOREVER buy lost (no Jupiter quote). 0 refusals, 0 lookup diagnostics. Running counts: buy quote failures lost 10.
