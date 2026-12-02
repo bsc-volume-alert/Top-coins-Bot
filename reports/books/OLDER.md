@@ -4757,3 +4757,9 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - 58bc3da, SLEEP, live on, not paused, no mismatch, 0 errors, rss 861 MB at 40 min.
 - **WALLET 0.2785 SOL at 20:03:58 — UNDER 0.5**, nothing held. Live total −1.759 SOL (462 trades).
 - Three NEW-5M buys of three different "PLATO" coins in 3 min, all sold by the 20% trail: PLATO 4hHSic −19.5% (21 s); Plato 5hcC4M −54.7% (9 s); PLATO DpcJds +8.2% (2 min). Net ≈ −0.033 SOL.
+
+### Check 20:30 UK 2 Dec (data 20:24, state 20:24:03) — new since 20:13
+- 58bc3da, SLEEP, live on, not paused, no mismatch, 0 errors, rss 965 MB at 60 min.
+- **WALLET 0.2196 SOL at 20:23:59 — UNDER 0.5**, nothing held (≈4 buys left at 0.05). Live total −1.818 SOL (468 trades).
+- motion 67hmnG NEW-5M −28% (trail, 70 s); two RETARDMAXXING coins NEW-5M: 4Kapid −57.6% (44 s), 8GH4L4 −28.8% (58 s). FAST-3M 95CwyF refused: price impact 44.6% (cap 40%).
+- NEW-5M live since the 19:24 restart: 10 trades, 3 small wins (+2.2, +3.5, +8.2%), 7 losses (−1 to −58%), sum ≈ −1.98 × stake ≈ −0.10 SOL; most sold by the SLEEP 20% trail within 10–70 s.
