@@ -4452,3 +4452,9 @@ bdf8a48 (started 14:36:43). MODE TRENCH again since 15:03:56 — under bdf8a48 T
   - MAPLE NEW-10M was not a wallet buy, because the coin was already bought.
   - NEW-5M bought 2ZxSEv and Ervept at 17:52–17:53, after this data.
 - No new refused to sign lines in the log. Lookup tables / unreadable lines: 0. No log errors.
+
+### Check 18:15 UK 2 Dec (data 18:09, state 18:08:38) — new since 17:58
+- NEW DEPLOY: 1953f4b (page layout, owner 17:57) running since 18:03:26; d93c947 (Axiom links on the page, 18:10) pushed after this data. Mode SLEEP since 17:52:54 (TRENCH 17:42:22–17:52:54). Live on (started 1 Dec, by page), not paused, no mismatch, 0 errors.
+- rss 1,247 MB only 5 min after the restart (was 893 MB at 35 min this afternoon) — watch it.
+- jelq 2ZxSEv NEW-5M bought 17:52:56, sold by the SLEEP 20% trail 17:53:24 at −22.2%. TRENCH Ervept NEW-5M sold by owner's hand 17:54:25 at −16.3%.
+- Wallet 0.6476 SOL at 18:07:35, nothing held. Live total −1.390 SOL (408 trades). No live buys since 17:53.
