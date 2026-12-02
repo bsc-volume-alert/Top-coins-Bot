@@ -4138,3 +4138,6 @@ Still TRENCH. Two more rug-guard sales: CYBERCAB 94mqkn NEW-10M −61.8% (02:48;
 ### Check 03:41 UK 2 Dec (data 03:36)
 - 64ef493, RSS 842 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 1.3500 SOL + 2 held now worth more than paid: 9dAgTk ~0.110 (2.2×), CZiKhM ~0.073 (1.46×) → ≈1.53 SOL in all. 249 trades, result −0.4994.
 - Orders 275–279: CDJjWM +22% (0.0609) — first TRENCH win tonight; BadwP7 −71%, 5So3Ys −47% (rug guard). TRENCH since 01:30: 10 sales, 1 win.
+
+### Check 2 Dec 03:42 UK (data 03:36)
+Still TRENCH. Inu CDJjWM NEW-5M (value never read; coin had gone ~3×) sold by the rug guard 03:23:08 for 0.0609: +18.2% — it gave back most of a ~3× rise. Invest 5So3Ys NEW-5M rug guard −48.3% (paper +7%). TRENCH since 01:21: 12 closed, 1 win, −0.323 SOL. Held at 03:36: R.I.P-Buffett 9dAgTk HIT50-NOW worth 0.1096 (+113%; coin reached $100K, HIT100 buy cancelled); CZiKhM FAST-3M 0.0728 (+41%); 7TSZ8A NEW-5M bought 03:34:45. Live total −0.499 SOL / 249. Wallet 1.3500 SOL at 03:34, 3 token accounts, no mismatch, 0 errors. RSS 842 MB at 200 min. Entries 3928.
