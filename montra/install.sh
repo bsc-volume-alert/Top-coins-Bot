@@ -11,7 +11,8 @@ if pm2 describe montra >/dev/null 2>&1; then pm2 restart montra >/dev/null; else
 pm2 save >/dev/null
 if command -v ufw >/dev/null && ufw status | grep -q "Status: active"; then ufw allow 8794/tcp >/dev/null; fi
 PM2=$(command -v pm2)
-( crontab -l 2>/dev/null | grep -v montra/update.sh; echo "*/5 * * * * PM2=$PM2 bash /root/montra-src/montra/update.sh >> /root/montra-data/update.log 2>&1" ) | crontab -
+# "|| true": with an empty crontab grep finds nothing and exits 1, which under set -e ended the bracket before the echo (the cron line was never added, 2 Dec)
+( crontab -l 2>/dev/null | grep -v montra/update.sh || true; echo "*/5 * * * * PM2=$PM2 bash /root/montra-src/montra/update.sh >> /root/montra-data/update.log 2>&1" ) | crontab -
 sleep 5; pm2 describe montra | grep -E "status|restarts" | head -2
 KEY=$(grep -E '^WEB_KEY=' /root/older/.env | cut -d= -f2- | tr -d '"')
 echo; echo "Montra recorder installed. Your page:"; echo "http://159.89.50.72:8794/?k=$KEY"
