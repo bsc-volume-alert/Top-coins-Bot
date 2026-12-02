@@ -4218,3 +4218,6 @@ Still TRENCH, quiet: no live orders since 07:51. Held: CZiKhM FAST-3M 0.1362 (2.
 ### Check 08:28 UK 2 Dec (data 08:20)
 - 64ef493, RSS 974 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 1.0136 SOL + 2 held (CZiKhM, 5YHq9q no price) ≈1.20 SOL. 285 trades, result −0.8868.
 - Order 316: J49Qhs −61% (rug guard). CZiKhM's value has read exactly 0.136187 since 07:19 — its price is probably not updating (no fresh quote), so its 2.7× is not current.
+
+### Check 2 Dec 08:55 UK (data 08:50)
+Still TRENCH; no live buys or sales since 07:51. Two NEW refusal kinds: Jellykit As3rxG HIT50-NOW 08:22:57 "refused to sign: the swap sells an unresolved mint, not SOL" (signer check; paper −19%); HAKIMI 3HR4nE NEW-5M 08:25 "wallet balance not read yet (or older than 5 minutes)" (paper −29%) — wallet reads at 07:58, 08:18, 08:48 are 20–30 min apart, so the 5-min freshness rule can block buys. Both refusals saved money this time. Held: CZiKhM FAST-3M 0.1362 (2.6×); Kibo 5YHq9q FARM-21K (no value read, 66 min). Live total −0.887 SOL / 285. Wallet 1.0136 SOL at 08:48, 3 token accounts, no mismatch, 0 errors. RSS 847 MB at 515 min. Entries 4000.
