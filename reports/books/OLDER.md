@@ -4131,3 +4131,6 @@ Point for the other session: live positions bought on NEW-5M/10M sometimes show 
 ### Check 03:10 UK 2 Dec (data 03:06)
 - 64ef493, RSS 946 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 1.3527 SOL + 3 held (CDJjWM no price, CZiKhM ~0.036, 9dAgTk ~0.049). 244 trades, result −0.5940.
 - Order 271: 94mqkn −59% (rug guard). TRENCH since 01:30: 8 sales, all losses (−25% to −89%). Wallet 1.776 (00:54) → 1.353 now.
+
+### Check 2 Dec 03:25 UK (data 03:16)
+Still TRENCH. Two more rug-guard sales: CYBERCAB 94mqkn NEW-10M −61.8% (02:48; value never read); CAN BadwP7 NEW-5M −72.8% (2 min; paper −23%). TRENCH since 01:21: 10 buys closed, 10 losses, −0.308 SOL. Held at 03:16: Inu CDJjWM NEW-5M (02:56, no value read — paper shows the coin $30K at buy and $93K at 03:11, ~3×); CZiKhM FAST-3M (02:59, 0.0508 ≈ −1%); R.I.P-Buffett 9dAgTk HIT50-NOW (03:02, 0.0582 ≈ +13%). Live total −0.609 SOL / 246 (held coins counted as spent). Wallet 1.3140 SOL at 03:14, 4 token accounts, no mismatch, 0 errors. RSS 949 MB at 180 min. Research: RIPBUFFETT 549DGU −95%. Entries 3923.
