@@ -4410,3 +4410,7 @@ bdf8a48 (started 14:36:43). MODE TRENCH again since 15:03:56 — under bdf8a48 T
 - Held: ishoespeed BvDo9v NEW-5M (bought 16:40:06); half sold by rule 16:44:05 (0.0539 SOL back for the half), rest open.
 - Failed buys: Buffett 4io8C9 "6001 Slippage tolerance exceeded" (sent, failed on chain); Theo DbW2bc no Jupiter quote.
 - FAST-3M books now buying live (first live FAST-3M trades seen this check).
+
+### Check 16:57 UK 2 Dec (data 16:50)
+- bdf8a48, RSS 1,039 MB, mode SURF. LIVE on, not paused, no mismatch. Wallet 0.6716 SOL + 1 held (ishoespeed: half sold at 2× for 0.0539; the other half still held). 387 trades, result −1.3658.
+- Orders 412–425: hand sales BUFFETT +40% (0.0719), GRASS +2%, SPD-01 −5%, 6hTLdz −9%, CMfGCU −41%; Buffet −55% (SURF 60% trail, 35 s). Missed: Theo (no quote), Buffett (on-chain "Slippage tolerance exceeded" — 30% cap). 0 refusals, 0 lookup diagnostics. Running counts: buy quote failures lost 11; on-chain slippage failures 3.
