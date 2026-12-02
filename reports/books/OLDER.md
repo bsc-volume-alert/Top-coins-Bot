@@ -4529,3 +4529,24 @@ Data: older-data published 18:15 UK. status.live.trades: 199 coins with real mon
   - The best entry filters raise the HIT book from −17% to about break-even. Nothing tested is clearly profitable at real costs.
   - New-coin books have no working filter in the recorded data. $20K or more halves NEW-5M's loss but does not remove it.
   - Profit on these coins has come only from exits on the few runners, mostly the owner's hand sales, not from avoiding rugs at the buy.
+
+### Check 2 Dec 18:39 UK (data published 18:30:44, 5 min old)
+- Running commit d93c947, started 18:10:31: the page has the Axiom and FOMO links and the new LIVE layout. Memory 1,040 MB.
+- Mode SURF since 18:22 (TRENCH 17:42–18:22).
+- REAL: on, ready, not paused, no alerts, no mismatch, USDC dust only. Wallet 0.5886 SOL, nothing held. 416 orders, result −1.4488 SOL.
+- Real trades since 17:52 (0.05 SOL each, buys 0.6–1.2 s):
+
+  | Coin | Book | Result | Sold by | Peak |
+  |---|---|---|---|---|
+  | jelq | NEW-5M | −0.0114 (−22%) | trail | 0.94× |
+  | TRENCH | NEW-5M | −0.0084 (−16%) | hand | 1.99× |
+  | HEYCLAUDIA | NEW-20M | −0.0154 (−30%) | trail | 0.95× |
+  | 2027 | NEW-5M | −0.0119 (−23%) | trail | later 2.68× |
+  | Gyurareru | NEW-5M | −0.0232 (−45%) | trail | 1.03× |
+  | GROKAMI (AUpmNm) | HIT50-NOW | −0.0085 (−17%) | trail | 1.02× |
+
+  - GROKAMI (9myCGH) HIT50-NOW 18:15: Jupiter had no quote. Buy quote failures lost: 12.
+- **Finn (HIT100-NOW 17:56): the paper buy was CANCELLED (never filled), so no wallet buy was due.** Checked with the new read-only job live_orders.mjs: no live order exists. At 17:38 Finn was refused by the SURF screen (top 10 11.2%) and went to HIT50-ALL research.
+- Not wallet buys (first buy earlier): GROKAMI NEW-5M/10M/15M, 2027 NEW-10M.
+- Research only: DOGULA (top 10 11.6%), GROKAMI 18:25 (2,703 sells).
+- 0 refused to sign; 0 lookup diagnostics; no log errors.
