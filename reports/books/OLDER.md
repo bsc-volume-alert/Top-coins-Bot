@@ -4721,3 +4721,14 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - NEW DEPLOY 58bc3da (HIT50-NOW screen now also needs bundlers 10% to under 30%, every mode; owner 19:21) running since 19:23:49. Mode SLEEP since 19:23:57. Live on, not paused, no mismatch, 0 errors, rss 708 MB at 5 min.
 - **WALLET 0.3315 SOL at 19:27:57 — UNDER 0.5**, nothing held. Live total −1.706 SOL (446 trades).
 - Stacy J2v8rF NEW-5M −63.6% (trail, 19:18→19:22); Twin B4SgZ7 HIT50-NOW +13.8% (trail at 19:24 — it was +45% at 19:17); FAIL 92w19g HIT50-NOW −21.3% (owner's hand); ECHO 5D3Vz1 NEW-5M −40.4% (SLEEP 20% trail, 22 s after buy).
+
+### Check 2 Dec 19:41 UK (data published 19:29:02, 12 min old)
+- **58bc3da (HIT50 bundlers 10–30%) running since 19:23:49.** Memory 898 MB. Mode SLEEP since 19:23:57 (owner).
+- LIVE on, **not paused**, no alerts, no mismatch. **Wallet 0.3315 SOL.** Result −1.706 SOL.
+- Trades since 19:05:
+  - BFT's Legacy: −97% (trail after the rug).
+  - Twin: +14% (trail).
+  - Stacy (NEW-5M): −64% (trail; the sale landed far below the 20% level).
+  - FAIL (HIT50-NOW): −21% (hand).
+  - ECHO (NEW-5M): −40% (trail).
+- 0 refused to sign; 0 lookup diagnostics; no errors.
