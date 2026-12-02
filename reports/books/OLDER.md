@@ -4245,3 +4245,6 @@ Point for the other session: FARM-21K buy-stop sells for ~0 — either the token
 
 ### Check 2 Dec 10:16 UK (data 10:11)
 Still TRENCH. ANOTHER FARM-21K live buy: Kibo CHTRyf bought 10:00:51 (0.0530 incl. fees), held at 10:09 with no value read — the last three FARM-21K buys were sold by buy-stop for 0 SOL. No other live orders. Live total −1.129 SOL / 292 (CHTRyf counted as spent). Wallet 0.9074 SOL at 10:08, 2 token accounts, no mismatch, 0 errors. RSS 946 MB at 595 min. Entries 4006.
+
+### Check 2 Dec 10:32 UK (data 10:32)
+Still TRENCH. Kibo CHTRyf FARM-21K still held at 10:29 (31 min, no value read, not yet sold). New buys: Hold 4wwpWc NEW-5M 10:19:18 (rug guard sold 10:31:40, after snapshot; paper −36%); 6NkaU1 FAST-3M 10:24:17, 0.0515 ≈ 0% at 10:29. Live total −1.181 SOL / 294 (open buys counted as spent). Wallet 0.8051 SOL at 10:28, 4 token accounts, no mismatch, 0 errors. RSS 913 MB at 615 min. Entries 4010.
