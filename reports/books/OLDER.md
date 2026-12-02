@@ -4197,3 +4197,8 @@ Still TRENCH. Two rug-guard sales in profit: Appix0 7wvvpZ HIT50-NOW +165.1% (+0
 
 ### Check 2 Dec 07:19 UK (data 07:09)
 Still TRENCH. DAYBREAK ACTqst HIT50-NOW rug guard −49.7% (paper −10%). TRENCH closed since 01:21: 27, 4 wins, −0.572 SOL. Held at 07:09: CZiKhM FAST-3M 0.1363 (2.6×); Goonberg DitosW HIT50-NOW (07:02) 0.0292 = −43%; BUFFET Bf1HoJ NEW-10M (07:08, no value read). Live total −0.816 SOL / 280. Wallet 1.0553 SOL at 07:08, 4 token accounts, no mismatch, 0 errors. RSS 968 MB at 415 min. Entries 3985.
+
+### Check 07:24 UK 2 Dec (data 07:19)
+- 64ef493, RSS 1,023 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 1.0994 SOL + 1 held (CZiKhM ~0.136, 2.7×) ≈1.24 SOL in all. 282 trades, result −0.8010.
+- Orders 305–313: 7wvvpZ sold by the rug guard for 0.1366 (+173%; it had been 4.3× ≈0.216 at 06:18 — the guard kept most of it this time); Ai8AhT +27% (0.0635); ACTqst −48%, Bf1HoJ −54%, DitosW −58%. NqivfD buy lost (no quote).
+- TRENCH since 01:30: 26 sales, 4 wins. Running counts: buy quote failures lost 7.
