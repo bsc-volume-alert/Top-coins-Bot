@@ -4786,3 +4786,15 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - 58bc3da, SLEEP, live on, not paused, no mismatch, 0 errors, rss 968 MB at 90 min.
 - **WALLET 0.1611 SOL at 20:53:59 — UNDER 0.5**, nothing held (≈2 buys left before the 0.03 reserve). Live total −1.876 SOL (474 trades).
 - NVDGE CZKNVJ NEW-5M −33.8% (trail, 29 s). NEW-5M live since 19:24: 13 trades, 3 small wins, ≈ −0.16 SOL.
+
+### Check 2 Dec 21:16 UK (data published 21:14:03, 2 min old)
+- 58bc3da. Memory 980 MB. Mode SLEEP. LIVE on, not paused, no alerts, no mismatch.
+- **Wallet 0.1632 SOL + 1 held** (LEAN, worth about 0.048). Result −1.874 SOL.
+- Real trades since 20:34, all NEW-5M:
+  - SNOWFALL: −40% (trail).
+  - NVDGE: −34% (trail).
+  - SI: −18% (trail; it later peaked at 2.57×).
+  - TERMINUS: +25% (trail; peak 3.85×).
+  - LEAN: held, −4% (bought 21:10).
+- The bundlers band refused HIT50-NOW on SNOWFALL (69.3%) and Forge (43.5%). GTA6 Coin and fomo were refused for sells; MrBeast for top 10 42.6%. Still no HIT50-NOW wallet buy since 19:24.
+- 0 refused to sign; 0 lookup diagnostics.
