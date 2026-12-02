@@ -4208,3 +4208,6 @@ Still TRENCH. BUFFET Bf1HoJ NEW-10M rug guard −55.5% (2 min); Goonberg DitosW 
 
 ### Check 07:56 UK 2 Dec (data 07:49)
 - 64ef493, RSS 1,013 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 0.9933 SOL + 3 held (CZiKhM ~0.136 2.7×, J49Qhs ~0.047, 5YHq9q no price) ≈1.23 SOL in all. 284 trades, result −0.8604 (counts held coins without a price as lost). Orders 314–315: two buys, no sales.
+
+### Check 2 Dec 08:06 UK (data 08:00)
+Still TRENCH. 2027 J49Qhs HIT50-NOW rug guard −60.6% (3 min; paper −24%). TRENCH closed since 01:21: 30, 4 wins, −0.662 SOL. Held at 07:59: CZiKhM FAST-3M 0.1362 (2.6×); Kibo 5YHq9q FARM-21K (07:44, no value read). Live total −0.887 SOL / 285. Wallet 1.0136 SOL at 07:58, 3 token accounts, no mismatch, 0 errors. RSS 851 MB at 465 min. Entries 3993.
