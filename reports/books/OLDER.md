@@ -4293,3 +4293,6 @@ Still TRENCH; owner active. Other session pushed 192aa82 at 11:53 (pre-sign read
 
 ### Check 2 Dec 12:13 UK (data 12:05)
 Restarted onto 192aa82 at 11:54:59; live ON again 11:55:07 ("wallet journal reconciled"), not paused, still TRENCH. Social 3iRfra HIT50-NOW sold by YOU 11:54:16: +2.7% (it had been +47% at 11:49). SBC 3htCqL HIT50-NOW bought 11:58:41 (0.0481 = −7% at 12:00), owner asked hand sale 12:04:33; BtXaHg NEW-5M bought 12:04:00 — both after the snapshot. Live total −1.075 SOL / 312. Wallet 0.9144 SOL at 11:59, 2 token accounts, no mismatch, 0 errors. RSS 837 MB at 5 min. Entries 4029.
+
+### Check 2 Dec 12:30 UK (data 12:25)
+192aa82, TRENCH, owner selling by hand within a minute of each buy: SBC 3htCqL HIT50-NOW +1.8% (12:04); JOHN BtXaHg NEW-5M −22.4% (1 min, paper −20%); Hanukkah Ggec5n NEW-5M −22.7% (44 s). No positions. Live total −1.094 SOL / 317. Wallet 0.9436 SOL at 12:25, 1 token account (dust), no mismatch, 0 errors. RSS 989 MB at 30 min. Research: Warren 64B5Qm −97%. Entries 4035.
