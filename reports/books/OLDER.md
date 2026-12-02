@@ -4229,3 +4229,7 @@ Still TRENCH; no live buys or sales since 07:51. Two NEW refusal kinds: Jellykit
 
 ### Check 2 Dec 09:27 UK (data 09:21)
 Still TRENCH; no live buys since 07:48. CZiKhM FAST-3M was down to 0.0803 (1.6×, from a 3.6× peak) at 09:18; the rug guard sold it at 09:19:26. Kibo 5YHq9q FARM-21K sold by buy-stop at 09:19:35 (value never read). Both sales after the snapshot — amounts next check. Jellykit As3rxG (buy refused 08:22 "unresolved mint") went on to $103K. Live total −0.943 SOL / 285 at 09:21 (before those sales). Wallet 1.0136 SOL at 09:18, no mismatch, 0 errors. RSS 836 MB at 545 min. Entries 4002.
+
+### Check 09:31 UK 2 Dec (data 09:21)
+- 64ef493, RSS 836 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 1.0136 SOL + 2 held. No orders since 08:22. 285 trades, result −0.9426.
+- CZiKhM's price is updating again: now ~0.080 (1.6×), down from the frozen 0.136 (2.7×). 5YHq9q still no price. The "refused to sign" log line is the 08:22 one already reported.
