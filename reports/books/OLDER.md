@@ -4676,3 +4676,43 @@ My view: the statistics support all of it. There is no rule with a positive reco
   - Over 35%: runners 17%, rugs 46%.
 - **SLEEP average** is negative in every band except top 10 under 18% (41 coins, +3.2%).
 - **Conclusion:** no reading separates NEW-5M runners from rugs. Insiders 5% or more is the only clean "avoid" for runners, and it does not improve the result.
+
+## ALL HIT50 PAPER TESTS, LAST 48 h — 2 Dec 19:45 UK (owner 19:34; data to 19:29 UK)
+Every number is a paper result of half at 2× + 20% trail (h20), raw (real fills about 2 points worse), at 0.05 SOL a buy. "Dead" = lost 90% or more.
+
+| Test | Buys | Average | First 24 h / last 24 h | SOL | Without best 3 | 3× runners | Dead |
+|---|---|---|---|---|---|---|---|
+| HIT50-ALL (every signal) | 315 | −14.1% | −9.0 / −17.6 | −2.23 | −2.44 | 59 | 37 |
+| HIT50-NOW (screen pass) | 148 | −4.6% | −0.2 / −8.0 | −0.34 | −0.50 | 30 | 2 |
+| HIT50-REFUSED | 175 | −21.8% | −16.6 / −25.3 | −1.90 | −2.08 | 30 | 35 |
+| HIT50-WIDE | 170 | −7.1% | −4.4 / −8.9 | −0.61 | −0.70 | 33 | 4 |
+| HIT50-WIDE-EXTRA | 45 | −8.8% | −6.9 / −10.0 | −0.20 | −0.26 | 11 | 2 |
+| HIT50-WIDE-DROPPED | 13 | +12.2% | +48 / −3.8 | +0.08 | −0.04 | 5 | 0 |
+| HIT50-FRESH15 | 16 | −1.5% | +18 / −10.5 | −0.01 | −0.08 | 4 | 0 |
+| HIT50-FRESH-CTRL | 122 | −5.2% | −1.7 / −7.6 | −0.32 | −0.47 | 23 | 2 |
+| HIT50-A-TEST (snipers < 0.44%) | 57 | −5.4% | −6.0 / −5.1 | −0.15 | −0.23 | 14 | 1 |
+| **Screen + bundlers 10–30% (live from 19:30)** | 41 | **+1.1%** | +9.5 / −3.2 | +0.02 | −0.11 | 11 | 0 |
+| Screen, bundlers outside 10–30% | 97 | −7.3% | −3.1 / −10.3 | −0.35 | −0.44 | 16 | 2 |
+| HIT50-UNKNOWN | 13 | −27.7% | −15 / −33 (0 won) | −0.18 | | 1 | 2 |
+| HIT50-NOW fees ≥ 2 SOL | 79 | −5.4% | −3.5 / −6.9 | −0.21 | | 13 | 0 |
+| HIT100-NOW | 11 | −10.0% | | −0.06 | | 3 | 0 |
+| BACK50 | 8 | −10.8% | | −0.04 | | 0 | 0 |
+| BACK100 | 2 | −4.1% | | | | | |
+
+HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
+
+- **Exits, 48 h:**
+  - Screen + bundlers 10–30%: t30 +15.5% and h30 +5.6%. But t30 was +74.9% in the first 24 h and −15.4% in the last 24 h; without the best 3 it is −0.41.
+  - HIT50-NOW: h20 −4.6%, best of its exits.
+  - In every test, wider exits win only through one or two runners.
+- **UNKNOWN (13):** every one was a research buy where GMGN's reading came late. 8 took 33–46 s; 5 took 1.2–5.3 s.
+  - Judged on the late reading, only 3 would have passed screen + bundlers: SisCapital −14%, WRAPPED −1%, FTXPEPE −27%.
+  - The other 10 fail it, among them BUFFETT (top 10 1.7%, −97%), Kota (7,743 sells), Slownobi (top 10 74%) and casino (top 10 35.5%, −94%).
+  - Not buying when there is no reading is correct. A slow reading is itself a bad sign: 0 of 9 won in the last 24 h.
+- **Conclusions:**
+  1. The screen works. Refused coins average −21.8% with 35 dead; passed coins −4.6% with 2 dead.
+  2. WIDE and WIDE-EXTRA are worse than the screen, so do not widen. WIDE-DROPPED (13) is too small to act on.
+  3. FRESH15 needs 50 coins; it has 16.
+  4. A-TEST (snipers) is no better than HIT50-NOW.
+  5. The bundlers 10–30% band is the best HIT50 test in this window (+1.1%, 0 dead), but its last 24 h are −3.2%. It is break-even, not a profit.
+  6. Every test was worse in the last 24 h than the 24 h before.
