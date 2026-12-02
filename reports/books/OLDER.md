@@ -4322,3 +4322,7 @@ Restarted onto 192aa82 at 11:54:59; live ON again 11:55:07 ("wallet journal reco
 
 ### Check 2 Dec 13:21 UK (data 13:15)
 Other session pushed b750931 (page: paper wallet first, real-money box below with last 15 real trades); restarted 12:52:12, live ON 12:52:19, not paused, still TRENCH. PJ.2.1 EvnbdZ NEW-5M (12:49:56, before the restart) rug guard 12:51:28: −63.5% (paper −26%). No buys since restart (3 refused "not first buy"). No positions. Live total −1.127 SOL / 319. Wallet 0.9109 SOL at 13:12, 1 token account (dust), no mismatch, 0 errors. RSS 838 MB at 20 min. Entries 4046.
+
+### Check 13:44 UK 2 Dec (data 13:35)
+- b750931 since 12:52 (a6cfc59 — wallet read after every sale — pushed 13:42, not yet in this publish). RSS 958 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 0.8017 SOL + 2 held (GROKIA ~0.074 1.48×, KVT no price) ≈0.93 in all. 325 trades, result −1.1617.
+- Orders 353–358: bloodcoin — refused by the HIT screen at 13:12 (research only), then bought for real at 13:19:55 on its HIT100-NOW signal, and sold BY HAND 13:28 for 0.0694 (+39%). ASPEN −42% (rug guard). GROKIA and KVT bought. 0 refusals, 0 lookup diagnostics.
