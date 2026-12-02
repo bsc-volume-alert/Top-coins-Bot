@@ -80,7 +80,7 @@ function onSwap(c, b, li, a0, mc, tx) { if (mc) c.mc = mc;
     for (const th of MARKS) if (m$ >= th && c.cross[th] == null) { c.cross[th] = t; onCross(c, th, b, tx); } }
   if (c.ev) c.ev.push([b, li, "s", a0, mc, tx]); }
 function onCross(c, th, b, tx) { const fresh = b > RESUME_B, B = (k) => fresh && bump(c.t, k); if (th === HOT && !c.hot) { c.hot = true; B("hot"); fills.push(c); }
-  if (th === 20000) { B("c20"); c.snapWant20 = { b, tx }; } if (th === 50000) { B("c50"); c.snapWant50 = { b, tx }; } // the crossing transaction: the snapshot stops there if (th === 100000) B("c100");
+  if (th === 20000) { B("c20"); c.snapWant20 = { b, tx }; } if (th === 50000) { B("c50"); c.snapWant50 = { b, tx }; } if (th === 100000) B("c100"); // b, tx = the crossing transaction: the snapshot stops there
   const r = rec.coins[c.token]; if (r) r.cross = { ...c.cross }; }
 // replay a hot coin's events up to block B → the state known at that moment. With tx (the crossing transaction) it stops after
 // that transaction's last event, so later transactions of the same block are NOT in the snapshot.
