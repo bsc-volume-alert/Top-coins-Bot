@@ -4397,3 +4397,9 @@ bdf8a48 (started 14:36:43). MODE TRENCH again since 15:03:56 — under bdf8a48 T
 - bdf8a48, RSS 1,017 MB, mode now SURF (60% trail). LIVE on, not paused, no mismatch. Wallet 0.6077 SOL + 2 held (SPD-01 no price; BUFFETT ~0.048) ≈0.70 in all. 375 trades, result −1.3820.
 - Orders 402–411: BALUN by hand +7%; KINDNESS by hand −10%; BULLCEMBER −16% and SPEEDY −42% (20% trail in SLEEP). 0 refusals, 0 lookup diagnostics.
 - Since live start: wallet 2.05 SOL in (0.35 + 1.7) → ≈0.70 now incl. held coins.
+
+### Check 16:35 UK 2 Dec (data 16:33) — new since the 16:24 check
+- bdf8a48, SURF (60% trail), live on, not paused, no mismatch, rss 1,017 MB at 115 min. Wallet 0.6980 SOL at 16:31:40, nothing held. Live total −1.339 SOL (379 trades).
+- Owner's hand sales: BUFFETT AYqrdN HIT50-NOW +39.5% (16:23:41); SPD-01 14j16L NEW-5M −7.8% (16:24:18).
+- Buffet GRzEcY NEW-5M bought 16:31:04, sold by the trail 16:31:39 at −56.4% (fell straight through the stop in 35 s).
+- Refusals: 12 "not the paper wallet's buy", 0 signer refusals, 0 errors.
