@@ -4372,3 +4372,9 @@ Restarted onto bdf8a48 at 14:36:43; live ON 14:36:51. MODE SLEEP since 14:35:24 
 
 ### Check 2 Dec 15:20 UK (data 15:15)
 bdf8a48 (started 14:36:43). MODE TRENCH again since 15:03:56 — under bdf8a48 TRENCH sells NOTHING automatically. SLEEP trades 14:53–15:00: DD GgVeJe HIT50-NOW trail +13.8% (paper +17%); 4M QKZVRm HIT50-NOW trail −10.3% (8 s; paper −12%); MEMELIFT 3GZVSH HIT50-NOW trail −11.5% (paper −10%). Held (nothing sells them but the owner): Unity 94Xahq NEW-5M since 15:09:19 (no value read; paper −7%); B9Efoj HIT50-NOW bought 15:13:58. Live total −1.294 SOL / 348. Wallet 0.7438 SOL at 15:10, 2 token accounts, no mismatch, 0 errors. RSS 893 MB at 35 min. Entries 4082.
+
+### Check 2 Dec 15:40 UK (data 15:34, state 15:31:54)
+- bdf8a48 since 14:36:43, TRENCH since 15:03:56, live not paused, no wallet mismatch, 0 live errors; 1 refusal ("not the paper wallet's buy"). Jupiter "Failed to get quotes" ×6. rss 1,030 MB at 55 min.
+- Owner sold all four by hand 15:20–15:22 (LIVE page): Unity −17.4% (paper t20 −7.3%), FAIL −1.3% (t20 −20%), AICOIN AB7z2w +6.3% (t20 −14%), USELESS −39.9% in 3 min (t20 −12.6%; bought at $45.6K, sold $27.4K).
+- New live buys: AICOIN 7vmLpZ NEW-15M 15:27:59 (bought $53.7K; paper t20 −22.5%) held; Hhk4ju HIT50-NOW 15:32:38 (log only, after snapshot).
+- Live total −1.320 SOL (356 trades). Wallet 0.7170 SOL at 15:30:51.
