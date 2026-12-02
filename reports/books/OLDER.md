@@ -4083,3 +4083,6 @@ STILL PAUSED since 23:17:57 (wallet differs: EPjFWd… raw 159 not in the journa
 
 ### 00:25 UK 2 Dec — deployed 64ef493 (owner "go deploy" 00:13)
 - Running since 00:13:59. Buys resumed 00:14:06 by themselves; USDC dust shown as foreign ("EPjFWd 159"), no mismatch. First buy after: 7QhD3E (HIT50-NOW) 00:18:57, sold 00:19:31 by trail. Wallet 1.7858 SOL at 00:18:59.
+
+### Check 2 Dec 00:39 UK (data 00:34)
+RESUMED. Other session pushed 64ef493 (23:59 UTC): a token the bot never traded (the USDC dust) counts as foreign, not a difference; restarted 00:13:59, live started, not paused, no mismatch. Pause lasted 23:17:57 → 00:14. Since restart: NLM 7QhD3E HIT50-NOW bought 00:18:57, trail 00:19:30: 0.0477 back ≈ −7.3% (paper −18%); R.I.P-Buffett B9eCGg HIT50-NOW bought 00:24:37, sold by YOU 00:26:23 for 0.0516 ≈ 0%. 3zFYHL HIT50-NOW bought 00:30:13, trail-sold 00:30:35 (after snapshot). Live total −0.198 SOL / 209. Wallet 1.8335 SOL at 00:28, 1 token account (the dust), no positions. RSS 919 MB at 15 min. Entries 3880.
