@@ -4358,3 +4358,7 @@ Restarted onto 552c9e5 at 14:09:35 (TRENCH now sells nothing automatically); liv
 
 ### Check 2 Dec 14:46 UK (data 14:29 — 16 min old; sysmem job sm1447 queued)
 Other session pushed bdf8a48 at 14:35 (owner 14:30): every remaining book buys in every mode, one HIT screen everywhere, FARM-21K paper only; modes differ only in how the wallet sells (SLEEP 20% trail, SURF 60%, TRENCH nothing). Not running at 14:24 (552c9e5). Hand sales both went through: Chip 8wdogW NEW-5M −57.2% (4 min); Moon 9RH8ur NEW-5M −20.4% (2 min; paper −25%). No positions. Live total −1.238 SOL / 341. Wallet 0.7995 SOL at 14:23, 1 token account, no mismatch, 0 errors. RSS 1072 MB at 15 min. Entries 4075.
+
+### Check 14:49 UK 2 Dec (data 14:46)
+- bdf8a48 running since 14:36:43 (all books in every mode, FARM-21K paper only) — log confirms "[mode] SLEEP — every running book buys; half at 2x, then a 20% trail". Owner switched to SLEEP. RSS 931 MB. LIVE on, not paused, no mismatch. Wallet 0.7995 SOL, nothing held. 341 trades, result −1.2380.
+- Orders 367–374: hand sales Tradition −10%, Moon −18%, Chip −56%; Blueberry −64% (old rug guard, 5 s before 552c9e5 took over). No orders since 14:19. 0 refusals, 0 lookup diagnostics.
