@@ -1,1 +1,1 @@
-ely1515 elys_probe.mjs DB BOZO MONTRA HOLDERS
+ely1528 elys_probe.mjs DB 60000 0xda..c435 BOZO HOLDERS
