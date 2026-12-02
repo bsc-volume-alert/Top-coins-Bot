@@ -4362,3 +4362,6 @@ Other session pushed bdf8a48 at 14:35 (owner 14:30): every remaining book buys i
 ### Check 14:49 UK 2 Dec (data 14:46)
 - bdf8a48 running since 14:36:43 (all books in every mode, FARM-21K paper only) — log confirms "[mode] SLEEP — every running book buys; half at 2x, then a 20% trail". Owner switched to SLEEP. RSS 931 MB. LIVE on, not paused, no mismatch. Wallet 0.7995 SOL, nothing held. 341 trades, result −1.2380.
 - Orders 367–374: hand sales Tradition −10%, Moon −18%, Chip −56%; Blueberry −64% (old rug guard, 5 s before 552c9e5 took over). No orders since 14:19. 0 refusals, 0 lookup diagnostics.
+
+### Check 2 Dec 15:02 UK (data 14:56)
+Restarted onto bdf8a48 at 14:36:43; live ON 14:36:51. MODE SLEEP since 14:35:24 (left TRENCH; 20% trail back). sysmem job sm1447 (14:46): RAM 3916 MB, 2800 available, swap 42 MB used, disk 13% — server healthy; the 16-min-old data was the restart. GgVeJe HIT50-NOW bought 14:53:09, trail sold 14:55:28; QKZVRm HIT50-NOW bought 14:56:49 (both after the snapshot). Live total −1.238 SOL / 341. Wallet 0.7995 SOL at 14:50, 1 token account, no mismatch, 0 errors. RSS 741 MB at 15 min. Entries 4076.
