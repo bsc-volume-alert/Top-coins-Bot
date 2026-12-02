@@ -4369,3 +4369,6 @@ Restarted onto bdf8a48 at 14:36:43; live ON 14:36:51. MODE SLEEP since 14:35:24 
 ### Check 15:20 UK 2 Dec (data 15:15)
 - bdf8a48 since 14:36:43, RSS 893 MB, mode now TRENCH (owner switched back after 15:00). LIVE on, not paused, no mismatch. Wallet 0.7438 SOL + 1 held (Unity, NEW-5M, bought 15:09 — no price yet; in TRENCH it has no automatic exit). 348 trades, result −1.2936 (held coin counted as lost until sold).
 - Orders 375–381 (SLEEP 20% trail): DD +14% (0.0586), 4M −8%, MEMELIFT −9% — the 20% trail kept losses small. FARM-21K's Kibo buy at 15:04 was research (paper only) as intended. 0 refusals, 0 lookup diagnostics.
+
+### Check 2 Dec 15:20 UK (data 15:15)
+bdf8a48 (started 14:36:43). MODE TRENCH again since 15:03:56 — under bdf8a48 TRENCH sells NOTHING automatically. SLEEP trades 14:53–15:00: DD GgVeJe HIT50-NOW trail +13.8% (paper +17%); 4M QKZVRm HIT50-NOW trail −10.3% (8 s; paper −12%); MEMELIFT 3GZVSH HIT50-NOW trail −11.5% (paper −10%). Held (nothing sells them but the owner): Unity 94Xahq NEW-5M since 15:09:19 (no value read; paper −7%); B9Efoj HIT50-NOW bought 15:13:58. Live total −1.294 SOL / 348. Wallet 0.7438 SOL at 15:10, 2 token accounts, no mismatch, 0 errors. RSS 893 MB at 35 min. Entries 4082.
