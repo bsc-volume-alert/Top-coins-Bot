@@ -4824,3 +4824,17 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - 58bc3da, SLEEP, live on, not paused, no mismatch, rss 999 MB at 160 min. Errors 2: ALON's first sale 21:56:01 "Failed to get quotes" (not sent), retried 6 s later OK.
 - Wallet 0.1917 SOL at 22:03:59 (UNDER 0.5), nothing held. Live total −1.846 SOL (495 trades).
 - All NEW-5M, all by the SLEEP 20% trail: GIGAPILL GN7uAL −15.1% (71 s); wCOIN BuSnDT −24.9% (25 s); ALON B4APGx −6.5% (14 s).
+
+### Check 2 Dec 22:21 UK (data published 22:14:02, 7 min old)
+- 58bc3da. Memory 1,002 MB. Mode SLEEP. LIVE on, not paused, no alerts, no mismatch.
+- **Wallet 0.1402 SOL, under 0.15**, plus 1 held: a FAST-3M coin with no name, bought 22:13, worth 0.049. Result −1.849 SOL.
+- Real trades since 21:44, all NEW-5M sold by the SLEEP trail:
+  - GIGAPILL: −15%.
+  - wCOIN: −25%.
+  - ALON: −7%. One sale attempt got no quote from Jupiter; the next one sold. Sale quote failures: 3.
+- The screen refused HIT50-NOW on:
+  - top 10 under 14%: ALON, Shekel, JEW.
+  - sells: Claude AI, WHALE, Warren.
+  - bundlers: LIBSOL (70.5%).
+- **Still no HIT50-NOW wallet buy since 19:24.**
+- SIE FAST-3M was not a wallet buy, because its first buy was earlier.
