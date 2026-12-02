@@ -4329,3 +4329,6 @@ Other session pushed b750931 (page: paper wallet first, real-money box below wit
 
 ### 13:53 UK 2 Dec — owner asked about 5brMMZ… = EPEP (Epep)
 - pump.fun coin created 09:35 UK, sat $7–21K for 4 h, migrated to its PumpSwap pool 13:49:12 and spiked to an all-time high $45.5K that minute; $24.2K at 13:51. The bot saw the migration (coin row, pool bars, a note) but HIT50-NOW needs the first touch of $50K — it peaked at $45.5K, so no signal; too old (4 h) for the NEW books. Not bought: no book triggered. Profile: 374 holders, top 10 26%, bundlers 29% (387 wallets), bots 50%.
+
+### Check 2 Dec 13:53 UK (data 13:52)
+Other session pushed a6cfc59 (wallet balance read straight after every confirmed sale); restarted 13:42:27, live ON 13:42:35, TRENCH. Owner hand sales in profit: bloodcoin FcgtWf HIT100-NOW +34.7% (+0.018); GROKIA 4VEDAJ HIT50-NOW +82.8% (+0.043). Rug guard: ASPEN B2kT96 NEW-5M −45.3% (paper −6%); KVT GPNscy NEW-5M −58.5% (paper −24%). BwgcBr FAST-3M bought 13:50:44 (after snapshot). Live total −1.120 SOL / 327. Wallet 0.9172 SOL at 13:46, 1 token account, no mismatch, 0 errors. RSS 1225 MB at 5 min (higher than usual right after a start). Entries 4060.
