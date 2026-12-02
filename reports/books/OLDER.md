@@ -4262,3 +4262,11 @@ Still TRENCH. Hold 4wwpWc NEW-5M rug guard −55.1% (paper −36%). Kibo CHTRyf 
 
 ### Check 2 Dec 11:06 UK (data 11:02)
 Still TRENCH. JELLYKIT 6fZGmy HIT50-NOW rug guard 10:43:12 (1.5 min): −42% (paper +9%). 6krwyS buy failed (no quotes). Held at 10:59: Kibo CHTRyf FARM-21K (59 min, no value read, not sold); 6NkaU1 FAST-3M 0.0443 (−14%); Social 3iRfra NEW-5M (10:43, no value read; paper +52%). Live total −1.238 SOL / 298. Wallet 0.7552 SOL at 10:58, 4 token accounts, no mismatch, 0 errors. RSS 946 MB at 645 min. Entries 4015.
+
+### 11:20 UK 2 Dec — owner's "Held now" screenshot: which coins live caught
+- Jellykit (As3rxG, HIT50-NOW 08:22:57, now 17×, high 20.6×): MISSED — order 317 refused to sign, "unresolved mint" (lookup-table read failed). The costliest miss so far (~0.85 SOL at 17×). Fix proposed (read the table again before refusing).
+- Kibo (CHTRyf, FARM-21K 10:00:50, 3.95×): CAUGHT, live still holds it (order 324). Live shows no price for it; paper has sold half at 2× on a display row — live's FARM row has only the safety stop.
+- BIBBLOOP (Gma2G6, 04:57:12, now 2.43×, high 8.29×): caught; live sold 05:33 by the TRENCH rug guard for 0.033 (−36%); paper's wider rows still hold.
+- GVzhPxhx (FAST-3M 1 Dec 17:02:57): MISSED — live paused by the 0.3 SOL daily-loss limit (16:50–17:08).
+- OFFCUT (Debu7u, 21:41:25): MISSED — refused at 48.8% price impact (cap 40%).
+- Social (3iRfra 10:43:36): caught, held. duh (4uELyS): caught, sold +34%. EI (FDwh8c 17:52): caught, sold +24%. MI: research, never the wallet's.
