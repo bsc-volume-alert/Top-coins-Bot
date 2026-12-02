@@ -54,3 +54,11 @@ Elysium API readings until re-checked; our own on-chain readings (holders, top 1
 - PATTERN B real growth (BOZO, ZOMO, CASHCAT, PROOF): holders rise steadily every look (BOZO 18→96→153→194→251), buys > sells, few same-block groups, creator sold out early, top10 25–40% falling slowly.
 - Same creator 0xc3e8…fa64 launched both RAT coins (13:00 and 13:08).
 - GMGN API freshness is inconsistent: EGG fresh (354 holders) but BOZO stale again (22 holders vs ~500). GMGN total_fee BOZO 0.40 / EGG 2.15 — unit still unproven.
+
+## Wallet check (job mw1610, 16:22 UK): first 30 buyers + top 15 holders of 5 runners and 8 rugs
+- Explorer answered for all 400 wallets, no rate limits (800 calls in 13 min) — the explorer API works for wallet history.
+- FRESH: EQUATOR (bundled pump-and-dump) 30/30 first buyers under 1 h old — clear. EGG 13/30 under 1 h. All other coins 0–4 of 30 (CASHCAT 28/30 under 24 h). The 6 bundle-farm coins (USA, PERRIX, GEM, CHRB, AETHER, BOZO#2): 0–1 fresh, 0 insiders, 0 linked — their ~150 buyers are OLD wallets, not linked by any direct funding we can see.
+- CREATORS of the farm coins: 5 of 6 were 32.5–33.8 h old with 55–74 transactions (= serial launchers, likely one operator). Runner creators: EGG 0 min/4 tx, BOZO 6 min/6 tx, ZOMO 14 min/20 tx, CASHCAT 0 min/5 tx; PROOF 25 days/37 tx. => creator's history (how many launches before) is a strong candidate filter.
+- BRIDGE: many wallets are funded from an address = their OWN address + 0x1111…1111 (Arbitrum-style L1→L2 alias): self-deposits from the parent chain, not a link to anyone. Verified on 6 creators (incl. PROOF). Wallets funded by the same parent-chain wallet would share one alias — that IS a real link.
+- Many top holders show nonce 1 yet trade many times (trades sent by a platform/relayer for them) — "few transactions" is NOT a usable fresh test on Elysium; wallet age is.
+- vs Axiom on EGG: dev holding 1.0% = Axiom "Dev H. 1%" (creator 0xaaaaf8…9693 = Axiom's DA). Our linked 0% vs Axiom "phishing" 24.6% and fresh 2% of supply vs 56.6% — Axiom's definitions differ (unpublished); not comparable yet.
