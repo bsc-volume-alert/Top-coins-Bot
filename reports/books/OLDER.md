@@ -4148,3 +4148,6 @@ Still TRENCH. SI 7TSZ8A NEW-5M rug guard −62.4% (2 min; paper −19%) — TREN
 ### Check 04:13 UK 2 Dec (data 04:06)
 - 64ef493, RSS 931 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 1.2396 SOL + 3 held: 9dAgTk ~0.227 (4.5×), CZiKhM ~0.158 (3.2×), 3wxxvJ (no price) → ≈1.67 SOL in all. 254 trades, result −0.4066.
 - Orders 280–284: 7TSZ8A −61%, CZG867 −50% (rug guard). TRENCH since 01:30: 12 sales, 1 win. The two big holders carry no half-sale at 2× in TRENCH (only the 0.6× rug guard) — their gains are not locked.
+
+### Check 2 Dec 04:16 UK (data 04:06)
+Still TRENCH. WBH CZG867 HIT50-NOW rug guard 04:04:02: −51.6% (paper not closed). TRENCH closed: 14, 1 win, −0.382 SOL. Held at 04:04: R.I.P-Buffett 9dAgTk HIT50-NOW 0.2274 (4.4×); CZiKhM FAST-3M 0.1582 (3.1×); KNOB 3wxxvJ NEW-5M (no value read); 3gFVLU NEW-5M bought 04:06:48. Unrealised on the two big ones ≈ +0.28 SOL. Live total −0.407 SOL / 254. Wallet 1.2396 SOL at 04:04, 4 token accounts, no mismatch, 0 errors. RSS 931 MB at 230 min. Research: Rockstar BUJ8Vs −95%. Entries 3936.
