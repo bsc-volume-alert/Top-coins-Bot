@@ -42,6 +42,7 @@ async function hype() { if (process.env.HYPE_USD) { stats.hype = Number(process.
 const pools = new Map(); // pool id → coin (all launches seen; cold ones kept small)
 let rec = { coins: {}, hours: {} }; // saved: coins that reached $20K (no event lists) + launch counts per hour
 try { rec = JSON.parse(readFileSync(`${DIR}/state.json`, "utf8")); log(`loaded ${Object.keys(rec.coins).length} recorded coins`); } catch {}
+const RESUME_B = rec.stats?.lastBlock || 0; // blocks up to here were already counted before a restart
 const hourKey = (t) => new Date(t * 1000).toISOString().slice(0, 13);
 const bump = (t, k) => { const h = (rec.hours[hourKey(t)] ||= { launches: 0, hot: 0, c20: 0, c50: 0, c100: 0, rug20: 0 }); h[k]++; };
 function save() { try { const tmp = `${DIR}/state.json.tmp`; writeFileSync(tmp, JSON.stringify({ ...rec, stats, saved: now() })); renameSync(tmp, `${DIR}/state.json`); } catch (e) { log("save failed", e.message); } }
@@ -55,8 +56,8 @@ function onSwap(c, b, li, a0, mc, tx) { if (mc) c.mc = mc;
     const m$ = usd(c.mc), t = ts(b); if (c.mc > c.peak) { c.peak = c.mc; c.peakT = t; }
     for (const th of MARKS) if (m$ >= th && c.cross[th] == null) { c.cross[th] = t; onCross(c, th, b); } }
   if (c.ev) c.ev.push([b, li, "s", a0, mc, tx]); }
-function onCross(c, th, b) { if (th === HOT && !c.hot) { c.hot = true; bump(c.t, "hot"); fills.push(c); }
-  if (th === 20000) { bump(c.t, "c20"); c.snapWant20 = b; } if (th === 50000) { bump(c.t, "c50"); c.snapWant50 = b; } if (th === 100000) bump(c.t, "c100");
+function onCross(c, th, b) { const fresh = b > RESUME_B, B = (k) => fresh && bump(c.t, k); if (th === HOT && !c.hot) { c.hot = true; B("hot"); fills.push(c); }
+  if (th === 20000) { B("c20"); c.snapWant20 = b; } if (th === 50000) { B("c50"); c.snapWant50 = b; } if (th === 100000) B("c100");
   const r = rec.coins[c.token]; if (r) r.cross = { ...c.cross }; }
 // replay a hot coin's events up to block B → the state known at that moment
 function replay(c, B) { const bal = new Map(), firstBuy = new Map(), perBlock = new Map(), fromCreator = new Set(); let mc = c.mc0, buys = 0, sells = 0, vol = 0, fee = 0;
@@ -118,7 +119,7 @@ async function work() { for (;;) { await nap(2000);
 async function poll() { const head = await anchor(); if (!stats.lastBlock) stats.lastBlock = head - Math.round(1800 / bps()); // start 30 min back
   const from = stats.lastBlock + 1, to = Math.min(head, from + 800); if (to < from) return;
   const inits = await logsRange({ address: PM, topics: [T_INIT] }, from, to, 1000);
-  for (const l of inits) { const w = words(l.data); if ("0x" + w[2].slice(24) !== HOOK || l.topics[2] !== ZERO_T || pools.has(l.topics[1])) continue; const c = newCoin(l); pools.set(c.id, c); bump(c.t, "launches"); }
+  for (const l of inits) { const w = words(l.data); if ("0x" + w[2].slice(24) !== HOOK || l.topics[2] !== ZERO_T || pools.has(l.topics[1])) continue; const c = newCoin(l); const old = rec.coins[c.token]; if (old?.snap) c.snap = { ...old.snap }; pools.set(c.id, c); if (c.block > RESUME_B) bump(c.t, "launches"); }
   const sw = await logsRange({ address: PM, topics: [T_SWAP] }, from, to, 1000), fe = await logsRange({ address: HOOK, topics: [T_FEE] }, from, to, 1000);
   const hot = [...pools.values()].filter((c) => c.ev && c.filled), tr = hot.length ? await logsRange({ address: hot.map((c) => c.token), topics: [T_TRANSFER] }, from, to, 1000) : [];
   const evs = [];
