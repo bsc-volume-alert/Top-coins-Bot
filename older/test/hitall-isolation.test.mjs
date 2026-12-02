@@ -11,7 +11,7 @@ import * as S from "../src/spec.mjs";
 import { Store } from "../src/store.mjs";
 import { walletOf, booksApi } from "../src/page.mjs";
 const M = "MintAAApump", tick = () => new Promise((r) => setImmediate(r));
-const info = (sells, top10, extra = {}) => ({ ath_price: 0.0001, total_supply: "1000000000", total_fee: "20", holder_count: 300, link: { twitter_username: "x" }, price: { sells_1h: sells }, stat: { top_10_holder_rate: String(top10), ...extra } });
+const info = (sells, top10, extra = {}) => ({ ath_price: 0.0001, total_supply: "1000000000", total_fee: "20", holder_count: 300, link: { twitter_username: "x" }, price: { sells_1h: sells }, stat: { top_10_holder_rate: String(top10), top_bundler_trader_percentage: "0.2", ...extra } });
 const mk = (reading, mode, store = null) => { const e = mkEngine(store ? { store } : {}); e.feedUp(T0 - 60); e.rebuy = false; e.setBooks([...S.HIT_BOOKS, ...S.BACK_BOOKS, S.HIT_ALL.family]); e.pause(["FARM-90K"]); e.setMode(mode);
   e.gates = S.GATES_11; e.gateMode = "label"; let now = T0; e.clock = () => now; e.at = async (t) => { now = t; await tick(); }; e.readGate = () => Promise.resolve(reading);
   if (store) store.saveCoin(M, { pool: "PoolA", createTs: T0, info: {} }); e.coin(M, { pool: "PoolA" }); e.historyFrom(M, T0); e.migrated(M, T0); return e; };

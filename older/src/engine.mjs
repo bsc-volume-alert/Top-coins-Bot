@@ -196,7 +196,7 @@ export class Engine {
   _hitAll(e, sv, timely) { const A = S.HIT_ALL; if (!this.mode || this.inactive.has(A.family) || !e.families.includes(A.of) || e.hit_all) return null;
     const r = timely ? e.gate?.reading : null, num = (x) => (x == null || !Number.isFinite(+x) ? null : +x);
     e.hit_all = { v: 2, t: this.clock(), mode: this.mode, screen: sv && sv.books.includes(A.of) ? (r && r.sells_1h != null && r.top10 != null ? "fail" : "unknown") : "pass", why: sv && sv.books.includes(A.of) ? sv.why : null, timely,
-      sells: num(r?.sells_1h), top10: num(r?.top10), holders: num(r?.holders), fresh: num(r?.fresh_wallets), phish: num(r?.phishing), from: [...e.families] };
+      sells: num(r?.sells_1h), top10: num(r?.top10), bund: num(r?.bundlers), snip: num(r?.snipers), holders: num(r?.holders), fresh: num(r?.fresh_wallets), phish: num(r?.phishing), from: [...e.families] };
     const M = (this.stats.hit_all ||= { signals: 0, research: 0, beside: 0 }); M.signals++;
     if (sv && sv.books.length === e.families.length) { e.research = { why: sv.why, from: [...e.families], mode: this.mode }; e.families = [A.family]; e.flags.push(`RESEARCH ONLY — HIT50-ALL on paper, not your wallet (${sv.why})`); M.research++; return "research"; }
     M.beside++; return "beside"; }
@@ -384,6 +384,10 @@ export class Engine {
     else if (s >= H.sells) why = `${Math.round(s).toLocaleString("en-GB")} sells in the last hour (limit under ${H.sells.toLocaleString("en-GB")})`;
     else if (t < H.top10_min) why = `top 10 ${(t * 100).toFixed(1)}% (needs at least ${H.top10_min * 100}%)`;
     else if (t >= H.top10_max) why = `top 10 ${(t * 100).toFixed(1)}% (needs under ${H.top10_max * 100}% in every mode — the phishing exception was removed 1 Dec 00:33 UK)`;
+    if (!why && H.bund_books && H.bund_min != null) { const bb = mine.filter((f) => H.bund_books.includes(f)), u = r?.bundlers ?? null; /* BUNDLERS BAND (owner 2 Dec 19:21 UK): HIT50-NOW only */
+      const bw = !bb.length ? null : u == null ? "no bundlers reading in time" : u < H.bund_min ? `bundlers ${(u * 100).toFixed(1)}% (needs at least ${H.bund_min * 100}%)` : u >= H.bund_max ? `bundlers ${(u * 100).toFixed(1)}% (needs under ${H.bund_max * 100}%)` : null;
+      if (bw) { M.skipped++; for (const f of bb) M.by[f] = (M.by[f] || 0) + 1; if (sleep) this.stats.safeSkipped = (this.stats.safeSkipped || 0) + 1;
+        return { books: bb, why: `${sleep ? "SLEEP" : (this.mode || "surf").toUpperCase()} screen: ${bb.join(" + ")} not bought — ${bw}` }; } }
     if (!why) return null; M.skipped++; for (const f of mine) M.by[f] = (M.by[f] || 0) + 1; if (sleep) this.stats.safeSkipped = (this.stats.safeSkipped || 0) + 1;
     return { books: mine, why: `${sleep ? "SLEEP" : (this.mode || "surf").toUpperCase()} screen: ${mine.join(" + ")} not bought — ${why}` }; }
   /** BACK50 / BACK100 (spec BACK): the earliest NEW-book buy of this coin, if its position is SOLD — his hand sale of all of it, or the wallet's

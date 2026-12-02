@@ -87,7 +87,9 @@ export const TRENCH_ONLY = []; // owner 2 Dec 14:30 UK: every remaining book buy
 // PAPER ONLY (owner 2 Dec 14:30 UK: "Farm 21, we'll just not use it anymore. Let's put it in the paper trade"): a buy made by these books
 // alone is a research buy — on paper only, never the wallet, never live. A coin another wallet book also buys stays that book's wallet buy.
 export const PAPER_ONLY = ["FARM-21K"];
-export const HITSCREEN = { sells: 2500, top10_min: 0.14, top10_max: 0.35, phish_max: 0.09, sleep_books: ["HIT50-NOW", "HIT100-NOW"] /* owner 2 Dec 14:30 UK: the same screen in every mode (was HIT50-NOW, BACK50, BACK100 in SLEEP) */, trade_books: ["HIT50-NOW", "HIT100-NOW"], since: "29 Nov, 23:40" };
+export const HITSCREEN = { sells: 2500, top10_min: 0.14, top10_max: 0.35, phish_max: 0.09, sleep_books: ["HIT50-NOW", "HIT100-NOW"] /* owner 2 Dec 14:30 UK: the same screen in every mode (was HIT50-NOW, BACK50, BACK100 in SLEEP) */, trade_books: ["HIT50-NOW", "HIT100-NOW"], since: "29 Nov, 23:40",
+  /* BUNDLERS 10% TO UNDER 30% (owner 2 Dec 19:21 UK: "the bundle should be between 10 and 30%"), HIT50-NOW only, every mode. Paper since 26 Nov inside the screen: 79 buys +6.8% under SLEEP (halves +14.7 / +2.4; without the best three +0.03 SOL) vs the screen alone 253 −2.2%; real HIT50 buys it keeps 26 at −0.083 SOL vs 48 removed at −0.306. Picked on the same data — a forward test, not proven. */
+  bund_min: 0.10, bund_max: 0.30, bund_books: ["HIT50-NOW"] };
 // SAFE / DEGEN — the owner's switch at the top of the page (29 Nov 2026 07:27 UK: "the website to press safe and it's safe mode… safe mode and
 // degen mode… make it a bit fun right at the top"). Only NEW BUYS change; selling, stakes (0.5 SOL), records and every card stay as they are.
 //   DEGEN = the run as before (every running book buys).

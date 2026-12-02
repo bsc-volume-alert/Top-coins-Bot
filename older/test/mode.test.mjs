@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { mkEngine, swap, T0 } from "./helpers.mjs";
 import * as S from "../src/spec.mjs";
 const M = "MintAAApump", tick = () => new Promise((r) => setImmediate(r));
-const info = (sells, top10, phish) => ({ ath_price: 0.0001, total_supply: "1000000000", total_fee: "20", link: { twitter_username: "x" }, price: { sells_1h: sells }, stat: { top_10_holder_rate: String(top10), ...(phish != null ? { top_entrapment_trader_percentage: String(phish) } : {}) } });
+const info = (sells, top10, phish, bund = 0.2) => ({ ath_price: 0.0001, total_supply: "1000000000", total_fee: "20", link: { twitter_username: "x" }, price: { sells_1h: sells }, stat: { top_10_holder_rate: String(top10), ...(bund != null ? { top_bundler_trader_percentage: String(bund) } : {}), ...(phish != null ? { top_entrapment_trader_percentage: String(phish) } : {}) } });
 const mk = (reading, mode) => { const e = mkEngine(); e.feedUp(T0 - 60); e.rebuy = false; e.setBooks(S.HIT_BOOKS); e.pause(["FARM-90K"]); if (mode) e.setMode(mode);
   e.gates = S.GATES_11; e.gateMode = "label"; let now = T0; e.clock = () => now; e.at = async (t) => { now = t; await tick(); }; e.readGate = () => Promise.resolve(reading);
   e.coin(M, { pool: "PoolA" }); e.historyFrom(M, T0); e.migrated(M, T0); return e; };
@@ -32,6 +32,13 @@ test("SURF (the HIT screen, 29 Nov 23:36 UK): HIT50-NOW skips DANGER, top 10 und
 test("SURF: HIT50-NOW buys a NORMAL coin with top 10 from 14% to under 35%; a concentrated one is skipped even with phishing under 9% (exception removed 1 Dec 00:33 UK)", async () => {
   for (const [s, t, p] of [[1200, 0.22, null]]) { const a = await run(mk(info(s, t, p), "surf")); assert.equal(a.filter((x) => x.status === "filled").length, 1, `${s} sells, top 10 ${t}, phishing ${p}: bought`); }
   for (const m of ["surf", "trench"]) { const a = await run(mk(info(1200, 0.45, 0.02), m)); assert.equal(a.filter((x) => x.status === "filled").length, 0, `${m}: top 10 45% with phishing 2%: not bought`); }
+});
+test("BUNDLERS 10% to under 30% (owner 2 Dec 19:21 UK): HIT50-NOW buys 10% and 29%; skips 5%, 30%, 45% and no reading — in every mode, the reason written", async () => {
+  for (const m of ["sleep", "surf", "trench"]) {
+    for (const u of [0.10, 0.29]) { const a = await run(mk(info(1200, 0.22, null, u), m)); assert.equal(a.filter((x) => x.status === "filled").length, 1, `${m}: bundlers ${u}: bought`); }
+    for (const u of [0.05, 0.30, 0.45, null]) { const e = mk(info(1200, 0.22, null, u), m); let seen = null; const after = e._after.bind(e); e._after = (en, ...r) => { seen = en; return after(en, ...r); };
+      const a = await run(e); assert.equal(a.filter((x) => x.status === "filled").length, 0, `${m}: bundlers ${u}: not bought`);
+      assert.ok(seen && seen.flags.some((f) => /HIT50-NOW not bought — (bundlers|no bundlers)/.test(f)), `${m}: bundlers ${u}: the reason is written`); } }
 });
 test("SLEEP: a concentrated coin with low phishing is still skipped (SLEEP is NORMAL + 14% only)", async () => {
   const a = await run(mk(info(1200, 0.45, 0.02), "sleep")); assert.equal(a.filter((x) => x.status === "filled").length, 0);

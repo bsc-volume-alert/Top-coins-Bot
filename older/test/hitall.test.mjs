@@ -6,7 +6,7 @@ import { mkEngine, swap, T0 } from "./helpers.mjs";
 import * as S from "../src/spec.mjs";
 import { booksApi, walletOf, HRA_NAMES } from "../src/page.mjs";
 const M = "MintAAApump", tick = () => new Promise((r) => setImmediate(r));
-const info = (sells, top10, holders) => ({ ath_price: 0.0001, total_supply: "1000000000", total_fee: "20", holder_count: holders, link: { twitter_username: "x" }, price: { sells_1h: sells }, stat: { top_10_holder_rate: String(top10) } });
+const info = (sells, top10, holders) => ({ ath_price: 0.0001, total_supply: "1000000000", total_fee: "20", holder_count: holders, link: { twitter_username: "x" }, price: { sells_1h: sells }, stat: { top_10_holder_rate: String(top10), top_bundler_trader_percentage: "0.2" } });
 const mk = (reading, on = true) => { const e = mkEngine(); e.feedUp(T0 - 60); e.rebuy = false; e.setBooks(on ? [...S.HIT_BOOKS, S.HIT_ALL.family] : S.HIT_BOOKS); e.setMode("sleep");
   e.gates = S.GATES_11; e.gateMode = "label"; let now = T0; e.clock = () => now; e.at = async (t) => { now = t; await tick(); }; e.readGate = () => Promise.resolve(reading);
   e.coin(M, { pool: "PoolA" }); e.historyFrom(M, T0); e.migrated(M, T0); return e; };
