@@ -4430,3 +4430,7 @@ bdf8a48 (started 14:36:43). MODE TRENCH again since 15:03:56 — under bdf8a48 T
 - KAERU EonPPq NEW-10M (bought 17:14:38) sold by the 60% trail 17:25:07 at −78% (0.0113 back).
 - croccat 5W16WU HIT50-NOW bought 17:30:20, sold by the trail 17:32:57 at −97.1% (0.0015 back) — rugged within 3 min.
 - 米娅 Br4QcT HIT50-NOW sold by owner's hand 17:35:28 at +8.9%.
+
+### Check 17:58 UK 2 Dec (data 17:56, state 17:51:57) — new since 17:41
+- Mode now TRENCH (owner switched from SURF). Live on, not paused, no mismatch, 0 errors, rss 1,092 MB at 195 min. Wallet 0.6675 SOL at 17:51:21, nothing held. Live total −1.370 SOL (404 trades).
+- Two different coins named MAPLE, both sold by owner's hand: 8umMub NEW-5M −21.2% (17:42→17:48); 2kv8Mj HIT50-NOW +15.4% (17:49→17:51).
