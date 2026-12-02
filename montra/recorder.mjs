@@ -3,6 +3,9 @@
 // snapshot of what was known AT THAT MOMENT (no hindsight): speed, holders, top 10, creator hold, snipers, same-block bundles,
 // fresh wallets, insiders, linked ("phishing"-like) wallets, buys/sells/volume/fees; again at $50K; then the outcome (peak,
 // $100K, rug). Website on port MONTRA_PORT (default 8794) behind the same WEB_KEY as the paper site. Data: /root/montra-data.
+// 2 Dec 17:43 UK (owner: "improve this code as you see fit, deploy"): restart-safe (coin list + last block saved in pools.json),
+// snapshot stops at the crossing transaction, real block timestamps, late crossings re-read, looks by chain time, outcome groups
+// that do not overlap, thin coins (<$1K volume at $20K) left out, failed wallet lookups = unknown. See reports/books/ELYSIUM.md.
 // Layout proven by jobs elt1534 / mts1545 / mts1550 (reports/books/ELYSIUM.md).
 import http from "node:http";
 import { readFileSync, writeFileSync, renameSync, mkdirSync, existsSync } from "node:fs";
@@ -15,7 +18,8 @@ const T_TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df5
 const T_SWAP = "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f", T_FEE = "0x15730ea868812d088dd2b9d6e2b8b49c155ac9c26e899e6041cd67fbfb9806b8";
 const ZERO = "0x" + "0".repeat(40), ZERO_T = "0x" + "0".repeat(64), EXCL = new Set([PM, HOOK, ZERO, ...LAUNCHERS]);
 const HOT = 5000, SNAPS = [20000, 50000], MARKS = [5000, 10000, 20000, 50000, 100000, 250000, 500000, 1000000], LOOKS = [1, 5, 10, 15, 20];
-const COLD_KEEP_S = 6 * 3600, EV_KEEP_S = 2 * 3600, RUG$ = 4000;
+const COLD_KEEP_S = 6 * 3600, EV_KEEP_S = 2 * 3600, RUG$ = 4000, HOT_KEEP_S = 24 * 3600, REC_KEEP_S = 7 * 86400, THIN$ = 1000;
+const FIRST_BACK_S = Number(process.env.MONTRA_BACK_S || 4 * 3600); // first run of the restart-safe version: read this far back so coins frozen by earlier restarts are rebuilt
 mkdirSync(DIR, { recursive: true });
 const nap = (ms) => new Promise((r) => setTimeout(r, ms)), now = () => Date.now() / 1000;
 const hex = (n) => "0x" + n.toString(16), num = (h) => parseInt(h, 16), tA = (t) => "0x" + t.slice(26).toLowerCase(), low = (a) => (a || "").toLowerCase();
@@ -33,19 +37,38 @@ async function exp(q) { for (let i = 0; i < 5; i++) { const w = 280 - (Date.now(
   try { const r = await fetch(`${EXP}?${new URLSearchParams(q)}`, { signal: AbortSignal.timeout(20000) }); if (r.status === 429) { stats.exp429++; await nap(2500 * (i + 1)); continue; }
     const j = await r.json(); if (Array.isArray(j.result)) return j.result; if (/no transactions/i.test(j.message || "")) return []; if (/rate/i.test(String(j.result) + j.message)) { stats.exp429++; await nap(2500 * (i + 1)); continue; } return null; } catch { await nap(1500); } } return null; }
 // ---------- clock (block → unix time) ----------
-const anc = []; async function anchor() { const b = num(await rpc("eth_blockNumber", [])); const h = await rpc("eth_getBlockByNumber", [hex(b), false]); anc.push([b, num(h.timestamp)]); while (anc.length > 400) anc.shift(); stats.head = b; return b; }
-const bps = () => { if (anc.length < 2) return 0.1; const [b0, t0] = anc[0], [b1, t1] = anc.at(-1); return b1 > b0 ? (t1 - t0) / (b1 - b0) : 0.1; };
-const ts = (b) => { const [bl, tl] = anc.at(-1); return tl - (bl - b) * bps(); };
+const anc = [], btsC = new Map(); // anc = [block, unix seconds] of blocks whose real timestamp was read, sorted by block
+function addAnc(b, t) { btsC.set(b, t); if (btsC.size > 20000) btsC.delete(btsC.keys().next().value); let i = anc.length; while (i > 0 && anc[i - 1][0] > b) i--;
+  if ((i > 0 && b - anc[i - 1][0] < 300) || (i < anc.length && anc[i][0] - b < 300)) return; anc.splice(i, 0, [b, t]); while (anc.length > 6000) anc.shift(); }
+async function blockTs(b) { if (btsC.has(b)) return btsC.get(b); const h = await rpc("eth_getBlockByNumber", [hex(b), false]); const t = num(h.timestamp); addAnc(b, t); return t; }
+async function anchor() { const b = num(await rpc("eth_blockNumber", [])); await blockTs(b); stats.head = b; return b; }
+const bps = () => { if (anc.length < 2) return 0.1; const [b0, t0] = anc[Math.max(0, anc.length - 21)], [b1, t1] = anc.at(-1); return b1 > b0 && t1 > t0 ? (t1 - t0) / (b1 - b0) : 0.1; };
+// block → time: between the two nearest real timestamps (one average speed for everything made old times drift between readings)
+function ts(b) { let lo = 0, hi = anc.length - 1; if (hi < 0) return now(); if (b >= anc[hi][0]) return anc[hi][1] + (b - anc[hi][0]) * bps(); if (b <= anc[0][0]) return anc[0][1] - (anc[0][0] - b) * bps();
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (anc[m][0] <= b) lo = m; else hi = m; } const [b0, t0] = anc[lo], [b1, t1] = anc[hi]; return t0 + ((b - b0) / (b1 - b0)) * (t1 - t0); }
 // ---------- HYPE/USD ----------
 async function hype() { if (process.env.HYPE_USD) { stats.hype = Number(process.env.HYPE_USD); stats.hypeT = now(); return; } try { const r = await fetch("https://api.hyperliquid.xyz/info", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ type: "allMids" }), signal: AbortSignal.timeout(10000) }); const j = await r.json(); const p = Number(j.HYPE); if (p > 0) { stats.hype = p; stats.hypeT = now(); } } catch {} }
 // ---------- state ----------
 const pools = new Map(); // pool id → coin (all launches seen; cold ones kept small)
 let rec = { coins: {}, hours: {} }; // saved: coins that reached $20K (no event lists) + launch counts per hour
-try { rec = JSON.parse(readFileSync(`${DIR}/state.json`, "utf8")); log(`loaded ${Object.keys(rec.coins).length} recorded coins`); } catch {}
+try { rec = JSON.parse(readFileSync(`${DIR}/state.json`, "utf8")); log(`loaded ${Object.keys(rec.coins).length} recorded coins`); }
+catch (e) { if (existsSync(`${DIR}/state.json`)) { try { renameSync(`${DIR}/state.json`, `${DIR}/state.bad.${Date.now()}.json`); } catch {} log("state.json unreadable — kept a copy, starting empty:", e.message); } }
+if (!rec.coins) rec.coins = {}; if (!rec.hours) rec.hours = {};
 const RESUME_B = rec.stats?.lastBlock || 0; // blocks up to here were already counted before a restart
 const hourKey = (t) => new Date(t * 1000).toISOString().slice(0, 13);
 const bump = (t, k) => { const h = (rec.hours[hourKey(t)] ||= { launches: 0, hot: 0, c20: 0, c50: 0, c100: 0, rug20: 0 }); h[k]++; };
-function save() { try { const tmp = `${DIR}/state.json.tmp`; rec.saved = now(); writeFileSync(tmp, JSON.stringify({ ...rec, stats })); renameSync(tmp, `${DIR}/state.json`); } catch (e) { log("save failed", e.message); } }
+// Restart-safe: the whole coin list (every launch still being followed, with its running totals) is saved next to the records,
+// together with the last block read, so a restart carries on from that block instead of forgetting older coins.
+const PF = ["id", "token", "block", "t", "tx", "mc0", "mc", "peak", "peakT", "peakUsd", "buys", "sells", "vol", "fee", "creatorBuyH", "cross", "hot", "sym", "creator", "snapWant20", "snapWant50", "tReal"];
+function save() { try { rec.saved = now(); const tmp = `${DIR}/state.json.tmp`; writeFileSync(tmp, JSON.stringify({ ...rec, stats })); renameSync(tmp, `${DIR}/state.json`);
+    if (stats.lastBlock) { const inv = []; for (const c of pools.values()) { const o = {}; for (const k of PF) if (c[k] != null) o[k] = c[k]; inv.push(o); }
+      const t2 = `${DIR}/pools.json.tmp`; writeFileSync(t2, JSON.stringify({ lastBlock: stats.lastBlock, saved: rec.saved, pools: inv })); renameSync(t2, `${DIR}/pools.json`); } stats.saveErr = null; }
+  catch (e) { stats.saveErr = e.message; log("save failed", e.message); } }
+function restore() { let inv; try { inv = JSON.parse(readFileSync(`${DIR}/pools.json`, "utf8")); } catch { return false; } if (!inv?.lastBlock || !Array.isArray(inv.pools)) return false;
+  for (const p of inv.pools) { if (!p.id || !p.token) continue; pools.set(p.id, { peak: 0, peakT: null, buys: 0, sells: 0, vol: 0, fee: 0, creatorBuyH: 0, cross: {}, hot: false, sym: null, creator: null, ...p, ev: null, filled: false, snap: { ...(rec.coins[p.token]?.snap || {}) } }); }
+  stats.lastBlock = inv.lastBlock; return true; }
+// after a restart: read the event list again only for coins that still need it (a snapshot waiting, or younger than 25 min for the minute looks)
+function requeue() { const T = ts(stats.lastBlock); for (const c of pools.values()) if (c.hot && !c.filled && !fills.includes(c)) { if (SNAPS.some((th) => c[`snapWant${th / 1000}`] && !c.snap[th]) || T - c.t < 25 * 60) fills.push(c); else c.filled = true; } }
 // ---------- coins ----------
 function newCoin(l) { const w = words(l.data), b = num(l.blockNumber);
   return { id: l.topics[1], token: tA(l.topics[3]), block: b, t: ts(b), tx: l.transactionHash, mc0: mcH(w[3]), mc: mcH(w[3]), peak: 0, peakT: null, buys: 0, sells: 0, vol: 0, fee: 0, creatorBuyH: 0,
@@ -53,25 +76,27 @@ function newCoin(l) { const w = words(l.data), b = num(l.blockNumber);
 const usd = (h) => (h == null || stats.hype == null ? null : h * stats.hype);
 function onSwap(c, b, li, a0, mc, tx) { if (mc) c.mc = mc;
   if (tx === c.tx) { if (a0 < 0) c.creatorBuyH += -a0; } else { if (a0 < 0) c.buys++; else c.sells++; c.vol += Math.abs(a0);
-    const m$ = usd(c.mc), t = ts(b); if (c.mc > c.peak) { c.peak = c.mc; c.peakT = t; }
-    for (const th of MARKS) if (m$ >= th && c.cross[th] == null) { c.cross[th] = t; onCross(c, th, b); } }
+    const m$ = usd(c.mc), t = ts(b); if (c.mc > c.peak) { c.peak = c.mc; c.peakT = t; c.peakUsd = m$; } // peakUsd: dollars at the HYPE price of that moment
+    for (const th of MARKS) if (m$ >= th && c.cross[th] == null) { c.cross[th] = t; onCross(c, th, b, tx); } }
   if (c.ev) c.ev.push([b, li, "s", a0, mc, tx]); }
-function onCross(c, th, b) { const fresh = b > RESUME_B, B = (k) => fresh && bump(c.t, k); if (th === HOT && !c.hot) { c.hot = true; B("hot"); fills.push(c); }
-  if (th === 20000) { B("c20"); c.snapWant20 = b; } if (th === 50000) { B("c50"); c.snapWant50 = b; } if (th === 100000) B("c100");
+function onCross(c, th, b, tx) { const fresh = b > RESUME_B, B = (k) => fresh && bump(c.t, k); if (th === HOT && !c.hot) { c.hot = true; B("hot"); fills.push(c); }
+  if (th === 20000) { B("c20"); c.snapWant20 = { b, tx }; } if (th === 50000) { B("c50"); c.snapWant50 = { b, tx }; } // the crossing transaction: the snapshot stops there if (th === 100000) B("c100");
   const r = rec.coins[c.token]; if (r) r.cross = { ...c.cross }; }
-// replay a hot coin's events up to block B → the state known at that moment
-function replay(c, B) { const bal = new Map(), firstBuy = new Map(), perBlock = new Map(), fromCreator = new Set(); let mc = c.mc0, buys = 0, sells = 0, vol = 0, fee = 0;
+// replay a hot coin's events up to block B → the state known at that moment. With tx (the crossing transaction) it stops after
+// that transaction's last event, so later transactions of the same block are NOT in the snapshot.
+function replay(c, B, tx) { const bal = new Map(), firstBuy = new Map(), perBlock = new Map(), fromCreator = new Set(); let mc = c.mc0, buys = 0, sells = 0, vol = 0, fee = 0;
   const snipeB = [1, 3, 10].map((s) => c.block + Math.round(s / bps())), groupEnd = c.block + Math.round(300 / bps());
-  for (const e of c.ev) { if (e[0] > B) break;
+  let cut = Infinity; if (tx) { cut = -1; for (const e of c.ev) { if (e[0] > B) break; if (e[0] === B && e.at(-1) === tx && e[1] > cut) cut = e[1]; } if (cut < 0) cut = Infinity; }
+  for (const e of c.ev) { if (e[0] > B || (e[0] === B && e[1] > cut)) break;
     if (e[2] === "s") { if (e[4]) mc = e[4]; if (e[5] !== c.tx) { if (e[3] < 0) buys++; else sells++; vol += Math.abs(e[3]); } }
-    else if (e[2] === "f") fee += e[3];
+    else if (e[2] === "f") { if (e[4] !== c.tx) fee += e[3]; } // launch-transaction fees left out, like its volume
     else { const [b, , , f, to, v, tx] = e; bal.set(f, (bal.get(f) || 0) - v); bal.set(to, (bal.get(to) || 0) + v); if (c.creator && f === c.creator && !EXCL.has(to)) fromCreator.add(to);
       if (f === PM && !EXCL.has(to) && tx !== c.tx) { if (!firstBuy.has(to)) firstBuy.set(to, { b, tok: 0 });
         firstBuy.get(to).tok += v; if (b <= groupEnd) { if (!perBlock.has(b)) perBlock.set(b, new Set()); perBlock.get(b).add(to); } } } }
   const held = (a) => Math.max(0, bal.get(a) || 0) / 1e9, hs = [...bal.entries()].filter(([a, v]) => v > 1e-6 && !EXCL.has(a));
   const top = hs.sort((x, y) => y[1] - x[1]).slice(0, 10), groups = [...perBlock.values()].filter((s) => s.size >= 3), bundle = new Set(groups.flatMap((s) => [...s]));
   const snipers = snipeB.map((sb) => [...firstBuy.entries()].filter(([, x]) => x.b <= sb).map(([a]) => a));
-  return { block: B, t: ts(B), mc$: usd(mc), holders: hs.length, top10: top.reduce((s, x) => s + x[1], 0) / 1e9, creatorHold: c.creator ? held(c.creator) : 0, buys, sells, buyers: firstBuy.size, vol$: usd(vol), fee$: usd(fee), feeRate: vol ? fee / vol : null,
+  return { block: B, t: ts(B), cutAtTx: cut !== Infinity, mcH: mc, hype: stats.hype, mc$: usd(mc), holders: hs.length, top10: top.reduce((s, x) => s + x[1], 0) / 1e9, creatorHold: c.creator ? held(c.creator) : 0, buys, sells, buyers: firstBuy.size, vol$: usd(vol), fee$: usd(fee), feeRate: vol ? fee / vol : null,
     snipers: snipers.map((s) => s.length), sniperHold: snipers.map((s) => s.reduce((x, a) => x + held(a), 0)), bundleGroups: groups.length, bundleWallets: bundle.size, bundleHold: [...bundle].reduce((x, a) => x + held(a), 0),
     _early: [...firstBuy.entries()].sort((x, y) => x[1].b - y[1].b).slice(0, 40).map(([a, x]) => ({ a, b: x.b })), _top: hs.slice(0, 15).map(([a]) => a), _held: held, _fromCreator: fromCreator }; }
 // wallet profiles (explorer): first activity, earliest incoming HYPE (normal or internal), sent-tx times
@@ -79,85 +104,100 @@ const prof = new Map(), fundCount = new Map(), codeC = new Map();
 async function profile(a) { if (prof.has(a)) return prof.get(a);
   const n = await exp({ module: "account", action: "txlist", address: a, startblock: 0, endblock: 999999999, page: 1, offset: 25, sort: "asc" }), i = await exp({ module: "account", action: "txlistinternal", address: a, startblock: 0, endblock: 999999999, page: 1, offset: 25, sort: "asc" });
   const rows = [...(n || []), ...(i || [])].map((x) => ({ t: Number(x.timeStamp), from: low(x.from), to: low(x.to), v: Number(x.value) / 1e18, ok: x.isError !== "1" })).sort((x, y) => x.t - y.t);
-  const p = { rows, known: n != null || i != null }; prof.set(a, p); if (prof.size > 20000) prof.delete(prof.keys().next().value); return p; }
-const funderAt = (p, a, T) => p.rows.find((x) => x.to === a && x.v > 0 && x.ok && x.t <= T)?.from || null;
-async function isHub(f) { if (!codeC.has(f)) { let c = false; try { c = (await rpc("eth_getCode", [f, "latest"])) !== "0x"; } catch {} codeC.set(f, c); } return codeC.get(f) || (fundCount.get(f) || 0) >= 25; }
-async function classify(c, s) { const T = s.t, ws = [...new Set([c.creator, ...s._early.map((x) => x.a), ...s._top].filter(Boolean))];
-  for (const a of ws) { const known = prof.has(a); const p = await profile(a); const f = funderAt(p, a, T); if (!known && f) fundCount.set(f, (fundCount.get(f) || 0) + 1); }
-  const F = (a) => funderAt(prof.get(a), a, T), cf = c.creator ? F(c.creator) : null, cfHub = cf ? await isHub(cf) : true;
-  const freshS = (a, secs) => { const r = prof.get(a)?.rows.filter((x) => x.t <= T); return r && r.length ? T - r[0].t < secs : false; };
-  const fewTx = (a) => (prof.get(a)?.rows.filter((x) => x.from === a && x.t <= T).length ?? 99) <= 3;
-  const ins = (a) => a !== c.creator && (s._fromCreator.has(a) || F(a) === c.creator || (!cfHub && (F(a) === cf || a === cf)));
-  const pool = [...new Set([...s._early.map((x) => x.a), ...s._top])].filter((a) => a !== c.creator), groups = new Map();
-  for (const a of pool) { const f = F(a); if (f && f !== c.creator && !(await isHub(f))) { if (!groups.has(f)) groups.set(f, []); groups.get(f).push(a); } }
+  const p = { rows, known: n != null && i != null }; if (p.known) { prof.set(a, p); if (prof.size > 20000) prof.delete(prof.keys().next().value); } return p; } // failed lookups are not kept, so they are tried again
+const funderAt = (p, a, T) => p?.rows.find((x) => x.to === a && x.v > 0 && x.ok && x.t <= T)?.from || null;
+async function isHub(f) { if (!codeC.has(f)) { try { codeC.set(f, (await rpc("eth_getCode", [f, "latest"])) !== "0x"); } catch {} } return codeC.get(f) || (fundCount.get(f) || 0) >= 25; }
+async function classify(c, s) { const T = s.t, ws = [...new Set([c.creator, ...s._early.map((x) => x.a), ...s._top].filter(Boolean))], P = new Map();
+  for (const a of ws) { const seen = prof.has(a); const p = await profile(a); P.set(a, p); const f = funderAt(p, a, T); if (!seen && p.known && f) fundCount.set(f, (fundCount.get(f) || 0) + 1); }
+  const ok = (a) => !!P.get(a)?.known, F = (a) => (ok(a) ? funderAt(P.get(a), a, T) : null), cf = c.creator ? F(c.creator) : null, cfHub = cf ? await isHub(cf) : true;
+  const freshS = (a, secs) => { const r = P.get(a).rows.filter((x) => x.t <= T); return r.length ? T - r[0].t < secs : false; };
+  const fewTx = (a) => P.get(a).rows.filter((x) => x.from === a && x.t <= T).length <= 3;
+  const ins = (a) => a !== c.creator && (s._fromCreator.has(a) || (c.creator && F(a) === c.creator) || (!cfHub && cf && (F(a) === cf || a === cf)));
+  const pool = [...new Set([...s._early.map((x) => x.a), ...s._top])].filter((a) => a !== c.creator), kp = pool.filter(ok), groups = new Map(); // kp = wallets whose history was read
+  for (const a of kp) { const f = F(a); if (f && f !== c.creator && !(await isHub(f))) { if (!groups.has(f)) groups.set(f, []); groups.get(f).push(a); } }
   const linked = [...groups.values()].filter((g) => g.length >= 2), L = new Set(linked.flat()), H = s._held, sum = (arr) => arr.reduce((x, a) => x + H(a), 0);
-  const e = s._early.map((x) => x.a), fresh24 = pool.filter((a) => freshS(a, 86400)), fresh1 = pool.filter((a) => freshS(a, 3600)), insiders = pool.filter(ins);
-  const cp = prof.get(c.creator)?.rows.filter((x) => x.t <= T) || [];
-  return { checked: pool.length, explorerOk: pool.filter((a) => prof.get(a)?.known).length, fresh1h: fresh1.length, fresh24h: fresh24.length, freshFewTx: pool.filter(fewTx).length, freshHold: sum(fresh24), freshEarlyPct: e.length ? e.filter((a) => freshS(a, 86400)).length / e.length : null,
+  const e = s._early.map((x) => x.a).filter(ok), fresh24 = kp.filter((a) => freshS(a, 86400)), fresh1 = kp.filter((a) => freshS(a, 3600)), insiders = pool.filter(ins);
+  const cp = ok(c.creator) ? P.get(c.creator).rows.filter((x) => x.t <= T) : [];
+  return { checked: kp.length, sampled: pool.length, explorerOk: kp.length, fresh1h: fresh1.length, fresh24h: fresh24.length, freshFewTx: kp.filter(fewTx).length, freshHold: sum(fresh24), freshEarlyPct: e.length ? e.filter((a) => freshS(a, 86400)).length / e.length : null,
     insiders: insiders.length, insiderHold: sum(insiders), linkedGroups: linked.length, linkedWallets: L.size, linkedHold: sum([...L]), biggestGroup: linked.reduce((m, g) => Math.max(m, g.length), 0),
-    creatorAgeH: cp.length ? (T - cp[0].t) / 3600 : null, creatorTx: cp.filter((x) => x.from === c.creator).length, creatorFunder: cf, creatorFunderHub: cfHub }; }
+    creatorKnown: ok(c.creator), creatorAgeH: cp.length ? (T - cp[0].t) / 3600 : null, creatorTx: ok(c.creator) ? cp.filter((x) => x.from === c.creator).length : null, creatorFunder: cf, creatorFunderHub: cf ? cfHub : null }; }
 function strip(s) { const o = {}; for (const [k, v] of Object.entries(s)) if (!k.startsWith("_")) o[k] = v; return o; }
-function record(c) { const r = (rec.coins[c.token] ||= { token: c.token, launchT: c.t, firstSeen: now() }); Object.assign(r, { sym: c.sym, creator: c.creator, mc0$: usd(c.mc0), creatorBuyH: c.creatorBuyH, cross: { ...c.cross }, peak$: usd(c.peak), peakT: c.peakT, now$: usd(c.mc), buys: c.buys, sells: c.sells, vol$: usd(c.vol), fee$: usd(c.fee), feeRate: c.vol ? c.fee / c.vol : null, updated: now() });
-  const p = r.peak$ || 0; if (p >= 20000 && !r.rugT && r.now$ != null && r.now$ < RUG$) { r.rugT = now(); bump(c.t, "rug20"); } return r; }
+function record(c) { const r = (rec.coins[c.token] ||= { token: c.token, launchT: c.t, firstSeen: now() }); Object.assign(r, { sym: c.sym, creator: c.creator, mc0$: usd(c.mc0), creatorBuyH: c.creatorBuyH, cross: { ...c.cross }, peak$: c.peakUsd ?? usd(c.peak), peakH: c.peak, peakT: c.peakT, now$: usd(c.mc), nowH: c.mc, buys: c.buys, sells: c.sells, vol$: usd(c.vol), fee$: usd(c.fee), feeRate: c.vol ? c.fee / c.vol : null, updated: now() });
+  const p = r.peak$ || 0; if (p >= 20000 && !r.rugT && r.now$ != null && r.now$ < RUG$) { r.rugT = ts(stats.lastBlock); bump(c.t, "rug20"); } if (c.tReal) r.launchT = c.t; delete r.trackEnd; return r; }
 // ---------- history fill (run between polls, so no event is missed or doubled) and background snapshots ----------
 const fills = [];
 async function fill(c) { const to = stats.lastBlock;
   const [sw, fe, tr] = [await logsRange({ address: PM, topics: [T_SWAP, c.id] }, c.block, to), await logsRange({ address: HOOK, topics: [T_FEE, c.id] }, c.block, to), await logsRange({ address: c.token, topics: [T_TRANSFER] }, c.block, to, 20000)];
   const ev = []; for (const l of sw) { const w = words(l.data); ev.push([num(l.blockNumber), num(l.logIndex), "s", Number(sInt(w[0])) / 1e18, mcH(w[2]), l.transactionHash]); }
-  for (const l of fe) { const w = words(l.data); ev.push([num(l.blockNumber), num(l.logIndex), "f", Number(BigInt("0x" + w[2])) / 1e18]); }
+  for (const l of fe) { const w = words(l.data); ev.push([num(l.blockNumber), num(l.logIndex), "f", Number(BigInt("0x" + w[2])) / 1e18, l.transactionHash]); }
   for (const l of tr) ev.push([num(l.blockNumber), num(l.logIndex), "t", tA(l.topics[1]), tA(l.topics[2]), l.data.length > 2 ? Number(BigInt(l.data.slice(0, 66))) / 1e18 : 0, l.transactionHash]);
   ev.sort((x, y) => x[0] - y[0] || x[1] - y[1]); c.ev = ev; c.filledTo = to; c.filled = true;
+  if (!c.tReal) { try { c.t = await blockTs(c.block); c.tReal = true; } catch {} } // the launch block's own timestamp
   try { c.creator = low((await rpc("eth_getTransactionByHash", [c.tx])).from); } catch {}
   try { const r = await rpc("eth_call", [{ to: c.token, data: "0x95d89b41" }, "latest"]); const b = Buffer.from(r.slice(2), "hex"); c.sym = b.slice(64, 64 + Number(BigInt("0x" + b.slice(32, 64).toString("hex")))).toString("utf8").replace(/\0/g, "").slice(0, 24); } catch { c.sym = "?"; } }
 async function work() { for (;;) { await nap(2000);
-  for (const c of [...pools.values()]) for (const th of SNAPS) { const want = c[`snapWant${th / 1000}`]; if (!want || !c.filled || !c.ev || c.snap[th] || (c.snapTries?.[th] || 0) >= 3) continue;
-    try { const s = replay(c, want); const w = await classify(c, s); c.snap[th] = { ...strip(s), wallets: w, sinceLaunchS: s.t - c.t };
+  for (const c of [...pools.values()]) for (const th of SNAPS) { const want = c[`snapWant${th / 1000}`]; if (!want || c.snap[th] || (c.snapTries?.[th] || 0) >= 3) continue;
+    if (c.filled && !c.ev) { c.filled = false; if (!fills.includes(c)) fills.push(c); continue; } // event list was dropped (late crossing) → read it again first
+    const wb = typeof want === "number" ? want : want.b, wtx = typeof want === "number" ? null : want.tx; if (!c.filled || !c.ev || !(c.filledTo >= wb)) continue;
+    try { const s = replay(c, wb, wtx); const w = await classify(c, s); let since = s.t - c.t;
+      try { const tB = await blockTs(wb), tL = await blockTs(c.block); since = tB - tL >= 20 ? tB - tL : (wb - c.block) * bps(); } catch {} // real block times (whole seconds); block count when under 20 s
+      c.snap[th] = { ...strip(s), wallets: w, sinceLaunchS: Math.max(0, since), takenAt: now(), lateS: Math.max(0, now() - s.t) }; // lateS = how long after the moment the wallet checks were made
       const r = record(c); r.snap = { ...(r.snap || {}), [th]: c.snap[th] }; save();
       log(`snapshot $${th / 1000}K ${c.sym}: holders ${s.holders} top10 ${(s.top10 * 100).toFixed(1)}% bundles ${s.bundleGroups} fresh24 ${w.fresh24h}/${w.checked} insiders ${w.insiders} linked ${w.linkedWallets}`); }
     catch (e) { (c.snapTries ||= {})[th] = (c.snapTries[th] || 0) + 1; log("snapshot failed", c.token, e.message); } } } }
 // ---------- main loop ----------
-async function poll() { const head = await anchor(); if (!stats.lastBlock) stats.lastBlock = head - Math.round(1800 / bps()); // start 30 min back
-  const from = stats.lastBlock + 1, to = Math.min(head, from + 800); if (to < from) return;
+async function poll() { const head = await anchor();
+  if (stats.lastBlock && (head - stats.lastBlock) * 0.1 > 86400) { log("saved position is over a day old — starting fresh"); pools.clear(); stats.lastBlock = 0; }
+  if (!stats.lastBlock) { try { await blockTs(Math.max(1, head - 6000)); } catch {} const first = Math.min(...Object.values(rec.coins).map((r) => r.launchT || Infinity)); // no coin list yet but records exist → read back to the oldest recorded coin and rebuild them
+    const back = existsSync(`${DIR}/pools.json`) || !isFinite(first) ? 1800 : Math.min(FIRST_BACK_S, Math.max(1800, now() - first + 300));
+    stats.lastBlock = Math.max(1, head - Math.round(back / bps())); try { await blockTs(stats.lastBlock); } catch {} log(`starting ${Math.round(back / 60)} min back at block ${stats.lastBlock}`); }
+  const from = stats.lastBlock + 1, to = Math.min(head, from + 800); if (to < from) return; if (head - to > 300) { try { await blockTs(to); } catch {} } // catching up: real timestamp for each stretch
   const inits = await logsRange({ address: PM, topics: [T_INIT] }, from, to, 1000);
   for (const l of inits) { const w = words(l.data); if ("0x" + w[2].slice(24) !== HOOK || l.topics[2] !== ZERO_T || pools.has(l.topics[1])) continue; const c = newCoin(l); const old = rec.coins[c.token]; if (old?.snap) c.snap = { ...old.snap }; pools.set(c.id, c); if (c.block > RESUME_B) bump(c.t, "launches"); }
   const sw = await logsRange({ address: PM, topics: [T_SWAP] }, from, to, 1000), fe = await logsRange({ address: HOOK, topics: [T_FEE] }, from, to, 1000);
   const hot = [...pools.values()].filter((c) => c.ev && c.filled), tr = hot.length ? await logsRange({ address: hot.map((c) => c.token), topics: [T_TRANSFER] }, from, to, 1000) : [];
   const evs = [];
   for (const l of sw) { const c = pools.get(l.topics[1]); if (c) { const w = words(l.data); evs.push([num(l.blockNumber), num(l.logIndex), () => onSwap(c, num(l.blockNumber), num(l.logIndex), Number(sInt(w[0])) / 1e18, mcH(w[2]), l.transactionHash)]); } }
-  for (const l of fe) { const c = pools.get(l.topics[1]); if (c) { const v = Number(BigInt("0x" + words(l.data)[2])) / 1e18; evs.push([num(l.blockNumber), num(l.logIndex), () => { c.fee += v; if (c.ev) c.ev.push([num(l.blockNumber), num(l.logIndex), "f", v]); }]); } }
+  for (const l of fe) { const c = pools.get(l.topics[1]); if (c) { const v = Number(BigInt("0x" + words(l.data)[2])) / 1e18; evs.push([num(l.blockNumber), num(l.logIndex), () => { if (l.transactionHash !== c.tx) c.fee += v; if (c.ev) c.ev.push([num(l.blockNumber), num(l.logIndex), "f", v, l.transactionHash]); }]); } }
   const byTok = new Map(hot.map((c) => [c.token, c])); for (const l of tr) { const c = byTok.get(low(l.address)); if (c && num(l.blockNumber) > c.filledTo) evs.push([num(l.blockNumber), num(l.logIndex), () => c.ev.push([num(l.blockNumber), num(l.logIndex), "t", tA(l.topics[1]), tA(l.topics[2]), l.data.length > 2 ? Number(BigInt(l.data.slice(0, 66))) / 1e18 : 0, l.transactionHash])]); }
   evs.sort((x, y) => x[0] - y[0] || x[1] - y[1]); for (const e of evs) e[2]();
   for (const c of hot) if (c.filledTo < to) c.filledTo = to; // swaps of a coin filled mid-poll could double: fill() reads to lastBlock, live events above it only
   stats.lastBlock = to; stats.lagS = (head - to) * bps();
-  // housekeeping: record ≥$20K coins, looks at 1-20 min, drop old event lists and stale cold coins
-  const T = now();
-  for (const c of pools.values()) { const age = T - c.t;
-    if ((c.peak && usd(c.peak) >= 20000) || rec.coins[c.token]) { const r = record(c); if (c.filled && !r.looks && age > LOOKS.at(-1) * 60 + 30) { r.looks = LOOKS.map((m) => { const s = replay(c, c.block + Math.round((m * 60) / bps())); return { m, ...strip(s) }; }); } }
-    if (c.ev && age > EV_KEEP_S && (!c.snapWant20 || c.snap[20000]) && (!c.snapWant50 || c.snap[50000])) c.ev = null;
-    if (!c.hot && age > COLD_KEEP_S) pools.delete(c.id); if (c.hot && age > 24 * 3600) pools.delete(c.id); } }
-async function loop() { await hype(); setInterval(hype, 60000); work(); setInterval(save, 30000);
-  for (;;) { try { await poll(); } catch (e) { log("poll error", e.message); await nap(3000); }
-    while (fills.length) { const c = fills.shift(); try { await fill(c); log(`hot ${c.sym} ${c.token} ${Math.round(usd(c.mc))}$`); } catch (e) { log("fill failed", c.token, e.message); c.hot = false; delete c.cross[HOT]; } }
+  // housekeeping (by CHAIN time, so catching up after a start cannot write looks from a half-read history): record ≥$20K coins,
+  // looks at 1-20 min, drop old event lists, stop following stale coins (never $5K: 6 h · $5K: 24 h · recorded $20K coins: 7 days)
+  const T = ts(to);
+  for (const c of pools.values()) { const age = T - c.t, r0 = rec.coins[c.token];
+    if ((c.peak && usd(c.peak) >= 20000) || r0) { const r = record(c); if (c.filled && c.ev && (!r.looks || !r.looksOk) && age > LOOKS.at(-1) * 60 + 30) { r.looks = LOOKS.map((m) => { const s = replay(c, c.block + Math.round((m * 60) / bps())); return { m, ...strip(s) }; }); r.looksOk = true; } }
+    if (c.ev && age > EV_KEEP_S && SNAPS.every((th) => !c[`snapWant${th / 1000}`] || c.snap[th])) c.ev = null;
+    if (!c.hot && age > COLD_KEEP_S) pools.delete(c.id); else if (c.hot && age > (rec.coins[c.token] ? REC_KEEP_S : HOT_KEEP_S)) { if (rec.coins[c.token]) rec.coins[c.token].trackEnd = T; pools.delete(c.id); } } }
+async function loop() { await hype(); setInterval(hype, 60000); let resumed = restore(); log(resumed ? `resumed at block ${stats.lastBlock} with ${pools.size} coins` : "no saved coin list");
+  work().catch((e) => log("work loop stopped:", e.message)); setInterval(save, 30000);
+  for (;;) { try { await poll(); if (resumed) { resumed = false; requeue(); } } catch (e) { log("poll error", e.message); await nap(3000); }
+    while (fills.length) { const c = fills.shift(); try { await fill(c); log(`hot ${c.sym} ${c.token} ${Math.round(usd(c.mc))}$`); } catch (e) { log("fill failed", c.token, e.message); c.hot = false; c.filled = false; delete c.cross[HOT]; } }
     await nap(stats.lagS > 30 ? 200 : 2500); } }
+for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => { save(); process.exit(0); }); // pm2 restart: save the exact position first
+process.on("unhandledRejection", (e) => log("unhandled:", e?.message || e));
 // ---------- website ----------
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const k$ = (x) => (x == null || !isFinite(x) ? "–" : x >= 1e6 ? "$" + (x / 1e6).toFixed(2) + "M" : x >= 1000 ? "$" + (x / 1000).toFixed(1) + "K" : "$" + Math.round(x));
 const pc = (x) => (x == null || !isFinite(x) ? "–" : (x * 100).toFixed(1) + "%"), mins = (s) => (s == null ? "–" : s < 60 ? Math.round(s) + "s" : (s / 60).toFixed(1) + "m");
 const uk = (t) => (t ? new Date(t * 1000).toLocaleString("en-GB", { timeZone: "Europe/London", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }) : "–");
-const status = (r) => (r.cross?.[100000] ? "RUNNER" : r.rugT ? "RUGGED" : r.cross?.[50000] ? "$50K" : "$20K");
+const status = (r) => (r.rugT ? "RUGGED" : r.cross?.[100000] ? "RUNNER" : r.cross?.[50000] ? "$50K" : "$20K"); // a collapse is shown even after $100K
+const tier = (r) => (r.cross?.[100000] ? "$100K" : r.cross?.[50000] ? "$50K" : null), thin = (r) => (r.snap?.[20000]?.vol$ ?? Infinity) < THIN$; // thin = under $1K traded when it "reached" $20K
 const athC = (x) => (x >= 100000 ? "a100" : x >= 50000 ? "a50" : "a20"), off = (r) => { const d = r.peak$ ? r.now$ / r.peak$ - 1 : null; return d == null || !isFinite(d) ? "" : `<br><small class="${d <= -0.5 ? "dn" : d >= -0.15 ? "up" : "mid"}">${d >= -0.005 ? "at ATH" : Math.round(d * 100) + "%"}</small>`; };
 const med = (a) => { const v = a.filter((x) => x != null && isFinite(x)).sort((x, y) => x - y); return v.length ? v[Math.floor(v.length / 2)] : null; };
-function page(q) { const all = Object.values(rec.coins).filter((r) => r.snap?.[20000] || (r.peak$ || 0) >= 20000).sort((a, b) => b.launchT - a.launchT);
-  const f = q.get("f") || "all", list = all.filter((r) => f === "all" || (f === "runners" && r.cross?.[100000]) || (f === "50k" && r.cross?.[50000]) || (f === "rugged" && r.rugT) || (f === "farm" && (r.snap?.[20000]?.bundleGroups || 0) >= 10));
-  const hrs = Object.entries(rec.hours).sort().slice(-48), tot = hrs.reduce((s, [, h]) => { for (const k in h) s[k] = (s[k] || 0) + h[k]; return s; }, {});
-  const grp = [["Went to $100K+", (r) => r.cross?.[100000]], ["$50K–100K", (r) => r.cross?.[50000] && !r.cross?.[100000]], ["Rugged (back under $4K)", (r) => r.rugT && !r.cross?.[100000]], ["Other $20K", (r) => !r.cross?.[50000] && !r.rugT]];
+function page(q) { const every = Object.values(rec.coins).filter((r) => r.snap?.[20000] || (r.peak$ || 0) >= 20000).sort((a, b) => b.launchT - a.launchT), all = every.filter((r) => !thin(r)), thins = every.filter(thin);
+  const f = q.get("f") || "all", list = f === "thin" ? thins : all.filter((r) => f === "all" || (f === "runners" && r.cross?.[100000]) || (f === "50k" && r.cross?.[50000]) || (f === "rugged" && r.rugT) || (f === "farm" && (r.snap?.[20000]?.bundleGroups || 0) >= 10));
+  const hrs = Object.entries(rec.hours).sort().slice(-48), launches = hrs.reduce((s, [, h]) => s + (h.launches || 0), 0), rc = all.filter((r) => r.launchT > now() - 48 * 3600);
+  const tot = { launches, c20: rc.length, c50: rc.filter((r) => r.cross?.[50000]).length, c100: rc.filter((r) => r.cross?.[100000]).length, rug20: rc.filter((r) => r.rugT).length }; // counted from the coins themselves, thin ones left out
+  const grp = [["Reached $100K — still up", (r) => r.cross?.[100000] && !r.rugT], ["Reached $100K — then rugged", (r) => r.cross?.[100000] && r.rugT], ["Rugged before $100K", (r) => r.rugT && !r.cross?.[100000]], ["Still up, under $100K", (r) => !r.rugT && !r.cross?.[100000]]]; // every coin is in exactly one group
   const S = (r) => r.snap?.[20000], W = (r) => S(r)?.wallets, best = all.reduce((m, r) => ((r.peak$ || 0) > (m?.peak$ || 0) ? r : m), null);
   const cols = [["coins", (g) => g.length], ["ATH", (g) => k$(med(g.map((r) => r.peak$)))], ["time to $20K", (g) => mins(med(g.map((r) => S(r)?.sinceLaunchS)))], ["holders", (g) => med(g.map((r) => S(r)?.holders)) ?? "–"], ["top 10", (g) => pc(med(g.map((r) => S(r)?.top10)))],
     ["bundle groups", (g) => med(g.map((r) => S(r)?.bundleGroups)) ?? "–"], ["bundle hold", (g) => pc(med(g.map((r) => S(r)?.bundleHold)))], ["snipers ≤3s", (g) => med(g.map((r) => S(r)?.snipers?.[1])) ?? "–"], ["fresh <24h", (g) => pc(med(g.map((r) => W(r) && W(r).fresh24h / Math.max(1, W(r).checked))))],
     ["fresh hold", (g) => pc(med(g.map((r) => W(r)?.freshHold)))], ["insider hold", (g) => pc(med(g.map((r) => W(r)?.insiderHold)))], ["linked hold", (g) => pc(med(g.map((r) => W(r)?.linkedHold)))], ["creator hold", (g) => pc(med(g.map((r) => S(r)?.creatorHold)))],
-    ["buys/sells", (g) => { const b = med(g.map((r) => S(r)?.buys)), s = med(g.map((r) => S(r)?.sells)); return `${b ?? "–"}/${s ?? "–"}`; }], ["fee tier", (g) => pc(med(g.map((r) => S(r)?.feeRate)))]];
+    ["buys/sells", (g) => { const b = med(g.map((r) => S(r)?.buys)), s = med(g.map((r) => S(r)?.sells)); return `${b ?? "–"}/${s ?? "–"}`; }], ["fee rate", (g) => pc(med(g.map((r) => S(r)?.feeRate)))]];
   const row = (r) => { const s = S(r) || {}, w = s.wallets || {}, st = status(r);
-    return `<tr class="${st.toLowerCase().replace("$", "k")}"><td><b>${esc(r.sym || "?")}</b> <a class=ax href="https://axiom.trade/meme/${r.token}?chain=elysium" target=_blank>Axiom</a><br><a class=ca href="#" data-ca="${r.token}" onclick="return cp(this)">${r.token.slice(0, 6)}…${r.token.slice(-4)}</a> <a class=ex href="https://elysium.kinetiq.xyz/address/${r.token}" target=_blank title="explorer">↗</a></td><td>${uk(r.launchT)}</td><td><span class=st>${st}</span></td><td class="ath ${athC(r.peak$)}"><b>${k$(r.peak$)}</b><br><small>${mins(r.peakT ? r.peakT - r.launchT : null)}</small></td><td>${k$(r.now$)}${off(r)}</td>
+    return `<tr class="${st.toLowerCase().replace("$", "k")}"><td><b>${esc(r.sym || "?")}</b> <a class=ax href="https://axiom.trade/meme/${r.token}?chain=elysium" target=_blank>Axiom</a><br><a class=ca href="#" data-ca="${r.token}" onclick="return cp(this)">${r.token.slice(0, 6)}…${r.token.slice(-4)}</a> <a class=ex href="https://elysium.kinetiq.xyz/address/${r.token}" target=_blank title="explorer">↗</a></td><td>${uk(r.launchT)}</td><td><span class=st>${st}</span>${r.rugT && tier(r) ? `<br><small>after ${tier(r)}</small>` : ""}${r.trackEnd ? "<br><small>tracking ended</small>" : ""}</td><td class="ath ${athC(r.peak$)}"><b>${k$(r.peak$)}</b><br><small>${mins(r.peakT ? r.peakT - r.launchT : null)}</small></td><td>${k$(r.now$)}${off(r)}</td>
     <td>${mins(s.sinceLaunchS)}</td><td>${s.holders ?? "–"}</td><td>${pc(s.top10)}</td><td>${s.bundleGroups ?? "–"} · ${pc(s.bundleHold)}</td><td>${(s.snipers || []).join("/") || "–"}</td><td>${w.checked ? `${w.fresh24h}/${w.checked} · ${pc(w.freshHold)}` : "…"}</td><td>${w.checked ? `${w.insiders} · ${pc(w.insiderHold)}` : "…"}</td>
     <td>${w.checked ? `${w.linkedWallets} · ${pc(w.linkedHold)}` : "…"}</td><td>${pc(s.creatorHold)}</td><td>${s.buys ?? "–"}/${s.sells ?? "–"}</td><td>${k$(s.vol$)} · ${pc(s.feeRate)}</td>
     <td>${r.cross?.[50000] ? mins(r.cross[50000] - r.launchT) : "–"}</td><td>${r.cross?.[100000] ? mins(r.cross[100000] - r.launchT) : "–"}</td></tr>`; };
@@ -169,11 +209,11 @@ h1{font-size:19px;margin:0 0 4px;background:linear-gradient(90deg,#a78bfa,#38bdf
 <h1>Montra recorder — every coin that reaches $20K</h1><div class=mut>Elysium · read-only · snapshot = what was known at the moment the coin first hit $20K (wallet checks on the first 40 buyers + top 15 holders) · HYPE ${stats.hype ? "$" + stats.hype.toFixed(2) : "?"} · behind the chain ${lag}s · page refreshes every 30 s</div>
 <div class=cards style="margin-top:10px"><div class=card><span class=mut>launches (48 h)</span><b>${tot.launches || 0}</b></div><div class="card c20"><span class=mut>reached $20K</span><b>${tot.c20 || 0} · ${pc((tot.c20 || 0) / Math.max(1, tot.launches || 0))}</b></div><div class="card c50"><span class=mut>reached $50K</span><b>${tot.c50 || 0}</b></div><div class="card c100"><span class=mut>reached $100K</span><b>${tot.c100 || 0}</b></div><div class="card crug"><span class=mut>$20K coins that rugged</span><b>${tot.rug20 || 0} · ${pc((tot.rug20 || 0) / Math.max(1, tot.c20 || 0))}</b></div><div class="card cath"><span class=mut>highest ATH</span><b>${best ? `${esc(best.sym || "?")} ${k$(best.peak$)}` : "–"}</b></div></div>
 <h3>At the $20K moment — medians by what happened next</h3><div class=wrap><table><tr><th>group</th>${cols.map(([h]) => `<th>${h}</th>`).join("")}</tr>${grp.map(([n, fn]) => { const g = all.filter(fn); return `<tr><td>${n}</td>${cols.map(([, c]) => `<td>${g.length ? c(g) : "–"}</td>`).join("")}</tr>`; }).join("")}</table></div>
-<div class=tabs>${[["all", "All"], ["runners", "$100K runners"], ["50k", "$50K+"], ["rugged", "Rugged"], ["farm", "Bundle farms (10+ groups)"]].map(([k, n]) => `<a href="?k=${encodeURIComponent(q.get("k"))}&f=${k}" style="${f === k ? "font-weight:700" : ""}">${n}</a>`).join("")}</div>
-<div class=wrap><table><tr><th>coin</th><th>launched (UK)</th><th>status</th><th>ATH</th><th>now</th><th>to $20K</th><th>holders</th><th>top 10</th><th>bundles · hold</th><th>snipers 1/3/10s</th><th>fresh · hold</th><th>insiders · hold</th><th>linked · hold</th><th>creator</th><th>buys/sells</th><th>vol · fee</th><th>to $50K</th><th>to $100K</th></tr>
+<div class=tabs>${[["all", "All"], ["runners", "$100K runners"], ["50k", "$50K+"], ["rugged", "Rugged"], ["farm", "Bundle farms (10+ groups)"], ["thin", `Thin — left out (${thins.length})`]].map(([k, n]) => `<a href="?k=${encodeURIComponent(q.get("k"))}&f=${k}" style="${f === k ? "font-weight:700" : ""}">${n}</a>`).join("")}</div>
+<div class=wrap><table><tr><th>coin</th><th>launched (UK)</th><th>status</th><th>ATH</th><th>now</th><th>to $20K</th><th>holders</th><th>top 10</th><th>bundles · hold</th><th>snipers 1/3/10s</th><th>fresh · hold</th><th>insiders · hold</th><th>linked · hold</th><th>creator</th><th>buys/sells</th><th>vol · fee rate</th><th>to $50K</th><th>to $100K</th></tr>
 ${list.map(row).join("") || `<tr><td colspan=18 class=mut>No coins yet — the recorder started ${uk(stats.started)} UK.</td></tr>`}</table></div>
-<div class=mut>Fresh = wallet's first activity under 24 h before the $20K moment. Insider = funded by the creator (or the creator's own funder), or sent tokens by the creator. Linked = 2+ buyers funded by the same wallet (our version of "phishing"; Axiom's rule is unpublished). Bundles = blocks where 3+ wallets bought together in the first 5 min. Hold = % of supply those wallets held at that moment. Rugged = back under $4K after reaching $20K. Saved ${age}s ago.</div><script>function cp(a){var t=a.dataset.ca,ok=false;try{var e=document.createElement("textarea");e.value=t;e.setAttribute("readonly","");e.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(e);e.focus();e.select();e.setSelectionRange(0,t.length);ok=document.execCommand("copy");document.body.removeChild(e)}catch(x){}if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t).then(function(){fl(a,true)},function(){fl(a,false)});else fl(a,ok);return false}function fl(a,ok){var o=a.textContent;a.textContent=ok?"copied ✓":"press and hold to copy";a.classList.add(ok?"ok":"no");if(!ok){a.textContent=a.dataset.ca}setTimeout(function(){a.textContent=o;a.classList.remove("ok","no")},ok?1200:6000)}</script></body></html>`; }
+<div class=mut>Fresh = wallet's first activity under 24 h before the $20K moment. Insider = funded by the creator (or the creator's own funder), or sent tokens by the creator. Linked = 2+ buyers funded by the same wallet (our version of "phishing"; Axiom's rule is unpublished). Bundles = blocks where 3+ wallets bought together in the first 5 min. Hold = % of supply those wallets held at that moment. Rugged = back under $4K after reaching $20K (shown even if it reached $100K first). Thin = under $1K traded when it crossed $20K — left out of every count. The snapshot stops at the transaction that crossed $20K. Fee rate = fees ÷ volume, launch transaction left out. ATH in dollars at the HYPE price of that moment. A recorded coin is followed for 7 days. Saved ${age}s ago${stats.saveErr ? " — SAVE FAILING: " + esc(stats.saveErr) : ""}.</div><script>function cp(a){var t=a.dataset.ca,ok=false;try{var e=document.createElement("textarea");e.value=t;e.setAttribute("readonly","");e.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(e);e.focus();e.select();e.setSelectionRange(0,t.length);ok=document.execCommand("copy");document.body.removeChild(e)}catch(x){}if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t).then(function(){fl(a,true)},function(){fl(a,false)});else fl(a,ok);return false}function fl(a,ok){var o=a.textContent;a.textContent=ok?"copied ✓":"press and hold to copy";a.classList.add(ok?"ok":"no");if(!ok){a.textContent=a.dataset.ca}setTimeout(function(){a.textContent=o;a.classList.remove("ok","no")},ok?1200:6000)}</script></body></html>`; }
 http.createServer((req, res) => { const u = new URL(req.url, "http://x"); if (!KEY || u.searchParams.get("k") !== KEY) { res.writeHead(401, { "content-type": "text/plain" }); return res.end("key required"); }
-  if (u.pathname === "/data.json") { res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify({ ...rec, stats })); }
-  res.writeHead(200, { "content-type": "text/html; charset=utf-8" }); res.end(page(u.searchParams)); }).listen(PORT, () => log(`montra recorder site on :${PORT}${KEY ? "" : " — NO KEY SET, site refuses every request"}`));
+  if (u.pathname === "/data.json") { res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store", "referrer-policy": "no-referrer" }); return res.end(JSON.stringify({ ...rec, stats })); }
+  res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "referrer-policy": "no-referrer" }); res.end(page(u.searchParams)); }).listen(PORT, () => log(`montra recorder site on :${PORT}${KEY ? "" : " — NO KEY SET, site refuses every request"}`));
 loop();
