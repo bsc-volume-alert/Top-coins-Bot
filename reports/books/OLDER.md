@@ -4194,3 +4194,6 @@ Still TRENCH, quiet: no live orders since 05:42. Held at 06:24: CZiKhM FAST-3M 0
 
 ### Check 2 Dec 07:01 UK (data 06:59)
 Still TRENCH. Two rug-guard sales in profit: Appix0 7wvvpZ HIT50-NOW +165.1% (+0.085; it had been 3.4× at 06:24); HOLD Ai8AhT NEW-5M +23.2% (+0.012; value never read). DAYBREAK ACTqst HIT50-NOW bought 06:50:25, rug guard 06:58:13 (after snapshot). TRENCH closed since 01:21 (excl. DAYBREAK): 26, 4 wins, −0.546 SOL. Held: CZiKhM FAST-3M 0.1363 (2.6×, down from 3.5×). Live total −0.715 SOL / 277. Wallet 1.1325 SOL at 06:54, 3 token accounts, no mismatch, 0 errors. RSS 966 MB at 400 min. Entries 3981.
+
+### Check 2 Dec 07:19 UK (data 07:09)
+Still TRENCH. DAYBREAK ACTqst HIT50-NOW rug guard −49.7% (paper −10%). TRENCH closed since 01:21: 27, 4 wins, −0.572 SOL. Held at 07:09: CZiKhM FAST-3M 0.1363 (2.6×); Goonberg DitosW HIT50-NOW (07:02) 0.0292 = −43%; BUFFET Bf1HoJ NEW-10M (07:08, no value read). Live total −0.816 SOL / 280. Wallet 1.0553 SOL at 07:08, 4 token accounts, no mismatch, 0 errors. RSS 968 MB at 415 min. Entries 3985.
