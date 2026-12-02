@@ -4763,3 +4763,15 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - **WALLET 0.2196 SOL at 20:23:59 — UNDER 0.5**, nothing held (≈4 buys left at 0.05). Live total −1.818 SOL (468 trades).
 - motion 67hmnG NEW-5M −28% (trail, 70 s); two RETARDMAXXING coins NEW-5M: 4Kapid −57.6% (44 s), 8GH4L4 −28.8% (58 s). FAST-3M 95CwyF refused: price impact 44.6% (cap 40%).
 - NEW-5M live since the 19:24 restart: 10 trades, 3 small wins (+2.2, +3.5, +8.2%), 7 losses (−1 to −58%), sum ≈ −1.98 × stake ≈ −0.10 SOL; most sold by the SLEEP 20% trail within 10–70 s.
+
+### Check 2 Dec 20:45 UK (data published 20:34:02, 11 min old)
+- 58bc3da. Memory 1,029 MB. Mode SLEEP. LIVE on, not paused, no alerts, no mismatch.
+- **Wallet 0.1993 SOL**, down 0.079 in 30 min. Result −1.838 SOL.
+- Real trades 20:04–20:34, all NEW-5M and all sold by the SLEEP trail, together −0.079:
+  - motion: −28%.
+  - RETARDMAXXING: −58%.
+  - RETARDMAXXING (2nd coin): −29%.
+  - Milo: −39%.
+- A FAST-3M buy was refused for price impact (44.6%). Price-impact refusals: 6.
+- The bundlers band refused HIT50-NOW on Milo (61.5%). RSI was refused for 8,677 sells. No HIT50-NOW wallet buy since 19:24.
+- 0 refused to sign; 0 lookup diagnostics.
