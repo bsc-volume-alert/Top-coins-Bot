@@ -83,8 +83,11 @@ export const REMOVED = { since: "30 Nov, 12:10", cards: ["CONFIRM-15", "CONFIRM-
   /* 30 Nov 21:21 UK (owner: risky/danger "super risky"; review in OLDER.md: 124 buys, 49 rugs, −22.11 SOL, 1 unique runner; NORMAL = HIT50-NOW since the screen; HIT50-ALL covers every signal from now) */ "HIT50-NORMAL", "HIT50-RISKY", "HIT50-DANGER"] }; // FARM-90K added 30 Nov 12:49 UK (owner: "remove, obviously we don't need farm 90k"; its profitable part under $21K is FARM-21K)
 // TRENCH ONLY (owner 30 Nov 2026 12:49 UK "keep the other one in trench mode for now"): these books buy only while the mode is TRENCH; a buy already held keeps its own sale rules in every mode
 // + FAST-3M / FAST-5M (owner 30 Nov 13:19 UK "add them to the trench"; exports/FAST_research_3011.txt: 4 runners no live book bought, losers on the rules' sales) — un-paused, buy only in TRENCH
-export const TRENCH_ONLY = ["FARM-21K", "FAST-3M", "FAST-5M"];
-export const HITSCREEN = { sells: 2500, top10_min: 0.14, top10_max: 0.35, phish_max: 0.09, sleep_books: ["HIT50-NOW", "BACK50", "BACK100"], trade_books: ["HIT50-NOW", "HIT100-NOW"], since: "29 Nov, 23:40" };
+export const TRENCH_ONLY = []; // owner 2 Dec 14:30 UK: every remaining book buys in every mode — the modes differ only in how the wallet sells
+// PAPER ONLY (owner 2 Dec 14:30 UK: "Farm 21, we'll just not use it anymore. Let's put it in the paper trade"): a buy made by these books
+// alone is a research buy — on paper only, never the wallet, never live. A coin another wallet book also buys stays that book's wallet buy.
+export const PAPER_ONLY = ["FARM-21K"];
+export const HITSCREEN = { sells: 2500, top10_min: 0.14, top10_max: 0.35, phish_max: 0.09, sleep_books: ["HIT50-NOW", "HIT100-NOW"] /* owner 2 Dec 14:30 UK: the same screen in every mode (was HIT50-NOW, BACK50, BACK100 in SLEEP) */, trade_books: ["HIT50-NOW", "HIT100-NOW"], since: "29 Nov, 23:40" };
 // SAFE / DEGEN — the owner's switch at the top of the page (29 Nov 2026 07:27 UK: "the website to press safe and it's safe mode… safe mode and
 // degen mode… make it a bit fun right at the top"). Only NEW BUYS change; selling, stakes (0.5 SOL), records and every card stay as they are.
 //   DEGEN = the run as before (every running book buys).
@@ -103,7 +106,7 @@ export const MODE_OLD = { safe: "sleep", degen: "surf" }, TRENCH_GUARD = 0.6, MO
 // a NEW book shares stays at 20%. History to 29 Nov 06:06, screened HIT buys (123): half at 2× + 20% +0.62 SOL, + 30% +0.72, + 25% −0.99, + 40% −6.14;
 // the NEW books' wallet buys (410): + 20% −7.48, + 30% −19.17 — so the NEW books stay at 20%. SLEEP stays 20%; TRENCH stays the rug guard.
 export const SURF_WIDE = { stop: 0.3, books: ["HIT50-NOW", "HIT100-NOW", "BACK50", "BACK100", "HIT50-ALL"] }; // HIT50-ALL: its research buys sell like HIT50-NOW
-export const MODES = { modes: ["sleep", "surf", "trench"], start: "surf", safe_off: ["HIT50-5M", "HIT50-10M", "HIT100-NOW", "HIT100-5M", "HIT100-10M", "CONFIRM-15", "CONFIRM-20", "CONFIRM-30", "WAIT5-UP", "FAST-1M", "FAST-3M", "FAST-5M", "VOL300K", "VOL500K", "RUG950"] };
+export const MODES = { modes: ["sleep", "surf", "trench"], start: "surf", safe_off: ["HIT50-5M", "HIT50-10M", "HIT100-5M", "HIT100-10M", "CONFIRM-15", "CONFIRM-20", "CONFIRM-30", "WAIT5-UP", "FAST-1M", "VOL300K", "VOL500K", "RUG950"] /* owner 2 Dec 14:30 UK: HIT100-NOW, FAST-3M and FAST-5M now buy in SLEEP too */ };
 export const H50SPLIT = { t: 1795923840, since: "29 Nov, 03:44", book: "HIT50-NOW", sells: 2500, danger_sells: 5000, top10: 0.35,
   exits: { t20: ["trail", 0.20], h30: ["scale", 0.30] }, cards: { "HIT50-NORMAL": "normal", "HIT50-RISKY": "risky", "HIT50-DANGER": "danger" } };
 export const FASTX = { fit_t: 1795858800, fit: "28 Nov, 09:40", books: ["FAST-1M", "FAST-3M", "FAST-5M"],

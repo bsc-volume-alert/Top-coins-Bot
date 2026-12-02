@@ -22,8 +22,9 @@ export function newEntry({ mint, pool, ag, t, families, features, mc, px, eviden
   const sets = [...new Set(fam.map(S.clockTag))].sort((a, b) => (a === false ? -1 : b === false ? 1 : 0)); // plain versions first, then one set per clock book
   for (const stall of sets) for (const policy of S.POLICIES) for (const stop of S.STOPS) if (!pick || pick(stall, policy, stop)) versions.push(newVersion(stop, policy, stall));
   if (BOOK_MODE.row && versions.some((v) => v.stall === false)) versions.push(newVersion(S.MODE_STOP, "mode", false)); // the wallet row (spec MODES)
+  const paperOnly = fam.length > 0 && fam.every((f) => (S.PAPER_ONLY || []).includes(f)); // spec PAPER_ONLY (owner 2 Dec 14:30 UK): bought by those books alone → research, never the wallet
   return { id: NEXT++, mint, pool, ag, decisionT: t, schedT: t + S.BUY_DELAY_MS / 1000, families: fam, features, signalMc: mc, signalPx: px, evidence, startup,
-    status: "pending", fill: null, versions, runner: { maxX: null, horizonDone: false, partial: false, reached: {} }, flags: [] };
+    status: "pending", fill: null, versions, runner: { maxX: null, horizonDone: false, partial: false, reached: {} }, flags: paperOnly ? ["PAPER ONLY — " + fam.join("+") + " (owner 2 Dec): never the wallet, never live"] : [], ...(paperOnly ? { research: { why: "paper-only book", from: [...fam] } } : {}) };
 }
 // THE WALLET ROW (spec MODES, 29 Nov 2026): one extra row per buy, policy "mode", whose rule follows the mode the owner has chosen on the
 // page at each moment — SLEEP: half at 2×, the rest on a 20% trail; SURF: half at 2×, the rest on a 60% trail; TRENCH: no automatic sale at all (owner 2 Dec 14:01 UK). The research rows are untouched.

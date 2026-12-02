@@ -71,3 +71,11 @@ test("TRENCH ONLY (owner 30 Nov 2026 12:49 and 13:19 UK): FARM-21K, FAST-3M and 
   for (const m of ["sleep", "surf", "trench"]) { e.setMode(m); for (const f of S.TRENCH_ONLY) assert.equal(e.inactive.has(f), m !== "trench", m + " " + f); assert.ok(e.inactive.has("FAST-1M"), m + " FAST-1M paused"); }
   assert.ok(S.REMOVED.cards.includes("FAST-1M") && !S.REMOVED.cards.includes("FAST-3M") && !S.REMOVED.cards.includes("FAST-5M"));
 });
+test("owner 2 Dec 14:30 UK: every remaining book buys in every mode (HIT100-NOW, FAST-3M, FAST-5M in SLEEP too); one HIT screen in every mode; a FARM-21K-only buy is paper only", async () => {
+  const e = mkEngine(); e.setBooks(S.booksOf("older-11"));
+  const on = (m) => { e.setMode(m); return ["FAST-3M", "FAST-5M", "HIT50-NOW", "HIT100-NOW", "NEW-5M", "BACK50"].filter((f) => e.books.includes(f) && !e.inactive.has(f)).sort().join(","); };
+  assert.equal(on("sleep"), on("trench")); assert.equal(on("surf"), on("trench")); for (const f of ["HIT100-NOW", "FAST-3M", "FAST-5M"]) { e.setMode("sleep"); if (e.books.includes(f)) assert.ok(!e.inactive.has(f), "SLEEP buys " + f); }
+  assert.deepEqual(S.HITSCREEN.sleep_books, S.HITSCREEN.trade_books);
+  const { newEntry } = await import("../src/book.mjs"); const a = newEntry({ mint: "M1", families: ["FARM-21K"], t: 1, mc: 1, px: 1 }), b = newEntry({ mint: "M2", families: ["FARM-21K", "NEW-5M"], t: 1, mc: 1, px: 1 });
+  assert.ok(a.research, "FARM-21K alone: research (paper only)"); assert.ok(!b.research, "shared with a wallet book: that book's wallet buy");
+});
