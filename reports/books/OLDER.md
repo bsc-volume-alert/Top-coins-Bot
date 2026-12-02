@@ -4077,3 +4077,6 @@ NEW BUYS PAUSED since 23:17:57: "wallet differs from the journal" — a token EP
 ### Check 23:59 UK 1 Dec (data 23:52) — LIVE BUYS PAUSED
 - Paused 23:17:57 "wallet differs from the journal": EPjFWd… (USDC) 159 raw units = $0.000159 in the wallet, never traded by the bot (dust, most likely sent in or left by a route). No buys since. Wallet 1.8373 SOL (the 23:16:58 BVRciq sale landed after the 1.8017 read), nothing held. 205 trades, −0.1945 SOL. RSS 1,109 MB.
 - Fix written, tested (487 pass), committed 64ef493: a token with no order in the journal is listed as "foreign" and is never a difference; a traded coin left over still pauses. Deploying lifts the pause by itself on the next wallet read. Push blocked until the owner says "go deploy". The page's resume is refused while a difference shows (P0-09).
+
+### Check 2 Dec 00:07 UK (data 00:03)
+STILL PAUSED since 23:17:57 (wallet differs: EPjFWd… raw 159 not in the journal). No new commit (373acf2, up since 17:27, RSS 915 MB at 395 min). 8 buys refused "new buys paused"; the paper first-buys skipped were BUFFETT 3KoXQ9 HIT50-NOW +2%, Warren CjEebg NEW-5M −7%, BUFFETT CiScK8 HIT50-NOW −18% — nothing lost by pausing. No live orders since id 232. Live total −0.195 SOL / 205. Wallet 1.8373 SOL at 00:02, 1 token account (the dust), no positions. Entries 3874.
