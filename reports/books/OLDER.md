@@ -4732,3 +4732,8 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
   - FAIL (HIT50-NOW): −21% (hand).
   - ECHO (NEW-5M): −40% (trail).
 - 0 refused to sign; 0 lookup diagnostics; no errors.
+
+### Check 19:56 UK 2 Dec (data 19:54, state 19:54:02) — new since 19:39
+- 58bc3da, SLEEP, live on, not paused, no mismatch, 0 errors, rss 894 MB at 30 min.
+- **WALLET 0.3125 SOL at 19:53:58 — UNDER 0.5**, nothing held. Live total −1.725 SOL (456 trades).
+- Five buys, all sold by the SLEEP 20% trail within 0.3–2.5 min: SPLPerp FUU45D HIT100-NOW −19.2%; pеrp EbA4bi NEW-5M −1.3%; Swag Df9JbW NEW-5M +2.2%; ABSURDAVERSE HseRTt NEW-5M +3.5%; Lilo ANspdC NEW-5M −22% (19 s). Net ≈ −0.019 SOL.
