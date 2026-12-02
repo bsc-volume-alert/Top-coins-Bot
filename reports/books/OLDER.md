@@ -4280,3 +4280,6 @@ Still TRENCH. OWNER HAND SALE: Kibo CHTRyf FARM-21K sold by YOU 11:12:22 for 0.1
 
 ### Check 2 Dec 11:40 UK (data 11:32)
 Still TRENCH; owner active. MRG AaZTX9 NEW-5M bought 11:27:10; owner asked hand sales of AaZTX9 (11:29:19) and 6NkaU1 FAST-3M (11:29:30) — both after the snapshot (6NkaU1 was 0.0386 = −25% at 11:29; paper MRG −26%). Live total −1.074 SOL / 303. Wallet 0.9249 SOL at 11:28, 3 token accounts, no mismatch, 0 errors. RSS 745 MB at 675 min. Entries 4021.
+
+### Check 2 Dec 11:57 UK (data 11:53)
+Still TRENCH; owner active. Other session pushed 192aa82 at 11:53 (pre-sign reads paid-first with fallback, after the Jellykit miss) — not running yet at 11:49 (still 64ef493). Hand sales both went through: MRG AaZTX9 NEW-5M −46.1% (paper −26%); 6NkaU1 FAST-3M −25.2%. BEL-0 2X5bmu HIT50-NOW bought 11:47:43, sold by YOU 11:48:53: −15.6% (paper −16%). Hanukkah FcjP3G NEW-5M rug guard −62.3% (paper −22%). Held: Social 3iRfra HIT50-NOW (re-bought 11:43 at $50K) 0.0737 (+47%). Live total −1.063 SOL / 310. Wallet 0.8577 SOL at 11:48, 3 token accounts, no mismatch, 0 errors. RSS 1058 MB at 695 min. Entries 4025.
