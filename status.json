@@ -1,13 +1,23 @@
 {
  "id": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump_r3",
  "label": "POIS-band",
- "stage": "reading",
+ "stage": "done",
  "started": "2026-12-02T12:40:13.152Z",
- "updated": "2026-12-02T12:40:13.385Z",
- "rpc_calls": 1,
+ "updated": "2026-12-02T12:41:04.153Z",
+ "rpc_calls": 1411,
  "rpc_retries": 0,
  "rpc_failed": 0,
  "rpc_last_err": "",
  "rpc_last_err_at": "",
- "heartbeat": "2026-12-02T12:40:13.385Z"
+ "source": "getTransactionsForAddress",
+ "read": 5182,
+ "trades": 4173,
+ "transfers": 31,
+ "wallets": 815,
+ "reached_line_at": "",
+ "last_tx_time": "2026-11-28T22:18:49Z",
+ "peak_mc": 282631,
+ "early_buyers": 710,
+ "checking": 710,
+ "enriching": 228
 }
