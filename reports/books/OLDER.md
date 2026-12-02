@@ -4144,3 +4144,7 @@ Still TRENCH. Inu CDJjWM NEW-5M (value never read; coin had gone ~3×) sold by t
 
 ### Check 2 Dec 03:59 UK (data 03:56)
 Still TRENCH. SI 7TSZ8A NEW-5M rug guard −62.4% (2 min; paper −19%) — TRENCH closed: 13, 1 win, −0.355 SOL. Held at 03:54: R.I.P-Buffett 9dAgTk HIT50-NOW 0.1749 (3.4×, +240%); CZiKhM FAST-3M 0.1549 (3.0×, +200%); KNOB 3wxxvJ NEW-5M (03:38, no value read; paper shows the coin $14K → ~$50K); WBH CZG867 HIT50-NOW (03:51, 0.0454 ≈ −12%). Unrealised +0.23 SOL on the two big ones that TRENCH will only sell after a 60% fall. Live total −0.442 SOL / 253. Wallet 1.2146 SOL at 03:54, 5 token accounts, no mismatch, 0 errors. RSS 930 MB at 220 min. Entries 3935.
+
+### Check 04:13 UK 2 Dec (data 04:06)
+- 64ef493, RSS 931 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 1.2396 SOL + 3 held: 9dAgTk ~0.227 (4.5×), CZiKhM ~0.158 (3.2×), 3wxxvJ (no price) → ≈1.67 SOL in all. 254 trades, result −0.4066.
+- Orders 280–284: 7TSZ8A −61%, CZG867 −50% (rug guard). TRENCH since 01:30: 12 sales, 1 win. The two big holders carry no half-sale at 2× in TRENCH (only the 0.6× rug guard) — their gains are not locked.
