@@ -4086,3 +4086,6 @@ STILL PAUSED since 23:17:57 (wallet differs: EPjFWd… raw 159 not in the journa
 
 ### Check 2 Dec 00:39 UK (data 00:34)
 RESUMED. Other session pushed 64ef493 (23:59 UTC): a token the bot never traded (the USDC dust) counts as foreign, not a difference; restarted 00:13:59, live started, not paused, no mismatch. Pause lasted 23:17:57 → 00:14. Since restart: NLM 7QhD3E HIT50-NOW bought 00:18:57, trail 00:19:30: 0.0477 back ≈ −7.3% (paper −18%); R.I.P-Buffett B9eCGg HIT50-NOW bought 00:24:37, sold by YOU 00:26:23 for 0.0516 ≈ 0%. 3zFYHL HIT50-NOW bought 00:30:13, trail-sold 00:30:35 (after snapshot). Live total −0.198 SOL / 209. Wallet 1.8335 SOL at 00:28, 1 token account (the dust), no positions. RSS 919 MB at 15 min. Entries 3880.
+
+### Check 2 Dec 00:56 UK (data 00:54)
+SLEEP, losing run: 7 trail sales since 00:30, none won. BUFFETT 3zFYHL HIT50-NOW −28.1% (paper −26%); dip 49QyM8 NEW-5M −8.5% (paper −6%); Gambling 9bno4e HIT50-NOW −11.7% (paper −20%); GAMBLE GKe6FT −2.8% (paper −1%); pumpshire 55WCm2 NEW-5M −27.4% (paper −29%); Forever E8cEaZ HIT50-NOW −5.1% (paper +7%); BuffetBank HJbh7N NEW-5M −28% (paper −27%). Live total −0.256 SOL / 223 (from −0.198 at 00:34). Wallet 1.7760 SOL at 00:54, 1 token account (dust), no positions, no mismatch, 0 errors. RSS 1093 MB at 40 min. Entries 3888.
