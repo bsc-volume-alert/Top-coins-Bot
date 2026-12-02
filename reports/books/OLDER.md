@@ -4326,3 +4326,6 @@ Other session pushed b750931 (page: paper wallet first, real-money box below wit
 ### Check 13:44 UK 2 Dec (data 13:35)
 - b750931 since 12:52 (a6cfc59 — wallet read after every sale — pushed 13:42, not yet in this publish). RSS 958 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 0.8017 SOL + 2 held (GROKIA ~0.074 1.48×, KVT no price) ≈0.93 in all. 325 trades, result −1.1617.
 - Orders 353–358: bloodcoin — refused by the HIT screen at 13:12 (research only), then bought for real at 13:19:55 on its HIT100-NOW signal, and sold BY HAND 13:28 for 0.0694 (+39%). ASPEN −42% (rug guard). GROKIA and KVT bought. 0 refusals, 0 lookup diagnostics.
+
+### 13:53 UK 2 Dec — owner asked about 5brMMZ… = EPEP (Epep)
+- pump.fun coin created 09:35 UK, sat $7–21K for 4 h, migrated to its PumpSwap pool 13:49:12 and spiked to an all-time high $45.5K that minute; $24.2K at 13:51. The bot saw the migration (coin row, pool bars, a note) but HIT50-NOW needs the first touch of $50K — it peaked at $45.5K, so no signal; too old (4 h) for the NEW books. Not bought: no book triggered. Profile: 374 holders, top 10 26%, bundlers 29% (387 wallets), bots 50%.
