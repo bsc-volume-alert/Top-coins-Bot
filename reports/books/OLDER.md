@@ -4277,3 +4277,6 @@ Still TRENCH. OWNER HAND SALE: Kibo CHTRyf FARM-21K sold by YOU 11:12:22 for 0.1
 ### Check 11:37 UK 2 Dec (data 11:32)
 - 64ef493, RSS 939 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 0.9249 SOL + 2 held (6NkaU1 ~0.039, AaZTX9 no price) ≈1.01 SOL in all. 303 trades, result −1.0738.
 - Orders 331–336: Kibo/CHTRyf sold BY HAND 11:12 for 0.1874 from 0.053 (+253%); FpCthv −8%; 3iRfra/Social −24%; 6krwyS buy lost (no quote). No new refusals to sign. Running counts: buy quote failures lost 8.
+
+### Check 2 Dec 11:40 UK (data 11:32)
+Still TRENCH; owner active. MRG AaZTX9 NEW-5M bought 11:27:10; owner asked hand sales of AaZTX9 (11:29:19) and 6NkaU1 FAST-3M (11:29:30) — both after the snapshot (6NkaU1 was 0.0386 = −25% at 11:29; paper MRG −26%). Live total −1.074 SOL / 303. Wallet 0.9249 SOL at 11:28, 3 token accounts, no mismatch, 0 errors. RSS 745 MB at 675 min. Entries 4021.
