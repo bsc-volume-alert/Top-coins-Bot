@@ -4191,3 +4191,6 @@ Still TRENCH, quiet: no live orders since 05:42. Held at 06:24: CZiKhM FAST-3M 0
 
 ### Check 06:52 UK 2 Dec (data 06:49)
 - 64ef493, RSS 967 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 0.9839 SOL + 3 held: 7wvvpZ ~0.163 (3.3×, was 4.3×), CZiKhM ~0.136 (2.7×, was 3.6×), Ai8AhT (no price) → ≈1.33 SOL in all. No new orders since 05:42. 274 trades, result −0.7537.
+
+### Check 2 Dec 07:01 UK (data 06:59)
+Still TRENCH. Two rug-guard sales in profit: Appix0 7wvvpZ HIT50-NOW +165.1% (+0.085; it had been 3.4× at 06:24); HOLD Ai8AhT NEW-5M +23.2% (+0.012; value never read). DAYBREAK ACTqst HIT50-NOW bought 06:50:25, rug guard 06:58:13 (after snapshot). TRENCH closed since 01:21 (excl. DAYBREAK): 26, 4 wins, −0.546 SOL. Held: CZiKhM FAST-3M 0.1363 (2.6×, down from 3.5×). Live total −0.715 SOL / 277. Wallet 1.1325 SOL at 06:54, 3 token accounts, no mismatch, 0 errors. RSS 966 MB at 400 min. Entries 3981.
