@@ -4650,3 +4650,29 @@ My view: the statistics support all of it. There is no rule with a positive reco
 - **Runners it removes:** Appix0 (bundlers 48%, +165% real), FOMOGUY, AST, Forever, GAMBLE, Twin.
 - **Runners it keeps:** SWORDCAT 28.6%, BUFFETT 27.1%, Pear 23.7%, GROKIA 16.0%, DARKAGE 13.8%, BIBBLOOP 18.0%.
 - **Warning:** the band was picked on the same data. This is a forward test; judge it on the buys from 19:30 2 Dec onwards.
+
+## NEW-5M runners vs rugs — 2 Dec 19:35 UK (owner 19:25)
+- **Data:** paper NEW-5M, first buy per coin, 26 Nov to 2 Dec 18:15 UK: 571 coins.
+  - Runners (peak 3× or more): 73.
+  - Rugs (never reached 1.2×, then fell 50% below the buy): 223.
+  - Halves split at 29 Nov 07:36 UK.
+- **Medians, runners against rugs, are almost the same on every reading:**
+  - top 10: 22.3% vs 22.2%
+  - bundlers: 39.0% vs 39.8%
+  - snipers: 7.4% vs 9.1%
+  - holders: 212 vs 218
+  - fees: 6.0 vs 5.3 SOL
+  - fresh: 8.6% vs 8.9%
+  - sells: 574 vs 570
+  - market cap: $16.9K vs $16.7K
+  - volume, traders and buys: within 5% of each other
+- **Bands that differed in both halves** (small samples):
+  - Insiders 5% or more: 62 coins, 1 runner (1.6%; halves 3/0), rugs 43%. But SLEEP −4.2% there is no worse than the rest.
+  - Top 10 27–31%: 37 coins, rugs 19% (halves 18/20) against about 40% elsewhere. Runners 19%. SLEEP −8%.
+  - Market cap $30K or more: 75 coins, runners 21% (26/18). Rugs 29%, but the halves disagree (20/38).
+  - Holders 500 or more: 24 coins, runners 25%, rugs 25%. Too few to judge.
+- **Snipers:** no steady pattern.
+  - 20–35% band: runners 5% (halves 2/8).
+  - Over 35%: runners 17%, rugs 46%.
+- **SLEEP average** is negative in every band except top 10 under 18% (41 coins, +3.2%).
+- **Conclusion:** no reading separates NEW-5M runners from rugs. Insiders 5% or more is the only clean "avoid" for runners, and it does not improve the result.
