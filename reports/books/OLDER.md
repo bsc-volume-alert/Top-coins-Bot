@@ -4096,3 +4096,8 @@ SLEEP, losing run: 7 trail sales since 00:30, none won. BUFFETT 3zFYHL HIT50-NOW
 
 ### Check 2 Dec 01:13 UK (data 01:04)
 SLEEP, quiet. No trades since 00:52. UNCRUSTABLES HuCQrR HIT50-NOW buy failed (Jupiter no quotes; paper −13%). Live total −0.256 SOL / 223. Wallet 1.7760 SOL at 01:04, 1 token account (dust), no positions, no mismatch, 0 errors. RSS 822 MB at 50 min. Entries 3890.
+
+### Check 01:35 UK 2 Dec (data 01:34)
+- 64ef493 since 00:13, RSS 941 MB, mode now TRENCH (changed since 00:54). LIVE on, not paused, no mismatch (USDC dust foreign). Wallet 1.6512 SOL + 2 held (D1FkzW, 8BBVWB; no price yet). Result −0.3806 over 227 trades counts those two as lost; ≈ −0.28 with them at cost.
+- Orders 251–255: 5czTDn −40% (0.0298); HuCQrR buy lost ("Failed to get quotes" after retry). No slippage failures, no refusals to sign.
+- Running counts: price-impact refusals 3; buy quote failures lost 4; sale quote failures (sold next tick) 2; on-chain slippage failures 2.
