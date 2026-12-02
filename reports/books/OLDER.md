@@ -4862,3 +4862,13 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 ### Check 23:19 UK 2 Dec (data 23:17, state 23:14:03) — new since the last entry
 - 58bc3da (no CONFIRM deploy yet), SLEEP, live on, not paused, no mismatch, rss 1,022 MB at 230 min. Wallet 0.1574 SOL at 23:14:00 (UNDER 0.5), nothing held. Live total −1.880 SOL (509 trades).
 - CLOUT BHyQZ2 NEW-10M −24.9% (trail, 25 s); MoonMan 2NKSno HIT100-NOW +13.8% (trail, 3 s after the buy).
+
+### Check 2 Dec 23:25 UK (data published 23:14:03, 11 min old)
+- 58bc3da. Memory 1,022 MB. Mode SLEEP. LIVE on, not paused, no alerts, no mismatch.
+- **Wallet 0.1574 SOL, nothing held.** Foreign tokens: USDC dust and a new 'Pre2ce' token (15 units), not ours and never treated as a mismatch. Result −1.880 SOL.
+- Real trades since 22:44:
+  - CLOUT (NEW-10M): −25% (trail).
+  - MoonMan (HIT100-NOW): +14% (trail; later peaked at 2.07×).
+- The bundlers band refused HIT50-NOW on MoonMan (35.5%), which HIT100-NOW then bought at $100K. BUFFVAULT was refused for 3,109 sells.
+- Still no HIT50-NOW wallet buy since 19:24. 0 refused to sign; 0 lookup diagnostics.
+- Owner's CONFIRM mode is still being specified: his decision on the safety net is awaited.
