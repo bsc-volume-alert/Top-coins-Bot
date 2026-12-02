@@ -1,0 +1,64 @@
+{
+ "id": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump",
+ "mint": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump",
+ "label": "POIS",
+ "request": {
+  "mint": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump",
+  "label": "POIS",
+  "days": "8",
+  "mc": "250000",
+  "max": "400000",
+  "top": "150",
+  "hold": "3000",
+  "id": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump"
+ },
+ "finished": "2026-12-02T12:36:59.207Z",
+ "seconds": 148,
+ "source": "getTransactionsForAddress",
+ "window": {
+  "from": "2026-11-24T12:34:30Z",
+  "to": "2026-12-02T12:34:30Z",
+  "first_tx": "2026-11-24T12:36:20Z",
+  "last_tx_read": "2026-12-02T12:34:21Z"
+ },
+ "supply": 998388926.124468,
+ "sol_usd": 72.435,
+ "last_price_sol": 0.000014422717900655162,
+ "last_price_time": "2026-12-02T12:34:21Z",
+ "last_mc_usd": 1043026,
+ "mc_line_usd": 250000,
+ "reached_line_at": "2026-11-25T05:08:56Z",
+ "reached_line_mc": 251273,
+ "low_mc_usd": 200,
+ "peak_mc_usd_in_read": 4840845283340329,
+ "counts": {
+  "signatures_listed": 0,
+  "failed_tx_skipped": 0,
+  "in_window": null,
+  "read": 333617,
+  "not_returned": 0,
+  "failed_or_unreadable": 0,
+  "max_tx_version": 1,
+  "trades": 39430,
+  "transfers": 15229,
+  "arbitrage_tx": 847,
+  "no_balance_change": 281475,
+  "wallets": 6907,
+  "early_buyers": 108,
+  "enriched": 108
+ },
+ "cut_short": {
+  "listing_hit_cap_before_window_start": false,
+  "read_stopped_at_cap": false,
+  "fast_read_refused": ""
+ },
+ "rpc": {
+  "calls": 1102,
+  "http": 714,
+  "retries": 0,
+  "failed": 0,
+  "last_err": "",
+  "last_err_at": ""
+ },
+ "note": "mc_usd uses ONE SOL/USD rate for the whole window (the rate at collection time) — approximate. 'early' = buys before the first trade at or above mc_line_usd. profit_sol = sells − buys + holdings valued at last_price_sol (the last trade READ, which is not 'now' if the read stopped at the cap); a wallet that received coins by transfer shows profit it did not earn by buying."
+}
