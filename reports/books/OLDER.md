@@ -4345,3 +4345,7 @@ Data: entries.json at 13:52 — 3,236 filled paper buys 26 Nov 05:53 → 2 Dec 1
 
 ### Check 2 Dec 14:11 UK (data 14:02, state 13:57)
 Other session pushed 552c9e5 at 14:08 (owner 14:01): SURF trails 60% (half at 2× kept); TRENCH SELLS NOTHING AUTOMATICALLY — no rug guard, no stop, no half, no target, FARM safety stop removed; SLEEP unchanged. Not running at 13:57 (still a6cfc59). Trades since 13:39: BwgcBr FAST-3M YOU −8% (2 min); EPEP 5brMMZ HIT50-NOW rug guard −73.4% (3.5 min; paper −11%); SIE FiZoAr HIT50-NOW YOU +6.8% (paper +3%). After the snapshot: J5WZ83 NEW-5M bought 14:00:51, Bp2yV1 HIT50-NOW bought 14:02:17. Live total −1.159 SOL / 333. Wallet 0.8788 SOL at 13:57, 1 token account, no mismatch, 0 errors. RSS 1283 MB at 15 min (up from 1225 at 5 min). Entries 4063.
+
+### Check 14:16 UK 2 Dec (data 14:02)
+- a6cfc59 since 13:42:27 — working: the wallet was read 13:57:06, one second after the EPEP sale. 552c9e5 (modes: SURF 60%, TRENCH nothing automatic) pushed ~14:07, not yet in this publish. RSS 1,202 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 0.8788 SOL, nothing held. 333 trades, result −1.1586.
+- Orders 359–366: GROKIA sold by hand 0.0942 (+83%); SIE by hand +10%; BwgcBr by hand −5%; KVT −57% and EPEP −73% (rug guard — EPEP was bought 13:53 on a later signal, after the owner asked about it). 0 refusals, 0 lookup diagnostics.
