@@ -35,7 +35,7 @@ async function logsRange(filter, from, to, step = 5000) { const out = []; let s 
 let lastExp = 0;
 async function exp(q) { for (let i = 0; i < 5; i++) { const w = 280 - (Date.now() - lastExp); if (w > 0) await nap(w); lastExp = Date.now(); stats.exp++;
   try { const r = await fetch(`${EXP}?${new URLSearchParams(q)}`, { signal: AbortSignal.timeout(20000) }); if (r.status === 429) { stats.exp429++; await nap(2500 * (i + 1)); continue; }
-    const j = await r.json(); if (Array.isArray(j.result)) return j.result; if (/no transactions/i.test(j.message || "")) return []; if (/rate/i.test(String(j.result) + j.message)) { stats.exp429++; await nap(2500 * (i + 1)); continue; } return null; } catch { await nap(1500); } } return null; }
+    const j = await r.json(); if (Array.isArray(j.result)) return j.result; if (/no transactions/i.test(j.message || "")) return []; if (r.status >= 500 || /rate|busy|try again|too many|timeout/i.test(String(j.result) + j.message)) { stats.exp429++; await nap(1500 * (i + 1)); continue; } return null; } // the explorer often answers 502 "server too busy, try again": retry, do not call the wallet unknown catch { await nap(1500); } } return null; }
 // ---------- clock (block → unix time) ----------
 const anc = [], btsC = new Map(); // anc = [block, unix seconds] of blocks whose real timestamp was read, sorted by block
 function addAnc(b, t) { btsC.set(b, t); if (btsC.size > 20000) btsC.delete(btsC.keys().next().value); let i = anc.length; while (i > 0 && anc[i - 1][0] > b) i--;
