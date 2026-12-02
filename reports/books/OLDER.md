@@ -4877,3 +4877,8 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - 58bc3da (no CONFIRM deploy yet), SLEEP, live on, not paused, no mismatch, rss 1,018 MB at 240 min.
 - **WALLET 0.1059 SOL at 23:24:00** — after the 0.03 reserve, room for ONE more 0.05 buy, then buying stops for lack of SOL. Live total −1.931 SOL (510 trades).
 - Held: CHUD 12WCpy NEW-5M bought 23:22:21, no price yet at the snapshot.
+
+### Check 23:54 UK 2 Dec (data 23:47, state ~23:44) — new since 23:37
+- 58bc3da (no CONFIRM deploy yet), SLEEP, live on, not paused, no mismatch. Wallet 0.1191 SOL at 23:44:01, nothing held. Live total −1.918 SOL (517 trades).
+- RESERVE REACHED ONCE: a buy was refused "wallet 0.0820 SOL: a buy would leave less than the 0.03 SOL reserve"; later sales freed SOL and buying resumed. At 0.119 one more buy fits.
+- All by the SLEEP trail: CHUD 12WCpy NEW-5M +13.1%; FAST-3M HU4p5D −19.9%; Omni 3SGfcj NEW-10M −51.6% (27 s); SOLANA GCCmxZ HIT100-NOW −15.8%.
