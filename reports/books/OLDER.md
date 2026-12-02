@@ -4211,3 +4211,6 @@ Still TRENCH. BUFFET Bf1HoJ NEW-10M rug guard −55.5% (2 min); Goonberg DitosW 
 
 ### Check 2 Dec 08:06 UK (data 08:00)
 Still TRENCH. 2027 J49Qhs HIT50-NOW rug guard −60.6% (3 min; paper −24%). TRENCH closed since 01:21: 30, 4 wins, −0.662 SOL. Held at 07:59: CZiKhM FAST-3M 0.1362 (2.6×); Kibo 5YHq9q FARM-21K (07:44, no value read). Live total −0.887 SOL / 285. Wallet 1.0136 SOL at 07:58, 3 token accounts, no mismatch, 0 errors. RSS 851 MB at 465 min. Entries 3993.
+
+### Check 2 Dec 08:24 UK (data 08:20)
+Still TRENCH, quiet: no live orders since 07:51. Held: CZiKhM FAST-3M 0.1362 (2.6×, since 02:59); Kibo 5YHq9q FARM-21K (07:44, no value read for 35 min). BILL NqivfD (live buy failed 07:13, no quotes) reached $104K. Live total −0.887 SOL / 285. Wallet 1.0136 SOL at 08:18, 3 token accounts, no mismatch, 0 errors. RSS 974 MB at 485 min. Entries 3996.
