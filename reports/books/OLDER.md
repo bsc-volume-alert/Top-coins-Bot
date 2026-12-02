@@ -4819,3 +4819,8 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 ### Check 21:54 UK 2 Dec (data 21:45, state 21:44:03) — new since the PUMP entry
 - 58bc3da, SLEEP, live on, not paused, no mismatch, rss 1,039 MB at 140 min. Wallet 0.1642 SOL at 21:43:59 (UNDER 0.5). Live total −1.873 SOL (490 trades).
 - Held: GIGAPILL GN7uAL NEW-5M bought 21:43:09, no price yet at the snapshot.
+
+### Check 22:11 UK 2 Dec (data 22:06, state 22:04:02) — new since 21:54
+- 58bc3da, SLEEP, live on, not paused, no mismatch, rss 999 MB at 160 min. Errors 2: ALON's first sale 21:56:01 "Failed to get quotes" (not sent), retried 6 s later OK.
+- Wallet 0.1917 SOL at 22:03:59 (UNDER 0.5), nothing held. Live total −1.846 SOL (495 trades).
+- All NEW-5M, all by the SLEEP 20% trail: GIGAPILL GN7uAL −15.1% (71 s); wCOIN BuSnDT −24.9% (25 s); ALON B4APGx −6.5% (14 s).
