@@ -4304,3 +4304,6 @@ Restarted onto 192aa82 at 11:54:59; live ON again 11:55:07 ("wallet journal reco
 
 ### Check 2 Dec 12:48 UK (data 12:45)
 192aa82, TRENCH, quiet: no live orders since 12:22. No positions. Live total −1.094 SOL / 317. Wallet 0.9436 SOL at 12:45, 1 token account (dust), no mismatch, 0 errors. RSS 851 MB at 50 min. Entries 4039.
+
+### 13:10 UK 2 Dec — owner asked about 9cR9ZD… (pump)
+- Seen 12:47:34 as a HIT50-NOW signal at $50.7K (525 holders). The HIT screen refused it: top 10 holders 6.24% (needs 18%+), insiders 0% (needs 2.5%+), all-time high $47K (needs to have reached $100K before). So it became a HIT50-ALL research buy only (paper 4040) — never the wallet, so live did not buy. Paper high so far 1.77x.
