@@ -4273,3 +4273,7 @@ Still TRENCH. JELLYKIT 6fZGmy HIT50-NOW rug guard 10:43:12 (1.5 min): −42% (pa
 
 ### Check 2 Dec 11:23 UK (data 11:22)
 Still TRENCH. OWNER HAND SALE: Kibo CHTRyf FARM-21K sold by YOU 11:12:22 for 0.1874 = +253.3% (+0.134) — so this FARM-21K token was sellable (the three earlier zero-SOL buy-stop sales were sales of coins that had already gone to nothing). Rug guard sales where paper did much better: Social 3iRfra NEW-5M −23.3% (paper t20 +52%); Obvious FpCthv NEW-5M −10.7% (paper +87%). EDITOOR 6krwyS buy failed (no quotes; paper −32%). Held: 6NkaU1 FAST-3M 0.0365 (−29%). Live total −1.024 SOL / 302 (from −1.238). Wallet 0.9765 SOL at 11:18, 2 token accounts, no mismatch, 0 errors. RSS 1050 MB at 665 min. Entries 4019.
+
+### Check 11:37 UK 2 Dec (data 11:32)
+- 64ef493, RSS 939 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 0.9249 SOL + 2 held (6NkaU1 ~0.039, AaZTX9 no price) ≈1.01 SOL in all. 303 trades, result −1.0738.
+- Orders 331–336: Kibo/CHTRyf sold BY HAND 11:12 for 0.1874 from 0.053 (+253%); FpCthv −8%; 3iRfra/Social −24%; 6krwyS buy lost (no quote). No new refusals to sign. Running counts: buy quote failures lost 8.
