@@ -4419,3 +4419,8 @@ bdf8a48 (started 14:36:43). MODE TRENCH again since 15:03:56 — under bdf8a48 T
 - SURF, live on, not paused, no mismatch, 0 errors, rss 1,056 MB at 140 min. Wallet 0.7808 SOL at 16:54:56, nothing held. Live total −1.257 SOL (388 trades) — best since the morning.
 - ishoespeed BvDo9v NEW-5M: owner sold the second half by hand 16:50:00 for 0.1092 SOL; with the rule's half (0.0539) the trade is +216.6% on 0.0515 in.
 - No live buys since 16:40.
+
+### Check 17:28 UK 2 Dec (data 17:21)
+- bdf8a48, RSS 934 MB, mode SURF. LIVE on, not paused, no mismatch. Wallet 0.7050 SOL + 1 held (KAERU, bought 17:14, no price yet). 395 trades, result −1.3324.
+- Orders 426–433: ishoespeed — half at 2× 0.0539 + the rest sold by hand 16:50 for 0.1092 = 0.163 from 0.05 (+227%); hand sales qINU +2%, meme −18%, CI −23%. 0 refusals, 0 lookup diagnostics.
+- Site link: owner pasted his working link 17:26 (key from /root/older/.env); saved to memory.
