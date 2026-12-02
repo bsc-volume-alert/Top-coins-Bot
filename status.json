@@ -3,11 +3,19 @@
  "label": "POIS",
  "stage": "reading",
  "started": "2026-12-02T12:34:30.769Z",
- "updated": "2026-12-02T12:34:30.946Z",
- "rpc_calls": 1,
+ "updated": "2026-12-02T12:36:00.768Z",
+ "rpc_calls": 451,
  "rpc_retries": 0,
  "rpc_failed": 0,
  "rpc_last_err": "",
  "rpc_last_err_at": "",
- "heartbeat": "2026-12-02T12:34:30.947Z"
+ "source": "getTransactionsForAddress",
+ "read": 224500,
+ "trades": 27301,
+ "transfers": 10824,
+ "wallets": 5232,
+ "reached_line_at": "2026-11-25T05:08:56Z",
+ "last_tx_time": "2026-12-01T12:42:46Z",
+ "peak_mc": 4840845283340329,
+ "heartbeat": "2026-12-02T12:36:00.780Z"
 }
