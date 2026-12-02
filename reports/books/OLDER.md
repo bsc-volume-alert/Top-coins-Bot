@@ -4434,3 +4434,21 @@ bdf8a48 (started 14:36:43). MODE TRENCH again since 15:03:56 — under bdf8a48 T
 ### Check 17:58 UK 2 Dec (data 17:56, state 17:51:57) — new since 17:41
 - Mode now TRENCH (owner switched from SURF). Live on, not paused, no mismatch, 0 errors, rss 1,092 MB at 195 min. Wallet 0.6675 SOL at 17:51:21, nothing held. Live total −1.370 SOL (404 trades).
 - Two different coins named MAPLE, both sold by owner's hand: 8umMub NEW-5M −21.2% (17:42→17:48); 2kv8Mj HIT50-NOW +15.4% (17:49→17:51).
+
+### Check 2 Dec 18:03 UK (data published 17:51:57, 11 min old)
+- Commit bdf8a48 still running (started 14:36:43). 1953f4b (LIVE page layout + FOMO links) was pushed 18:01 and is not in this data yet. Memory 1,089 MB: fine.
+- Mode TRENCH since 17:42 (owner switched SLEEP → TRENCH). Nothing is held, so no coin is falling without an exit.
+- REAL: on, ready, not paused, no alerts, no mismatch, foreign USDC dust only. Wallet 0.6675 SOL and no coins. 404 trades, result −1.3699 SOL.
+- Real trades since the last check, all at 0.05 SOL a buy:
+  - 米娅 (HIT50-NOW): sold by hand, +0.0046. ATH 6 h 1.50×.
+  - croccat (HIT50-NOW): sold by the trail at 17:32, −0.0500. ATH 1.41×.
+  - MAPLE (NEW-5M, 8umMub): sold by hand, −0.0114. ATH 1.17×.
+  - MAPLE (HIT50-NOW, 2kv8Mj, a different coin with the same name): sold by hand, +0.0079. ATH 1.42×.
+  - Speeds: buys 0.8–1.3 s, sales 0.8–1.5 s.
+- Paper buys:
+  - Finn (17:38, HIT50-ALL research): the HIT screen refused it, so it was paper only.
+  - Finn bought again on HIT100-NOW at 17:56, after this data was published. Check the next data for a wallet buy.
+  - FAST-3M (17:38) was not a wallet buy, because the coin was already bought earlier.
+  - MAPLE NEW-10M was not a wallet buy, because the coin was already bought.
+  - NEW-5M bought 2ZxSEv and Ervept at 17:52–17:53, after this data.
+- No new refused to sign lines in the log. Lookup tables / unreadable lines: 0. No log errors.
