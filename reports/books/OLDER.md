@@ -4259,3 +4259,6 @@ Still TRENCH. Hold 4wwpWc NEW-5M rug guard −55.1% (paper −36%). Kibo CHTRyf 
 ### Check 11:05 UK 2 Dec (data 11:02)
 - 64ef493, RSS 946 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 0.7552 SOL + 3 held (CHTRyf, 3iRfra no price; 6NkaU1 ~0.044) ≈0.90 SOL in all. 298 trades, result −1.2379.
 - Orders 327–330: 4wwpWc −54%, 6fZGmy −40% (rug guard). TRENCH since 01:30: 32 sales, 4 wins. Pace: about −0.08 SOL an hour since 00:54. No new refusals.
+
+### Check 2 Dec 11:06 UK (data 11:02)
+Still TRENCH. JELLYKIT 6fZGmy HIT50-NOW rug guard 10:43:12 (1.5 min): −42% (paper +9%). 6krwyS buy failed (no quotes). Held at 10:59: Kibo CHTRyf FARM-21K (59 min, no value read, not sold); 6NkaU1 FAST-3M 0.0443 (−14%); Social 3iRfra NEW-5M (10:43, no value read; paper +52%). Live total −1.238 SOL / 298. Wallet 0.7552 SOL at 10:58, 4 token accounts, no mismatch, 0 errors. RSS 946 MB at 645 min. Entries 4015.
