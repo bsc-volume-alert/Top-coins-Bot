@@ -4355,3 +4355,6 @@ Restarted onto 552c9e5 at 14:09:35 (TRENCH now sells nothing automatically); liv
 
 ### 14:40 UK 2 Dec — deployed bdf8a48 (owner 14:30, go 14:32)
 - Every remaining wallet book buys in every mode: FAST-3M, FAST-5M, HIT50-NOW, HIT100-NOW, NEW-5M/10M/15M/20M, NEW-FOUND, BACK50, BACK100 (+ HIT50-ALL research). One HIT screen in every mode (HIT50-NOW and HIT100-NOW: sells_1h < 2,500, top 10 14%–35%). FARM-21K paper only (a buy by it alone is research — never wallet, never live). Modes differ only in the wallet sale: SLEEP half at 2x + 20% trail, SURF half at 2x + 60% trail, TRENCH nothing automatic. Basis for FAST in SLEEP: under a 20% trail FAST-3M averaged −6.3% (n55), FAST-5M −3.1% (n56); 8 of 111 still lost >40%. Mode log line wording fixed.
+
+### Check 2 Dec 14:46 UK (data 14:29 — 16 min old; sysmem job sm1447 queued)
+Other session pushed bdf8a48 at 14:35 (owner 14:30): every remaining book buys in every mode, one HIT screen everywhere, FARM-21K paper only; modes differ only in how the wallet sells (SLEEP 20% trail, SURF 60%, TRENCH nothing). Not running at 14:24 (552c9e5). Hand sales both went through: Chip 8wdogW NEW-5M −57.2% (4 min); Moon 9RH8ur NEW-5M −20.4% (2 min; paper −25%). No positions. Live total −1.238 SOL / 341. Wallet 0.7995 SOL at 14:23, 1 token account, no mismatch, 0 errors. RSS 1072 MB at 15 min. Entries 4075.
