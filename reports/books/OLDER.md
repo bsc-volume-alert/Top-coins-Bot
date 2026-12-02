@@ -4838,3 +4838,7 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
   - bundlers: LIBSOL (70.5%).
 - **Still no HIT50-NOW wallet buy since 19:24.**
 - SIE FAST-3M was not a wallet buy, because its first buy was earlier.
+
+### Check 22:45 UK 2 Dec (data 22:36, state 22:34:02) — new since the LIBSOL entry
+- 58bc3da, SLEEP, live on, not paused, no mismatch, rss 1,012 MB at 190 min. Wallet 0.1716 SOL at 22:33:59 (UNDER 0.5), nothing held. Live total −1.866 SOL (503 trades).
+- BTV AUxujs NEW-5M −20.4% (trail, 3 min); Leash 9w223M NEW-5M −24.1% (trail, 27 s).
