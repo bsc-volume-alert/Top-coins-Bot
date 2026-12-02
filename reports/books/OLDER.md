@@ -4296,3 +4296,8 @@ Restarted onto 192aa82 at 11:54:59; live ON again 11:55:07 ("wallet journal reco
 
 ### Check 2 Dec 12:30 UK (data 12:25)
 192aa82, TRENCH, owner selling by hand within a minute of each buy: SBC 3htCqL HIT50-NOW +1.8% (12:04); JOHN BtXaHg NEW-5M −22.4% (1 min, paper −20%); Hanukkah Ggec5n NEW-5M −22.7% (44 s). No positions. Live total −1.094 SOL / 317. Wallet 0.9436 SOL at 12:25, 1 token account (dust), no mismatch, 0 errors. RSS 989 MB at 30 min. Research: Warren 64B5Qm −97%. Entries 4035.
+
+### Check 12:40 UK 2 Dec (data 12:35)
+- 192aa82 since 11:55, RSS 819 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 0.9436 SOL, nothing held. 317 trades, result −1.0938.
+- Orders 346–350, all sold by the owner's hand: 3htCqL +5%, BtXaHg −20%, Ggec5n −20%. 0 refusals to sign; 0 lookup-table diagnostic lines (no failed reads since the fix).
+- Owner's 12:37 screenshot (paper Held now): of 9 wallet coins live bought 5 (duh +34%, EI +24%, 2027 −5%, PR −15%, 6NkaU1 −23% by hand); missed GVzhPxhx and BATTLE (old 0.3 SOL daily limit, since removed), OFFCUT (48.8% impact), HIPE (no Jupiter quote). Paper Held now lists any coin a WIDER paper stop still holds — not the wallet row live follows.
