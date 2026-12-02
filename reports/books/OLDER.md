@@ -4205,3 +4205,6 @@ Still TRENCH. DAYBREAK ACTqst HIT50-NOW rug guard −49.7% (paper −10%). TRENC
 
 ### Check 2 Dec 07:35 UK (data 07:29)
 Still TRENCH. BUFFET Bf1HoJ NEW-10M rug guard −55.5% (2 min); Goonberg DitosW HIT50-NOW rug guard −59% (paper −16%). BILL NqivfD buy failed (no quotes; paper −9%). TRENCH closed since 01:21: 29, 4 wins, −0.631 SOL. Held: CZiKhM FAST-3M 0.1362 (2.6×). Live total −0.801 SOL / 282. Wallet 1.0994 SOL at 07:28, 2 token accounts, no mismatch, 0 errors. RSS 843 MB at 435 min. Entries 3987.
+
+### Check 07:56 UK 2 Dec (data 07:49)
+- 64ef493, RSS 1,013 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 0.9933 SOL + 3 held (CZiKhM ~0.136 2.7×, J49Qhs ~0.047, 5YHq9q no price) ≈1.23 SOL in all. 284 trades, result −0.8604 (counts held coins without a price as lost). Orders 314–315: two buys, no sales.
