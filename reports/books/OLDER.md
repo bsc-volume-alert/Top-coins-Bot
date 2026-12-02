@@ -4237,3 +4237,8 @@ Still TRENCH; no live buys since 07:48. CZiKhM FAST-3M was down to 0.0803 (1.6×
 ### Check 2 Dec 09:59 UK (data 09:51)
 Still TRENCH. CZiKhM FAST-3M (peak 3.8×, $788K mc) rug guard 09:19:25 for 0.0514 = −0.2% (a +0.13 SOL open gain fully given back). FARM-21K buy-stop sales returning ZERO SOL (sol_out ≈ −0.000006, i.e. the sale got nothing): Kibo 5YHq9q (07:44 → 09:19; coin had peaked 3.95×, value never read) −100%; 巴菲特 GRo4fa (09:24 → 09:25) −100%; Kibo bzAgYe (09:40 → 09:40:34) −100%. FARM-21K live all time: 6 trades, −0.201 SOL; the 4 bot-sold ones are all −100% (incl. Gold 1 Dec 16:48). Live total −1.076 SOL / 291. Wallet 0.9605 SOL at 09:48, no positions, 1 token account (dust), no mismatch, 0 errors. RSS 946 MB at 575 min. Entries 4004.
 Point for the other session: FARM-21K buy-stop sells for ~0 — either the tokens are unsellable or the sale route is wrong; worth checking one Solscan tx (e.g. 4brcomDq… GRo4fa).
+
+### Check 10:02 UK 2 Dec (data 10:01) — three coins went to zero
+- 64ef493, RSS 946 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 0.9605 SOL, nothing held. 291 trades, result −1.0761.
+- Orders 318–323: 5YHq9q (FARM-21K, 09:19), GRo4fa (bought 09:24:31, sold 09:25:15) and bzAgYe (bought 09:40:00, sold 09:40:34) all sold for ~0 SOL (−100%: each 0.05 lost; the "sale" only paid the fee). CZiKhM sold 09:19:25 for 0.0514 (≈ break-even; it had been frozen at 2.7×). No new refusals to sign.
+- TRENCH since 01:30: 30 sales, 4 wins; wallet 1.776 (00:54) → 0.960 now.
