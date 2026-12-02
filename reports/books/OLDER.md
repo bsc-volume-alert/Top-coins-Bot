@@ -4352,3 +4352,6 @@ Other session pushed 552c9e5 at 14:08 (owner 14:01): SURF trails 60% (half at 2�
 
 ### Check 2 Dec 14:28 UK (data 14:19)
 Restarted onto 552c9e5 at 14:09:35 (TRENCH now sells nothing automatically); live ON 14:09:46, not paused, TRENCH. Blueberry J5WZ83 NEW-5M rug guard 14:09:30 (last one under the old code): −63.7% (paper −12%). Tradition Bp2yV1 HIT50-NOW YOU −12.6% (2 min; paper −18%). Chip 8wdogW NEW-5M bought 14:11:38, hand sale asked 14:15:31; 9RH8ur NEW-5M bought 14:17:19, hand sale asked 14:19:15 (both after the snapshot). Live total −1.250 SOL / 338. Wallet 0.7879 SOL at 14:13, 2 token accounts, no mismatch, 0 errors. RSS 800 MB at 5 min. Entries 4072.
+
+### 14:40 UK 2 Dec — deployed bdf8a48 (owner 14:30, go 14:32)
+- Every remaining wallet book buys in every mode: FAST-3M, FAST-5M, HIT50-NOW, HIT100-NOW, NEW-5M/10M/15M/20M, NEW-FOUND, BACK50, BACK100 (+ HIT50-ALL research). One HIT screen in every mode (HIT50-NOW and HIT100-NOW: sells_1h < 2,500, top 10 14%–35%). FARM-21K paper only (a buy by it alone is research — never wallet, never live). Modes differ only in the wallet sale: SLEEP half at 2x + 20% trail, SURF half at 2x + 60% trail, TRENCH nothing automatic. Basis for FAST in SLEEP: under a 20% trail FAST-3M averaged −6.3% (n55), FAST-5M −3.1% (n56); 8 of 111 still lost >40%. Mode log line wording fixed.
