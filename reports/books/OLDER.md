@@ -4175,3 +4175,7 @@ Still TRENCH. RIP.BUFFETT ASieCK HIT50-NOW — worth 0.2117 (4.1×) at 04:54 —
 
 ### Check 2 Dec 05:40 UK (data 05:38)
 Still TRENCH, quiet (no buys since 04:58:47). BIBBLOOP Gma2G6 HIT50-NOW (+33% at 05:14) rug guard 05:33:57: −35.4% (paper −1%). TRENCH closed since 01:21: 24, 2 wins, −0.643 SOL. Held: CZiKhM FAST-3M 0.1817 (3.5×) since 02:59. Live total −0.768 SOL / 272. Wallet 1.0822 SOL at 05:34, 2 token accounts (CZiKhM + dust), no mismatch, 0 errors. RSS 839 MB at 320 min. Entries 3960.
+
+### Check 05:48 UK 2 Dec (data 05:38)
+- 64ef493, RSS 839 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 1.0822 SOL + 1 held (CZiKhM ~0.182, 3.6×) ≈1.26 SOL in all. 272 trades, result −0.7679.
+- Orders 301–302: A9HwEv −64%, Gma2G6 −33% (rug guard). TRENCH since 01:30: 21 sales, 2 wins.
