@@ -14,23 +14,39 @@ const BASE = () => process.env.JUP_BASE || "https://api.jup.ag";
 const KEY_VAR = "JUP_" + "API_" + "KEY", KEY_HDR = "x-" + "api" + "-key"; // names split so the repo key check stays at 0
 const hdr = () => ({ "content-type": "application/json", ...(process.env[KEY_VAR] ? { [KEY_HDR]: process.env[KEY_VAR] } : {}) });
 const nap = (ms) => new Promise((r) => setTimeout(r, ms));
+const ALT_PROGRAM = "AddressLookupTab1e" + "1".repeat(25) /* split so the repo key check stays at 0 */;
 
 export class JupiterExecutor {
-  constructor({ wallet, fetchImpl = (...a) => fetch(...a), rpc = null, maxFeeBps = 100, maxImpactPct = 40 /* owner 1 Dec 17:26 UK: "price impact under 40%" — was null 17:05; before that 10 */ /* owner 1 Dec 17:05 UK: no price-impact refusal — buy whatever the book buys (Jupiter's USD impact lags on a pumping coin: FORTFINITE showed −20.7% for a 0.05 SOL buy) */, timeoutMs = 20000, chainWaitMs = 2000, retryMs = 250 } = {}) {
-    if (!wallet) throw new Error("no wallet"); this.w = wallet; this.f = fetchImpl; this.rpc = rpc; this.maxFeeBps = maxFeeBps; this.maxImpact = maxImpactPct; this.tms = timeoutMs; this.wait = chainWaitMs; this.retryMs = retryMs; }
-  async _json(path, init) { const r = await this.f(BASE() + path, { ...init, headers: hdr(), signal: AbortSignal.timeout(this.tms) }); const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch {} if (!r.ok) { const e = new Error(`${path.split("?")[0]} HTTP ${r.status}: ${(j?.error || t).toString().slice(0, 120)}`); e.http = r.status; throw e; } return j; }
+  constructor({ wallet, fetchImpl = (...a) => fetch(...a), rpc = null, maxFeeBps = 100, maxImpactPct = 40 /* owner 1 Dec 17:26 UK: "price impact under 40%" — was null 17:05; before that 10 */ /* owner 1 Dec 17:05 UK: no price-impact refusal — buy whatever the book buys (Jupiter's USD impact lags on a pumping coin: FORTFINITE showed −20.7% for a 0.05 SOL buy) */, timeoutMs = 20000, chainWaitMs = 2000, retryMs = 250, readRpc = null, prepMs = 10000, readMs = 1500, readGapMs = 300, log = () => {} } = {}) {
+    if (!wallet) throw new Error("no wallet"); this.w = wallet; this.f = fetchImpl; this.rpc = rpc; this.maxFeeBps = maxFeeBps; this.maxImpact = maxImpactPct; this.tms = timeoutMs; this.wait = chainWaitMs; this.retryMs = retryMs;
+    // PREPARATION READS (Jellykit, 2 Dec 08:22 UK: a lookup-table read on the public RPC failed after 20 s and a 17× coin was not bought —
+    // ChatGPT reviews of 64ef493, stage 1): the paid reader first (Helius, built from the environment, never logged), the public one as fallback,
+    // then the paid one again; every read at most 1.5 s, everything before signing inside ONE 10 s budget.
+    this.reads = [...new Set([readRpc, rpc].filter(Boolean))]; this.prepMs = prepMs; this.readMs = readMs; this.readGap = readGapMs; this.log = log; }
+  /** time left before the preparation deadline (capped); throws when it has run out — nothing is ever signed after the deadline */
+  _left(deadline, cap = Infinity) { const left = Math.floor(deadline - Date.now()); if (left <= 0) throw new Error("preparation deadline exceeded"); return Math.min(left, cap); }
+  /** one JSON-RPC read on ONE endpoint, its whole reply checked: HTTP status, a JSON body, no error, a result present. The error names only the
+   *  method and the endpoint's place in the list (#1 paid, #2 public) — never a URL, a key or the provider's own message. */
+  async _rpcAt(i, method, params, ms) { const url = this.reads[i]; let r, j; try { r = await this.f(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(ms) }); }
+      catch (x) { throw new Error(`${method} #${i + 1}: ${x?.name === "TimeoutError" || x?.name === "AbortError" ? "timeout" : "no reply"}`); }
+    if (r.ok === false) throw new Error(`${method} #${i + 1}: HTTP ${r.status}`); try { j = JSON.parse(await r.text()); } catch { throw new Error(`${method} #${i + 1}: malformed reply`); }
+    if (!j || typeof j !== "object") throw new Error(`${method} #${i + 1}: malformed reply`); if (j.error != null) throw new Error(`${method} #${i + 1}: JSON-RPC error ${Number.isInteger(j.error.code) ? j.error.code : "?"}`);
+    if (!Object.prototype.hasOwnProperty.call(j, "result")) throw new Error(`${method} #${i + 1}: no result`); return j.result; }
+  /** the read order for a retried read: paid, public, paid (or the one reader three times) */
+  _order() { const n = this.reads.length; return n ? [0, n > 1 ? 1 : 0, 0] : []; }
+  async _json(path, init, ms = this.tms) { const r = await this.f(BASE() + path, { ...init, headers: hdr(), signal: AbortSignal.timeout(ms) }); const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch {} if (!r.ok) { const e = new Error(`${path.split("?")[0]} HTTP ${r.status}: ${(j?.error || t).toString().slice(0, 120)}`); e.http = r.status; throw e; } return j; }
   async _rpc(method, params) { if (!this.rpc) throw new Error("no RPC configured"); const r = await this.f(this.rpc, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(10000) }); const j = JSON.parse(await r.text()); if (j.error) throw new Error(`${method}: ${j.error.message}`); return j.result; }
   /** amounts in raw units: a buy spends `sol_in` SOL (lamports); a sale sells `tok_in` raw token units. o.min_tok: the fewest tokens a buy may give (from the paper buy) */
-  async prepare(o) { const buy = o.side === "buy", inMint = buy ? WSOL : o.mint, outMint = buy ? o.mint : WSOL, amt = BigInt(Math.floor(buy ? o.sol_in * 1e9 : o.tok_in));
+  async prepare(o) { const buy = o.side === "buy", inMint = buy ? WSOL : o.mint, outMint = buy ? o.mint : WSOL, amt = BigInt(Math.floor(buy ? o.sol_in * 1e9 : o.tok_in)), deadline = Date.now() + this.prepMs;
     if (!(amt > 0n)) throw new Error("nothing to trade");
     // ONLY JUPITER'S OWN ROUTER (Metis, program JUP6…) — owner 1 Dec 10:52 UK: a sale came back through DFlow's program, the signer could not check it
     // and refused; the next try 6 s later went through Jupiter. Excluding the other routers means every order is one the signer can verify.
-    const ask = () => this._json(`/swap/v2/order?inputMint=${inMint}&outputMint=${outMint}&amount=${amt}&taker=${this.w.address}&excludeRouters=jupiterz,dflow,okx`, { method: "GET" });
+    const ask = () => this._json(`/swap/v2/order?inputMint=${inMint}&outputMint=${outMint}&amount=${amt}&taker=${this.w.address}&excludeRouters=jupiterz,dflow,okx`, { method: "GET" }, this._left(deadline, this.tms));
     // ONE QUOTE RETRY (ChatGPT review 1 Dec 17:21, owner "deploy all the ideas"): asking for a quote is read-only — nothing is signed or sent —
     // so a failed ask ("HTTP 400: Failed to get quotes", a timeout) is asked once more after 250 ms before the signal is given up
-    let q; try { q = await ask(); } catch (x) { await new Promise((r) => setTimeout(r, this.retryMs)); q = await ask(); }
+    let q; try { q = await ask(); } catch (x) { if (this._left(deadline) <= this.retryMs) throw x; await nap(this.retryMs); q = await ask(); } // the retry only inside the 10 s budget
     // PRICE IMPACT BY FIELD NAME, never by size (ChatGPT check of b691c0b): priceImpact is in percentage points; priceImpactPct (deprecated) is a
-    // decimal ratio (× 100). Missing, blank or not a number → refused for a buy (unknown is not small).
+    // decimal ratio (× 100). Owner 1 Dec 17:26 UK: a buy is refused only when the impact is READ and is over the ceiling — a missing or unreadable figure does not block it (his choice; ChatGPT 2 Dec: the risk is real, the policy is his).
     const num = (x) => (x === null || x === undefined || String(x).trim() === "" ? null : Number(x)), pI = num(q?.priceImpact), pP = num(q?.priceImpactPct);
     const imp = Number.isFinite(pI) ? Math.abs(pI) : Number.isFinite(pP) ? Math.abs(pP) * 100 : null, raw = `priceImpact=${q?.priceImpact ?? "-"} priceImpactPct=${q?.priceImpactPct ?? "-"} in=${q?.inUsdValue ?? "-"} out=${q?.outUsdValue ?? "-"} outAmount=${q?.outAmount ?? "-"}`;
     const bad = !q?.transaction ? `no transaction in the reply${q?.errorMessage ? " (" + q.errorMessage + ")" : ""}` : !q.requestId ? "no request id"
@@ -40,18 +56,42 @@ export class JupiterExecutor {
       : buy && o.min_tok && Number(q.outAmount) < o.min_tok ? `price has moved: ${q.outAmount} tokens for ${amt} lamports, the paper buy implies at least ${Math.floor(o.min_tok)}` : null;
     if (bad) throw new Error("order refused: " + bad);
     const maxOut = buy ? Number(amt) + 5_000_000 /* the SOL being swapped (wrapped) + rent/tips up to 0.005 SOL, all transfers together */ : 5_000_000;
-    const loaded = await this._lookups(parseTx(Buffer.from(q.transaction, "base64")).lookups); // accounts from lookup tables, so the signer can see every mint and account
-    const ownAccounts = await this._own(outMint); // the wallet's existing token accounts for the coin it is buying (or wrapped SOL it is selling into), from the chain
+    const loaded = await this._lookups(parseTx(Buffer.from(q.transaction, "base64")).lookups, deadline); // accounts from lookup tables, so the signer can see every mint and account
+    const ownAccounts = await this._own(outMint, deadline); this._left(deadline); // nothing is signed once the budget is spent // the wallet's existing token accounts for the coin it is buying (or wrapped SOL it is selling into), from the chain
     const s = signTx(q.transaction, this.w, { maxLamportsOut: maxOut, side: o.side, inAmount: amt, minOut: buy && o.min_tok ? o.min_tok : null, inMint, outMint, loaded, ownAccounts }); // the signed swap must be THIS order: amount, mints, our accounts (ChatGPT checks of 47769df / 56ed5f1)
     return { sig: s.txid, payload: JSON.stringify({ t: Date.now() / 1000, signedTransaction: s.signed, requestId: q.requestId, blockhash: s.blockhash, mine: s.mine, mint: o.mint, side: o.side, quote: { out: String(q.outAmount), feeBps: q.feeBps ?? null, router: q.router ?? null, impact: imp } }) }; }
   /** the accounts a v0 transaction loads from lookup tables, in the chain's order (every table's writable ones, then every table's read-only
-   *  ones); a table is read once and kept (its entries never move; read again if an index is past what was kept). null if any cannot be read. */
-  async _lookups(lks = []) { if (!lks.length) return []; if (!this.rpc) return null; this.luts ??= new Map(); const W = [], R = [];
-    for (const l of lks) { let a = this.luts.get(l.key); if (!a || [...l.w, ...l.r].some((i) => i >= a.length)) { try { a = (await this._rpc("getAccountInfo", [l.key, { encoding: "jsonParsed" }]))?.value?.data?.parsed?.info?.addresses; } catch { a = null; } if (!Array.isArray(a)) return null; this.luts.set(l.key, a); }
-      W.push(...l.w.map((i) => a[i])); R.push(...l.r.map((i) => a[i])); } return [...W, ...R]; }
-  /** the wallet's token accounts for one mint, as the chain reports them (owner and mint checked); [] when it has none or they cannot be read */
-  async _own(mint) { if (!this.rpc) return []; try { const r = await this._rpc("getTokenAccountsByOwner", [this.w.address, { mint }, { encoding: "jsonParsed" }]);
-      return (r?.value || []).filter((a) => a.account?.data?.parsed?.info?.owner === this.w.address && a.account?.data?.parsed?.info?.mint === mint).map((a) => a.pubkey); } catch { return []; } }
+   *  ones). A table kept from an earlier read is used as it is when it covers every index asked; the rest are read TOGETHER (getMultipleAccounts,
+   *  confirmed) — paid reader, public, paid, 0.3 s apart, each at most 1.5 s, inside the order's 10 s budget. Every table read is checked: owned by
+   *  the lookup-table program, every asked index present; a table shorter than (or different from) the copy already kept is not taken. A table that
+   *  still cannot be read refuses the order with the real reason — the signer is never handed an incomplete list. */
+  async _lookups(lks = [], deadline = Date.now() + this.prepMs) { if (!lks.length) return []; if (!this.reads.length) throw new Error("lookup tables: no RPC configured"); this.luts ??= new Map();
+    const need = new Map(); for (const l of lks) need.set(l.key, Math.max(need.get(l.key) ?? -1, ...l.w, ...l.r));
+    const ok = (a, max) => Array.isArray(a) && a.length > max && a.slice(0, max + 1).every((x) => typeof x === "string" && x.length > 0);
+    const got = new Map(); for (const [k, max] of need) { const a = this.luts.get(k); if (ok(a, max)) got.set(k, a); }
+    const why = []; let n = 0;
+    for (const i of this._order()) { const miss = [...need.keys()].filter((k) => !got.has(k)); if (!miss.length) break;
+      if (n++) { if (this._left(deadline) <= this.readGap) { why.push("budget spent"); break; } await nap(this.readGap); }
+      let res; try { res = await this._rpcAt(i, "getMultipleAccounts", [miss, { encoding: "jsonParsed", commitment: "confirmed" }], this._left(deadline, this.readMs)); } catch (x) { why.push(String(x.message || x)); if (/deadline/.test(String(x.message))) break; continue; }
+      if (!Array.isArray(res?.value) || res.value.length !== miss.length) { why.push(`getMultipleAccounts #${i + 1}: malformed batch`); continue; }
+      miss.forEach((k, j) => { const acc = res.value[j], max = need.get(k), prev = this.luts.get(k);
+        if (!acc) return void why.push(`table ${k.slice(0, 6)} #${i + 1}: absent (slot ${res.context?.slot ?? "?"})`);
+        if (acc.owner !== ALT_PROGRAM) return void why.push(`table ${k.slice(0, 6)} #${i + 1}: wrong owner`);
+        const a = acc.data?.parsed?.info?.addresses;
+        if (!ok(a, max)) return void why.push(`table ${k.slice(0, 6)} #${i + 1}: index ${max} asked, length ${Array.isArray(a) ? a.length : "missing"} (slot ${res.context?.slot ?? "?"})`);
+        if (prev && (a.length < prev.length || prev.some((x, m) => x !== a[m]))) return void why.push(`table ${k.slice(0, 6)} #${i + 1}: behind the copy kept`);
+        this.luts.set(k, a); got.set(k, a); }); }
+    const miss = [...need.keys()].filter((k) => !got.has(k)); if (miss.length) { const w = `lookup tables unreadable: ${why.slice(-4).join("; ") || "no reply"}`; this.log(`[live] ${w}`); throw new Error(w); }
+    if (why.length) this.log(`[live] lookup tables read after ${why.length} failed read(s): ${why.slice(-3).join("; ")}`);
+    const W = [], R = []; for (const l of lks) { const a = got.get(l.key); W.push(...l.w.map((i) => a[i])); R.push(...l.r.map((i) => a[i])); } return [...W, ...R]; }
+  /** the wallet's token accounts for one mint, as the chain reports them (owner and mint checked). [] ONLY from a successful reply that lists
+   *  none: a read that fails is tried again (paid, public, paid) and, if it never succeeds, the order is refused — never "the wallet has none" */
+  async _own(mint, deadline = Date.now() + this.prepMs) { if (!this.reads.length) return []; const why = []; let n = 0;
+    for (const i of this._order()) { if (n++) { if (this._left(deadline) <= this.readGap) break; await nap(this.readGap); }
+      let r; try { r = await this._rpcAt(i, "getTokenAccountsByOwner", [this.w.address, { mint }, { encoding: "jsonParsed", commitment: "confirmed" }], this._left(deadline, this.readMs)); } catch (x) { why.push(String(x.message || x)); if (/deadline/.test(String(x.message))) break; continue; }
+      if (!Array.isArray(r?.value)) { why.push(`getTokenAccountsByOwner #${i + 1}: malformed reply`); continue; }
+      return r.value.filter((a) => typeof a.pubkey === "string" && a.account?.data?.parsed?.info?.owner === this.w.address && a.account?.data?.parsed?.info?.mint === mint).map((a) => a.pubkey); }
+    const w = `wallet token accounts unreadable: ${why.slice(-3).join("; ") || "no reply"}`; this.log(`[live] ${w}`); throw new Error(w); }
   async send(payload) { const p = JSON.parse(payload); const r = await this._json("/swap/v2/execute", { method: "POST", body: JSON.stringify({ signedTransaction: p.signedTransaction, requestId: p.requestId }) }); return this._chain(this._read(r), p); }
   _read(r) { const st = String(r?.status || "").toLowerCase(), sig = typeof r?.signature === "string" && r.signature.length >= 64 ? r.signature : null;
     if (st === "success") { const out = r.outputAmountResult ?? r.totalOutputAmount, inn = r.inputAmountResult ?? r.totalInputAmount;

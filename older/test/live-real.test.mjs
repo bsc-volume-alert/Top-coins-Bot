@@ -116,7 +116,7 @@ test("signer: the transaction id is ours only when the wallet signs first; with 
 });
 const RPC = "https://rpc.test/";
 const fakeAll = (w, { exec, chain = {}, order = {} } = {}) => { const j = fakeJup(w, { exec, order }); const calls = j.calls;
-  const f = async (url, init) => { if (url === RPC) { const b = JSON.parse(init.body); calls.push(["rpc:" + b.method]); const r = chain[b.method]; const out = typeof r === "function" ? r(b.params) : r ?? null; return { ok: true, status: 200, text: async () => JSON.stringify({ result: out }) }; } return j.f(url, init); };
+  const f = async (url, init) => { if (url === RPC) { const b = JSON.parse(init.body); calls.push(["rpc:" + b.method]); const r = b.method in chain ? chain[b.method] : b.method === "getTokenAccountsByOwner" ? { value: [] } /* a successful empty reply (2 Dec: a failed read now refuses) */ : undefined; const out = typeof r === "function" ? r(b.params) : r ?? null; return { ok: true, status: 200, text: async () => JSON.stringify({ result: out }) }; } return j.f(url, init); };
   return { f, calls }; };
 const txMeta = (w, { solDelta, tokDelta, fee = 5000, err = null, mint = MINT }) => ({ meta: { err, fee, preBalances: [1e9], postBalances: [1e9 + solDelta * 1e9], preTokenBalances: [{ owner: w.address, mint, uiTokenAmount: { amount: "0" } }], postTokenBalances: [{ owner: w.address, mint, uiTokenAmount: { amount: String(tokDelta) } }] }, transaction: { message: { accountKeys: [{ pubkey: w.address }] } } });
 test("executor: a success is read back from the chain — real tokens, real SOL spent (fees + deposit), real fee; the journal keeps Jupiter's real tx id", async () => {
@@ -181,4 +181,8 @@ test("ChatGPT review 1 Dec: a failed quote is asked once more (read-only) — a 
     const f = async (u, i) => { if (/\/order/.test(u)) { asked++; if (n++ < fails) return new Response(JSON.stringify({ error: "Failed to get quotes" }), { status: 400 }); } if (/execute/.test(u)) execs++; return f0(u, i); };
     const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f, retryMs: 0 }), clock: () => 1.8e9 }); await lc.reconcile();
     const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" }); assert.equal(b.state !== "failed", ok, b.why || ""); assert.equal(asked, asks); assert.ok(execs <= 1); }
+});
+test("2 Dec stage 1: once the 10 s preparation budget is spent nothing is signed or sent (the quote's own retry included)", async () => {
+  const w = loadWallet(wfile()), { f, calls } = fakeAll(w, {}); const lc = new LiveController({ executor: new JupiterExecutor({ wallet: w, fetchImpl: f, rpc: RPC, prepMs: 0, chainWaitMs: 0 }), clock: () => 1.8e9 }); await lc.reconcile();
+  const b = await lc.buy({ mint: MINT, book: "HIT50-NOW", mode: "sleep" }); assert.equal(b.state, "failed"); assert.match(b.why || "", /deadline/); assert.equal(calls.filter(([u]) => /execute/.test(u)).length, 0);
 });

@@ -168,7 +168,7 @@ export async function bootLive({ engine, log = () => {}, env = {}, spec = {}, fe
   if (!spec.rpc) { log("[live] NOT started: no chain reader (spec LIVE.rpc) — a trade is never counted without the chain's receipt"); return null; } // ChatGPT: no fallback to Jupiter's word alone
   try { const { loadWallet } = await import("./signer.mjs"), { JupiterExecutor } = await import("./jupexec.mjs"); const dir = env.LIVE_DIR || "/root/live-wallet";
     const w = loadWallet(dir + "/bot-wallet.json");
-    const L = startLive({ engine, log, dir, rpc: spec.rpc || null, address: w.address, limits: spec.limits || {}, makeExecutor: () => new JupiterExecutor({ wallet: w, rpc: spec.rpc || null, ...(fetchImpl ? { fetchImpl } : {}) }) });
+    const L = startLive({ engine, log, dir, rpc: spec.rpc || null, address: w.address, limits: spec.limits || {}, makeExecutor: () => new JupiterExecutor({ wallet: w, rpc: spec.rpc || null, readRpc: env.RPC_HTTP || null /* the paid reader (Helius) for pre-sign reads; never logged */, log, ...(fetchImpl ? { fetchImpl } : {}) }) });
     // STARTED OR NOT survives a restart (ChatGPT check of 47769df, point 7): GO LIVE / PAPER on the page is kept in the journal; spec.start only
     // when it is set (true = start, false = stop) — left unset, a deploy or restart never changes it
     if (spec.start === true && L.lc.standby) L.start(true); else if (spec.start === false && !L.lc.standby) L.start(false);
