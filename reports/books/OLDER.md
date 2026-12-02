@@ -4154,3 +4154,7 @@ Still TRENCH. WBH CZG867 HIT50-NOW rug guard 04:04:02: −51.6% (paper not close
 
 ### Check 2 Dec 04:33 UK (data 04:27)
 Still TRENCH. KNOB 3wxxvJ NEW-5M (value never read) sold by the rug guard 04:09:03 for 0.1049: +102.9% (after a bigger peak). APPLE 3gFVLU NEW-5M rug guard −61.9% (paper −12%). FART 4ZFayH NEW-5M rug guard 04:24:33 (after snapshot). TRENCH closed: 16, 2 wins, −0.362 SOL. Held at 04:24: R.I.P-Buffett 9dAgTk HIT50-NOW 0.3835 (7.4×, +0.33 SOL unrealised); CZiKhM FAST-3M 0.1867 (3.6×); RIP.BUFFETT ASieCK HIT50-NOW (04:20, 0.0767 = +49%). Live total −0.176 SOL / 259 (open values counted). Wallet 1.2086 SOL at 04:24, 5 token accounts, no mismatch, 0 errors. RSS 842 MB at 250 min. Entries 3943.
+
+### Check 04:45 UK 2 Dec (data 04:37)
+- 64ef493, RSS 947 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 1.1397 SOL + 4 held: 9dAgTk ~0.485 (9.7×), CZiKhM ~0.183 (3.7×), ASieCK ~0.117 (2.3×), 856bcD (no price) → ≈1.98 SOL in all. 263 trades, result −0.1068 (held coins with no price counted as lost).
+- Orders 285–293: 3wxxvJ +110% (0.1049, rug guard after a run); EbvHpa −69%, 4ZFayH −62%, 3gFVLU −60%. TRENCH since 01:30: 15 sales, 2 wins — but the open winners now outweigh the losses. None of the holders has a locked gain (TRENCH: no half at 2×).
