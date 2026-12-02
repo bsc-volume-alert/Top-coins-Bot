@@ -4316,3 +4316,6 @@ Restarted onto 192aa82 at 11:54:59; live ON again 11:55:07 ("wallet journal reco
 - Not bought, paper or live. Probe job e7q1313: launched 00:33 UK on stonkfun / Raydium LaunchLab (not pump.fun), stayed under $16K for ~12 h, graduated to its Raydium pool at 12:42 UK and then ran (1 h +557%; $52–76K at 13:15, but −71% in the last 5 min). The bot measured it 4 times as a new coin at creation (when it was ~$3–13K) and never again: our books that buy a migration (HIT50/HIT100) only watch pump.fun coins moving to their own SOL pool, so a LaunchLab graduation is outside every book.
 - Profile at the probe: 914 holders, top 10 19%, bundlers 22% (310 wallets), bots 47%, phishing 10%, fees 43 SOL, twitter blastielab.
 - Option for the owner: a research paper book on LaunchLab graduations (paper only) to see whether they are worth adding.
+
+### 13:19 UK 2 Dec — owner asked about FcgtWf… = bloodcoin
+- Seen 13:12:08 as a HIT50-NOW signal at $51.0K; HIT screen refused (top 10 holders 44% > 30%, insiders 0% < 2.5%, total fees 3.68 SOL < 5, all-time high $46K never at $100K) → HIT50-ALL research buy only (paper 4046), not live. Paper high 1.03x at 13:15.
