@@ -4080,3 +4080,6 @@ NEW BUYS PAUSED since 23:17:57: "wallet differs from the journal" — a token EP
 
 ### Check 2 Dec 00:07 UK (data 00:03)
 STILL PAUSED since 23:17:57 (wallet differs: EPjFWd… raw 159 not in the journal). No new commit (373acf2, up since 17:27, RSS 915 MB at 395 min). 8 buys refused "new buys paused"; the paper first-buys skipped were BUFFETT 3KoXQ9 HIT50-NOW +2%, Warren CjEebg NEW-5M −7%, BUFFETT CiScK8 HIT50-NOW −18% — nothing lost by pausing. No live orders since id 232. Live total −0.195 SOL / 205. Wallet 1.8373 SOL at 00:02, 1 token account (the dust), no positions. Entries 3874.
+
+### 00:25 UK 2 Dec — deployed 64ef493 (owner "go deploy" 00:13)
+- Running since 00:13:59. Buys resumed 00:14:06 by themselves; USDC dust shown as foreign ("EPjFWd 159"), no mismatch. First buy after: 7QhD3E (HIT50-NOW) 00:18:57, sold 00:19:31 by trail. Wallet 1.7858 SOL at 00:18:59.
