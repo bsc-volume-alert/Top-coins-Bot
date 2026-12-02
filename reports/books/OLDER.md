@@ -4319,3 +4319,6 @@ Restarted onto 192aa82 at 11:54:59; live ON again 11:55:07 ("wallet journal reco
 
 ### 13:19 UK 2 Dec — owner asked about FcgtWf… = bloodcoin
 - Seen 13:12:08 as a HIT50-NOW signal at $51.0K; HIT screen refused (top 10 holders 44% > 30%, insiders 0% < 2.5%, total fees 3.68 SOL < 5, all-time high $46K never at $100K) → HIT50-ALL research buy only (paper 4046), not live. Paper high 1.03x at 13:15.
+
+### Check 2 Dec 13:21 UK (data 13:15)
+Other session pushed b750931 (page: paper wallet first, real-money box below with last 15 real trades); restarted 12:52:12, live ON 12:52:19, not paused, still TRENCH. PJ.2.1 EvnbdZ NEW-5M (12:49:56, before the restart) rug guard 12:51:28: −63.5% (paper −26%). No buys since restart (3 refused "not first buy"). No positions. Live total −1.127 SOL / 319. Wallet 0.9109 SOL at 13:12, 1 token account (dust), no mismatch, 0 errors. RSS 838 MB at 20 min. Entries 4046.
