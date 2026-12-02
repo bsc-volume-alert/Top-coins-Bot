@@ -4332,3 +4332,10 @@ Other session pushed b750931 (page: paper wallet first, real-money box below wit
 
 ### Check 2 Dec 13:53 UK (data 13:52)
 Other session pushed a6cfc59 (wallet balance read straight after every confirmed sale); restarted 13:42:27, live ON 13:42:35, TRENCH. Owner hand sales in profit: bloodcoin FcgtWf HIT100-NOW +34.7% (+0.018); GROKIA 4VEDAJ HIT50-NOW +82.8% (+0.043). Rug guard: ASPEN B2kT96 NEW-5M −45.3% (paper −6%); KVT GPNscy NEW-5M −58.5% (paper −24%). BwgcBr FAST-3M bought 13:50:44 (after snapshot). Live total −1.120 SOL / 327. Wallet 0.9172 SOL at 13:46, 1 token account, no mismatch, 0 errors. RSS 1225 MB at 5 min (higher than usual right after a start). Entries 4060.
+
+### 14:05 UK 2 Dec — BOTS STUDY (owner asked 13:54: how trading bots affect every book; nothing changed)
+Data: entries.json at 13:52 — 3,236 filled paper buys 26 Nov 05:53 → 2 Dec 13:43 UTC carrying GMGN's bots % at the buy (gate.bot), plus 149 of 156 real trades matched to their paper buy. Wallet-row result (ret.wallet) only where the book has a wallet row; peak = e.max.
+- ALL BOOKS by bots %: 0–20% n544 wallet −26.2%, ≥2× 29%, lost ≥50% 31% · 20–35% n238 −26.0%, 22%, 20% · 35–50% n844 −21.8%, 24%, 23% · 50–65% n1122 −12.1%, 26%, 14% · 65–100% n488 −11.2%, 27%, 14%. More bots did NOT mean worse; most coins carry 35–65% bots.
+- REAL MONEY by bots %: 0–20% n17 −0.084 SOL (avg −9.6%) · 20–35% n6 −0.074 (−23.1%) · 35–50% n55 −0.656 (−22.4%, 13 lost ≥50%) · 50–65% n52 −0.118 (−4.2%, 16 wins) · 65–100% n19 −0.121 (−12.4%). The 35–50% band carries most of the real loss.
+- Where bots DO line up with rugs (small samples): FAST-3M 65%+ n8 all lost ≥50% (avg −57%); FAST-5M 65%+ n8 all lost ≥50% (−56%); HIT100-5M 65%+ n10 avg −98% (all rugged). HIT50-NOW: best at 0–20% (39% reach 2×, −8.2%) and 65%+ (−5.1%); worst 20–35% (n14, −31%). NEW books: 50%+ bots better than 35–50% (NEW-5M −11.4% vs −20.3%; NEW-10M −10.9% vs −25.2%; NEW-20M 65%+ +13.2%).
+- Caveat: GMGN's own label, read once at the buy; association, not cause; low-bot bands are mostly older-coin books (HIT/VOL/RUG).
