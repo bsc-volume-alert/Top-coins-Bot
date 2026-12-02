@@ -4815,3 +4815,7 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
   - PUMP (NEW-15M, a different coin): −18%.
 - HIT50-NOW screen refused LEADER, Pumpers and ICON (top 10 under 14%) and BUFFETT (3,160 sells). Still no HIT50-NOW wallet buy since 19:24.
 - 0 refused to sign; 0 lookup diagnostics.
+
+### Check 21:54 UK 2 Dec (data 21:45, state 21:44:03) — new since the PUMP entry
+- 58bc3da, SLEEP, live on, not paused, no mismatch, rss 1,039 MB at 140 min. Wallet 0.1642 SOL at 21:43:59 (UNDER 0.5). Live total −1.873 SOL (490 trades).
+- Held: GIGAPILL GN7uAL NEW-5M bought 21:43:09, no price yet at the snapshot.
