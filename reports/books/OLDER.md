@@ -4606,3 +4606,21 @@ My view: the statistics support all of it. There is no rule with a positive reco
     - TOY: −31%.
     - Gemini: +6%.
 - Buy quote failures lost: 13 (GROKAMI 18:15). 0 refused to sign, 0 lookup diagnostics.
+
+## NEW-5M vs HIT50-NOW by mode — 2 Dec 19:20 UK (owner 19:09–19:13), real wallet, data 19:05
+- **Criteria, from the code:**
+  - **HIT50-NOW:** a pump.fun coin whose migration the bot watched, crossing $50K fresh within 8 h of the migration. Bought at the cross if GMGN's reading arrives in time with sells in the last hour under 2,500 AND top 10 from 14% to under 35%. Same screen in every mode. Bundlers, snipers, insiders, holders and fees are recorded but NOT used.
+  - **NEW-5M:** at 5 minutes old, with market cap of $10K or more, holders 100 or more, volume $30K or more, fees 2 SOL or more, and top 10 between 16% and 30%.
+- **Rule sales by mode at the buy:**
+
+  | Book | SLEEP | TRENCH | SURF |
+  |---|---|---|---|
+  | NEW-5M | 52 coins, −0.223 (−8%) | 30 coins, **−0.738** (−48%) | 2 coins, −0.078 |
+  | HIT50-NOW | 37 coins, **+0.010** (+1%) | 12 coins, −0.266 (−43%) | 3 coins, −0.122 (−79%: Freddie, BFT's Legacy) |
+
+- **Hand sales:** NEW-5M 19 coins, −0.039. HIT50 21 coins, +0.040 (TRENCH hand sales +0.048).
+- **NEW-5M losses:**
+  - 26 coins never rose more than 5% above the buy (−0.56); 22 peaked at 1.05–1.3× (−0.45). Rule-sold coins that never rose lost a median −42%. These were TRENCH sales with the old stop and rug guard.
+  - Bought at $15–20K: 27 coins, −0.55, 4% won. Under $15K: −9%. $20–30K: −15%.
+  - Winners and losers have the same medians on every reading (top 10 0.226 v 0.226, bundlers 0.39 v 0.41, holders 225 v 234, fees 7.4 v 7.1).
+- **In SLEEP, live tracks paper:** median gap NEW-5M −2.5 points, HIT50 −1.8.
