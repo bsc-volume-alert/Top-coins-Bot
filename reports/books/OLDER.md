@@ -4214,3 +4214,7 @@ Still TRENCH. 2027 J49Qhs HIT50-NOW rug guard −60.6% (3 min; paper −24%). TR
 
 ### Check 2 Dec 08:24 UK (data 08:20)
 Still TRENCH, quiet: no live orders since 07:51. Held: CZiKhM FAST-3M 0.1362 (2.6×, since 02:59); Kibo 5YHq9q FARM-21K (07:44, no value read for 35 min). BILL NqivfD (live buy failed 07:13, no quotes) reached $104K. Live total −0.887 SOL / 285. Wallet 1.0136 SOL at 08:18, 3 token accounts, no mismatch, 0 errors. RSS 974 MB at 485 min. Entries 3996.
+
+### Check 08:28 UK 2 Dec (data 08:20)
+- 64ef493, RSS 974 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 1.0136 SOL + 2 held (CZiKhM, 5YHq9q no price) ≈1.20 SOL. 285 trades, result −0.8868.
+- Order 316: J49Qhs −61% (rug guard). CZiKhM's value has read exactly 0.136187 since 07:19 — its price is probably not updating (no fresh quote), so its 2.7× is not current.
