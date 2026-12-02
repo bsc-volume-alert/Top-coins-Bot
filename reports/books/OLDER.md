@@ -4342,3 +4342,6 @@ Data: entries.json at 13:52 — 3,236 filled paper buys 26 Nov 05:53 → 2 Dec 1
 
 ### 14:08 UK 2 Dec — deployed 552c9e5: modes changed (owner 14:01 / go 14:03)
 - SLEEP: half at 2x + 20% trail (unchanged). SURF: half at 2x + 60% trail (was 50%). TRENCH: NOTHING automatic on the wallet row (paper and live) — no rug guard, no stop, no half, no target sale, FARM-21K safety stop included; only his hand sales and the 24-hour limit. Bot still buys the TRENCH books. Basis: rug guard on real money 20 sales −0.403 SOL; it did not save 9dAgTk (9.7x) or ASieCK (2.3x) — drained pools. Risk told: in TRENCH an unwatched coin has no exit — switch to SLEEP when away.
+
+### Check 2 Dec 14:11 UK (data 14:02, state 13:57)
+Other session pushed 552c9e5 at 14:08 (owner 14:01): SURF trails 60% (half at 2× kept); TRENCH SELLS NOTHING AUTOMATICALLY — no rug guard, no stop, no half, no target, FARM safety stop removed; SLEEP unchanged. Not running at 13:57 (still a6cfc59). Trades since 13:39: BwgcBr FAST-3M YOU −8% (2 min); EPEP 5brMMZ HIT50-NOW rug guard −73.4% (3.5 min; paper −11%); SIE FiZoAr HIT50-NOW YOU +6.8% (paper +3%). After the snapshot: J5WZ83 NEW-5M bought 14:00:51, Bp2yV1 HIT50-NOW bought 14:02:17. Live total −1.159 SOL / 333. Wallet 0.8788 SOL at 13:57, 1 token account, no mismatch, 0 errors. RSS 1283 MB at 15 min (up from 1225 at 5 min). Entries 4063.
