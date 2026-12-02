@@ -4550,3 +4550,9 @@ Data: older-data published 18:15 UK. status.live.trades: 199 coins with real mon
 - Not wallet buys (first buy earlier): GROKAMI NEW-5M/10M/15M, 2027 NEW-10M.
 - Research only: DOGULA (top 10 11.6%), GROKAMI 18:25 (2,703 sells).
 - 0 refused to sign; 0 lookup diagnostics; no log errors.
+
+### Check 18:47 UK 2 Dec (data 18:47, state 18:45:47) — new since the last entry
+- d93c947 running since 18:10:31; mode SURF since 18:22:30; live on, not paused, no mismatch, 0 errors; rss 1,045 MB at 35 min (fine).
+- **WALLET 0.4710 SOL at 18:45:01 — UNDER 0.5.** Live total −1.514 SOL (422 trades).
+- Owner's hand sales 18:40–18:41: 2027 E34jN7 HIT50-NOW −22%; GROKAMI 9myCGH BACK100 −8.1%.
+- Held: MUSKDI 7FTXti HIT50-NOW (bought 18:43:57, value 0.0528 ≈ +2%); Anything G7XKxz NEW-5M (bought 18:45:00, no price yet).
