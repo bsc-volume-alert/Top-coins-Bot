@@ -4624,3 +4624,10 @@ My view: the statistics support all of it. There is no rule with a positive reco
   - Bought at $15–20K: 27 coins, −0.55, 4% won. Under $15K: −9%. $20–30K: −15%.
   - Winners and losers have the same medians on every reading (top 10 0.226 v 0.226, bundlers 0.39 v 0.41, holders 225 v 234, fees 7.4 v 7.1).
 - **In SLEEP, live tracks paper:** median gap NEW-5M −2.5 points, HIT50 −1.8.
+
+### Check 19:22 UK 2 Dec (data 19:17, state 19:15:45) — new since 19:05
+- d93c947, SURF, live on, not paused, no mismatch, 0 errors, rss 854 MB at 65 min.
+- **WALLET 0.3374 SOL at 19:15:09 — UNDER 0.5** (+ Twin held ≈0.075). Live total −1.625 SOL (439 trades).
+- THREE RUGS in 9 min, sold by the 60% trail at −95–97%: casino AHGVyg NEW-5M (18:57:45→18:58:19, 34 s), Freddie c3SxrV HIT50-NOW (19:03:37→19:04:56), BFT's Legacy 9vRgb7 HIT50-NOW (19:03:35→19:06:50). ≈ −0.143 SOL.
+- Owner's hand sales: TOY 51ornw NEW-5M −30.9%; Gemini 3UqJMS HIT50-NOW +6%.
+- Held: Twin B4SgZ7 HIT50-NOW (bought 19:15:08), +45% at the snapshot.
