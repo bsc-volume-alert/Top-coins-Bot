@@ -4798,3 +4798,8 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
   - LEAN: held, −4% (bought 21:10).
 - The bundlers band refused HIT50-NOW on SNOWFALL (69.3%) and Forge (43.5%). GTA6 Coin and fomo were refused for sells; MrBeast for top 10 42.6%. Still no HIT50-NOW wallet buy since 19:24.
 - 0 refused to sign; 0 lookup diagnostics.
+
+### Check 21:38 UK 2 Dec (data 21:35, state 21:34:02) — new since the LEAN entry
+- 58bc3da, SLEEP, live on, not paused, no mismatch, rss 871 MB at 130 min. Errors 1: Wpump's first sale (21:27:01) failed on chain "6001 Slippage tolerance exceeded"; retried 6 s later and confirmed — no tokens left behind.
+- Wallet 0.2249 SOL at 21:33:59 (still UNDER 0.5), nothing held. Live total −1.813 SOL (487 trades) — +0.06 since 21:15.
+- LEAN LEANkA NEW-5M closed +75.1% (half by rule 21:12:56 + rest by trail 21:17:57); wINU 9Ph7ub NEW-5M −11.5%; Wpump 76BayN NEW-5M +34.9%; PUMP 8JJiRt NEW-10M +16.9% — all by the SLEEP trail.
