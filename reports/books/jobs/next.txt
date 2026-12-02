@@ -1,1 +1,1 @@
-ely1533 elys_probe.mjs DB 50000 0xda..c435
+elt1534 elys_tx.mjs DB 0xdabf8c4fc070124e5694a94b41cac85831c1c435 70000
