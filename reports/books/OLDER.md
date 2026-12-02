@@ -4116,3 +4116,6 @@ Still TRENCH (since 01:21:42). PQB HpRQLN NEW-5M bought 01:50:06, rug guard 01:5
 
 ### Check 2 Dec 02:20 UK (data 02:15)
 Still TRENCH. Three more rug-guard sales: PQB 4DRZLW NEW-5M −61.6% (paper −19%); BUFFETTPAD 6AvxCB NEW-5M −27.7% (paper −20%); SANTA 8BBVWB NEW-5M held 39 min with no value read, sold 02:10:53 for 0.0057 = −89%. TRENCH since 01:21: 8 buys, 8 losses, −0.236 SOL. Two buys failed (Jupiter no quotes): HIPE 5pSJVa (paper −25%), PWC42 FWbLDt (paper +24%). No positions. Live total −0.492 SOL / 239. Wallet 1.5403 SOL at 02:12, 1 token account (dust), no mismatch, 0 errors. RSS 944 MB at 120 min. Entries 3908.
+
+### Check 2 Dec 02:37 UK (data 02:35)
+Still TRENCH. No sales since 02:10. Held: CYBERCAB 94mqkn NEW-10M bought 02:31:54 (0.0535 incl. fees; paper −19% already; no value read). Live total −0.545 SOL / 240 (counts CYBERCAB as spent). Wallet 1.4867 SOL at 02:34, 2 token accounts, no mismatch, 0 errors. RSS 944 MB at 140 min. Research: BUFFETT DsrReq HIT50-ALL −97%. Entries 3913.
