@@ -4113,3 +4113,6 @@ Still TRENCH (since 01:21:42). PQB HpRQLN NEW-5M bought 01:50:06, rug guard 01:5
 - 64ef493 since 00:13, RSS 943 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 1.4973 SOL + 2 held (8BBVWB, 6AvxCB; no price yet). Result −0.5345 over 237 trades (≈ −0.43 with the two held at cost). Wallet fell 1.7760 → 1.4973 since 00:54.
 - Orders 256–266: five TRENCH rug-guard sales, every one a big loss: D1FkzW 0.0254 (−49%), GjnoQp 0.0194 (−61%), 54JFD3 0.0237 (−53%), HpRQLN 0.0156 (−69%), 4DRZLW 0.0198 (−60%). The rug guard triggers at 0.6× (−40%) but the real sales land 9–29 points lower — these coins fall too fast for the guard. 5pSJVa buy lost ("Failed to get quotes").
 - Running counts: price-impact refusals 3; buy quote failures lost 5; sale quote failures 2; on-chain slippage failures 2.
+
+### Check 2 Dec 02:20 UK (data 02:15)
+Still TRENCH. Three more rug-guard sales: PQB 4DRZLW NEW-5M −61.6% (paper −19%); BUFFETTPAD 6AvxCB NEW-5M −27.7% (paper −20%); SANTA 8BBVWB NEW-5M held 39 min with no value read, sold 02:10:53 for 0.0057 = −89%. TRENCH since 01:21: 8 buys, 8 losses, −0.236 SOL. Two buys failed (Jupiter no quotes): HIPE 5pSJVa (paper −25%), PWC42 FWbLDt (paper +24%). No positions. Live total −0.492 SOL / 239. Wallet 1.5403 SOL at 02:12, 1 token account (dust), no mismatch, 0 errors. RSS 944 MB at 120 min. Entries 3908.
