@@ -4242,3 +4242,6 @@ Point for the other session: FARM-21K buy-stop sells for ~0 — either the token
 - 64ef493, RSS 946 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 0.9605 SOL, nothing held. 291 trades, result −1.0761.
 - Orders 318–323: 5YHq9q (FARM-21K, 09:19), GRo4fa (bought 09:24:31, sold 09:25:15) and bzAgYe (bought 09:40:00, sold 09:40:34) all sold for ~0 SOL (−100%: each 0.05 lost; the "sale" only paid the fee). CZiKhM sold 09:19:25 for 0.0514 (≈ break-even; it had been frozen at 2.7×). No new refusals to sign.
 - TRENCH since 01:30: 30 sales, 4 wins; wallet 1.776 (00:54) → 0.960 now.
+
+### Check 2 Dec 10:16 UK (data 10:11)
+Still TRENCH. ANOTHER FARM-21K live buy: Kibo CHTRyf bought 10:00:51 (0.0530 incl. fees), held at 10:09 with no value read — the last three FARM-21K buys were sold by buy-stop for 0 SOL. No other live orders. Live total −1.129 SOL / 292 (CHTRyf counted as spent). Wallet 0.9074 SOL at 10:08, 2 token accounts, no mismatch, 0 errors. RSS 946 MB at 595 min. Entries 4006.
