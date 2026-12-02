@@ -4119,3 +4119,7 @@ Still TRENCH. Three more rug-guard sales: PQB 4DRZLW NEW-5M −61.6% (paper −1
 
 ### Check 2 Dec 02:37 UK (data 02:35)
 Still TRENCH. No sales since 02:10. Held: CYBERCAB 94mqkn NEW-10M bought 02:31:54 (0.0535 incl. fees; paper −19% already; no value read). Live total −0.545 SOL / 240 (counts CYBERCAB as spent). Wallet 1.4867 SOL at 02:34, 2 token accounts, no mismatch, 0 errors. RSS 944 MB at 140 min. Research: BUFFETT DsrReq HIT50-ALL −97%. Entries 3913.
+
+### Check 02:39 UK 2 Dec (data 02:35)
+- 64ef493, RSS 944 MB, mode TRENCH. LIVE on, not paused, no mismatch. Wallet 1.4867 SOL + 1 held (94mqkn). 240 trades, result −0.5451.
+- Orders 267–270: 8BBVWB sold 0.0057 (−89%, rug guard far too late); 6AvxCB −25%; FWbLDt buy lost (no quote). TRENCH since 01:30: 7 sales, all losses, −25% to −89%. Running counts: buy quote failures lost 6.
