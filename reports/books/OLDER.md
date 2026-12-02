@@ -4716,3 +4716,8 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
   4. A-TEST (snipers) is no better than HIT50-NOW.
   5. The bundlers 10–30% band is the best HIT50 test in this window (+1.1%, 0 dead), but its last 24 h are −3.2%. It is break-even, not a profit.
   6. Every test was worse in the last 24 h than the 24 h before.
+
+### Check 19:39 UK 2 Dec (data 19:33, state 19:29:02) — new since 19:22
+- NEW DEPLOY 58bc3da (HIT50-NOW screen now also needs bundlers 10% to under 30%, every mode; owner 19:21) running since 19:23:49. Mode SLEEP since 19:23:57. Live on, not paused, no mismatch, 0 errors, rss 708 MB at 5 min.
+- **WALLET 0.3315 SOL at 19:27:57 — UNDER 0.5**, nothing held. Live total −1.706 SOL (446 trades).
+- Stacy J2v8rF NEW-5M −63.6% (trail, 19:18→19:22); Twin B4SgZ7 HIT50-NOW +13.8% (trail at 19:24 — it was +45% at 19:17); FAIL 92w19g HIT50-NOW −21.3% (owner's hand); ECHO 5D3Vz1 NEW-5M −40.4% (SLEEP 20% trail, 22 s after buy).
