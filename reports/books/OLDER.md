@@ -4497,3 +4497,35 @@ Data: older-data published 18:15 UK. status.live.trades: 199 coins with real mon
   3. Hand selling is the only positive part of the record, but quick hand sales (median hold 3.6 minutes) cut BUFFETT and Pear short.
   4. SURF's 60% trail is the worst automatic rule on this set, about 2.4 SOL worse than SLEEP.
   5. NEW-5M at low market caps is the biggest losing book.
+
+## RUG / COIN-TYPE STUDY — 2 Dec 18:45 UK (owner 18:25: "find any strategy where a particular type of coin is rugging more than another… bundling, top 10… coins hitting 20K in the first 10 minutes")
+- **Data:** every paper buy in entries.json, 26 Nov 12:36 UK to 2 Dec 18:15 UK, first buy per coin only: 850 new coins and 733 graduated/HIT coins.
+- **Outcomes:**
+  - The SLEEP rule (h20), adjusted −2.2 points to match real fills.
+  - Rug = never reached 1.5× AND fell 50% below the buy.
+  - Every result is split into halves at 29 Nov 07:36 UK.
+- **Rugs cannot be told apart at the buy with the data we record.** About 50% of all buys rug.
+  - New coins: the rug rate is 44–65% in every fifth of every measure tested (top 10, bundlers, insiders, snipers, fees, holders, phishing, bots, fresh wallets, sells, liquidity, volume, buys, traders, net buyers, organic, Twitter, buy/sell ratio).
+  - HIT coins: 40–66%.
+  - The measures separate how badly the losers lose, not whether a coin rugs.
+- **New coins (850, SLEEP −8.6%): no measure gives a bucket that is positive in both halves.**
+  - Every first-half positive (low top 10, low bundlers, many traders, many buys) turned negative in the second half.
+  - The owner's 20K idea: NEW-5M at $20K or more, 199 coins, −5%, rug 47%, 33% reached 2×. Under $20K: 367 coins, −10%, rug 60%, 22% reached 2×. Better, still negative. (Second half −9%.)
+  - NEW-10M is worse at $20K or more: 50 coins, −11%, rug 68%.
+- **HIT / graduated (733, SLEEP −17%): consistent in both halves.**
+  - Bad:
+    - top 10 under 10% or over 39%: −32% / −28%.
+    - bundlers under 2.5%: −36%.
+    - fresh wallets under 1.3%: −31%.
+    - bot share under 18%: −27 to −31%.
+    - sells over 2,400: −41%.
+    - holders over 1,900: −42%.
+    - no Twitter: −39%.
+  - Middle bands are close to −5%.
+  - Current HIT screen (sells under 2,500, top 10 14–35%): 292 coins, −5%, rug 47%.
+  - Screen plus sells of 700 or more: 149 coins, −2% (halves −2/−2), rug 44%. t30 −1%.
+  - Screen plus sells of 700 or more plus fresh of 1.3% or more: 128 coins, −1% (halves +0/−1), t30 +1%. Break-even, not a profit.
+- **Conclusion:**
+  - The best entry filters raise the HIT book from −17% to about break-even. Nothing tested is clearly profitable at real costs.
+  - New-coin books have no working filter in the recorded data. $20K or more halves NEW-5M's loss but does not remove it.
+  - Profit on these coins has come only from exits on the few runners, mostly the owner's hand sales, not from avoiding rugs at the buy.
