@@ -4414,3 +4414,8 @@ bdf8a48 (started 14:36:43). MODE TRENCH again since 15:03:56 — under bdf8a48 T
 ### Check 16:57 UK 2 Dec (data 16:50)
 - bdf8a48, RSS 1,039 MB, mode SURF. LIVE on, not paused, no mismatch. Wallet 0.6716 SOL + 1 held (ishoespeed: half sold at 2× for 0.0539; the other half still held). 387 trades, result −1.3658.
 - Orders 412–425: hand sales BUFFETT +40% (0.0719), GRASS +2%, SPD-01 −5%, 6hTLdz −9%, CMfGCU −41%; Buffet −55% (SURF 60% trail, 35 s). Missed: Theo (no quote), Buffett (on-chain "Slippage tolerance exceeded" — 30% cap). 0 refusals, 0 lookup diagnostics. Running counts: buy quote failures lost 11; on-chain slippage failures 3.
+
+### Check 17:09 UK 2 Dec (data 17:01, state 16:56:54) — new since 16:57
+- SURF, live on, not paused, no mismatch, 0 errors, rss 1,056 MB at 140 min. Wallet 0.7808 SOL at 16:54:56, nothing held. Live total −1.257 SOL (388 trades) — best since the morning.
+- ishoespeed BvDo9v NEW-5M: owner sold the second half by hand 16:50:00 for 0.1092 SOL; with the rule's half (0.0539) the trade is +216.6% on 0.0515 in.
+- No live buys since 16:40.
