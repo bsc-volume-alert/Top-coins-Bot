@@ -5484,3 +5484,9 @@ Card readings: QCOIN NEW-10M $42K, 584 holders, top 10 24%, bundlers 36% (50% at
 - Data still from 19ebf2c (ab8e369 and 2fc7ab1 pushed after this data). CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.7157 SOL at 18:05:04, nothing held. Since CONFIRM start −0.319 SOL (32 trades).
 - Owner sold the two rugged holds by hand 18:04–18:05: qDog FZvZFE 0.0068 (−86%), qSHIT 3ik5nS 0.0063 (−87%).
 - 6 expired (cards 104–109): SQL B2hcnp BACK100 → 20 min 1.39×; SHOEBILL DqaaZp NEW-5M → 5 min 1.58×, 20 min 0.52×; PQC 4ZKxbt FAST-5M $95K → 0.96×; PQC 9bYoKo NEW-5M → 0.27×; QTC FxdLEa NEW-10M → 0.40×; PQCM EeGX1a → low 0.19×. None over 2×. PQM FukgFw HIT100-NOW $100.1K pending.
+
+### Check 18:30 UK (3 Dec)
+- Data 18:29. Commit 2fc7ab1 (40% trail back + 2X-BUYBACK) since 18:20:36. Memory 1,076 MB. Wallet 0.598 SOL; since CONFIRM start −0.386 SOL.
+- Owner trades: PQM (HIT100-NOW card 18:04 $100K) bought 18:07 — −0.051; PQM again −0.015; qSHIT −0.045 and qDog −0.045 sold by hand. Held: PQS NEW-5M (18:25) 0.99× with the 40% trail.
+- SQL (B2hcnp, owner asked): YES picked up — HIT100-NOW card 16:35 $101K (high 2.74×), NEW-5M-EASY 16:41 $53K (high 1.65×), BACK100 17:33 $114K (high 1.76×) — all expired; HIT50-ALL paper 4.33× peak.
+- tg_errors 5 before restart.
