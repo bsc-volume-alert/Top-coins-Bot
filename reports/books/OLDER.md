@@ -4999,3 +4999,23 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - 7da7de3, CONFIRM, live on, not paused, no mismatch, 0 errors, rss 859 MB. Wallet 0.0982 SOL at 01:59:18, nothing held, still no CONFIRM buy. Live total −1.939 SOL.
 - AXIS NEW-5M $36.1K expired → 5 min 1.79×, high 2.28×, 20 min 0.95×. BUFFVAULT HIT50-NOW $52.1K expired → 20 min 1.32×. **hCAT NEW-10M $11.1K SKIPPED (108 s) → 5 min 3.10×, 20 min 10.25×, high 12.3× — the big missed runner.** XBT NEW-5M $13.4K expired → 5 min 0.45×, low 0.23×. CI NEW-5M $12.1K expired → 5 min 1.69×, high 1.96×.
 - Tally (12 decided): skips 5 — 4 lower at 5 min, 1 (hCAT) 10× at 20 min; expired 7 — 3 fell hard, 4 went up at 5 min (weenie 1.90×, AXIS 1.79×, CI 1.69×, BUFFVAULT 1.22×).
+
+### Check 3 Dec 02:28 UK (data 02:19:23)
+- 7da7de3. Memory 979 MB. Mode CONFIRM. No CONFIRM buy.
+- **The owner has answered no card since 01:52; all expired.**
+  - CI: −65%.
+  - GROKLET: −69%.
+  - moss: −83%.
+  - SENTRY: +93% at 02:14 (its own second signal was pending at 02:17).
+  - AGI: −84%, pending.
+- **Totals:**
+
+  | Answer | Cards | 20 min later | High | Rugs |
+  |---|---|---|---|---|
+  | Skipped | 5 | +141% (hCAT's 20-minute figure now counted) | 3.39× | 3 |
+  | No answer | 10 | −17% | 1.93× | 4 |
+
+- **COMEBACK's first paper buys:**
+  - PUMP 02:10 at $37.9K: −15%.
+  - GROKLET 02:15 at $35.1K: −20%.
+- **Wallet 0.0982 SOL** (one buy possible). Result −1.939. No trades. 0 refused to sign.
