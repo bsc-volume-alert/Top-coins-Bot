@@ -5056,3 +5056,11 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 ### Check 04:10 UK 3 Dec (data 04:04) — owner away
 - 7da7de3, CONFIRM, not paused, no mismatch, 0 errors, no restart. Wallet 0.0982 SOL, nothing held, no live order. Live total −1.939 SOL.
 - Cards 23–29 all expired (7): at 5 min 2 up (PQC NEW-5M 1.80×, S3ND 1.63×), 5 down (Heretic 0.13×, PAYROLL 0.05×, VAULT 0.55×, PQI 0.63×, KAZUNON 0.96×). PQC NEW-5M $23.8K → 20 min 3.04×, high 4.86× (over 2×). Card 30 PQC NEW-20M $35.1K pending.
+
+### Check 04:36 UK (3 Dec)
+- Data 04:35 (fresh). Commit 7da7de3 since 01:09:09. Memory 1,033 MB. Mode CONFIRM.
+- CONFIRM cards since 03:54 (all expired, no answer): PQI NEW-10M $15K (20 min 0.37×, rug); PQC NEW-20M $35K (20 min 5.65×, high 5.4×); PQC BACK100 $100K (20 min 2.49×); PoWH NEW-5M $20K (high 1.37×, low 0.13× — rug); card 33 FAST-3M $322K, no ticker (mint 52a6B3…pump), high 3.68× in first minute.
+- Summary: no answer 28 cards, 20-min avg +2.5%, 13 rugs, avg high 2.05×. Skipped 5, 20-min 1.41×, 3 rugs. Nothing bought.
+- price errors 0; tg_errors 1 (first one seen).
+- COMEBACK paper: PUMP −15%, GROKLET −20%, STONKCAT −25%, SENTRY −17% (peak 2.26×), new Leash 04:03 $17K −20%. 5 buys, all lose at 20 min.
+- Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades since 03:54. Result −1.939 SOL. No "refused to sign".
