@@ -5581,3 +5581,8 @@ Live screen alone: 427 → 50 coins −2.9%, 1 dead; unseen → 65 coins +6.4%, 
 - SCAT 6zQswe NEW-5M card 120 $16.7K: BUY after 93 s, bought 19:07:12, sold by the 40% trail 19:08:21 (0.0315, −37%); BUY-BACK 19:09:37 sold by trail 19:10:24 (0.0298, −40%). Card: high 1.85×, low 0.24×.
 - MI Bnwx9G NEW-5M-EASY card 121 $18.6K: BUY after 97 s, bought 19:14:11, owner sold 19:16:49 (0.0385, −23%).
 - IGNORE H4FyR4 NEW-5M expired → 5 min 0.41×.
+
+### Check 19:33 UK (3 Dec)
+- Data 19:32. Commit 0252c81 (70% trail) since 19:13. Memory 903 MB. Wallet 0.671 SOL; since CONFIRM start −0.364 SOL.
+- FIRST 2X-BUYBACK card: PQS 19:00 at $127K (2× its 18:39 sale price) — expired unanswered; high 1.09×, 0.50× at 20 min (a buy would have lost).
+- Owner trades: PQS closed +0.089 SOL; SCAT NEW-5M bought 19:07 (high 1.85×, then rugged to 0.17×) −0.040; MI EASY bought 19:14 −0.013. Nothing held. Cards pending: Hedge NEW-5M, QUANT EASY.
