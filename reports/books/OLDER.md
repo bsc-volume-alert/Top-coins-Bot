@@ -5621,3 +5621,10 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 
 ### 21:15 UK — owner: "any conclusion on new books for the 50K coins?"
 - Answer: no new live book. Only add-on that held on unseen coins: insiders ≥1% + ≥60 s + fees <3 → 30 unseen coins +3.1% h20, 1 dead, 0 runners ≥5× (≈ break-even after costs). HIT50-ALL full −15.6% despite 13 coins at 10×. Of 302 $100K runners in 12 h, 159 were already $100K at 5 min. Offer stands: INSIDER1 paper view only, review at 150 buys.
+
+### 21:18 UK check (valid11, commit 5f3ce4a since 21:01:23, CONFIRM mode)
+- FORTNITE EvgydL: hand sale 100% at 21:02:45 (order 616) returned only 0.0116 SOL, but the page showed its value as 0.0696 at 20:59. Either the price fell ~83% in 3 min or the shown value was wrong — needs checking against the sale tx 2BRkcW….
+- New buy: BHtb53 (FAST-3M, card 136, mc $150K) BUY pressed after 47 s, 0.05 SOL, 70% trail. Value 0.0358 at 21:16 (−30%).
+- 2FA Hqvn71 still held: 0.0716 (+39%), down from 0.0754.
+- Cards 133–135 (BTC, bunker, ITT): 2 expired, 1 skipped.
+- Prices fresh (price_ok_t 21:16:35). Result since CONFIRM start −0.409 SOL over 54 trades (was −0.331/52). Wallet 0.519 SOL (21:15).
