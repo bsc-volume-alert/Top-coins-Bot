@@ -5638,3 +5638,10 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 
 ### 21:51 UK 3 Dec — server silent
 - older-data: no publish since 20:59 UK (52 min). Elysium job elh032107 (queued 21:07) unanswered. Restart nudge 55d4941 pushed 21:28 — still nothing at 21:51. Droplet likely hung/unreachable (cause unknown: possibly memory with the job + bot). Owner asked whether the page loads / to power-cycle in DigitalOcean.
+
+### 21:55 UK check — server is NOT silent (correction to the 21:51 entry)
+- origin/older-data (github.com/bsc-volume-alert/Top-coins-Bot) was published at 21:17:37, 21:37:35 and 21:47:44 UK (latest commit 1189d04d, log up to 21:43:03). The bot restarted at 21:27:32 on 55d4941 and is running: CONFIRM mode, not paused, no wallet mismatch, prices fresh (21:42:47). There is no need to power-cycle. If the 21:51 check read an old remote or clone, re-fetch: GitHub says the repo moved to …/top-coins-bot.
+- 2FA Hqvn71 (card 126): the 70% trail sold it at 21:33:53 (order 619) for 0.0580 SOL from 0.0515 cost (+12.5%). Nothing is held now.
+- Card 139 OP_CAT expired; it went to 0.16× (low 0.09×). Card 140 2F1D (NEW-5M-EASY, $14K) was pending.
+- Result −0.439 SOL / 56 trades; wallet 0.5965 SOL (21:41).
+- Elysium job elh032107: not checked here.
