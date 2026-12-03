@@ -5097,3 +5097,19 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - tg_errors still 1, price errors 0.
 - COMEBACK paper: no new buys (still 5, all −15% to −25%).
 - Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
+
+### Check 06:46 UK (3 Dec)
+- Data 06:36 (fresh). Commit 7da7de3 since 01:09:09. Memory 946 MB. Mode CONFIRM.
+- Busy half hour, 8 cards since 06:02, all expired (no answer):
+  - NIO NEW-5M $17K: 0.28× at 20 min (rug)
+  - D1sm1V… (no ticker) FAST-3M $47K: 0.47× at 20 min
+  - Q-Cat NEW-5M $44K: 0.15× at 5 min (rug)
+  - QI NEW-10M $39K: 0.22× at 5 min (rug)
+  - SFC NEW-5M $18K: high 9.40×, 4.82× at 5 min (the one big riser)
+  - SAFE (5vLhmA) NEW-5M $91K: 0.26× at 5 min (rug)
+  - SAFE (BP83s6) NEW-5M $84K: 0.06× at 5 min (rug)
+  - BUFF FAST-3M $145K: high 1.46×
+- Summary: no answer 38 cards, 20-min avg +0.5%, 19 rugs; skipped 5. Nothing bought.
+- tg_errors still 1, price errors 0.
+- COMEBACK paper: new QI 06:21 $40K, −31% at 20 min. Now 6 buys, all lose.
+- Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
