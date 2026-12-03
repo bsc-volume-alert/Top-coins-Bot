@@ -5322,3 +5322,8 @@ Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/to
 - 6b99cae (13:54): P&L reset — live result, ledger and time boxes count from the first CONFIRM card (pnl_since 00:21:45 UTC 3 Dec); NEW-5M-EASY added (5 min: MC >$9K, holders >100, vol ≥$20K, fees ≥1.5 SOL, top 10 16–30%). First EASY card qFART 13:55 (owner bought).
 - 14:06: NEW-5M-EASY → MC over $8K, holders over 85 (vol $20K, fees 1.5, top 10 16–30% unchanged).
 - P&L since CONFIRM start at 14:03: −0.066 SOL, 4 coins (cashcoin −0.035, PQC −0.032, BITMAN −0.023, qFART +0.025 held).
+
+### 14:10 check + changes
+- 14:10 data (14:03): commit 6b99cae since 13:54, memory 1,289 MB. Live snipers working: cards 72–75 snipers_src "holders" (qFART feed 2.9% → live 0%). Since CONFIRM start −0.066 SOL / 4 coins; owner holding qUSD, LaBRADOR (buy-back), qFART (buy-back) with his own 50% trails. Wallet 0.81 SOL at 14:09.
+- b1b1550 (pushed 14:16): CONFIRM + BUY-BACK buys get NO automatic stop (owner 14:10: "I don't like the stop loss at all… if I want one I can add it"); held coins still on the old default 40% trail lose it once (his own 25/50 settings untouched); buy-back rows now show now/high on our buy price and the market cap/liquidity of the coin's card paper buy (owner 14:11). Also includes NEW-5M-EASY MC >$8K / holders >85 (4a2258b). 507 tests pass.
+- 24-hour sale on CONFIRM coins is unchanged (not a stop loss) — tell owner if he wants it off.
