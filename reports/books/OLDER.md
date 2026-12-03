@@ -4939,3 +4939,12 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
   - It buys at a fresh quote in any mode, with every usual check. It is refused if the coin is still held, was never sold, or has no live price.
   - The coin sells on its own 40% trail from its high after the buy-back (Trail 25/40/50, Half at 2×, sell buttons, 24 h), never on a paper row. Its row is marked "↩ buy-back".
 - Tests: 506 pass.
+
+### Check 3 Dec 00:53 UK (data 00:36:03, 17 min old — the next push is due)
+- 712833b (CONFIRM + Telegram + buy-back) running since 00:30:52. cdf5219 (skips in the Sold list) was pushed 00:47 and is not in this data yet. The scroll fix is waiting for the owner's "go deploy". Memory 893 MB.
+- **Mode CONFIRM ON (owner).** Telegram is configured.
+- **Cards:** TWIN skipped after 120 s (5 min −29%); Danielle skipped after 171 s (5 min −59%); RESET pending. No CONFIRM buy yet. No price or Telegram errors.
+- **Wallet 0.0982 SOL**, enough for exactly one buy (0.0875 needed: 0.05 + up to 0.0075 fees + 0.03 reserve). Result −1.939 SOL. No real trades since 00:08. Not paused, no alerts, no mismatch.
+- GROKIA (Cm4jZ6…), asked about by the owner at 00:38:
+  - No book signalled it. It launched and graduated at 00:20:38, crossed $50K within a minute, $100K at 00:31 (during the 00:30:52 restart) and peaked at $210K at 00:36.
+  - On today's readings (after its peak), it fails every screen: top 10 11.7%, bundlers 2.5%, fees 1.57 SOL, fresh 0.5%.
