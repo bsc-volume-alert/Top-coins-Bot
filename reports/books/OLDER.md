@@ -5117,3 +5117,12 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 ### Check 07:17 UK 3 Dec (data 07:17) — owner away
 - 7da7de3, CONFIRM, not paused, no mismatch, 0 errors, no restart (365 min up). Wallet 0.0982 SOL, nothing held, no live order. Live total −1.939 SOL.
 - 11 expired (cards 35–45): at 5 min 4 up / 7 down; at 20 min 3 up / 7 down (1 not yet). Over 2× at 20 min: two different SFC coins — 9BUiVm NEW-5M $17.7K → 3.22× (high 9.40×) and 7TiQsM NEW-5M $37.1K → 3.20×. BUFF FAST-3M $145K → 1.74×. Rugs avoided: Q-Cat 0.05×, SAFE 5vLhmA 0.09×, SAFE BP83s6 0.07×, NIO 0.28×.
+
+### Check 07:19 UK (3 Dec)
+- Data 07:17 (fresh). Commit 7da7de3 since 01:09:09. Memory 1,079 MB. Mode CONFIRM.
+- New cards since 06:31 (all expired, no answer): SFC (7TiQsM, 2nd SFC) NEW-5M $37K, 3.20× at 20 min, high 3.67×; MINECRAFT2 NEW-10M $33K, 0.25× at 5 min (rug).
+- 20-min results for earlier cards: SFC (9BUiVm) 3.22×; BUFF 1.74×; SAFE ×2 0.07× / 0.09× (rugs).
+- Summary: no answer 40 cards, 20-min avg +4.9%, 20 rugs; skipped 5. Nothing bought.
+- tg_errors rose 1 → 2 (no detail in log tail). Price errors 0.
+- COMEBACK paper: new SFC 06:39 $47K, +41% at 20 min, max 2.89× — first COMEBACK winner. 7 buys: 1 win, 6 losses (−15% to −31%).
+- Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
