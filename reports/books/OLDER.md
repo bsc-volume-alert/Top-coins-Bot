@@ -5126,3 +5126,11 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - tg_errors rose 1 → 2 (no detail in log tail). Price errors 0.
 - COMEBACK paper: new SFC 06:39 $47K, +41% at 20 min, max 2.89× — first COMEBACK winner. 7 buys: 1 win, 6 losses (−15% to −31%).
 - Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
+
+### Check 07:50 UK (3 Dec)
+- Data 07:47 (fresh). Commit 7da7de3 since 01:09:09. Memory 1,339 MB (up from 1,079 — watching; warn level 1,700). Mode CONFIRM.
+- New cards since 07:05 (all expired, no answer): MINECRAFT2 NEW-10M 0.46× at 20 min (rug); COGE NEW-5M $12K 2.0× at 1 min then 0.13× at 20 min (rug); SLOP HIT100-NOW $100K flat (1.00× at 5 min); q/acc NEW-10M $26K high 2.22×.
+- Summary: no answer 43 cards, 20-min avg +1.3%, 21 rugs; skipped 5. Nothing bought.
+- tg_errors 2 (no change). Price errors 0.
+- COMEBACK paper: new hCAT 07:31 $12K, −25% at 20 min. 8 buys: 1 win (SFC +41%), 7 losses.
+- Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
