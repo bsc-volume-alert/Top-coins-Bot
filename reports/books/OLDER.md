@@ -5180,3 +5180,11 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 ### Check 10:22 UK 3 Dec (data 10:19) — owner away
 - 7da7de3, CONFIRM, not paused, no mismatch, 0 errors, no restart. Wallet 0.0982 SOL, nothing held, no live order. Live total −1.939 SOL.
 - 1 expired: SOLQ kozYrq HIT100-NOW $111.6K → 5 min 1.17×, high 1.77× (20 min not yet).
+
+### Check 10:28 UK (3 Dec)
+- Data 10:19 (fresh). Commit 7da7de3 since 01:09:09. Memory 913 MB. Mode CONFIRM.
+- New card: SOLQ HIT100-NOW $112K (10:10, expired; high 1.77×, 1.17× at 5 min).
+- Summary: no answer 47 cards, 20-min avg +2.4%, 23 rugs; skipped 5. Nothing bought.
+- tg_errors 2, price_errors 1 (no change).
+- COMEBACK paper: no new buys; maxes unchanged (q/acc 9.88×, QI 5.80×).
+- Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
