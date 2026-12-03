@@ -5595,3 +5595,9 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Data 19:59. Commit 0252c81 (70% trail) since 19:13. Memory 1,040 MB. Wallet 0.568 SOL; since CONFIRM start −0.467 SOL (counts the two coins just bought as spent — no price read yet).
 - Owner bought 19:55–19:56: 3X2xbB… (FAST-3M card, $79K, no ticker in data) and 2FA (NEW-5M, $15K), both on the 70% trail; no price read for either 4 min after buying (x blank) — check next time.
 - Cards 19:26–19:36, unanswered: Hedge NEW-5M 0.17× low (rug), QUANT EASY 0.11× low (rug), mememine EASY high 1.49×.
+
+### Check 20:13 UK 3 Dec (data 20:09, state 20:08) — new since the 19:59 entry
+- 0252c81, CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.6106 SOL at 20:08:00. Since CONFIRM start −0.424 SOL (51 trades; 2FA counted at no value).
+- 3X2xbB FAST-3M card 127 ($79.4K, no ticker): owner sold 20:03:05 for 0.0423 (−15%).
+- STILL NO LIVE PRICE for 2FA Hqvn71 (card 126, bought 19:56:24 at $15.1K): position value blank and card after{} empty 12 min after the buy — but the paper books did price it (entry 4737 NEW-10M at $23.3K 19:58; entry 4747 NEW-20M at $17.0K 20:08), so the price exists and the live/card reader is not getting it. The 70% trail cannot act without a price.
+- Expired: Hedge → low 0.17×; QUANT → low 0.11×; mememine → 5 min 1.14×. FORTNITE EvgydL NEW-10M $30.7K pending.
