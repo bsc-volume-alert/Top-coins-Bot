@@ -5550,3 +5550,16 @@ All paper buys 25 Nov → 3 Dec (all_paper.csv, book membership). h20 = half at 
 - Data 18:56. Commit 2fc7ab1 since 18:20. Memory 1,086 MB. Wallet 0.664 SOL; since CONFIRM start −0.293 SOL (was −0.386 at 18:30).
 - PQS (B4vMzt, NEW-5M card 18:25): 40% trail sold it 18:39 → 2X-BUYBACK watch started; owner holds it again (40% trail) at 1.55×; PQS total +0.106 SOL. GRU (EASY, $8.6K) bought 18:48, trail-sold, −0.015 → watch started 18:55. QPC and fork (EASY) rugged, unanswered.
 - First 2X-BUYBACK watches running; no 2X card fired yet.
+
+### 19:15 UK — adding coins to the live HIT50 screen without adding rugs (owner asked)
+Tested each add-on on the 427 HIT50-ALL coins AND on 438 earlier unseen HIT50 coins (27–30 Nov, mints not in the 427). "Added" = coins the rule accepts that the live screen refuses.
+| Add-on | Added (427) h20 / dead / 5× | Added (unseen) h20 / dead / 5× |
+|---|---|---|
+| insiders ≥1% + ≥60 s + fees <3 | 31: +13.3% (median +11.8%) / 0 / 4 | 30: +3.1% (median −4.3%) / 1 / 0 |
+| insiders ≥1% + ≥60 s | 40: +9.2% / 0 / 5 | 47: −0.5% / 1 / 1 |
+| insiders ≥0.1% + sells <2.5K | 89: −1.9% / 0 / 7 | 114: −4.6% / 3 / 7 |
+| insiders ≥0.1% + sells <2.5K + vol ≥$50K | 51: −3.1% / 0 / 4 | 85: −1.5% / 2 / 6 |
+| vol ≥$50K + sells <2.5K + top 10 <35% + fees ≥3 | 85: −2.5% / 0 / 5 | 87: −4.4% / 0 / 8 |
+Live screen alone: 427 → 50 coins −2.9%, 1 dead; unseen → 65 coins +6.4%, 0 dead.
+- Only the first add-on stays positive on unseen coins with ~no extra rugs (≈8–11 extra cards a day), but its edge shrinks to +3.1% (≈ break-even after real costs) and no 5× runner on unseen coins.
+- Full ChatGPT prompt: reports/books/FULL_REVIEW_chatgpt_prompt.md.
