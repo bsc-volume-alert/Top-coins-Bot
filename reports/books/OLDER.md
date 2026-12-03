@@ -5241,3 +5241,19 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - tg_errors 2, price_errors 1 (no change).
 - COMEBACK paper: new goldcoin 12:18 $43K, +20% at 20 min (max 1.61×). 12 buys: 3 up at 20 min (SFC, q/acc, goldcoin), 9 down.
 - Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
+
+### 13:05 UK — card figures checked against Axiom / GMGN (owner: "snipers 60% on my website… are you getting it correct?")
+QuPad card (read at signal 12:53) vs his screenshots at 12:54–12:55:
+| figure | card | GMGN page | Axiom page | verdict |
+|---|---|---|---|---|
+| holders | 273 | 278 | 285 | OK (2 min later, coin growing) |
+| top 10 | 16.4% | 19.0% | 18.3% | close, coin moved |
+| bundlers | 36.2% | 37.8% | 31.2% | matches GMGN (Axiom counts its own way) |
+| insiders | 0% | 0% | 1.3% | matches GMGN |
+| snipers | 60.3% | 0.2% | 0% | WRONG FIGURE |
+| fresh | 12.0% | not shown | 5.9% | GMGN's fresh_wallet_rate; Axiom defines fresh differently — not comparable |
+| vol / buys-sells | 5m $58.2K · 1,051/672 | 5m $18.3K · 428/312 | – | different windows: vol = Jupiter 5 min at the signal; buys/sells = 1 HOUR but shown unlabelled |
+- Cause: card "snipers" = GMGN API stat.top70_sniper_hold_rate. GMGN's API has no other sniper field (raw stat block printed by tools/gmgn_raw.mjs, job gr0312a). The name says "hold rate": most likely how much of their own buy the first 70 sniper wallets still hold — NOT their share of supply, which is what both websites show. The 25 Nov field check matched on one coin by coincidence (2.17%).
+- Same field on PRUNCE: card 6.2% at 12:29, GMGN API 6.5% at 12:57 — consistent with itself, just a different measure.
+- Effect: every "snipers" figure recorded since 25 Nov (cards, HIT screens, BARE/OPER labels, the old "snipers under 5%" gate) is this hold-rate, not supply %.
+- Proposed (wait for go): rename on cards/Telegram to "sniper hold" with a tooltip, or drop it; label buys/sells "1 h".
