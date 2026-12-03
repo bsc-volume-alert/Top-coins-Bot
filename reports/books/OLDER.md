@@ -5704,3 +5704,7 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - HIT FmANUF: card 172 (HIT100-NOW, $126K) expired, which was a good miss: 0.24× at 1 min and 0.007× at 5 min. Its "high 5.94×" is not credible next to those and is probably a bad price reading.
 - Other expiries 165–171: SC 1.44× now, if (HIT100-NOW $100K) 1.87×, hope 7ci5TA 0.51×, AFZ8nS 0.85×, OPTIMIST 0.34×.
 - Result −0.440 SOL / 79 trades; wallet 0.350 SOL (23:47) plus three coins ≈0.245.
+
+### 23:55 UK 3 Dec — CORRECTION: server was never down
+- My "no publish since 20:59" was my own error: git fetch without "+" silently refused older-data (force-pushed every time). Server publishing all along; 55d4941 (code 5f3ce4a) running.
+- WORSE at 5 min (22:40:33): MC $53.0K, 816 holders, vol $141K, Jupiter top holders 2.4% → refused by the Jupiter top-holders pre-check (15–35%), GMGN not asked; 10 min same (2.7%). HIT50-ALL paper buy $50.2K 22:39:32 (95 s after migration): max 3.0×, h40 +92.5%, wallet row −18.5%; HIT50-NOW not bought: no GMGN sells/top-10 reading in time.
