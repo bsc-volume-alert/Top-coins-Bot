@@ -55,3 +55,18 @@ test("a later paper buy of the same coin makes no second card (one card per coin
   const { engine, L } = mk(); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); const e2 = paper(2, { families: ["NEW-10M"] }); engine.entries.set(2, e2); await L.onFill(e2);
   assert.equal(L.view().confirm.cards.length, 1);
 });
+test("Telegram buttons: a tap works only with the card's own one-time code; insiders and fresh wallets are on the card", async () => {
+  const { engine, L, ex } = mk(); const e = paper(1, { gate: { reading: { top10: 0.22, bundlers: 0.2, snipers: 0.01, insiders: 0.03, fresh_wallets: 0.12, holders: 400 } } }); engine.entries.set(1, e); await L.onFill(e); await L.pollPrices();
+  const c = card(L), code = L.lc.db.prepare("SELECT code FROM cards WHERE id=?").get(c.id).code; assert.equal(c.info.insiders, 0.03); assert.equal(c.info.fresh, 0.12); assert.match(code, /^[0-9a-f]{18}$/);
+  assert.match((await L.tgAct(c.id, "wrong", "buy")).why, /not valid/); assert.equal(ex.sent.length, 0);
+  assert.equal((await L.tgAct(c.id, code, "buy")).bought, true); assert.equal(ex.sent.length, 1);
+});
+test("BUY-BACK: a sold coin is bought again at once with a 40% trail of its own; a coin never sold, one still held, or one with no price is refused", async () => {
+  const { engine, L, ex, px } = mk(); L.setConfirm(false); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); assert.match((await L.rebuy(M)).why, /already held/);
+  assert.match((await L.rebuy("MintNeverSoldXXXXXXXXXXXXXXXXXXXpump")).why, /only a coin the wallet has sold/);
+  e.versions[0].status = "closed"; await L.tick(); assert.equal(L.lc.inventory(M).tok, 0, "sold by its paper row");
+  const r = await L.rebuy(M); assert.equal(r.bought, true); const s = L.view().confirm.stops.find((x) => x.mint === M); assert.equal(s.kind, "rebuy"); assert.equal(s.trail, 0.4);
+  await L.tick(); assert.ok(L.lc.inventory(M).tok > 0, "the buy-back does not follow the closed paper row");
+  px(1.5); await L.pollPrices(); px(0.85); await L.pollPrices(); await L.tick(); assert.equal(L.lc.inventory(M).tok, 0, "43% under its high: the buy-back's own 40% trail sold it");
+  ex.prices = async () => ({}); assert.match((await L.rebuy(M)).why, /no live price/);
+});

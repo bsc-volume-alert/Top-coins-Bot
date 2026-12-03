@@ -70,6 +70,15 @@ export function startWeb({ port, store, engine, status, run = () => null, sell =
     return booksApi(list, opts); };
   const server = http.createServer((req, res) => {
     const u = new URL(req.url, "http://x");
+    // CONFIRM FROM TELEGRAM (owner 3 Dec 00:26 UK): a card's BUY / SKIP button opens /tg/card with that card's ONE-TIME code (checked in
+    // src/live/wire.mjs tgAct) — no site key travels through Telegram; the code works only for that card and only while it is waiting
+    if (u.pathname === "/tg/card") { const L = real(), page = (title, body, col) => { res.writeHead(200, { "content-type": "text/html; charset=utf-8" }); res.end(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="background:#120f1f;color:#fff;font:18px system-ui;padding:24px;text-align:center"><h1 style="color:${col}">${title}</h1><p>${body}</p><p style="color:#aaa;font-size:14px">you can close this page and go back to Telegram</p></body>`); };
+      if (!L?.tgAct) return page("CONFIRM is not running", "", "#ff8a8a"); const act = u.searchParams.get("act");
+      Promise.resolve(L.tgAct(u.searchParams.get("id"), u.searchParams.get("c"), act === "buy" ? "buy" : "skip", u.searchParams.get("force") === "1")).then((r) => {
+        if (r.ask) return page(`Price moved ${r.move >= 0 ? "+" : ""}${Math.round(r.move * 100)}%`, "Not bought yet. Tap <b>STILL BUY?</b> on the Telegram message to buy anyway, or SKIP.", "#ffb020");
+        if (r.ok && r.bought) return page("✅ BOUGHT — 0.05 SOL", "It is in Held now with a 40% trailing stop.", "#3ddc97");
+        if (r.ok) return page("⏭ Skipped", "", "#bbb");
+        return page("✖ Not done", String(r.why || "").replace(/[<>&]/g, ""), "#ff8a8a"); }, (x) => page("✖ Error", String(x?.message || x).slice(0, 120).replace(/[<>&]/g, ""), "#ff8a8a")); return; }
     if (KEY && (u.searchParams.get("k") || u.searchParams.get("key")) !== KEY) { res.writeHead(403); return res.end("key required"); }
     // THE ONE WRITE ON THIS SITE — a PAPER sale by the owner (book.mjs, MANUAL SALE). POST only, and only when the site has a
     // key (checked above for every request): without a key nothing can be sold from the page. Nothing here can touch a wallet.
@@ -91,6 +100,7 @@ export function startWeb({ port, store, engine, status, run = () => null, sell =
         Promise.resolve(L.cardAct(id, act, u.searchParams.get("force") === "1")).then((r) => j(r.ok || r.ask ? 200 : 409, r), (x) => j(500, { ok: false, why: String(x?.message || x).slice(0, 160) })); return; }
       if (u.pathname === "/api/real/stop") { if (!L.setStop) return j(404, { ok: false, why: "no CONFIRM" }); const m = u.searchParams.get("mint") || "", tr = u.searchParams.get("trail"), hf = u.searchParams.get("half"); if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(m)) return j(400, { ok: false, why: "which coin?" });
         const o = {}; if (tr != null) { if (tr === "off") o.trail = null; else { const v = Number(tr) / 100; if (![25, 40, 50].includes(Number(tr))) return j(400, { ok: false, why: "trail 25 / 40 / 50 / off" }); o.trail = v; } } if (hf != null) o.half = hf === "1"; const r = L.setStop(m, o); return j(r.ok ? 200 : 409, r); }
+      if (u.pathname === "/api/real/rebuy") { if (!L.rebuy) return j(404, { ok: false, why: "no buy-back" }); const m = u.searchParams.get("mint") || ""; if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(m)) return j(400, { ok: false, why: "which coin?" }); Promise.resolve(L.rebuy(m)).then((r) => j(r.ok ? 200 : 409, r), (x) => j(500, { ok: false, why: String(x?.message || x).slice(0, 160) })); return; } // BUY-BACK (owner 3 Dec 00:21 UK)
       if (u.pathname === "/api/real/sellall") { Promise.resolve(L.liquidate()).then((r) => j(200, r), (x) => j(500, { ok: false, why: String(x?.message || x).slice(0, 160) })); return; }
       return j(404, { ok: false, why: "unknown" }); }
     if (u.pathname === "/api/mode") { const j = (code, o) => { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(o)); };
