@@ -5327,3 +5327,9 @@ Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/to
 - 14:10 data (14:03): commit 6b99cae since 13:54, memory 1,289 MB. Live snipers working: cards 72–75 snipers_src "holders" (qFART feed 2.9% → live 0%). Since CONFIRM start −0.066 SOL / 4 coins; owner holding qUSD, LaBRADOR (buy-back), qFART (buy-back) with his own 50% trails. Wallet 0.81 SOL at 14:09.
 - b1b1550 (pushed 14:16): CONFIRM + BUY-BACK buys get NO automatic stop (owner 14:10: "I don't like the stop loss at all… if I want one I can add it"); held coins still on the old default 40% trail lose it once (his own 25/50 settings untouched); buy-back rows now show now/high on our buy price and the market cap/liquidity of the coin's card paper buy (owner 14:11). Also includes NEW-5M-EASY MC >$8K / holders >85 (4a2258b). 507 tests pass.
 - 24-hour sale on CONFIRM coins is unchanged (not a stop loss) — tell owner if he wants it off.
+
+### Check 14:34 UK 3 Dec (data 14:27, state 14:25) — new since 14:10
+- b1b1550 (no automatic stop on new CONFIRM / BUY-BACK buys) running since 14:15:37. CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.8168 SOL at 14:25:47. Result since CONFIRM start −0.091 SOL (16 trades).
+- qFART CHGMwB: card-74 buy 13:56:41 sold by the 40% trail 14:07:35 for 0.0696 (+39%); BUY-BACK 14:09:15 sold by trail 14:16:51 for 0.0230 (−54%) — the rebuy was still on the old trail.
+- LaBRADOR 6qf4ZF: card-75 buy 14:00:23 (155 s) sold by trail 14:06:15 for 0.0519 (+4%); BUY-BACK 14:07:08 sold by trail 14:14:44 for 0.0371 (−26%).
+- Held: qUSD 22Wxwb NEW-5M (card 76, 42 s, bought 14:06:24) 0.0499; SUNSHINE Hbn6Ri NEW-5M-EASY (card 77, 162 s, bought 14:16:43, after b1b1550 → no auto stop) 0.0775 (+55%).
