@@ -5072,3 +5072,8 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - tg_errors still 1, price errors 0.
 - COMEBACK paper: no new buys; PUMP, GROKLET, STONKCAT, SENTRY, Leash all −15% to −25% at 20 min.
 - Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
+
+### Check 05:11 UK 3 Dec (data 05:05) — owner away; PQC ran
+- 7da7de3, CONFIRM, not paused, no mismatch, 0 errors, no restart. Wallet 0.0982 SOL, nothing held, no live order. Live total −1.939 SOL.
+- Cards 30–33 all expired (4): at 5 min 4 up; at 20 min 3 up, 1 down. Over 2× at 20 min: PQC NEW-20M $35.1K → 5.65× (≈$198K); PQC BACK100 $100.2K → 2.49×; FAST-3M (no name) $322K → 3.38× (≈$1.09M). PoWH NEW-5M $19.6K → 20 min 0.42×. Card 34 Edward NEW-5M $14.0K pending (high 1.99× so far).
+- PQC was signalled 3 times (NEW-5M 03:3x, NEW-20M, BACK100), all expired unanswered: 3.0×, 5.7× and 2.5× at 20 min.
