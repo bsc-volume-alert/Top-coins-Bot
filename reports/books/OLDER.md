@@ -5289,3 +5289,12 @@ Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/to
 - **WALLET 0.0631 SOL at 13:21:29 — below 0.05 + 0.03 reserve: no further buy can go through until topped up.** Nothing held. Live total −1.974 SOL.
 - Other cards 63–70 expired: HOLD NEW-5M → 20 min 1.24× (high 2.06×); PRUNCE HIT50-NOW $50.2K → 1.27×; S-CLAUDIA FAST-3M $898K → 1.33×; goldcoin 1.05×; crackcoin 0.15×; QuPad 0.18×; QI HIT100-NOW $100.8K pending m20. INO NEW-5M $49.7K pending.
 - Cards listed in state now (ids 12–71, 60 cards, 58 with 20-min value): 21 up / 37 down, median 0.51×, 7 over 2×, 18 under 0.3×.
+
+### 13:36 UK — qGlow (4HxNiz…) — why no card (owner asked)
+| look | MC | holders | volume (needs) | fees (needs) | top 10 | result |
+|---|---|---|---|---|---|---|
+| 5M 13:19 | $12.6K | 130 | $20K ($30K) ✗ | 1.47 (2) ✗ | 25.5% | out |
+| 10M 13:24 | $19.9K | 294 | $42K ($50K) ✗ | 3.02 (3.5) ✗ | 23.9% | out |
+| 15M 13:29 | $31.3K | 364 | $63K ($100K) ✗ | 4.54 (5) ✗ | 26.4% | out |
+| 20M 13:34 | $16.9K | 347 | $92K ($100K) ✗ | 7.04 ✓ | 26.8% | out |
+- Volume short at every look (second coin today after jobcat failing only/mostly on volume). Bundlers 44→27%, snipers 0.1%.
