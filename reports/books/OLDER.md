@@ -4903,3 +4903,8 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
   - It never follows a paper row. Everything is kept in the wallet journal (tables `cards` and `cstop`).
 - **Recording:** every card stores the answer, the seconds taken to decide, and the coin at 1, 5 and 20 minutes with its high and low (a rug = it fell to 30% or less of the signal price within 20 minutes). The page table compares BUY, SKIP and no answer (count, decision time, coin 20 minutes later, its high, rugs, real result) and counts the rugs avoided.
 - Tests: 7 new, 504 in all.
+
+### Check 00:11 UK 3 Dec (data 23:57, state ~23:54) — new since 23:54
+- CONFIRM mode 1a605cf pushed to older-11-review 00:02; the latest published data (23:57) is still from 58bc3da — not yet confirmed running.
+- SLEEP, live on, not paused, no mismatch. Wallet 0.1053 SOL at 23:54:01 (one more buy fits above the 0.03 reserve). Live total −1.932 SOL (519 trades).
+- Stonker 31tBEb NEW-5M −26.8% (trail, 39 s).
