@@ -4882,3 +4882,24 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - 58bc3da (no CONFIRM deploy yet), SLEEP, live on, not paused, no mismatch. Wallet 0.1191 SOL at 23:44:01, nothing held. Live total −1.918 SOL (517 trades).
 - RESERVE REACHED ONCE: a buy was refused "wallet 0.0820 SOL: a buy would leave less than the 0.03 SOL reserve"; later sales freed SOL and buying resumed. At 0.119 one more buy fits.
 - All by the SLEEP trail: CHUD 12WCpy NEW-5M +13.1%; FAST-3M HU4p5D −19.9%; Omni 3SGfcj NEW-10M −51.6% (27 s); SOLANA GCCmxZ HIT100-NOW −15.8%.
+
+## CONFIRM MODE — deployed 1a605cf, 3 Dec 00:05 UK (owner 2 Dec 23:00–23:55: "default trailing stop 40%")
+- **A 4th mode button, CONFIRM.** Paper runs exactly as SLEEP. The wallet never buys by itself: every wallet buy signal (the same first-buy rule and screens) becomes a card at the top of the LIVE page.
+- **Each card shows:**
+  - the coin name and book
+  - market cap at the signal and now
+  - holders, top 10, bundlers, snipers, volume and buys/sells (or sells in the last hour)
+  - Axiom and FOMO links
+  - a 3-minute countdown
+  - BUY 0.05 and SKIP buttons
+- **A card closes** when he presses SKIP, after 3 minutes with no answer (counted as a skip), or when he leaves CONFIRM (cleared, never bought). A flash shows when a card arrives, and a beep once "tap for sound" is on.
+- **BUY** gets a fresh quote with every usual check: the 40% impact cap, the signer and the 0.03 SOL reserve. If the market cap has moved 40% or more since the signal, the button asks "Price moved +X% — STILL BUY?" first. The journal signal is `card N`: one buy per card.
+- **A coin bought from a card sells on its own stop,** measured from the real buy price (Jupiter price API every 3 s):
+  - a 40% trail by default, from the highest price since the buy
+  - buttons Trail 25 / 40 / 50 (tap the active one again to switch it off)
+  - Half at 2× on or off
+  - Sell 50% / Sell all
+  - the 24-hour limit
+  - It never follows a paper row. Everything is kept in the wallet journal (tables `cards` and `cstop`).
+- **Recording:** every card stores the answer, the seconds taken to decide, and the coin at 1, 5 and 20 minutes with its high and low (a rug = it fell to 30% or less of the signal price within 20 minutes). The page table compares BUY, SKIP and no answer (count, decision time, coin 20 minutes later, its high, rugs, real result) and counts the rugs avoided.
+- Tests: 7 new, 504 in all.
