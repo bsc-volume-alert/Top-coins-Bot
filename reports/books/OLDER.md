@@ -5340,3 +5340,9 @@ Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/to
 - Held (all no auto stop, by owner's choice): qUSD 1.02×, qFART buy-back 0.74×, SUNSHINE buy-back 0.62×, 4e9nAo… (NEW-10M card 78 14:33, no ticker in data) 1.00×. All held rows carry paper ids (buy-back display fix working).
 - Sold since 13:45: LaBRADOR −0.013, BITMAN −0.023.
 - tg_errors 1, price_errors 1 since restart; snipers_src "holders" on the new card. No refusals.
+
+### Check 14:51 UK 3 Dec (data 14:50, state 14:44) — new since 14:34
+- 19ebf2c running since 14:30:45, CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.7995 SOL at 14:44:54. Result since CONFIRM start −0.167 SOL (25 trades).
+- Owner's hand sales 14:26–14:40: SUNSHINE Hbn6Ri first buy +17% (0.0586); SUNSHINE buy-back (14:28:05) −47% (0.0267); qFART buy-back (14:26:59) −39% (0.0306); qUSD −33% (0.0334); 4e9nAo NEW-10M card 78 (no ticker; bought 14:35:34 after 103 s, $48.8K) −27% (0.0365).
+- Held: LMEOW 5PHwxo NEW-5M-EASY card 80 (bought 14:39:00 after 84 s, at $175.8K) 0.069 (+38%), no auto stop.
+- Believe AHJJW8 NEW-5M $17.7K skipped (127 s) → high 2.68× so far.
