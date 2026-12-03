@@ -5302,3 +5302,11 @@ Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/to
 ### 13:39 UK — BPAD (6euiMb…, stonkfun launchpad) — why no card (owner asked)
 - 5M $24.0K, 166 holders, vol $22K (needs $30K) ✗; 10M $28.3K, vol $32K (needs $50K) ✗; 15M $31.3K, 181 holders (needs >200) ✗, vol $37K ✗, fees 4.58 (needs 5) ✗; 20M $15.3K, 180 holders ✗, vol $48K ✗.
 - Third pasted coin today (jobcat, qGlow, BPAD) refused mainly on VOLUME. Owner question to answer next if asked: study a lower volume bar on 10/15/20M vs the rugs it would let in.
+
+### Check 13:39 UK (3 Dec)
+- Data 13:38 (fresh). NEW commit cc30f67 (live snipers from GMGN holder list + buys/sells window label), started 13:21:16. Memory 978 MB. Mode CONFIRM.
+- Cards since 13:00: QI HIT100-NOW $101K (13:08, expired) 0.62× at 20 min; INO NEW-5M $49.7K (13:20, expired, made 33 s before the deploy — old sniper figure) 0.81× at 5 min. No card yet on the new code.
+- cashcoin: owner BOUGHT from the card (decided in 155 s), sold by hand 13:17 at −68% MC: −0.0352 SOL real. Summary bought 1 (−0.035), skipped 5, no answer 65 (20-min −5.5%, 28 rugs).
+- Wallet topped up by owner: 0.9999 SOL (was 0.0631). Not paused, no alerts, no mismatch. Result −1.974 SOL. INO BUY attempt refused at 13:2x for the reserve (before the top-up).
+- COMEBACK paper: no new buys.
+- Pasted coins answered this hour: jobcat, qGlow, BPAD (volume rule each), INO (card made).
