@@ -5346,3 +5346,8 @@ Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/to
 - Owner's hand sales 14:26–14:40: SUNSHINE Hbn6Ri first buy +17% (0.0586); SUNSHINE buy-back (14:28:05) −47% (0.0267); qFART buy-back (14:26:59) −39% (0.0306); qUSD −33% (0.0334); 4e9nAo NEW-10M card 78 (no ticker; bought 14:35:34 after 103 s, $48.8K) −27% (0.0365).
 - Held: LMEOW 5PHwxo NEW-5M-EASY card 80 (bought 14:39:00 after 84 s, at $175.8K) 0.069 (+38%), no auto stop.
 - Believe AHJJW8 NEW-5M $17.7K skipped (127 s) → high 2.68× so far.
+
+### Check 15:08 UK 3 Dec (data 15:01) — new since 14:51
+- 19ebf2c, CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.8545 SOL at 15:00:55, nothing held. Result since CONFIRM start −0.181 SOL (26 trades).
+- LMEOW 5PHwxo sold by owner's hand 14:48:19 for 0.0550 (+10%; it was +38% at 14:44; card shows 20 min 1.34×, high 2.60×).
+- Believe (skipped) → 5 min 1.57×, high 2.68×, low 0.24×. QMEOW expired → 0.26×; SHOEBILL expired → 0.52×.
