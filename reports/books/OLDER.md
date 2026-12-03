@@ -5196,3 +5196,7 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - tg_errors 2, price_errors 1 (no change).
 - COMEBACK paper: no new buys; maxes unchanged (q/acc 9.88×, QI 5.80×).
 - Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
+
+### Check 11:24 UK 3 Dec (data 11:20) — owner away
+- 7da7de3, CONFIRM, not paused, no mismatch, 0 errors, no restart. Wallet 0.0982 SOL, nothing held, no live order. Live total −1.939 SOL.
+- Expired: SOLQ final 20 min 0.54×; Prawns 2Z4XFQ NEW-5M $10.7K → 20 min 0.82×; Quantcum 9FLEBi HIT50-NOW $51.9K → 5 min 1.35×, 20 min 0.68× (first HIT50-NOW card since the bundlers band). PqSaylor EmbMew NEW-5M $18.7K pending. None over 2×.
