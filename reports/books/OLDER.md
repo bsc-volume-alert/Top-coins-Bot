@@ -5310,3 +5310,9 @@ Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/to
 - Wallet topped up by owner: 0.9999 SOL (was 0.0631). Not paused, no alerts, no mismatch. Result −1.974 SOL. INO BUY attempt refused at 13:2x for the reserve (before the top-up).
 - COMEBACK paper: no new buys.
 - Pasted coins answered this hour: jobcat, qGlow, BPAD (volume rule each), INO (card made).
+
+### Check 14:00 UK 3 Dec (data 13:48, state ~13:45) — new since the top-up entry
+- cc30f67, CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.9684 SOL at 13:45:29 (owner topped up). Live total −2.006 SOL.
+- SECOND CONFIRM BUY: PQC Gu3y8A NEW-10M card 72 at $21.2K — BUY after 43 s, bought 13:41:17, sold by the CONFIRM trail 13:42:49 for 0.0200 → −60% in 92 s (5 min 0.38×, low 0.28×). (A third coin named PQC — different mint from 7zKdb1 and kQ7vLo.)
+- INO NEW-5M $49.7K expired → 20 min 0.47×; QI HIT100-NOW $100.8K expired → 20 min 0.62×.
+- CONFIRM buys so far: 2, both lost (−68%, −60%) ≈ −0.064 SOL.
