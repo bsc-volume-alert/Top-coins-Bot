@@ -5569,3 +5569,9 @@ Live screen alone: 427 → 50 coins −2.9%, 1 dead; unseen → 65 coins +6.4%, 
 - GRU 88FkZq NEW-5M-EASY card 117 $8.6K: BUY after 77 s, bought 18:48:57, sold by the 40% trail 18:55:11 for 0.0368 (−26%); coin then fell to low 0.24×.
 - PQS B4vMzt bought again 18:50:49 (rule; 2X-BUYBACK card 119 at $127.1K also shown, expired), owner sold 18:59:55 for 0.0608 (+22%).
 - Expired: fork → 20 min 0.23×; QPC NEW-5M-EASY → 0.26× at 5 min. SCAT 6zQswe NEW-5M $16.7K pending.
+
+### 19:15 UK — default trail 70% (owner's decision)
+- Owner: "put a 70% trading stop loss… I'm missing out on a few good runners… just do it". Shown first: on paper, trail width vs average result on the card books — t25 −12%, t40 −20%, t50 −30%, t60 −39%, t70 −48% (HIT50-NOW: 271 buys −90% or worse at t70 vs 125 at t40). He chose 70%.
+- Commit (pushed 19:15): default 70% on card and buy-back buys; Trail 60% / 70% buttons; coins already held keep their setting (PQS 40%).
+- Side effect: 2X-BUYBACK fires at 2× the sale price; with a 70% trail the sale is at ~0.3× of the high, so the card comes at ~0.6× of the old high (not a new high).
+- Track: real card-buy results from 19:15 under the 70% trail vs the paper numbers above.
