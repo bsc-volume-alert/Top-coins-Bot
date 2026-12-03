@@ -5445,4 +5445,4 @@ Medians [middle half] of the 41 vs the other 386 HIT50-ALL coins: insiders 8.9% 
 - BUY: qSHIT 3ik5nS NEW-5M-EASY card 97 at $19.1K (34 s), bought 16:57:03 — rugged: 5 min 0.36×, low 0.14×; held at 0.0080 (−84%), no stop.
 - QCOIN 5wkXRb still held at 0.0039 (−92%), no stop.
 - SQL ALwUSW NEW-5M-EASY expired → 5 min 0.65×. qDog FZvZFE NEW-5M $25.4K pending.
-- CONFIRM buys today: 13 first buys/rebuys closed or held; the last two buys (QCOIN, qSHIT) both rugged within 5 min.
+- The last two CONFIRM buys (QCOIN, qSHIT) both rugged within 5 min of the buy.
