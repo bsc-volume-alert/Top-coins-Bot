@@ -5368,3 +5368,7 @@ Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/to
 ### Check 15:40 UK 3 Dec (data 15:36) — new since 15:08
 - 19ebf2c, CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.8545 SOL at 15:34:55, nothing held, no new live order. Result since CONFIRM start −0.181 SOL (26 trades).
 - 2 new cards, both expired: BCAT EnH9Rs NEW-5M-EASY $11.3K → 5 min 0.89×, low 0.32×; SAFEBTC 91Xo3c FAST-5M $65.0K → 5 min 0.02× (rug). SHOEBILL final 20 min 0.38×.
+
+### 15:41 UK — BCAT (D4tECu…, Stonk.fun) — why no card (owner asked)
+- Looks: 5M MC $1.9K, 8 holders, vol $9.9K; 10/15/20M MC $1.87K, 4 holders, vol $9.92K — the SAME figures three looks running → the data source (Jupiter) was not updating this coin. Different coin from the BCAT card (15:17, NEW-5M-EASY).
+- No later book has any record. Third non-pump.fun coin today missed (BPAD stonkfun, qascade Meteora DBC, BCAT stonkfun): the new-coin figures for other launchpads look unreliable/frozen — to check.
