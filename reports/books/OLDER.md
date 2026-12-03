@@ -4948,3 +4948,8 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - GROKIA (Cm4jZ6…), asked about by the owner at 00:38:
   - No book signalled it. It launched and graduated at 00:20:38, crossed $50K within a minute, $100K at 00:31 (during the 00:30:52 restart) and peaked at $210K at 00:36.
   - On today's readings (after its peak), it fails every screen: top 10 11.7%, bundlers 2.5%, fees 1.57 SOL, fresh 0.5%.
+
+### Check 01:00 UK 3 Dec (data 00:55, state 00:53:12) — CONFIRM cards so far
+- cdf5219 (skipped cards listed in Sold) running since 00:47:58, CONFIRM, live on, not paused, no mismatch, 0 errors, rss 1,092 MB at 5 min. Wallet 0.0982 SOL at 00:52:09, nothing held, no live buys since 23:55. Live total −1.939 SOL.
+- Cards (all NEW-5M, none bought): Danielle $18.2K skipped 171 s → 5 min 0.41×, 20 min 0.34×, low 0.15×; TWIN $17.0K skipped 120 s → 5 min 0.71×, 20 min 0.92×, high 1.23×; RESET $11.1K expired → 5 min 0.39×, low 0.19×; card 4 (no name) $11.2K skipped 97 s → 1 min 0.42×, 5 min 0.25×; CCP $15.7K pending at 00:52.
+- So far every skipped/expired card fell: 4 of 4 were lower at 5 min (0.25–0.71×); 3 of 4 touched under 0.4×.
