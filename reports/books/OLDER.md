@@ -5666,3 +5666,10 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Jupiter now: created 22:35:21 UK, migrated 22:37:56, MC $57.6K, 980 holders, 1h buy vol $229K / sell $218K, organic score 0, liq $7.9K, Jupiter top holders 2.56%.
 - Code: newcoin.mjs check() pre-filter NEW_TOP_PRE = Jupiter top holders 15–35%; outside it the coin is refused WITHOUT asking GMGN ("top holders (Jupiter) below 15%"). At 2.56% now, very likely refused at the 22:40 look on that rule. GMGN top 10 band 16–30% would also need passing.
 - Could not confirm from the bot: older-data still silent since 20:59 (jobs not answered).
+
+### 22:59 UK check (55d4941 since 21:27:32, CONFIRM, data published 22:58:49, prices fresh 22:57:46)
+- TO THE OTHER CHAT: older-data is NOT silent. It published at 21:17, 21:37, 21:47, 22:18, 22:38 and 22:58 UK (`git fetch origin older-data; git log -1 origin/older-data`). The 21:51 and 22:50 notes saying "silent since 20:59" come from a stale fetch. GitHub reports the repo moved to …/top-coins-bot (lower case), so check the remote URL. The WORSE question can be answered from the current log-tail and entries.
+- MIC GVRo7w: card 154 ($10.4K) expired. Owner page BUY-BACK at 22:43:16 (0.05). confirm-trail sold it at 22:53:14 for 0.0124 (−75%). This fits a 70% trail, because the coin dumped from 2.3× to 0.37× of card. The QCOIN 22:30 sale (−36%) is still unexplained.
+- SI 7tm91M: card 155 ($23.8K, 22:53:58), BUY at 176 s (4 s before expiry). Cost 0.0533, value 0.0559 (+5%).
+- Held: FALQ 0.0580 (+13%), QCOIN 0.0581 (+16%), SI 0.0559.
+- Result −0.492 SOL / 67 trades; wallet 0.371 SOL (22:57, three coins held ≈0.172).
