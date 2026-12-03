@@ -4921,3 +4921,9 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
   - Stonker: −27%.
   - MEMETEAM: −14%.
 - 0 refused to sign; 0 lookup diagnostics.
+
+### Check 00:28 UK 3 Dec (data 00:28) — CONFIRM mode running
+- 1a605cf (CONFIRM mode) running since 00:02:44; owner switched to CONFIRM 00:17:48. Card wait 180 s, re-ask on a 40% move, trails 25/40/50% (default 40%), rug = 30% of signal price.
+- Live on, not paused, no mismatch, 0 errors. Wallet 0.0982 SOL at 00:26:51 (one buy fits above the 0.03 reserve). Live total −1.939 SOL (521 trades).
+- Card 1: Danielle BJ5XGp NEW-5M at $18.2K (00:21:45) — SKIPPED after 171 s. Afterwards: 1 min 1.01×, high 1.21×, 5 min 0.41×, low 0.36× → the skip avoided a ≈ −59% drop.
+- Before the switch (SLEEP): MEMETEAM teamiN NEW-5M −14% (trail, 23:56:08).
