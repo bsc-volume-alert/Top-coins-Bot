@@ -5037,3 +5037,11 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - 7da7de3, CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.0982 SOL at 02:59:19, nothing held, no live order since id 563. Live total −1.939 SOL.
 - Cards 19–22 all expired: SENTRY NEW-10M $16.7K → 5 min 2.51×, 20 min 2.04× (over 2×); SENTRY BACK50 $52.4K → 20 min 1.04×; Buffett NEW-5M $12.9K → 5 min 1.02×, low 0.18×; ORANGE NEW-5M $13.9K → low 0.29×.
 - Checks now hourly while the owner is away and nothing is held.
+
+### Check 3 Dec 03:32 UK (data 03:19:23)
+- 7da7de3. Memory 1,024 MB. Mode CONFIRM, no answers.
+- No answer, 18 cards: −28% 20 minutes later, 10 rugs.
+  - New since the last check: ORANGE −77%, Heretic −88%.
+- COMEBACK paper: SENTRY 03:04 at $20.3K, peak 2.26× and still −17% on h20.
+- The four COMEBACK buys so far are −15%, −20%, −25% and −17%.
+- Wallet 0.0982 SOL. Result −1.939. No trades, no errors.
