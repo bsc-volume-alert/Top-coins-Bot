@@ -5176,3 +5176,7 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - tg_errors 2, price_errors 1 (no change).
 - COMEBACK paper: no new buys. q/acc max now 9.88× (from $35K ≈ $342K); QI 5.80×.
 - Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
+
+### Check 10:22 UK 3 Dec (data 10:19) — owner away
+- 7da7de3, CONFIRM, not paused, no mismatch, 0 errors, no restart. Wallet 0.0982 SOL, nothing held, no live order. Live total −1.939 SOL.
+- 1 expired: SOLQ kozYrq HIT100-NOW $111.6K → 5 min 1.17×, high 1.77× (20 min not yet).
