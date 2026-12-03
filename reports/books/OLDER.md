@@ -5188,3 +5188,11 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - tg_errors 2, price_errors 1 (no change).
 - COMEBACK paper: no new buys; maxes unchanged (q/acc 9.88×, QI 5.80×).
 - Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
+
+### Check 10:59 UK (3 Dec)
+- Data 10:50 (fresh). Commit 7da7de3 since 01:09:09. Memory 910 MB. Mode CONFIRM.
+- Cards: SOLQ HIT100-NOW 0.54× at 20 min (after high 1.77×); new Prawns NEW-5M $11K (10:31, expired; high 1.23×, 0.63× at 5 min).
+- Summary: no answer 48 cards, 20-min avg +1.3%, 23 rugs; skipped 5. Nothing bought.
+- tg_errors 2, price_errors 1 (no change).
+- COMEBACK paper: no new buys; maxes unchanged (q/acc 9.88×, QI 5.80×).
+- Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
