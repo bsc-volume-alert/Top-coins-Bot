@@ -5479,3 +5479,8 @@ Card readings: QCOIN NEW-10M $42K, 584 holders, top 10 24%, bundlers 36% (50% at
 - ab8e369 (pushed 18:17): CONFIRM + buy-back buys get the automatic 40% trail again (owner 18:15). qSHIT / qDog keep "no trail" (a trail now would sell them at ~0.15×).
 - 2fc7ab1 (pushed 18:24): 2X-BUYBACK — a coin sold by its 40% trail (card or buy-back coin) is watched 60 min; if its price reaches 2× the price it was sold at, a card "2X-BUYBACK" (Telegram too) offers it; BUY = 0.05 SOL with the 40% trail; once per sale. Readings on that card are the coin's first card's (not fresh). The card's own 1/5/20-min record = the paper test. 509 tests pass.
 - Note to owner: 2× the sale price on a 40% trail ≈ 1.2× its earlier high — it buys a coin making a new high within the hour. No data on this trigger yet; COMEBACK (similar idea) is 3 of 12 up at 20 min, but q/acc 9.9× and QI 5.8× peaks.
+
+### Check 18:21 UK 3 Dec (data 18:09, state 18:05) — new since 17:49
+- Data still from 19ebf2c (ab8e369 and 2fc7ab1 pushed after this data). CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.7157 SOL at 18:05:04, nothing held. Since CONFIRM start −0.319 SOL (32 trades).
+- Owner sold the two rugged holds by hand 18:04–18:05: qDog FZvZFE 0.0068 (−86%), qSHIT 3ik5nS 0.0063 (−87%).
+- 6 expired (cards 104–109): SQL B2hcnp BACK100 → 20 min 1.39×; SHOEBILL DqaaZp NEW-5M → 5 min 1.58×, 20 min 0.52×; PQC 4ZKxbt FAST-5M $95K → 0.96×; PQC 9bYoKo NEW-5M → 0.27×; QTC FxdLEa NEW-10M → 0.40×; PQCM EeGX1a → low 0.19×. None over 2×. PQM FukgFw HIT100-NOW $100.1K pending.
