@@ -5490,3 +5490,9 @@ Card readings: QCOIN NEW-10M $42K, 584 holders, top 10 24%, bundlers 36% (50% at
 - Owner trades: PQM (HIT100-NOW card 18:04 $100K) bought 18:07 — −0.051; PQM again −0.015; qSHIT −0.045 and qDog −0.045 sold by hand. Held: PQS NEW-5M (18:25) 0.99× with the 40% trail.
 - SQL (B2hcnp, owner asked): YES picked up — HIT100-NOW card 16:35 $101K (high 2.74×), NEW-5M-EASY 16:41 $53K (high 1.65×), BACK100 17:33 $114K (high 1.76×) — all expired; HIT50-ALL paper 4.33× peak.
 - tg_errors 5 before restart.
+
+### 18:50 UK — ChatGPT's ALL-PAPER big-runner review (4,303 buys), checked
+- Reproduced: 243 buys peaked 5×+ on 147 coins; only 59 buys (49 coins) kept >+50% on h20. Median h20 of 5×+ buys −2.35%. Every book loses on average (BACK100, 11 buys, the only exception and it fails without its best 3).
+- No entry reading predicts big runners: models trained on the first half scored AUC 0.48–0.59 on the second half (0.5 = coin toss). 13,506 entry×exit specifications searched; the best early one (NEW-5M, fees ≥6 SOL) went +13.9% → −8.6%.
+- INSIDER rule outside its original coins: HIT50-NOW with insiders ≥1% + ≥60 s + fees <3 = 41 coins, h25 +9.5%; excluding the 427 audit coins only 36 remain, h25 +1.9%, NONE reached 5×. NEW books: insiders ≥1% loses (NEW-5M 270 buys −9.1%). The 23 HIT50-ALL rows after the audit had ZERO qualifiers. → the INSIDER edge did not replicate on unseen coins.
+- Conclusion: no proven way to pick runners at the buy. Paper-test the INSIDER intersection frozen (h25, log h20) for weeks, not days; do not put it on cards.
