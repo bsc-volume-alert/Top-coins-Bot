@@ -44,7 +44,7 @@ test("the rule numbers are the owner's: 5 minutes — cap over $10K, over 100 ho
   assert.deepEqual(R10, { family: "NEW-10M", at_s: 600, mc_min_usd: 10_000, holders_min: 150, vol_min_usd: 50_000, fees_min_sol: 3.5, top10: [0.16, 0.3] });
   // 15 and 20 minutes (owner 23:32 UK): holders over 200, $100K traded, fees 5 SOL, top 10 16–30% since 27 Nov 14:15 UK — the same at both ages
   assert.deepEqual(S.NEW_COIN.slice(2), [{ family: "NEW-15M", at_s: 900, mc_min_usd: 10_000, holders_min: 200, vol_min_usd: 100_000, fees_min_sol: 5, top10: [0.16, 0.3] }, { family: "NEW-20M", at_s: 1200, mc_min_usd: 10_000, holders_min: 200, vol_min_usd: 100_000, fees_min_sol: 5, top10: [0.16, 0.3] }]);
-  assert.deepEqual(S.NEW_BOOKS, ["NEW-5M", "NEW-10M", "NEW-15M", "NEW-20M"]);
+  assert.deepEqual(S.NEW_BOOKS, ["NEW-5M", "NEW-5M-EASY", "NEW-10M", "NEW-15M", "NEW-20M"]); assert.deepEqual(S.NEW_EASY, { family: "NEW-5M-EASY", at_s: 300, mc_min_usd: 9_000, holders_min: 100, vol_min_usd: 20_000, fees_min_sol: 1.5, top10: [0.16, 0.3] });
   const j = (f, r = R5) => judgeMeasure({ mc: 10_001, holders: 101, vol: 30_000, top_jup: 0.2, ...f }, r);
   assert.deepEqual(j({}), { mc: true, holders: true, vol: true, top_jup: true });
   assert.equal(j({ mc: 10_000 }).mc, false, "over $10K, not $10K itself"); assert.equal(j({ holders: 100 }).holders, false, "over 100"); assert.equal(j({ vol: 29_999 }).vol, false); assert.equal(j({ top_jup: 0.301 }).top_jup, false);
@@ -516,7 +516,7 @@ test("the stop from the buy price (owner 26 Nov 2026 11:45–11:55 UK: 'it'll ju
   advance(e, 86_400 + 3, st(60, 86_400), yes); for (const s of [0.6, 0.65, 0.7]) { assert.equal(B(s).status, "closed"); assert.equal(B(s).reason, "max-hold"); }
   // the page: its own view, its own keys
   const j = booksApi([e], { stop: 0.2, policy: "buy" }); assert.equal(j.policy, "buy"); assert.equal(j.books.VOL300K.length, 1); assert.equal(j.books.VOL300K[0].reason, "buy-stop"); assert.ok(Math.abs(j.books.VOL300K[0].ret - B(0.2).exit.ret) < 1e-9);
-  assert.equal(j.rows_total, 156 * S.STOPS.length * 3);
+  assert.equal(j.rows_total, 157 * S.STOPS.length * 3);
 });
 
 test("the buy-price rows on a quote-priced buy: a buy made before they existed keeps its rows and the view counts from the first buy that has them; an old position holding only buy-price rows is looked at once a minute, never at the cost of a fresh one; its sale is priced like any other", async () => {

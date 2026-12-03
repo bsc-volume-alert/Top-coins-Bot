@@ -171,7 +171,12 @@ export const NEW_COIN = [
 // book and not extra trades — on the site, each coin's FIRST filled buy by any of the new-coin books, i.e. what one book that
 // buys a coin once, at the first age it passes, would have made; every row says which age bought it.
 export const NEW_ALL = "NEW-COMBINED";
-export const NEW_BOOKS = NEW_COIN.map((x) => x.family);
+// NEW-5M-EASY (owner 3 Dec 2026 13:46 UK: "conditions are a bit lower at the moment, slower… volume 20K, market cap 9K, fees 1.5… 5-minute
+// easy"): the 5-minute look with lower bars; holders and top 10 as NEW-5M. A coin that passes NEW-5M too is bought once (first buy wins).
+// Kept OUT of NEW_COIN (whose four books the tests pin) and handed to the new-coin module with them by main.mjs (NEW_RULES).
+export const NEW_EASY = { family: "NEW-5M-EASY", at_s: 300, mc_min_usd: 9_000, holders_min: 100, vol_min_usd: 20_000, fees_min_sol: 1.5, top10: [0.16, 0.30] };
+export const NEW_RULES = [NEW_COIN[0], NEW_EASY, ...NEW_COIN.slice(1)];
+export const NEW_BOOKS = NEW_RULES.map((x) => x.family);
 export const TOP10_OLD_FLOOR = 0.20;   // the floor until 27 Nov 2026 14:15 UK (display only: which buys the old rule would have refused)
 // THE FOLLOW-UP BOOKS (owner 27 Nov 2026 12:37 UK: "our usual look and then wait 5 minutes, and if the price goes up, we buy. If the
 // price goes down, we don't buy … let's go ahead and see how they do"; 14:15 UK: "Yes, 100%. Add those"). Paper books of their own,
