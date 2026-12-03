@@ -61,7 +61,7 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
   //        price since (peak, as a multiple of p_buy). Everything is in the wallet journal, so it survives a restart.
   const CM = CONFIRM_MODE;
   lc.db.exec("CREATE TABLE IF NOT EXISTS cards (id INTEGER PRIMARY KEY, paper INTEGER, mint TEXT, sym TEXT, book TEXT, t REAL, mc REAL, info TEXT, state TEXT, act_t REAL, order_id INTEGER, why TEXT, p0 REAL, after TEXT); CREATE TABLE IF NOT EXISTS cstop (mint TEXT PRIMARY KEY, card INTEGER, trail REAL, half INTEGER, p_buy REAL, peak REAL, t REAL, sol0 REAL, tok0 REAL)");
-  for (const c of ["tg_msg INTEGER", "code TEXT", "tg_state TEXT"]) try { lc.db.exec("ALTER TABLE cards ADD COLUMN " + c); } catch {} try { lc.db.exec("ALTER TABLE cstop ADD COLUMN kind TEXT"); } catch {}
+  for (const c of ["tg_msg INTEGER", "code TEXT", "tg_state TEXT", "p_act REAL"]) try { lc.db.exec("ALTER TABLE cards ADD COLUMN " + c); } catch {} try { lc.db.exec("ALTER TABLE cstop ADD COLUMN kind TEXT"); } catch {}
   const confirmOn = () => !!lc._meta("confirm");
   const px = new Map(); // mint → { p, t }: the latest price read (Jupiter's price API, every poll_ms)
   const nowS = () => Date.now() / 1000;
@@ -99,7 +99,7 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
   async function cardAct(id, act, force = false) { const c = lc.db.prepare("SELECT * FROM cards WHERE id=?").get(Number(id)); if (!c) return { ok: false, why: "no such card" };
     if (c.state !== "pending") return { ok: false, why: `this card is already ${c.state}`, state: c.state };
     if (nowS() - c.t > CM.wait_s) { lc.db.prepare("UPDATE cards SET state='expired', act_t=? WHERE id=? AND state='pending'").run(c.t + CM.wait_s, c.id); return { ok: false, why: "expired (3 minutes passed)", state: "expired" }; }
-    if (act === "skip") { lc.db.prepare("UPDATE cards SET state='skipped', act_t=? WHERE id=? AND state='pending'").run(nowS(), c.id); return { ok: true, state: "skipped" }; }
+    if (act === "skip") { lc.db.prepare("UPDATE cards SET state='skipped', act_t=?, p_act=? WHERE id=? AND state='pending'").run(nowS(), px.get(c.mint)?.p ?? null, c.id); return { ok: true, state: "skipped" }; }
     if (act !== "buy") return { ok: false, why: "BUY or SKIP?" };
     if (!confirmOn()) return { ok: false, why: "CONFIRM is not on" };
     const q = px.get(c.mint), move = c.p0 > 0 && q ? q.p / c.p0 - 1 : null;
@@ -112,7 +112,7 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
     return { ok: false, why: r.why || "refused", state: "pending" }; }
   /** BUY-BACK (owner 3 Dec 00:21 UK): a coin already sold, bought again by his tap on its Sold row — 0.05 SOL now, at a fresh quote, any mode;
    *  it sells like a CONFIRM coin: a 40% trail from its high after the buy-back (Trail 25 / 40 / 50 / off, Half at 2×, sell buttons, 24 h) */
-  async function rebuy(mint) { if ((lc.inventory(mint)?.tok || 0) > 0) return { ok: false, why: "already held" }; if (!lc.db.prepare("SELECT 1 FROM orders WHERE mint=? AND side='sell' AND state='confirmed' LIMIT 1").get(mint)) return { ok: false, why: "only a coin the wallet has sold can be bought back here" };
+  async function rebuy(mint) { if ((lc.inventory(mint)?.tok || 0) > 0) return { ok: false, why: "already held" }; if (!lc.db.prepare("SELECT 1 FROM orders WHERE mint=? AND side='sell' AND state='confirmed' LIMIT 1").get(mint) && !lc.db.prepare("SELECT 1 FROM cards WHERE mint=? AND state IN ('skipped','expired','cleared') LIMIT 1").get(mint)) return { ok: false, why: "only a coin the wallet has sold, or a card you skipped, can be bought back here" };
     let p = null; try { p = lc.ex?.prices ? (await lc.ex.prices([mint]))[mint] ?? null : null; } catch {} if (p == null) return { ok: false, why: "no live price for this coin (probably dead) — not bought" }; px.set(mint, { p, t: nowS() });
     const book = lc.db.prepare("SELECT book FROM orders WHERE mint=? AND side='buy' ORDER BY id DESC LIMIT 1").get(mint)?.book || "BUY-BACK";
     const r = await lc.buy({ mint, book, mode: engine.mode, valueOf, signal: `rebuy ${mint.slice(0, 10)} ${Date.now()}`, ...(rpc && address ? { walletSol: balNow() } : {}) });
@@ -138,7 +138,7 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
   /** every poll_ms: prices for the open cards, the cards still being followed (20 min), and the CONFIRM coins held; expiries; the record of what each card's coin did */
   let polling = false;
   async function pollPrices() { if (polling) return; polling = true; try { const t = nowS();
-      for (const c of lc.db.prepare("SELECT id, t FROM cards WHERE state='pending' AND t < ?").all(t - CM.wait_s)) lc.db.prepare("UPDATE cards SET state='expired', act_t=? WHERE id=? AND state='pending'").run(c.t + CM.wait_s, c.id);
+      for (const c of lc.db.prepare("SELECT id, t, mint FROM cards WHERE state='pending' AND t < ?").all(t - CM.wait_s)) lc.db.prepare("UPDATE cards SET state='expired', act_t=?, p_act=? WHERE id=? AND state='pending'").run(c.t + CM.wait_s, px.get(c.mint)?.p ?? null, c.id);
       for (const c of lc.db.prepare("SELECT * FROM cards WHERE state='buying' AND order_id IS NOT NULL").all()) { const o = lc.db.prepare("SELECT state, why FROM orders WHERE id=?").get(c.order_id); if (o?.state === "confirmed") boughtCard(c, c.order_id); else if (o?.state === "failed" || o?.state === "expired") lc.db.prepare("UPDATE cards SET state=?, why=? WHERE id=?").run(t - c.t > CM.wait_s ? "expired" : "pending", `buy ${o.state}: ${String(o.why || "").slice(0, 120)}`, c.id); }
       const follow = lc.db.prepare("SELECT * FROM cards WHERE t > ?").all(t - CM.follow_s), held = lc.db.prepare("SELECT mint FROM cstop").all().map((r) => r.mint).filter((m) => lc.inventory(m)?.tok > 0);
       const mints = [...new Set([...follow.map((c) => c.mint), ...held])]; if (!mints.length || !lc.ex?.prices) return;
@@ -163,7 +163,13 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
       if (a?.m20 != null) { g.m20 += a.m20 - 1; g.m20n++; } if (a?.high != null) { g.high += a.high; g.highn++; } if (a?.low != null && a.low <= CM.rug_low) g.rugs++;
       if (c.state === "bought") { const r = tr.get(c.mint); if (r) { g.real_sol += r.result; g.real_n++; } } }
     for (const g of Object.values(sum)) { g.decide_s = g.decided ? Math.round(g.decide_s / g.decided) : null; g.m20 = g.m20n ? +(g.m20 / g.m20n).toFixed(3) : null; g.high = g.highn ? +(g.high / g.highn).toFixed(3) : null; g.real_sol = +g.real_sol.toFixed(4); }
-    return { on: confirmOn(), telegram: tgOn(), wait_s: CM.wait_s, ask_move: CM.ask_move, trails: CM.trails, default_trail: CM.trail, rug_low: CM.rug_low, cards, stops, summary: sum }; }
+    /* THE CARDS NOT BOUGHT, AS ROWS OF THE SOLD LIST (owner 3 Dec 00:34 UK: "include the skips… the same parameters… 6-hour tracking… the price we
+       were offered… an option to buy back"): market cap offered (at the signal) → at his answer; the paper copy's high within 6 hours; what the coin did after */
+    const skips = lc.db.prepare("SELECT * FROM cards WHERE state IN ('skipped','expired','cleared') ORDER BY id DESC LIMIT 150").all().map((c) => { const pe = engine.entries.get(c.paper), m6 = pe?.runner?.max6 ?? null, mx = pe?.runner?.maxX ?? null, a = c.after ? JSON.parse(c.after) : null, xa = c.p0 > 0 && c.p_act > 0 ? c.p_act / c.p0 : null;
+      return { skip: true, state: c.state, card: c.id, mint: c.mint, sym: c.sym, book: c.book, t: c.t, done_t: c.act_t ?? c.t, act_s: c.act_t != null ? Math.round(c.act_t - c.t) : null, paper: c.paper, held: false, sol_in: 0, sol_out: 0, result: null, orders: [], reason: c.state, info: c.info ? JSON.parse(c.info) : {}, after: a,
+        mc_buy: c.mc != null ? Math.round(c.mc) : null, mc_sold: c.mc != null && xa != null ? Math.round(c.mc * xa) : null, mc_pct: xa != null ? +((xa - 1) * 100).toFixed(1) : null,
+        ath6: m6 != null ? { x: +m6.toFixed(3), mc: c.mc != null ? Math.round(c.mc * m6) : null, after_s: pe.runner.max6T ?? null } : mx != null ? { x: +mx.toFixed(3), mc: c.mc != null ? Math.round(c.mc * mx) : null, after_s: null, all: true } : null }; });
+    return { on: confirmOn(), telegram: tgOn(), skips, wait_s: CM.wait_s, ask_move: CM.ask_move, trails: CM.trails, default_trail: CM.trail, rug_low: CM.rug_low, cards, stops, summary: sum }; }
   // HIS HAND SALES (ChatGPT re-check): every request is its OWN row in the journal (table hand) — from the paper button or the LIVE page, while
   // the buy is still unresolved or another order is open — and is sent as soon as it can; one row's update never touches another
   lc.db.exec("CREATE TABLE IF NOT EXISTS hand (id INTEGER PRIMARY KEY, mint TEXT, frac REAL, t REAL, state TEXT, order_id INTEGER, why TEXT)"); try { lc.db.exec("ALTER TABLE hand ADD COLUMN tries INTEGER"); } catch {} try { lc.db.exec("ALTER TABLE hand ADD COLUMN acked INTEGER"); } catch {} try { lc.db.exec("ALTER TABLE hand ADD COLUMN pos INTEGER"); } catch {}
