@@ -5474,3 +5474,8 @@ Card readings: QCOIN NEW-10M $42K, 584 holders, top 10 24%, bundlers 36% (50% at
 - Data 17:59. Commit 19ebf2c since 14:30. Memory 1,127 MB. Wallet 0.703 SOL; since CONFIRM start −0.318 SOL. QCOIN sold (owner); qSHIT 0.13×, qDog 0.15× still held.
 - Cards 17:14–17:52, all expired: Ax EASY 0.22× (rug); BITCOPE NEW-20M 0.34×; QUANTUM ×2 NEW-5M (one 0.16× rug, one 0.71×); QTC EASY 0.81×; SQL BACK100 $114K 1.39× at 20 min (high 1.76×); SHOEBILL NEW-5M high 1.74×; PQC FAST-5M $95K flat.
 - tg_errors 4 (+2), snipers_errors 5, price 3. Not chasing yet (counts small; cards arriving).
+
+### 18:25 UK — owner changes
+- ab8e369 (pushed 18:17): CONFIRM + buy-back buys get the automatic 40% trail again (owner 18:15). qSHIT / qDog keep "no trail" (a trail now would sell them at ~0.15×).
+- 2fc7ab1 (pushed 18:24): 2X-BUYBACK — a coin sold by its 40% trail (card or buy-back coin) is watched 60 min; if its price reaches 2× the price it was sold at, a card "2X-BUYBACK" (Telegram too) offers it; BUY = 0.05 SOL with the 40% trail; once per sale. Readings on that card are the coin's first card's (not fresh). The card's own 1/5/20-min record = the paper test. 509 tests pass.
+- Note to owner: 2× the sale price on a 40% trail ≈ 1.2× its earlier high — it buys a coin making a new high within the hour. No data on this trigger yet; COMEBACK (similar idea) is 3 of 12 up at 20 min, but q/acc 9.9× and QI 5.8× peaks.
