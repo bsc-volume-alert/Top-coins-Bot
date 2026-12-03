@@ -13,7 +13,9 @@ for (const b of base) { const fp = `${D}/tracks/${b.token}.csv`; if (!existsSync
   const t20 = r.cross?.[20000] ?? b.tDec, hype = b.hypeUsd || s.stats.hype; coins.push({ sym: b.sym, token: b.token, ev, t20, t50: r.cross?.[50000], hype, fee: b.fee || 0.03, rug: r.rugT, n: ev.length, last: ev.at(-1)?.[2] }); }
 // index of the last event at or before time t (state as of t); -1 if none
 const at = (c, t) => { let lo = 0, hi = c.ev.length - 1, a = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (c.ev[m][2] <= t) { a = m; lo = m + 1; } else hi = m - 1; } return a; };
-const lowBetween = (c, t0, t1) => { let lo = Infinity; for (const e of c.ev) if (e[2] >= t0 && e[2] <= t1 && e[3] < lo) lo = e[3]; return lo; };
+// low from the crossing trade itself (track times are rounded to 0.1 s, so the crossing is found by price: first trade at/after t0 that is at the level)
+// up to, not including, the decision moment — the same span the live engine uses.
+const lowBetween = (c, t0, t1, lvl = 20000) => { let lo = Infinity, on = false; for (const e of c.ev) { if (!on && e[2] >= t0 - 0.06 && e[3] * c.hype >= lvl * 0.995) on = true; if (on && e[2] <= t1 - 0.05 && e[3] < lo) lo = e[3]; } return lo; };
 // ---- entries: return decision time or null ----
 const ENT = { "IMM20": (c) => c.t20 };
 for (const N of [3, 5, 8, 10, 12, 15, 20, 30]) ENT[`HOLD20-${N}`] = (c) => (c.last >= c.t20 + N * 60 && lowBetween(c, c.t20, c.t20 + N * 60) * c.hype >= 16000 ? c.t20 + N * 60 : null);
@@ -21,26 +23,37 @@ for (const N of [10, 15]) ENT[`HOLD20-${N}@90`] = (c) => (c.last >= c.t20 + N * 
 for (const N of [10]) ENT[`HOLD20-${N}@60`] = (c) => (c.last >= c.t20 + N * 60 && lowBetween(c, c.t20, c.t20 + N * 60) * c.hype >= 12000 ? c.t20 + N * 60 : null);
 for (const N of [5, 10, 15]) ENT[`END20-${N}`] = (c) => { const i = at(c, c.t20 + N * 60); return c.last >= c.t20 + N * 60 && i >= 0 && c.ev[i][3] * c.hype >= 20000 ? c.t20 + N * 60 : null; }; // only the price at the end counts
 for (const N of [5, 10]) ENT[`UP20-${N}`] = (c) => { const i = at(c, c.t20 + N * 60); return c.last >= c.t20 + N * 60 && i >= 0 && c.ev[i][3] * c.hype >= 26000 && lowBetween(c, c.t20, c.t20 + N * 60) * c.hype >= 16000 ? c.t20 + N * 60 : null; }; // held AND 30% above $20K at the end
-for (const N of [3, 5, 10]) ENT[`HOLD50-${N}`] = (c) => (c.t50 != null && c.last >= c.t50 + N * 60 && lowBetween(c, c.t50, c.t50 + N * 60) * c.hype >= 40000 ? c.t50 + N * 60 : null);
+for (const N of [3, 5, 10]) ENT[`HOLD50-${N}`] = (c) => (c.t50 != null && c.last >= c.t50 + N * 60 && lowBetween(c, c.t50, c.t50 + N * 60, 50000) * c.hype >= 40000 ? c.t50 + N * 60 : null);
 ENT["IMM50"] = (c) => c.t50 ?? null;
 ENT["NEWHIGH-10"] = (c) => { const t0 = c.t20 + 600; let hi = 0; for (const e of c.ev) { if (e[2] <= t0) { if (e[3] > hi) hi = e[3]; } else if (e[3] > hi * 1.0 && lowBetween(c, c.t20, t0) * c.hype >= 16000) return e[2]; } return null; }; // held 10 min, then first new all-time high
 // ---- exits: simulate from entry index; return { out, t, why } ----
-function run(c, tDec, X) { const i0 = at(c, tDec + DELAY); if (i0 < 0) return null; const e0 = c.ev[i0], tok = buyTok(1, e0[3], e0[5], c.fee), tIn = tDec + DELAY; let peak = e0[3], left = 1, got = 0, armed = !X.arm, half = false;
+function run(c0, tDec, X, fee) { const c = fee != null ? { ...c0, fee } : c0; const i0 = at(c, tDec + DELAY); if (i0 < 0) return null; const e0 = c.ev[i0], tok = buyTok(1, e0[3], e0[5], c.fee), tIn = tDec + DELAY; var mcIn = e0[3]; let peak = e0[3], left = 1, got = 0, armed = !X.arm, half = false;
   const sellAt = (t, frac) => { const j = at(c, t + DELAY), e = c.ev[Math.max(j, i0)]; const h = sellHype(tok * left * frac, e[3], e[5], c.fee); got += h; left *= 1 - frac; return e; };
   for (let i = i0 + 1; i < c.ev.length; i++) { const e = c.ev[i], t = e[2], mc = e[3];
-    if (X.maxS && t > tIn + X.maxS) { sellAt(tIn + X.maxS - DELAY, 1); return { out: got, t: tIn + X.maxS, why: "time" }; }
+    if (X.maxS && t > tIn + X.maxS) { sellAt(tIn + X.maxS - DELAY, 1); return { out: got, t: tIn + X.maxS, why: "time", mcIn }; }
     if (mc > peak) peak = mc; const v = sellHype(tok, mc, e[5], c.fee);
     if (X.half && !half && v >= X.half) { sellAt(t, 0.5); half = true; }
-    if (X.tp && v >= X.tp) { sellAt(t, 1); return { out: got, t, why: "target" }; }
+    if (X.tp && v >= X.tp) { sellAt(t, 1); return { out: got, t, why: "target", mcIn }; }
     if (X.arm && !armed && v >= X.arm) armed = true;
-    if (X.sl && v <= 1 - X.sl) { sellAt(t, 1); return { out: got, t, why: "stop" }; }
-    if (X.trail && armed && mc <= peak * (1 - X.trail)) { sellAt(t, 1); return { out: got, t, why: "trail" }; } }
-  const e = c.ev.at(-1); got += sellHype(tok * left, e[3], e[5], c.fee); return { out: got, t: e[2], why: "end of data" }; }
+    if (X.sl && v <= 1 - X.sl) { sellAt(t, 1); return { out: got, t, why: "stop", mcIn }; }
+    if (X.trail && armed && mc <= peak * (1 - X.trail)) { sellAt(t, 1); return { out: got, t, why: "trail", mcIn }; } }
+  const e = c.ev.at(-1); got += sellHype(tok * left, e[3], e[5], c.fee); return { out: got, t: e[2], why: "end of data", mcIn }; }
 const EX = { "trail40": { trail: 0.4 }, "trail50": { trail: 0.5 }, "trail60": { trail: 0.6 }, "trail70": { trail: 0.7 }, "trail40 after +50%": { trail: 0.4, arm: 1.5 }, "trail50 after +50%": { trail: 0.5, arm: 1.5 }, "trail50 after +100%": { trail: 0.5, arm: 2 }, "trail60 after +100%": { trail: 0.6, arm: 2 },
   "sl25 then trail40 after +50%": { sl: 0.25, trail: 0.4, arm: 1.5 }, "sl50 then trail50 after +100%": { sl: 0.5, trail: 0.5, arm: 2 },
   "target +30%": { tp: 1.3 }, "target +50%": { tp: 1.5 }, "target +100%": { tp: 2 }, "target +200%": { tp: 3 }, "target +400%": { tp: 5 }, "target +50% sl25": { tp: 1.5, sl: 0.25 }, "target +50% sl50": { tp: 1.5, sl: 0.5 }, "target +100% sl50": { tp: 2, sl: 0.5 }, "target +100% sl25": { tp: 2, sl: 0.25 },
   "half at +100%, rest trail50": { half: 2, trail: 0.5 }, "half at +50%, rest trail50": { half: 1.5, trail: 0.5 }, "half at +50%, rest trail60 sl50": { half: 1.5, trail: 0.6, sl: 0.5 }, "half at +100%, rest target +400%": { half: 2, tp: 5 },
   "sell after 10 min": { maxS: 600 }, "sell after 30 min": { maxS: 1800 }, "sell after 60 min": { maxS: 3600 }, "sell after 3 h": { maxS: 10800 }, "hold to end": {} };
+// ---- reconcile mode: every LIVE paper position against the same rule replayed from the track (argument 4 = rec) ----
+if (process.argv[4] === "rec") { const LIVE_E = { "BUY20": "IMM20", "HOLD20-5": "HOLD20-5", "HOLD20-10": "HOLD20-10", "HOLD20-20": "HOLD20-20", "HOLD50-5": "HOLD50-5" }, LIVE_X = { TRAIL40: { trail: 0.4, maxS: 86400 }, QUICK: { tp: 1.5, sl: 0.25, maxS: 1800 } }, why = { "trailing stop": "trail", target: "target", stop: "stop", "time limit": "time" };
+  const byTok = Object.fromEntries(coins.map((c) => [c.token, c])); let n = 0, okIn = 0, okOut = 0, okWhy = 0; const bad = [], tot = {};
+  for (const p of s.pos) { const c = byTok[p.token]; if (!c || p.state !== "closed") continue; n++; const tS = ENT[LIVE_E[p.card]](c), k = p.card + "." + p.exit, T = (tot[k] ||= { live: 0, sim: 0, n: 0 });
+    if (tS == null) { bad.push(`${p.sym} ${k}: live bought, replay did not (live decision ${new Date(p.tDec * 1000).toISOString().slice(11, 19)})`); continue; }
+    const r = run(c, tS, LIVE_X[p.exit], p.fee), dIn = r.mcIn / p.mcInH - 1, dOut = r.out - p.outH; T.live += p.outH - 1; T.sim += r.out - 1; T.n++;
+    if (Math.abs(dIn) < 0.005) okIn++; if (Math.abs(dOut) < 0.02) okOut++; if (why[p.reason] === r.why) okWhy++;
+    if (Math.abs(dIn) >= 0.005 || Math.abs(dOut) >= 0.02 || why[p.reason] !== r.why) bad.push(`${p.sym} ${k}: decision Δ${(tS - p.tDec).toFixed(1)}s · buy mc live ${p.mcInH.toFixed(1)} replay ${r.mcIn.toFixed(1)} · out live ${p.outH.toFixed(3)} (${p.reason}) replay ${r.out.toFixed(3)} (${r.why}) · sold live ${new Date(p.tOut * 1000).toISOString().slice(11, 19)} replay ${new Date(r.t * 1000).toISOString().slice(11, 19)}`); }
+  for (const [cd, en] of Object.entries(LIVE_E)) for (const c of coins) { const tS = ENT[en](c); if (tS != null && !s.pos.some((p) => p.token === c.token && p.card === cd)) bad.push(`${c.sym} ${cd}: replay would buy (decision ${new Date(tS * 1000).toISOString().slice(11, 19)}), live did not — live verdict: ${JSON.stringify((s.pos.find((p) => p.token === c.token) || {}).state || "no position")}`); }
+  console.log(`reconcile: ${n} closed live positions · same buy price (±0.5%) ${okIn} · same proceeds (±0.02 HYPE) ${okOut} · same exit reason ${okWhy}`);
+  for (const [k, T] of Object.entries(tot)) console.log(`  ${k.padEnd(18)} n ${T.n}  live net ${T.live.toFixed(2)}  replay net ${T.sim.toFixed(2)}`); console.log(`differences (${bad.length}):`); for (const b of bad) console.log("  " + b); process.exit(0); }
 console.log(`coins with a track: ${coins.length} of ${base.length} eligible · events ${coins.reduce((a, c) => a + c.n, 0)} · data to ${new Date(Math.max(...coins.map((c) => c.last)) * 1000).toISOString().slice(0, 16)}`);
 const pct = (x) => (x >= 0 ? "+" : "") + (x * 100).toFixed(0) + "%", detail = {};
 for (const [en, ef] of Object.entries(ENT)) { const ins = coins.map((c) => ({ c, t: ef(c) })).filter((x) => x.t != null); console.log(`\n== ${en}: ${ins.length} buys`); if (!ins.length) continue;
