@@ -1,1 +1,1 @@
-elp031630 montra_export.mjs DB pos
+elc031630a montra_export.mjs DB coins 0 45
