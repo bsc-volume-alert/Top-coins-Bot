@@ -5545,3 +5545,8 @@ All paper buys 25 Nov → 3 Dec (all_paper.csv, book membership). h20 = half at 
 | NEW-FOUND | 10 | 30 Nov→now | −6.1% | 0 | none |
 - Verdict: 36 books, NONE positive without its best 3 buys. Owner is right that most were added and never closed with a verdict (CONFIRM-15/20/30, WAIT5-UP, NEW5M-FEE, FARM-21K, HH-BREAK, DIP15K, FAST-1M got no final write-up).
 - Proposed discipline: (1) this scorecard refreshed once a day in the checks; (2) every new book is created with a review size and a kill rule (e.g. 100 buys or 7 days; stop if negative without best 3); (3) a pause on new books until the scorecard routine runs.
+
+### Check 19:02 UK (3 Dec)
+- Data 18:56. Commit 2fc7ab1 since 18:20. Memory 1,086 MB. Wallet 0.664 SOL; since CONFIRM start −0.293 SOL (was −0.386 at 18:30).
+- PQS (B4vMzt, NEW-5M card 18:25): 40% trail sold it 18:39 → 2X-BUYBACK watch started; owner holds it again (40% trail) at 1.55×; PQS total +0.106 SOL. GRU (EASY, $8.6K) bought 18:48, trail-sold, −0.015 → watch started 18:55. QPC and fork (EASY) rugged, unanswered.
+- First 2X-BUYBACK watches running; no 2X card fired yet.
