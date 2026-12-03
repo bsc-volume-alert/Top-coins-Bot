@@ -5628,3 +5628,10 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - 2FA Hqvn71 still held: 0.0716 (+39%), down from 0.0754.
 - Cards 133–135 (BTC, bunker, ITT): 2 expired, 1 skipped.
 - Prices fresh (price_ok_t 21:16:35). Result since CONFIRM start −0.409 SOL over 54 trades (was −0.331/52). Wallet 0.519 SOL (21:15).
+
+### 21:38 UK check (valid11, 55d4941 = same code 5f3ce4a, restarted 21:27:32 to unstick the publisher; data 21:37)
+- Correction to my 21:18 entry: the FORTNITE 0.0696 "value" was wrong, not the sale. The 21:01 entry explains it (value used the card MC; the coin had already dumped before the 20:11 buy). Real result: 0.05 in, 0.0116 out (−77%).
+- BHtb53 (card 136): the 70% trail sold it at 21:23:05 (order 618) for 0.0194 SOL from 0.0515 cost (−62%). Card MC $150K at 21:12; by the 21:13:20 buy it was ~1.9× the card MC (m1 1.95); peak 2.44×; 20 min 0.67×. The 47 s wait more than doubled the entry price.
+- 2FA Hqvn71: value 0.0497 (−3%) on the own-price reading, against the +39–51% shown before 5f3ce4a. The earlier numbers were probably inflated the same way as FORTNITE's (not verified).
+- Cards 137 THINGS and 138 TIMMY expired; 139 OP_CAT was waiting at 21:35.
+- Result −0.447 SOL / 55 trades; wallet 0.5385 SOL (21:31). Prices fresh (21:32:48).
