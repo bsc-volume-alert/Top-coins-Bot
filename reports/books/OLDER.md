@@ -5364,3 +5364,7 @@ Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/to
 ### 15:38 UK — qascade (3GpMtT…, Meteora DBC launchpad "met-dbc") — why no card (owner asked)
 - 5M: MC $5.2K, 49 holders, vol $10K (fails NEW-5M and EASY on all three); 10M $8.4K/64/$13K; 15M $8.6K/77/$16K; 20M $9.5K/82/$17K. Fees not asked (failed earlier rules).
 - Slow starter: still under every new-coin bar at 20 min. No later book (HIT/BACK) has any record or note of it — no paper buy, no entry. A Meteora-DBC coin may not be on the pool feed the HIT books read until it migrates (not verified).
+
+### Check 15:40 UK 3 Dec (data 15:36) — new since 15:08
+- 19ebf2c, CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.8545 SOL at 15:34:55, nothing held, no new live order. Result since CONFIRM start −0.181 SOL (26 trades).
+- 2 new cards, both expired: BCAT EnH9Rs NEW-5M-EASY $11.3K → 5 min 0.89×, low 0.32×; SAFEBTC 91Xo3c FAST-5M $65.0K → 5 min 0.02× (rug). SHOEBILL final 20 min 0.38×.
