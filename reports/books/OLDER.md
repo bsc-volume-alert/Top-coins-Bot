@@ -4978,3 +4978,19 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - 7da7de3 running since 01:09:09, CONFIRM, live on, not paused, no mismatch, 0 errors, rss 826 MB. Wallet 0.0982 SOL at 01:19:18, nothing held, no CONFIRM buy yet. Live total −1.939 SOL.
 - CCP $15.7K expired → 5 min 0.33×, 20 min 0.49×. weenie $13.9K EXPIRED (no answer) → 5 min 1.90×, 20 min 2.21×, high 3.29× — the first missed winner. 2027 $15.9K skipped 117 s → 5 min 0.79×, low 0.28×. AXIS $36.1K pending (1 min 1.20×, high 1.90× so far).
 - Tally (7 decided): 4 skips all lower at 5 min (0.25–0.79×); 3 expired: 2 fell (0.33×, 0.39×), 1 ran (weenie 2.2×).
+
+### Check 3 Dec 01:56 UK (data 01:49:22)
+- 7da7de3 since 01:09:09. Memory 965 MB. Mode CONFIRM. Telegram reaches the owner (@YushaRumi is his account). He is setting Ismael-only alerts on the iPad; his Private Chats sound was "None". tg_errors 1 (one message edit failed), price errors 0.
+- **Cards since the last check:**
+  - hCAT (NEW-10M, $11.1K): skipped after 108 s. **Now +1,036% (11.4×) since the signal.** The biggest miss of the night.
+  - XBT: no answer; now −66%.
+  - BUFFVAULT: no answer; +36%.
+  - AXIS: no answer; +25%.
+- **Totals:**
+
+  | Answer | Cards | Average decision | 20 min later | High | Rugs |
+  |---|---|---|---|---|---|
+  | Skipped | 5 | 123 s | −55% | 3.19× (hCAT) | 3 |
+  | No answer | 6 | — | +3% | 1.73× | 2 |
+
+- **Wallet 0.0982 SOL** (one buy possible). Result −1.939. No trades and no COMEBACK paper buys yet. 0 refused to sign.
