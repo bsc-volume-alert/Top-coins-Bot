@@ -5563,3 +5563,9 @@ Tested each add-on on the 427 HIT50-ALL coins AND on 438 earlier unseen HIT50 co
 Live screen alone: 427 → 50 coins −2.9%, 1 dead; unseen → 65 coins +6.4%, 0 dead.
 - Only the first add-on stays positive on unseen coins with ~no extra rugs (≈8–11 extra cards a day), but its edge shrinks to +3.1% (≈ break-even after real costs) and no 5× runner on unseen coins.
 - Full ChatGPT prompt: reports/books/FULL_REVIEW_chatgpt_prompt.md.
+
+### Check 19:09 UK 3 Dec (data 19:06, state 19:04) — new since 18:52
+- 2fc7ab1, CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.7246 SOL at 19:04:47, nothing held. Since CONFIRM start −0.310 SOL (42 trades).
+- GRU 88FkZq NEW-5M-EASY card 117 $8.6K: BUY after 77 s, bought 18:48:57, sold by the 40% trail 18:55:11 for 0.0368 (−26%); coin then fell to low 0.24×.
+- PQS B4vMzt bought again 18:50:49 (rule; 2X-BUYBACK card 119 at $127.1K also shown, expired), owner sold 18:59:55 for 0.0608 (+22%).
+- Expired: fork → 20 min 0.23×; QPC NEW-5M-EASY → 0.26× at 5 min. SCAT 6zQswe NEW-5M $16.7K pending.
