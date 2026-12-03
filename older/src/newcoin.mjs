@@ -227,6 +227,26 @@ export class NewCoins {
     const waiting = y ? { created: y.created, symbol: y.symbol, launchpad: y.launchpad, age_s: Math.round(now - y.created), next: this.rules.filter((r) => !y.done[r.family]).map((r) => ({ book: r.family, at: y.created + r.at_s, in_s: Math.round(y.created + r.at_s - now) })) } : null;
     return { on: true, now, since: this.stats.since, kept_since: (() => { try { return this.store?.checksSince ? this.store.checksSince() : null; } catch { return null; } })(), rules: this.rules.map((r) => ({ book: r.family, at_s: r.at_s, mc: r.mc_min_usd, holders: r.holders_min, vol: r.vol_min_usd, fees: r.fees_min_sol, top10: r.top10 })), waiting, checks };
   }
+  /** COMEBACK (spec COMEBACK, owner 3 Dec 00:58 UK): the paper wallet's NEW-book buy of this coin is sold; its estimated worth fell to low_x or
+   *  lower since the sale and is now back at back_x → one paper buy (research, never the wallet), opened like every new-coin buy */
+  comeback(e, x, t, pxUsd) { const C = S.COMEBACK, E = this.engine; if (!C || E.inactive.has(C.family) || e.research || !e.families?.some((f) => S.NEW_BOOKS.includes(f))) return false;
+    const row = (e.versions || []).find((v) => v.policy === "mode") || (e.versions || []).find((v) => v.policy === "scale" && v.stop === S.MODE_STOP), ls = e.manual?.closed?.t ?? (row && row.status === "closed" ? row.exit?.t ?? null : null); // SOLD = the wallet row closed, or his hand sale of all of it
+    if (ls == null || t - ls > C.within_s) return false; const r = (e.runner ||= {}); if (r.cb) return false;
+    if (r.cbLow == null || x < r.cbLow) { r.cbLow = +x.toFixed(4); E.dirty.add(e.id); } if (!(r.cbLow <= C.low_x) || !(x >= C.back_x)) return false;
+    const first = [...E.entries.values()].filter((o) => o.mint === e.mint && !o.research && o.fill && o.status !== "cancelled").sort((a, b) => a.fill.t - b.fill.t)[0]; if (first && first.id !== e.id) return false; // the wallet's own (first) buy only
+    r.cb = { t: +t.toFixed(1), x: +x.toFixed(4), low: r.cbLow }; E.dirty.add(e.id); const K = this.fk(C.family); K.started = (K.started || 0) + 1;
+    const dec = e.token?.decimals ?? E.coins.get(e.mint)?.info?.decimals; this.watch(e.mint, dec, null); const mc = e.signalMc != null ? e.signalMc * x : null, out = {};
+    const n = E.openDirect({ mint: e.mint, family: C.family, t, mc, px: pxUsd, features: { age_s: Math.round(t - (E.coins.get(e.mint)?.created ?? e.t)), mc, figures_from: "the first buy (" + e.families[0] + ") and its after-sale follow" },
+      detail: { first: e.id, first_book: e.families[0], first_mc: e.signalMc != null ? Math.round(e.signalMc) : null, sold_t: +ls.toFixed(1), low_x: r.cbLow, back_x: +x.toFixed(4), since_sale_s: Math.round(t - ls) },
+      trigger: { px_usd: pxUsd, src: `sold, fell to ${r.cbLow.toFixed(2)}× its cost, back to ${x.toFixed(2)}×`, coverage: "the after-sale follow, once a minute" }, tags: { valuation: "ESTIMATED: the first buy's market cap × what that buy would be worth now (price × tokens)" }, token: { decimals: dec } }, out);
+    if (!n) { K.not_opened = (K.not_opened || 0) + 1; return false; } if (e.gate) n.gate = { ...e.gate, kind: "the first buy's reading (not asked again)" }; this.store?.saveEntry(n); K.bought = (K.bought || 0) + 1; return true; }
+  /** COMEBACK's look at every sold NEW-book buy once a minute: its worth now from an open row that has sold nothing (its own price), or else
+   *  the after-sale estimate (runnerPass, when every row is sold) */
+  comebackPass() { const C = S.COMEBACK, E = this.engine; if (!C || E.inactive.has(C.family)) return 0; const t = this.now(); let n = 0;
+    for (const e of E.entries.values()) { if (e.pop !== S.NEW_POP || e.status !== "filled" || e.research || e.runner?.cb || !e.families?.some((f) => S.NEW_BOOKS.includes(f))) continue;
+      const v = (e.versions || []).find((x) => (x.status === "open" || x.status === "scaling" || x.status === "selling") && !(x.got > 0) && x.lastX != null && t - (x.lastT ?? 0) < 120);
+      const x = v ? v.lastX : e.runner?.estT != null && t - e.runner.estT < 120 ? e.runner.lastX : null; if (x == null) continue;
+      if (this.comeback(e, x, t, null)) n++; } return n; }
   /** AFTER THE SALE (spec NEW_FOLLOW_S, owner 26 Nov 2026 06:07 UK "2 hours is fine"): every buy whose rows are all sold is looked
    *  at every NEW_RUNNER_S seconds for two hours after its last sale — one token-data request for all of them, the value an
    *  estimate (price × tokens − one transaction cost). At the two-hour mark a buy worth less than it cost is finished; one still
@@ -244,6 +264,7 @@ export class NewCoins {
     const t = this.now(), su = this.solUsd(t); if (!(su > 0)) { R.no_sol_usd = (R.no_sol_usd || 0) + 1; return 0; }
     const confirm = [];
     for (const e of need) { const p = px.get(e.mint); if (!(p > 0)) { R.no_price++; continue; } const x = Math.max(0, (p * e.fill.tok) / su - S.TX_COST_SOL) / COST, hi = e.runner.maxX; // price × tokens bought, in SOL, less one transaction cost — no fees or price impact: an upper estimate
+      if (this.comeback(e, x, t, p)) n++; // COMEBACK (spec): sold, fell, back to its cost — a paper buy
       if (E.runnerEstimate(e.id, x, t)) { n++; R.priced++; if (x >= S.NEW_CONFIRM_X && x > (hi ?? 0) && x >= (e.runner.lastConfirm?.est_x ?? 0) * S.NEW_CONFIRM_STEP) confirm.push([e, x]); } }
     // a new estimated high worth confirming: ONE real sell quote for the whole original holding, the biggest first, a few per look at most
     confirm.sort((a, b) => b[1] - a[1]);
@@ -426,5 +447,5 @@ export class NewCoins {
     const loop = async () => { while (!this.stopped) { const t0 = Date.now(); try { await this.check(); this.save(); } catch (e) { this.log("[new coins] " + e.message); } await new Promise((r) => setTimeout(r, Math.max(1000, S.NEW_CHECK_S * 1000 - (Date.now() - t0)))); } }; loop();
     const disc = async () => { while (!this.stopped) { const t0 = Date.now(); try { await this.foundPass(); if (Date.now() / 1000 - this.recAt >= S.FOUND.recon_every_s / S.FOUND.lists.length) { this.recAt = Date.now() / 1000; await this.reconcile(); } } catch (e) { this.log("[new coins] discovery: " + e.message); } await new Promise((r) => setTimeout(r, Math.max(1000, S.FOUND.pending_every_s * 1000 - (Date.now() - t0)))); } }; disc();
     const fol = async () => { while (!this.stopped) { const t0 = Date.now(); try { await this.followPass(); } catch (e) { this.log("[new coins] follow-up books: " + e.message); } await new Promise((r) => setTimeout(r, Math.max(200, S.FOLLOW_EVERY_S * 1000 - (Date.now() - t0)))); } }; fol(); // the follow-up books' own clock (spec FOLLOW_EVERY_S)
-    const follow = async () => { while (!this.stopped) { const t0 = Date.now(); try { this.lastRunner = this.now(); await this.runnerPass(); } catch (e) { this.log("[new coins] after the sale: " + e.message); } await new Promise((r) => setTimeout(r, Math.max(1000, S.NEW_RUNNER_S * 1000 - (Date.now() - t0)))); } }; follow(); } // its own clock: every NEW_RUNNER_S seconds whatever the looks and checks are doing
+    const follow = async () => { while (!this.stopped) { const t0 = Date.now(); try { this.lastRunner = this.now(); await this.runnerPass(); try { this.comebackPass(); } catch (e) { this.stats.last_error = "comeback: " + String(e.message).slice(0, 80); } } catch (e) { this.log("[new coins] after the sale: " + e.message); } await new Promise((r) => setTimeout(r, Math.max(1000, S.NEW_RUNNER_S * 1000 - (Date.now() - t0)))); } }; follow(); } // its own clock: every NEW_RUNNER_S seconds whatever the looks and checks are doing
 }
