@@ -5147,3 +5147,12 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - tg_errors 2 (no change). price_errors 1 (first one).
 - COMEBACK paper: new q/acc 08:00 $35K, +22% at 20 min, max 2.33×. QI's max now 4.55× (it was −31% at 20 min, then ran). 9 buys: 2 up at 20 min (SFC +41%, q/acc +22%), 7 down; max ≥2× on SFC, SENTRY, q/acc and QI.
 - Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
+
+### Check 08:55 UK (3 Dec)
+- Data 08:48 (fresh). Commit 7da7de3 since 01:09:09. Memory 1,081 MB. Mode CONFIRM.
+- New cards since 08:10: q/acc BACK100 $110K (08:21, expired; 1.80× at 20 min, high 2.35×); BUTTHOLE NEW-5M $14K (08:41, pending; high 1.36×).
+- q/acc is the runner of the morning: CONFIRM card at $26K (07:40, NEW-10M) and again at $110K (BACK100), both expired unanswered. COMEBACK paper from $35K max 5.15× (~$180K).
+- Summary: no answer 44 cards, 20-min avg +4.8%, 22 rugs; skipped 5. Nothing bought.
+- tg_errors 2, price_errors 1 (no change).
+- COMEBACK paper: 10 buys (new Q-Cat 08:39 $47K, 20 min not yet). Up at 20 min: SFC +41%, q/acc +22%. Max ≥2×: q/acc 5.15×, QI 4.55×, SFC 2.89×, SENTRY 2.26×.
+- Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
