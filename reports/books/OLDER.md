@@ -5208,3 +5208,19 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - tg_errors 2, price_errors 1 (no change).
 - COMEBACK paper: new BUTTHOLE 10:52 $14K, −5% at 20 min (max 1.22×). 11 buys: 2 up at 20 min, 9 down; maxes q/acc 9.88×, QI 5.80×, SFC 2.89×, SENTRY 2.26×.
 - Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
+
+### Check 12:03 UK (3 Dec)
+- Data 12:01 (fresh). Commit 7da7de3 since 01:09:09. Memory 1,075 MB. Mode CONFIRM.
+- Busy half hour, 8 cards 11:16–11:49, all expired (no answer):
+  - PqSaylor NEW-5M $19K: 0.23× at 20 min (rug)
+  - Tom FAST-3M $45K: 1.11× at 20 min
+  - QAL (Gqnq57) NEW-5M $18K: 0.84× at 20 min, high 2.49×
+  - same QAL (Gqnq57) HIT50-NOW $51K: 0.05× at 20 min (rug)
+  - QAL (EyREne, a different coin) NEW-20M $42K: 1.79× at 20 min
+  - PRUNCE NEW-5M $14K: high 2.95×, 0.76× at 20 min
+  - Q NEW-5M $10K: 0.73× at 5 min
+  - QAL (EyREne) BACK100 $114K: 0.85× at 5 min
+- Summary: no answer 57 cards, 20-min avg −2.0%, 26 rugs; skipped 5. Nothing bought.
+- tg_errors 2, price_errors 1 (no change).
+- COMEBACK paper: no new buys (11; maxes q/acc 9.88×, QI 5.80×).
+- Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
