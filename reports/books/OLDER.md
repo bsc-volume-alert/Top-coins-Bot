@@ -5089,3 +5089,11 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 ### Check 06:14 UK 3 Dec (data 06:06) — owner away
 - 7da7de3, CONFIRM, not paused, no mismatch, 0 errors, no restart. Wallet 0.0982 SOL, nothing held, no live order. Live total −1.939 SOL.
 - 2 expired: Edward FoPTrP NEW-5M $14.0K → 5 min 0.51×, 20 min 0.36× (high 1.99×); FAST-5M 742zTj (no name) $45.2K → high 1.19× so far. NIO 4P3P7t NEW-5M $17.5K pending. None over 2× at 20 min.
+
+### Check 06:13 UK (3 Dec)
+- Data 06:06 (fresh). Commit 7da7de3 since 01:09:09. Memory 924 MB. Mode CONFIRM.
+- New cards since 05:35: 35 FAST-5M $45K at 06:01, no ticker in data (mint 742zTj…pump, older coin first bought 1 Dec), expired, high 1.19×; 36 NIO NEW-5M $17K at 06:03, pending, high 1.14×.
+- Summary: no answer 30 cards, 20-min avg +6.3%, 14 rugs; skipped 5. Nothing bought.
+- tg_errors still 1, price errors 0.
+- COMEBACK paper: no new buys (still 5, all −15% to −25%).
+- Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
