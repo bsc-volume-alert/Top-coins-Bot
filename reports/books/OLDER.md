@@ -5686,3 +5686,12 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Expired: 156 Schrödinger (0.49×) and 158 QDOGE (0.26×).
 - Result −0.472 SOL / 69 trades; wallet 0.372 SOL (23:07, three coins held ≈0.19).
 - The other chat has added nothing since 22:51, so the "older-data silent" note is still unanswered.
+
+### 23:34 UK check (55d4941, CONFIRM, data 23:29:15, prices fresh 23:27:46)
+- HOPE 42sTZW: card 159 (NEW-5M, $21.9K), BUY at 89 s (23:10:02). Cost 0.0515, value 0.1310 (+154%). Card high 2.97×. A second HOPE card, 164 (BACK50, $51K), was pending.
+- QCOIN 4r6hxQ: hand-sold 23:11:50 for 0.0612 (+22%). Bought back on 2X-BUYBACK card 160 at 23:14:08 (0.05); value 0.0549 (+10%).
+- FALQ Fp2Gh2: hand-sold 23:11:55 for 0.0600 (+16%). Page buy-back at 23:17:26 (0.05); value 0.0565 (+13%). Card 162 (HIT50-NOW) was skipped.
+- s/acc EeP2yY: card 161 ($16.8K), BUY at 91 s (23:14:05); hand-sold 23:18:24 for 0.0352 (−30%). The coin is now at 0.19× of card.
+- PQM 5LTxai: hand-sold 23:24:45 for 0.0437 (−15%). It had reached 2.0× of card (m20 1.88) before falling to 0.73×.
+- grunt (163) skipped. SC (165) was pending.
+- Result −0.423 SOL / 77 trades (up from −0.472); wallet 0.370 SOL (23:27) plus three coins held ≈0.242.
