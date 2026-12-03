@@ -44,7 +44,7 @@ test("the rule numbers are the owner's: 5 minutes — cap over $10K, over 100 ho
   assert.deepEqual(R10, { family: "NEW-10M", at_s: 600, mc_min_usd: 10_000, holders_min: 150, vol_min_usd: 50_000, fees_min_sol: 3.5, top10: [0.16, 0.3] });
   // 15 and 20 minutes (owner 23:32 UK): holders over 200, $100K traded, fees 5 SOL, top 10 16–30% since 27 Nov 14:15 UK — the same at both ages
   assert.deepEqual(S.NEW_COIN.slice(2), [{ family: "NEW-15M", at_s: 900, mc_min_usd: 10_000, holders_min: 200, vol_min_usd: 100_000, fees_min_sol: 5, top10: [0.16, 0.3] }, { family: "NEW-20M", at_s: 1200, mc_min_usd: 10_000, holders_min: 200, vol_min_usd: 100_000, fees_min_sol: 5, top10: [0.16, 0.3] }]);
-  assert.deepEqual(S.NEW_BOOKS, ["NEW-5M", "NEW-5M-EASY", "NEW-10M", "NEW-15M", "NEW-20M"]); assert.deepEqual(S.NEW_EASY, { family: "NEW-5M-EASY", at_s: 300, mc_min_usd: 9_000, holders_min: 100, vol_min_usd: 20_000, fees_min_sol: 1.5, top10: [0.16, 0.3] });
+  assert.deepEqual(S.NEW_BOOKS, ["NEW-5M", "NEW-5M-EASY", "NEW-10M", "NEW-15M", "NEW-20M"]); assert.deepEqual(S.NEW_EASY, { family: "NEW-5M-EASY", at_s: 300, mc_min_usd: 8_000, holders_min: 85, vol_min_usd: 20_000, fees_min_sol: 1.5, top10: [0.16, 0.3] });
   const j = (f, r = R5) => judgeMeasure({ mc: 10_001, holders: 101, vol: 30_000, top_jup: 0.2, ...f }, r);
   assert.deepEqual(j({}), { mc: true, holders: true, vol: true, top_jup: true });
   assert.equal(j({ mc: 10_000 }).mc, false, "over $10K, not $10K itself"); assert.equal(j({ holders: 100 }).holders, false, "over 100"); assert.equal(j({ vol: 29_999 }).vol, false); assert.equal(j({ top_jup: 0.301 }).top_jup, false);
