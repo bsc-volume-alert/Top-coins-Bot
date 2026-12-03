@@ -67,7 +67,7 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
   const nowS = () => Date.now() / 1000;
   const cs = (mint) => lc.db.prepare("SELECT * FROM cstop WHERE mint=?").get(mint) || null;
   const cardOf = (mint) => { const o = lc.db.prepare("SELECT signal FROM orders WHERE mint=? AND side='buy' AND state='confirmed' ORDER BY id DESC LIMIT 1").get(mint); const m = /^card (\d+)$/.exec(o?.signal || ""); return m ? lc.db.prepare("SELECT * FROM cards WHERE id=?").get(Number(m[1])) : null; };
-  const paperAny = (mint) => paperOf(mint) ?? cardOf(mint)?.paper ?? (() => { const o = lc.db.prepare("SELECT signal FROM orders WHERE mint=? AND side='buy' AND state='confirmed' AND signal LIKE 'paper %' ORDER BY id DESC LIMIT 1").get(mint); const m = /paper (\d+)/.exec(o?.signal || ""); return m ? Number(m[1]) : null; })(); // the paper buy a coin came from (display only — a CONFIRM coin never follows a paper row)
+  const paperAny = (mint) => paperOf(mint) ?? cardOf(mint)?.paper ?? (() => { const o = lc.db.prepare("SELECT signal FROM orders WHERE mint=? AND side='buy' AND state='confirmed' AND signal LIKE 'paper %' ORDER BY id DESC LIMIT 1").get(mint); const m = /paper (\d+)/.exec(o?.signal || ""); return m ? Number(m[1]) : lc.db.prepare("SELECT paper FROM cards WHERE mint=? ORDER BY id DESC LIMIT 1").get(mint)?.paper ?? null; })(); // the paper buy a coin came from (a BUY-BACK: the coin's latest card — owner 3 Dec 14:11 UK: "when I rebuy… all the information and market cap as per normal") (display only — a CONFIRM coin never follows a paper row)
   function cValue(mint) { const s = cs(mint), inv = lc.inventory(mint), q = px.get(mint); if (!s || !inv || !(inv.tok > 0) || !q || !(s.p_buy > 0) || !(s.tok0 > 0) || s.sol0 == null) return null; return s.sol0 * (inv.tok / s.tok0) * (q.p / s.p_buy); }
   let mkRowF = null; import("../page.mjs").then((m) => { mkRowF = m.mkRow; }).catch(() => {});
   function makeCard(e, book) { if (lc.db.prepare("SELECT id FROM cards WHERE paper=?").get(e.id)) return; if (lc.standby || lc.paused) { stats.refused["CONFIRM: no card while live is stopped or paused"] = (stats.refused["CONFIRM: no card while live is stopped or paused"] || 0) + 1; return; }
@@ -97,14 +97,14 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
   async function tgCard(id) { if (!tgOn()) return; const c = lc.db.prepare("SELECT * FROM cards WHERE id=?").get(id); if (!c) return; const m = await tgSend(tgText(c, `✋ <b>CONFIRM</b> — 3 minutes to decide`), tgBtns(c)); if (m != null) lc.db.prepare("UPDATE cards SET tg_msg=?, tg_state='pending' WHERE id=?").run(m, id); }
   /** the Telegram message follows the card: bought / skipped / expired / cleared; "still buy?" when the price moved */
   async function tgSync() { if (!tgOn()) return; for (const c of lc.db.prepare("SELECT * FROM cards WHERE tg_msg IS NOT NULL AND state != COALESCE(tg_state,'') AND state != 'buying'").all()) {
-      const head = { bought: "✅ <b>BOUGHT</b> — 0.05 SOL (40% trail)", skipped: "⏭ skipped", expired: "⌛ expired — not bought", cleared: "✖ CONFIRM switched off — not bought", pending: `✋ <b>CONFIRM</b>${c.why ? " — " + tgEsc(c.why) : ""}` }[c.state] || c.state;
+      const head = { bought: "✅ <b>BOUGHT</b> — 0.05 SOL (no auto stop — set one on the page)", skipped: "⏭ skipped", expired: "⌛ expired — not bought", cleared: "✖ CONFIRM switched off — not bought", pending: `✋ <b>CONFIRM</b>${c.why ? " — " + tgEsc(c.why) : ""}` }[c.state] || c.state;
       try { await tgEdit(c.tg_msg, tgText(c, head), c.state === "pending" ? tgBtns(c, c.why && /moved/.test(c.why) ? Number(/([+-]?\d+)%/.exec(c.why)?.[1]) / 100 : null) : null); lc.db.prepare("UPDATE cards SET tg_state=? WHERE id=?").run(c.state, c.id); } catch (x) { stats.tg_errors = (stats.tg_errors || 0) + 1; lc.db.prepare("UPDATE cards SET tg_state=? WHERE id=?").run(c.state, c.id); } } }
   /** a tap on a Telegram button: the card's one-time code must match */
   async function tgAct(id, code, act, force) { const c = lc.db.prepare("SELECT id, code FROM cards WHERE id=?").get(Number(id)); if (!c || !c.code || c.code !== String(code || "")) return { ok: false, why: "this link is not valid" }; const r = await cardAct(c.id, act, force);
     if (r.ask) { lc.db.prepare("UPDATE cards SET why=? WHERE id=?").run(`price moved ${r.move >= 0 ? "+" : ""}${Math.round(r.move * 100)}% — tap STILL BUY`, c.id); lc.db.prepare("UPDATE cards SET tg_state='ask' WHERE id=?").run(c.id); } tgSync().catch(() => {}); return r; }
   function boughtCard(c, oid) { const o = lc.db.prepare("SELECT * FROM orders WHERE id=?").get(oid); lc.db.prepare("UPDATE cards SET state='bought', order_id=?, why=NULL WHERE id=?").run(oid, c.id);
     const q = px.get(c.mint); lc.db.prepare("INSERT OR REPLACE INTO cstop (mint, card, trail, half, p_buy, peak, t, sol0, tok0, kind) VALUES (?,?,?,?,?,?,?,?,?, 'confirm')").run(c.mint, c.id, CM.trail, 0, q?.p ?? null, 1, nowS(), o?.sol_spent ?? o?.sol_in ?? null, o?.tok_out ?? null);
-    log(`[live] CONFIRM BOUGHT ${c.sym || c.mint.slice(0, 6)} (card ${c.id}) — stop: ${Math.round(CM.trail * 100)}% trail`); }
+    log(`[live] CONFIRM BOUGHT ${c.sym || c.mint.slice(0, 6)} (card ${c.id}) — stop: ${CM.trail ? Math.round(CM.trail * 100) + "% trail" : "none (owner sets it)"}`); }
   /** his BUY / SKIP on a card. act "buy": a fresh quote now (every usual check); a move of ask_move or more since the card asks once (force=1 to buy) */
   async function cardAct(id, act, force = false) { const c = lc.db.prepare("SELECT * FROM cards WHERE id=?").get(Number(id)); if (!c) return { ok: false, why: "no such card" };
     if (c.state !== "pending") return { ok: false, why: `this card is already ${c.state}`, state: c.state };
@@ -121,14 +121,14 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
     lc.db.prepare("UPDATE cards SET state='pending', order_id=NULL, why=? WHERE id=? AND state='buying'").run(String(r.why || "refused").slice(0, 200), c.id); stats.refused[r.why] = (stats.refused[r.why] || 0) + 1;
     return { ok: false, why: r.why || "refused", state: "pending" }; }
   /** BUY-BACK (owner 3 Dec 00:21 UK): a coin already sold, bought again by his tap on its Sold row — 0.05 SOL now, at a fresh quote, any mode;
-   *  it sells like a CONFIRM coin: a 40% trail from its high after the buy-back (Trail 25 / 40 / 50 / off, Half at 2×, sell buttons, 24 h) */
+   *  it sells like a CONFIRM coin: no automatic stop since 3 Dec 14:10 UK (Trail 25 / 40 / 50 / off, Half at 2×, sell buttons, 24 h) */
   async function rebuy(mint) { if ((lc.inventory(mint)?.tok || 0) > 0) return { ok: false, why: "already held" }; if (!lc.db.prepare("SELECT 1 FROM orders WHERE mint=? AND side='sell' AND state='confirmed' LIMIT 1").get(mint) && !lc.db.prepare("SELECT 1 FROM cards WHERE mint=? AND state IN ('skipped','expired','cleared') LIMIT 1").get(mint)) return { ok: false, why: "only a coin the wallet has sold, or a card you skipped, can be bought back here" };
     let p = null; try { p = lc.ex?.prices ? (await lc.ex.prices([mint]))[mint] ?? null : null; } catch {} if (p == null) return { ok: false, why: "no live price for this coin (probably dead) — not bought" }; px.set(mint, { p, t: nowS() });
     const book = lc.db.prepare("SELECT book FROM orders WHERE mint=? AND side='buy' ORDER BY id DESC LIMIT 1").get(mint)?.book || "BUY-BACK";
     const r = await lc.buy({ mint, book, mode: engine.mode, valueOf, signal: `rebuy ${mint.slice(0, 10)} ${Date.now()}`, ...(rpc && address ? { walletSol: balNow() } : {}) });
     if (!r.ok) { if (r.why) stats.refused[r.why] = (stats.refused[r.why] || 0) + 1; return { ok: false, why: r.state && r.id != null && r.state !== "failed" ? "sent — waiting for the chain" : r.why || "refused" }; }
     const o = lc.db.prepare("SELECT * FROM orders WHERE id=?").get(r.id); lc.db.prepare("INSERT OR REPLACE INTO cstop (mint, card, trail, half, p_buy, peak, t, sol0, tok0, kind) VALUES (?,?,?,?,?,?,?,?,?, 'rebuy')").run(mint, null, CM.trail, 0, p, 1, nowS(), o?.sol_spent ?? o?.sol_in ?? null, o?.tok_out ?? null);
-    stats.bought++; balance(); log(`[live] BUY-BACK ${mint.slice(0, 6)} 0.05 SOL — stop: ${Math.round(CM.trail * 100)}% trail`); return { ok: true, bought: true }; }
+    stats.bought++; balance(); log(`[live] BUY-BACK ${mint.slice(0, 6)} 0.05 SOL — stop: ${CM.trail ? Math.round(CM.trail * 100) + "% trail" : "none (owner sets it)"}`); return { ok: true, bought: true }; }
   /** a CONFIRM coin's stop: trail 0.25 / 0.40 / 0.50 or null (none); half at 2× on/off. Kept in the journal. */
   function setStop(mint, { trail, half } = {}) { const s = cs(mint); if (!s) return { ok: false, why: "not a CONFIRM coin" };
     if (trail !== undefined) { if (trail !== null && !CM.trails.includes(trail)) return { ok: false, why: "trail 25 / 40 / 50 or off" }; lc.db.prepare("UPDATE cstop SET trail=? WHERE mint=?").run(trail, mint); }
@@ -275,6 +275,8 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
    *  per coin traded since live trading first started — SOL in, SOL back, fees, result (coins still held at their value now), each order's tx */
   // P&L RESET (owner 3 Dec 13:46 UK: "reset the P&L since I've made the confirm button… start again"): the ledger, the result and the
   // time boxes count from pnl_since — set once to the first CONFIRM card's time (the CONFIRM era). first_start is kept untouched.
+  // NO AUTOMATIC STOP (owner 3 Dec 14:10 UK): the 40% trail that the coins held at that moment were given by default is taken off, once.
+  if (!lc._meta("cstop_default_off")) { const n = lc.db.prepare("UPDATE cstop SET trail=NULL WHERE trail=0.4").run().changes; lc._meta("cstop_default_off", { t: Date.now() / 1000, n }); if (n) log(`[live] CONFIRM: the default 40% trail taken off ${n} held coin(s) (owner: no stop loss)`); }
   if (!lc._meta("pnl_since")) { const c0 = lc.db.prepare("SELECT MIN(t) t FROM cards").get()?.t; lc._meta("pnl_since", { t: c0 ?? Date.now() / 1000, why: "CONFIRM era (owner 3 Dec 13:46 UK)" }); }
   const pnlStart = () => { const a = lc._meta("first_start"), b = lc._meta("pnl_since"); return a ? { t: Math.max(a.t, b?.t ?? 0) } : null; };
   function trades() { const st = pnlStart(); if (!st) return []; const by = new Map();

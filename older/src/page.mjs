@@ -490,8 +490,10 @@ function LHEAD(c2){return '<tr><th>coin</th><th>'+c2+'</th><th>now</th><th style
 function LGROUP(t){var g=null;(PHG||[]).forEach(function(x){if(!g&&!x.t.rs&&(x.rows||[]).some(function(r){return r.id===t.paper}))g=x});if(g)return g;
  var B=(LASTJ&&LASTJ.books)||{},r=null,bk=[];Object.keys(B).forEach(function(k){(B[k]||[]).forEach(function(x){if(x.id!==t.paper||x.fill_t==null)return;if(!r||(x.w===1&&r.w!==1))r=x;var f=x.fb||k;if(f!=='HIT50-ALL'&&bk.indexOf(f)<0)bk.push(f)})});
  if(!r)return null;return {t:r,rows:[r],books:bk.length?bk:[t.book||''],now:r.hx,best:r.hx,hi:r.hi,lq:r}}
+/* a coin held from a CONFIRM card or a BUY-BACK: now and high on OUR buy (owner 3 Dec 14:11 UK) — the paper row may be sold or from an earlier buy */
+function LGROUPC(t,held){var g=LGROUP(t),s=held&&CSTOP&&CSTOP[t.mint];if(!g||!s||s.x==null)return g;var o={};for(var k in g)o[k]=g[k];o.now=s.x;o.best=s.peak!=null?Math.max(s.peak,s.x):s.x;return o}
 /* CONFIRM (owner 2 Dec 2026 23:00 UK): the cards at the top of the LIVE page — every wallet buy signal waits for BUY / SKIP (3 minutes);
-   a coin bought here sells on its own stop (default 40% trail; 25 / 40 / 50 / off; half at 2× on or off), set on its Held now row */
+   a coin bought here has NO automatic stop (owner 3 Dec 14:10 UK); the 25 / 40 / 50 buttons add a trail; half at 2× on or off, set on its Held now row */
 var CSTOP={},CASK={},CMSG={},CSEEN=null,CSND=false;try{CSND=localStorage.getItem('csnd')==='1'}catch(e){}
 function CBEEP(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var a=CBEEP.a||(CBEEP.a=new A()),o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=880;g.gain.value=0.15;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+0.25)}catch(e){}}
 function CSOUND(){CSND=!CSND;try{localStorage.setItem('csnd',CSND?'1':'0')}catch(e){}if(CSND)CBEEP();REALB=0;REAL()}
@@ -544,7 +546,7 @@ function LROW(t,held){if(t.skip)return LSKIP(t);var sol=function(x){return x==nu
  /* ATH WITHIN 6 HOURS, ITS OWN COLUMN (owner 1 Dec 15:41 UK): the highest market cap since the buy, watched until 6 h after it (refreshed with the page); after 6 h it is final */
  var end=t.t+6*3600,open=Date.now()/1000<end,ath=t.ath6?'<b style="font-size:16px;color:#ffd166">'+KD(t.ath6.mc)+'</b> <b class="'+(t.ath6.x>=1?'up':'dn')+'">'+t.ath6.x.toFixed(2)+'x</b>'+(t.ath6.after_s!=null?'<div class="small" style="color:#ffd166">'+(t.ath6.after_s<3600?Math.round(t.ath6.after_s/60)+' min':(t.ath6.after_s/3600).toFixed(1)+' h')+' after the buy</div>':'')+'<div class="mut small">'+(t.ath6.all?'high so far (before 6 h tracking)':open?'watching until '+HM(end):'final')+'</div>':'<span class="mut">—</span>';
  extra=ath+'</td><td style="white-space:nowrap">'+extra;
- var g=LGROUP(t);if(g)return HROW(g,{sell:sb,extra:extra});
+ var g=LGROUPC(t,held);if(g)return HROW(g,{sell:sb,extra:extra});
  return '<tr><td style="white-space:normal;min-width:150px"><a class="coin" style="font-size:15px;color:#7fe0ff" href="https://axiom.trade/t/'+t.mint+'" target="_blank">'+esc(t.sym||t.mint.slice(0,8))+'</a>'+FM(t.mint)+'<div class="small" style="margin-top:2px">'+esc(t.book||'')+'</div></td><td style="white-space:nowrap">'+sb+'</td><td>—</td><td>—</td><td><div style="white-space:nowrap;color:#5ad1ff">'+KD(t.mc_buy)+'</div></td><td><div style="white-space:nowrap"><b style="font-size:17px;color:#ff9f43">'+HM(t.t)+'</b> <b style="color:#ff7ac6">held '+ago(t.t)+'</b></div></td><td style="white-space:nowrap">'+extra+'</td></tr>'}
 var REALB=0;function REAL(){if(REALB&&Date.now()-REALB<8000)return;REALB=Date.now();var q=new URLSearchParams();if(key)q.set('k',key);fetch('/api/real?'+q).then(function(r){REALB=0;return r.json()},function(x){REALB=0;throw x}).then(function(v){BADGE(v);var el=document.getElementById('realbox');if(!el)return;if(!v||!v.on){el.style.display='none';return}el.style.display='';
  /* THE LIVE PAGE IN THE PAPER PAGE'S FORMAT (owner 1 Dec 07:32 UK: "copy the same format as the paper, but you're live — that's the only difference"):
