@@ -25,13 +25,6 @@ const R = [...coins.entries()].filter(([m]) => runners.has(m)), C = [...coins.en
 console.log(`== $100K RUNNERS — last ${H} h (${uk(since)} → ${uk(now)} UK) ==`);
 console.log(`new coins measured: ${coins.size} · reached $100K within 6 h of creation: ${R.length} (${(100 * R.length / Math.max(1, coins.size)).toFixed(1)}%) · of them bought by a NEW book: ${R.filter(([, c]) => c.bought.length).length}`);
 console.log(`(runners recorded in this window, incl. coins not measured by the looks: ${runners.size})`);
-console.log("\n== EACH RUNNER: readings at 5 / 10 / 15 / 20 min ==");
-for (const [m, c] of R.sort((x, y) => runners.get(y[0]).t - runners.get(x[0]).t)) {
-  const r = runners.get(m);
-  console.log(`\n${c.sym || m.slice(0, 6)} (${m.slice(0, 6)}… ${c.lp || "-"}) · created ${uk(r.created)} · $100K after ${Math.round((r.t - r.created) / 60)} min · peak ${K(r.peak)} · bought by: ${c.bought.length ? [...new Set(c.bought)].join(", ") : "nothing"}`);
-  for (const k of [5, 10, 15, 20]) { const x = c.looks[k]; if (!x) { console.log(`  ${k} min: not measured`); continue; }
-    console.log(`  ${k} min: MC ${K(x.mc)} · holders ${N(x.holders)} · vol ${K(x.vol)} · fees ${F(x.fees)} SOL · top 10 ${P(x.top10)} · bundlers ${P(x.bund)} · snipers* ${P(x.snip)} · insiders ${P(x.ins)} · phishing ${P(x.phish)} · ${String(x.out || "").replace(/^not bought: /, "out: ").slice(0, 110)}`); }
-}
 const med = (v) => { v = v.filter((x) => x != null).sort((p, q) => p - q); return v.length ? v[Math.floor(v.length / 2)] : null; };
 console.log("\n== MEDIANS: runners vs the rest, per look ==");
 for (const k of [5, 10, 15, 20]) { const r = R.map(([, c]) => c.looks[k]).filter(Boolean), o = C.map(([, c]) => c.looks[k]).filter(Boolean);
@@ -45,3 +38,8 @@ for (const k of [5, 10, 15, 20]) { console.log(`\n-- ${k}-minute look --`);
     for (let i = 0; i < b.length - 1; i++) { const inB = (x) => x && x[f] != null && x[f] >= b[i] && x[f] < b[i + 1]; const nr = R.filter(([, c]) => inB(c.looks[k])).length, nc = C.filter(([, c]) => inB(c.looks[k])).length;
       if (nr + nc) cells.push(`${fmt(f, b[i])}–${fmt(f, b[i + 1])}: ${nr}/${nr + nc} (${(100 * nr / (nr + nc)).toFixed(0)}%)`); }
     console.log(`  ${f.padEnd(7)} ${cells.join(" · ")}`); } }
+console.log("\n== EVERY RUNNER (CSV: one line each; looks 5/10/15/20 → mc|holders|vol|fees|top10|bund|snip|ins) ==");
+console.log("symbol,mint,launchpad,created_uk,min_to_100k,peak_usd,bought_by,L5,L10,L15,L20");
+const cell = (x) => (x ? [x.mc, x.holders, x.vol, x.fees, x.top10, x.bund, x.snip, x.ins].map((v) => (v == null ? "" : typeof v === "number" ? +v.toFixed(v < 10 ? 4 : 0) : v)).join("|") : "");
+for (const [m, c] of R.sort((x, y) => runners.get(y[0]).t - runners.get(x[0]).t)) { const r = runners.get(m);
+  console.log([String(c.sym || "").replace(/[,\n]/g, " "), m, c.lp || "", uk(r.created).replace(",", ""), Math.round((r.t - r.created) / 60), Math.round(r.peak || r.mc), [...new Set(c.bought)].join("+"), ...[5, 10, 15, 20].map((k) => cell(c.looks[k]))].join(",")); }
