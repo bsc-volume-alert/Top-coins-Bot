@@ -5333,3 +5333,10 @@ Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/to
 - qFART CHGMwB: card-74 buy 13:56:41 sold by the 40% trail 14:07:35 for 0.0696 (+39%); BUY-BACK 14:09:15 sold by trail 14:16:51 for 0.0230 (−54%) — the rebuy was still on the old trail.
 - LaBRADOR 6qf4ZF: card-75 buy 14:00:23 (155 s) sold by trail 14:06:15 for 0.0519 (+4%); BUY-BACK 14:07:08 sold by trail 14:14:44 for 0.0371 (−26%).
 - Held: qUSD 22Wxwb NEW-5M (card 76, 42 s, bought 14:06:24) 0.0499; SUNSHINE Hbn6Ri NEW-5M-EASY (card 77, 162 s, bought 14:16:43, after b1b1550 → no auto stop) 0.0775 (+55%).
+
+### Check 14:50 UK (3 Dec)
+- Data 14:40. Commit 19ebf2c (big "bought at" MC on held rows) since 14:30. Memory 1,173 MB. Mode CONFIRM.
+- Since CONFIRM start: −0.137 SOL, 8 coins bought from cards (20-min avg −51%, 3 rugs); wallet 0.724 SOL.
+- Held (all no auto stop, by owner's choice): qUSD 1.02×, qFART buy-back 0.74×, SUNSHINE buy-back 0.62×, 4e9nAo… (NEW-10M card 78 14:33, no ticker in data) 1.00×. All held rows carry paper ids (buy-back display fix working).
+- Sold since 13:45: LaBRADOR −0.013, BITMAN −0.023.
+- tg_errors 1, price_errors 1 since restart; snipers_src "holders" on the new card. No refusals.
