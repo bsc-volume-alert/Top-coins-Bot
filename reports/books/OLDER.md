@@ -5575,3 +5575,9 @@ Live screen alone: 427 → 50 coins −2.9%, 1 dead; unseen → 65 coins +6.4%, 
 - Commit (pushed 19:15): default 70% on card and buy-back buys; Trail 60% / 70% buttons; coins already held keep their setting (PQS 40%).
 - Side effect: 2X-BUYBACK fires at 2× the sale price; with a 70% trail the sale is at ~0.3× of the high, so the card comes at ~0.6× of the old high (not a new high).
 - Track: real card-buy results from 19:15 under the 70% trail vs the paper numbers above.
+
+### Check 19:25 UK 3 Dec (data 19:21, state 19:17) — new since 19:09
+- 0252c81 (default trail 70% on card / buy-back buys; 60/70% buttons) running since 19:13:50. CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.6714 SOL at 19:17:59, nothing held. Since CONFIRM start −0.364 SOL (48 trades).
+- SCAT 6zQswe NEW-5M card 120 $16.7K: BUY after 93 s, bought 19:07:12, sold by the 40% trail 19:08:21 (0.0315, −37%); BUY-BACK 19:09:37 sold by trail 19:10:24 (0.0298, −40%). Card: high 1.85×, low 0.24×.
+- MI Bnwx9G NEW-5M-EASY card 121 $18.6K: BUY after 97 s, bought 19:14:11, owner sold 19:16:49 (0.0385, −23%).
+- IGNORE H4FyR4 NEW-5M expired → 5 min 0.41×.
