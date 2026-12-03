@@ -4927,3 +4927,15 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - Live on, not paused, no mismatch, 0 errors. Wallet 0.0982 SOL at 00:26:51 (one buy fits above the 0.03 reserve). Live total −1.939 SOL (521 trades).
 - Card 1: Danielle BJ5XGp NEW-5M at $18.2K (00:21:45) — SKIPPED after 171 s. Afterwards: 1 min 1.01×, high 1.21×, 5 min 0.41×, low 0.36× → the skip avoided a ≈ −59% drop.
 - Before the switch (SLEEP): MEMETEAM teamiN NEW-5M −14% (trail, 23:56:08).
+
+## CONFIRM on Telegram + buy-back — deployed 712833b, 3 Dec 00:40 UK (owner 00:21–00:26)
+- **Telegram:** every CONFIRM card is also sent to his Telegram chat. The bot's TG_BOT_TOKEN and TG_CHAT_ID exist in /root/older/.env (checked by name only). Note his 7 Nov line "Telegram alerts don't reach him": check that the CONFIRM-ON message arrives.
+  - The message carries the card's readings, including insiders and fresh wallets, plus Axiom and FOMO links.
+  - Its BUY 0.05 and SKIP buttons open http://159.89.50.72:8793/tg/card with that card's one-time code. No site key goes through Telegram, and nothing polls Telegram's updates, so it does not clash with any other bot.
+  - The message is edited to bought / skipped / expired / cleared, or "Price moved +X% — STILL BUY?".
+  - A message is sent when CONFIRM is switched on.
+- **Cards** now also show insiders and fresh-wallet %.
+- **Buy-back:** a light-green BUY 0.05 button on every Sold row of the LIVE page (two taps within 2 s).
+  - It buys at a fresh quote in any mode, with every usual check. It is refused if the coin is still held, was never sold, or has no live price.
+  - The coin sells on its own 40% trail from its high after the buy-back (Trail 25/40/50, Half at 2×, sell buttons, 24 h), never on a paper row. Its row is marked "↩ buy-back".
+- Tests: 506 pass.
