@@ -5411,3 +5411,9 @@ Data: 427 filled HIT50-ALL paper buys, 30 Nov 20:58 → 3 Dec 15:17 UK (147 also
   - Only 12 of the 41 pass the live screen; 22 of 41 have 1-hour volume ≥$50K — it is a different set of coins.
   - Caveats: found after looking at the data (66 hours, 41 coins); the insiders figure comes from the same GMGN feed whose sniper figure lags on young coins (not checked for insiders); ChatGPT's sample sizes: ~250 new buys for h25 before trusting it.
 - Proposal to owner: freeze the rule now and count it forward from 3 Dec 16:30 as a paper view over HIT50-ALL (no extra trades), exits h20 / h25 / t25 side by side; review at 150 buys (~10 days).
+
+### Check 16:25 UK (3 Dec)
+- Data 16:21. Commit 19ebf2c since 14:30. Memory 932 MB. Nothing held, no trades since 15:45. Wallet 0.855 SOL; since CONFIRM start −0.181 SOL (9 coins).
+- Cards: INO (15:44) expired; Huang EASY $9.6K skipped by owner (low 0.34× — right call); Honeytoken EASY $12.6K expired (high 1.75×).
+- price_errors 2 (+1), tg 2, snipers 2. No log errors.
+- Pending owner: "go" for INSIDER60 paper view; "go" for the bought-at fix (ready, uncommitted).
