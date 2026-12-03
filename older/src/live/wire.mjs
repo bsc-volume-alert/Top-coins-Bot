@@ -62,12 +62,18 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
   const CM = CONFIRM_MODE;
   lc.db.exec("CREATE TABLE IF NOT EXISTS cards (id INTEGER PRIMARY KEY, paper INTEGER, mint TEXT, sym TEXT, book TEXT, t REAL, mc REAL, info TEXT, state TEXT, act_t REAL, order_id INTEGER, why TEXT, p0 REAL, after TEXT); CREATE TABLE IF NOT EXISTS cstop (mint TEXT PRIMARY KEY, card INTEGER, trail REAL, half INTEGER, p_buy REAL, peak REAL, t REAL, sol0 REAL, tok0 REAL)");
   for (const c of ["tg_msg INTEGER", "code TEXT", "tg_state TEXT", "p_act REAL"]) try { lc.db.exec("ALTER TABLE cards ADD COLUMN " + c); } catch {} try { lc.db.exec("ALTER TABLE cstop ADD COLUMN kind TEXT"); } catch {}
+  // 2× BUYBACK (owner 3 Dec 18:15–18:17 UK: "anything that was sold on a 40% trailing stop loss, if the market cap has doubled… automatic buyback… watch
+  // it for 60 minutes… at least we have the option to buy back"): a coin sold by its trail is watched for 60 minutes; if its price reaches 2× the price
+  // it was sold at, a CARD (book 2X-BUYBACK, Telegram as usual) offers it again — the owner's tap buys 0.05 SOL with the usual 40% trail. Once per sale.
+  // The card's own record (1 / 5 / 20-minute move, high, low) is the paper test whether or not he buys.
+  lc.db.exec("CREATE TABLE IF NOT EXISTS bbwatch (mint TEXT, sold_t REAL, p_sold REAL, fired INTEGER DEFAULT 0, card INTEGER, PRIMARY KEY (mint, sold_t))");
+  const BB = { x: 2, watch_s: 3600, book: "2X-BUYBACK" };
   const confirmOn = () => !!lc._meta("confirm");
   const px = new Map(); // mint → { p, t }: the latest price read (Jupiter's price API, every poll_ms)
   const nowS = () => Date.now() / 1000;
   const cs = (mint) => lc.db.prepare("SELECT * FROM cstop WHERE mint=?").get(mint) || null;
   const cardOf = (mint) => { const o = lc.db.prepare("SELECT signal FROM orders WHERE mint=? AND side='buy' AND state='confirmed' ORDER BY id DESC LIMIT 1").get(mint); const m = /^card (\d+)$/.exec(o?.signal || ""); return m ? lc.db.prepare("SELECT * FROM cards WHERE id=?").get(Number(m[1])) : null; };
-  const paperAny = (mint) => paperOf(mint) ?? cardOf(mint)?.paper ?? (() => { const o = lc.db.prepare("SELECT signal FROM orders WHERE mint=? AND side='buy' AND state='confirmed' AND signal LIKE 'paper %' ORDER BY id DESC LIMIT 1").get(mint); const m = /paper (\d+)/.exec(o?.signal || ""); return m ? Number(m[1]) : lc.db.prepare("SELECT paper FROM cards WHERE mint=? ORDER BY id DESC LIMIT 1").get(mint)?.paper ?? null; })(); // the paper buy a coin came from (a BUY-BACK: the coin's latest card — owner 3 Dec 14:11 UK: "when I rebuy… all the information and market cap as per normal") (display only — a CONFIRM coin never follows a paper row)
+  const paperAny = (mint) => paperOf(mint) ?? cardOf(mint)?.paper ?? (() => { const o = lc.db.prepare("SELECT signal FROM orders WHERE mint=? AND side='buy' AND state='confirmed' AND signal LIKE 'paper %' ORDER BY id DESC LIMIT 1").get(mint); const m = /paper (\d+)/.exec(o?.signal || ""); return m ? Number(m[1]) : lc.db.prepare("SELECT paper FROM cards WHERE mint=? AND paper IS NOT NULL ORDER BY id DESC LIMIT 1").get(mint)?.paper ?? null; })(); // the paper buy a coin came from (a BUY-BACK: the coin's latest card — owner 3 Dec 14:11 UK: "when I rebuy… all the information and market cap as per normal") (display only — a CONFIRM coin never follows a paper row)
   function cValue(mint) { const s = cs(mint), inv = lc.inventory(mint), q = px.get(mint); if (!s || !inv || !(inv.tok > 0) || !q || !(s.p_buy > 0) || !(s.tok0 > 0) || s.sol0 == null) return null; return s.sol0 * (inv.tok / s.tok0) * (q.p / s.p_buy); }
   let mkRowF = null; import("../page.mjs").then((m) => { mkRowF = m.mkRow; }).catch(() => {});
   function makeCard(e, book) { if (lc.db.prepare("SELECT id FROM cards WHERE paper=?").get(e.id)) return; if (lc.standby || lc.paused) { stats.refused["CONFIRM: no card while live is stopped or paused"] = (stats.refused["CONFIRM: no card while live is stopped or paused"] || 0) + 1; return; }
@@ -115,7 +121,7 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
     const q = px.get(c.mint), move = c.p0 > 0 && q ? q.p / c.p0 - 1 : null;
     if (move != null && move >= CM.ask_move && !force) return { ok: false, ask: true, move: +move.toFixed(3) };
     if (lc.db.prepare("UPDATE cards SET state='buying', act_t=? WHERE id=? AND state='pending'").run(nowS(), c.id).changes !== 1) return { ok: false, why: "already being handled" };
-    const r = await lc.buy({ mint: c.mint, book: c.book, mode: engine.mode, valueOf, signal: `card ${c.id}`, ...(rpc && address ? { walletSol: balNow() } : {}) });
+    const r = await lc.buy({ mint: c.mint, book: c.book === BB.book ? lc.db.prepare("SELECT book FROM orders WHERE mint=? AND side='buy' ORDER BY id DESC LIMIT 1").get(c.mint)?.book || c.book : c.book /* a 2X-BUYBACK card buys under the book that first bought the coin */, mode: engine.mode, valueOf, signal: `card ${c.id}`, ...(rpc && address ? { walletSol: balNow() } : {}) });
     if (r.ok) { stats.bought++; boughtCard(c, r.id); balance(); return { ok: true, bought: true, state: "bought" }; }
     if (r.id != null && ["unknown", "submitted", "planned"].includes(r.state)) { lc.db.prepare("UPDATE cards SET order_id=?, why=? WHERE id=?").run(r.id, "order sent — waiting for the chain", c.id); return { ok: false, why: "sent — waiting for the chain", state: "buying" }; }
     lc.db.prepare("UPDATE cards SET state='pending', order_id=NULL, why=? WHERE id=? AND state='buying'").run(String(r.why || "refused").slice(0, 200), c.id); stats.refused[r.why] = (stats.refused[r.why] || 0) + 1;
@@ -144,14 +150,15 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
       if (s.half && x >= CM.half_x && !halfDoneC(mint, s.card ?? "rebuy")) { by = `confirm-half ${s.card ?? "rebuy"}`; frac = 0.5; }
       else if (s.trail && x <= (s.peak || 1) * (1 - s.trail)) { by = `confirm-trail ${s.card ?? "rebuy"}`; frac = 1; } }
     if (!by) return; const r = await lc.sell({ mint, frac, by });
-    if (r.ok) { stats.sold++; balance(); log(`[live] CONFIRM SALE ${frac < 1 ? "half" : "all"} ${mint.slice(0, 6)} (${by.split(" ")[0]})`); } else if (!["unknown", "submitted", "planned"].includes(r.state)) { stats.errors++; log(`[live] CONFIRM sale ${mint.slice(0, 6)} ${r.state || "refused"}: ${r.why}`); } }
+    if (r.ok) { stats.sold++; balance(); log(`[live] CONFIRM SALE ${frac < 1 ? "half" : "all"} ${mint.slice(0, 6)} (${by.split(" ")[0]})`); if (frac === 1 && by.startsWith("confirm-trail") && q?.p > 0) { lc.db.prepare("INSERT OR IGNORE INTO bbwatch (mint, sold_t, p_sold) VALUES (?,?,?)").run(mint, nowS(), q.p); log(`[live] 2X-BUYBACK watching ${mint.slice(0, 6)} for 60 min (card at 2× the sale price)`); } } else if (!["unknown", "submitted", "planned"].includes(r.state)) { stats.errors++; log(`[live] CONFIRM sale ${mint.slice(0, 6)} ${r.state || "refused"}: ${r.why}`); } }
   /** every poll_ms: prices for the open cards, the cards still being followed (20 min), and the CONFIRM coins held; expiries; the record of what each card's coin did */
   let polling = false;
   async function pollPrices() { if (polling) return; polling = true; try { const t = nowS();
       for (const c of lc.db.prepare("SELECT id, t, mint FROM cards WHERE state='pending' AND t < ?").all(t - CM.wait_s)) lc.db.prepare("UPDATE cards SET state='expired', act_t=?, p_act=? WHERE id=? AND state='pending'").run(c.t + CM.wait_s, px.get(c.mint)?.p ?? null, c.id);
       for (const c of lc.db.prepare("SELECT * FROM cards WHERE state='buying' AND order_id IS NOT NULL").all()) { const o = lc.db.prepare("SELECT state, why FROM orders WHERE id=?").get(c.order_id); if (o?.state === "confirmed") boughtCard(c, c.order_id); else if (o?.state === "failed" || o?.state === "expired") lc.db.prepare("UPDATE cards SET state=?, why=? WHERE id=?").run(t - c.t > CM.wait_s ? "expired" : "pending", `buy ${o.state}: ${String(o.why || "").slice(0, 120)}`, c.id); }
       const follow = lc.db.prepare("SELECT * FROM cards WHERE t > ?").all(t - CM.follow_s), held = lc.db.prepare("SELECT mint FROM cstop").all().map((r) => r.mint).filter((m) => lc.inventory(m)?.tok > 0);
-      const mints = [...new Set([...follow.map((c) => c.mint), ...held])]; if (!mints.length || !lc.ex?.prices) return;
+      lc.db.prepare("UPDATE bbwatch SET fired=2 WHERE fired=0 AND sold_t < ?").run(t - BB.watch_s); const watch = lc.db.prepare("SELECT * FROM bbwatch WHERE fired=0").all();
+      const mints = [...new Set([...follow.map((c) => c.mint), ...held, ...watch.map((w) => w.mint)])]; if (!mints.length || !lc.ex?.prices) return;
       let got = {}; try { got = await lc.ex.prices(mints); } catch (x) { stats.price_errors = (stats.price_errors || 0) + 1; return; }
       const t2 = nowS(); for (const [m, p] of Object.entries(got)) px.set(m, { p, t: t2 });
       for (const c of follow) { const q = px.get(c.mint); if (!q) continue; if (!(c.p0 > 0)) { lc.db.prepare("UPDATE cards SET p0=? WHERE id=?").run(q.p, c.id); continue; }
@@ -160,8 +167,15 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
         for (const [k, s] of [["m1", 60], ["m5", 300], ["m20", 1200]]) if (a[k] == null && age >= s) { a[k] = +x.toFixed(4); ch = true; }
         if (ch) lc.db.prepare("UPDATE cards SET after=? WHERE id=?").run(JSON.stringify(a), c.id); }
       for (const m of held) { const s = cs(m), q = px.get(m); if (!s || !q) continue; if (!(s.p_buy > 0)) { lc.db.prepare("UPDATE cstop SET p_buy=?, peak=1 WHERE mint=?").run(q.p, m); continue; } const x = q.p / s.p_buy; if (x > (s.peak || 1)) lc.db.prepare("UPDATE cstop SET peak=? WHERE mint=?").run(x, m); }
+      for (const w of watch) { const q = px.get(w.mint); if (!q || !(w.p_sold > 0) || q.p < BB.x * w.p_sold || (lc.inventory(w.mint)?.tok || 0) > 0) continue; buybackCard(w, q.p); }
       tgSync().catch(() => {});
     } finally { polling = false; } }
+  function buybackCard(w, p) { const prev = lc.db.prepare("SELECT * FROM cards WHERE mint=? AND paper IS NOT NULL ORDER BY id DESC LIMIT 1").get(w.mint);
+    const mc = prev?.mc != null && prev?.p0 > 0 ? prev.mc * (p / prev.p0) : null, info = prev?.info ? JSON.parse(prev.info) : {}; info.buyback = { sold_t: w.sold_t, x_since_sale: +(p / w.p_sold).toFixed(3), readings_from: prev ? "its first card (not fresh)" : null };
+    const id = lc.db.prepare("INSERT INTO cards (paper, mint, sym, book, t, mc, info, state, code, p0) VALUES (NULL,?,?,?,?,?,?, 'pending', ?, ?)").run(w.mint, prev?.sym ?? null, BB.book, nowS(), mc, JSON.stringify(info), randomBytes(9).toString("hex"), p).lastInsertRowid;
+    lc.db.prepare("UPDATE bbwatch SET fired=1, card=? WHERE mint=? AND sold_t=?").run(id, w.mint, w.sold_t);
+    log(`[live] CONFIRM card ${id}: ${prev?.sym || w.mint.slice(0, 6)} 2X-BUYBACK — back to ${(p / w.p_sold).toFixed(2)}× the sale price ${Math.round((nowS() - w.sold_t) / 60)} min after the trail sold it — waiting for BUY / SKIP`);
+    tgCard(id).catch((x) => { stats.tg_errors = (stats.tg_errors || 0) + 1; log(`[live] CONFIRM telegram: ${String(x.message || x).slice(0, 100)}`); }); }
   const ptimer = setInterval(() => { pollPrices().catch((x) => { stats.errors++; log(`[live] CONFIRM prices: ${String(x.message || x).slice(0, 120)}`); }); }, CM.poll_ms); ptimer.unref?.();
   /** the CONFIRM section of the page: the cards (newest first), each held coin's stop, and the record — bought vs skipped vs expired */
   function confirmView() { const t = nowS(), cards = lc.db.prepare("SELECT * FROM cards ORDER BY id DESC LIMIT 60").all().map((c) => { const q = px.get(c.mint), a = c.after ? JSON.parse(c.after) : null, x = c.p0 > 0 && q ? q.p / c.p0 : null;
