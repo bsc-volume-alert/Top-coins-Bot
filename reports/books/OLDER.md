@@ -5605,3 +5605,6 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 ### Check 20:30 UK 3 Dec (data 20:20, state 20:18) — LIVE PRICE MISSING ON CONFIRM BUYS (for the other chat to fix)
 - 0252c81, CONFIRM, not paused, no mismatch, 0 errors, 0 inventory errors. Wallet 0.5591 SOL at 20:18:05. Since CONFIRM start −0.476 SOL (52 trades; held coins counted at no value).
 - Since ~19:55 every CONFIRM buy has NO live value and an empty card after{}: 2FA Hqvn71 (bought 19:56:24, 24 min blank), 3X2xbB (bought 19:55:22, blank until hand-sold 20:03), FORTNITE EvgydL NEW-10M card 128 (BUY after 157 s at $30.7K, bought 20:11:34, blank). The paper side prices the same coins every 5 min (newcoins quotes ok 21,571, errors 0): 2FA $17.0K at 20:08; FORTNITE $27.3K 20:13 → $16.1K 20:18 (≈0.52× of the buy). With no live price the 70% trail cannot fire. Cards 123–125 (before 19:55) do have after{} values.
+
+### Check 20:47 UK 3 Dec (data 20:37, state 20:34)
+- Fix pushed: 50e5823 (20:45:46, CONFIRM price-poll watchdog). Data still from 0252c81: 2FA Hqvn71 and FORTNITE EvgydL still have NO live value (41 and 26 min); card after{} empty for cards 126–129. Wallet 0.5591 SOL at 20:34:06, no new live order. WIFSANTA 9rcKJr NEW-5M $11.6K pending.
