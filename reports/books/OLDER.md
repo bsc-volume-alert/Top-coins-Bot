@@ -5678,3 +5678,11 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
   - No CONFIRM card was posted (cards 154 at 22:37 and 155 at 22:53). Why a live HIT50-NOW entry made no card is unexplained.
   - newcoins: NEW-5M / NEW-5M-EASY at 22:40:33 ($53K, 816 holders) refused with "top holders 2.4% by Jupiter (needs 16–30%; GMGN not asked)".
   - NEW-10M at 22:45:35 ($70K) refused with "fees 0.45 SOL (needs 3.5), top 10 30.3% (needs 16–30%)".
+
+### 23:17 UK check (55d4941, CONFIRM, data 23:08:57, prices fresh 23:07:48)
+- SI 7tm91M: hand-sold at 23:01:13 for 0.0530, from 0.0533 cost (−0.5%). The card's high was 2.59× and it is now 1.39×. Card MC is $23.8K; the buy at 22:56:54 was already ~1.4–1.9× that.
+- PQM 5LTxai: card 157 ($9.8K), BUY at 146 s (23:04:24). Cost 0.0515, value 0.0489 (−5%).
+- Held: FALQ 0.0636 (+23%), QCOIN 0.0781 (+56%), PQM.
+- Expired: 156 Schrödinger (0.49×) and 158 QDOGE (0.26×).
+- Result −0.472 SOL / 69 trades; wallet 0.372 SOL (23:07, three coins held ≈0.19).
+- The other chat has added nothing since 22:51, so the "older-data silent" note is still unanswered.
