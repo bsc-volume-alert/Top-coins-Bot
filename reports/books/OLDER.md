@@ -5450,3 +5450,9 @@ Medians [middle half] of the 41 vs the other 386 HIT50-ALL coins: insiders 8.9% 
 ### 17:20 UK — owner: "Both rugged" (qDog, qSHIT)
 - Real CONFIRM record since 00:21: 12 coins bought from cards, 1 small win (LMEOW +0.003), 11 losses, −0.314 SOL; wallet 0.700 SOL. Three held, all rugged, no stop: QCOIN 0.05× (peak 1.38×), qSHIT 0.16× (peak 1.80×), qDog 0.21× (peak 1.20×) — about −0.133 SOL between them.
 - With a 40% trail from the peak (owner removed the default at 14:10): QCOIN out ≈0.83×, qSHIT ≈1.08×, qDog ≈0.72× → about −0.018 SOL instead of −0.133 (before slippage on a fast fall). 10 of the 12 coins fell under 0.6× of their card price at some point (qUSD low 0.73×, LMEOW 0.92×).
+
+### 17:30 UK — QCOIN, qSHIT, qDog: what went wrong (owner asked)
+Card readings: QCOIN NEW-10M $42K, 584 holders, top 10 24%, bundlers 36% (50% at its $50K look), insiders 0.08%, bots 66%, fresh 7.5%, fees 12.6 SOL, 1h vol $128K, sells 1,618 · qSHIT NEW-5M-EASY $19K, 208 holders, top 10 26%, bundlers 50%, insiders 0%, bots 59%, fresh 10.4%, fees 4.8, vol $56K, snipers live 0% (feed 9.3%) · qDog NEW-5M $25K, 445 holders, top 10 20%, bundlers 52%, insiders 0.02%, bots 58%, fresh 7.6%, fees 14.7, vol $112K, snipers read failed (feed 1.2%).
+- Shared: bundlers 36–52%, insiders under 0.1%, bots 58–66% — the HIT50 "rug" profile. Volume, fees, holders, top 10 all looked good.
+- But on 1,816 NEW-book paper buys this profile does NOT predict worse: all three present 327 buys h20 −6.7%; none present 205 buys −6.2%; each feature alone within ±1 point. No reading flagged them.
+- What went wrong: (1) no stop — the paper 20% trail on the same buys averages −7% with almost no −90% losses, the real held coins lost 79–95%; (2) NEW books themselves lose on paper (−7.2% h20, median −17.9%, both halves).
