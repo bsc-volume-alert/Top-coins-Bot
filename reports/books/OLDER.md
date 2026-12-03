@@ -5169,3 +5169,10 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - COMEBACK paper: Q-Cat −19% at 20 min. Maxes still rising: q/acc 6.74× (from $35K ≈ $233K), QI 5.80× (from $40K ≈ $234K). 10 buys: 2 up at 20 min, 8 down; 4 reached ≥2× later (q/acc, QI, SFC, SENTRY).
 - Note for COMEBACK rule: the 20-min look loses on 8/10, but the max says the coins that come back can run hours later — a 20-min exit misses that; a trailing stop would be the fairer test.
 - Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
+
+### Check 09:57 UK (3 Dec)
+- Data 09:49 (fresh). Commit 7da7de3 since 01:09:09. Memory 1,082 MB. Mode CONFIRM.
+- No new cards since 09:10. Summary unchanged: no answer 46 cards, 20-min avg +2.4%, 23 rugs; skipped 5. Nothing bought.
+- tg_errors 2, price_errors 1 (no change).
+- COMEBACK paper: no new buys. q/acc max now 9.88× (from $35K ≈ $342K); QI 5.80×.
+- Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
