@@ -493,7 +493,7 @@ function LGROUP(t){var g=null;(PHG||[]).forEach(function(x){if(!g&&!x.t.rs&&(x.r
 /* a coin held from a CONFIRM card or a BUY-BACK: now and high on OUR buy (owner 3 Dec 14:11 UK) — the paper row may be sold or from an earlier buy */
 function LGROUPC(t,held){var g=LGROUP(t),s=held&&CSTOP&&CSTOP[t.mint];if(!g||!s||s.x==null)return g;var o={};for(var k in g)o[k]=g[k];o.now=s.x;o.best=s.peak!=null?Math.max(s.peak,s.x):s.x;return o}
 /* CONFIRM (owner 2 Dec 2026 23:00 UK): the cards at the top of the LIVE page — every wallet buy signal waits for BUY / SKIP (3 minutes);
-   a coin bought here has NO automatic stop (owner 3 Dec 14:10 UK); the 25 / 40 / 50 buttons add a trail; half at 2× on or off, set on its Held now row */
+   a coin bought here gets a 40% trail (again from 3 Dec 18:15 UK); 25 / 40 / 50 / off on its row; half at 2× on or off, set on its Held now row */
 var CSTOP={},CASK={},CMSG={},CSEEN=null,CSND=false;try{CSND=localStorage.getItem('csnd')==='1'}catch(e){}
 function CBEEP(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var a=CBEEP.a||(CBEEP.a=new A()),o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=880;g.gain.value=0.15;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+0.25)}catch(e){}}
 function CSOUND(){CSND=!CSND;try{localStorage.setItem('csnd',CSND?'1':'0')}catch(e){}if(CSND)CBEEP();REALB=0;REAL()}
