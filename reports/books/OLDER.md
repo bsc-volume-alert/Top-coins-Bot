@@ -5351,3 +5351,12 @@ Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/to
 - 19ebf2c, CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.8545 SOL at 15:00:55, nothing held. Result since CONFIRM start −0.181 SOL (26 trades).
 - LMEOW 5PHwxo sold by owner's hand 14:48:19 for 0.0550 (+10%; it was +38% at 14:44; card shows 20 min 1.34×, high 2.60×).
 - Believe (skipped) → 5 min 1.57×, high 2.68×, low 0.24×. QMEOW expired → 0.26×; SHOEBILL expired → 0.52×.
+
+### Check 15:21 UK (3 Dec)
+- Data 15:21. Commit 19ebf2c since 14:30. Memory 917 MB. Mode CONFIRM.
+- Owner sold everything by hand: qUSD −0.020, qFART −0.028, SUNSHINE −0.018, 4e9nAo… −0.015, LMEOW +0.003 (bought 14:39). Nothing held.
+- Since CONFIRM start: 9 coins bought from cards, −0.181 SOL; their 20-min avg −32%, 3 rugs. Wallet 0.855 SOL.
+- Cards 14:40–15:17: QMEOW EASY 0.18× (rug); Believe NEW-5M skipped (2.68× in first minute, then 0.26× at 20 min — rug, skip was right); SHOEBILL EASY 0.38× (rug); BCAT EASY $11K expired (high 1.20×).
+- NEW-5M-EASY cards so far: qFART, SUNSHINE, LMEOW (bought), QMEOW, SHOEBILL, BCAT — 2 rugs of 3 unanswered.
+- snipers_errors 2 (Believe card shows "—"), tg_errors 2, price_errors 1.
+- COMEBACK paper: new buy 14:51 $49K (no ticker), +30% at 20 min, max 1.72×.
