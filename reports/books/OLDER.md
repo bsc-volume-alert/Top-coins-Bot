@@ -5661,3 +5661,8 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - HILLHOUSE (missed, card 146 at $9.9K): 6-h high 7.63× about 23 min after the card; now 3.50×.
 - Cards 151 CRYPTOGRAPHY (0.18× at 20 min) and 153 PQL (0.29×) expired. 154 MIC was pending.
 - Result −0.452 SOL / 64 trades; wallet 0.463 SOL (22:37, two coins held).
+
+### 22:50 UK 3 Dec — WORSE (7nrMnN, "It Only Gets Worse") not alerted (owner asked)
+- Jupiter now: created 22:35:21 UK, migrated 22:37:56, MC $57.6K, 980 holders, 1h buy vol $229K / sell $218K, organic score 0, liq $7.9K, Jupiter top holders 2.56%.
+- Code: newcoin.mjs check() pre-filter NEW_TOP_PRE = Jupiter top holders 15–35%; outside it the coin is refused WITHOUT asking GMGN ("top holders (Jupiter) below 15%"). At 2.56% now, very likely refused at the 22:40 look on that rule. GMGN top 10 band 16–30% would also need passing.
+- Could not confirm from the bot: older-data still silent since 20:59 (jobs not answered).
