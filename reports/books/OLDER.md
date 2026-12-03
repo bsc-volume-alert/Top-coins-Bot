@@ -5417,3 +5417,8 @@ Data: 427 filled HIT50-ALL paper buys, 30 Nov 20:58 → 3 Dec 15:17 UK (147 also
 - Cards: INO (15:44) expired; Huang EASY $9.6K skipped by owner (low 0.34× — right call); Honeytoken EASY $12.6K expired (high 1.75×).
 - price_errors 2 (+1), tg 2, snipers 2. No log errors.
 - Pending owner: "go" for INSIDER60 paper view; "go" for the bought-at fix (ready, uncommitted).
+
+### 16:35 UK — second AI review of HIT50-ALL, checked
+- Its figures reproduce. Its candidate: insiders ≥1% AND fees <3 SOL → 46 buys, h20 +10.3% (median +0.3%, w/o best 3 +1.9%, halves +11.2/+9.0), h25 +15.3% (w/o3 +4.6%, halves +16.9/+12.9), 0 dead. It also notes fees <3 hold 10 of the 13 10× peaks, and insiders exactly 0 = 52 of 56 dead (agrees with the correction).
+- Both independent reviews land on the same core: GMGN insiders ≥1%. Overlap: the two rules share 32 coins (INSIDER60 only 9, LOWFEE only 14). All three together (insiders ≥1%, ≥60 s, fees <3): 32 buys, h20 +18.5% (median +11.9%, w/o3 +6.8%, halves +22.9/+14.0), h25 +24.3% (w/o3 +9.5%), 0 dead — best numbers, but most filters = most overfit risk.
+- Proposal: ONE paper view "INSIDER1" = HIT50-ALL buys with insiders ≥1%, counted from 3 Dec 16:30, with its 60 s and fees <3 splits shown beside it, exits h20 and h25; no extra trades. Review at 150 buys; second AI asks for 4 weeks / 300 buys before a first verdict.
