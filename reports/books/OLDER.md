@@ -5695,3 +5695,12 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - PQM 5LTxai: hand-sold 23:24:45 for 0.0437 (−15%). It had reached 2.0× of card (m20 1.88) before falling to 0.73×.
 - grunt (163) skipped. SC (165) was pending.
 - Result −0.423 SOL / 77 trades (up from −0.472); wallet 0.370 SOL (23:27) plus three coins held ≈0.242.
+
+### 23:50 UK check (55d4941, CONFIRM, data 23:49:35, prices fresh 23:47:53)
+- HOPE 42sTZW: value 0.1420 from 0.0515 (+176%), still held. Its BACK50 (164) and BACK100 (167) cards both expired.
+- QCOIN 4r6hxQ: hand-sold 23:31:16 for 0.0320 (−36%).
+- HEDGE 5DBRRp: card 171 ($16.3K) expired. Owner page BUY-BACK at 23:45:53 (0.0515); value 0.0542 (+5%).
+- FALQ: value 0.0485 (−3%).
+- HIT FmANUF: card 172 (HIT100-NOW, $126K) expired, which was a good miss: 0.24× at 1 min and 0.007× at 5 min. Its "high 5.94×" is not credible next to those and is probably a bad price reading.
+- Other expiries 165–171: SC 1.44× now, if (HIT100-NOW $100K) 1.87×, hope 7ci5TA 0.51×, AFZ8nS 0.85×, OPTIMIST 0.34×.
+- Result −0.440 SOL / 79 trades; wallet 0.350 SOL (23:47) plus three coins ≈0.245.
