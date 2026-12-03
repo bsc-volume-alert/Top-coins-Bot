@@ -5052,3 +5052,7 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
   - New since the last check: VAULT −51%, PQC +166%, PAYROLL −96%, KAZUNON −1%, S3ND +100%.
 - COMEBACK paper: no new buys (4 so far, all −15% to −25%).
 - Wallet 0.0982 SOL. Result −1.939. No trades, no errors.
+
+### Check 04:10 UK 3 Dec (data 04:04) — owner away
+- 7da7de3, CONFIRM, not paused, no mismatch, 0 errors, no restart. Wallet 0.0982 SOL, nothing held, no live order. Live total −1.939 SOL.
+- Cards 23–29 all expired (7): at 5 min 2 up (PQC NEW-5M 1.80×, S3ND 1.63×), 5 down (Heretic 0.13×, PAYROLL 0.05×, VAULT 0.55×, PQI 0.63×, KAZUNON 0.96×). PQC NEW-5M $23.8K → 20 min 3.04×, high 4.86× (over 2×). Card 30 PQC NEW-20M $35.1K pending.
