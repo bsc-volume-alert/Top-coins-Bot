@@ -5586,3 +5586,7 @@ Live screen alone: 427 → 50 coins −2.9%, 1 dead; unseen → 65 coins +6.4%, 
 - Data 19:32. Commit 0252c81 (70% trail) since 19:13. Memory 903 MB. Wallet 0.671 SOL; since CONFIRM start −0.364 SOL.
 - FIRST 2X-BUYBACK card: PQS 19:00 at $127K (2× its 18:39 sale price) — expired unanswered; high 1.09×, 0.50× at 20 min (a buy would have lost).
 - Owner trades: PQS closed +0.089 SOL; SCAT NEW-5M bought 19:07 (high 1.85×, then rugged to 0.17×) −0.040; MI EASY bought 19:14 −0.013. Nothing held. Cards pending: Hedge NEW-5M, QUANT EASY.
+
+### 19:50 UK — "ran to $20–30K, fell back, recovering at ~15 min, within limits?" (owner asked)
+Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-min look and ≤$16K at 15/20 min. 4 passed every NEW rule (paper-bought): IGNORE NEW-20M 19:28 ($29K → $15.3K; top 10 22%, fees 21.5, bundlers 34%, insiders 0.1%) max 1.00×, h20 −21%; PQM NEW-15M/20M 18:16/18:21 ($33K → $15K/$11K) max 1.0×, −19% to −24%; SQL NEW-15M 16:51 ($73K → $11.8K) max 17.7× (→ ~$200K) BUT h20 −24%, t40 −24%, t70 −55% — it fell more than 70% below the buy before running, so every trail sold it first. The other 6 failed volume/holders/top-holders rules (QI, PQC Panic, Intel AI, UNCRUSTABLE, INO ×2).
+- The bot sees only the 5/10/15/20-min points, not the low in between. 4 qualifying coins in 4 hours: too few for a rule.
