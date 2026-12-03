@@ -5360,3 +5360,7 @@ Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/to
 - NEW-5M-EASY cards so far: qFART, SUNSHINE, LMEOW (bought), QMEOW, SHOEBILL, BCAT — 2 rugs of 3 unanswered.
 - snipers_errors 2 (Believe card shows "—"), tg_errors 2, price_errors 1.
 - COMEBACK paper: new buy 14:51 $49K (no ticker), +30% at 20 min, max 1.72×.
+
+### 15:38 UK — qascade (3GpMtT…, Meteora DBC launchpad "met-dbc") — why no card (owner asked)
+- 5M: MC $5.2K, 49 holders, vol $10K (fails NEW-5M and EASY on all three); 10M $8.4K/64/$13K; 15M $8.6K/77/$16K; 20M $9.5K/82/$17K. Fees not asked (failed earlier rules).
+- Slow starter: still under every new-coin bar at 20 min. No later book (HIT/BACK) has any record or note of it — no paper buy, no entry. A Meteora-DBC coin may not be on the pool feed the HIT books read until it migrates (not verified).
