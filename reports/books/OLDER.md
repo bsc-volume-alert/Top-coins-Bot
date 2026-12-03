@@ -5134,3 +5134,8 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - tg_errors 2 (no change). Price errors 0.
 - COMEBACK paper: new hCAT 07:31 $12K, −25% at 20 min. 8 buys: 1 win (SFC +41%), 7 losses.
 - Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
+
+### Check 08:19 UK 3 Dec (data 08:18) — owner away
+- 7da7de3, CONFIRM, not paused, no mismatch, 0 errors, no restart (425 min up). Wallet 0.0982 SOL, nothing held, no live order. Live total −1.939 SOL.
+- 3 new expired: COGE NEW-5M $12.4K → high 2.38×, 20 min 0.13×; SLOP HIT100-NOW $100.3K → 20 min 1.15×; q/acc NEW-10M $25.9K → 20 min 1.64×. MINECRAFT2 final 0.46×.
+- ALL 48 CONFIRM cards overnight (m20 known for all): 17 up / 31 down at 20 min, median 0.45×; 9 over 2×, 14 under 0.3×.
