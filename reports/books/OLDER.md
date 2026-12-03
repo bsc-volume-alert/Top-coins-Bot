@@ -5613,3 +5613,11 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Symptom: held 2FA and FORTNITE showed "no price yet" for 40+ min, so the 70% trail could not act; cards from 19:53 had no 1/5/20-min record. Jupiter itself answered at once (job jp2040a). Cause: the poll's running-flag stayed set (a call that never returned), so every later poll skipped.
 - Fix: watchdog (a poll still running after 30 s is restarted, counted as poll_stuck, logged), price request cut at 8 s, expiries run even while a poll runs, stats.price_ok_t = last good poll. Also live rows: "bought at" = market cap at OUR real buy; market cap now = that × our own price (FORTNITE's market cap had gone blank). Owner 20:45: "just fix it, don't keep asking for my permission".
 - After restart: prices 2 s old; 2FA 1.06×, FORTNITE 1.09× of our buy. Peaks missed while stuck (2FA's paper copy reached 2.92×) — their trails count from the peak seen since 20:46.
+
+### 21:01 UK 3 Dec — market caps from our own prices; missed coins tracked 6 h (5f3ce4a, pushed)
+- FORTNITE "bought at" showed ≈$41K (card $30.7K × 1.35): mc_real fell back to the card/paper MC; the coin had dumped to ≈$9K between card (20:08) and his buy (20:11). Now bought-at and now = Jupiter price × supply.
+- Missed-coin rows were blank because they used the paper row and only 20 min of own tracking; the 19:50–20:46 price freeze left those cards empty. Now every card of the last 6 h is priced every ~30 s: x now, MC now, 6-h high (x, MC, minutes after card), offered MC. 509 tests pass.
+- Publisher had not published since 20:59 at 21:14 (likely the elh032107 job holding the loop); verification scheduled 21:23.
+
+### 21:15 UK — owner: "any conclusion on new books for the 50K coins?"
+- Answer: no new live book. Only add-on that held on unseen coins: insiders ≥1% + ≥60 s + fees <3 → 30 unseen coins +3.1% h20, 1 dead, 0 runners ≥5× (≈ break-even after costs). HIT50-ALL full −15.6% despite 13 coins at 10×. Of 302 $100K runners in 12 h, 159 were already $100K at 5 min. Offer stands: INSIDER1 paper view only, review at 150 buys.
