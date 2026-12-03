@@ -5316,3 +5316,9 @@ Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/to
 - SECOND CONFIRM BUY: PQC Gu3y8A NEW-10M card 72 at $21.2K — BUY after 43 s, bought 13:41:17, sold by the CONFIRM trail 13:42:49 for 0.0200 → −60% in 92 s (5 min 0.38×, low 0.28×). (A third coin named PQC — different mint from 7zKdb1 and kQ7vLo.)
 - INO NEW-5M $49.7K expired → 20 min 0.47×; QI HIT100-NOW $100.8K expired → 20 min 0.62×.
 - CONFIRM buys so far: 2, both lost (−68%, −60%) ≈ −0.064 SOL.
+
+### 14:06 UK — owner changes deployed today afternoon
+- cc30f67 (13:21): card snipers read live from GMGN holder list (sniper-tagged wallets' share of supply); buys/sells window labelled.
+- 6b99cae (13:54): P&L reset — live result, ledger and time boxes count from the first CONFIRM card (pnl_since 00:21:45 UTC 3 Dec); NEW-5M-EASY added (5 min: MC >$9K, holders >100, vol ≥$20K, fees ≥1.5 SOL, top 10 16–30%). First EASY card qFART 13:55 (owner bought).
+- 14:06: NEW-5M-EASY → MC over $8K, holders over 85 (vol $20K, fees 1.5, top 10 16–30% unchanged).
+- P&L since CONFIRM start at 14:03: −0.066 SOL, 4 coins (cashcoin −0.035, PQC −0.032, BITMAN −0.023, qFART +0.025 held).
