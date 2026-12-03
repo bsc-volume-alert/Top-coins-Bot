@@ -5496,3 +5496,14 @@ Card readings: QCOIN NEW-10M $42K, 584 holders, top 10 24%, bundlers 36% (50% at
 - No entry reading predicts big runners: models trained on the first half scored AUC 0.48–0.59 on the second half (0.5 = coin toss). 13,506 entry×exit specifications searched; the best early one (NEW-5M, fees ≥6 SOL) went +13.9% → −8.6%.
 - INSIDER rule outside its original coins: HIT50-NOW with insiders ≥1% + ≥60 s + fees <3 = 41 coins, h25 +9.5%; excluding the 427 audit coins only 36 remain, h25 +1.9%, NONE reached 5×. NEW books: insiders ≥1% loses (NEW-5M 270 buys −9.1%). The 23 HIT50-ALL rows after the audit had ZERO qualifiers. → the INSIDER edge did not replicate on unseen coins.
 - Conclusion: no proven way to pick runners at the buy. Paper-test the INSIDER intersection frozen (h25, log h20) for weeks, not days; do not put it on cards.
+
+### 19:00 UK — the LIVE HIT50 screen vs the HIT50-ALL runners it missed (owner: "do we need another book… a feature to include the runners we missed")
+On the 427 HIT50-ALL coins, the live screen (sells <2,500, top 10 14–35%, bundlers 10–30%) passes 50: h20 −2.9% (median −8.7%, w/o3 −8.5%, halves +3.0/−8.3), 1 dead, 12 of the 81 3×-runners, 1 of the 22 coins that kept >+50%. It refuses 377: −17.3%, 55 dead, 69 runners, 21 kept.
+- The 21 missed "kept" coins are mostly odd ones: 8 with top 10 of 49–100% and bundlers near 0 (tiny, few sells: PVE, Warren, ALON top 10 10%…), 7+5 from the Buffett/Warren/GTA6 narrative waves with 2,900–11,000 sells/h. Loosening either rule lets in the rugs: top 10 ≥35% = 46 dead, sells ≥2,500 = 43 dead.
+- Add-ons tested (h20 / halves / w/o3 / dead / 3× runners):
+  - live OR (insiders ≥1% & ≥60 s & fees <3): 81 buys, +3.3%, +6.7/+0.2, −1.6%, 1 dead, 20 runners  ← best
+  - live OR (insiders ≥1% & ≥60 s): 90, +2.5%, +6.8/−1.3, −2.0%, 1, 22
+  - live OR insider-rule, all with vol ≥$50K: 56, +2.1%, +7.7/−1.0, −4.2%, 0, 15
+  - live + vol ≥$50K: 35, +1.3%, +12.2/−4.3, −6.6%, 0, 10
+  - bundlers widened 5–30%: 104, −8.2%, 7 dead · 5–35%: 81, −3.3% · bundlers rule dropped: 175, −5.7% · top 10 from 10%: 74, −5.0% — all worse
+- But the insider add-on did not replicate on unseen coins (HIT50-NOW outside the 427: 36 coins, h25 +1.9%, no 5×; 0 qualifiers in the 23 newest HIT50-ALL). Recommendation: keep the live screen unchanged; run "live OR insider" as a paper view (INSIDER1) and decide after weeks.
