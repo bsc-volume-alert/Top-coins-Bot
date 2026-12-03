@@ -5298,3 +5298,7 @@ Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/to
 | 15M 13:29 | $31.3K | 364 | $63K ($100K) ✗ | 4.54 (5) ✗ | 26.4% | out |
 | 20M 13:34 | $16.9K | 347 | $92K ($100K) ✗ | 7.04 ✓ | 26.8% | out |
 - Volume short at every look (second coin today after jobcat failing only/mostly on volume). Bundlers 44→27%, snipers 0.1%.
+
+### 13:39 UK — BPAD (6euiMb…, stonkfun launchpad) — why no card (owner asked)
+- 5M $24.0K, 166 holders, vol $22K (needs $30K) ✗; 10M $28.3K, vol $32K (needs $50K) ✗; 15M $31.3K, 181 holders (needs >200) ✗, vol $37K ✗, fees 4.58 (needs 5) ✗; 20M $15.3K, 180 holders ✗, vol $48K ✗.
+- Third pasted coin today (jobcat, qGlow, BPAD) refused mainly on VOLUME. Owner question to answer next if asked: study a lower volume bar on 10/15/20M vs the rugs it would let in.
