@@ -5635,3 +5635,6 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - 2FA Hqvn71: value 0.0497 (−3%) on the own-price reading, against the +39–51% shown before 5f3ce4a. The earlier numbers were probably inflated the same way as FORTNITE's (not verified).
 - Cards 137 THINGS and 138 TIMMY expired; 139 OP_CAT was waiting at 21:35.
 - Result −0.447 SOL / 55 trades; wallet 0.5385 SOL (21:31). Prices fresh (21:32:48).
+
+### 21:51 UK 3 Dec — server silent
+- older-data: no publish since 20:59 UK (52 min). Elysium job elh032107 (queued 21:07) unanswered. Restart nudge 55d4941 pushed 21:28 — still nothing at 21:51. Droplet likely hung/unreachable (cause unknown: possibly memory with the job + bot). Owner asked whether the page loads / to power-cycle in DigitalOcean.
