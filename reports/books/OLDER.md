@@ -5601,3 +5601,7 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - 3X2xbB FAST-3M card 127 ($79.4K, no ticker): owner sold 20:03:05 for 0.0423 (−15%).
 - STILL NO LIVE PRICE for 2FA Hqvn71 (card 126, bought 19:56:24 at $15.1K): position value blank and card after{} empty 12 min after the buy — but the paper books did price it (entry 4737 NEW-10M at $23.3K 19:58; entry 4747 NEW-20M at $17.0K 20:08), so the price exists and the live/card reader is not getting it. The 70% trail cannot act without a price.
 - Expired: Hedge → low 0.17×; QUANT → low 0.11×; mememine → 5 min 1.14×. FORTNITE EvgydL NEW-10M $30.7K pending.
+
+### Check 20:30 UK 3 Dec (data 20:20, state 20:18) — LIVE PRICE MISSING ON CONFIRM BUYS (for the other chat to fix)
+- 0252c81, CONFIRM, not paused, no mismatch, 0 errors, 0 inventory errors. Wallet 0.5591 SOL at 20:18:05. Since CONFIRM start −0.476 SOL (52 trades; held coins counted at no value).
+- Since ~19:55 every CONFIRM buy has NO live value and an empty card after{}: 2FA Hqvn71 (bought 19:56:24, 24 min blank), 3X2xbB (bought 19:55:22, blank until hand-sold 20:03), FORTNITE EvgydL NEW-10M card 128 (BUY after 157 s at $30.7K, bought 20:11:34, blank). The paper side prices the same coins every 5 min (newcoins quotes ok 21,571, errors 0): 2FA $17.0K at 20:08; FORTNITE $27.3K 20:13 → $16.1K 20:18 (≈0.52× of the buy). With no live price the 70% trail cannot fire. Cards 123–125 (before 19:55) do have after{} values.
