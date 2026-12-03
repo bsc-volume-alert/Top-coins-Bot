@@ -5514,3 +5514,34 @@ On the 427 HIT50-ALL coins, the live screen (sells <2,500, top 10 14–35%, bund
 - PQM 8QD88G NEW-5M-EASY card 112 $33.0K: BUY after 30 s, bought 18:07:04, owner sold 18:07:57 for 0.0385 (−23%).
 - PQS B4vMzt NEW-5M card 114 $20.5K expired unanswered → 20 min 4.27×, high 5.10×. Live buy (rule, buy-back path) 18:25:43, sold by the 40% trail 18:39:38 for 0.1305 → +161% (+0.080 SOL) — best live trade of the day.
 - boar NEW-FOUND skipped (107 s) → 0.44× (right). AQR expired → 0.17×. PQM 7mhtkk expired → 0.27×. fork pending.
+
+## BOOK SCORECARD — 3 Dec 19:05 UK (owner: "these paper books are never analysed… we forget they existed")
+All paper buys 25 Nov → 3 Dec (all_paper.csv, book membership). h20 = half at 2× + 20% trail. "Best" = best of t20–t40 / h20–h40 on average; w/o3 = that exit without the best 3 buys.
+| Book | Buys | Active | h20 | dead | Best exit (halves; w/o3) |
+|---|---|---|---|---|---|
+| NEW-5M | 777 | 25 Nov→now | −5.8% | 1 | h20 (−3.0/−8.6; −7.0%) |
+| HIT50-NOW | 562 | 27 Nov→now | −10.0% | 48 | h20 (−17.1/−2.8; −11.0%) |
+| NEW-10M | 529 | 25 Nov→now | −8.7% | 0 | t20 −8.0% (−5.1/−11.0; −10.4%) |
+| HIT50-ALL | 450 | 30 Nov→now | −15.6% | 59 | h20 (−12.5/−18.8; −16.7%) |
+| NEW-20M | 262 | 26 Nov→now | −7.5% | 0 | h20 (−9.0/−6.0; −9.1%) |
+| NEW-15M | 248 | 26 Nov→now | −8.2% | 0 | h20 (−8.8/−7.6; −10.0%) |
+| CONFIRM-15 / -20 / -30 | 146/126/101 | 27→29 Nov | −6.0/−5.6/−6.4% | 0 | none positive |
+| FARM-90K | 144 | 27→29 Nov | −2.2% | 57 | h20 (−9.3/+5.0; −10.4%) |
+| HIT50-5M / -10M | 139/86 | 27→29 Nov | −20.6/−18.4% | 19/8 | none |
+| VOL100K / 300K / 500K | 135/23/9 | 25→29 Nov | −21/−63/−75% | 15/8/4 | none |
+| WAIT5-UP | 115 | 27→29 Nov | −6.6% | 0 | none |
+| HIT100-NOW | 108 | 27 Nov→now | −12.9% | 5 | none |
+| DIP15K | 89 | 25 Nov | −15.1% | 0 | none |
+| HH-BREAK | 76 | 25 Nov | −5.2% | 0 | none |
+| FAST-5M / 3M / 1M | 75/73/31 | 25 Nov→now | −6.3/−7.7/−8.3% | 0 | none |
+| RUG450 / RUG950 | 64/36 | 25→29 Nov | −28.5/−33.4% | 3/2 | none |
+| HIT100-5M / -10M | 32/21 | 27→29 Nov | −20.6/−28.3% | 4/3 | none |
+| NEW-5M-EASY | 28 | 3 Dec | −16.2% | 0 | none (too new) |
+| BACK50 | 23 | 29 Nov→now | −0.9% | 0 | h20 (+6.6/−9.2; −8.3%) |
+| FARM-21K | 23 | 30 Nov→now | −11.1% | 10 | none |
+| COMEBACK | 19 | 3 Dec | −8.1% | 0 | none (too new) |
+| NEW5M-FEE | 13 | 30 Nov | −11.9% | 0 | none |
+| BACK100 | 11 | 29 Nov→now | +11.7% | 0 | h40 +22.4% (+24.3/+20.1; −2.5%) — only positive book, 11 buys |
+| NEW-FOUND | 10 | 30 Nov→now | −6.1% | 0 | none |
+- Verdict: 36 books, NONE positive without its best 3 buys. Owner is right that most were added and never closed with a verdict (CONFIRM-15/20/30, WAIT5-UP, NEW5M-FEE, FARM-21K, HH-BREAK, DIP15K, FAST-1M got no final write-up).
+- Proposed discipline: (1) this scorecard refreshed once a day in the checks; (2) every new book is created with a review size and a kill rule (e.g. 100 buys or 7 days; stop if negative without best 3); (3) a pause on new books until the scorecard routine runs.
