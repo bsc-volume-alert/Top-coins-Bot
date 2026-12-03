@@ -5469,3 +5469,8 @@ Card readings: QCOIN NEW-10M $42K, 584 holders, top 10 24%, bundlers 36% (50% at
 ### Check 17:49 UK 3 Dec (data 17:49) — new since 17:33
 - 19ebf2c, CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.7026 SOL at 17:44:57, no new live order. Since CONFIRM start −0.318 SOL (30 trades). Held, no stop: qSHIT 0.0071, qDog 0.0078.
 - 5 expired: QUANTUM DwM8zk → 20 min 0.16×; QUANTUM 56ysyK $60.9K → 20 min 0.71× (high 1.91×); BITCOPE → 20 min 0.34×; QTC NEW-5M-EASY → 5 min 0.77×; SQL B2hcnp BACK100 $113.7K → 5 min 1.22×. None over 2×. SHOEBILL DqaaZp NEW-5M $25.0K pending.
+
+### Check 17:59 UK (3 Dec)
+- Data 17:59. Commit 19ebf2c since 14:30. Memory 1,127 MB. Wallet 0.703 SOL; since CONFIRM start −0.318 SOL. QCOIN sold (owner); qSHIT 0.13×, qDog 0.15× still held.
+- Cards 17:14–17:52, all expired: Ax EASY 0.22× (rug); BITCOPE NEW-20M 0.34×; QUANTUM ×2 NEW-5M (one 0.16× rug, one 0.71×); QTC EASY 0.81×; SQL BACK100 $114K 1.39× at 20 min (high 1.76×); SHOEBILL NEW-5M high 1.74×; PQC FAST-5M $95K flat.
+- tg_errors 4 (+2), snipers_errors 5, price 3. Not chasing yet (counts small; cards arriving).
