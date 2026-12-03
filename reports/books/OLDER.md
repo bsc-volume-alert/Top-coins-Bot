@@ -5507,3 +5507,10 @@ On the 427 HIT50-ALL coins, the live screen (sells <2,500, top 10 14–35%, bund
   - live + vol ≥$50K: 35, +1.3%, +12.2/−4.3, −6.6%, 0, 10
   - bundlers widened 5–30%: 104, −8.2%, 7 dead · 5–35%: 81, −3.3% · bundlers rule dropped: 175, −5.7% · top 10 from 10%: 74, −5.0% — all worse
 - But the insider add-on did not replicate on unseen coins (HIT50-NOW outside the 427: 36 coins, h25 +1.9%, no 5×; 0 qualifiers in the 23 newest HIT50-ALL). Recommendation: keep the live screen unchanged; run "live OR insider" as a paper view (INSIDER1) and decide after weeks.
+
+### Check 18:52 UK 3 Dec (data 18:46, state 18:44) — new since 18:21
+- 2fc7ab1 (40% trail back on CONFIRM / buy-back buys + 2X-BUYBACK cards) running since 18:20:36. CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.7288 SOL at 18:44:46, nothing held. Since CONFIRM start −0.306 SOL (38 trades).
+- PQM FukgFw HIT100-NOW card 110 $100.1K: BUY after 173 s, bought 18:07:00 (before the trail came back) → reached 3.98× (5 min 3.68×), then rugged to 0.015×; owner sold 18:21:09 for 0.0003 (−99.5%). A 40% trail would have sold near 2.4× (≈ +0.07 SOL).
+- PQM 8QD88G NEW-5M-EASY card 112 $33.0K: BUY after 30 s, bought 18:07:04, owner sold 18:07:57 for 0.0385 (−23%).
+- PQS B4vMzt NEW-5M card 114 $20.5K expired unanswered → 20 min 4.27×, high 5.10×. Live buy (rule, buy-back path) 18:25:43, sold by the 40% trail 18:39:38 for 0.1305 → +161% (+0.080 SOL) — best live trade of the day.
+- boar NEW-FOUND skipped (107 s) → 0.44× (right). AQR expired → 0.17×. PQM 7mhtkk expired → 0.27×. fork pending.
