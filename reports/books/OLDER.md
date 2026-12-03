@@ -5045,3 +5045,10 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - COMEBACK paper: SENTRY 03:04 at $20.3K, peak 2.26× and still −17% on h20.
 - The four COMEBACK buys so far are −15%, −20%, −25% and −17%.
 - Wallet 0.0982 SOL. Result −1.939. No trades, no errors.
+
+### Check 3 Dec 04:04 UK (data 03:54:22)
+- 7da7de3. Memory 973 MB. Mode CONFIRM, no answers.
+- No answer, 23 cards: −21% 20 minutes later, 12 rugs.
+  - New since the last check: VAULT −51%, PQC +166%, PAYROLL −96%, KAZUNON −1%, S3ND +100%.
+- COMEBACK paper: no new buys (4 so far, all −15% to −25%).
+- Wallet 0.0982 SOL. Result −1.939. No trades, no errors.
