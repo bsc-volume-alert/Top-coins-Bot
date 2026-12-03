@@ -5282,3 +5282,10 @@ Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/to
 | NEW-15M | 12:51:40 | 15m6s | $20.9K | 282 | $58.7K | 20.2% | 7.9 SOL | volume under $100K |
 | NEW-20M | 12:56:42 | 20m8s | $24.0K | 329 | $70.2K | 20.5% | 9.2 SOL | volume under $100K |
 - Near-misses on volume at every look; 5M also $0.9K under on MC. Bundlers 43–44% at 10–20 min (GMGN); snipers ~0.2%.
+
+### Check 13:28 UK 3 Dec (data 13:24) — owner back; first CONFIRM buy
+- NEW DEPLOY cc30f67 (card snipers read live from GMGN holders) running since 13:21:16. CONFIRM, not paused, no mismatch, 0 errors.
+- FIRST CONFIRM BUY: cashcoin 3mPcvN NEW-5M card 69 at $15.4K — BUY after 155 s, bought 13:00:49 (0.05); sold by owner's hand 13:17:38 at $4.9K for 0.0163 → −68.3%.
+- **WALLET 0.0631 SOL at 13:21:29 — below 0.05 + 0.03 reserve: no further buy can go through until topped up.** Nothing held. Live total −1.974 SOL.
+- Other cards 63–70 expired: HOLD NEW-5M → 20 min 1.24× (high 2.06×); PRUNCE HIT50-NOW $50.2K → 1.27×; S-CLAUDIA FAST-3M $898K → 1.33×; goldcoin 1.05×; crackcoin 0.15×; QuPad 0.18×; QI HIT100-NOW $100.8K pending m20. INO NEW-5M $49.7K pending.
+- Cards listed in state now (ids 12–71, 60 cards, 58 with 20-min value): 21 up / 37 down, median 0.51×, 7 over 2×, 18 under 0.3×.
