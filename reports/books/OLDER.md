@@ -5019,3 +5019,9 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
   - PUMP 02:10 at $37.9K: −15%.
   - GROKLET 02:15 at $35.1K: −20%.
 - **Wallet 0.0982 SOL** (one buy possible). Result −1.939. No trades. 0 refused to sign.
+
+### Check 02:36 UK 3 Dec (data 02:33, state 02:29:23) — CONFIRM cards 13–19
+- 7da7de3, CONFIRM, not paused, no mismatch, 0 errors, rss 876 MB. Wallet 0.0982 SOL, nothing held, no live trade. Live total −1.939 SOL.
+- Every card since 01:39 EXPIRED (owner not answering — probably away). Final 20 min: XBT 0.24×, CI 0.44× (high 2.94×), GROKLET 0.35× (high 2.35×).
+- New cards (all expired): moss NEW-10M $41.9K → 5 min 0.48×, low 0.05×; SENTRY NEW-5M $17.8K → high 3.30×, 5 min 0.86×; AGI NEW-5M $17.0K → 5 min 0.14×; SENTRY BACK50 $50.7K → 5 min 1.20×, low 0.26×; STONKCAT NEW-5M $22.9K → 1 min 0.27×; SENTRY NEW-10M $16.7K pending.
+- While unanswered, CONFIRM bought nothing: 6 of 7 expired cards since 01:39 were down by 20 min or hit under 0.3×.
