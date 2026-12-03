@@ -5456,3 +5456,7 @@ Card readings: QCOIN NEW-10M $42K, 584 holders, top 10 24%, bundlers 36% (50% at
 - Shared: bundlers 36–52%, insiders under 0.1%, bots 58–66% — the HIT50 "rug" profile. Volume, fees, holders, top 10 all looked good.
 - But on 1,816 NEW-book paper buys this profile does NOT predict worse: all three present 327 buys h20 −6.7%; none present 205 buys −6.2%; each feature alone within ±1 point. No reading flagged them.
 - What went wrong: (1) no stop — the paper 20% trail on the same buys averages −7% with almost no −90% losses, the real held coins lost 79–95%; (2) NEW books themselves lose on paper (−7.2% h20, median −17.9%, both halves).
+
+### Check 17:27 UK (3 Dec)
+- Data 17:18. Commit 19ebf2c since 14:30. Memory 1,084 MB. Wallet 0.700 SOL; since CONFIRM start −0.314 SOL (12 coins). Held, all rugged, no stop: QCOIN 0.05×, qSHIT 0.16×, qDog 0.21×. Card Ax (EASY, $9.7K) pending 17:14. snipers_errors 4.
+- Waiting for owner: auto 40% trail back? / new-coin cards off? / INSIDER1 view / bought-at fix.
