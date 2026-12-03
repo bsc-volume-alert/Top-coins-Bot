@@ -4964,3 +4964,12 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - Stonker would have triggered at about $17.7K–20K, around 00:50.
 - The same push also carried the LIVE page sideways-scroll fix (each table keeps its scroll position; no refresh while a finger is moving a table).
 - Tests: 507.
+
+### Check 3 Dec 01:25 UK (data 01:19:22)
+- **7da7de3 running since 01:09:09:** fees on the cards, COMEBACK paper book, the scroll fix, skips in the Sold list. Memory 826 MB. Mode CONFIRM.
+- **Telegram:** sends work (0 errors), but they go to bot @Ismael2019bot → private chat "Hercules" @YushaRumi. The owner gets nothing. He has been asked whether that account is his; otherwise he presses Start on @Ismael2019bot from his own account and the chat id is switched.
+- **Cards so far:**
+  - Skipped (4 cards: TWIN, Danielle, an unnamed coin, 2027): decided in 126 s on average; 20 minutes later −52% on average; 3 rugs.
+  - No answer (3 cards: RESET, CCP, weenie): 20 minutes later −3%; their high 1.81× on average; 1 rug.
+  - AXIS pending. No CONFIRM buy yet.
+- **Wallet 0.0982 SOL** (one buy possible). Result −1.939. No trades since 00:08. No alerts, no mismatch. 0 refused to sign, 0 lookup lines.
