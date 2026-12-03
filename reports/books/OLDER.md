@@ -5645,3 +5645,10 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Card 139 OP_CAT expired; it went to 0.16× (low 0.09×). Card 140 2F1D (NEW-5M-EASY, $14K) was pending.
 - Result −0.439 SOL / 56 trades; wallet 0.5965 SOL (21:41).
 - Elysium job elh032107: not checked here.
+
+### 22:26 UK check (55d4941 since 21:27:32, CONFIRM, data 22:18, prices fresh 22:17:48)
+- Owner active from ~22:08. 2FA Hqvn71: page BUY-BACK at 22:08:54 (order 620), 0.05 SOL; card 147 (2X-BUYBACK) had already expired at 22:04. Value 0.0418 (−16%).
+- QCOIN 4r6hxQ (card 149, $15.2K): BUY after 39 s at 22:12:28; hand-sold 100% at 22:16:30 for 0.0424 (−15%); page BUY-BACK at 22:17:47, 0.05 SOL. Value 0.0494 (−1%).
+- Missed: HILLHOUSE GyLuCX card 146 (NEW-5M-EASY, $9.9K, 21:55) expired → 4.8× at 20 min, 7.6× by 22:17 (~$76K). Its second card, 150 (BACK50, $53.7K, 22:12), also expired → 2.5× at 5 min. OPCAT BJL6Ug card 143 ($18.8K) expired → 2.9× now.
+- Other expiries: 140 2F1D (0.16× at 20 min), 141 RETARDMAXXING, 142 TI (0.25×), 144 BHtb53 buy-back card, 145 OPCAT G9hnAz, 148 ELON. 151 CRYPTOGRAPHY was pending.
+- Result −0.457 SOL / 60 trades; wallet 0.487 SOL (22:17, two coins held).
