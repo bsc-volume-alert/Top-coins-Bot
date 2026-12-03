@@ -5113,3 +5113,7 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - tg_errors still 1, price errors 0.
 - COMEBACK paper: new QI 06:21 $40K, −31% at 20 min. Now 6 buys, all lose.
 - Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
+
+### Check 07:17 UK 3 Dec (data 07:17) — owner away
+- 7da7de3, CONFIRM, not paused, no mismatch, 0 errors, no restart (365 min up). Wallet 0.0982 SOL, nothing held, no live order. Live total −1.939 SOL.
+- 11 expired (cards 35–45): at 5 min 4 up / 7 down; at 20 min 3 up / 7 down (1 not yet). Over 2× at 20 min: two different SFC coins — 9BUiVm NEW-5M $17.7K → 3.22× (high 9.40×) and 7TiQsM NEW-5M $37.1K → 3.20×. BUFF FAST-3M $145K → 1.74×. Rugs avoided: Q-Cat 0.05×, SAFE 5vLhmA 0.09×, SAFE BP83s6 0.07×, NIO 0.28×.
