@@ -5265,3 +5265,11 @@ QuPad card (read at signal 12:53) vs his screenshots at 12:54–12:55:
 - tg_errors 2, price_errors 1 (no change).
 - COMEBACK paper: no new buys since goldcoin (12 total).
 - Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
+
+### 13:14 UK — sniper figure CONFIRMED (correction to the 13:05 note)
+Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/token_top_holders tag=sniper, sum of amount_percentage = what the website box shows) vs token-info top70_sniper_hold_rate:
+- PRUNCE (older, settled): field 6.47% = sniper wallets hold 6.47% now → the field IS the snipers' share of supply. The 13:05 "hold-rate / different measure" idea was WRONG.
+- cashcoin (young): field 9.95%, but its 30 sniper wallets hold 0.00% (all sold, "paper_hands") → the field is STALE on young coins.
+- QuPad: field 60.3% at signal 12:53; website 0.2% at 12:55; field 0.00% by 13:09 → same lag: snipers dumped, the field caught up later.
+- Conclusion: right measure, wrong time. On new coins the token-info sniper figure lags the snipers' selling by minutes, so the card shows snipers that have already sold. Older-coin readings (HIT books etc.) are mostly fine; NEW-book readings at 5 min are unreliable.
+- Proposed (wait for go): card + Telegram read snipers live from the holder list (tag=sniper), weight 5 per call, a few cards an hour; fall back to "—" if refused. Label buys/sells "1 h".
