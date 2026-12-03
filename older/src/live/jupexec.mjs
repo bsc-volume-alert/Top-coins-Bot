@@ -92,6 +92,10 @@ export class JupiterExecutor {
       if (!Array.isArray(r?.value)) { why.push(`getTokenAccountsByOwner #${i + 1}: malformed reply`); continue; }
       return r.value.filter((a) => typeof a.pubkey === "string" && a.account?.data?.parsed?.info?.owner === this.w.address && a.account?.data?.parsed?.info?.mint === mint).map((a) => a.pubkey); }
     const w = `wallet token accounts unreadable: ${why.slice(-3).join("; ") || "no reply"}`; this.log(`[live] ${w}`); throw new Error(w); }
+  /** PRICES for CONFIRM (owner 2 Dec 23:55 UK): Jupiter's price API, one call for up to 50 coins → { mint: usd price }. Only RATIOS of these
+   *  prices are used (the coin against itself at the signal / at our buy), so the unit never matters. A coin with no price is left out. */
+  async prices(mints) { const out = {}; const ids = [...new Set(mints)].slice(0, 50); if (!ids.length) return out; const j = await this._json(`/price/v3?ids=${ids.join(",")}`, { method: "GET" }, 4000);
+    for (const m of ids) { const v = Number(j?.[m]?.usdPrice ?? j?.data?.[m]?.price); if (v > 0 && Number.isFinite(v)) out[m] = v; } return out; }
   async send(payload) { const p = JSON.parse(payload); const r = await this._json("/swap/v2/execute", { method: "POST", body: JSON.stringify({ signedTransaction: p.signedTransaction, requestId: p.requestId }) }); return this._chain(this._read(r), p); }
   _read(r) { const st = String(r?.status || "").toLowerCase(), sig = typeof r?.signature === "string" && r.signature.length >= 64 ? r.signature : null;
     if (st === "success") { const out = r.outputAmountResult ?? r.totalOutputAmount, inn = r.inputAmountResult ?? r.totalInputAmount;
