@@ -5383,3 +5383,22 @@ Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/to
 ### Check 16:12 UK 3 Dec (data 16:10) — new since 15:40
 - 19ebf2c, CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.8545 SOL at 16:04:56, nothing held, no new live order. Result since CONFIRM start −0.181 SOL (26 trades).
 - Owner skipped 2: INO 9Um5ba NEW-5M $20.1K (99 s) → 5 min 0.48×, 20 min 0.67×; Huang 96yAGb NEW-5M-EASY $9.6K (138 s) → low 0.69× so far. Both skips right. SAFEBTC final 0.02×.
+
+## HIT50-ALL FULL ANALYSIS — 3 Dec 16:30 UK (owner 16:15: "big hitters… the all-time high is very interesting… anything of significance")
+Data: 427 filled HIT50-ALL paper buys, 30 Nov 20:58 → 3 Dec 15:17 UK (147 also passed the screen = HIT50-NOW; 277 refused = research). Peak = highest multiple seen after the buy; result = h20 (half at 2× + 20% trail), paper, 0.05 SOL. Dead = h20 ≤ −90%. Halves = first / second half by time.
+- Peaks are big: 35% reached 2×, 19% 3×, 8% 5×, 13 coins 10× (RIPBUFFETT 75.8×, 5wa… 29.9×, SWORDCAT 21×, ALON 20.6×, BUFFETT 17.5×, pup 17.3×, Appix0 16.8×). But the average result is −15.6% (−3.32 SOL), 56 dead. Wider exits do NOT capture the peaks: every exit from t20 to t70 / h20 to h70 is worse than h20 (t70 −58%, h70 −40%) — the peaks are short spikes.
+- THE FINDING — 1-hour volume at the buy: under $50K: 251 coins, −24.1%, 54 of the 56 dead, 13% reach 3×. $50K–$100K: 116, −3.5%, 2 dead, 34% reach 3× (35%/32% halves). $100K–$250K: 57, −2.9%, 0 dead. (Same signal as volume ÷ market cap under 1: −24.9%, 53 dead.)
+- Other steady signals (both halves agree): fees under 3 SOL hold all 56 dead (≥3 SOL: 133 coins, 0 dead, −4.2%); sells ≥2,500/h −30% to −45% (43 dead of 123); top 10 ≥30%: −28%, 51 dead of 182 (30–35% also bad: −28%, 0% 3× in 2nd half); 15–60 min after migration −36.7% (38 dead); holders growing 0–10% in 5 min −45.7% (37 dead); fresh wallets under 5% −22.4% (53 dead); insiders 0%: all 56 dead (≥0.1%: 105 coins, 0 dead, −1.0%); holders 800+ −29% (36 dead); holders 500–800 best for peaks (37% reach 3×, −1.0%).
+- No signal: snipers (every band 11–22% to 3×, no steady direction), market cap at the buy (all ~$50K), Twitter link, hour of day, ATH before the buy (always ≈ the buy).
+- The 10× runners are mostly LOW-FEE coins (RIPBUFFETT 0.8 SOL, SWORDCAT 0.5, ALON 0.9, BUFFETT 0.7) — low fees hold both the biggest spikes and every rug; volume is what splits them: fees <3 + volume ≥$50K + sells <2.5K = 53 coins, +3.6%, 0 dead, 36% reach 3×.
+- Combinations (h20):
+  | rule | n | h20 | halves | SOL | dead | 3× |
+  |---|---|---|---|---|---|---|
+  | all | 427 | −15.6% | −13.4/−17.8 | −3.32 | 56 | 19% |
+  | HIT50-NOW screen passed | 147 | −5.4% | −2.7/−10.5 | −0.40 | 3 | 21% |
+  | live screen (sells, top10 14–35, bund 10–30) | 50 | −2.9% | +3.0/−8.3 | −0.07 | 1 | 24% |
+  | volume ≥$50K alone | 176 | −3.3% | −4.3/−2.5 | −0.29 | 2 | 28% |
+  | vol ≥$50K + sells <2.5K + fees ≥3 + top10 <30% | 104 | −2.4% | −3.0/−2.0 | −0.13 | 0 | 25% |
+  | vol ≥$50K + sells <2.5K + fees ≥3 + bund 5–30% | 38 | +1.6% | +1.8/+1.5 | +0.03 | 0 | 29% |
+  | vol ≥$50K + sells <2.5K + fees <3 | 53 | +3.6% | +7.7/+0.1 | +0.09 | 0 | 36% |
+- Conclusion: the screen's job (avoid rugs) is done better by ONE rule — 1-hour volume ≥$50K at the buy — which removes 54 of 56 dead coins and keeps the biggest runners. No rule found makes HIT50 clearly profitable on h20 (best groups are ±2–4%, without best 3 near zero or below). Filters chosen after looking at the data: needs a forward paper test before any card rule.
