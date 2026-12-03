@@ -8,6 +8,10 @@ console.log("now", new Date().toISOString(), "saved", f(s.saved), "pm2", pm);
 console.log("stats", JSON.stringify(s.stats)); console.log("cardsStart", f(s.cardsStart), "cardStats", JSON.stringify(s.cardStats || {}));
 console.log("hours", JSON.stringify(s.hours || {}));
 try { console.log("tracks", readdirSync(`${D}/tracks`).length, "files"); } catch { console.log("tracks none"); }
-for (const p of s.pos || []) console.log("POS " + JSON.stringify(p));
+// the publisher cuts a printout at ~200 KB, so the big parts are printed gzip+base64, in slices: node montra_export.mjs DB pos | coins <from> <to>
+import { gzipSync } from "node:zlib";
+const what = process.argv[3] || "head", A = Number(process.argv[4] || 0), B = Number(process.argv[5] || 1e9), z = (o) => console.log("GZ " + gzipSync(Buffer.from(JSON.stringify(o))).toString("base64"));
 const slim = (l) => ({ m: l.m, mc$: l.mc$, holders: l.holders, top10: l.top10, buys: l.buys, sells: l.sells, vol$: l.vol$, bundleGroups: l.bundleGroups, creatorHold: l.creatorHold });
-for (const r of Object.values(s.coins).sort((a, b) => a.launchT - b.launchT)) console.log("COIN " + JSON.stringify({ ...r, looks: r.looksOk && r.looks ? r.looks.map(slim) : undefined }));
+const coins = Object.values(s.coins).sort((a, b) => a.launchT - b.launchT); console.log("coins total", coins.length, "positions total", (s.pos || []).length);
+if (what === "pos") z(s.pos || []);
+if (what === "coins") z(coins.slice(A, B).map((r) => ({ ...r, looks: r.looksOk && r.looks ? r.looks.map(slim) : undefined })));
