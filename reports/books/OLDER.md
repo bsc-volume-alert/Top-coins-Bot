@@ -5449,4 +5449,4 @@ Medians [middle half] of the 41 vs the other 386 HIT50-ALL coins: insiders 8.9% 
 
 ### 17:20 UK — owner: "Both rugged" (qDog, qSHIT)
 - Real CONFIRM record since 00:21: 12 coins bought from cards, 1 small win (LMEOW +0.003), 11 losses, −0.314 SOL; wallet 0.700 SOL. Three held, all rugged, no stop: QCOIN 0.05× (peak 1.38×), qSHIT 0.16× (peak 1.80×), qDog 0.21× (peak 1.20×) — about −0.133 SOL between them.
-- With a 40% trail from the peak (owner removed the default at 14:10): QCOIN out ≈0.83×, qSHIT ≈1.08×, qDog ≈0.72× → about −0.018 SOL instead of −0.133 (before slippage on a fast fall). Every one of the 12 coins fell at least 9% under its card price at some point (11 of 12 fell under 0.6×).
+- With a 40% trail from the peak (owner removed the default at 14:10): QCOIN out ≈0.83×, qSHIT ≈1.08×, qDog ≈0.72× → about −0.018 SOL instead of −0.133 (before slippage on a fast fall). 10 of the 12 coins fell under 0.6× of their card price at some point (qUSD low 0.73×, LMEOW 0.92×).
