@@ -5439,3 +5439,10 @@ Medians [middle half] of the 41 vs the other 386 HIT50-ALL coins: insiders 8.9% 
 - QCOIN NEW-10M $42K: owner bought 16:34 — rugged (low 0.066×), still held at 0.09× (≈ −0.047 SOL), no stop (his choice).
 - Cards 16:30–16:45: SEED NEW-20M 0.25× low; TI EASY skipped (0.19× low — right); qSOL NEW-5M 0.17× (rug); SQL HIT100-NOW $101K high 2.74× (expired, no answer); SQL EASY $53K expired (high 1.65×); Ar3ip7 FAST-5M pending.
 - snipers_errors 3 (+1). price 2, tg 2.
+
+### Check 17:16 UK 3 Dec (data 17:08, state 17:04) — new since 16:58
+- 19ebf2c, CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.7515 SOL at 17:04:56. Result since CONFIRM start −0.272 SOL (28 trades, incl. unrealised).
+- BUY: qSHIT 3ik5nS NEW-5M-EASY card 97 at $19.1K (34 s), bought 16:57:03 — rugged: 5 min 0.36×, low 0.14×; held at 0.0080 (−84%), no stop.
+- QCOIN 5wkXRb still held at 0.0039 (−92%), no stop.
+- SQL ALwUSW NEW-5M-EASY expired → 5 min 0.65×. qDog FZvZFE NEW-5M $25.4K pending.
+- CONFIRM buys today: 13 first buys/rebuys closed or held; the last two buys (QCOIN, qSHIT) both rugged within 5 min.
