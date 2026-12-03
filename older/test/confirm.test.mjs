@@ -20,7 +20,7 @@ test("CONFIRM: a signal becomes a card — nothing is bought; SKIP closes it; th
   assert.equal(ex.sent.length, 0, "no order"); const c = card(L); assert.equal(c.state, "pending"); assert.equal(c.mc, 50000); assert.equal(c.info.bundlers, 0.2); assert.ok(c.left_s > 170);
   assert.equal((await L.cardAct(c.id, "skip")).state, "skipped"); assert.equal(ex.sent.length, 0); assert.match((await L.cardAct(c.id, "buy")).why, /already skipped/);
 });
-test("BUY: bought once (signal 'card N'), the coin gets the default 40% trail and no half; a second tap does nothing", async () => {
+test("BUY: bought once (signal 'card N'), the coin gets the default trail (70% since 3 Dec 19:11 UK) and no half; a second tap does nothing", async () => {
   const { engine, L, ex } = mk(); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); await L.pollPrices(); const c = card(L);
   const r = await L.cardAct(c.id, "buy"); assert.equal(r.bought, true); assert.equal(ex.sent.length, 1); assert.equal(L.lc.orders(M)[0].signal, `card ${c.id}`);
   const s = L.view().confirm.stops[0]; assert.equal(s.trail, CONFIRM_MODE.trail); assert.equal(s.half, false); assert.match((await L.cardAct(c.id, "buy")).why, /already bought/);
@@ -65,22 +65,22 @@ test("BUY-BACK: a sold coin is bought again at once with a 40% trail of its own;
   const { engine, L, ex, px } = mk(); L.setConfirm(false); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); assert.match((await L.rebuy(M)).why, /already held/);
   assert.match((await L.rebuy("MintNeverSoldXXXXXXXXXXXXXXXXXXXpump")).why, /only a coin the wallet has sold/);
   e.versions[0].status = "closed"; await L.tick(); assert.equal(L.lc.inventory(M).tok, 0, "sold by its paper row");
-  const r = await L.rebuy(M); assert.equal(r.bought, true); const s = L.view().confirm.stops.find((x) => x.mint === M); assert.equal(s.kind, "rebuy"); assert.equal(s.trail, 0.4);
+  const r = await L.rebuy(M); assert.equal(r.bought, true); const s = L.view().confirm.stops.find((x) => x.mint === M); assert.equal(s.kind, "rebuy"); assert.equal(s.trail, CONFIRM_MODE.trail); L.setStop(M, { trail: 0.4 });
   await L.tick(); assert.ok(L.lc.inventory(M).tok > 0, "the buy-back does not follow the closed paper row");
   px(1.5); await L.pollPrices(); px(0.85); await L.pollPrices(); await L.tick(); assert.equal(L.lc.inventory(M).tok, 0, "43% under its high: the buy-back's own 40% trail sold it");
   ex.prices = async () => ({}); assert.match((await L.rebuy(M)).why, /no live price/);
 });
 test("2× BUYBACK (owner 3 Dec 18:15 UK): a coin sold by its trail is watched 60 min; at 2× the sale price a 2X-BUYBACK card offers it (once); BUY buys with a 40% trail", async () => {
-  const { engine, L, px, ex } = mk(); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); await L.pollPrices(); await L.cardAct(card(L).id, "buy"); await L.pollPrices();
+  const { engine, L, px, ex } = mk(); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); await L.pollPrices(); await L.cardAct(card(L).id, "buy"); await L.pollPrices(); L.setStop(M, { trail: 0.4 });
   px(1.5); await L.pollPrices(); px(0.85); await L.pollPrices(); await L.tick(); assert.equal(L.lc.inventory(M).tok, 0, "the 40% trail sold it at 0.85");
   px(1.6); await L.pollPrices(); assert.equal(card(L).book, "HIT50-NOW", "1.88× the sale price: no card yet");
   px(1.75); await L.pollPrices(); const c = card(L); assert.equal(c.book, "2X-BUYBACK"); assert.equal(c.state, "pending"); assert.equal(c.info.buyback.x_since_sale, 2.059);
   await L.pollPrices(); assert.equal(L.view().confirm.cards.filter((x) => x.book === "2X-BUYBACK").length, 1, "once per sale");
   const n = ex.sent.length; const rb = await L.cardAct(c.id, "buy"); assert.equal(rb.bought, true, JSON.stringify(rb)); assert.equal(ex.sent.length, n + 1);
-  const s = L.view().confirm.stops.find((x) => x.mint === M); assert.equal(s.trail, 0.4);
+  const s = L.view().confirm.stops.find((x) => x.mint === M); assert.equal(s.trail, CONFIRM_MODE.trail);
 });
 test("2× BUYBACK: nothing after 60 minutes, and nothing for a coin sold by hand", async () => {
-  const { engine, L, px } = mk(); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); await L.pollPrices(); await L.cardAct(card(L).id, "buy"); await L.pollPrices();
+  const { engine, L, px } = mk(); const e = paper(1); engine.entries.set(1, e); await L.onFill(e); await L.pollPrices(); await L.cardAct(card(L).id, "buy"); await L.pollPrices(); L.setStop(M, { trail: 0.4 });
   px(1.5); await L.pollPrices(); px(0.85); await L.pollPrices(); await L.tick(); assert.equal(L.lc.inventory(M).tok, 0);
   L.lc.db.prepare("UPDATE bbwatch SET sold_t = sold_t - 3700").run(); px(3); await L.pollPrices(); assert.notEqual(card(L).book, "2X-BUYBACK", "past 60 minutes: no card");
   assert.equal(L.lc.db.prepare("SELECT fired FROM bbwatch").get().fired, 2);

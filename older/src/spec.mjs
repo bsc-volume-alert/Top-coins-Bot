@@ -110,7 +110,9 @@ export const HITSCREEN = { sells: 2500, top10_min: 0.14, top10_max: 0.35, phish_
 // trail: null since 3 Dec 14:10 UK (owner: "I don't like the stop loss at all. Remove that stop loss. If I want a stop loss, I can add it") —
 // a coin bought from a card or the buy-back button has NO automatic stop; the 25 / 40 / 50 buttons add one. The 24-hour sale stays.
 // trail: 0.40 again from 3 Dec 18:15 UK (owner, after QCOIN / qSHIT / qDog rugged with no stop: "if we had to stop, I'm happy to do that").
-export const CONFIRM_MODE = { wait_s: 180, ask_move: 0.40, trail: 0.40, trails: [0.25, 0.40, 0.50], half_x: 2, max_hold_s: 24 * 3600, poll_ms: 3000, follow_s: 1260, rug_low: 0.3 };
+// trail: 0.70 from 3 Dec 19:11 UK (owner: "put a 70% trading stop loss… I'm missing out on a few good runners… just do it"; paper data shown
+// him first: t70 averaged −48% on the card books against −20% for t40). 60% and 70% buttons added.
+export const CONFIRM_MODE = { wait_s: 180, ask_move: 0.40, trail: 0.70, trails: [0.25, 0.40, 0.50, 0.60, 0.70], half_x: 2, max_hold_s: 24 * 3600, poll_ms: 3000, follow_s: 1260, rug_low: 0.3 };
 export const MODE_OLD = { safe: "sleep", degen: "surf" }, TRENCH_GUARD = 0.6, MODE_STOP = 0.2, SURF_STOP = 0.6; /* owner 2 Dec 14:01 UK: SURF trails 60% (was 50%); TRENCH sells nothing automatically — the rug guard is gone */ // SURF_STOP (owner 1 Dec 16:02 UK): in SURF every wallet buy trails 50% (half at 2× kept) — he trades actively by hand in SURF; SLEEP stays 20%
 // SURF WIDER (owner 29 Nov 2026 23:47 UK "go"): in SURF the wallet row of a HIT50-NOW / HIT100-NOW / BACK buy trails 30% (half at 2× kept); a buy
 // a NEW book shares stays at 20%. History to 29 Nov 06:06, screened HIT buys (123): half at 2× + 20% +0.62 SOL, + 30% +0.72, + 25% −0.99, + 40% −6.14;
