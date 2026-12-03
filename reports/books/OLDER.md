@@ -5652,3 +5652,12 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Missed: HILLHOUSE GyLuCX card 146 (NEW-5M-EASY, $9.9K, 21:55) expired → 4.8× at 20 min, 7.6× by 22:17 (~$76K). Its second card, 150 (BACK50, $53.7K, 22:12), also expired → 2.5× at 5 min. OPCAT BJL6Ug card 143 ($18.8K) expired → 2.9× now.
 - Other expiries: 140 2F1D (0.16× at 20 min), 141 RETARDMAXXING, 142 TI (0.25×), 144 BHtb53 buy-back card, 145 OPCAT G9hnAz, 148 ELON. 151 CRYPTOGRAPHY was pending.
 - Result −0.457 SOL / 60 trades; wallet 0.487 SOL (22:17, two coins held).
+
+### 22:42 UK check (55d4941 since 21:27:32, CONFIRM, data 22:38, prices fresh 22:37:48)
+- QUESTION, the 70% trail looks early: QCOIN 4r6hxQ buy-back (22:17, 0.05) was sold by confirm-trail at 22:30:51 for 0.0320 (−36% from cost; order 626, why "rebuy"). For a 70%-from-peak trail to sell at 0.032, the peak would need to be ≈0.107 (2.1× cost). The value was 0.0494 at 22:26, and the coin's card high is only 1.21×. A bad price spike setting the peak, or a different trail rule on buy-backs, would explain it. Not verified: log-tail has no peak line. Needs the trail's peak logged.
+- After that the bot posted a 2X-BUYBACK card. Owner bought back again at 22:32:16 (0.05); value 0.0733 (+47%).
+- 2FA Hqvn71: hand-sold 22:23:32 for 0.0456 (−9%). Nothing left in 2FA.
+- FALQ Fp2Gh2: card 152 ($26.4K, 22:22) expired; owner page BUY-BACK at 22:28:33, 0.05, 70% trail. Value 0.0460 (−11%).
+- HILLHOUSE (missed, card 146 at $9.9K): 6-h high 7.63× about 23 min after the card; now 3.50×.
+- Cards 151 CRYPTOGRAPHY (0.18× at 20 min) and 153 PQL (0.29×) expired. 154 MIC was pending.
+- Result −0.452 SOL / 64 trades; wallet 0.463 SOL (22:37, two coins held).
