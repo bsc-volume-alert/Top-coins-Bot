@@ -4908,3 +4908,16 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - CONFIRM mode 1a605cf pushed to older-11-review 00:02; the latest published data (23:57) is still from 58bc3da — not yet confirmed running.
 - SLEEP, live on, not paused, no mismatch. Wallet 0.1053 SOL at 23:54:01 (one more buy fits above the 0.03 reserve). Live total −1.932 SOL (519 trades).
 - Stonker 31tBEb NEW-5M −26.8% (trail, 39 s).
+
+### Check 3 Dec 00:21 UK (data 00:07:55, published 00:12:47)
+- **1a605cf (CONFIRM) has been running since 00:02:44**, with no errors and memory 745 MB. The 23:54–00:12 publishing gap was the restart. status.live.confirm is present: off, 0 cards. The price API has not been called yet (no CONFIRM coins).
+- Mode SLEEP. LIVE on, not paused, no alerts, no mismatch.
+- **Wallet 0.0982 SOL, under 0.1.** A new buy needs 0.05 plus the 0.03 reserve plus fees, so buys will now stop for lack of funds. Result −1.939 SOL of 2.05 put in.
+- Real trades 23:14–23:56, all sold by the SLEEP trail:
+  - CHUD: +13%.
+  - FAST-3M coin (no name): −20%.
+  - Omni (NEW-10M): −52%.
+  - SOLANA (HIT100-NOW): −16%.
+  - Stonker: −27%.
+  - MEMETEAM: −14%.
+- 0 refused to sign; 0 lookup diagnostics.
