@@ -5228,3 +5228,16 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 ### Check 12:26 UK 3 Dec (data 12:21) — owner away
 - 7da7de3, CONFIRM, not paused, no mismatch, 0 errors, no restart (670 min up). Wallet 0.0982 SOL, nothing held, no live order. Live total −1.939 SOL.
 - 11 expired (cards 55–65): at 5 min 5 up / 5 down; at 20 min (8 known) 2 up / 6 down, none over 2×. Two different QAL coins: Gqnq57 (NEW-5M then HIT50-NOW → 0.05× at 20 min) and EyREne (NEW-20M → 1.79×, then BACK100 at $114K → 0.49×). Q DBVska 0.21×, PqSaylor 0.23×. S-CLAUDIA BWabxs FAST-3M at $898K → 5 min 1.41×.
+
+### Check 12:35 UK (3 Dec)
+- Data 12:31 (fresh). Commit 7da7de3 since 01:09:09. Memory 918 MB. Mode CONFIRM.
+- Cards since 11:45 (all expired, no answer):
+  - Q NEW-5M: 0.21× at 20 min (rug)
+  - QAL (EyREne) BACK100: 0.49× at 20 min (rug)
+  - goldcoin NEW-10M $39K: 1.05× at 20 min
+  - S-CLAUDIA FAST-3M $898K: 1.33× at 20 min, high 1.75×
+  - HOLD NEW-5M $21K: high 2.06×, 1.57× at 5 min
+- Summary: no answer 60 cards, 20-min avg −3.4%, 26 rugs; skipped 5. Nothing bought.
+- tg_errors 2, price_errors 1 (no change).
+- COMEBACK paper: new goldcoin 12:18 $43K, +20% at 20 min (max 1.61×). 12 buys: 3 up at 20 min (SFC, q/acc, goldcoin), 9 down.
+- Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
