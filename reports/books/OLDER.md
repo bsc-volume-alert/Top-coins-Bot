@@ -5402,3 +5402,12 @@ Data: 427 filled HIT50-ALL paper buys, 30 Nov 20:58 → 3 Dec 15:17 UK (147 also
   | vol ≥$50K + sells <2.5K + fees ≥3 + bund 5–30% | 38 | +1.6% | +1.8/+1.5 | +0.03 | 0 | 29% |
   | vol ≥$50K + sells <2.5K + fees <3 | 53 | +3.6% | +7.7/+0.1 | +0.09 | 0 | 36% |
 - Conclusion: the screen's job (avoid rugs) is done better by ONE rule — 1-hour volume ≥$50K at the buy — which removes 54 of 56 dead coins and keeps the biggest runners. No rule found makes HIT50 clearly profitable on h20 (best groups are ±2–4%, without best 3 near zero or below). Filters chosen after looking at the data: needs a forward paper test before any card rule.
+
+### 16:30 UK — ChatGPT's HIT50-ALL review, checked against the CSV
+- All its figures reproduce exactly (whole book, volume bands, my two groups, the new rule).
+- Correction to my 16:30 note: of the 56 dead coins, 52 had insiders exactly 0% and 4 had insiders above 0 but under 0.1% (none at 0.1%+).
+- NEW CANDIDATE "INSIDER60": GMGN insiders ≥1% AND ≥60 s since migration → 41 buys (≈15/day): h20 +13.3% (median +6.2%, w/o best 3 +4.0%, halves +20.6%/+6.9%), h25 +17.7% (w/o best 3 +5.8%, halves +29.5%/+7.5%), t25 +20.8%, 0 dead. Top 3: SWORDCAT (21×), ALON (20.6×), one unnamed coin.
+  - The 60 s part matters: insiders ≥1% but under 60 s after migration = 32 buys, h20 −9.1%.
+  - Only 12 of the 41 pass the live screen; 22 of 41 have 1-hour volume ≥$50K — it is a different set of coins.
+  - Caveats: found after looking at the data (66 hours, 41 coins); the insiders figure comes from the same GMGN feed whose sniper figure lags on young coins (not checked for insiders); ChatGPT's sample sizes: ~250 new buys for h25 before trusting it.
+- Proposal to owner: freeze the rule now and count it forward from 3 Dec 16:30 as a paper view over HIT50-ALL (no extra trades), exits h20 / h25 / t25 side by side; review at 150 buys (~10 days).
