@@ -5427,3 +5427,9 @@ Data: 427 filled HIT50-ALL paper buys, 30 Nov 20:58 → 3 Dec 15:17 UK (147 also
 Medians [middle half] of the 41 vs the other 386 HIT50-ALL coins: insiders 8.9% [2.7–49%] vs 0%; top 10 28.6% [19–50%] vs 26.8%; bundlers 10.5% [0.9–39%] vs 31.1%; snipers (lagging feed) 0.2% vs 0.9%; fees 0.8 SOL [0.1–2.2] vs 1.2; sells 1h 1,047 vs 1,290; phishing 12.6% [7–52%] vs 3.7%; bots 12.6% [0.1–65%] vs 46%; fresh 1.6% vs 2.5%; holders 314 vs 456; holder growth 5 min +161% vs +27%; 1h volume $56K vs $35K; since migration 552 s [376–662] vs 469 [54–1,015]; Twitter 39/41; screen passed 12/41.
 - NOT consistent: wide spreads in top 10, insiders, bundlers, bots, phishing. Distinctive: low fees, high phishing, fast holder growth, fewer bundlers/bots, bought 6–11 min after migration.
 - Inside the 41: winners (h25 > 0, 24) vs losers (17) differ most on bots (1.3% vs 53%) and bundlers (10% vs 30%), but splitting by them (≈20 coins each) gives no steady rule: bundlers <20% h25 +17.9% (halves +17.5/+18.2, w/o3 +5.6%) vs ≥20% +17.5% (halves +45.8/−1.3, w/o3 −4.0%). Too few coins — record, do not add.
+
+### Check 16:43 UK 3 Dec (data 16:37) — new since 16:12
+- 19ebf2c, CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.8030 SOL at 16:34:56. Result since CONFIRM start −0.200 SOL (27 trades).
+- BUY: QCOIN 5wkXRb NEW-10M card 91 at $42.3K (56 s), bought 16:34:19 — held, 0.0325 at the snapshot (−35%), no auto stop. Card high 1.83×, low 0.72×.
+- Skips: Huang → 20 min 0.29× (right); TI 6gaQvP NEW-5M-EASY $11.8K (151 s) → low 0.30× (right).
+- Expired: Honeytoken NEW-5M-EASY → 5 min 1.33×; SEED NEW-20M $60.6K → 5 min 0.82×. Pending: qSOL NEW-5M $13.2K, SQL HIT100-NOW $100.8K.
