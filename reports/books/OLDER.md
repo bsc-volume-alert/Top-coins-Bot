@@ -5156,3 +5156,7 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - tg_errors 2, price_errors 1 (no change).
 - COMEBACK paper: 10 buys (new Q-Cat 08:39 $47K, 20 min not yet). Up at 20 min: SFC +41%, q/acc +22%. Max ≥2×: q/acc 5.15×, QI 4.55×, SFC 2.89×, SENTRY 2.26×.
 - Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
+
+### Check 09:20 UK 3 Dec (data 09:19) — owner away
+- 7da7de3, CONFIRM, not paused, no mismatch, 0 errors, no restart. Wallet 0.0982 SOL, nothing held, no live order. Live total −1.939 SOL.
+- 3 expired: q/acc HZaqG2 BACK100 $109.7K → 5 min 2.18×, 20 min 1.80× (same coin as card 48 NEW-10M); BUTTHOLE 91gVMM NEW-5M → 20 min 0.75×; pqchain GkJ1Nc NEW-5M → 20 min 0.23×. None over 2× at 20 min.
