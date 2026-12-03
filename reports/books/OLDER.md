@@ -5273,3 +5273,12 @@ Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/to
 - QuPad: field 60.3% at signal 12:53; website 0.2% at 12:55; field 0.00% by 13:09 → same lag: snipers dumped, the field caught up later.
 - Conclusion: right measure, wrong time. On new coins the token-info sniper figure lags the snipers' selling by minutes, so the card shows snipers that have already sold. Older-coin readings (HIT books etc.) are mostly fine; NEW-book readings at 5 min are unreliable.
 - Proposed (wait for go): card + Telegram read snipers live from the holder list (tag=sniper), weight 5 per call, a few cards an hour; fall back to "—" if refused. Label buys/sells "1 h".
+
+### 13:19 UK — jobcat (BPdGcP…pump) — why no card (owner asked)
+| look | UTC | age | MC | holders | volume | top 10 | fees | result |
+|---|---|---|---|---|---|---|---|---|
+| NEW-5M | 12:41:44 | 5m10s | $9.1K | 156 | $27.9K | 19.5% (Jup) | not asked | MC under $10K AND volume under $30K |
+| NEW-10M | 12:46:45 | 10m11s | $20.2K | 271 | $48.1K | 21.0% | 6.9 SOL | volume under $50K (missed by $2K) |
+| NEW-15M | 12:51:40 | 15m6s | $20.9K | 282 | $58.7K | 20.2% | 7.9 SOL | volume under $100K |
+| NEW-20M | 12:56:42 | 20m8s | $24.0K | 329 | $70.2K | 20.5% | 9.2 SOL | volume under $100K |
+- Near-misses on volume at every look; 5M also $0.9K under on MC. Bundlers 43–44% at 10–20 min (GMGN); snipers ~0.2%.
