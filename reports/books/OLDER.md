@@ -4994,3 +4994,8 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
   | No answer | 6 | — | +3% | 1.73× | 2 |
 
 - **Wallet 0.0982 SOL** (one buy possible). Result −1.939. No trades and no COMEBACK paper buys yet. 0 refused to sign.
+
+### Check 02:04 UK 3 Dec (data 02:02, state 01:59:23) — CONFIRM cards 8–12
+- 7da7de3, CONFIRM, live on, not paused, no mismatch, 0 errors, rss 859 MB. Wallet 0.0982 SOL at 01:59:18, nothing held, still no CONFIRM buy. Live total −1.939 SOL.
+- AXIS NEW-5M $36.1K expired → 5 min 1.79×, high 2.28×, 20 min 0.95×. BUFFVAULT HIT50-NOW $52.1K expired → 20 min 1.32×. **hCAT NEW-10M $11.1K SKIPPED (108 s) → 5 min 3.10×, 20 min 10.25×, high 12.3× — the big missed runner.** XBT NEW-5M $13.4K expired → 5 min 0.45×, low 0.23×. CI NEW-5M $12.1K expired → 5 min 1.69×, high 1.96×.
+- Tally (12 decided): skips 5 — 4 lower at 5 min, 1 (hCAT) 10× at 20 min; expired 7 — 3 fell hard, 4 went up at 5 min (weenie 1.90×, AXIS 1.79×, CI 1.69×, BUFFVAULT 1.22×).
