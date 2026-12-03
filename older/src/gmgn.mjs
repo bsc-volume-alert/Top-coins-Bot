@@ -5,7 +5,7 @@
 import { randomUUID } from "node:crypto";
 const HOST = process.env.GMGN_HOST || "https://openapi.gmgn.ai", KEY = () => process.env.GMGN_API_KEY || "";
 const WPS = Number(process.env.GMGN_WPS || 4); // our key is on the FREE plan: 5 weight/s (verified 20 Nov 2026, x-ratelimit-limit: 5); 4 leaves headroom
-export const WEIGHT = { "/v1/market/token_kline": 2, "/v1/market/rank": 3, "/v1/trenches": 2, "/v1/token/info": 2, "/v1/token/security": 1 }; // documented weights — except token info: documented 1, MEASURED 2 (25 Nov 2026: a single call on a full allowance of 5 leaves 3)
+export const WEIGHT = { "/v1/market/token_kline": 2, "/v1/market/rank": 3, "/v1/trenches": 2, "/v1/token/info": 2, "/v1/token/security": 1, "/v1/market/token_top_holders": 5 }; // documented weights — except token info: documented 1, MEASURED 2 (25 Nov 2026: a single call on a full allowance of 5 leaves 3)
 export const gm = { calls: 0, errors: 0, limited: 0, banned: 0, lastErr: "", headers: {}, lastOk: null,
   first: { calls: 0, ok: 0, refused: 0, not_sent: 0, ms_sum: 0, ms_max: 0 }, held_back: 0, reserve: 0 }; // older-11: "first" = buy-check readings (see below)
 let next = 0, pausedUntil = 0; const nap = (ms) => new Promise((r) => setTimeout(r, ms));
