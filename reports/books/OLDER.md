@@ -5257,3 +5257,11 @@ QuPad card (read at signal 12:53) vs his screenshots at 12:54–12:55:
 - Same field on PRUNCE: card 6.2% at 12:29, GMGN API 6.5% at 12:57 — consistent with itself, just a different measure.
 - Effect: every "snipers" figure recorded since 25 Nov (cards, HIT screens, BARE/OPER labels, the old "snipers under 5%" gate) is this hold-rate, not supply %.
 - Proposed (wait for go): rename on cards/Telegram to "sniper hold" with a tooltip, or drop it; label buys/sells "1 h".
+
+### Check 13:07 UK (3 Dec)
+- Data 13:02 (fresh). Commit 7da7de3 since 01:09:09. Memory 1,332 MB. Mode CONFIRM.
+- Cards since 12:14 (expired unless said): HOLD NEW-5M 1.24× at 20 min (high 2.06×); PRUNCE HIT50-NOW $50K 1.27× at 20 min; crackcoin NEW-5M 0.15× (rug); QuPad NEW-5M $13K 0.63× at 5 min (owner looked at it, no answer); cashcoin NEW-5M $15K pending.
+- Summary: no answer 63 cards, 20-min avg −3.8%, 27 rugs; skipped 5. Nothing bought.
+- tg_errors 2, price_errors 1 (no change).
+- COMEBACK paper: no new buys since goldcoin (12 total).
+- Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
