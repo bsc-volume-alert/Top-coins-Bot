@@ -5025,3 +5025,10 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - Every card since 01:39 EXPIRED (owner not answering — probably away). Final 20 min: XBT 0.24×, CI 0.44× (high 2.94×), GROKLET 0.35× (high 2.35×).
 - New cards (all expired): moss NEW-10M $41.9K → 5 min 0.48×, low 0.05×; SENTRY NEW-5M $17.8K → high 3.30×, 5 min 0.86×; AGI NEW-5M $17.0K → 5 min 0.14×; SENTRY BACK50 $50.7K → 5 min 1.20×, low 0.26×; STONKCAT NEW-5M $22.9K → 1 min 0.27×; SENTRY NEW-10M $16.7K pending.
 - While unanswered, CONFIRM bought nothing: 6 of 7 expired cards since 01:39 were down by 20 min or hit under 0.3×.
+
+### Check 3 Dec 03:00 UK (data 02:49:23)
+- 7da7de3. Memory 876 MB. Mode CONFIRM. The owner is not answering, so every card expires and nothing is bought.
+- No answer, 16 cards so far: −23% 20 minutes later, 7 rugs.
+  - New since the last check: STONKCAT −33%; SENTRY (2 signals) +124% and +1%; Buffett +14%.
+- COMEBACK paper: STONKCAT 02:40 at $24.6K, −25%. The three COMEBACK buys so far are −15%, −20% and −25%.
+- Wallet 0.0982 SOL. Result −1.939. No trades, no errors.
