@@ -5673,3 +5673,8 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - SI 7tm91M: card 155 ($23.8K, 22:53:58), BUY at 176 s (4 s before expiry). Cost 0.0533, value 0.0559 (+5%).
 - Held: FALQ 0.0580 (+13%), QCOIN 0.0581 (+16%), SI 0.0559.
 - Result −0.492 SOL / 67 trades; wallet 0.371 SOL (22:57, three coins held ≈0.172).
+- WORSE 7nrMnN, from the bot's own data:
+  - Entry 4827, HIT50-NOW, $50.2K at 22:39:31, mode "live". Paper max 3.0×.
+  - No CONFIRM card was posted (cards 154 at 22:37 and 155 at 22:53). Why a live HIT50-NOW entry made no card is unexplained.
+  - newcoins: NEW-5M / NEW-5M-EASY at 22:40:33 ($53K, 816 holders) refused with "top holders 2.4% by Jupiter (needs 16–30%; GMGN not asked)".
+  - NEW-10M at 22:45:35 ($70K) refused with "fees 0.45 SOL (needs 3.5), top 10 30.3% (needs 16–30%)".
