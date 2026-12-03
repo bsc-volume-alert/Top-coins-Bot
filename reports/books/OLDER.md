@@ -5064,3 +5064,11 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - price errors 0; tg_errors 1 (first one seen).
 - COMEBACK paper: PUMP −15%, GROKLET −20%, STONKCAT −25%, SENTRY −17% (peak 2.26×), new Leash 04:03 $17K −20%. 5 buys, all lose at 20 min.
 - Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades since 03:54. Result −1.939 SOL. No "refused to sign".
+
+### Check 05:08 UK (3 Dec)
+- Data 05:05 (fresh). Commit 7da7de3 since 01:09:09. Memory 1,046 MB. Mode CONFIRM.
+- New card since 04:30: 34 Edward NEW-5M $14K (05:01, pending; high 1.99×, low 0.90×).
+- Summary: no answer 28 cards, 20-min avg +8.8%, 13 rugs; skipped 5, 20-min 1.41×, 3 rugs. Nothing bought.
+- tg_errors still 1, price errors 0.
+- COMEBACK paper: no new buys; PUMP, GROKLET, STONKCAT, SENTRY, Leash all −15% to −25% at 20 min.
+- Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
