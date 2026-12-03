@@ -4953,3 +4953,14 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - cdf5219 (skipped cards listed in Sold) running since 00:47:58, CONFIRM, live on, not paused, no mismatch, 0 errors, rss 1,092 MB at 5 min. Wallet 0.0982 SOL at 00:52:09, nothing held, no live buys since 23:55. Live total −1.939 SOL.
 - Cards (all NEW-5M, none bought): Danielle $18.2K skipped 171 s → 5 min 0.41×, 20 min 0.34×, low 0.15×; TWIN $17.0K skipped 120 s → 5 min 0.71×, 20 min 0.92×, high 1.23×; RESET $11.1K expired → 5 min 0.39×, low 0.19×; card 4 (no name) $11.2K skipped 97 s → 1 min 0.42×, 5 min 0.25×; CCP $15.7K pending at 00:52.
 - So far every skipped/expired card fell: 4 of 4 were lower at 5 min (0.25–0.71×); 3 of 4 touched under 0.4×.
+
+## COMEBACK paper book — deployed ded6a03, 3 Dec 01:10 UK (owner 00:58: "add it as a paper book… to analyse later")
+- **Why:** Stonker (31tBEb…, launched on Stonk.fun 23:44).
+  - NEW-5M bought it for real at $17.7K at 23:49:35, and the 20% trail sold it at −27% at 23:50:14.
+  - It sat at $7–9K, graduated at 00:50, and peaked at $60.7K at 00:53 (3.4× our buy).
+  - It is not a pump.fun migration, so BACK50 and HIT50 did not watch it.
+- **Rule (paper only, PAPER_ONLY; research, never the wallet):** the paper wallet's first buy of a coin by a NEW book has been SOLD (its wallet row closed, or the owner's hand sale of all of it). Since then its worth fell to 0.6× of that buy's cost or lower, and it comes back to 1.0× within 6 hours of the sale. The coin is then bought once on paper, at an estimated market cap of the first buy's market cap × its worth now.
+- **Checked once a minute:** from an open paper row that has sold nothing, or else the after-sale estimate. Exits are the usual paper rows.
+- Stonker would have triggered at about $17.7K–20K, around 00:50.
+- The same push also carried the LIVE page sideways-scroll fix (each table keeps its scroll position; no refresh while a finger is moving a table).
+- Tests: 507.
