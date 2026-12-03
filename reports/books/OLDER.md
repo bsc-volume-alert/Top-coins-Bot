@@ -5372,3 +5372,10 @@ Test (job gs0313b): GMGN's holder list filtered to sniper wallets (/v1/market/to
 ### 15:41 UK — BCAT (D4tECu…, Stonk.fun) — why no card (owner asked)
 - Looks: 5M MC $1.9K, 8 holders, vol $9.9K; 10/15/20M MC $1.87K, 4 holders, vol $9.92K — the SAME figures three looks running → the data source (Jupiter) was not updating this coin. Different coin from the BCAT card (15:17, NEW-5M-EASY).
 - No later book has any record. Third non-pump.fun coin today missed (BPAD stonkfun, qascade Meteora DBC, BCAT stonkfun): the new-coin figures for other launchpads look unreliable/frozen — to check.
+
+### Check 15:54 UK (3 Dec)
+- Data 15:50. Commit 19ebf2c since 14:30. Memory 1,083 MB. Nothing held. Wallet 0.855 SOL. Since CONFIRM start −0.181 SOL (9 coins).
+- Cards since 15:15: BCAT (EASY, 15:17) 0.32× at 20 min (rug); SAFEBTC FAST-5M $65K 0.02× (rug); INO NEW-5M $20K pending (15:44).
+- LMEOW real trade (owner asked): card 14:37:35 at $176K; bought 14:39:00 at ≈$250K (+42% since card); peak ≈$480–505K 14:40; sold by hand 14:48:19 at ≈$266K (+6.7%, +0.003 SOL). Page "bought at" showed the card's $176K — FIX READY (uses the MC at our real buy), 507 tests pass, NOT PUSHED: auto-push was refused without owner go; waiting for his "go".
+- LMEOW path: $30K at 1 min, $100K at 2 min, graduated 1m49s, $176K at the 5-min look, peak $505K at 8 min. Owner idea: a 1–2 minute look. Proposed NEW-1M / NEW-2M paper books (MC ≥$30K, holders/volume/fees key, top 10 ≤35%, bundlers recorded only) — waiting for his answer. New-coin list is read every 5 s, so 1–2 min looks are feasible.
+- Also proposed (no answer): LATE-WAKE paper book for coins that wake up late on any launchpad (qascade Meteora, BCAT Stonk.fun — neither seen by HIT/BACK books, which read pump.fun pools only).
