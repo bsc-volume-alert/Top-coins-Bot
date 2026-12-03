@@ -5465,3 +5465,7 @@ Card readings: QCOIN NEW-10M $42K, 584 holders, top 10 24%, bundlers 36% (50% at
 - 19ebf2c, CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.7026 SOL at 17:24:57. Since CONFIRM start −0.316 SOL (30 trades).
 - QCOIN 5wkXRb sold by owner's hand 17:18:23 for 0.0026 (−95%). Still held (no stop): qSHIT 0.0077 (−85%), qDog FZvZFE 0.0083 (−83%; card 98, bought 17:06:17 after 49 s at $25.4K; 20 min 0.15×).
 - BITCOPE 8YyHwF NEW-20M $48.0K expired → 5 min 0.39×. Pending: two different QUANTUM coins (DwM8zk $20.4K, 56ysyK $60.9K).
+
+### Check 17:49 UK 3 Dec (data 17:49) — new since 17:33
+- 19ebf2c, CONFIRM, not paused, no mismatch, 0 errors. Wallet 0.7026 SOL at 17:44:57, no new live order. Since CONFIRM start −0.318 SOL (30 trades). Held, no stop: qSHIT 0.0071, qDog 0.0078.
+- 5 expired: QUANTUM DwM8zk → 20 min 0.16×; QUANTUM 56ysyK $60.9K → 20 min 0.71× (high 1.91×); BITCOPE → 20 min 0.34×; QTC NEW-5M-EASY → 5 min 0.77×; SQL B2hcnp BACK100 $113.7K → 5 min 1.22×. None over 2×. SHOEBILL DqaaZp NEW-5M $25.0K pending.
