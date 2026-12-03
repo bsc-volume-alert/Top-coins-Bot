@@ -5608,3 +5608,8 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 
 ### Check 20:47 UK 3 Dec (data 20:37, state 20:34)
 - Fix pushed: 50e5823 (20:45:46, CONFIRM price-poll watchdog). Data still from 0252c81: 2FA Hqvn71 and FORTNITE EvgydL still have NO live value (41 and 26 min); card after{} empty for cards 126–129. Wallet 0.5591 SOL at 20:34:06, no new live order. WIFSANTA 9rcKJr NEW-5M $11.6K pending.
+
+### 20:50 UK — CONFIRM price poll was stuck ~19:50–20:46; fixed (50e5823, live 20:46:15)
+- Symptom: held 2FA and FORTNITE showed "no price yet" for 40+ min, so the 70% trail could not act; cards from 19:53 had no 1/5/20-min record. Jupiter itself answered at once (job jp2040a). Cause: the poll's running-flag stayed set (a call that never returned), so every later poll skipped.
+- Fix: watchdog (a poll still running after 30 s is restarted, counted as poll_stuck, logged), price request cut at 8 s, expiries run even while a poll runs, stats.price_ok_t = last good poll. Also live rows: "bought at" = market cap at OUR real buy; market cap now = that × our own price (FORTNITE's market cap had gone blank). Owner 20:45: "just fix it, don't keep asking for my permission".
+- After restart: prices 2 s old; 2FA 1.06×, FORTNITE 1.09× of our buy. Peaks missed while stuck (2FA's paper copy reached 2.92×) — their trails count from the peak seen since 20:46.
