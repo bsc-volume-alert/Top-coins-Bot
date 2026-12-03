@@ -4973,3 +4973,8 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
   - No answer (3 cards: RESET, CCP, weenie): 20 minutes later −3%; their high 1.81× on average; 1 rug.
   - AXIS pending. No CONFIRM buy yet.
 - **Wallet 0.0982 SOL** (one buy possible). Result −1.939. No trades since 00:08. No alerts, no mismatch. 0 refused to sign, 0 lookup lines.
+
+### Check 01:32 UK 3 Dec (data 01:22, state 01:19:22) — CONFIRM cards 5–8
+- 7da7de3 running since 01:09:09, CONFIRM, live on, not paused, no mismatch, 0 errors, rss 826 MB. Wallet 0.0982 SOL at 01:19:18, nothing held, no CONFIRM buy yet. Live total −1.939 SOL.
+- CCP $15.7K expired → 5 min 0.33×, 20 min 0.49×. weenie $13.9K EXPIRED (no answer) → 5 min 1.90×, 20 min 2.21×, high 3.29× — the first missed winner. 2027 $15.9K skipped 117 s → 5 min 0.79×, low 0.28×. AXIS $36.1K pending (1 min 1.20×, high 1.90× so far).
+- Tally (7 decided): 4 skips all lower at 5 min (0.25–0.79×); 3 expired: 2 fell (0.33×, 0.39×), 1 ran (weenie 2.2×).
