@@ -5077,3 +5077,11 @@ HIT50-5M, HIT50-10M and HIT100-5M made no buys in 48 h (off in every mode).
 - 7da7de3, CONFIRM, not paused, no mismatch, 0 errors, no restart. Wallet 0.0982 SOL, nothing held, no live order. Live total −1.939 SOL.
 - Cards 30–33 all expired (4): at 5 min 4 up; at 20 min 3 up, 1 down. Over 2× at 20 min: PQC NEW-20M $35.1K → 5.65× (≈$198K); PQC BACK100 $100.2K → 2.49×; FAST-3M (no name) $322K → 3.38× (≈$1.09M). PoWH NEW-5M $19.6K → 20 min 0.42×. Card 34 Edward NEW-5M $14.0K pending (high 1.99× so far).
 - Two different coins named PQC: 7zKdb1 (card 25, NEW-5M → 3.0× at 20 min) and kQ7vLo (cards 30 NEW-20M → 5.7× and 31 BACK100 → 2.5×). All expired unanswered. FAST-3M card 33 is 52a6B3.
+
+### Check 05:41 UK (3 Dec)
+- Data 05:35 (fresh). Commit 7da7de3 since 01:09:09. Memory 1,017 MB. Mode CONFIRM.
+- No new cards since 05:05. Edward (card 34, NEW-5M) expired: high 1.99×, then 0.36× at 20 min (rug).
+- Summary: no answer 29 cards, 20-min avg +6.3%, 14 rugs; skipped 5, 20-min 1.41×, 3 rugs. Nothing bought.
+- tg_errors still 1, price errors 0.
+- COMEBACK paper: no new buys (still 5, all −15% to −25%).
+- Wallet 0.0982 SOL, not paused, no alerts, no mismatch, no trades. Result −1.939 SOL. No log errors.
