@@ -5433,3 +5433,9 @@ Medians [middle half] of the 41 vs the other 386 HIT50-ALL coins: insiders 8.9% 
 - BUY: QCOIN 5wkXRb NEW-10M card 91 at $42.3K (56 s), bought 16:34:19 — held, 0.0325 at the snapshot (−35%), no auto stop. Card high 1.83×, low 0.72×.
 - Skips: Huang → 20 min 0.29× (right); TI 6gaQvP NEW-5M-EASY $11.8K (151 s) → low 0.30× (right).
 - Expired: Honeytoken NEW-5M-EASY → 5 min 1.33×; SEED NEW-20M $60.6K → 5 min 0.82×. Pending: qSOL NEW-5M $13.2K, SQL HIT100-NOW $100.8K.
+
+### Check 16:56 UK (3 Dec)
+- Data 16:48. Commit 19ebf2c since 14:30. Memory 1,082 MB. Wallet 0.803 SOL; since CONFIRM start −0.227 SOL (10 coins).
+- QCOIN NEW-10M $42K: owner bought 16:34 — rugged (low 0.066×), still held at 0.09× (≈ −0.047 SOL), no stop (his choice).
+- Cards 16:30–16:45: SEED NEW-20M 0.25× low; TI EASY skipped (0.19× low — right); qSOL NEW-5M 0.17× (rug); SQL HIT100-NOW $101K high 2.74× (expired, no answer); SQL EASY $53K expired (high 1.65×); Ar3ip7 FAST-5M pending.
+- snipers_errors 3 (+1). price 2, tg 2.
