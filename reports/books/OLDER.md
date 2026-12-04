@@ -5773,3 +5773,9 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - ANvsL4: value 0.0497 (−1%).
 - monke card 194 skipped at 50 s; the coin is now at 0.52× of card (low 0.24×).
 - Result −0.707 SOL / 108 trades; wallet 0.222 SOL (02:09) plus two coins ≈0.106.
+
+### 02:34 UK 4 Dec check (1ede5b2, CONFIRM, data 02:31:12, prices fresh 02:29:32)
+- ANvsL4: hand-sold 02:11:18 for 0.0432 (−14%).
+- Jordglob AwkjRL: hand-sold 02:27:34 for 0.0718, from 0.0515 cost (+39%).
+- Cards 195 Invoice (0.38×) and 196 FT7wJD (FAST-5M, $91K, 1.03×) expired.
+- Nothing held. Result −0.699 SOL / 110 trades; wallet 0.336 SOL (02:29).
