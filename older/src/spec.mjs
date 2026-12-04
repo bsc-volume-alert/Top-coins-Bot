@@ -260,6 +260,10 @@ export const FOUND_BOOKS = [FOUND.family], COMEBACK_BOOKS = [COMEBACK.family];
 // with the market cap $10K–$40K at the crossing. An alert: a card, no GMGN rule. (3-day test on late migrations: ~29 a day; 2× after 29%, half of
 // them at a quarter or less within 6 h — his pick decides.)
 export const PUMP30 = { family: "PUMP30-OLD", since: "4 Dec, 12:40", min_age_s: 3600, window_s: 300, x: 1.3, mc_lo: 10_000, mc_hi: 40_000 }, PUMP30_BOOKS = [PUMP30.family];
+// DIPBACK-45M (owner 4 Dec 2026 18:37 UK: "hits 50k, 75k or 100k… within the first half an hour… goes down back to between 5 and 20k… give me an
+// alert… all within the first 35 to 45 minutes"): a coin whose market cap reached $50K or more while under 30 minutes old, then trades at
+// $5K–$20K while under 45 minutes old → a card (an alert; the card names the peak: 50K / 75K / 100K tier). One card per coin.
+export const DIPBACK = { family: "DIPBACK-45M", since: "4 Dec, 18:45", peak_by_s: 1800, peak_min: 50_000, dip_lo: 5_000, dip_hi: 20_000, by_s: 2700 }, DIPBACK_BOOKS = [DIPBACK.family];
 export const FAST_1H = { family: "DOUBLE-30K-1H", since: "4 Dec, 09:15", min_age_s: 3600, max_age_s: 8 * 3600, window_s: 300, x: 2, mc_lo: 5_000, mc_hi: 30_000, top10: [0.16, 0.30], fees_min_sol: 1.5, bund: [0.10, 0.30] }, FAST_1H_BOOKS = [FAST_1H.family];
 // HIT50-ALL, THE RESEARCH SHADOW (owner's go 30 Nov 2026 20:36 UK, after ChatGPT's build plan): every HIT50-NOW signal is bought on paper.
 // A coin the HIT screen passes is HIT50-NOW's ordinary wallet buy and carries HIT50-ALL beside it; a coin the screen refuses (or that had no
@@ -374,7 +378,7 @@ export const FAMILIES = ["AGE-DOUBLE", "LOW4H", "CONT", "SLOW-BUILD", "HH-BREAK"
   "HIT50-NOW", "HIT50-5M", "HIT50-10M", "HIT100-NOW", "HIT100-5M", "HIT100-10M", // the six HIT books (27 Nov 2026) — see HIT below; A0 only
   ...BACK_BOOKS, // BACK50 / BACK100 (29 Nov 2026) — see BACK above; A0 only
   ...FOLLOW_BOOKS, // the four follow-up books (27 Nov 2026) — see FOLLOW_BOOKS above; A0 only
-  ...FARM_BOOKS, ...FOUND_BOOKS, ...RESEARCH_BOOKS, ...COMEBACK_BOOKS, ...FAST_1H_BOOKS, ...PUMP30_BOOKS]; // COMEBACK (3 Dec 2026, paper only) // FARM-90K (27 Nov 2026) — see FARM above; A0 only
+  ...FARM_BOOKS, ...FOUND_BOOKS, ...RESEARCH_BOOKS, ...COMEBACK_BOOKS, ...FAST_1H_BOOKS, ...PUMP30_BOOKS, ...DIPBACK_BOOKS]; // COMEBACK (3 Dec 2026, paper only) // FARM-90K (27 Nov 2026) — see FARM above; A0 only
 // ANY-AGE BOOKS (older-8, owner's decisions 21 Nov 2026 21:11 UK). Migrated coins only (this feed sees nothing else), any age after
 // migration: the first 8 hours (A0) and the four age groups. One entry per family per coin per age group, as everywhere.
 // VOL: USD volume over the last VOL_WIN_S seconds (exact observations, rolling) ≥ the threshold; the -UP version also needs the
@@ -419,7 +423,7 @@ export const HIT_BOOKS = HIT.map((x) => x[0]), HIT_LINES = [...new Set(HIT.map((
 // THE BOOKS ADDED ON THE DAY OF THAT CHANGE (owner, same message: "highlight the new projects in a different colour so we can
 // actually see them… then we can work on the older ones") — marked NEW on the page, with every view (all written that day).
 export const NEW_TODAY = { day: "27 Nov", books: [...HIT_BOOKS, ...FOLLOW_BOOKS, ...FARM_BOOKS] };
-export const agesOf = (family) => (NEW_BOOKS.includes(family) || HIT_BOOKS.includes(family) || BACK_BOOKS.includes(family) || FOLLOW_BOOKS.includes(family) || FARM_BOOKS.includes(family) || FOUND_BOOKS.includes(family) || RESEARCH_BOOKS.includes(family) || COMEBACK_BOOKS.includes(family) || FAST_1H_BOOKS.includes(family) ? [AGE_YOUNG] : ANY_AGE.has(family) ? ALL_AGES : AGES);
+export const agesOf = (family) => (NEW_BOOKS.includes(family) || HIT_BOOKS.includes(family) || BACK_BOOKS.includes(family) || FOLLOW_BOOKS.includes(family) || FARM_BOOKS.includes(family) || FOUND_BOOKS.includes(family) || RESEARCH_BOOKS.includes(family) || COMEBACK_BOOKS.includes(family) || FAST_1H_BOOKS.includes(family) || DIPBACK_BOOKS.includes(family) ? [AGE_YOUNG] : ANY_AGE.has(family) ? ALL_AGES : AGES);
 export const POLICIES = ["trail", "scale", "buy"];   // trail = the original pure trailing stop; scale = sell half at 2× cost, trail the rest; buy = the stop from the BUY PRICE (below)
 // THE STOP FROM THE BUY PRICE (owner 26 Nov 2026 11:45–11:55 UK: "stop from the buy price… just as a comparison tool… just keep
 // it open… it'll just sell if it reaches its own price. Simple as that"). A third exit beside the two trailing ones, on the
@@ -533,7 +537,7 @@ export const REBUY_MAX_PER_DAY = 50;
 // VOL100K: the VOL rule at $100,000 of volume in 5 minutes, any age after migration, $40K–$2M at the buy (owner, 24 Nov).
 export const NEW_IN_11 = ["VOL100K", "DIP15K"];
 export const BOOKS_11 = ["HH-BREAK", "HH-BREAK-4H", "VOL100K", "VOL300K", "VOL500K", "FAST-1M", "FAST-3M", "FAST-5M", "RUG450", "RUG950", "LOW4H", "SLOW-BUILD", "DIP15K"];
-export const BOOKS_LEGACY = FAMILIES.filter((f) => !NEW_IN_11.includes(f) && !NEW_BOOKS.includes(f) && !HIT_BOOKS.includes(f) && !BACK_BOOKS.includes(f) && !FOLLOW_BOOKS.includes(f) && !FARM_BOOKS.includes(f) && !FOUND_BOOKS.includes(f) && !RESEARCH_BOOKS.includes(f) && !COMEBACK_BOOKS.includes(f) && !FAST_1H_BOOKS.includes(f) && !PUMP30_BOOKS.includes(f)); // the new-coin books are never part of "legacy": they buy only when a run switches them on
+export const BOOKS_LEGACY = FAMILIES.filter((f) => !NEW_IN_11.includes(f) && !NEW_BOOKS.includes(f) && !HIT_BOOKS.includes(f) && !BACK_BOOKS.includes(f) && !FOLLOW_BOOKS.includes(f) && !FARM_BOOKS.includes(f) && !FOUND_BOOKS.includes(f) && !RESEARCH_BOOKS.includes(f) && !COMEBACK_BOOKS.includes(f) && !FAST_1H_BOOKS.includes(f) && !PUMP30_BOOKS.includes(f) && !DIPBACK_BOOKS.includes(f)); // the new-coin books are never part of "legacy": they buy only when a run switches them on
 /** the active books for a run name; throws on an unknown book or a clock book without the book whose buys it shares */
 // THE YOUNGEST AGE OF THE "OLDER" BOOKS IN A RUN (older-11; a run sets it with OLDER_MIN_AGE_H, main.mjs). MIN_AGE_S (8 hours)
 // stays the age-group boundary and the default. A run may evaluate the books that normally start at 8 hours from an earlier

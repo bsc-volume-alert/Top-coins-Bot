@@ -160,6 +160,9 @@ export function evaluate(coin, o, opts = {}) {
     if (can(f) && !skip.has(f)) { if (!sr.covered(t - W, t, true)) note(f, "window not covered"); else { const lo = sr.lowIn(t - W, t, true);
       if (lo && cross(F.x * lo.px)) { if (!(o.mc >= F.mc_lo && o.mc <= F.mc_hi)) note(f, "crossing outside $5K–$30K", { mc: Math.round(o.mc) }, false); else { const obs = sr.raw.filter((r) => r[0] >= t - W && r[0] < t);
         cand(f, { window_s: W, x: F.x, low_px: lo.px, low_t: lo.t, threshold_px: F.x * lo.px, low_support: obs.filter((r) => r[1] <= lo.px * 1.02).length, window_obs: obs.length, low_carried_in: lo.t <= t - W, move_s: +(t - Math.max(lo.t, t - W)).toFixed(1), age_s: Math.round(t - coin.createTs) }); } } } } }
+  if (coin.createTs != null && t - coin.createTs <= S.DIPBACK.by_s && o.mc != null) { // DIPBACK-45M (owner 4 Dec 2026 18:37 UK): $50K+ under 30 min old, back to $5K–$20K under 45 min old
+    const D = S.DIPBACK, f = D.family, age = t - coin.createTs; if (age <= D.peak_by_s && o.mc > (coin.pk30 || 0)) { coin.pk30 = o.mc; coin.pk30_t = t; }
+    if (coin.pk30 >= D.peak_min && o.mc >= D.dip_lo && o.mc <= D.dip_hi && can(f) && !skip.has(f)) cand(f, { peak_mc: Math.round(coin.pk30), peak_age_s: Math.round(coin.pk30_t - coin.createTs), tier: coin.pk30 >= 100_000 ? "100K" : coin.pk30 >= 75_000 ? "75K" : "50K", dip_mc: Math.round(o.mc), age_s: Math.round(age) }); }
   if ((opts.youngFast || !young) && coin.createTs != null && t - coin.createTs >= S.PUMP30.min_age_s) { // PUMP30-OLD (owner 4 Dec 2026 12:28 UK): any coin over 1 h old, 1.3× its 5-minute low, $10K–$40K — an alert
     const F = S.PUMP30, f = F.family, W = F.window_s;
     if (can(f) && !skip.has(f) && sr.covered(t - W, t, true)) { const lo = sr.lowIn(t - W, t, true);
