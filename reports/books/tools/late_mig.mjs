@@ -13,7 +13,7 @@ const cols = db.prepare("PRAGMA table_info(bars)").all().map((c) => c.name); con
 const s1 = db.prepare("SELECT mint, create_ts, first_seen, pump_origin, create_src, substr(info,1,300) i FROM coins WHERE pump_origin IS NOT NULL ORDER BY first_seen DESC LIMIT 2").all();
 console.log("sample coins:", JSON.stringify(s1).slice(0, 900));
 const b1 = db.prepare("SELECT * FROM bars ORDER BY m DESC LIMIT 2").all(); console.log("sample bars:", JSON.stringify(b1));
-const bars = db.prepare("SELECT m, h, c FROM bars WHERE mint = ? AND m >= ? AND m <= ? AND src != 'backfill-rejected' ORDER BY m");
+const bars = db.prepare("SELECT m, h, l, c FROM bars WHERE mint = ? AND m >= ? AND m <= ? AND src != 'backfill-rejected' ORDER BY m");
 const rows = [];
 for (const r of db.prepare("SELECT mint, create_ts, first_seen, info FROM coins WHERE pump_origin IS NOT NULL AND first_seen IS NOT NULL").iterate()) {
   const fs = sec(r.first_seen), ct = sec(r.create_ts); if (fs == null || fs < since || ct == null) continue;
