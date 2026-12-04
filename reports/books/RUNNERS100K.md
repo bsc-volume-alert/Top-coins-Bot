@@ -72,3 +72,75 @@ already at/over $100K by the 5-minute look: 159 of 302 runners (too fast for any
 - Fees, insiders, snipers (lagging feed), phishing: no steady pattern; most young coins read ~0 fees/insiders.
 - Runners vs the rest (medians, catchable): more holders (15 min: 464 vs 150), more volume ($28.7K vs $11.3K), higher MC ($39.8K vs $18.3K); top 10 / bundlers / insiders medians about the same.
 - Caveat: "reached $100K" is not profit — this says which coins run, not where a buy would have made money.
+
+## Report 2 — 3 Dec 19:32 → 4 Dec 07:32 UK
+== $100K RUNNERS — last 12 h (03 Dec, 19:32 → 04 Dec, 07:32 UK) ==
+new coins measured: 25534 · reached $100K within 6 h of creation: 310 (1.2%) · of them bought by a NEW book: 6
+(runners recorded in this window, incl. coins not measured by the looks: 313)
+
+already at/over $100K by the 5-minute look: 148 of 310 runners (too fast for any look)
+
+== MEDIANS: runners vs the rest, per look (catchable coins only: MC $8K–$100K, not yet at $100K) ==
+5 min — runners (146): MC $28.2K · holders 174 · vol $11.0K · fees 0.0 · top 10 8.0% · bund 0.0% · snip* 0.0% · ins 0.0%
+        rest (1555): MC $19.8K · holders 107 · vol $5.8K · fees 0.0 · top 10 6.8% · bund 0.0% · snip* 0.3% · ins 0.0%
+10 min — runners (138): MC $27.7K · holders 206 · vol $15.3K · fees 0.0 · top 10 8.8% · bund 0.0% · snip* 0.0% · ins 0.0%
+         rest (1337): MC $20.8K · holders 100 · vol $7.6K · fees 0.0 · top 10 7.5% · bund 0.0% · snip* 0.1% · ins 0.0%
+15 min — runners (116): MC $44.6K · holders 486 · vol $30.6K · fees 0.0 · top 10 10.0% · bund 0.1% · snip* 0.1% · ins 0.0%
+         rest (1030): MC $18.5K · holders 116 · vol $8.6K · fees 0.0 · top 10 9.5% · bund 0.0% · snip* 0.1% · ins 0.0%
+20 min — runners (96): MC $45.7K · holders 1,003 · vol $45.9K · fees 0.0 · top 10 11.6% · bund 2.8% · snip* 0.0% · ins 0.0%
+         rest (880): MC $18.4K · holders 95 · vol $7.4K · fees 0.0 · top 10 10.8% · bund 0.0% · snip* 0.0% · ins 0.0%
+
+== RUNNER RATE BY BAND (catchable coins only; runners/coins in band) ==
+
+-- 5-minute look --
+  mc      $8K–$15K: 23/530 (4%) · $15K–$30K: 54/749 (7%) · $30K–$60K: 31/304 (10%) · $60K–$100K: 38/118 (32%)
+  holders 0–50: 14/499 (3%) · 50–100: 38/296 (13%) · 100–200: 30/277 (11%) · 200–400: 30/257 (12%) · 400–∞: 34/371 (9%)
+  vol     $0K–$10K: 71/938 (8%) · $10K–$30K: 28/365 (8%) · $30K–$60K: 10/97 (10%) · $60K–$120K: 7/74 (9%) · $120K–∞: 30/227 (13%)
+  fees    0–1: 102/949 (11%) · 1–2: 2/8 (25%) · 2–5: 0/33 (0%) · 5–10: 3/26 (12%) · 10–∞: 1/8 (13%)
+  top10   0%–10%: 91/1063 (9%) · 10%–16%: 20/104 (19%) · 16%–23%: 14/121 (12%) · 23%–30%: 6/72 (8%) · 30%–35%: 0/17 (0%) · 35%–∞: 15/300 (5%)
+  bund    0%–5%: 74/821 (9%) · 5%–10%: 3/47 (6%) · 10%–20%: 14/41 (34%) · 20%–30%: 4/27 (15%) · 30%–45%: 4/47 (9%) · 45%–∞: 9/41 (22%)
+  snip    0%–0.1%: 61/480 (13%) · 0.1%–2%: 11/161 (7%) · 2%–5%: 9/155 (6%) · 5%–15%: 14/139 (10%) · 15%–∞: 13/89 (15%)
+  ins     0%–0.1%: 63/691 (9%) · 0.1%–1%: 6/55 (11%) · 1%–∞: 39/278 (14%)
+  phish   0%–1%: 40/611 (7%) · 1%–5%: 49/261 (19%) · 5%–9%: 16/107 (15%) · 9%–∞: 3/45 (7%)
+
+-- 10-minute look --
+  mc      $8K–$15K: 26/482 (5%) · $15K–$30K: 50/603 (8%) · $30K–$60K: 26/284 (9%) · $60K–$100K: 36/106 (34%)
+  holders 0–50: 12/474 (3%) · 50–100: 24/225 (11%) · 100–200: 33/220 (15%) · 200–400: 11/105 (10%) · 400–∞: 58/450 (13%)
+  vol     $0K–$10K: 55/783 (7%) · $10K–$30K: 33/283 (12%) · $30K–$60K: 8/141 (6%) · $60K–$120K: 9/64 (14%) · $120K–∞: 33/204 (16%)
+  fees    0–1: 102/824 (12%) · 1–2: 3/10 (30%) · 2–5: 0/17 (0%) · 5–10: 1/18 (6%) · 10–∞: 1/19 (5%)
+  top10   0%–10%: 78/874 (9%) · 10%–16%: 28/136 (21%) · 16%–23%: 11/102 (11%) · 23%–30%: 8/63 (13%) · 30%–35%: 3/16 (19%) · 35%–∞: 10/266 (4%)
+  bund    0%–5%: 66/688 (10%) · 5%–10%: 12/57 (21%) · 10%–20%: 12/51 (24%) · 20%–30%: 4/31 (13%) · 30%–45%: 8/41 (20%) · 45%–∞: 5/20 (25%)
+  snip    0%–0.1%: 56/433 (13%) · 0.1%–2%: 16/177 (9%) · 2%–5%: 11/136 (8%) · 5%–15%: 15/103 (15%) · 15%–∞: 9/39 (23%)
+  ins     0%–0.1%: 69/606 (11%) · 0.1%–1%: 2/37 (5%) · 1%–∞: 36/245 (15%)
+  phish   0%–1%: 40/506 (8%) · 1%–5%: 45/237 (19%) · 5%–9%: 15/106 (14%) · 9%–∞: 7/39 (18%)
+
+-- 15-minute look --
+  mc      $8K–$15K: 15/424 (4%) · $15K–$30K: 27/389 (7%) · $30K–$60K: 28/227 (12%) · $60K–$100K: 46/106 (43%)
+  holders 0–50: 5/429 (1%) · 50–100: 9/59 (15%) · 100–200: 28/185 (15%) · 200–400: 10/78 (13%) · 400–∞: 64/394 (16%)
+  vol     $0K–$10K: 30/563 (5%) · $10K–$30K: 27/169 (16%) · $30K–$60K: 14/189 (7%) · $60K–$120K: 11/65 (17%) · $120K–∞: 34/160 (21%)
+  fees    0–1: 89/626 (14%) · 1–2: 3/11 (27%) · 2–5: 1/16 (6%) · 5–10: 0/7 (0%) · 10–∞: 2/19 (11%)
+  top10   0%–10%: 58/588 (10%) · 10%–16%: 23/141 (16%) · 16%–23%: 17/87 (20%) · 23%–30%: 5/57 (9%) · 30%–35%: 3/16 (19%) · 35%–∞: 10/245 (4%)
+  bund    0%–5%: 57/526 (11%) · 5%–10%: 10/43 (23%) · 10%–20%: 12/45 (27%) · 20%–30%: 5/28 (18%) · 30%–45%: 6/22 (27%) · 45%–∞: 5/15 (33%)
+  snip    0%–0.1%: 48/349 (14%) · 0.1%–2%: 18/156 (12%) · 2%–5%: 7/79 (9%) · 5%–15%: 13/67 (19%) · 15%–∞: 9/28 (32%)
+  ins     0%–0.1%: 72/535 (13%) · 0.1%–1%: 2/37 (5%) · 1%–∞: 21/107 (20%)
+  phish   0%–1%: 38/450 (8%) · 1%–5%: 38/150 (25%) · 5%–9%: 10/47 (21%) · 9%–∞: 9/32 (28%)
+
+-- 20-minute look --
+  mc      $8K–$15K: 7/353 (2%) · $15K–$30K: 25/332 (8%) · $30K–$60K: 21/188 (11%) · $60K–$100K: 43/103 (42%)
+  holders 0–50: 3/413 (1%) · 50–100: 5/38 (13%) · 100–200: 16/117 (14%) · 200–400: 15/79 (19%) · 400–∞: 57/328 (17%)
+  vol     $0K–$10K: 15/480 (3%) · $10K–$30K: 24/137 (18%) · $30K–$60K: 18/121 (15%) · $60K–$120K: 7/108 (6%) · $120K–∞: 32/130 (25%)
+  fees    0–1: 73/530 (14%) · 1–2: 1/8 (13%) · 2–5: 2/15 (13%) · 5–10: 0/8 (0%) · 10–∞: 2/17 (12%)
+  top10   0%–10%: 42/448 (9%) · 10%–16%: 21/137 (15%) · 16%–23%: 17/71 (24%) · 23%–30%: 2/47 (4%) · 30%–35%: 3/14 (21%) · 35%–∞: 11/244 (5%)
+  bund    0%–5%: 43/439 (10%) · 5%–10%: 8/36 (22%) · 10%–20%: 14/45 (31%) · 20%–30%: 4/22 (18%) · 30%–45%: 4/19 (21%) · 45%–∞: 5/17 (29%)
+  snip    0%–0.1%: 42/321 (13%) · 0.1%–2%: 12/115 (10%) · 2%–5%: 7/65 (11%) · 5%–15%: 10/51 (20%) · 15%–∞: 7/26 (27%)
+  ins     0%–0.1%: 63/479 (13%) · 0.1%–1%: 1/32 (3%) · 1%–∞: 14/67 (21%)
+  phish   0%–1%: 37/405 (9%) · 1%–5%: 23/104 (22%) · 5%–9%: 9/27 (33%) · 9%–∞: 9/42 (21%)
+
+### Reading
+- 310 of 25,534 new coins measured reached $100K within 6 h (1.2%, same as report 1's 302 of 24,988). 148 (48%) were already at $100K by the 5-minute look (report 1: 159, 53%). The NEW books bought 6 of the 310 (report 1: 8): ELON and HOPE (all five NEW books), OPCAT (NEW-5M, NEW-5M-EASY), Jesus and HILLHOUSE (NEW-5M-EASY), Jordglob (NEW-20M). Median runner peak $185K. Note: this window starts 27 min before report 1's end, so 12 coins are in both CSVs.
+- Base runner rate among catchable coins: 8.6% at 5 min, 9.4% at 10, 10.1% at 15, 9.8% at 20.
+- Highest bands per look (≥20 coins): 5 min — MC $60K–$100K 32% (118), bundlers 10–20% 34% (41), bundlers 45%+ 22% (41), top 10 10–16% 19% (104). 10 min — MC $60K–$100K 34% (106), bundlers 45%+ 25% (20), bundlers 10–20% 24% (51), snipers 15%+ 23% (39), top 10 10–16% 21% (136). 15 min — MC $60K–$100K 43% (106), snipers 15%+ 32% (28), phishing 9%+ 28% (32), bundlers 10–20% 27% (45), bundlers 30–45% 27% (22). 20 min — MC $60K–$100K 42% (103), phishing 5–9% 33% (27), bundlers 10–20% 31% (45), snipers 15%+ 27% (26), volume $120K+ 25% (130), top 10 16–23% 24% (71).
+- Up against report 1: MC $60K–$100K at 15/20 min (33% → 43% / 42%); top 10 16–23% at 15/20 min (12% → 20%, 14% → 24%); bundlers 5–10% at 10/15 min (11% → 21%, 16% → 23%); insiders 1%+ at every look (10–15% → 14–21%); phishing 1–5% (11–19% → 19–25%); volume $120K+ (8–19% → 13–25%); holders 50–100 at 5 min (8% → 13%); snipers 0–0.1% at 5 min (7% → 13%).
+- Down: nothing large; holders 200–400 at 15 min 15% → 13%, volume $60K–$120K at 20 min 10% → 6%.
+- Steady in both reports: bundlers 10–20% at every look (R1 26/19/27/27%, R2 34/24/27/31%, 41–51 coins each); top 10 10–16% at 5/10 min (R1 17/20%, R2 19/21%); top 10 35%+ is poor at every look (4–8% both times); holders under 50 at 15–20 min 1–2% both times; MC $8K–$15K 2–5% both times; runners carry about 2–4x the median holders and volume of the rest by 15 min (R2: 486 vs 116 holders, $30.6K vs $8.6K volume); fees read ~0 on most young coins, so fees bands stay small and unsteady.
+- Caveat: "reached $100K" is not profit — from $60K the move to $100K is only +67%, and this says which coins run, not where a buy would have made money.
