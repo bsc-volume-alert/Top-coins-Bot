@@ -160,6 +160,11 @@ export function evaluate(coin, o, opts = {}) {
     if (can(f) && !skip.has(f)) { if (!sr.covered(t - W, t, true)) note(f, "window not covered"); else { const lo = sr.lowIn(t - W, t, true);
       if (lo && cross(F.x * lo.px)) { if (!(o.mc >= F.mc_lo && o.mc <= F.mc_hi)) note(f, "crossing outside $5K–$30K", { mc: Math.round(o.mc) }, false); else { const obs = sr.raw.filter((r) => r[0] >= t - W && r[0] < t);
         cand(f, { window_s: W, x: F.x, low_px: lo.px, low_t: lo.t, threshold_px: F.x * lo.px, low_support: obs.filter((r) => r[1] <= lo.px * 1.02).length, window_obs: obs.length, low_carried_in: lo.t <= t - W, move_s: +(t - Math.max(lo.t, t - W)).toFixed(1), age_s: Math.round(t - coin.createTs) }); } } } } }
+  if ((opts.youngFast || !young) && coin.createTs != null && t - coin.createTs >= S.PUMP30.min_age_s) { // PUMP30-OLD (owner 4 Dec 2026 12:28 UK): any coin over 1 h old, 1.3× its 5-minute low, $10K–$40K — an alert
+    const F = S.PUMP30, f = F.family, W = F.window_s;
+    if (can(f) && !skip.has(f) && sr.covered(t - W, t, true)) { const lo = sr.lowIn(t - W, t, true);
+      if (lo && cross(F.x * lo.px) && o.mc >= F.mc_lo && o.mc <= F.mc_hi) { const obs = sr.raw.filter((r) => r[0] >= t - W && r[0] < t);
+        cand(f, { window_s: W, x: F.x, low_px: lo.px, low_t: lo.t, threshold_px: F.x * lo.px, window_obs: obs.length, move_s: +(t - Math.max(lo.t, t - W)).toFixed(1), age_s: Math.round(t - coin.createTs) }); } } }
   older: { if (young && !opts.youngAll) break older; // every book below starts at 8 hours old — except for a transfer-fee coin (owner, 22 Nov 2026: fee coins are bought in their first 8 hours too; they are reported in FEE-COINS only)
   // 1. AGE-DOUBLE — first fresh crossing of 2 × the market cap at the age-group start
   if (!young && can("AGE-DOUBLE")) { // needs an age-group start: there is none under 8 hours

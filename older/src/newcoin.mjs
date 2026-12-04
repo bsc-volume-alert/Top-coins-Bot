@@ -33,7 +33,7 @@ export function measure(tok) {
 /** the provider-side rules of one book on one measurement: each true / false / null (figure missing) */
 export function judgeMeasure(m, r) {
   const t = (v, f) => (v == null ? null : f(v));
-  return { mc: t(m.mc, (v) => v > r.mc_min_usd), holders: t(m.holders, (v) => v > r.holders_min), vol: t(m.vol, (v) => v >= r.vol_min_usd), top_jup: t(m.top_jup, (v) => v >= r.top10[0] && v <= r.top10[1]) };
+  return { mc: t(m.mc, (v) => v > r.mc_min_usd && (r.mc_max_usd == null || v <= r.mc_max_usd)), holders: t(m.holders, (v) => v > r.holders_min), vol: t(m.vol, (v) => v >= r.vol_min_usd), top_jup: t(m.top_jup, (v) => v >= r.top10[0] && v <= r.top10[1]) };
 }
 /** one rule on one check, in words: "pass" | "fail" | "no figure" (the provider answered without it) — and, set where they apply,
  *  "not asked" (the reading was never requested because an earlier rule had failed) and "provider error" (asked, no answer in time) */
@@ -109,15 +109,15 @@ export class NewCoins {
   async check() {
     const now = this.now(), jobs = [];
     for (const c of this.young.values()) { const age = now - c.created;
-      for (const r of this.rules) { if (c.done[r.family] || age < r.at_s) continue; if (age > r.at_s + S.NEW_CHECK_LATE_S) { c.done[r.family] = 1; const K = this.k(r.family); K.reached++; K.too_late++; this.dirty = true; this.keep({ book: r.family, t: Math.round(now), mint: c.mint, sym: c.symbol ?? null, lp: c.launchpad, age_s: Math.round(age), st: { mc: "provider error", holders: "provider error", vol: "provider error", top_pre: "provider error", fees: "not asked", top10: "not asked" }, out: "not measured: the coin could not be measured within " + S.NEW_CHECK_LATE_S + " s of its age point" }); continue; } jobs.push([c, r]); }
-      if (age > this.maxAt + S.NEW_CHECK_LATE_S && this.rules.every((r) => c.done[r.family])) this.young.delete(c.mint); }
+      for (const r of this.rules) { if (c.done[r.key ?? r.family] || age < r.at_s) continue; if (age > r.at_s + S.NEW_CHECK_LATE_S) { c.done[r.key ?? r.family] = 1; const K = this.k(r.family); K.reached++; K.too_late++; this.dirty = true; this.keep({ book: r.family, t: Math.round(now), mint: c.mint, sym: c.symbol ?? null, lp: c.launchpad, age_s: Math.round(age), st: { mc: "provider error", holders: "provider error", vol: "provider error", top_pre: "provider error", fees: "not asked", top10: "not asked" }, out: "not measured: the coin could not be measured within " + S.NEW_CHECK_LATE_S + " s of its age point" }); continue; } jobs.push([c, r]); }
+      if (age > this.maxAt + S.NEW_CHECK_LATE_S && this.rules.every((r) => c.done[r.key ?? r.family])) this.young.delete(c.mint); }
     if (!jobs.length) { this.flush(); return 0; }
     const mints = [...new Set(jobs.map((j) => j[0].mint))], rows = new Map(), failed = new Set(); let n = 0;
     for (let i = 0; i < mints.length; i += 100) { const batch = mints.slice(i, i + 100); try { for (const t of await this.jup.tokens(batch)) rows.set(t.mint, t); } catch (e) { for (const m of batch) failed.add(m); this.stats.last_error = "token data: " + String(e.message).slice(0, 100); } }
     const t = this.now(), seeds = []; this.dirty = true;
     for (const [c, r0] of jobs) { const r = c.src ? { ...r0, family: S.FOUND.family, look: r0.family } : r0, K = this.k(r.family); // a coin the list did not show us: judged by the same look rules, bought by NEW-FOUND (spec FOUND)
       if (failed.has(c.mint)) { K.search_failed++; continue; } // the request itself failed: asked again at the next pass while the coin is still inside its window (then "too late")
-      c.done[r0.family] = 1; K.reached++; const tok = rows.get(c.mint); if (!tok) { K.not_answered++; this.keep({ book: r.family, t: Math.round(t), mint: c.mint, sym: c.symbol ?? null, lp: c.launchpad, age_s: Math.round(t - c.created), st: { mc: "provider error", holders: "provider error", vol: "provider error", top_pre: "provider error", fees: "not asked", top10: "not asked" }, out: "not measured: the provider returned no record of this coin" }); continue; }
+      c.done[r0.key ?? r0.family] = 1; K.reached++; const tok = rows.get(c.mint); if (!tok) { K.not_answered++; this.keep({ book: r.family, t: Math.round(t), mint: c.mint, sym: c.symbol ?? null, lp: c.launchpad, age_s: Math.round(t - c.created), st: { mc: "provider error", holders: "provider error", vol: "provider error", top_pre: "provider error", fees: "not asked", top10: "not asked" }, out: "not measured: the provider returned no record of this coin" }); continue; }
       const m = measure(tok), j = judgeMeasure(m, r), age = t - c.created; K.measured++; n++;
       for (const k of ["mc", "holders", "vol", "top_jup"]) { if (j[k] == null) K.no_figure[k]++; else if (j[k]) K[k]++; }
       for (const k of ["mc", "holders", "vol"]) if (m[k] > K.max[k]) K.max[k] = Math.round(m[k]);
@@ -125,7 +125,7 @@ export class NewCoins {
       if (j.mc && j.holders) K.mc_holders++; if (j.mc && j.vol) K.mc_vol++;
       const rec = { t: Math.round(t), mint: c.mint, sym: tok.symbol ?? c.symbol ?? null, lp: c.launchpad, age_s: Math.round(age), mc: m.mc == null ? null : Math.round(m.mc), holders: m.holders, vol: m.vol == null ? null : Math.round(m.vol), top_jup: m.top_jup == null ? null : +m.top_jup.toFixed(4), nb: m.buy_vol != null && m.sell_vol != null ? Math.round(m.buy_vol - m.sell_vol) : null, tx: m.n_buys != null || m.n_sells != null ? (m.n_buys || 0) + (m.n_sells || 0) : null, buys: m.n_buys, traders: m.traders, org: m.organic_vol == null ? null : Math.round(m.organic_vol), ok: { mc: j.mc, holders: j.holders, vol: j.vol } };
       if (c.src) Object.assign(rec, { src: c.src, quote: c.quote ?? null, look: r0.family }); // found beyond the list (spec FOUND)
-      const pre = m.top_jup == null || (m.top_jup >= S.NEW_TOP_PRE[0] && m.top_jup <= S.NEW_TOP_PRE[1]); // could it still pass the top-10 rule? (spec NEW_TOP_PRE)
+      const pre = r.no_pre || m.top_jup == null || (m.top_jup >= S.NEW_TOP_PRE[0] && m.top_jup <= S.NEW_TOP_PRE[1]); // MID15-30 (alert only) skips it // could it still pass the top-10 rule? (spec NEW_TOP_PRE)
       // RECORDED WITH EVERY CHECK (owner 26 Nov 2026 04:49–05:27 UK, second opinion the same morning): the two volume windows
       // separately, sells, liquidity, price, the provider's own update time and when this batch was asked and answered — and a
       // status in words for every rule, so "failed", "never asked" and "the provider did not answer" can never be confused.

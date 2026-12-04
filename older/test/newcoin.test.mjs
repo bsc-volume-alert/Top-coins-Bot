@@ -44,7 +44,7 @@ test("the rule numbers are the owner's: 5 minutes — cap over $10K, over 100 ho
   assert.deepEqual(R10, { family: "NEW-10M", at_s: 600, mc_min_usd: 10_000, holders_min: 150, vol_min_usd: 50_000, fees_min_sol: 3.5, top10: [0.16, 0.3] });
   // 15 and 20 minutes (owner 23:32 UK): holders over 200, $100K traded, fees 5 SOL, top 10 16–30% since 27 Nov 14:15 UK — the same at both ages
   assert.deepEqual(S.NEW_COIN.slice(2), [{ family: "NEW-15M", at_s: 900, mc_min_usd: 10_000, holders_min: 200, vol_min_usd: 100_000, fees_min_sol: 5, top10: [0.16, 0.3] }, { family: "NEW-20M", at_s: 1200, mc_min_usd: 10_000, holders_min: 200, vol_min_usd: 100_000, fees_min_sol: 5, top10: [0.16, 0.3] }]);
-  assert.deepEqual(S.NEW_BOOKS, ["NEW-5M", "NEW-5M-EASY", "NEW-10M", "NEW-15M", "NEW-20M"]); assert.deepEqual(S.NEW_EASY, { family: "NEW-5M-EASY", at_s: 300, mc_min_usd: 8_000, holders_min: 85, vol_min_usd: 20_000, fees_min_sol: 1.5, top10: [0.16, 0.3] });
+  assert.deepEqual(S.NEW_BOOKS, ["NEW-5M", "NEW-5M-EASY", "NEW-10M", "NEW-15M", "NEW-20M", "MID15-30"]); assert.deepEqual(S.NEW_EASY, { family: "NEW-5M-EASY", at_s: 300, mc_min_usd: 8_000, holders_min: 85, vol_min_usd: 20_000, fees_min_sol: 1.5, top10: [0.16, 0.3] });
   const j = (f, r = R5) => judgeMeasure({ mc: 10_001, holders: 101, vol: 30_000, top_jup: 0.2, ...f }, r);
   assert.deepEqual(j({}), { mc: true, holders: true, vol: true, top_jup: true });
   assert.equal(j({ mc: 10_000 }).mc, false, "over $10K, not $10K itself"); assert.equal(j({ holders: 100 }).holders, false, "over 100"); assert.equal(j({ vol: 29_999 }).vol, false); assert.equal(j({ top_jup: 0.301 }).top_jup, false);
@@ -197,7 +197,7 @@ test("15 and 20 minutes: a slow starter that is nothing at 5 and 10 minutes is m
   w.info.set(A, { total_fee: 4.9 }); w.t = T0 + 1201; await w.pass(); assert.equal(w.nc.stats.checks["NEW-20M"].measured, 2); assert.equal(w.entries("NEW-20M").length, 0, "fees 4.9 SOL: under 5");
   assert.ok(w.nc.young.has(A), "kept until its last age point has passed"); w.t = T0 + 1200 + S.NEW_CHECK_LATE_S + 10; await w.pass(); assert.ok(!w.nc.young.has(A));
   // the combined view: one row per coin — B's 5-minute buy (not its 10-minute one), A's 15-minute buy
-  const j = booksApi([...w.eng.entries.values()], { stop: 0.25, run, sellable: true, now: w.t }); assert.ok(j.order.indexOf(S.NEW_ALL) === j.order.indexOf("NEW-20M") + 1); assert.match(j.rules[S.NEW_ALL], /FIRST buy/);
+  const j = booksApi([...w.eng.entries.values()], { stop: 0.25, run, sellable: true, now: w.t }); assert.ok(j.order.indexOf(S.NEW_ALL) === j.order.indexOf("MID15-30") + 1); assert.match(j.rules[S.NEW_ALL], /FIRST buy/);
   const c = j.books[S.NEW_ALL]; assert.equal(c.length, 2); assert.deepEqual(c.map((r) => r.mint.slice(0, 8) + ":" + r.by_book).sort(), ["NewCoinA:NEW-15M", "NewCoinB:NEW-5M"]);
   const b5 = j.books["NEW-5M"][0], cb = c.find((r) => r.mint === B); assert.equal(cb.id, b5.id); assert.equal(cb.now_x, b5.now_x); assert.equal(cb.mc_buy, b5.mc_buy); assert.equal(j.books["NEW-10M"].length, 1, "the 10-minute book keeps its own buy");
   assert.equal(booksApi([...w.eng.entries.values()], { stop: 0.25, run: { books: w.eng.books } }).books[S.NEW_ALL], undefined, "only a run with the new-coin books has the view");
@@ -516,7 +516,7 @@ test("the stop from the buy price (owner 26 Nov 2026 11:45–11:55 UK: 'it'll ju
   advance(e, 86_400 + 3, st(60, 86_400), yes); for (const s of [0.6, 0.65, 0.7]) { assert.equal(B(s).status, "closed"); assert.equal(B(s).reason, "max-hold"); }
   // the page: its own view, its own keys
   const j = booksApi([e], { stop: 0.2, policy: "buy" }); assert.equal(j.policy, "buy"); assert.equal(j.books.VOL300K.length, 1); assert.equal(j.books.VOL300K[0].reason, "buy-stop"); assert.ok(Math.abs(j.books.VOL300K[0].ret - B(0.2).exit.ret) < 1e-9);
-  assert.equal(j.rows_total, 158 * S.STOPS.length * 3);
+  assert.equal(j.rows_total, 164 * S.STOPS.length * 3);
 });
 
 test("the buy-price rows on a quote-priced buy: a buy made before they existed keeps its rows and the view counts from the first buy that has them; an old position holding only buy-price rows is looked at once a minute, never at the cost of a fresh one; its sale is priced like any other", async () => {
