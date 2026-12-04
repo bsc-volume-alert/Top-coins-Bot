@@ -188,6 +188,9 @@ export class Engine {
       e.families = e.families.filter((f) => !needs.includes(f)); e.flags.push(g.rule); }
     if (timely) this._judgeAll(e, false); else { g.verdict = "no reading"; G.no_reading++; if (g.reading) this._judgeAll(e, true); } // a reading that is already here but arrived after the buy time is a late label at once
     const sv = this._hitScreen(e, timely), ra = this._hitAll(e, sv, timely); if (sv) { if (sv.books.length === e.families.length) { if (ra === "research") { if (g.verdict === "no reading") this._giveBack(e, c, e.research.from); return null; } return sv.why; } /* a research buy keeps the book's give-back as before (ChatGPT review 30 Nov 21:39, point 4) */ e.families = e.families.filter((f) => !sv.books.includes(f)); e.flags.push(sv.why); } // THE HIT SCREEN (spec HITSCREEN)
+    if (e.families.includes(S.FAST_1H.family)) { const F = S.FAST_1H, r = timely ? e.gate?.reading : null, t10 = r?.top10 ?? null, fe = r?.fees_sol ?? null, bu = r?.bundlers ?? null; // DOUBLE-30K-1H's GMGN ranges (owner 4 Dec 09:10 UK)
+      const why = !r ? "no GMGN reading in time" : t10 == null ? "no top-10 reading" : t10 < F.top10[0] || t10 > F.top10[1] ? `top 10 ${(t10 * 100).toFixed(1)}% (needs ${F.top10[0] * 100}–${F.top10[1] * 100}%)` : fe == null ? "no fees reading" : fe < F.fees_min_sol ? `fees ${fe.toFixed(2)} SOL (needs ${F.fees_min_sol}+)` : bu == null ? "no bundlers reading" : bu < F.bund[0] || bu >= F.bund[1] ? `bundlers ${(bu * 100).toFixed(1)}% (needs ${F.bund[0] * 100}% to under ${F.bund[1] * 100}%)` : null;
+      if (why) { const w = `${F.family} not bought — ${why}`; if (e.families.length === 1) return w; e.families = e.families.filter((f) => f !== F.family); e.flags.push(w); } }
     if (ra === "beside" && !e.families.includes(S.HIT_ALL.family)) e.families.push(S.HIT_ALL.family);
     return null; }
   /** HIT50-ALL (spec HIT_ALL): every HIT50-NOW signal bought on paper. Freezes the decision evidence on the entry (e.hit_all, written once).
@@ -353,8 +356,8 @@ export class Engine {
     const o = { t: ev.t, px, mc: px * c.supply, liqUsd: liquidityUsd(st, su), rtImpact: staticImpact(st) };
     // older-11: a run may evaluate the 8-hour books from an earlier age (this.minAgeS). Between that age and 8 hours the coin is in A0.
     const early = age < S.MIN_AGE_S && age >= this.minAgeS; if (early) this.stats.evalsEarly = (this.stats.evalsEarly || 0) + 1;
-    const fast1h = !early && age < S.MIN_AGE_S && age >= S.FAST_1H.min_age_s; // FAST-5M-1H (4 Dec 2026): coins 1 h to the older-book age see only that book
-    this._decide(c, ev.mint, o, early ? { youngAll: true } : fast1h ? { youngFast: true } : {}, { trigger: { t: ev.t, block_ts: ev.blockTs ?? null, sig: ev.sig ?? null, slot: ev.slot ?? null, kind: ev.kind ?? null, px_usd: px, sol_usd: su, base: st.base, quote_eff: st.quote, fee_buy: st.feeBuy, fee_sell: st.feeSell, supply: c.supply, age_s: Math.round(age), coverage: "covered" } },
+    const fast1h = age < S.FAST_1H.max_age_s && age >= S.FAST_1H.min_age_s; // DOUBLE-30K-1H (4 Dec 2026): coins 1 h to 8 h old
+    this._decide(c, ev.mint, o, early ? { youngAll: true, youngFast: fast1h } : fast1h ? { youngFast: true } : {}, { trigger: { t: ev.t, block_ts: ev.blockTs ?? null, sig: ev.sig ?? null, slot: ev.slot ?? null, kind: ev.kind ?? null, px_usd: px, sol_usd: su, base: st.base, quote_eff: st.quote, fee_buy: st.feeBuy, fee_sell: st.feeSell, supply: c.supply, age_s: Math.round(age), coverage: "covered" } },
       { pop: c.info.population || "pumpswap-canonical", mode: "live", exec: "reconstructed-pool-state", valuation: "pool price × on-chain base supply (from the swap event)", age_basis: c.info.create_src || "token creation (source not recorded)", state_approx: st.approx ?? null });
     const ms = performance.now() - t0; if (ms > this.stats.evalMsMax) this.stats.evalMsMax = +ms.toFixed(1);
   }

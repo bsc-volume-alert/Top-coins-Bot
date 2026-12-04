@@ -245,11 +245,12 @@ export const FOUND = { family: "NEW-FOUND", since: "30 Nov, 17:30", recon_every_
 // Measured by the after-sale follow (once a minute, newcoin.runnerPass, the estimate of what the original buy would be worth).
 export const COMEBACK = { family: "COMEBACK", since: "3 Dec, 01:20", low_x: 0.6, back_x: 1.0, within_s: 6 * 3600 };
 export const FOUND_BOOKS = [FOUND.family], COMEBACK_BOOKS = [COMEBACK.family];
-// FAST-5M-1H (owner 4 Dec 2026 08:51–08:52 UK, after Pois / SHRINCS / RIP.BUFFETT: "after 1 hour, if any coin doubles in market cap, we could buy it…
-// we pick and choose our buys"): FAST-5M's rule — the pool price reaches 2× its lowest price of the last 5 minutes, inside the entry band — on coins
-// 1 hour to the run's older-book age (6 h) old, which no FAST book saw. A card like every wallet book; he confirms each buy.
-// ENTRY $10K–$20K at the crossing (owner 08:59 UK: "Pois dumped — 10-20k is the price we need to come in at for these coins").
-export const FAST_1H = { family: "FAST-5M-1H", since: "4 Dec, 09:00", min_age_s: 3600, window_s: 300, x: 2, mc_lo: 10_000, mc_hi: 20_000 }, FAST_1H_BOOKS = [FAST_1H.family];
+// DOUBLE-30K-1H (owner 4 Dec 2026 08:51–09:11 UK, after Pois / SHRINCS / RIP.BUFFETT: "if a price doubles and it's under 30k… within the first 8 hours…
+// same parameters… bundles, fees, top 10… within our range… at least a buy alert… post 1 hour… outside our parameters at the moment"): coins 1 h to 8 h old
+// (no FAST book buys under $40K, none under 6 h); the pool price reaches 2× its lowest price of the last 5 minutes with the market cap $5K–$30K at the
+// crossing; then the GMGN reading at the buy must show top 10 16–30%, total fees ≥ 1.5 SOL, bundlers 10% to under 30% (NEW-5M-EASY's / HIT50-NOW's ranges).
+// A card like every wallet book: he confirms each buy. (Replaces FAST-5M-1H, 09:00–09:15, $10–20K, no GMGN ranges.)
+export const FAST_1H = { family: "DOUBLE-30K-1H", since: "4 Dec, 09:15", min_age_s: 3600, max_age_s: 8 * 3600, window_s: 300, x: 2, mc_lo: 5_000, mc_hi: 30_000, top10: [0.16, 0.30], fees_min_sol: 1.5, bund: [0.10, 0.30] }, FAST_1H_BOOKS = [FAST_1H.family];
 // HIT50-ALL, THE RESEARCH SHADOW (owner's go 30 Nov 2026 20:36 UK, after ChatGPT's build plan): every HIT50-NOW signal is bought on paper.
 // A coin the HIT screen passes is HIT50-NOW's ordinary wallet buy and carries HIT50-ALL beside it; a coin the screen refuses (or that had no
 // reading in time) is bought by HIT50-ALL ALONE as a RESEARCH buy (e.research): never the wallet's position, never in the wallet totals, never

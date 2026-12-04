@@ -9,5 +9,5 @@ test("FAST-5M-1H: a 2-hour-old coin doubling inside 5 minutes is a FAST-5M-1H bu
   assert.ok(out.cands.every((x) => x.family === S.FAST_1H.family), "only FAST-5M-1H on a 1–6 h coin");
 });
 test("FAST-5M-1H is in the families, A0 only, and not a legacy book", () => {
-  assert.ok(S.FAMILIES.includes("FAST-5M-1H")); assert.deepEqual(S.agesOf("FAST-5M-1H").map((a) => a[0]), ["A0"]); assert.equal(S.FAST_1H.min_age_s, 3600);
+  assert.ok(S.FAMILIES.includes("DOUBLE-30K-1H")); assert.deepEqual(S.agesOf("DOUBLE-30K-1H").map((a) => a[0]), ["A0"]); assert.equal(S.FAST_1H.min_age_s, 3600);
 });
