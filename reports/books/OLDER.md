@@ -5754,3 +5754,9 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - KROG 7rTsET: value 0.0470 (−6%), down from 0.0864 (+73%) at 01:09. Still held; the 70% trail has not fired.
 - Jordglob AwkjRL: card 188 (HIT100-NOW, $100K) expired and was a miss: 2.10× at 5 min, high 2.32×, now 1.62×.
 - No new orders or cards. Result −0.679 SOL / 97 trades (it moves with KROG's value); wallet 0.309 SOL.
+
+### 01:45 UK 4 Dec check (1ede5b2, CONFIRM, data 01:40:26, prices fresh 01:39:32)
+- ANvsL4 (no ticker): card 189 (FAST-3M, $97K) expired at 01:23. Owner PASTE-BUY at 01:29:09 (0.0515); value 0.0967 (+88%). The coin is at 2.34× of card.
+- KROG 7rTsET: hand-sold 01:29:49 for 0.0487 (−3%).
+- LAC B4MWhj: card 190 ($18.7K) expired; now 2.02× (high 2.44×), after a dip to 0.38×.
+- Result −0.633 SOL / 99 trades; wallet 0.306 SOL (01:39) plus ANvsL4 ≈0.097.
