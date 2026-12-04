@@ -5803,3 +5803,10 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Only 1 of the 11 is above card: Jesus 4nudep (HIT50-NOW, $59K), 1.81× at 5 min, now 1.83×.
 - 0X10 ECSNe9 hit 2.22× at 5 min and q-pad 2.12×, but both fell below 0.3× by 20 min. Nine of the 11 are at 0.13–0.89× now.
 - Result unchanged: −0.699 SOL / 110 trades; wallet 0.336 SOL.
+
+### 07:12 UK 4 Dec check (1ede5b2, CONFIRM, data 07:05:19, prices fresh 07:04:30)
+- Owner still not answering. Cards 228–232 expired (5); nothing held and no orders.
+- Biggest miss of the night: Jesus 4nudep (third card, HIT100-NOW, $101K, 06:12). 4.27× at 20 min (~$430K), high 4.51×, now 3.36×. Its HIT50-NOW card 227 ($59K, 05:51) also expired.
+- PQBTC 4nt9EE ($24.8K): now 1.74×.
+- McRekt J5jHz3 (HIT50-NOW, $53K): 2.46× at 5 min, high 4.31×, now 0.03×, a full rug. PeFloor is at 0.02× and WOULDN'T at 0.13×.
+- Result unchanged: −0.699 SOL / 110 trades; wallet 0.336 SOL.
