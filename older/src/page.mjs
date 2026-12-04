@@ -426,7 +426,7 @@ footer{padding:16px;color:var(--mut);font-size:12px;text-align:center}
 #modebar .mb.confirm.on{background:linear-gradient(90deg,#ffb020,#ffd166);border-color:#fff3c4;color:#2a1a00;box-shadow:0 0 16px rgba(255,209,102,.7)}
 #modebar .mb.trench.on{background:linear-gradient(90deg,#1aa3ff,#5ad1ff);border-color:#b8ecff;color:#04263a;box-shadow:0 0 16px rgba(90,209,255,.7)}
 #modebar.sleep{border-color:#3ddc97}#modebar.surf{border-color:#ff3d81}#modebar.trench{border-color:#5ad1ff}#modebar .what{flex:1;min-width:220px}
-body.liveview .card:not(#realbox){display:none!important}
+body.liveview .card:not(#realbox):not(#look){display:none!important}
 .vbtn{flex:1;border:0;border-radius:14px;padding:16px 10px;font-size:20px;font-weight:800;letter-spacing:1px;cursor:pointer;color:#fff;opacity:.55;transition:all .2s}
 .vbtn.on{opacity:1;box-shadow:0 0 16px var(--glow)}
 .vbtn.paper{background:linear-gradient(135deg,#3a7bfd,#7b5cff);--glow:#7b5cff}
@@ -958,6 +958,7 @@ function PBUY(b){var m=b.getAttribute('data-m'),n=Date.now();if(PBM[m]==='buying
 function LK(j){var el=document.getElementById('look');if(!el)return;if(!j||!j.ok){el.style.display='';el.innerHTML='<b>Coin lookup</b> <span class="dn">'+esc(j&&j.why||'no answer from the bot')+'</span>'+(isMint(LOOK)?'<div>'+PBTN(LOOK)+'</div>':'');return}
  var n=j.newcoins||{},c=n.checks||[],R={};(n.rules||[]).forEach(function(r){R[r.book]=r});
  var h='<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><div><span class="lab">coin lookup</span> <a class="coin" href="https://axiom.trade/t/'+j.mint+'" target="_blank" title="open this coin on Axiom"><b>'+esc(j.sym||j.mint.slice(0,8))+'</b></a>'+FM(j.mint)+' <a class="mut small" href="https://gmgn.ai/sol/token/'+j.mint+'" target="_blank">gmgn</a> <span class="mut small">'+esc(j.mint)+'</span></div><span class="mut small">from the bot’s own records · '+HM(j.at)+'</span></div>';
+ var CD=j.cards||[];h+=CD.length?'<div style="margin:6px 0;font-size:15px"><b style="color:#ffd166">CONFIRM cards for this coin:</b> '+CD.map(function(c){return '<b>'+esc(c.book)+'</b> '+HM(c.t)+' at '+KU(c.mc)+' — <b class="'+(c.state==='bought'?'up':'')+'">'+esc(c.state)+'</b>'}).join(' · ')+'</div>':'<div style="margin:6px 0;font-size:15px;color:#ffd166"><b>No card picked this coin up.</b> Buy it anyway?</div>';
  h+=PBTN(j.mint);
  h+='<div style="font-size:17px;font-weight:800;margin:4px 0" class="'+(j.verdict.indexOf('BOUGHT')===0?'up':j.verdict.indexOf('waiting')>=0?'':'dn')+'">'+esc(j.verdict)+'</div>';
  if(j.created)h+='<div class="mut small">created '+DT(j.created)+' ('+ago(j.created)+' ago)'+(n.waiting&&n.waiting.launchpad?' · '+esc(n.waiting.launchpad):'')+'</div>';
