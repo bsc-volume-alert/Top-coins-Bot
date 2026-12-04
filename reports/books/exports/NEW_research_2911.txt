@@ -1,0 +1,107 @@
+NEW buys since the 27 Nov 14:34 rule change: 592 | coins (first buy): 303 | all since 25 Nov: 904
+
+== EXITS (0.5 SOL a buy) ==
+  ALL four books
+    best h20:  592 buys  -20.30 SOL halves  -9.66/-10.64 no-best3  -23.49 run  77 rug   8
+    best t20:  592 buys  -21.57 SOL halves -10.57/-11.00 no-best3  -25.66 run  77 rug   8
+    best h25:  592 buys  -28.71 SOL halves -13.82/-14.90 no-best3  -32.13 run  77 rug  12
+    best t25:  592 buys  -31.93 SOL halves -15.60/-16.33 no-best3  -36.43 run  77 rug  12
+    h20  :  592 buys  -20.30 SOL halves  -9.66/-10.64 no-best3  -23.49 run  77 rug   8
+    worst b70: -142.51
+  first buy per coin
+    best h20:  303 buys   -6.32 SOL halves  -3.95/ -2.36 no-best3   -9.51 run  41 rug   3
+    best t20:  303 buys   -7.09 SOL halves  -4.30/ -2.78 no-best3  -11.10 run  41 rug   3
+    best h25:  303 buys   -9.78 SOL halves  -5.74/ -4.04 no-best3  -13.19 run  41 rug   5
+    best h30:  303 buys  -11.32 SOL halves  -6.50/ -4.82 no-best3  -14.95 run  41 rug   8
+    h20  :  303 buys   -6.32 SOL halves  -3.95/ -2.36 no-best3   -9.51 run  41 rug   3
+    worst b70: -74.53
+  NEW-5M
+    best h20:  248 buys   -4.09 SOL halves  -2.42/ -1.67 no-best3   -7.09 run  34 rug   2
+    best t20:  248 buys   -5.17 SOL halves  -2.65/ -2.52 no-best3   -8.83 run  34 rug   2
+    best h25:  248 buys   -6.37 SOL halves  -3.51/ -2.86 no-best3   -9.60 run  34 rug   4
+    best h30:  248 buys   -8.22 SOL halves  -4.19/ -4.03 no-best3  -11.86 run  34 rug   6
+    h20  :  248 buys   -4.09 SOL halves  -2.42/ -1.67 no-best3   -7.09 run  34 rug   2
+    worst b70: -57.07
+  NEW-10M
+    best t20:  169 buys   -6.50 SOL halves  -4.02/ -2.47 no-best3   -9.62 run  22 rug   4
+    best h20:  169 buys   -6.77 SOL halves  -3.88/ -2.88 no-best3   -9.26 run  22 rug   4
+    best h25:  169 buys  -10.01 SOL halves  -4.89/ -5.12 no-best3  -12.26 run  22 rug   4
+    best t25:  169 buys  -10.34 SOL halves  -5.40/ -4.95 no-best3  -13.01 run  22 rug   4
+    h20  :  169 buys   -6.77 SOL halves  -3.88/ -2.88 no-best3   -9.26 run  22 rug   4
+    worst b70: -44.47
+  NEW-15M
+    best h20:   89 buys   -4.35 SOL halves  -1.59/ -2.76 no-best3   -5.74 run  13 rug   2
+    best t20:   89 buys   -4.82 SOL halves  -2.02/ -2.80 no-best3   -5.89 run  13 rug   2
+    best h30:   89 buys   -5.16 SOL halves  -2.09/ -3.07 no-best3   -6.98 run  13 rug   5
+    best h25:   89 buys   -5.41 SOL halves  -2.19/ -3.22 no-best3   -6.89 run  13 rug   3
+    h20  :   89 buys   -4.35 SOL halves  -1.59/ -2.76 no-best3   -5.74 run  13 rug   2
+    worst b70: -20.70
+  NEW-20M
+    best t20:   86 buys   -5.08 SOL halves  -2.76/ -2.33 no-best3   -5.73 run   8 rug   0
+    best h20:   86 buys   -5.08 SOL halves  -2.76/ -2.33 no-best3   -5.73 run   8 rug   0
+    best h25:   86 buys   -6.93 SOL halves  -3.53/ -3.40 no-best3   -7.98 run   8 rug   1
+    best t25:   86 buys   -7.17 SOL halves  -3.78/ -3.40 no-best3   -7.98 run   8 rug   1
+    h20  :   86 buys   -5.08 SOL halves  -2.76/ -2.33 no-best3   -5.73 run   8 rug   0
+    worst b70: -20.27
+
+### fees per $10K of 1-h volume >= 1.0
+  since rule change, first buy per coin        kept:  174 buys   +1.05 SOL halves  +0.22/ +0.83 no-best3   -2.14 run  21 rug   1
+                                               out :  129 buys   -7.37 SOL halves  -4.37/ -3.00 no-best3   -8.40 run  20 rug   2
+  since rule change, every buy (4 books)       kept:  341 buys   -6.96 SOL halves  -3.25/ -3.71 no-best3  -10.15 run  40 rug   4
+                                               out :  251 buys  -13.34 SOL halves  -6.62/ -6.72 no-best3  -14.93 run  37 rug   4
+  BEFORE rule change (25–27 Nov), first buy    kept:  103 buys   +2.16 SOL halves  +2.30/ -0.15 no-best3   -2.17 run  18 rug   0
+                                               out :   97 buys   -4.27 SOL halves  -2.29/ -1.98 no-best3   -5.70 run   8 rug   1
+    NEW-5M since rule change                   kept:  152 buys   +0.74 SOL halves  +1.19/ -0.45 no-best3   -2.26 run  18 rug   1
+                                               out :   96 buys   -4.83 SOL halves  -3.09/ -1.74 no-best3   -5.86 run  16 rug   1
+    NEW-10M since rule change                  kept:   92 buys   -1.95 SOL halves  -1.71/ -0.23 no-best3   -4.44 run  11 rug   2
+                                               out :   77 buys   -4.82 SOL halves  -1.72/ -3.11 no-best3   -6.39 run  11 rug   2
+    NEW-15M since rule change                  kept:   51 buys   -3.03 SOL halves  -1.21/ -1.82 no-best3   -4.03 run   7 rug   1
+                                               out :   38 buys   -1.32 SOL halves  -0.34/ -0.99 no-best3   -2.38 run   6 rug   1
+    NEW-20M since rule change                  kept:   46 buys   -2.72 SOL halves  -1.25/ -1.47 no-best3   -3.21 run   4 rug   0
+                                               out :   40 buys   -2.36 SOL halves  -1.16/ -1.20 no-best3   -2.97 run   4 rug   0
+  exits on kept first buys: h20 +1.05, t20 +0.81, h25 -2.04, h30 -2.48, t30 -2.63, h40 -6.52, b20 -22.36, b30 -20.46
+
+### fees per $10K of 1-h volume >= 1.07
+  since rule change, first buy per coin        kept:  124 buys   +4.30 SOL halves  +2.04/ +2.25 no-best3   +1.10 run  17 rug   0
+                                               out :  179 buys  -10.61 SOL halves  -6.35/ -4.26 no-best3  -12.00 run  24 rug   3
+  since rule change, every buy (4 books)       kept:  241 buys   -2.43 SOL halves  -0.29/ -2.13 no-best3   -5.62 run  31 rug   0
+                                               out :  351 buys  -17.87 SOL halves  -9.17/ -8.70 no-best3  -19.57 run  46 rug   8
+  BEFORE rule change (25–27 Nov), first buy    kept:   73 buys   +4.00 SOL halves  +3.14/ +0.87 no-best3   -0.32 run  17 rug   0
+                                               out :  127 buys   -6.12 SOL halves  -3.13/ -2.99 no-best3   -7.55 run   9 rug   1
+    NEW-5M since rule change                   kept:  108 buys   +3.53 SOL halves  +2.60/ +0.93 no-best3   +0.52 run  15 rug   0
+                                               out :  140 buys   -7.61 SOL halves  -4.75/ -2.86 no-best3   -9.00 run  19 rug   2
+    NEW-10M since rule change                  kept:   67 buys   -1.06 SOL halves  -0.70/ -0.36 no-best3   -3.55 run   8 rug   0
+                                               out :  102 buys   -5.71 SOL halves  -2.52/ -3.19 no-best3   -7.41 run  14 rug   4
+    NEW-15M since rule change                  kept:   34 buys   -2.76 SOL halves  -0.95/ -1.81 no-best3   -3.35 run   5 rug   0
+                                               out :   55 buys   -1.59 SOL halves  -0.75/ -0.84 no-best3   -2.98 run   8 rug   2
+    NEW-20M since rule change                  kept:   32 buys   -2.13 SOL halves  -0.95/ -1.18 no-best3   -2.56 run   3 rug   0
+                                               out :   54 buys   -2.95 SOL halves  -1.46/ -1.49 no-best3   -3.60 run   5 rug   0
+  exits on kept first buys: h20 +4.30, t20 +4.24, h25 +2.26, h30 +2.01, t30 +2.39, h40 -0.79, b20 -15.44, b30 -11.45
+
+### combos on first buys since the rule change (fees/10K >= 1.0 plus):
+  + bundlers >= 41%
+                                               kept:   81 buys   +5.15 SOL halves  +1.27/ +3.87 no-best3   +2.07 run  12 rug   0
+                                               out :  222 buys  -11.46 SOL halves  -5.64/ -5.82 no-best3  -13.49 run  29 rug   3
+  (before rule change)                         kept:   40 buys   -0.85 SOL halves  -0.37/ -0.48 no-best3   -2.44 run   5 rug   0
+                                               out :  160 buys   -1.26 SOL halves  +0.50/ -1.75 no-best3   -5.58 run  21 rug   1
+  + bot wallets >= 54%
+                                               kept:   88 buys   +3.22 SOL halves  +1.21/ +2.02 no-best3   +0.57 run  13 rug   1
+                                               out :  215 buys   -9.54 SOL halves  -5.15/ -4.39 no-best3  -12.21 run  28 rug   2
+  (before rule change)                         kept:   28 buys   -0.49 SOL halves  -0.78/ +0.29 no-best3   -1.50 run   4 rug   0
+                                               out :  172 buys   -1.63 SOL halves  +0.40/ -2.03 no-best3   -5.95 run  22 rug   1
+  + fresh wallets < 12.6%
+                                               kept:  144 buys   +2.61 SOL halves  +1.02/ +1.59 no-best3   -0.58 run  18 rug   1
+                                               out :  159 buys   -8.93 SOL halves  -5.19/ -3.74 no-best3   -9.96 run  23 rug   2
+  (before rule change)                         kept:   55 buys   +0.15 SOL halves  -0.01/ +0.16 no-best3   -2.16 run   9 rug   0
+                                               out :  145 buys   -2.26 SOL halves  +0.19/ -2.45 no-best3   -6.29 run  17 rug   1
+  + snipers < 22%
+                                               kept:  141 buys   +1.07 SOL halves  +0.16/ +0.91 no-best3   -2.13 run  19 rug   1
+                                               out :  162 buys   -7.38 SOL halves  -4.31/ -3.07 no-best3   -8.58 run  22 rug   2
+  (before rule change)                         kept:   94 buys   +2.63 SOL halves  +2.36/ +0.27 no-best3   -1.70 run  18 rug   0
+                                               out :  106 buys   -4.74 SOL halves  -2.32/ -2.42 no-best3   -6.17 run   8 rug   1
+
+### first buys since rule change by outcome (h20):
+  runner >=3x   41 coins  h20 +5.46 SOL  avg +26.6%  median fees/10K 1.01  median top10 22.6%  median bundlers 39%
+  1.5–3x        98 coins  h20 +4.02 SOL  avg +8.2%  median fees/10K 1.04  median top10 23.1%  median bundlers 40%
+  never 1.5x   164 coins  h20 -15.80 SOL  avg -19.3%  median fees/10K 1.02  median top10 22.0%  median bundlers 38%
+  never-1.5x: max while held median 1.0755 | share that never rose 10%: 90 / 164

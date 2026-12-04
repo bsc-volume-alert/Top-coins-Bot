@@ -1,0 +1,8 @@
+// READ-ONLY: prints the text of the "top coins" box from the recorder's own page (asked for on this machine; the site key is read from the
+// server settings into this process only and never printed). usage: node montra_box.mjs DB
+import { readFileSync } from "node:fs";
+let k = ""; try { for (const l of readFileSync("/root/older/.env", "utf8").split("\n")) { const m = l.match(/^\s*WEB_KEY\s*=\s*(.*)\s*$/); if (m) k = m[1].replace(/^["']|["']$/g, ""); } } catch {}
+const r = await fetch(`http://127.0.0.1:8794/?k=${encodeURIComponent(k)}`, { signal: AbortSignal.timeout(20000) }), h = await r.text();
+const a = h.indexOf("<div class=top5>"), b = h.indexOf("<h1>", a); console.log("http", r.status, "page bytes", h.length);
+console.log(a < 0 ? "box not found" : h.slice(a, b < 0 ? a + 3000 : b).replace(/<\/div>/g, "\n").replace(/<[^>]*>/g, " ").replace(/[ \t]+/g, " ").split(k).join("*"));
+try { const s = JSON.parse(readFileSync("/root/montra-data/state.json", "utf8")).stats; console.log("topErr", s.topErr ?? 0); } catch {}
