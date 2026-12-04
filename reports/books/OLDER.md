@@ -5846,3 +5846,6 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 
 ### 14:00 UK 4 Dec — MID15-30 filters (owner 13:56 "a lot of alerts")
 - GMGN top 10 14–30%, bundlers <30%, insiders 0–3%, holders <2,500. Cards at 13:55 showed fees 0.0 SOL / bundlers 0.0% / top 10 4–12% on coins with $8–74K 5-min volume = empty GMGN readings on young coins.
+
+### 18:45 UK 4 Dec — DIPBACK-45M alert (owner 18:37)
+- Coin hits $50K+ while under 30 min old, then trades at $5K–$20K while under 45 min old → card (tier 50K/75K/100K). Also: HANUKKOIN not on Jupiter new list; NEW-FOUND at 11m42s, paper buy 18:30:46 $78.5K; no card because owner PASTE-BUY 18:24:33 (order 718).
