@@ -5714,3 +5714,7 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - WORSE now (job worse0003): GMGN top 10 1.45%, Jupiter 1.05%; MC $1.5K (ATH $95.9K), fees 29.6 SOL, 375 bundler wallets.
 - Conclusion: below 15% Jupiter and GMGN agree; the pre-filter is not refusing coins GMGN would pass. No change.
 - Pushed 00:03: a113adb PASTE-BUY; 72becff lookup visible on LIVE page + CONFIRM cards / "No card picked this coin up. Buy it anyway?".
+
+### 00:08 UK 4 Dec — 1ede5b2 pushed (owner: "rectify")
+- PASTE-BUY held rows (no paper row) showed now/high/MC as "—": now filled from our own prices (CSTOP x, peak, mc_now, mc_buy). Name sent with the paste-buy.
+- New-coin GMGN reading: one retry after a 30 s miss. Since 19:03: 1,296 GMGN asks, 34 no answer (2.6%) incl. Poop, 2FA, FORTNITE, OPCAT, MIC, SI.
