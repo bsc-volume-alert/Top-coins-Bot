@@ -42,7 +42,7 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
     // THE PAPER WALLET'S BUY OF A COIN IS ITS FIRST (page walletOf: the coin's earliest non-research buy) or a BACK50/100 buy — owner 1 Dec 10:25 UK,
     // JBeB5M: NEW-5M's buy was sold, then NEW-10M / 15M / 20M bought the same coin on paper; those are not the wallet's, so not bought for real
     if (any && !(e.families || []).some((f) => BACK_BOOKS.includes(f))) { const earlier = [...engine.entries.values()].some((x) => x.mint === e.mint && x.id < e.id && !x.research && x.fill);
-      const before = lc.db.prepare("SELECT id FROM orders WHERE mint=? AND side='buy' AND signal IS NOT NULL AND signal != ?").get(e.mint, `paper ${e.id}`);
+      const before = lc.db.prepare("SELECT id FROM orders WHERE mint=? AND side='buy' AND signal IS NOT NULL AND signal != ? AND state != 'failed'").get(e.mint, `paper ${e.id}`); // a buy that FAILED (never sent) is no earlier buy (4 Dec 11:00 UK: HUNVfz's stuck PASTE-BUY blocked NEW-10M's card)
       if (earlier || before) { stats.refused["not the paper wallet's buy (the coin's first buy came earlier)"] = (stats.refused["not the paper wallet's buy (the coin's first buy came earlier)"] || 0) + 1; return; } }
     // CONFIRM (owner 2 Dec 23:00 UK): the wallet does not buy by itself — the signal becomes a card for him to BUY or SKIP
     if (confirmOn()) { makeCard(e, book); return; }
