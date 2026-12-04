@@ -5849,3 +5849,7 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 
 ### 18:45 UK 4 Dec — DIPBACK-45M alert (owner 18:37)
 - Coin hits $50K+ while under 30 min old, then trades at $5K–$20K while under 45 min old → card (tier 50K/75K/100K). Also: HANUKKOIN not on Jupiter new list; NEW-FOUND at 11m42s, paper buy 18:30:46 $78.5K; no card because owner PASTE-BUY 18:24:33 (order 718).
+
+### 19:15 UK 4 Dec — TWEET-20K (owner 18:56–18:58)
+- TwitterAPI.io key found in /root/keys-backup/launcher_.env (length 37), works (http 200). HANUKKOIN linked tweet = @Bud41_ 220 followers, 1.2K views, no quote/repost of Alon → link alone would not have found Alon (the meme image is the connection).
+- Book: 5/10/15/20-min looks; Twitter link → author, quoted/reposted/replied-to account, coin account; X search for the contract address once MC >= $10K; best account >= 20K followers → card with @user, followers, how linked. No other rule.
