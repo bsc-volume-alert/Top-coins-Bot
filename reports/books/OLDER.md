@@ -5853,3 +5853,7 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 ### 19:15 UK 4 Dec — TWEET-20K (owner 18:56–18:58)
 - TwitterAPI.io key found in /root/keys-backup/launcher_.env (length 37), works (http 200). HANUKKOIN linked tweet = @Bud41_ 220 followers, 1.2K views, no quote/repost of Alon → link alone would not have found Alon (the meme image is the connection).
 - Book: 5/10/15/20-min looks; Twitter link → author, quoted/reposted/replied-to account, coin account; X search for the contract address once MC >= $10K; best account >= 20K followers → card with @user, followers, how linked. No other rule.
+
+### 20:25 UK 4 Dec — P=BQP and the Twitter line
+- P=BQP (8JJ19y): NEW-5M-EASY card 20:00:09 at $15.0K (no answer), also NEW-5M/10M/15M paper buys. TWEET-20K found @MartinShkreli 639K (linked tweet) but refused: bundlers 38.6% / 50.1% / 37.1% (needs <35%). Four other coins linked the same tweet (Akc4yn, ERw8Jr, DcMrYn…): fees 0 / top 10 4–6% — refused.
+- Fix pushed: Twitter line on every card.
