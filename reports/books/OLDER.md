@@ -5819,3 +5819,7 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
   - Refused at the buy decision because GMGN failed: 2 coins. FSD Fx3DmM ($75K, 03:44, NEW-5M and NEW-5M-EASY) and MTC GCA9KK ($73K, 04:02). The retry also timed out (30 s). Both would have failed fees anyway: GMGN read FSD at 0.01 SOL at 10 min and MTC at 0.01 SOL. Neither ran (FSD $81K at 20 min).
   - Counters since 00:09: calls 5,655, errors 0, rate-limited 68, banned 11.
 - Verdict: no buy lost to GMGN overnight. The 02:00–03:00 slowdown (30% no-answer) is the thing to watch. If it happens while a passing coin is waiting, that coin is missed.
+
+### 08:50 UK 4 Dec — Pois + late-migration study (job latemig0849, review/late_migrations_2026-12-04.txt)
+- Pois: card FAST-5M (2x within 5 min of pool price), owner bought 08:43:14 at $53.8K; my 08:38 "not in bot data" read data from 08:35, before the card.
+- Last 3 days, pump.fun migrations the bot tracked: LATE (curve >1 h) 268 (89/day): peak in 6 h >=$50K 97, >=$100K 30 (11.2%), >=$250K 9, >=$1M 0. Curve >24 h: 82, >=$100K 6. ORDINARY (<=1 h) 1,990: >=$100K 367 (21.6%), >=$1M 130. Late runners peak 8–320 min after migration, MC at +10 min mostly $40–70K. Pois and SHRINCS are not in the coins table → counts undercount.
