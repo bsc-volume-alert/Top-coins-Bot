@@ -5767,3 +5767,9 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - ANvsL4: hand-sold 01:53:04 for 0.0668 (+30%). Bought again at 01:56:22 (0.05); value 0.0502 (0%).
 - GIFTMAS card 193 (HIT100-NOW, $100K) expired; flat (0.97×).
 - Result −0.712 SOL / 107 trades (was −0.633 / 99); wallet 0.273 SOL (01:59) plus ANvsL4 ≈0.050.
+
+### 02:18 UK 4 Dec check (1ede5b2, CONFIRM, data 02:10:53, prices fresh 02:09:32)
+- Jordglob AwkjRL: owner page BUY-BACK at 02:02:15 (0.0515), 54 min after its card 188 expired. Value 0.0564 (+9%).
+- ANvsL4: value 0.0497 (−1%).
+- monke card 194 skipped at 50 s; the coin is now at 0.52× of card (low 0.24×).
+- Result −0.707 SOL / 108 trades; wallet 0.222 SOL (02:09) plus two coins ≈0.106.
