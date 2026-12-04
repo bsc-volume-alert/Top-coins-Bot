@@ -5,4 +5,4 @@ let k = ""; try { for (const l of readFileSync("/root/older/.env", "utf8").split
 const r = await fetch(`http://127.0.0.1:8794/?k=${encodeURIComponent(k)}`, { signal: AbortSignal.timeout(20000) }), h = await r.text();
 const a = h.indexOf("<div class=top5>"), b = h.indexOf("<h1>", a); console.log("http", r.status, "page bytes", h.length);
 console.log(a < 0 ? "box not found" : h.slice(a, b < 0 ? a + 3000 : b).replace(/<\/div>/g, "\n").replace(/<[^>]*>/g, " ").replace(/[ \t]+/g, " ").split(k).join("*"));
-try { const s = JSON.parse(readFileSync("/root/montra-data/state.json", "utf8")).stats; console.log("topErr", s.topErr ?? 0); } catch {}
+try { const s = JSON.parse(readFileSync("/root/montra-data/state.json", "utf8")).stats; console.log("topErr", s.topErr ?? 0, "last failure:", s.topMsg ?? "-"); } catch {}
