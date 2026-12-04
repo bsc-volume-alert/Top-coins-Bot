@@ -5760,3 +5760,10 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - KROG 7rTsET: hand-sold 01:29:49 for 0.0487 (−3%).
 - LAC B4MWhj: card 190 ($18.7K) expired; now 2.02× (high 2.44×), after a dip to 0.38×.
 - Result −0.633 SOL / 99 trades; wallet 0.306 SOL (01:39) plus ANvsL4 ≈0.097.
+
+### 02:01 UK 4 Dec check (1ede5b2, CONFIRM, data 02:00:43, prices fresh 01:59:29)
+- LAC B4MWhj: owner BUY on BACK50 card 191 ($50.5K) at 39 s (01:42:04). Trail-sold 01:48:17 for 0.0127 (−75%); the coin fell to 0.20× of card, so the trail behaved as set.
+- Nomoji 3iZB6A: card 192 ($12.2K), BUY at 84 s (01:48:46). Hand-sold 01:53:30 for 0.0676 (+35%). Bought again at 01:55:40 and hand-sold at 01:57:00 for 0.0233 (−53%); the coin went from 2.7× to 0.30× of card.
+- ANvsL4: hand-sold 01:53:04 for 0.0668 (+30%). Bought again at 01:56:22 (0.05); value 0.0502 (0%).
+- GIFTMAS card 193 (HIT100-NOW, $100K) expired; flat (0.97×).
+- Result −0.712 SOL / 107 trades (was −0.633 / 99); wallet 0.273 SOL (01:59) plus ANvsL4 ≈0.050.
