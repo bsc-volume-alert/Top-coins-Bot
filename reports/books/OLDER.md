@@ -5797,3 +5797,9 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
   - SI 39ksfc (NEW-5M-EASY, $19.8K): 2.20× at 20 min, now 2.09×.
 - The other 5 are at 0.07–0.24×.
 - Result unchanged: −0.699 SOL / 110 trades; wallet 0.336 SOL.
+
+### 06:10 UK 4 Dec check (1ede5b2, CONFIRM, data 06:04:23, prices fresh 05:59:31)
+- Owner still not answering. Cards 217–227 all expired (11); 228 WOULDN'T was pending. Nothing held and no orders.
+- Only 1 of the 11 is above card: Jesus 4nudep (HIT50-NOW, $59K), 1.81× at 5 min, now 1.83×.
+- 0X10 ECSNe9 hit 2.22× at 5 min and q-pad 2.12×, but both fell below 0.3× by 20 min. Nine of the 11 are at 0.13–0.89× now.
+- Result unchanged: −0.699 SOL / 110 trades; wallet 0.336 SOL.
