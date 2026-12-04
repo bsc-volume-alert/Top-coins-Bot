@@ -5789,3 +5789,11 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Owner still not answering. Cards 204–209 expired; 210 PYGMY was pending. Nothing held and no orders.
 - All 6 expired cards are below card now (0.18–0.90×). panthrum (FAST-3M, $47K) reached 2.06× and SATOSHI pF9jhL ($8.4K) 2.28× before dumping to ~0.25×.
 - Result unchanged: −0.699 SOL / 110 trades; wallet 0.336 SOL.
+
+### 05:08 UK 4 Dec check (1ede5b2, CONFIRM, data 05:03:28, prices fresh 04:59:32)
+- Owner still not answering. Cards 210–216 all expired; nothing held and no orders.
+- 2 of the 7 ended above card:
+  - ELON DERgiq (NEW-5M, $39.2K): 3.03× at 5 min, 3.61× at 20 min, high 4.12×, now 2.79×. This was the night's best miss.
+  - SI 39ksfc (NEW-5M-EASY, $19.8K): 2.20× at 20 min, now 2.09×.
+- The other 5 are at 0.07–0.24×.
+- Result unchanged: −0.699 SOL / 110 trades; wallet 0.336 SOL.
