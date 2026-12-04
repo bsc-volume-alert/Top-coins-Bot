@@ -5843,3 +5843,6 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 ### 12:45 UK 4 Dec — two alert books pushed (owner 12:28 "give me an alert… a special word… we choose")
 - PUMP30-OLD: any coin over 1 h old, pool price 1.3x its 5-min low, MC $10K–$40K at the crossing; card, no GMGN rule.
 - MID15-30: new coins looked at 15/20/25/30 min; first look with MC $15K–$30K is a card (needs a GMGN reading; no holder/volume/fee/top-10 rule). One card per coin.
+
+### 14:00 UK 4 Dec — MID15-30 filters (owner 13:56 "a lot of alerts")
+- GMGN top 10 14–30%, bundlers <30%, insiders 0–3%, holders <2,500. Cards at 13:55 showed fees 0.0 SOL / bundlers 0.0% / top 10 4–12% on coins with $8–74K 5-min volume = empty GMGN readings on young coins.
