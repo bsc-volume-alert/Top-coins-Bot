@@ -5718,3 +5718,10 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 ### 00:08 UK 4 Dec — 1ede5b2 pushed (owner: "rectify")
 - PASTE-BUY held rows (no paper row) showed now/high/MC as "—": now filled from our own prices (CSTOP x, peak, mc_now, mc_buy). Name sent with the paste-buy.
 - New-coin GMGN reading: one retry after a 30 s miss. Since 19:03: 1,296 GMGN asks, 34 no answer (2.6%) incl. Poop, 2FA, FORTNITE, OPCAT, MIC, SI.
+
+### 00:08 UK 4 Dec check (a113adb PASTE-BUY running since 23:57:02; 72becff pushed 00:03, not yet in the 00:02 data)
+- HOPE 42sTZW: hand-sold 23:48:44 for 0.1263, from 0.0515 cost (+145%).
+- FALQ Fp2Gh2: hand-sold 23:49:02 for 0.0368, from 0.050 (−26%).
+- HEDGE 5DBRRp: confirm-trail sold it at 23:50:56 for 0.0064, from 0.0515 (−88%), 5 min after the buy-back. The coin really dumped (0.10× of card by 23:58), so the trail is not at fault; the price fell faster than the trail could act.
+- MIC 2X-BUYBACK card 173 skipped; MIC is now at 0.33×.
+- Nothing held. Result −0.515 SOL / 82 trades; wallet 0.520 SOL (23:57).
