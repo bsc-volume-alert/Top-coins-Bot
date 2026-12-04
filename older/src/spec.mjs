@@ -191,8 +191,8 @@ const MID_RULES = [900, 1200, 1500, 1800].map((at) => ({ family: MID.family, key
 // it quotes, reposts or replies to, or the coin's own account) or a tweet of its contract address comes from an account with 20,000+ followers →
 // a card naming the account and its followers. No market-cap, holder, volume, fee or top-10 rule. One card per coin.
 export const TWEET = { family: "TWEET-20K", min_followers: 20_000 };
-const TWEET_RULES = [300, 600, 900, 1200].map((at) => ({ family: TWEET.family, key: TWEET.family + "@" + at / 60, at_s: at, mc_min_usd: 8000, holders_min: 100, holders_max: 2500, vol_min_usd: 0, fees_min_sol: 2, top10: [0.14, 0.30], bund_max: 0.35, ins: [0, 0.07], no_pre: true, tweet_min: TWEET.min_followers }));
-// 19:14 UK the same day ("I'm getting a lot of Twitter 20k [cards]"): GMGN top 10 14–30%, bundlers under 35%, insiders under 7%, holders over 100 and under 2,500, fees at least 2 SOL (the 5-minute book's holders and fees).
+const TWEET_RULES = [300, 600, 900, 1200].map((at) => ({ family: TWEET.family, key: TWEET.family + "@" + at / 60, at_s: at, mc_min_usd: 8000, holders_min: 100, holders_max: 2500, vol_min_usd: 0, fees_min_sol: 2, top10: [0.14, 0.30], bund_max: 0.40, ins: [0, 0.07], no_pre: true, tweet_min: TWEET.min_followers }));
+// 19:14 UK the same day ("I'm getting a lot of Twitter 20k [cards]"): GMGN top 10 14–30%, bundlers under 35%, insiders under 7%, holders over 100 and under 2,500, fees at least 2 SOL (the 5-minute book's holders and fees). 20:25 UK: bundlers under 40% (P=BQP, @MartinShkreli 639K, had 38.6% at 5 min).
 export const NEW_RULES = [NEW_COIN[0], NEW_EASY, ...NEW_COIN.slice(1), ...MID_RULES, ...TWEET_RULES];
 export const NEW_BOOKS = [...new Set(NEW_RULES.map((x) => x.family))];
 export const TOP10_OLD_FLOOR = 0.20;   // the floor until 27 Nov 2026 14:15 UK (display only: which buys the old rule would have refused)

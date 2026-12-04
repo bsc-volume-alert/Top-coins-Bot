@@ -302,7 +302,12 @@ export class NewCoins {
     const K = this.k(r.family), E = this.engine, t0 = this.now(); K.gmgn_asked++;
     let info; try { info = await timeout(this.readInfo(c.mint), S.NEW_GMGN_WAIT_S * 1000, "the GMGN reading"); } catch (e0) { K.gmgn_retry = (K.gmgn_retry || 0) + 1; rec.gmgn_retry = String(e0.message).slice(0, 60); } // ONE RETRY (owner 4 Dec 00:06 UK: "if it misses the first 30 seconds, try again" — Poop 23:47 was lost to one late answer)
     if (info === undefined) try { info = await timeout(this.readInfo(c.mint), S.NEW_GMGN_WAIT_S * 1000, "the GMGN reading (second try)"); if (rec.gmgn_retry) K.gmgn_retry_ok = (K.gmgn_retry_ok || 0) + 1; } catch (e) { K.gmgn_failed++; if (rec.st) { rec.st.fees = "provider error"; rec.st.top10 = "provider error"; } rec.out = "not bought: no GMGN reading (" + String(e.message).slice(0, 80) + ")"; return this.note(K, rec, r.family); }
-    const t1 = this.now(), g = parseInfo(info, null, false); K.gmgn_ok++;
+    let g0 = parseInfo(info, null, false);
+    // EMPTY GMGN READING (owner 4 Dec 2026 20:25 UK: "definitely fees need to be done"): GMGN often answers a young coin with fees 0 / top 10 0 before it has
+    // read it — on a coin Jupiter shows trading ($5K+ volume) that is "not read yet": read again after 5 s, once, and judge the second answer.
+    if ((m.vol ?? 0) >= 5_000 && (!(g0.fees_sol > 0.05) || !(g0.top10 > 0))) { K.gmgn_empty = (K.gmgn_empty || 0) + 1; rec.gmgn_empty = { fees: g0.fees_sol ?? null, top10: g0.top10 ?? null };
+      await new Promise((ok) => setTimeout(ok, 5000).unref?.()); try { const i2 = await timeout(this.readInfo(c.mint), S.NEW_GMGN_WAIT_S * 1000, "the GMGN re-read"); const g2 = parseInfo(i2, null, false); if (g2.fees_sol > 0.05 || g2.top10 > 0) { info = i2; g0 = g2; K.gmgn_empty_fixed = (K.gmgn_empty_fixed || 0) + 1; rec.gmgn_empty.fixed = true; } } catch {} }
+    const t1 = this.now(), g = g0; K.gmgn_ok++;
     const created = g.created > 1e12 ? g.created / 1000 : g.created, gAge = created > 0 ? t1 - created : null;
     const feesOk = r.any_gmgn || (g.fees_sol != null && g.fees_sol >= r.fees_min_sol), topOk = r.any_gmgn || (g.top10 != null && g.top10 >= r.top10[0] && g.top10 <= r.top10[1]), ageOk = r.any_gmgn || gAge == null || gAge <= r.at_s + S.NEW_AGE_SLACK_S;
     if (feesOk) K.fees++; if (topOk) K.top10++; if (ageOk) K.age_ok++;
