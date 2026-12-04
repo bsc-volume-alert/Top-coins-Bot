@@ -295,7 +295,8 @@ export class NewCoins {
   /** 3. BUY — a coin that passed market cap, holders and volume at its age point */
   async candidate(c, r, tok, m, rec) {
     const K = this.k(r.family), E = this.engine, t0 = this.now(); K.gmgn_asked++;
-    let info; try { info = await timeout(this.readInfo(c.mint), S.NEW_GMGN_WAIT_S * 1000, "the GMGN reading"); } catch (e) { K.gmgn_failed++; if (rec.st) { rec.st.fees = "provider error"; rec.st.top10 = "provider error"; } rec.out = "not bought: no GMGN reading (" + String(e.message).slice(0, 80) + ")"; return this.note(K, rec, r.family); }
+    let info; try { info = await timeout(this.readInfo(c.mint), S.NEW_GMGN_WAIT_S * 1000, "the GMGN reading"); } catch (e0) { K.gmgn_retry = (K.gmgn_retry || 0) + 1; rec.gmgn_retry = String(e0.message).slice(0, 60); } // ONE RETRY (owner 4 Dec 00:06 UK: "if it misses the first 30 seconds, try again" — Poop 23:47 was lost to one late answer)
+    if (info === undefined) try { info = await timeout(this.readInfo(c.mint), S.NEW_GMGN_WAIT_S * 1000, "the GMGN reading (second try)"); if (rec.gmgn_retry) K.gmgn_retry_ok = (K.gmgn_retry_ok || 0) + 1; } catch (e) { K.gmgn_failed++; if (rec.st) { rec.st.fees = "provider error"; rec.st.top10 = "provider error"; } rec.out = "not bought: no GMGN reading (" + String(e.message).slice(0, 80) + ")"; return this.note(K, rec, r.family); }
     const t1 = this.now(), g = parseInfo(info, null, false); K.gmgn_ok++;
     const created = g.created > 1e12 ? g.created / 1000 : g.created, gAge = created > 0 ? t1 - created : null;
     const feesOk = g.fees_sol != null && g.fees_sol >= r.fees_min_sol, topOk = g.top10 != null && g.top10 >= r.top10[0] && g.top10 <= r.top10[1], ageOk = gAge == null || gAge <= r.at_s + S.NEW_AGE_SLACK_S;
