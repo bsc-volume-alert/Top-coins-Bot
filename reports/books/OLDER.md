@@ -5743,3 +5743,9 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - OMEGALUL 3EgUTX: still held, value 0.0411 (−18%).
 - Cards 183 Jesus (0.78×) and 184 PQS (0.26×) expired.
 - Result −0.664 SOL / 95 trades; wallet 0.330 SOL (00:49) plus OMEGALUL ≈0.041.
+
+### 01:13 UK 4 Dec check (1ede5b2, CONFIRM, data 01:09:59, prices fresh 01:09:32)
+- KROG 7rTsET: owner PASTE-BUY again at 00:51:05 (0.05). Value 0.0864 (+73%). The BACK50 card 186 ($50K) expired; the coin is now 1.18× of that card.
+- OMEGALUL 3EgUTX: hand-sold 00:53:47 for 0.0282 (−44%).
+- Cards: 185 OPCAT BfLrso skipped at 37 s (good skip: 0.17× at 5 min). 187 PQD expired (0.20×). 188 Jordglob HIT100-NOW ($100K) was pending.
+- Result −0.640 SOL / 97 trades; wallet 0.309 SOL (01:09) plus KROG ≈0.086.
