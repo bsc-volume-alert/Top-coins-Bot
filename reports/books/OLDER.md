@@ -5779,3 +5779,8 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Jordglob AwkjRL: hand-sold 02:27:34 for 0.0718, from 0.0515 cost (+39%).
 - Cards 195 Invoice (0.38×) and 196 FT7wJD (FAST-5M, $91K, 1.03×) expired.
 - Nothing held. Result −0.699 SOL / 110 trades; wallet 0.336 SOL (02:29).
+
+### 03:05 UK 4 Dec check (1ede5b2, CONFIRM, data 03:01:39, prices fresh 02:59:34)
+- Owner not answering since 02:27; cards 197–203 all expired, nothing held.
+- Of those 7 expired cards, only BOB 3zudEW ($14.5K) is above card (1.49× now, high 1.97×) and SUZY is at 1.08×. The other 5 are at 0.32–0.89×.
+- No orders. Result −0.699 SOL / 110 trades; wallet 0.336 SOL. Checks drop to hourly.
