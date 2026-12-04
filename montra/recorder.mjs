@@ -8,6 +8,7 @@
 // that do not overlap, thin coins (<$1K volume at $20K) left out, failed wallet lookups = unknown. See reports/books/ELYSIUM.md.
 // Layout proven by jobs elt1534 / mts1545 / mts1550 (reports/books/ELYSIUM.md).
 import http from "node:http";
+import { randomUUID } from "node:crypto";
 import { readFileSync, writeFileSync, renameSync, mkdirSync, existsSync, appendFileSync } from "node:fs";
 const ENV = {}; try { for (const l of readFileSync("/root/older/.env", "utf8").split("\n")) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/); if (m) ENV[m[1]] = m[2].replace(/^["']|["']$/g, ""); } } catch {}
 const KEY = process.env.MONTRA_KEY || ENV.WEB_KEY || "", PORT = Number(process.env.MONTRA_PORT || 8794), DIR = process.env.MONTRA_DIR || "/root/montra-data";
@@ -221,7 +222,7 @@ async function poll() { const head = await anchor();
     if ((c.peak && usd(c.peak) >= 20000) || r0) { const r = record(c); if (c.filled && c.ev && (!r.looks || !r.looksOk) && age > LOOKS.at(-1) * 60 + 30) { r.looks = LOOKS.map((m) => { const s = replay(c, c.block + Math.round((m * 60) / bps())); return { m, ...strip(s) }; }); r.looksOk = true; } }
     if (c.ev && age > EV_KEEP_S && SNAPS.every((th) => !c[`snapWant${th / 1000}`] || c.snap[th])) c.ev = null;
     if (!c.hot && age > COLD_KEEP_S) pools.delete(c.id); else if (c.hot && age > (rec.coins[c.token] ? REC_KEEP_S : HOT_KEEP_S)) { if (rec.coins[c.token]) rec.coins[c.token].trackEnd = T; for (const p of rec.pos) if (p.pool === c.id && p.state !== "closed") { if (p.state === "open") { p.outH = (p.gotH || 0) + sellHype(p.tokens, c.mc, c.liq, p.fee); p.mcOutH = c.mc; } else p.outH = p.hypeIn; p.tOut = T; p.reason = "tracking ended"; p.state = "closed"; delete p.order; } pools.delete(c.id); } } }
-async function loop() { await hype(); setInterval(hype, 60000); let resumed = restore(); log(resumed ? `resumed at block ${stats.lastBlock} with ${pools.size} coins` : "no saved coin list");
+async function loop() { await hype(); setInterval(hype, 60000); topCoins(); setInterval(topCoins, TOP_S * 1000); let resumed = restore(); log(resumed ? `resumed at block ${stats.lastBlock} with ${pools.size} coins` : "no saved coin list");
   work().catch((e) => log("work loop stopped:", e.message)); setInterval(save, 30000);
   for (;;) { try { await poll(); if (resumed) { resumed = false; requeue(); } } catch (e) { log("poll error", e.message); await nap(3000); }
     while (fills.length) { const c = fills.shift(); try { await fill(c); log(`hot ${c.sym} ${c.token} ${Math.round(usd(c.mc))}$`); } catch (e) { log("fill failed", c.token, e.message); c.hot = false; c.filled = false; delete c.cross[HOT]; } }
@@ -251,8 +252,22 @@ function after(p) { if (p.state !== "closed" || !p.mcOutH) return ""; const hi =
 const CAND_KEEP_S = 3600;
 // Top 5 Montra coins by market cap right now, top right of the page (owner 4 Dec 08:36 UK). Only coins the recorder follows can be ranked:
 // launched since it started (2 Dec), still inside their tracking time, and with real trading (≥ $1K volume, so a one-buy "thin" price cannot top the list).
-function top5Html() { const t = [...pools.values()].filter((c) => c.mc > 0 && usd(c.vol) >= THIN$ && usd(c.mc) >= RUG$).sort((a, b) => b.mc - a.mc).slice(0, 5), px = (c) => { const v = usd(c.mc) / 1e9; return "$" + (v >= 0.01 ? v.toFixed(4) : v.toPrecision(3)); };
-  return `<div class=top5><div class=t5h>Top 5 on Montra now <small>by market cap</small></div>${t.map((c, i) => `<div class=t5r><span class=t5n>${i + 1}</span><a class=ca href="#" data-ca="${c.token}" onclick="return cp(this)"><b>${esc(c.sym || "?")}</b></a>${ax(c.id, c.token)}<span class=t5m>${k$(usd(c.mc))}</span><span class=t5p>${px(c)}</span></div>`).join("") || "<div class=mut>none yet</div>"}</div>`; }
+// Top coins on the whole chain (owner 4 Dec 16:55 UK, Axiom screenshot: "Top coins should be this"): GMGN's ranking for chain "elysium" by market
+// cap — one call every 5 min (shared free key: sparing; the key is only ever sent to GMGN, never logged or shown). Coins the recorder follows use its own live price.
+// If GMGN has not answered for 30 min the box falls back to the recorder's own coins and says so.
+const TOP_URL = process.env.MONTRA_TOP_URL || "https://openapi.gmgn.ai/v1/market/rank", TOP_S = Number(process.env.MONTRA_TOP_S || 300), TOP_N = 8, top = { t: 0, list: [], err: "" };
+async function topCoins() { const key = process.env.GMGN_API_KEY || ENV.GMGN_API_KEY; if (!key) { top.err = "no GMGN key"; return; }
+  try { const q = new URLSearchParams({ chain: "elysium", interval: "24h", order_by: "marketcap", direction: "desc", limit: "20", timestamp: String(Math.floor(Date.now() / 1000)), client_id: randomUUID() });
+    const r = await fetch(`${TOP_URL}?${q}`, { headers: { "X-APIKEY": key, "Content-Type": "application/json" }, signal: AbortSignal.timeout(15000) }); const j = await r.json(); if (j.code !== 0) throw new Error(String(j.error || j.message || j.code).slice(0, 80));
+    const d = j.data?.data && !Array.isArray(j.data.data) ? j.data.data : j.data, raw = Array.isArray(d?.rank) ? d.rank : Array.isArray(d?.list) ? d.list : Array.isArray(d) ? d : [];
+    const list = raw.map((x) => ({ sym: String(x.symbol || "?").slice(0, 16), token: low(x.address), mc: Number(x.market_cap), px: Number(x.price) })).filter((x) => x.mc > 0 && /^0x[0-9a-f]{40}$/.test(x.token)).sort((a, b) => b.mc - a.mc);
+    if (!list.length) throw new Error("empty list"); top.list = list; top.t = now(); top.err = ""; } catch (e) { top.err = String(e.message).slice(0, 80); stats.topErr = (stats.topErr || 0) + 1; } }
+function top5Html() { const px = (v) => "$" + (v >= 1 ? v.toFixed(2) : v >= 0.01 ? v.toFixed(4) : v.toPrecision(3)), fresh = top.list.length && now() - top.t < 1800, mine = new Map();
+  let rows; if (fresh) { const want = new Set(top.list.map((x) => x.token)); for (const c of pools.values()) if (want.has(c.token)) mine.set(c.token, c);
+    rows = top.list.map((x) => { const c = mine.get(x.token); return c && c.mc > 0 && stats.hype ? { sym: x.sym, token: x.token, id: c.id, mc: usd(c.mc), px: usd(c.mc) / 1e9 } : x; }).sort((a, b) => b.mc - a.mc).slice(0, TOP_N); }
+  else rows = [...pools.values()].filter((c) => c.mc > 0 && usd(c.vol) >= THIN$ && usd(c.mc) >= RUG$).sort((a, b) => b.mc - a.mc).slice(0, TOP_N).map((c) => ({ sym: c.sym || "?", token: c.token, id: c.id, mc: usd(c.mc), px: usd(c.mc) / 1e9 }));
+  const m$ = (v) => (v >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : k$(v));
+  return `<div class=top5><div class=t5h>Top coins on Elysium <small>${fresh ? "by market cap · GMGN " + uk(top.t).slice(-5) : "recorder's coins only — chain list not answering"}</small></div>${rows.map((c, i) => `<div class=t5r><span class=t5n>${i + 1}</span><a class=ca href="#" data-ca="${c.token}" onclick="return cp(this)"><b>${esc(c.sym)}</b></a>${ax(c.id, c.token)}<span class=t5m>${m$(c.mc)}</span><span class=t5p>${px(c.px)}</span></div>`).join("") || "<div class=mut>none yet</div>"}</div>`; }
 function candHtml() { const T = ts(stats.lastBlock), wait = [], pass = []; let fresh = 0;
   for (const c of pools.values()) { const t20 = c.cross?.[20000]; if (t20 == null || !c.pt || T - t20 > 600 + CAND_KEEP_S) continue; const d = c.pt.done?.["HOLD20-10"];
     if (!d) { if (T - t20 <= 660 && usd(c.pt.lo?.[20000] ?? c.mc) >= 16000 && usd(c.mc) >= 16000) wait.push(c); } else if (d === "buy" && usd(c.mc) >= RUG$) pass.push(c); }
