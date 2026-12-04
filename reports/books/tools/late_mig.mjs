@@ -25,12 +25,13 @@ for (const r of db.prepare("SELECT mint, create_ts, first_seen, info FROM coins 
   let pk = 0, pkm = m0; for (const b of B) if (b.h * sup > pk) { pk = b.h * sup; pkm = b.m; }
   // OWNER 08:59 UK: "10-20k is the price we need to come in at": first time the coin trades at $10K–$20K after migration, and its best
   // market cap AFTER that moment (within the 6 h) — the most a $10–20K entry could have reached.
-  let dipm = null, dipmc = null, after = 0; for (const b of B) { if (dipm == null && b.l * sup <= 20_000 && b.l * sup >= 10_000) { dipm = b.m; dipmc = Math.max(b.l * sup, 10_000); } else if (dipm != null && b.h * sup > after) after = b.h * sup; }
+  let dipm = null, dipmc = null, after = 0; for (const b of B) { if (dipm == null && b.l * sup <= 20_000 && b.h * sup >= 10_000) { dipm = b.m; dipmc = Math.min(20_000, Math.max(b.l * sup, 10_000)); } else if (dipm != null && b.h * sup > after) after = b.h * sup; }
   rows.push({ mint: r.mint, sym: info.symbol, age_h: (fs - ct) / 3600, fs, dip: dipm != null ? { mc: dipmc, min: (dipm - B[0].m) / (B[0].m > 1e8 ? 60 : 1), best: after, x: after / dipmc } : null, mc0: B[0].c * sup, mc2: at(2), mc5: at(5), mc10: at(10), peak: pk, peak_min: (pkm - m0) / step });
 }
 const late = rows.filter((x) => x.age_h > 1), early = rows.filter((x) => x.age_h <= 1);
 const band = (S, lab) => { const W = S.filter((x) => !x.nobars), c = (v) => W.filter((x) => x.peak >= v).length;
   console.log(`${lab}: ${S.length} migrations (${(S.length / D).toFixed(0)} a day), with price bars ${W.length} · peak within 6 h ≥$50K ${c(5e4)} · ≥$100K ${c(1e5)} · ≥$250K ${c(2.5e5)} · ≥$1M ${c(1e6)} · rate ≥$100K ${(100 * c(1e5) / Math.max(1, W.length)).toFixed(1)}%`); };
+{ let n = 0, lo = 1e12; for (const x of rows) if (!x.nobars && x.mc0) { n++; } const all = db.prepare("SELECT MIN(l) l FROM bars WHERE mint = ?"); const mins = rows.filter((x) => !x.nobars).slice(0, 400).map((x) => (all.get(x.mint).l || 0) * 1e9).sort((p, q) => p - q); console.log("lowest bar MC of tracked migrations, median", mins.length ? Math.round(mins[mins.length >> 1]) : "-", "· 10th pct", mins.length ? Math.round(mins[Math.floor(mins.length / 10)]) : "-"); }
 console.log(`== MIGRATIONS, last ${D} days (${uk(since)} → ${uk(now)} UK) ==`);
 band(late, "LATE (curve > 1 h)"); band(late.filter((x) => x.age_h > 24), "  of which curve > 24 h"); band(early, "ORDINARY (curve ≤ 1 h)");
 console.log("\n== LATE MIGRATIONS that peaked ≥ $50K (highest first) ==\ncoin | mint | migrated UK | curve age | MC at migration | +2m | +5m | +10m | 6-h peak | peak after");
