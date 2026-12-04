@@ -5827,3 +5827,7 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 ### 09:15 UK 4 Dec — DOUBLE-30K-1H (owner 09:10–09:11 "doubles under 30k… first 8 hours… post 1 hour… same parameters")
 - $10–20K entry check (job latemig0906, 3 days): LATE migrations 164/268 traded at $10–20K after migration; from there 2x 36, 5x 8, 10x 4, $100K+ 4 (McRekt 14x, Ibex 10x, 5Bca3o 12x). ORDINARY 849/1986: 2x 185, 5x 58, 10x 18, $100K+ 36.
 - Book (pushed): coins 1–8 h old, pool price 2x its 5-min low, MC $5K–$30K at the crossing; GMGN at buy: top 10 16–30%, fees >=1.5 SOL, bundlers 10–<30%. Card (confirm). Replaces FAST-5M-1H (09:00–09:15).
+
+### 10:53 UK 4 Dec — stuck PASTE-BUY (MUSK HUNVfz)
+- Order 681 PASTE-BUY 10:44:39 stuck "planned" (prepare = Jupiter quote never returned), blocked further buys: "an order for this coin is still open". Nothing sent.
+- Fix 6320a86: prepare timeout 25 s; planned orders with nothing signed failed after 2 min. Card MUSK 10:41 (id 249, bought, order 680) is a different mint (4DMzsz).
