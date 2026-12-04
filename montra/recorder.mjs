@@ -253,16 +253,16 @@ const CAND_KEEP_S = 3600;
 // Top 5 Montra coins by market cap right now, top right of the page (owner 4 Dec 08:36 UK). Only coins the recorder follows can be ranked:
 // launched since it started (2 Dec), still inside their tracking time, and with real trading (≥ $1K volume, so a one-buy "thin" price cannot top the list).
 // Top coins on the whole chain (owner 4 Dec 16:55 UK, Axiom screenshot: "Top coins should be this"): GMGN's ranking for chain "elysium" by market
-// cap — one call every 5 min (shared free key: sparing; the key is only ever sent to GMGN, never logged or shown). Coins the recorder follows use its own live price.
-// If GMGN has not answered for 30 min the box falls back to the recorder's own coins and says so.
-const TOP_URL = process.env.MONTRA_TOP_URL || "https://openapi.gmgn.ai/v1/market/rank", TOP_S = Number(process.env.MONTRA_TOP_S || 300), TOP_N = 8, top = { t: 0, list: [], err: "" };
+// cap — one call an hour (owner 4 Dec 17:52 UK: "make it every hour"; a failed call is tried again after 5 min) (shared free key: sparing; the key is only ever sent to GMGN, never logged or shown). Coins the recorder follows use its own live price.
+// If GMGN has not answered for two refresh periods plus 10 min the box falls back to the recorder's own coins and says so.
+const TOP_URL = process.env.MONTRA_TOP_URL || "https://openapi.gmgn.ai/v1/market/rank", TOP_S = Number(process.env.MONTRA_TOP_S || 3600), TOP_N = 8, top = { t: 0, list: [], err: "" };
 async function topCoins() { const key = process.env.GMGN_API_KEY || ENV.GMGN_API_KEY; if (!key) { top.err = "no GMGN key"; return; }
   try { const q = new URLSearchParams({ chain: "elysium", interval: "24h", order_by: "marketcap", direction: "desc", limit: "20", timestamp: String(Math.floor(Date.now() / 1000)), client_id: randomUUID() });
     const r = await fetch(`${TOP_URL}?${q}`, { headers: { "X-APIKEY": key, "Content-Type": "application/json" }, signal: AbortSignal.timeout(15000) }); const j = await r.json(); if (j.code !== 0) throw new Error(String(j.error || j.message || j.code).slice(0, 80));
     const d = j.data?.data && !Array.isArray(j.data.data) ? j.data.data : j.data, raw = Array.isArray(d?.rank) ? d.rank : Array.isArray(d?.list) ? d.list : Array.isArray(d) ? d : [];
     const list = raw.map((x) => ({ sym: String(x.symbol || "?").slice(0, 16), token: low(x.address), mc: Number(x.market_cap), px: Number(x.price) })).filter((x) => x.mc > 0 && /^0x[0-9a-f]{40}$/.test(x.token)).sort((a, b) => b.mc - a.mc);
-    if (!list.length) throw new Error("empty list"); top.list = list; top.t = now(); top.err = ""; } catch (e) { top.err = String(e.message).slice(0, 80); stats.topErr = (stats.topErr || 0) + 1; } }
-function top5Html() { const px = (v) => "$" + (v >= 1 ? v.toFixed(2) : v >= 0.01 ? v.toFixed(4) : v.toPrecision(3)), fresh = top.list.length && now() - top.t < 1800, mine = new Map();
+    if (!list.length) throw new Error("empty list"); top.list = list; top.t = now(); top.err = ""; } catch (e) { top.err = String(e.message).slice(0, 80); stats.topErr = (stats.topErr || 0) + 1; setTimeout(topCoins, Math.min(300, TOP_S) * 1000).unref?.(); } }
+function top5Html() { const px = (v) => "$" + (v >= 1 ? v.toFixed(2) : v >= 0.01 ? v.toFixed(4) : v.toPrecision(3)), fresh = top.list.length && now() - top.t < TOP_S * 2 + 600, mine = new Map();
   let rows; if (fresh) { const want = new Set(top.list.map((x) => x.token)); for (const c of pools.values()) if (want.has(c.token)) mine.set(c.token, c);
     rows = top.list.map((x) => { const c = mine.get(x.token); return c && c.mc > 0 && stats.hype ? { sym: x.sym, token: x.token, id: c.id, mc: usd(c.mc), px: usd(c.mc) / 1e9 } : x; }).sort((a, b) => b.mc - a.mc).slice(0, TOP_N); }
   else rows = [...pools.values()].filter((c) => c.mc > 0 && usd(c.vol) >= THIN$ && usd(c.mc) >= RUG$).sort((a, b) => b.mc - a.mc).slice(0, TOP_N).map((c) => ({ sym: c.sym || "?", token: c.token, id: c.id, mc: usd(c.mc), px: usd(c.mc) / 1e9 }));
