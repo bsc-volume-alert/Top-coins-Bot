@@ -5839,3 +5839,7 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 ### 11:15 UK 4 Dec — LUCY: no BACK50/HIT50 card; owner's +30% rule test
 - LUCY: NEW-5M-EASY card 3 Dec 20:40 ($12.1K, max 1.98x, sold). Migrated 10:59:09 after 14 h on the curve; bot followed it from 10:59:11. Bot restarted 11:03:17 for the 6e7bbe8 update; HIT clocks were memory-only → LUCY (crossed $50K ~11:03, ATH ~$66K) was never looked at by HIT50/BACK50. Fix pushed: migration clocks kept in meta and restored for 9 h.
 - +30% over 5-min low, MC $10–40K, late migrations, 3 days: 87 triggers (29/day); after entry 2x 25, 3x 7, 5x 2; never above 1.3x 37; at <=25% of entry by 6 h 44.
+
+### 12:45 UK 4 Dec — two alert books pushed (owner 12:28 "give me an alert… a special word… we choose")
+- PUMP30-OLD: any coin over 1 h old, pool price 1.3x its 5-min low, MC $10K–$40K at the crossing; card, no GMGN rule.
+- MID15-30: new coins looked at 15/20/25/30 min; first look with MC $15K–$30K is a card (needs a GMGN reading; no holder/volume/fee/top-10 rule). One card per coin.
