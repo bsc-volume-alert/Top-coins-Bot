@@ -5749,3 +5749,8 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - OMEGALUL 3EgUTX: hand-sold 00:53:47 for 0.0282 (−44%).
 - Cards: 185 OPCAT BfLrso skipped at 37 s (good skip: 0.17× at 5 min). 187 PQD expired (0.20×). 188 Jordglob HIT100-NOW ($100K) was pending.
 - Result −0.640 SOL / 97 trades; wallet 0.309 SOL (01:09) plus KROG ≈0.086.
+
+### 01:29 UK 4 Dec check (1ede5b2, CONFIRM, data 01:20:07, prices fresh 01:19:30)
+- KROG 7rTsET: value 0.0470 (−6%), down from 0.0864 (+73%) at 01:09. Still held; the 70% trail has not fired.
+- Jordglob AwkjRL: card 188 (HIT100-NOW, $100K) expired and was a miss: 2.10× at 5 min, high 2.32×, now 1.62×.
+- No new orders or cards. Result −0.679 SOL / 97 trades (it moves with KROG's value); wallet 0.309 SOL.
