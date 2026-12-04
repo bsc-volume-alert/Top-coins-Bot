@@ -88,8 +88,13 @@ export function startLive({ engine, log = () => {}, dir, makeExecutor, limits = 
     log(`[live] CONFIRM card ${id}: ${sym || e.mint.slice(0, 6)} ${book} (paper ${e.id}) — waiting for BUY / SKIP`); pollPrices().catch(() => {});
     // TWITTER ON EVERY CARD (owner 4 Dec 20:21 UK, P=BQP: a NEW-5M-EASY card whose coin linked a 639K-follower tweet showed no Twitter line):
     // the coin's own link (kept on the coin by the new-coin looks) and a search of its contract address, read in parallel with the snipers (≤ 6 s).
-    const twLink = engine.coins?.get?.(e.mint)?.info?.twitter ?? null; if (twLink && /^https?:\/\/(www\.)?(x|twitter)\.com\//i.test(twLink)) info.tw_link = twLink; // the coin's own Twitter link, clickable on the card (owner 4 Dec 21:48 UK)
-    const twP = info.tweet ? Promise.resolve() : import("../tweet.mjs").then(({ tweetCheck }) => tweetCheck(e.mint, twLink)).then((v) => { if (v?.ok && v.best) info.tweet = { user: v.best.user, followers: v.best.followers, how: v.best.how }; }).catch(() => {});
+    const okLink = (l) => !!l && /^https?:\/\/(www\.)?(x|twitter)\.com\//i.test(l);
+    let twLink = engine.coins?.get?.(e.mint)?.info?.twitter ?? null; if (okLink(twLink)) info.tw_link = twLink; // the coin's own Twitter link, clickable on the card (owner 4 Dec 21:48 UK)
+    // NAME AND LINK ALWAYS (owner 4 Dec 21:53 UK: "GQZcjf… I need the coin name as well. Try to find a name always"): a coin the bot knows only by its
+    // address gets its ticker and Twitter link from Jupiter's token data before the card goes to Telegram.
+    const metaP = sym && twLink ? Promise.resolve() : import("../jupiter.mjs").then((J) => J.tokens([e.mint])).then((a) => { const t = Array.isArray(a) ? a[0] : null; if (!t) return;
+      if (!sym && t.symbol) lc.db.prepare("UPDATE cards SET sym=? WHERE id=? AND sym IS NULL").run(String(t.symbol).slice(0, 24), id); if (!twLink && t.twitter) { twLink = t.twitter; if (okLink(twLink)) info.tw_link = twLink; } }).catch(() => {});
+    const twP = info.tweet ? Promise.resolve() : metaP.then(() => import("../tweet.mjs")).then(({ tweetCheck }) => tweetCheck(e.mint, twLink)).then((v) => { if (v?.ok && v.best) info.tweet = { user: v.best.user, followers: v.best.followers, how: v.best.how }; }).catch(() => {});
     Promise.all([twP, liveSnipers(e.mint)]).then(([, v]) => { info.snipers = v; info.snipers_src = "holders"; info.snipers_t = nowS(); }, (x) => { info.snipers_src = "failed"; stats.snipers_errors = (stats.snipers_errors || 0) + 1; log(`[live] CONFIRM snipers ${e.mint.slice(0, 6)}: ${String(x.message || x).slice(0, 100)}`); })
       .finally(() => { lc.db.prepare("UPDATE cards SET info=? WHERE id=?").run(JSON.stringify(info), id);
         tgCard(id).catch((x) => { stats.tg_errors = (stats.tg_errors || 0) + 1; log(`[live] CONFIRM telegram: ${String(x.message || x).slice(0, 100)}`); }); }); }
