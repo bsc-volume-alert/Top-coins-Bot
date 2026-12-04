@@ -5831,3 +5831,7 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 ### 10:53 UK 4 Dec — stuck PASTE-BUY (MUSK HUNVfz)
 - Order 681 PASTE-BUY 10:44:39 stuck "planned" (prepare = Jupiter quote never returned), blocked further buys: "an order for this coin is still open". Nothing sent.
 - Fix 6320a86: prepare timeout 25 s; planned orders with nothing signed failed after 2 min. Card MUSK 10:41 (id 249, bought, order 680) is a different mint (4DMzsz).
+
+### 11:03 UK 4 Dec — MUSK (HUNVfz) why no card
+- 5-min look 10:40:41: MC $4.7K, 16 holders, vol $13.9K → refused (all three). 10-min look 10:45:48: MC $47.4K, 382 holders, vol $87.3K, gate pass → NEW-10M paper buy (entry 5121, wallet row). Card suppressed: owner PASTE-BUY order 681 (10:44:39, stuck planned) counted as the coin's earlier real buy. NEW-15M 10:50:39 ($76K) and NEW-20M 10:55:42 ($59K) paper buys — not first buys, no cards. PASTE-BUY went through 10:54:37 after 6320a86.
+- Fix: failed (never sent) buys no longer block a card.
