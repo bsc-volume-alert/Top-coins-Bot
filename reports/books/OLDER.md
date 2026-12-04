@@ -5736,3 +5736,10 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - KROG 7rTsET: card 180 ($8.3K) expired. PASTE-BUY at 00:23:08 (0.0515); value 0.0596 (+16%). The coin is at 2.43× of card (high 3.38×).
 - Expired: 176 CVWys3 (0.32×), 179 IBEX (0.26×), 182 Ibex HIT100-NOW ($105K, 1.15×).
 - Result −0.619 SOL / 93 trades (was −0.515 / 82); wallet 0.251 SOL (00:33) plus three coins ≈0.165.
+
+### 00:57 UK 4 Dec check (1ede5b2 since 00:09:12, CONFIRM, data 00:49:41, prices fresh 00:49:30)
+- WOLF 4V8HWs: trail-sold 00:39:17 for 0.0288, from 0.0515 cost (−44%). This fits the 70% trail: the card high was 3.77× and the coin is now 1.10×, but the entry at ~1.7× of card meant the trail exit came below cost. A 2X-BUYBACK watch started.
+- KROG 7rTsET (PASTE-BUY): hand-sold 00:40:41 for 0.0506 (−2%). After the sale the coin went to 4.04× of card (6-h high 4.14×) against ~2.4× at 00:34, so holding would have been worth roughly +65–90%.
+- OMEGALUL 3EgUTX: still held, value 0.0411 (−18%).
+- Cards 183 Jesus (0.78×) and 184 PQS (0.26×) expired.
+- Result −0.664 SOL / 95 trades; wallet 0.330 SOL (00:49) plus OMEGALUL ≈0.041.
