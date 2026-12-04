@@ -5708,3 +5708,9 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 ### 23:55 UK 3 Dec — CORRECTION: server was never down
 - My "no publish since 20:59" was my own error: git fetch without "+" silently refused older-data (force-pushed every time). Server publishing all along; 55d4941 (code 5f3ce4a) running.
 - WORSE at 5 min (22:40:33): MC $53.0K, 816 holders, vol $141K, Jupiter top holders 2.4% → refused by the Jupiter top-holders pre-check (15–35%), GMGN not asked; 10 min same (2.7%). HIT50-ALL paper buy $50.2K 22:39:32 (95 s after migration): max 3.0×, h40 +92.5%, wallet row −18.5%; HIT50-NOW not bought: no GMGN sells/top-10 reading in time.
+
+### 00:05 UK 4 Dec — Jupiter vs GMGN top 10 (owner: "check 5 coins on GMGN")
+- newcoins.json (19:03–23:52 UK) coins with both figures: Jupiter <15%: 284 coins, GMGN within 3 pts on 265, GMGN in 16–30% on 0. Jupiter 15–35%: 96, within 3 pts 93. Jupiter >35%: 106, within 3 pts 25 (46 GMGN=0).
+- WORSE now (job worse0003): GMGN top 10 1.45%, Jupiter 1.05%; MC $1.5K (ATH $95.9K), fees 29.6 SOL, 375 bundler wallets.
+- Conclusion: below 15% Jupiter and GMGN agree; the pre-filter is not refusing coins GMGN would pass. No change.
+- Pushed 00:03: a113adb PASTE-BUY; 72becff lookup visible on LIVE page + CONFIRM cards / "No card picked this coin up. Buy it anyway?".
