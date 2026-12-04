@@ -5784,3 +5784,8 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Owner not answering since 02:27; cards 197–203 all expired, nothing held.
 - Of those 7 expired cards, only BOB 3zudEW ($14.5K) is above card (1.49× now, high 1.97×) and SUZY is at 1.08×. The other 5 are at 0.32–0.89×.
 - No orders. Result −0.699 SOL / 110 trades; wallet 0.336 SOL. Checks drop to hourly.
+
+### 04:06 UK 4 Dec check (1ede5b2, CONFIRM, data 04:02:34, prices fresh 03:59:30)
+- Owner still not answering. Cards 204–209 expired; 210 PYGMY was pending. Nothing held and no orders.
+- All 6 expired cards are below card now (0.18–0.90×). panthrum (FAST-3M, $47K) reached 2.06× and SATOSHI pF9jhL ($8.4K) 2.28× before dumping to ~0.25×.
+- Result unchanged: −0.699 SOL / 110 trades; wallet 0.336 SOL.
