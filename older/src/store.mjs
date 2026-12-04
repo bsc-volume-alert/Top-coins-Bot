@@ -65,6 +65,10 @@ export class Store {
     // 1) coins with their identity and OBSERVATION MODE first — a sampled coin must come back as sampled, or its positions
     //    would be stranded without quotes (and the live adapter would wrongly claim it)
     for (const r of this.db.prepare("SELECT mint, pool, create_ts, info FROM coins").iterate()) { const info = r.info ? JSON.parse(r.info) : null; engine.coin(r.mint, { pool: r.pool, createTs: r.create_ts, info, mode: info?.monitoring_mode === "polled" ? "polled" : null }); }
+    // 1b) MIGRATION CLOCKS kept across a restart (4 Dec 2026, LUCY): every migration of the last 9 hours gets its clock back, marked restored —
+    //     the HIT / BACK books follow it again; a line still needs to be SEEN UNDER after the restart before a crossing counts (hitTrack).
+    try { const now = Date.now() / 1000; this.db.prepare("DELETE FROM meta WHERE k LIKE 'mig:%' AND CAST(v AS REAL) < ?").run(now - 86400);
+      for (const r of this.db.prepare("SELECT k, v FROM meta WHERE k LIKE 'mig:%' AND CAST(v AS REAL) >= ?").all(now - 9 * 3600)) { const c = engine.coin(r.k.slice(4)); if (c && c.migT == null) { c.migT = Number(r.v); c.hitRestart = true; } } } catch {}
     // 2) one-entry flags. First RECONCILE: every stored entry must have its flags (an entry written by a version that did not
     //    commit the two together, or carried in by a migration, may lack them) — otherwise the same book could buy the coin again.
     this.tx(() => { for (const r of this.db.prepare("SELECT id, json FROM entries").all()) { const e = JSON.parse(r.json); if (e.attempt_returned) continue; /* its marks were taken back on purpose (no provider reading) */ for (const f of e.families || []) this.q.dec.run(e.mint, e.ag, f, e.decisionT, e.id, JSON.stringify((e.cands || []).find((c) => c.family === f)?.detail ?? null)); } });

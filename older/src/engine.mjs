@@ -413,7 +413,7 @@ export class Engine {
    *  Only pools created while this process runs are followed (nothing is restored after a restart). With a HIT book active the
    *  coin's transfer-fee reading is asked for now instead of at its first decision: the same one reading, a few seconds earlier,
    *  so that a hit in the pool's first minute is not lost to "fee not read yet". */
-  migrated(mint, t) { const c = this.coin(mint); if (c.migT != null) return; c.migT = t; /* a coin still observed by sampling is followed from the moment it moves to live observation (onEvent) */ this.stats.migrations = (this.stats.migrations || 0) + 1;
+  migrated(mint, t) { const c = this.coin(mint); if (c.migT != null) return; c.migT = t; try { this.store?.db?.prepare("INSERT OR REPLACE INTO meta VALUES (?, ?)").run("mig:" + mint, String(t)); } catch {} /* KEPT ACROSS A RESTART (4 Dec 11:10 UK: LUCY migrated 10:59, the bot restarted 11:03 for an update, LUCY crossed $50K after it — the migration clock was lost, so HIT50 / BACK50 never looked) */ /* a coin still observed by sampling is followed from the moment it moves to live observation (onEvent) */ this.stats.migrations = (this.stats.migrations || 0) + 1;
     if (this.hitOn && !feeKnown(c.info)) { c.feeWanted = t; c.feeWantedFirst ??= t; } }
   /** shared: evaluate the families on one observation and open the (shared) entry */
   _decide(c, mint, o, opts, evidenceExtra, tags) {

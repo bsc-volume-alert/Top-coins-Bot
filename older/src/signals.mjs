@@ -45,7 +45,7 @@ export function features(coin, o, low, hi1h, p15) {
  *  seen then is never mistaken later for "first observed over the line"). Pure. `migT` = the pool-creation second.
  *  coin.hit = { firstT, late, lines: { [line]: { under, over, overMc, lost, t, mc, prevMc, since, unbroken } } } */
 export function hitTrack(coin, o, migT) {
-  const t = o.t, since = t - migT, sr = coin.series, H = (coin.hit ||= { firstT: t, late: since > S.HIT_START_S, lines: {} });
+  const t = o.t, since = t - migT, sr = coin.series, H = (coin.hit ||= { firstT: t, late: since > S.HIT_START_S && !coin.hitRestart, lines: {} }); // a clock restored after a restart (store.restore) is followed again: its lines must be seen under first
   for (const line of S.HIT_LINES) { const h = (H.lines[line] ||= { under: false, over: false, lost: H.late ? "not watched from its migration" : null, t: null });
     if (h.t !== null || h.over || h.lost) continue;
     if (since > S.HIT_WINDOW_S) { h.lost = "window over"; continue; }
