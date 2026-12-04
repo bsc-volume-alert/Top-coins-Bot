@@ -5823,3 +5823,7 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 ### 08:50 UK 4 Dec — Pois + late-migration study (job latemig0849, review/late_migrations_2026-12-04.txt)
 - Pois: card FAST-5M (2x within 5 min of pool price), owner bought 08:43:14 at $53.8K; my 08:38 "not in bot data" read data from 08:35, before the card.
 - Last 3 days, pump.fun migrations the bot tracked: LATE (curve >1 h) 268 (89/day): peak in 6 h >=$50K 97, >=$100K 30 (11.2%), >=$250K 9, >=$1M 0. Curve >24 h: 82, >=$100K 6. ORDINARY (<=1 h) 1,990: >=$100K 367 (21.6%), >=$1M 130. Late runners peak 8–320 min after migration, MC at +10 min mostly $40–70K. Pois and SHRINCS are not in the coins table → counts undercount.
+
+### 09:15 UK 4 Dec — DOUBLE-30K-1H (owner 09:10–09:11 "doubles under 30k… first 8 hours… post 1 hour… same parameters")
+- $10–20K entry check (job latemig0906, 3 days): LATE migrations 164/268 traded at $10–20K after migration; from there 2x 36, 5x 8, 10x 4, $100K+ 4 (McRekt 14x, Ibex 10x, 5Bca3o 12x). ORDINARY 849/1986: 2x 185, 5x 58, 10x 18, $100K+ 36.
+- Book (pushed): coins 1–8 h old, pool price 2x its 5-min low, MC $5K–$30K at the crossing; GMGN at buy: top 10 16–30%, fees >=1.5 SOL, bundlers 10–<30%. Card (confirm). Replaces FAST-5M-1H (09:00–09:15).
