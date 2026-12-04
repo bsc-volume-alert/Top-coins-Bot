@@ -155,7 +155,12 @@ export function evaluate(coin, o, opts = {}) {
   }
 
   let low = null, hi1h = null, p15 = null; // shared by the books below and by the measurements at the end
-  older: { if (young && !opts.youngAll) break older; // every book below starts at 8 hours old — except for a transfer-fee coin (owner, 22 Nov 2026: fee coins are bought in their first 8 hours too; they are reported in FEE-COINS only)
+  older: { if (young && !opts.youngAll) { if (opts.youngFast) { // FAST-5M-1H (owner 4 Dec 2026 08:52 UK): FAST-5M's exact rule on coins 1 h to 6 h old; no other older book
+      const F = S.FAST_1H, f = F.family, W = F.window_s;
+      if (can(f) && !skip.has(f)) { if (!sr.covered(t - W, t, true)) note(f, "window not covered"); else { const lo = sr.lowIn(t - W, t, true);
+        if (lo && cross(F.x * lo.px)) { if (!(o.mc >= F.mc_lo && o.mc <= F.mc_hi)) note(f, "crossing outside $10K–$20K", { mc: Math.round(o.mc) }, false); else { const obs = sr.raw.filter((r) => r[0] >= t - W && r[0] < t);
+          cand(f, { window_s: W, x: F.x, low_px: lo.px, low_t: lo.t, threshold_px: F.x * lo.px, low_support: obs.filter((r) => r[1] <= lo.px * 1.02).length, window_obs: obs.length, low_carried_in: lo.t <= t - W, move_s: +(t - Math.max(lo.t, t - W)).toFixed(1), age_s: Math.round(t - coin.createTs) }); } } } } }
+    break older; } // every book below starts at 8 hours old — except for a transfer-fee coin (owner, 22 Nov 2026: fee coins are bought in their first 8 hours too; they are reported in FEE-COINS only)
   // 1. AGE-DOUBLE — first fresh crossing of 2 × the market cap at the age-group start
   if (!young && can("AGE-DOUBLE")) { // needs an age-group start: there is none under 8 hours
     if (!g.ref || g.ref.status !== "OK") { g.ref = ageRef(coin, ag); if (g.ref.status !== "OK") note("AGE-DOUBLE", "reference_status=MISSING", g.ref); } // re-tried while missing (a later back-fill may supply it); logged once

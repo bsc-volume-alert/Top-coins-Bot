@@ -245,6 +245,11 @@ export const FOUND = { family: "NEW-FOUND", since: "30 Nov, 17:30", recon_every_
 // Measured by the after-sale follow (once a minute, newcoin.runnerPass, the estimate of what the original buy would be worth).
 export const COMEBACK = { family: "COMEBACK", since: "3 Dec, 01:20", low_x: 0.6, back_x: 1.0, within_s: 6 * 3600 };
 export const FOUND_BOOKS = [FOUND.family], COMEBACK_BOOKS = [COMEBACK.family];
+// FAST-5M-1H (owner 4 Dec 2026 08:51–08:52 UK, after Pois / SHRINCS / RIP.BUFFETT: "after 1 hour, if any coin doubles in market cap, we could buy it…
+// we pick and choose our buys"): FAST-5M's rule — the pool price reaches 2× its lowest price of the last 5 minutes, inside the entry band — on coins
+// 1 hour to the run's older-book age (6 h) old, which no FAST book saw. A card like every wallet book; he confirms each buy.
+// ENTRY $10K–$20K at the crossing (owner 08:59 UK: "Pois dumped — 10-20k is the price we need to come in at for these coins").
+export const FAST_1H = { family: "FAST-5M-1H", since: "4 Dec, 09:00", min_age_s: 3600, window_s: 300, x: 2, mc_lo: 10_000, mc_hi: 20_000 }, FAST_1H_BOOKS = [FAST_1H.family];
 // HIT50-ALL, THE RESEARCH SHADOW (owner's go 30 Nov 2026 20:36 UK, after ChatGPT's build plan): every HIT50-NOW signal is bought on paper.
 // A coin the HIT screen passes is HIT50-NOW's ordinary wallet buy and carries HIT50-ALL beside it; a coin the screen refuses (or that had no
 // reading in time) is bought by HIT50-ALL ALONE as a RESEARCH buy (e.research): never the wallet's position, never in the wallet totals, never
@@ -358,7 +363,7 @@ export const FAMILIES = ["AGE-DOUBLE", "LOW4H", "CONT", "SLOW-BUILD", "HH-BREAK"
   "HIT50-NOW", "HIT50-5M", "HIT50-10M", "HIT100-NOW", "HIT100-5M", "HIT100-10M", // the six HIT books (27 Nov 2026) — see HIT below; A0 only
   ...BACK_BOOKS, // BACK50 / BACK100 (29 Nov 2026) — see BACK above; A0 only
   ...FOLLOW_BOOKS, // the four follow-up books (27 Nov 2026) — see FOLLOW_BOOKS above; A0 only
-  ...FARM_BOOKS, ...FOUND_BOOKS, ...RESEARCH_BOOKS, ...COMEBACK_BOOKS]; // COMEBACK (3 Dec 2026, paper only) // FARM-90K (27 Nov 2026) — see FARM above; A0 only
+  ...FARM_BOOKS, ...FOUND_BOOKS, ...RESEARCH_BOOKS, ...COMEBACK_BOOKS, ...FAST_1H_BOOKS]; // COMEBACK (3 Dec 2026, paper only) // FARM-90K (27 Nov 2026) — see FARM above; A0 only
 // ANY-AGE BOOKS (older-8, owner's decisions 21 Nov 2026 21:11 UK). Migrated coins only (this feed sees nothing else), any age after
 // migration: the first 8 hours (A0) and the four age groups. One entry per family per coin per age group, as everywhere.
 // VOL: USD volume over the last VOL_WIN_S seconds (exact observations, rolling) ≥ the threshold; the -UP version also needs the
@@ -403,7 +408,7 @@ export const HIT_BOOKS = HIT.map((x) => x[0]), HIT_LINES = [...new Set(HIT.map((
 // THE BOOKS ADDED ON THE DAY OF THAT CHANGE (owner, same message: "highlight the new projects in a different colour so we can
 // actually see them… then we can work on the older ones") — marked NEW on the page, with every view (all written that day).
 export const NEW_TODAY = { day: "27 Nov", books: [...HIT_BOOKS, ...FOLLOW_BOOKS, ...FARM_BOOKS] };
-export const agesOf = (family) => (NEW_BOOKS.includes(family) || HIT_BOOKS.includes(family) || BACK_BOOKS.includes(family) || FOLLOW_BOOKS.includes(family) || FARM_BOOKS.includes(family) || FOUND_BOOKS.includes(family) || RESEARCH_BOOKS.includes(family) || COMEBACK_BOOKS.includes(family) ? [AGE_YOUNG] : ANY_AGE.has(family) ? ALL_AGES : AGES);
+export const agesOf = (family) => (NEW_BOOKS.includes(family) || HIT_BOOKS.includes(family) || BACK_BOOKS.includes(family) || FOLLOW_BOOKS.includes(family) || FARM_BOOKS.includes(family) || FOUND_BOOKS.includes(family) || RESEARCH_BOOKS.includes(family) || COMEBACK_BOOKS.includes(family) || FAST_1H_BOOKS.includes(family) ? [AGE_YOUNG] : ANY_AGE.has(family) ? ALL_AGES : AGES);
 export const POLICIES = ["trail", "scale", "buy"];   // trail = the original pure trailing stop; scale = sell half at 2× cost, trail the rest; buy = the stop from the BUY PRICE (below)
 // THE STOP FROM THE BUY PRICE (owner 26 Nov 2026 11:45–11:55 UK: "stop from the buy price… just as a comparison tool… just keep
 // it open… it'll just sell if it reaches its own price. Simple as that"). A third exit beside the two trailing ones, on the
@@ -517,7 +522,7 @@ export const REBUY_MAX_PER_DAY = 50;
 // VOL100K: the VOL rule at $100,000 of volume in 5 minutes, any age after migration, $40K–$2M at the buy (owner, 24 Nov).
 export const NEW_IN_11 = ["VOL100K", "DIP15K"];
 export const BOOKS_11 = ["HH-BREAK", "HH-BREAK-4H", "VOL100K", "VOL300K", "VOL500K", "FAST-1M", "FAST-3M", "FAST-5M", "RUG450", "RUG950", "LOW4H", "SLOW-BUILD", "DIP15K"];
-export const BOOKS_LEGACY = FAMILIES.filter((f) => !NEW_IN_11.includes(f) && !NEW_BOOKS.includes(f) && !HIT_BOOKS.includes(f) && !BACK_BOOKS.includes(f) && !FOLLOW_BOOKS.includes(f) && !FARM_BOOKS.includes(f) && !FOUND_BOOKS.includes(f) && !RESEARCH_BOOKS.includes(f) && !COMEBACK_BOOKS.includes(f)); // the new-coin books are never part of "legacy": they buy only when a run switches them on
+export const BOOKS_LEGACY = FAMILIES.filter((f) => !NEW_IN_11.includes(f) && !NEW_BOOKS.includes(f) && !HIT_BOOKS.includes(f) && !BACK_BOOKS.includes(f) && !FOLLOW_BOOKS.includes(f) && !FARM_BOOKS.includes(f) && !FOUND_BOOKS.includes(f) && !RESEARCH_BOOKS.includes(f) && !COMEBACK_BOOKS.includes(f) && !FAST_1H_BOOKS.includes(f)); // the new-coin books are never part of "legacy": they buy only when a run switches them on
 /** the active books for a run name; throws on an unknown book or a clock book without the book whose buys it shares */
 // THE YOUNGEST AGE OF THE "OLDER" BOOKS IN A RUN (older-11; a run sets it with OLDER_MIN_AGE_H, main.mjs). MIN_AGE_S (8 hours)
 // stays the age-group boundary and the default. A run may evaluate the books that normally start at 8 hours from an earlier

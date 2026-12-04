@@ -353,7 +353,8 @@ export class Engine {
     const o = { t: ev.t, px, mc: px * c.supply, liqUsd: liquidityUsd(st, su), rtImpact: staticImpact(st) };
     // older-11: a run may evaluate the 8-hour books from an earlier age (this.minAgeS). Between that age and 8 hours the coin is in A0.
     const early = age < S.MIN_AGE_S && age >= this.minAgeS; if (early) this.stats.evalsEarly = (this.stats.evalsEarly || 0) + 1;
-    this._decide(c, ev.mint, o, early ? { youngAll: true } : {}, { trigger: { t: ev.t, block_ts: ev.blockTs ?? null, sig: ev.sig ?? null, slot: ev.slot ?? null, kind: ev.kind ?? null, px_usd: px, sol_usd: su, base: st.base, quote_eff: st.quote, fee_buy: st.feeBuy, fee_sell: st.feeSell, supply: c.supply, age_s: Math.round(age), coverage: "covered" } },
+    const fast1h = !early && age < S.MIN_AGE_S && age >= S.FAST_1H.min_age_s; // FAST-5M-1H (4 Dec 2026): coins 1 h to the older-book age see only that book
+    this._decide(c, ev.mint, o, early ? { youngAll: true } : fast1h ? { youngFast: true } : {}, { trigger: { t: ev.t, block_ts: ev.blockTs ?? null, sig: ev.sig ?? null, slot: ev.slot ?? null, kind: ev.kind ?? null, px_usd: px, sol_usd: su, base: st.base, quote_eff: st.quote, fee_buy: st.feeBuy, fee_sell: st.feeSell, supply: c.supply, age_s: Math.round(age), coverage: "covered" } },
       { pop: c.info.population || "pumpswap-canonical", mode: "live", exec: "reconstructed-pool-state", valuation: "pool price × on-chain base supply (from the swap event)", age_basis: c.info.create_src || "token creation (source not recorded)", state_approx: st.approx ?? null });
     const ms = performance.now() - t0; if (ms > this.stats.evalMsMax) this.stats.evalMsMax = +ms.toFixed(1);
   }
