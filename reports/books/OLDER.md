@@ -5725,3 +5725,14 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - HEDGE 5DBRRp: confirm-trail sold it at 23:50:56 for 0.0064, from 0.0515 (−88%), 5 min after the buy-back. The coin really dumped (0.10× of card by 23:58), so the trail is not at fault; the price fell faster than the trail could act.
 - MIC 2X-BUYBACK card 173 skipped; MIC is now at 0.33×.
 - Nothing held. Result −0.515 SOL / 82 trades; wallet 0.520 SOL (23:57).
+
+### 00:39 UK 4 Dec check (1ede5b2 running since 00:09:12, includes 72becff; CONFIRM; data 00:39:33; prices fresh 00:34:30)
+11 orders between 00:03 and 00:24:
+- D1DrWs: card 174 (NEW-FOUND, $37.6K), BUY at 89 s; trail-sold 00:20:01 for 0.0123 (−75%). The coin is at 0.18× of card.
+- genny 28SUD7: card 175 ($19K), BUY at 70 s; trail-sold 00:17:40 for 0.0179 (−64%). It reached 1.74× at 5 min, then fell to 0.19× at 20 min.
+- 9CJitU (not on any card; looks like a PASTE-BUY): bought 00:04:59; hand-sold 00:19:57 for 0.0461 (−8%).
+- OMEGALUL 3EgUTX: card 177 ($20.9K), BUY at 109 s; trail-sold 00:17:58 for 0.0143 (−71%). The sale came at a wick: the card's low was 0.26×, and the coin was back at 0.81× afterwards. Owner then bought on 2X-BUYBACK card 181 (28 s) at 00:23:36; value 0.0469 (−6%).
+- WOLF 4V8HWs: card 178 ($29.5K), BUY at 34 s. Value 0.0585 (+13%). Card high 3.77×, 20 min 2.90×. At the buy it was already ~1.7× of card (m1 1.74).
+- KROG 7rTsET: card 180 ($8.3K) expired. PASTE-BUY at 00:23:08 (0.0515); value 0.0596 (+16%). The coin is at 2.43× of card (high 3.38×).
+- Expired: 176 CVWys3 (0.32×), 179 IBEX (0.26×), 182 Ibex HIT100-NOW ($105K, 1.15×).
+- Result −0.619 SOL / 93 trades (was −0.515 / 82); wallet 0.251 SOL (00:33) plus three coins ≈0.165.
