@@ -294,12 +294,17 @@ export class NewCoins {
   }
   /** 3. BUY — a coin that passed market cap, holders and volume at its age point */
   async candidate(c, r, tok, m, rec) {
+    if (r.tweet_min) { // TWEET-20K (owner 4 Dec 2026 18:58 UK): a big Twitter account linked to the coin — checked once per coin, kept 10 minutes
+      const K0 = this.k(r.family); this.tw ||= new Map(); const srch = (m.mc ?? 0) >= 10_000; let tw = this.tw.get(c.mint); if (!tw || this.now() - tw.at > 600 || (srch && !tw.searched)) { const { tweetCheck } = await import("./tweet.mjs"); tw = { at: this.now(), searched: srch, v: await tweetCheck(c.mint, tok.twitter, { search: srch }).catch((e) => ({ ok: false, why: String(e.message).slice(0, 60) })) }; /* the X search for the contract address only once the coin is over $10K (cost) */ this.tw.set(c.mint, tw); if (this.tw.size > 5000) this.tw.delete(this.tw.keys().next().value); }
+      const v = tw.v; rec.tweet = v?.ok ? { link: v.link, best: v.best, accounts: v.accounts?.slice(0, 4) } : { why: v?.why };
+      if (!v?.ok || !(v.best?.followers >= r.tweet_min)) { K0.tweet_small = (K0.tweet_small || 0) + 1; rec.out = !v?.ok ? `not bought: Twitter not read (${v?.why || "?"})` : `not bought: no linked account over ${r.tweet_min / 1000}K followers${v.best ? ` (biggest @${v.best.user} ${v.best.followers ?? "?"}, ${v.best.how})` : " (no Twitter link, contract not tweeted)"}`; return this.note(K0, rec, r.family); }
+    }
     const K = this.k(r.family), E = this.engine, t0 = this.now(); K.gmgn_asked++;
     let info; try { info = await timeout(this.readInfo(c.mint), S.NEW_GMGN_WAIT_S * 1000, "the GMGN reading"); } catch (e0) { K.gmgn_retry = (K.gmgn_retry || 0) + 1; rec.gmgn_retry = String(e0.message).slice(0, 60); } // ONE RETRY (owner 4 Dec 00:06 UK: "if it misses the first 30 seconds, try again" — Poop 23:47 was lost to one late answer)
     if (info === undefined) try { info = await timeout(this.readInfo(c.mint), S.NEW_GMGN_WAIT_S * 1000, "the GMGN reading (second try)"); if (rec.gmgn_retry) K.gmgn_retry_ok = (K.gmgn_retry_ok || 0) + 1; } catch (e) { K.gmgn_failed++; if (rec.st) { rec.st.fees = "provider error"; rec.st.top10 = "provider error"; } rec.out = "not bought: no GMGN reading (" + String(e.message).slice(0, 80) + ")"; return this.note(K, rec, r.family); }
     const t1 = this.now(), g = parseInfo(info, null, false); K.gmgn_ok++;
     const created = g.created > 1e12 ? g.created / 1000 : g.created, gAge = created > 0 ? t1 - created : null;
-    const feesOk = g.fees_sol != null && g.fees_sol >= r.fees_min_sol, topOk = g.top10 != null && g.top10 >= r.top10[0] && g.top10 <= r.top10[1], ageOk = gAge == null || gAge <= r.at_s + S.NEW_AGE_SLACK_S;
+    const feesOk = r.any_gmgn || (g.fees_sol != null && g.fees_sol >= r.fees_min_sol), topOk = r.any_gmgn || (g.top10 != null && g.top10 >= r.top10[0] && g.top10 <= r.top10[1]), ageOk = r.any_gmgn || gAge == null || gAge <= r.at_s + S.NEW_AGE_SLACK_S;
     if (feesOk) K.fees++; if (topOk) K.top10++; if (ageOk) K.age_ok++;
     Object.assign(rec, { fees: g.fees_sol, top10: g.top10, gmgn_ms: Math.round((t1 - t0) * 1000), gmgn_age_s: gAge == null ? null : Math.round(gAge) });
     if (rec.st) { rec.st.fees = g.fees_sol == null ? "no figure" : feesOk ? "pass" : "fail"; rec.st.top10 = g.top10 == null ? "no figure" : topOk ? "pass" : "fail"; if (!ageOk) rec.st.age = "fail"; }
@@ -327,6 +332,7 @@ export class NewCoins {
     const e = E.openDirect({ mint: c.mint, family: r.family, t, mc: m.mc, px: m.px, features: { age_s: Math.round(age), mc: m.mc, holders: m.holders, vol_usd: m.vol, fees_sol: g.fees_sol, top10: g.top10, liq_usd: m.liq }, detail, trigger: { px_usd: m.px, src: "jupiter token data + gmgn token info", age_s: Math.round(age), supply: tok.circ_supply ?? tok.total_supply ?? null }, token: { decimals: tok.decimals } }, out);
     if (!e) { K.not_opened++; rec.out = "not bought: " + (out.why || "the buy could not be opened"); if (!E.byMint.get(c.mint)?.size) this.quoter.watch.delete(c.mint); return this.note(K, rec, r.family); }
     // the reading the rule was judged on, kept on the buy in the same shape as the other books' GMGN reading (so the page shows it)
+    if (rec.tweet) e.tweet = rec.tweet; // TWEET-20K: the accounts behind it, shown on the card
     e.gate = { kind: "new-coin rule", req_t: t0, resp_t: t1, ms: Math.round((t1 - t0) * 1000), reading: g, verdict: "pass", timely: true, at_buy: "reading", by: { [r.family]: { pass: true } } };
     this.store?.saveEntry(e); K.bought++; rec.out = "BOUGHT (paper), entry " + e.id; rec.entry = e.id; this.note(K, rec, r.family);
     this.follow(c, r, e, m, g, tok, t0, t1);

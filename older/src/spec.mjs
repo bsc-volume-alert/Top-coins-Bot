@@ -186,7 +186,13 @@ export const NEW_EASY = { family: "NEW-5M-EASY", at_s: 300, mc_min_usd: 8_000, h
 // volume, fee or top-10 rule — an alert; the card shows every reading. One card per coin.
 export const MID = { family: "MID15-30", mc_min_usd: 15_000, mc_max_usd: 30_000 };
 const MID_RULES = [900, 1200, 1500, 1800].map((at) => ({ family: MID.family, key: MID.family + "@" + at / 60, at_s: at, mc_min_usd: MID.mc_min_usd - 0.01, mc_max_usd: MID.mc_max_usd, holders_min: -1, vol_min_usd: 0, fees_min_sol: 5, top10: [0.14, 0.30], bund_max: 0.30, ins: [0, 0.03], holders_max: 2500, no_pre: true })); // 13:56 UK: GMGN top 10 14-30%, bundlers under 30%, insiders 0-3%, holders under 2,500; 13:59 UK: fees at least 5 SOL
-export const NEW_RULES = [NEW_COIN[0], NEW_EASY, ...NEW_COIN.slice(1), ...MID_RULES];
+// TWEET-20K (owner 4 Dec 2026 18:56–18:58 UK: "if there's a tweet that's linked to Alon or anybody that's big in Twitter… over 20k followers…
+// any coin… I can always confirm the buy"): at the 5, 10, 15 and 20-minute looks, any coin whose Twitter link (the tweet's author, or the account
+// it quotes, reposts or replies to, or the coin's own account) or a tweet of its contract address comes from an account with 20,000+ followers →
+// a card naming the account and its followers. No market-cap, holder, volume, fee or top-10 rule. One card per coin.
+export const TWEET = { family: "TWEET-20K", min_followers: 20_000 };
+const TWEET_RULES = [300, 600, 900, 1200].map((at) => ({ family: TWEET.family, key: TWEET.family + "@" + at / 60, at_s: at, mc_min_usd: -1, holders_min: -1, vol_min_usd: 0, fees_min_sol: 0, top10: [0, 1], no_pre: true, any_gmgn: true, tweet_min: TWEET.min_followers }));
+export const NEW_RULES = [NEW_COIN[0], NEW_EASY, ...NEW_COIN.slice(1), ...MID_RULES, ...TWEET_RULES];
 export const NEW_BOOKS = [...new Set(NEW_RULES.map((x) => x.family))];
 export const TOP10_OLD_FLOOR = 0.20;   // the floor until 27 Nov 2026 14:15 UK (display only: which buys the old rule would have refused)
 // THE FOLLOW-UP BOOKS (owner 27 Nov 2026 12:37 UK: "our usual look and then wait 5 minutes, and if the price goes up, we buy. If the
