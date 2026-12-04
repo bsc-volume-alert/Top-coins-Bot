@@ -5810,3 +5810,12 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - PQBTC 4nt9EE ($24.8K): now 1.74×.
 - McRekt J5jHz3 (HIT50-NOW, $53K): 2.46× at 5 min, high 4.31×, now 0.03×, a full rug. PeFloor is at 0.02× and WOULDN'T at 0.13×.
 - Result unchanged: −0.699 SOL / 110 trades; wallet 0.336 SOL.
+
+### 07:45 UK 4 Dec — GMGN health added to every live check (owner: "make sure they're working, we missed one the other day")
+- New tool: reports/books/tools/gmgn_health.py <dir> [since]. It reports, per hour: newcoins rows, GMGN answered, no-answer % (flagged at ≥10%), wait median/max, and every coin refused AT THE BUY DECISION because GMGN failed (st.fees/top10 = "provider error"), saying whether its other checks passed.
+- First run, 01:00–07:30 UK (3,000 rows):
+  - No-answer by hour: 01h 13%, 02h 30% (182/602, median wait 21 s), 03h 1%, 04h 4%, 05h 0%, 06h 0%, 07h 8% (part hour).
+  - Almost all no-answers were "record" readings on coins that had already failed a non-GMGN check, so they cost nothing.
+  - Refused at the buy decision because GMGN failed: 2 coins. FSD Fx3DmM ($75K, 03:44, NEW-5M and NEW-5M-EASY) and MTC GCA9KK ($73K, 04:02). The retry also timed out (30 s). Both would have failed fees anyway: GMGN read FSD at 0.01 SOL at 10 min and MTC at 0.01 SOL. Neither ran (FSD $81K at 20 min).
+  - Counters since 00:09: calls 5,655, errors 0, rate-limited 68, banned 11.
+- Verdict: no buy lost to GMGN overnight. The 02:00–03:00 slowdown (30% no-answer) is the thing to watch. If it happens while a passing coin is waiting, that coin is missed.
