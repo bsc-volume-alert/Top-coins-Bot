@@ -44,14 +44,14 @@ export class JupiterExecutor {
     const ask = () => this._json(`/swap/v2/order?inputMint=${inMint}&outputMint=${outMint}&amount=${amt}&taker=${this.w.address}&excludeRouters=jupiterz,dflow,okx`, { method: "GET" }, this._left(deadline, this.tms));
     // ONE QUOTE RETRY (ChatGPT review 1 Dec 17:21, owner "deploy all the ideas"): asking for a quote is read-only — nothing is signed or sent —
     // so a failed ask ("HTTP 400: Failed to get quotes", a timeout) is asked once more after 250 ms before the signal is given up
-    let q, alt = false; try { q = await ask(); } catch (x) { if (this._left(deadline) <= this.retryMs) throw x; await nap(this.retryMs);
-      try { q = await ask(); } catch (y) { // the retry only inside the 10 s budget
+    let q, alt = false; try { if (o.dry && o.forceAlt) throw Object.assign(new Error("HTTP 400: dry run, other routers forced"), { http: 400 }); q = await ask(); } catch (x) { if (this._left(deadline) <= this.retryMs) throw x; await nap(this.retryMs);
+      try { if (o.dry && o.forceAlt) throw x; q = await ask(); } catch (y) { // the retry only inside the 10 s budget
         // OTHER ROUTERS WHEN JUPITER'S OWN HAS NO ROUTE (owner 5 Dec 18:36 UK, "go ahead and build it": Ansem — Jupiter "Failed to get quotes" three times,
         // OKX quoted 0.05 SOL at 0.01% impact; 19 buys failed this way in 7 days). Asked ONLY after Jupiter's own route has failed twice; the reply is
         // checked exactly as before, then — the swap program being one the signer cannot read — the transaction is SIMULATED on the chain and only
         // signed when the simulation shows the wallet spends no more than the order allows and receives at least what the paper buy allows.
         if (!this.alt || !this.reads.length || !/HTTP 4\d\d|Failed to get quotes|no route/i.test(String(y?.message))) throw y;
-        q = await this._json(`/swap/v2/order?inputMint=${inMint}&outputMint=${outMint}&amount=${amt}&taker=${this.w.address}`, { method: "GET" }, this._left(deadline, this.tms)); alt = true; } }
+        q = await this._json(`/swap/v2/order?inputMint=${inMint}&outputMint=${outMint}&amount=${amt}&taker=${this.w.address}${o.dry && o.forceAlt ? "&excludeRouters=" + (o.forceAlt === true ? "iris,metis" : o.forceAlt) : ""}`, { method: "GET" }, this._left(deadline, this.tms)); alt = true; } } // (a dry run may force the other routers, Jupiter's own excluded, to test this path on real replies)
     // PRICE IMPACT BY FIELD NAME, never by size (ChatGPT check of b691c0b): priceImpact is in percentage points; priceImpactPct (deprecated) is a
     // decimal ratio (× 100). Owner 1 Dec 17:26 UK: a buy is refused only when the impact is READ and is over the ceiling — a missing or unreadable figure does not block it (his choice; ChatGPT 2 Dec: the risk is real, the policy is his).
     const num = (x) => (x === null || x === undefined || String(x).trim() === "" ? null : Number(x)), pI = num(q?.priceImpact), pP = num(q?.priceImpactPct);
