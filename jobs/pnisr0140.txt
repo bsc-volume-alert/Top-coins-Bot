@@ -1,0 +1,12 @@
+job pnisr0140 · nc_rows.mjs DB 8qaUqpEvLPLL7Yy8Qrh9U3Bm2XfQgaHRRSc3iDe7pump · started 2026-12-05 01:38:16 UTC
+nc_checks columns: id,t,mint,book,j
+
+01:31:43 UTC {"id":1851301,"t":1796434303,"mint":"8qaUqpEvLPLL7Yy8Qrh9U3Bm2XfQgaHRRSc3iDe7pump","book":"NEW-FOUND"} 
+  {"kind":"discovered","sym":"P=NIS","lp":"pump.fun","src":"rec:toptraded","age_s":3585,"mc":1304758,"grad_s":198,"late":true}
+note 00:35:16 *: not evaluated for entry: the coin's transfer fee has not been read from the chain yet {"token_program":"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"}
+note 00:41:13 VOL100K: window not covered {}
+note 01:31:33 HIT50-NOW: at or over the line when first observed after its migration: it never hit the line in front of us (not bought) {"line_usd":50000,"mc":1267531}
+note 01:31:33 HIT100-NOW: at or over the line when first observed after its migration: it never hit the line in front of us (not bought) {"line_usd":100000,"mc":1267531}
+note 01:31:58 DOUBLE-30K-1H: window not covered {}
+coin row: {"mint":"8qaUqpEvLPLL7Yy8Qrh9U3Bm2XfQgaHRRSc3iDe7pump","pool":"HDdRBMyVg8BXH8Zwz3EYLhsBfssS3RDncM16xa16bypB","create_ts":1796430718,"create_src":"jupiter curve","pump_origin":"pump.fun","first_seen":1796430916,"last_px":null,"last_t":null,"info":"{\"symbol\":\"P=NIS\",\"create_src\":\"jupiter firstPool = pump.fun bonding curve (token creation)\",\"token_program\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHn
+finished 2026-12-05 01:38:16 UTC (exit 0)

@@ -1,0 +1,6 @@
+job pnis0135 · entry_show.mjs DB 8qaUqpEvLPLL7Yy8Qrh9U3Bm2XfQgaHRRSc3iDe7pump · started 2026-12-05 01:30:33 UTC
+{"id":5668,"status":"filled","t":"00:41:33","families":["HIT50-ALL"],"cands":["HIT50-NOW"],"rows":["trail","scale","buy","mode"],"mode_row":true,"research":{"why":"SLEEP screen: HIT50-NOW not bought — bundlers 34.0% (needs under 30%)","from":["HIT50-NOW"],"mode":"sleep"},"flags":["RESEARCH ONLY — HIT50-ALL on paper, not your wallet (SLEEP screen: HIT50-NOW not bought — bundlers 34.0% (needs under 30%))"],"gate":{"verdict":"fail"},"fill":true,"mode_at_buy":"live"}
+{"id":5671,"status":"cancelled","t":"-","families":["HIT100-NOW"],"cands":["HIT100-NOW"],"rows":["trail","scale","buy","mode"],"mode_row":true,"research":null,"flags":["cancelled before the buy: SLEEP screen: HIT100-NOW not bought — no sells / top-10 reading in time","no reading from the provider: this does not count as the book's one buy of this coin — it may buy on a fresh signal later"],"gate":{"verdict":"no reading"},"fill":false,"mode_at_buy":"live"}
+note 00:41:13 VOL100K window not covered {}
+note 00:35:16 * not evaluated for entry: the coin's transfer fee has not been read from the chain yet {"token_program":"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"}
+finished 2026-12-05 01:30:33 UTC (exit 0)

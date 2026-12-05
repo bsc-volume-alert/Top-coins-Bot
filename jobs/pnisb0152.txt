@@ -1,0 +1,31 @@
+job pnisb0152 · coin_bars.mjs DB 8qaUqpEvLPLL7Yy8Qrh9U3Bm2XfQgaHRRSc3iDe7pump 30 · started 2026-12-05 01:51:32 UTC
+bars columns: mint,m,o,h,l,c,v,nb,ns,buyers,src
+created 00:31:58 bars 75
+{"age_min":3,"uk":"00:35:00","mc_close":27305,"mc_high":34531,"v":20462.650800260504,"nb":358,"ns":305,"buyers":233,"src":"live"}
+{"age_min":4,"uk":"00:36:00","mc_close":35811,"mc_high":38177,"v":12033.832489143912,"nb":247,"ns":179,"buyers":160,"src":"live"}
+{"age_min":5,"uk":"00:37:00","mc_close":34760,"mc_high":39249,"v":10092.257631456621,"nb":254,"ns":163,"buyers":185,"src":"live"}
+{"age_min":6,"uk":"00:38:00","mc_close":27918,"mc_high":38225,"v":11110.211469475731,"nb":267,"ns":186,"buyers":177,"src":"live"}
+{"age_min":7,"uk":"00:39:00","mc_close":27131,"mc_high":30620,"v":8456.923494928069,"nb":205,"ns":148,"buyers":154,"src":"live"}
+{"age_min":8,"uk":"00:40:00","mc_close":28518,"mc_high":29032,"v":5008.962221021889,"nb":121,"ns":86,"buyers":96,"src":"live"}
+{"age_min":9,"uk":"00:41:00","mc_close":48792,"mc_high":56042,"v":16313.297067983098,"nb":220,"ns":227,"buyers":159,"src":"live"}
+{"age_min":10,"uk":"00:42:00","mc_close":44349,"mc_high":54401,"v":12318.71002382239,"nb":204,"ns":147,"buyers":138,"src":"live"}
+{"age_min":11,"uk":"00:43:00","mc_close":56056,"mc_high":63177,"v":10468.333638872322,"nb":207,"ns":155,"buyers":132,"src":"live"}
+{"age_min":12,"uk":"00:44:00","mc_close":60621,"mc_high":67734,"v":9403.640200713073,"nb":195,"ns":144,"buyers":134,"src":"live"}
+{"age_min":13,"uk":"00:45:00","mc_close":88565,"mc_high":95236,"v":18350.97570837414,"nb":219,"ns":217,"buyers":164,"src":"live"}
+{"age_min":14,"uk":"00:46:00","mc_close":150441,"mc_high":173515,"v":67738.3455726608,"nb":660,"ns":567,"buyers":300,"src":"live"}
+{"age_min":15,"uk":"00:47:00","mc_close":197442,"mc_high":285457,"v":118340.71124528459,"nb":1123,"ns":1174,"buyers":300,"src":"live"}
+{"age_min":16,"uk":"00:48:00","mc_close":280176,"mc_high":328507,"v":117611.5923768497,"nb":1009,"ns":953,"buyers":300,"src":"live"}
+{"age_min":17,"uk":"00:49:00","mc_close":290170,"mc_high":327572,"v":43426.922101747456,"nb":537,"ns":503,"buyers":300,"src":"live"}
+{"age_min":18,"uk":"00:50:00","mc_close":262835,"mc_high":305945,"v":43247.369174313026,"nb":643,"ns":454,"buyers":300,"src":"live"}
+{"age_min":19,"uk":"00:51:00","mc_close":322808,"mc_high":347260,"v":47645.78571443982,"nb":783,"ns":787,"buyers":300,"src":"live"}
+{"age_min":20,"uk":"00:52:00","mc_close":421836,"mc_high":446069,"v":97552.44030897878,"nb":1363,"ns":1330,"buyers":300,"src":"live"}
+{"age_min":21,"uk":"00:53:00","mc_close":399836,"mc_high":460573,"v":95571.54055839479,"nb":1357,"ns":1270,"buyers":300,"src":"live"}
+{"age_min":22,"uk":"00:54:00","mc_close":380780,"mc_high":457228,"v":53848.436885887604,"nb":888,"ns":776,"buyers":300,"src":"live"}
+{"age_min":23,"uk":"00:55:00","mc_close":429562,"mc_high":456998,"v":51645.47167021953,"nb":822,"ns":713,"buyers":300,"src":"live"}
+{"age_min":24,"uk":"00:56:00","mc_close":474363,"mc_high":511148,"v":58330.85108059821,"nb":885,"ns":848,"buyers":300,"src":"live"}
+{"age_min":25,"uk":"00:57:00","mc_close":468651,"mc_high":494745,"v":35860.22191485223,"nb":600,"ns":501,"buyers":300,"src":"live"}
+{"age_min":26,"uk":"00:58:00","mc_close":471484,"mc_high":493661,"v":26993.184345976042,"nb":517,"ns":370,"buyers":300,"src":"live"}
+{"age_min":27,"uk":"00:59:00","mc_close":488687,"mc_high":533988,"v":44402.003784650726,"nb":675,"ns":519,"buyers":300,"src":"live"}
+{"age_min":28,"uk":"01:00:00","mc_close":595273,"mc_high":769134,"v":107718.7676654767,"nb":875,"ns":807,"buyers":300,"src":"live"}
+{"age_min":29,"uk":"01:01:00","mc_close":657090,"mc_high":731183,"v":51954.48283200496,"nb":605,"ns":533,"buyers":300,"src":"live"}
+finished 2026-12-05 01:51:32 UTC (exit 0)

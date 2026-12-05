@@ -1,0 +1,34 @@
+[1m[90m[TAILING] Tailing last 30 lines for [older] process (change the value with --lines option)[39m[22m
+[90m/root/.pm2/logs/older-error.log last 30 lines:[39m
+[90m/root/.pm2/logs/older-out.log last 30 lines:[39m
+[32m428|older  | [39m2026-12-05T17:07:36: 2026-12-05T17:07:36.335Z [entry 6060] 5xpFkG A0 COMEBACK mc $27966 (new coin, routed quote)
+[32m428|older  | [39m2026-12-05T17:08:00: 2026-12-05T17:08:00.064Z [pub] status dump: state_build held the program 3874 ms — entries_read 98, note_counts 89, book_rows 864, overlap 2591, status 174, disk 150, state_build 3874, state_write 39, entries_compact 114, entries_write 975, runners_view 1661, runners_write 6, newcoins_write 46
+[32m428|older  | [39m2026-12-05T17:08:43: 2026-12-05T17:08:43.359Z [entry 6061] AR92qu A0 HIT100-NOW mc $100272 (live)
+[32m428|older  | [39m2026-12-05T17:12:04: 2026-12-05T17:12:04.571Z [pub] status dump: state_build held the program 3603 ms — entries_read 48, note_counts 83, book_rows 725, overlap 2467, status 189, disk 144, state_build 3603, state_write 34, entries_compact 687, entries_write 1067, runners_view 1902, runners_write 8, newcoins_write 45
+[32m428|older  | [39m2026-12-05T17:12:06: 2026-12-05T17:12:06.040Z [live] BUY-BACK GBQFgn 0.05 SOL — stop: 70% trail
+[32m428|older  | [39m2026-12-05T17:12:51: 2026-12-05T17:12:51.204Z [entry 6062] 5xpFkG A0 HIT50-NOW+BACK50 mc $51496 (live)
+[32m428|older  | [39m2026-12-05T17:12:52: 2026-12-05T17:12:52.245Z [live] CONFIRM card 624: Blep BACK50 (paper 6062) — waiting for BUY / SKIP
+[32m428|older  | [39m2026-12-05T17:13:29: 2026-12-05T17:13:29.672Z [live] CONFIRM BOUGHT Blep (card 624) — stop: 70% trail
+[32m428|older  | [39m2026-12-05T17:14:27: 2026-12-05T17:14:27.357Z [entry 6063] B2yn4v A0 MID15-30 mc $17244 (new coin, routed quote)
+[32m428|older  | [39m2026-12-05T17:15:03: 2026-12-05T17:15:03.264Z [entry 6064] 2eeytK A0 DIPBACK-45M mc $18807 (live)
+[32m428|older  | [39m2026-12-05T17:15:04: 2026-12-05T17:15:04.313Z [live] CONFIRM card 625: QROK DIPBACK-45M (paper 6064) — waiting for BUY / SKIP
+[32m428|older  | [39m2026-12-05T17:15:33: 2026-12-05T17:15:33.047Z [entry 6065] HSjSts A4 FAST-3M mc $49543 (live)
+[32m428|older  | [39m2026-12-05T17:17:05: 2026-12-05T17:17:05.057Z [pub] status dump: state_build held the program 5743 ms — entries_read 163, note_counts 98, book_rows 712, overlap 4637, status 170, disk 142, state_build 5743, state_write 33, entries_compact 1125, entries_write 1020, runners_view 1756, runners_write 6, newcoins_write 46
+[32m428|older  | [39m2026-12-05T17:21:50: 2026-12-05T17:21:50.658Z [pub] status dump: state_build held the program 2870 ms — entries_read 35, note_counts 76, book_rows 655, overlap 1858, status 143, disk 139, state_build 2870, state_write 30, entries_compact 104, entries_write 990, runners_view 1911, runners_write 7, newcoins_write 41
+[32m428|older  | [39m2026-12-05T17:22:47: 2026-12-05T17:22:47.812Z [entry 6066] 5mvmiq A2 PUMP30-OLD mc $13458 (live)
+[32m428|older  | [39m2026-12-05T17:24:49: 2026-12-05T17:24:49.928Z [entry 6067] 7Fb2Wg A4 PUMP30-OLD mc $18519 (live)
+[32m428|older  | [39m2026-12-05T17:24:51: 2026-12-05T17:24:51.246Z [live] CONFIRM card 626: 7Fb2Wg PUMP30-OLD (paper 6067) — waiting for BUY / SKIP
+[32m428|older  | [39m2026-12-05T17:24:51: 2026-12-05T17:24:51.249Z [live] CONFIRM snipers 7Fb2Wg: GMGN allowance exhausted for another 6.3 s
+[32m428|older  | [39m2026-12-05T17:25:53: 2026-12-05T17:25:53.231Z [live] CONFIRM BOUGHT INO (card 626) — stop: 70% trail
+[32m428|older  | [39m2026-12-05T17:26:53: 2026-12-05T17:26:53.076Z [pub] status dump: state_build held the program 2841 ms — entries_read 36, note_counts 76, book_rows 627, overlap 1870, status 157, disk 137, state_build 2841, state_write 29, entries_compact 115, entries_write 915, runners_view 1666, runners_write 6, newcoins_write 39
+[32m428|older  | [39m2026-12-05T17:29:12: 2026-12-05T17:29:12.219Z [live] CONFIRM SALE all 5xpFkG (confirm-trail)
+[32m428|older  | [39m2026-12-05T17:29:12: 2026-12-05T17:29:12.219Z [live] 2X-BUYBACK watching 5xpFkG for 60 min (card at 2× the sale price)
+[32m428|older  | [39m2026-12-05T17:30:11: 2026-12-05T17:30:11.049Z [entry 6068] Be19TN A0 NEW-5M-EASY mc $8332 (new coin, routed quote)
+[32m428|older  | [39m2026-12-05T17:30:11: 2026-12-05T17:30:11.953Z [entry 6069] Be19TN A0 TWEET-20K mc $8332 (new coin, routed quote)
+[32m428|older  | [39m2026-12-05T17:30:12: 2026-12-05T17:30:12.276Z [live] CONFIRM card 627: psyop NEW-5M-EASY (paper 6068) — waiting for BUY / SKIP
+[32m428|older  | [39m2026-12-05T17:32:04: 2026-12-05T17:32:04.193Z [pub] status dump: state_build held the program 3570 ms — entries_read 36, note_counts 89, book_rows 705, overlap 2487, status 156, disk 144, state_build 3570, state_write 37, entries_compact 772, entries_write 962, runners_view 1952, runners_write 6, newcoins_write 43
+[32m428|older  | [39m2026-12-05T17:32:14: 2026-12-05T17:32:14.116Z [live] HAND SALE 100% GBQFgn requested (LIVE page)
+[32m428|older  | [39m2026-12-05T17:32:21: 2026-12-05T17:32:21.676Z [live] HAND SALE 100% 7Fb2Wg requested (LIVE page)
+[32m428|older  | [39m2026-12-05T17:32:45: 2026-12-05T17:32:45.538Z [live] CONFIRM BOUGHT psyop (card 627) — stop: 70% trail
+[32m428|older  | [39m2026-12-05T17:32:56: 2026-12-05T17:32:56.482Z [live] CONFIRM card 628: Blep 2X-BUYBACK — back to 2.07× the sale price 4 min after the trail sold it — waiting for BUY / SKIP
+

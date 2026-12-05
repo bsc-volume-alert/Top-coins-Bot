@@ -1,0 +1,19 @@
+job box2322 · montra_box.mjs DB · started 2026-12-04 23:17:11 UTC
+http 200 page bytes 36753
+ Top coins on Elysium by market cap · change = last 24 h · GMGN 23:10 
+ 1 MONTRA $13.88M $0.0158 ▼ −17.5% 
+ 2 kHYPE $7.34M $60.63 ▼ −10.2% 
+ 3 KNTQ $6.15M $0.1863 ▼ −9.9% 
+ 4 ICE $2.11M $0.00211 ▼ −52.7% 
+ 5 POCKET $1.55M $0.00155 ▼ −23.9% 
+ 6 LiquidV $1.00M $0.00100 ▼ −15.9% 
+ 7 HI $909.7K $0.000910 ▼ −20.9% 
+ 8 LONGCAT $851.2K $0.000870 ▼ −34.1% 
+ 9 UNSEEN $562.1K $0.000564 ▼ −28.1% 
+ 10 YTR $474.6K $0.000476 ▼ −15.1% 
+ 11 ELO $458.3K $4.71 ▼ −23.3% 
+ 12 e/acc $446.4K $0.000446 ▼ −24.2% 
+
+
+topErr 0 last failure: -
+finished 2026-12-04 23:17:11 UTC (exit 0)

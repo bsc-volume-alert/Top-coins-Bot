@@ -1,0 +1,87 @@
+job pads1205rh · chain_pads.mjs DB robinhood · started 2026-12-05 17:22:14 UTC
+
+== trenches new_creation: 60 coins · created over 972.0 min → 89 a day at this pace ==
+  longxyz: 41 (68%) · median mc $0 · max $60234 · over $50K: 1 · over $100K: 0
+  flap: 12 (20%) · median mc $3454 · max $3498 · over $50K: 0 · over $100K: 0
+  clanker: 4 (7%) · median mc $0 · max $3892 · over $50K: 0 · over $100K: 0
+  bankr: 2 (3%) · median mc $10176 · max $10176 · over $50K: 0 · over $100K: 0
+  o1: 1 (2%) · median mc $3681 · max $3681 · over $50K: 0 · over $100K: 0
+  row fields: address, bot_degen_count, bot_degen_rate, bundler_trader_amount_rate, burn_status, buy_tax, buys_24h, callout_count, chain, complete_timestamp, created_timestamp, creator, creator_balance_rate, creator_created_count, creator_created_inner_count, creator_created_open_count, creator_created_open_ratio, creator_token_status, cto_flag, dev_team_hold_rate, dev_token_burn_amount, dev_token_burn_ratio, dexscr_ad, dexscr_boost_fee, dexscr_trending_bar, dexscr_update_link, entrapment_ratio, exchange, fee_params, fresh_wallet_rate, holder_count, image_dup, is_honeypot, is_wash_trading, launchpad, launchpad_platform, launchpad_status, liquidity, logo, logo_small_base64, market_cap, name, open_source, o
+
+== trenches near_completion: 6 coins · created over 1257.8 min → 7 a day at this pace ==
+  longxyz: 4 (67%) · median mc $20223 · max $60234 · over $50K: 1 · over $100K: 0
+  o1: 1 (17%) · median mc $3681 · max $3681 · over $50K: 0 · over $100K: 0
+  flap: 1 (17%) · median mc $2986 · max $2986 · over $50K: 0 · over $100K: 0
+  row fields: address, bot_degen_count, bot_degen_rate, bundler_trader_amount_rate, burn_status, buy_tax, buys_24h, callout_count, chain, co_uc, complete_timestamp, created_timestamp, creator, creator_balance_rate, creator_created_count, creator_created_inner_count, creator_created_open_count, creator_created_open_ratio, creator_token_status, cto_flag, dev_team_hold_rate, dev_token_burn_amount, dev_token_burn_ratio, dexscr_ad, dexscr_boost_fee, dexscr_trending_bar, dexscr_update_link, entrapment_ratio, exchange, fee_params, fresh_wallet_rate, hd_c, holder_count, image_dup, is_honeypot, is_wash_trading, launchpad, launchpad_platform, launchpad_status, liquidity, logo, logo_small_base64, market_cap, mk, nam
+
+== trenches completed: 59 coins · created over 51115.9 min → 2 a day at this pace ==
+  clanker: 52 (88%) · median mc $99977767000 · max $6081294401784000 · over $50K: 45 · over $100K: 45
+  o1: 5 (8%) · median mc $122301 · max $167864 · over $50K: 4 · over $100K: 3
+  bankr: 1 (2%) · median mc $21191 · max $21191 · over $50K: 0 · over $100K: 0
+  longxyz: 1 (2%) · median mc $86727 · max $86727 · over $50K: 1 · over $100K: 0
+  row fields: address, bot_degen_count, bot_degen_rate, bundler_mhr, bundler_trader_amount_rate, burn_status, buy_tax, buys_24h, callout_count, chain, co_d, complete_cost_time, complete_timestamp, created_timestamp, creator, creator_balance_rate, creator_created_count, creator_created_inner_count, creator_created_open_count, creator_created_open_ratio, creator_token_status, cto_flag, dev_team_hold_rate, dev_token_burn_amount, dev_token_burn_ratio, dexscr_ad, dexscr_boost_fee, dexscr_trending_bar, dexscr_update_link, entrapment_ratio, exchange, fee_params, fresh_wallet_rate, fund_from, fund_from_address, fund_from_ts, hd_c, holder_count, image_dup, instagram, is_honeypot, is_og, is_wash_trading, launch_fla
+
+== top 100 by 1h volume — coins under 24 h old: 1 coins ==
+  pool_uniswap_v4: 1 (100%) · median mc $146660 · max $146660 · over $50K: 1 · over $100K: 1
+  row fields: id, chain, address, name, symbol, logo, price, price_change_percent, price_change_percent1m, price_change_percent5m, price_change_percent1h, volume, liquidity, market_cap, total_supply, initial_liquidity, history_highest_market_cap, swaps, buys, sells, holder_count, top_10_holder_rate, open_timestamp, creation_timestamp, pool_type, pool_type_str, launchpad, launchpad_platform, launchpad_status, exchange, twitter_username, website, telegram, renounced_mint, renounced_freeze_account, burn_ratio, burn_status, dev_token_burn_amount, dev_token_burn_ratio, creator, creator_token_status, creator_close, hot_level, is_show_alert, is_wash_trading, image_dup, dexscr_ad, dexscr_update_link, cto_flag, tw
+
+== top 100 by 1h volume — all ages: 100 coins · created over 263670.3 min → 1 a day at this pace ==
+  pool_uniswap_v3: 23 (23%) · median mc $2213810 · max $18481600 · over $50K: 23 · over $100K: 23
+  pons_v2: 20 (20%) · median mc $1375050 · max $315779000 · over $50K: 19 · over $100K: 19
+  pool_uniswap_v4: 15 (15%) · median mc $1379240 · max $9159300 · over $50K: 15 · over $100K: 15
+  pool_robinhood_stock_amm: 8 (8%) · median mc $1647730 · max $7280040 · over $50K: 8 · over $100K: 8
+  longxyz: 7 (7%) · median mc $1079640 · max $13578600 · over $50K: 7 · over $100K: 6
+  pool_uniswap_v2: 4 (4%) · median mc $1863880 · max $15547900 · over $50K: 4 · over $100K: 4
+  noxa: 3 (3%) · median mc $1728550 · max $47250800 · over $50K: 3 · over $100K: 3
+  o1: 3 (3%) · median mc $157704 · max $167864 · over $50K: 3 · over $100K: 3
+  pons_v3: 3 (3%) · median mc $15386 · max $25857 · over $50K: 0 · over $100K: 0
+  (none): 2 (2%) · median mc $19255200 · max $19255200 · over $50K: 2 · over $100K: 2
+  pons: 2 (2%) · median mc $80400100 · max $80400100 · over $50K: 2 · over $100K: 2
+  pools_trade_instant: 2 (2%) · median mc $4482020 · max $4482020 · over $50K: 2 · over $100K: 2
+  pools_trade_cca: 1 (1%) · median mc $7922690 · max $7922690 · over $50K: 1 · over $100K: 1
+  pool_up: 1 (1%) · median mc $41191500 · max $41191500 · over $50K: 1 · over $100K: 1
+  pool_ramses_v3: 1 (1%) · median mc $756375 · max $756375 · over $50K: 1 · over $100K: 1
+  lift: 1 (1%) · median mc $537390 · max $537390 · over $50K: 1 · over $100K: 1
+  pangea: 1 (1%) · median mc $144027 · max $144027 · over $50K: 1 · over $100K: 1
+  pool_pancake: 1 (1%) · median mc $29973300 · max $29973300 · over $50K: 1 · over $100K: 1
+  pool_sushiswap: 1 (1%) · median mc $106181 · max $106181 · over $50K: 1 · over $100K: 1
+  clanker: 1 (1%) · median mc $97391 · max $97391 · over $50K: 1 · over $100K: 0
+  row fields: id, chain, address, name, symbol, logo, price, price_change_percent, price_change_percent1m, price_change_percent5m, price_change_percent1h, volume, liquidity, market_cap, total_supply, initial_liquidity, history_highest_market_cap, swaps, buys, sells, holder_count, top_10_holder_rate, open_timestamp, creation_timestamp, pool_type, pool_type_str, launchpad, launchpad_platform, launchpad_status, exchange, twitter_username, website, telegram, renounced_mint, renounced_freeze_account, burn_ratio, burn_status, dev_token_burn_amount, dev_token_burn_ratio, creator, creator_token_status, creator_close, hot_level, is_show_alert, is_wash_trading, image_dup, dexscr_ad, dexscr_update_link, cto_flag, tw
+
+== top 100 by 24h volume — coins under 24 h old: 2 coins · created over 716.9 min → 4 a day at this pace ==
+  pool_uniswap_v4: 1 (50%) · median mc $146660 · max $146660 · over $50K: 1 · over $100K: 1
+  longxyz: 1 (50%) · median mc $60234 · max $60234 · over $50K: 1 · over $100K: 0
+  row fields: id, chain, address, name, symbol, logo, price, price_change_percent, price_change_percent1m, price_change_percent5m, price_change_percent1h, volume, liquidity, market_cap, total_supply, initial_liquidity, history_highest_market_cap, swaps, buys, sells, holder_count, top_10_holder_rate, open_timestamp, creation_timestamp, pool_type, pool_type_str, launchpad, launchpad_platform, launchpad_status, exchange, twitter_username, website, telegram, renounced_mint, renounced_freeze_account, burn_ratio, burn_status, dev_token_burn_amount, dev_token_burn_ratio, creator, creator_token_status, creator_close, hot_level, is_show_alert, is_wash_trading, image_dup, dexscr_ad, dexscr_update_link, cto_flag, tw
+
+== top 100 by 24h volume — all ages: 100 coins · created over 263670.3 min → 1 a day at this pace ==
+  pool_uniswap_v3: 27 (27%) · median mc $1341910 · max $18572600 · over $50K: 27 · over $100K: 27
+  pool_uniswap_v4: 20 (20%) · median mc $1413740 · max $9178770 · over $50K: 20 · over $100K: 20
+  pool_robinhood_stock_amm: 13 (13%) · median mc $542803 · max $7296510 · over $50K: 13 · over $100K: 11
+  pons_v2: 13 (13%) · median mc $1431470 · max $315779000 · over $50K: 13 · over $100K: 13
+  longxyz: 8 (8%) · median mc $1079640 · max $13747700 · over $50K: 8 · over $100K: 7
+  pons: 3 (3%) · median mc $2642340 · max $81464700 · over $50K: 3 · over $100K: 3
+  noxa: 3 (3%) · median mc $1728550 · max $47673900 · over $50K: 3 · over $100K: 3
+  pool_uniswap_v2: 3 (3%) · median mc $1873070 · max $15547900 · over $50K: 3 · over $100K: 3
+  pools_trade_instant: 2 (2%) · median mc $4507620 · max $4507620 · over $50K: 2 · over $100K: 2
+  pool_ramses_v3: 2 (2%) · median mc $766938 · max $766938 · over $50K: 2 · over $100K: 1
+  (none): 1 (1%) · median mc $19316100 · max $19316100 · over $50K: 1 · over $100K: 1
+  pools_trade_cca: 1 (1%) · median mc $7949270 · max $7949270 · over $50K: 1 · over $100K: 1
+  pool_pancake: 1 (1%) · median mc $29973300 · max $29973300 · over $50K: 1 · over $100K: 1
+  pool_up: 1 (1%) · median mc $41821900 · max $41821900 · over $50K: 1 · over $100K: 1
+  o1: 1 (1%) · median mc $122301 · max $122301 · over $50K: 1 · over $100K: 1
+  bankr: 1 (1%) · median mc $507936 · max $507936 · over $50K: 1 · over $100K: 1
+  row fields: id, chain, address, name, symbol, logo, price, price_change_percent, price_change_percent1m, price_change_percent5m, price_change_percent1h, volume, liquidity, market_cap, total_supply, initial_liquidity, history_highest_market_cap, swaps, buys, sells, holder_count, top_10_holder_rate, open_timestamp, creation_timestamp, pool_type, pool_type_str, launchpad, launchpad_platform, launchpad_status, exchange, twitter_username, website, telegram, renounced_mint, renounced_freeze_account, burn_ratio, burn_status, dev_token_burn_amount, dev_token_burn_ratio, creator, creator_token_status, creator_close, hot_level, is_show_alert, is_wash_trading, image_dup, dexscr_ad, dexscr_update_link, cto_flag, tw
+
+GMGN {"calls":5,"errors":0,"limited":0,"lastErr":""}
+
+-- ANTS 0x802ff9f66099e2e7d1442228cda53f059cdc1e18 · longxyz · holders 108 · age 760 min · trade_fee 0.26449705222906766 · total_fee 0.2770705336862056 · progress 0.3632942048520449 · status 0
+  stat: holder_count=108 · signal_count=0 · degen_call_count=0 · top_rat_trader_percentage=0.0231 · top_bundler_trader_percentage=0 · top_entrapment_trader_percentage=0.0426 · top_bot_degen_percentage=0.29 · creator_created_count=2 · bot_degen_count=67 · bot_degen_rate=0.29 · fresh_wallet_rate=0.0414 · top_10_holder_rate=0.1485 · dev_team_hold_rate=0 · creator_hold_rate=0.0005 · creator_token_balance=500000 · private_vault_hold_rate=0 · top70_sniper_hold_rate=0
+  wallet_tags_stat: smart_wallets=15 · fresh_wallets=20 · renowned_wallets=1 · creator_wallets=0 · sniper_wallets=0 · rat_trader_wallets=5 · whale_wallets=0 · top_wallets=25 · bundler_wallets=0
+  security: is_show_alert=false · top_10_holder_rate=0.1485 · burn_ratio=0 · dev_token_burn_amount=0 · dev_token_burn_ratio=0 · is_open_source=true · open_source=1 · is_blacklist=false · blacklist=0 · is_honeypot=false · honeypot=0 · is_renounced=true · renounced=1 · renounced_freeze_account=false · renounced_mint=false · can_sell=0 · can_not_sell=0 · buy_tax=0 · sell_tax=0 · average_tax=0 · high_tax=0 · hide_risk=false
+
+-- MATH 0xc22da1d6c60b1b4ac74cd451654c282d91341e18 · longxyz · holders 11 · age 1338 min · trade_fee 0.04299830978210298 · total_fee 0.04333320165221498 · progress 0.0002129321594203 · status 0
+  stat: holder_count=11 · signal_count=0 · degen_call_count=0 · top_rat_trader_percentage=0 · top_bundler_trader_percentage=0 · top_entrapment_trader_percentage=0 · top_bot_degen_percentage=0.1303 · creator_created_count=2167 · bot_degen_count=7 · bot_degen_rate=0.1303 · fresh_wallet_rate=0 · top_10_holder_rate=0.1303 · dev_team_hold_rate=0 · creator_hold_rate=0 · creator_token_balance=0 · private_vault_hold_rate=0 · top70_sniper_hold_rate=0
+  wallet_tags_stat: smart_wallets=0 · fresh_wallets=1 · renowned_wallets=0 · creator_wallets=0 · sniper_wallets=0 · rat_trader_wallets=0 · whale_wallets=0 · top_wallets=10 · bundler_wallets=0
+  security: is_show_alert=false · top_10_holder_rate=0.1303 · burn_ratio=0 · dev_token_burn_amount=0 · dev_token_burn_ratio=0 · is_open_source=true · open_source=1 · is_blacklist=false · blacklist=0 · is_honeypot=false · honeypot=0 · is_renounced=true · renounced=1 · renounced_freeze_account=false · renounced_mint=false · can_sell=0 · can_not_sell=0 · buy_tax=0 · sell_tax=0 · average_tax=0 · high_tax=0 · hide_risk=false
+chain robinhood · GMGN {"calls":10,"errors":0,"limited":0,"lastErr":""}
+finished 2026-12-05 17:22:46 UTC (exit 0)

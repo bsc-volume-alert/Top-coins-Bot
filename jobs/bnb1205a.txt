@@ -1,0 +1,111 @@
+job bnb1205a · bnb_probe.mjs DB 2000 · started 2026-12-05 16:18:36 UTC
+bnb_probe · 2026-12-05T16:18:36 UTC · window 2000 blocks
+  https://bsc-rpc.publicnode.com → block 137601672 in 202 ms · getLogs OK (0 Four.meme logs in 20 blocks)
+  https://bsc.drpc.org → block 137601672 in 419 ms · getLogs OK (0 Four.meme logs in 20 blocks)
+  https://1rpc.io/bnb → no answer: Unexpected token 'o', "forbidden" is not valid JSON
+  https://binance.llamarpc.com → no answer: fetch failed
+  https://bsc-dataseed.bnbchain.org → block 137601676 in 58 ms · getLogs REFUSED: limit exceeded
+  https://rpc.ankr.com/bsc → no answer: Unauthorized: You must authenticate your request with an API key. Crea
+
+using https://bsc-rpc.publicnode.com · blocks 137599677–137601677 = 900 s (0.450 s a block) · ×96 = one day
+
+== FOUR.MEME CONTRACT LOAD ==
+270 logs in the window → 25,920 a day · 853 bytes each as a websocket message → 22 MB a day
+  websocket at 0.04 units a byte: 0.9M units a day = 0.03 billion a month
+  distinct tokens with an event: 53 in the window → about 5,088 token-windows a day
+  event 0x7db52723a3b2cdd6… × 96 (9,216 a day)
+  event 0x48063b1239b68b5d… × 96 (9,216 a day)
+  event 0x0a5575b3648bae22… × 27 (2,592 a day)
+  event 0x741ffc4605df2325… × 27 (2,592 a day)
+  event 0x396d5e902b675b03… × 24 (2,304 a day)
+  getLogs gave up at block 137599677: Please specify an address in your request or, to remove restrictions, order a dedicated full node here: https://www.allnodes.com/bnb/host
+
+== LAUNCHPAD SHARE: 0 tokens with a mint in the window (0 mint transfers); looking up the first 0 ==
+
+== GMGN chain=bsc with our key (calls 3 s apart) ==
+rank (5m by volume): 20 rows · row fields: id, chain, address, name, symbol, logo, price, price_change_percent, price_change_percent1m, price_change_percent5m, price_change_percent1h, volume, liquidity, market_cap, total_supply, initial_liquidity, history_highest_market_cap, swaps, buys, sells, holder_count, top_10_holder_rate, open_timestamp, creation_timestamp, pool_type, pool_type_str, launchpad, launchpad_platform, launchpad_status, exchange, twitter_username, website, telegram, renounced_mint, renounced_freeze_account, burn_ratio, burn_status, dev_token_burn_amount, dev_token_burn_ratio, creator, creator_token_status, creator_close, hot_level, is_show_alert, is_wash_trading, image_dup, dexscr_ad, dexscr_update_link, cto_flag, twitter_change_flag, twitter_rename_count, twitter_del_post_token_count, twitter_create_token_count, rat_trader_amount_rate, bluechip_owner_percentage, rug_ratio, sniper_count, smart_degen_count, renown
+  ZEC 0x1ba42e5193dfa8b03d15dd1b86a3113bbbef8eeb mc 167166000 vol 80175 holders 44946 launchpad  age 3273431 min
+  FXIon 0x9b8e987e6fec8cf1380c4dca7071e2c7853aeea1 mc 3097500 vol 45057 holders 152145 launchpad  age 389859 min
+  CMC20 0x2f8a339b5889ffac4c5a956787cda593b3c36867 mc 1504580 vol 24365 holders 41649 launchpad  age 577609 min
+  BASED 0x1d28d989f9e3ccb8b15d0cec601734514f958e4d mc 2915030 vol 12196 holders 36105 launchpad  age 395103 min
+  JCT 0xea37a8de1de2d9d10772eeb569e28bfa5cb17707 mc 7228180 vol 10789 holders 18333 launchpad  age 582095 min
+  Artex 0x1c9c0d2fb9bd9e33729c2784dae2586eb1a27777 mc 13298 vol 10337 holders 149 launchpad flap age 42 min
+  miao 0x0e6ddc488ec8f739dc32291e7cdd8fe511227777 mc 331227 vol 9634 holders 1034 launchpad flap age 1459 min
+  STBL 0x8dedf84656fa932157e27c060d8613824e7979e3 mc 9314970 vol 8442 holders 15937 launchpad  age 649102 min
+  WoD 0xb994882a1b9bd98a71dd6ea5f61577c42848b0e8 mc 11587800 vol 5734 holders 173884 launchpad  age 1251568 min
+  哈基米 0x82ec31d69b3c289e541b50e30681fd1acad24444 mc 8794020 vol 4460 holders 72551 launchpad fourmeme age 610150 min
+  龙虾 0xeccbb861c0dda7efd964010085488b69317e4444 mc 7136080 vol 4238 holders 93032 launchpad fourmeme age 405088 min
+  GCC 0xb98731ded1a63e3e749eb2a42338fa8d908f7777 mc 101356 vol 3250 holders 847 launchpad flap age 2998 min
+  bibi 0x6fc563428b3d6cdd151cb57f0ca5859615c02260 mc 262253 vol 2573 holders 6155 launchpad  age 18758 min
+  FIST 0xc9882def23bc42d53895b8361d0b1edc7570bc6a mc 47988800 vol 2426 holders 143699 launchpad  age 2604027 min
+  机遇 0x3215d1d0865b51de1a90da9598f531f824927777 mc 74429 vol 2317 holders 767 launchpad flap age 1268 min
+  奶蛙 0xa184d5ad47c9e756117c6590371bee0d0d477777 mc 2434270 vol 2245 holders 3453 launchpad flap age 158482 min
+  표표 0xc71697ea2cac357d16284a7b8be9712b28a97777 mc 10299 vol 2006 holders 134 launchpad flap age 41 min
+  Moolah 0xbab528425edb1e0e36d3719bc3307d9c8cce8888 mc 41139200 vol 1998 holders 48606 launchpad  age 796987 min
+  BEM 0x5ce033b2bfca3af30b3e8c8457deaf776a8b695a mc 4118020 vol 1621 holders 16743 launchpad  age 152853 min
+  BNC4 0x7c8d5502b544ddaf8852fc46d1174e34876d545c mc 2817920 vol 1247 holders 71950 launchpad  age 127539 min
+
+-- 0xf890972ee57bbfc4fae75954ffdbeb0eca6effff (28 Four.meme events in the window) --
+  info in 133 ms: 爆仓日 holders 37 price [object Object] age 18 min launchpad fourmeme
+  top-level fields: address, symbol, name, decimals, logo, banner, biggest_pool_address, open_timestamp, migrated_timestamp, holder_count, circulating_supply, total_supply, max_supply, liquidity, creation_timestamp, standard, trade_fee, total_fee, og, image_dup_count, visiting_count, launchpad, launchpad_status, launchpad_progress, launchpad_platform, migrated_pool, migration_market_cap, migration_market_cap_quote, ath_price, locked_ratio, price, pool, dev, link, stat, wallet_tags_stat, fee_distribution
+  stat: holder_count=37 · signal_count=0 · degen_call_count=0 · top_rat_trader_percentage=0.0002 · top_bundler_trader_percentage=0 · top_entrapment_trader_percentage=0.001 · top_bot_degen_percentage=0.0007 · creator_created_count=1 · bot_degen_count=20 · bot_degen_rate=0.0007 · fresh_wallet_rate=0 · top_10_holder_rate=0.0067 · dev_team_hold_rate=0 · creator_hold_rate=0 · creator_token_balance=0 · private_vault_hold_rate=0 · top70_sniper_hold_rate=0
+  wallet_tags_stat: smart_wallets=0 · fresh_wallets=0 · renowned_wallets=0 · creator_wallets=1 · sniper_wallets=0 · rat_trader_wallets=0 · whale_wallets=0 · top_wallets=1 · bundler_wallets=0
+  dev: creator_token_balance=0 · creator_token_status=creator_hold · top_10_holder_rate=0.0067 · dexscr_ad=0 · dexscr_update_link=0 · cto_flag=0 · dexscr_boost_fee=0 · dexscr_trending_bar=0 · dexscr_ad_ts=0 · dexscr_update_link_ts=0 · dexscr_boost_ts=0 · dexscr_trending_bar_ts=0 · twitter_del_post_token_count=0 · twitter_create_token_count=0 · fund_from= · fund_from_ts=0 · creator_open_count=0 · offchain=false
+  pool: quote_symbol=USDT · liquidity=46.197959207324104 · base_reserve=792804691.646314295 · quote_reserve=23.098979603662050393 · initial_liquidity=0 · initial_base_reserve=800000000 · initial_quote_reserve=0 · creation_timestamp=1796486476 · base_reserve_value=2565.8517349543852727239325 · quote_reserve_value=23.0395020410805809794430643 · quote_vault_address= · base_vault_address= · creator= · exchange=爆仓日/USDT · fee_ratio=0
+  fee-like fields: trade_fee=0 · total_fee=0.000693108412074004 · pool.fee_ratio=0 · dev.dexscr_boost_fee=0
+  security: is_show_alert=false · top_10_holder_rate=0.0067 · burn_ratio=0 · burn_status= · dev_token_burn_amount=0 · dev_token_burn_ratio=0 · is_open_source=true · open_source=1 · is_blacklist=false · blacklist=0 · is_honeypot=false · honeypot=0 · is_renounced=true · renounced=1 · renounced_freeze_account=false · renounced_mint=false · can_sell=0 · can_not_sell=0 · buy_tax=0.03 · sell_tax=0.03 · average_tax=0.03 · high_tax=0.03 · hide_risk=false
+
+-- 0x2ebd6c638a6a5eb18a9c5358977247751d88ffff (22 Four.meme events in the window) --
+  info in 105 ms: 加密领头羊 holders 3657 price [object Object] age 56 min launchpad fourmeme
+  top-level fields: address, symbol, name, decimals, logo, banner, biggest_pool_address, open_timestamp, migrated_timestamp, holder_count, circulating_supply, total_supply, max_supply, liquidity, creation_timestamp, standard, trade_fee, total_fee, og, image_dup_count, visiting_count, launchpad, launchpad_status, launchpad_progress, launchpad_platform, migrated_pool, migration_market_cap, migration_market_cap_quote, ath_price, locked_ratio, price, pool, dev, link, stat, wallet_tags_stat, fee_distribution
+  stat: holder_count=3657 · signal_count=0 · degen_call_count=0 · top_rat_trader_percentage=0 · top_bundler_trader_percentage=0.4172 · top_entrapment_trader_percentage=0.0069 · top_bot_degen_percentage=0 · creator_created_count=1 · bot_degen_count=72 · bot_degen_rate=0 · fresh_wallet_rate=0 · top_10_holder_rate=0.1695 · dev_team_hold_rate=0.3885997522 · creator_hold_rate=0 · creator_token_balance=0 · private_vault_hold_rate=0 · top70_sniper_hold_rate=0.3885997522
+  wallet_tags_stat: smart_wallets=0 · fresh_wallets=0 · renowned_wallets=0 · creator_wallets=30 · sniper_wallets=0 · rat_trader_wallets=1 · whale_wallets=0 · top_wallets=12 · bundler_wallets=34
+  dev: creator_token_balance=0 · creator_token_status= · top_10_holder_rate=0.1695 · dexscr_ad=0 · dexscr_update_link=0 · cto_flag=0 · dexscr_boost_fee=0 · dexscr_trending_bar=0 · dexscr_ad_ts=0 · dexscr_update_link_ts=0 · dexscr_boost_ts=0 · dexscr_trending_bar_ts=0 · twitter_del_post_token_count=0 · twitter_create_token_count=0 · fund_from= · fund_from_ts=0 · creator_open_count=0 · offchain=false
+  pool: quote_symbol=USDT · liquidity=9702.179848348027 · base_reserve=170457146.237725513 · quote_reserve=4851.089924174013187612 · initial_liquidity=3883.4951456310678 · initial_base_reserve=411400247.831432935 · initial_quote_reserve=1941.747572815533977967 · creation_timestamp=1796484182 · base_reserve_value=3173.881210202980023742147 · quote_reserve_value=4851.481844961164046877626523133448 · quote_vault_address= · base_vault_address= · creator= · exchange=加密领头羊/USDT · fee_ratio=0
+  fee-like fields: trade_fee=0.001376204315985678 · total_fee=0.010287101575539744 · pool.fee_ratio=0 · dev.dexscr_boost_fee=0
+  security: is_show_alert=false · top_10_holder_rate=0.1695 · burn_ratio=0 · burn_status= · dev_token_burn_amount=0 · dev_token_burn_ratio=0 · is_open_source=true · open_source=1 · is_blacklist=false · blacklist=0 · is_honeypot=false · honeypot=0 · is_renounced=true · renounced=1 · renounced_freeze_account=false · renounced_mint=false · can_sell=0 · can_not_sell=0 · buy_tax=0.02 · sell_tax=0.02 · average_tax=0.02 · high_tax=0.02 · hide_risk=false
+
+-- 0x9626befdd2dc27e3e3fc8ba6a201eacb4a87ffff (12 Four.meme events in the window) --
+  info in 126 ms: 爆仓人生 holders 23275 price [object Object] age 732 min launchpad fourmeme
+  top-level fields: address, symbol, name, decimals, logo, banner, biggest_pool_address, open_timestamp, migrated_timestamp, holder_count, circulating_supply, total_supply, max_supply, liquidity, creation_timestamp, standard, trade_fee, total_fee, og, image_dup_count, visiting_count, launchpad, launchpad_status, launchpad_progress, launchpad_platform, migrated_pool, migration_market_cap, migration_market_cap_quote, ath_price, locked_ratio, price, pool, dev, link, stat, wallet_tags_stat, fee_distribution
+  stat: holder_count=23275 · signal_count=0 · degen_call_count=0 · top_rat_trader_percentage=0 · top_bundler_trader_percentage=0.5707 · top_entrapment_trader_percentage=0.0033 · top_bot_degen_percentage=0 · creator_created_count=1 · bot_degen_count=73 · bot_degen_rate=0 · fresh_wallet_rate=0.0003 · top_10_holder_rate=0.1902 · dev_team_hold_rate=0.5707006369 · creator_hold_rate=0 · creator_token_balance=0 · private_vault_hold_rate=0 · top70_sniper_hold_rate=0.5707006369
+  wallet_tags_stat: smart_wallets=0 · fresh_wallets=5 · renowned_wallets=0 · creator_wallets=30 · sniper_wallets=0 · rat_trader_wallets=2 · whale_wallets=0 · top_wallets=10 · bundler_wallets=30
+  dev: creator_token_balance=0 · creator_token_status= · top_10_holder_rate=0.1902 · dexscr_ad=0 · dexscr_update_link=0 · cto_flag=0 · dexscr_boost_fee=0 · dexscr_trending_bar=0 · dexscr_ad_ts=0 · dexscr_update_link_ts=0 · dexscr_boost_ts=0 · dexscr_trending_bar_ts=0 · twitter_del_post_token_count=0 · twitter_create_token_count=2 · fund_from= · fund_from_ts=0 · creator_open_count=0 · offchain=false
+  pool: quote_symbol=USDT · liquidity=12465.430821857823 · base_reserve=106875106.717742221 · quote_reserve=6232.715410928911252701 · initial_liquidity=7766.9902912621355 · initial_base_reserve=229299363.057279912 · initial_quote_reserve=3883.49514563106795567 · creation_timestamp=1796443652 · base_reserve_value=2704.021104414663522161297 · quote_reserve_value=6236.64838555186679575503620035605 · quote_vault_address= · base_vault_address= · creator= · exchange=爆仓人生/USDT · fee_ratio=0
+  fee-like fields: trade_fee=0.000339407804242292 · total_fee=0.019110150665088577 · pool.fee_ratio=0 · dev.dexscr_boost_fee=0
+  security: is_show_alert=false · top_10_holder_rate=0.1902 · burn_ratio=0 · burn_status= · dev_token_burn_amount=0 · dev_token_burn_ratio=0 · is_open_source=true · open_source=1 · is_blacklist=false · blacklist=0 · is_honeypot=false · honeypot=0 · is_renounced=true · renounced=1 · renounced_freeze_account=false · renounced_mint=false · can_sell=0 · can_not_sell=0 · buy_tax=0.02 · sell_tax=0.03 · average_tax=0.025 · high_tax=0.03 · hide_risk=false
+
+-- 0x147019c9f6f122c5b8c864b78669f05ae50effff (10 Four.meme events in the window) --
+  info in 116 ms: EQD holders 1901 price [object Object] age 134190 min launchpad fourmeme
+  top-level fields: address, symbol, name, decimals, logo, banner, biggest_pool_address, open_timestamp, migrated_timestamp, holder_count, circulating_supply, total_supply, max_supply, liquidity, creation_timestamp, standard, trade_fee, total_fee, og, image_dup_count, visiting_count, launchpad, launchpad_status, launchpad_progress, launchpad_platform, migrated_pool, migration_market_cap, migration_market_cap_quote, ath_price, locked_ratio, price, pool, dev, link, stat, wallet_tags_stat, fee_distribution
+  stat: holder_count=1901 · signal_count=0 · degen_call_count=0 · top_rat_trader_percentage=0 · top_bundler_trader_percentage=0 · top_entrapment_trader_percentage=0.0447 · top_bot_degen_percentage=0.0119 · creator_created_count=1 · bot_degen_count=221 · bot_degen_rate=0.0119 · fresh_wallet_rate=0.0447 · top_10_holder_rate=0.3897 · dev_team_hold_rate=0.1924938618 · creator_hold_rate=0.1925 · creator_token_balance=192500000 · private_vault_hold_rate=0 · top70_sniper_hold_rate=0.1924938618
+  wallet_tags_stat: smart_wallets=2 · fresh_wallets=68 · renowned_wallets=1 · creator_wallets=1 · sniper_wallets=0 · rat_trader_wallets=0 · whale_wallets=0 · top_wallets=85 · bundler_wallets=0
+  dev: creator_token_balance=192500000 · creator_token_status=creator_hold · top_10_holder_rate=0.3897 · dexscr_ad=0 · dexscr_update_link=0 · cto_flag=0 · dexscr_boost_fee=0 · dexscr_trending_bar=0 · dexscr_ad_ts=0 · dexscr_update_link_ts=0 · dexscr_boost_ts=0 · dexscr_trending_bar_ts=0 · twitter_del_post_token_count=1 · twitter_create_token_count=7 · fund_from_ts=1788434902 · creator_open_count=0 · offchain=false
+  pool: quote_symbol=WBNB · liquidity=5012.422776316786 · base_reserve=265720600.047402267 · quote_reserve=6.102547026792548354 · initial_liquidity=0 · initial_base_reserve=0 · initial_quote_reserve=0 · creation_timestamp=1788436184 · base_reserve_value=2488.8873324226160689663059 · quote_reserve_value=4642.40897183689776018071810178 · quote_vault_address= · base_vault_address= · creator= · exchange=EQD/WBNB · fee_ratio=0
+  fee-like fields: trade_fee=0.08866856097509623 · total_fee=0.26492951376863527 · pool.fee_ratio=0 · dev.dexscr_boost_fee=0
+  security: is_show_alert=false · top_10_holder_rate=0.3897 · burn_ratio=0 · burn_status= · dev_token_burn_amount=0 · dev_token_burn_ratio=0 · is_open_source=true · open_source=1 · is_blacklist=false · blacklist=0 · is_honeypot=false · honeypot=0 · is_renounced=true · renounced=1 · renounced_freeze_account=false · renounced_mint=false · can_sell=0 · can_not_sell=0 · buy_tax=0.03 · sell_tax=0.03 · average_tax=0.03 · high_tax=0.03 · hide_risk=false
+
+-- 0x1ba42e5193dfa8b03d15dd1b86a3113bbbef8eeb (GMGN 5-minute volume list) --
+  info in 112 ms: ZEC holders 44947 price [object Object] age 3273432 min launchpad 
+  top-level fields: address, symbol, name, decimals, logo, banner, biggest_pool_address, open_timestamp, migrated_timestamp, holder_count, circulating_supply, total_supply, max_supply, liquidity, creation_timestamp, standard, trade_fee, total_fee, og, image_dup_count, visiting_count, launchpad, launchpad_status, launchpad_progress, launchpad_platform, migrated_pool, migration_market_cap, migration_market_cap_quote, ath_price, locked_ratio, price, pool, dev, link, stat, wallet_tags_stat, fee_distribution
+  stat: holder_count=44947 · signal_count=0 · degen_call_count=0 · top_rat_trader_percentage=0 · top_bundler_trader_percentage=0.0175 · top_entrapment_trader_percentage=0.9399 · top_bot_degen_percentage=0.0067 · creator_created_count=14 · bot_degen_count=104 · bot_degen_rate=0.0067 · fresh_wallet_rate=0.0003 · top_10_holder_rate=0.8269 · dev_team_hold_rate=0 · creator_hold_rate=0 · creator_token_balance=0 · private_vault_hold_rate=0 · top70_sniper_hold_rate=0
+  wallet_tags_stat: smart_wallets=436 · fresh_wallets=1000 · renowned_wallets=155 · creator_wallets=3 · sniper_wallets=24 · rat_trader_wallets=0 · whale_wallets=245 · top_wallets=12 · bundler_wallets=1000
+  dev: creator_token_balance=0 · creator_token_status=creator_close · top_10_holder_rate=0.8269 · dexscr_ad=0 · dexscr_update_link=0 · cto_flag=0 · dexscr_boost_fee=0 · dexscr_trending_bar=0 · dexscr_ad_ts=0 · dexscr_update_link_ts=0 · dexscr_boost_ts=0 · dexscr_trending_bar_ts=0 · twitter_del_post_token_count=0 · twitter_create_token_count=14 · fund_from= · fund_from_ts=0 · creator_open_count=0 · offchain=false
+  pool: quote_symbol=BTCB · liquidity=2455493.194042902 · base_reserve=356.397470255486065247 · quote_reserve=28.847137987596720146 · initial_liquidity=0 · initial_base_reserve=2.679047797296367073 · initial_quote_reserve=0.047975509142771832 · creation_timestamp=1763466228 · base_reserve_value=272885.95687983653171354094563397 · quote_reserve_value=1228458.35079643817071392086500714 · quote_vault_address= · base_vault_address= · creator= · exchange=uniswap_v3 · fee_ratio=0
+  fee-like fields: trade_fee=3.8414384819717173 · total_fee=91.38461393671764 · pool.fee_ratio=0 · dev.dexscr_boost_fee=0
+  security: is_show_alert=false · top_10_holder_rate=0.8269 · burn_ratio=0 · burn_status= · dev_token_burn_amount=0 · dev_token_burn_ratio=0 · is_open_source=true · open_source=1 · blacklist=-1 · is_honeypot=false · honeypot=0 · is_renounced=true · renounced=1 · renounced_freeze_account=false · renounced_mint=false · can_sell=0 · can_not_sell=0 · buy_tax=0 · sell_tax=0 · average_tax=0 · high_tax=0 · hide_risk=false
+
+-- 0x9b8e987e6fec8cf1380c4dca7071e2c7853aeea1 (GMGN 5-minute volume list) --
+  info in 107 ms: FXIon holders 152149 price [object Object] age 389859 min launchpad 
+  top-level fields: address, symbol, name, decimals, logo, banner, biggest_pool_address, open_timestamp, migrated_timestamp, holder_count, circulating_supply, total_supply, max_supply, liquidity, creation_timestamp, standard, trade_fee, total_fee, og, image_dup_count, visiting_count, launchpad, launchpad_status, launchpad_progress, launchpad_platform, migrated_pool, migration_market_cap, migration_market_cap_quote, ath_price, locked_ratio, price, pool, dev, link, stat, wallet_tags_stat, fee_distribution
+  stat: holder_count=152148 · signal_count=0 · degen_call_count=0 · top_rat_trader_percentage=0 · top_bundler_trader_percentage=0.0612 · top_entrapment_trader_percentage=0.6496 · top_bot_degen_percentage=0.0297 · creator_created_count=6 · bot_degen_count=375 · bot_degen_rate=0.0297 · fresh_wallet_rate=0.0014 · top_10_holder_rate=0.1791 · dev_team_hold_rate=0 · creator_hold_rate=0 · creator_token_balance=0 · private_vault_hold_rate=0 · top70_sniper_hold_rate=0.0006218191
+  wallet_tags_stat: smart_wallets=723 · fresh_wallets=1000 · renowned_wallets=226 · creator_wallets=1 · sniper_wallets=1000 · rat_trader_wallets=0 · whale_wallets=32 · top_wallets=210 · bundler_wallets=1000
+  dev: creator_token_balance=0 · creator_token_status=creator_close · top_10_holder_rate=0.1791 · dexscr_ad=0 · dexscr_update_link=0 · cto_flag=0 · dexscr_boost_fee=0 · dexscr_trending_bar=0 · dexscr_ad_ts=0 · dexscr_update_link_ts=0 · dexscr_boost_ts=0 · dexscr_trending_bar_ts=0 · twitter_del_post_token_count=0 · twitter_create_token_count=0 · fund_from= · fund_from_ts=1773088955 · creator_open_count=0 · offchain=false
+  pool: quote_symbol=USDT · liquidity=543323.1386663329 · base_reserve=14292.76519720231800034 · quote_reserve=271661.569333166493846712 · initial_liquidity=0 · initial_base_reserve=2814 · initial_quote_reserve=0 · creation_timestamp=1788841319 · base_reserve_value=447271.3914941516007522685276936 · quote_reserve_value=271609.27719768555262831144640712 · quote_vault_address= · base_vault_address= · creator= · exchange=pancake_v3 · fee_ratio=0
+  fee-like fields: trade_fee=16.970028758491768 · total_fee=70.7705891438343 · pool.fee_ratio=0 · dev.dexscr_boost_fee=0
+  security: is_show_alert=false · top_10_holder_rate=0.1791 · burn_ratio=0 · burn_status= · dev_token_burn_amount=0 · dev_token_burn_ratio=0 · is_open_source=true · open_source=1 · blacklist=-1 · is_honeypot=false · honeypot=0 · is_renounced=true · renounced=1 · renounced_freeze_account=false · renounced_mint=false · can_sell=0 · can_not_sell=0 · buy_tax=0 · sell_tax=0 · average_tax=0 · high_tax=0 · hide_risk=false
+
+GMGN calls 13 · counters {"calls":13,"errors":0,"limited":0,"lastErr":""} · limit headers {"x-ratelimit-limit":"5","x-ratelimit-remaining":"3"}
+
+done in 54 s · RPC calls 21
+finished 2026-12-05 16:19:30 UTC (exit 0)

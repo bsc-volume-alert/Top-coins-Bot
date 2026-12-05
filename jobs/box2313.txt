@@ -1,0 +1,19 @@
+job box2313 · montra_box.mjs DB · started 2026-12-04 23:09:03 UTC
+http 200 page bytes 38807
+ Top coins on Elysium recorder's coins only — chain list not answering 
+ 1 HELIOS Axiom $82.3K $0.0000823 
+ 2 KURVO Axiom $59.7K $0.0000597 
+ 3 LETHE Axiom $18.4K $0.0000184 
+ 4 TRBN Axiom $16.6K $0.0000166 
+ 5 ELIZE Axiom $12.1K $0.0000121 
+ 6 OSREN Axiom $11.1K $0.0000111 
+ 7 PLATOMUS Axiom $10.4K $0.0000104 
+ 8 OMBR Axiom $9.8K $0.00000980 
+ 9 OFR Axiom $8.6K $0.00000857 
+ 10 QNTM Axiom $7.9K $0.00000792 
+ 11 KRYOS Axiom $6.5K $0.00000651 
+ 12 SENTINEL Axiom $6.4K $0.00000643 
+
+
+topErr 2
+finished 2026-12-04 23:09:04 UTC (exit 0)

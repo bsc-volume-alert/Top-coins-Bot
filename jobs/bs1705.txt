@@ -1,0 +1,27 @@
+job bs1705 · buy_speed.mjs DB 48 · started 2026-12-05 17:04:05 UTC
+
+BUY orders 72 · states {"confirmed":71,"failed":1}
+ made → sent       n 71 · median 0.2 s · 75% 0.5 s · 90% 1.2 s · max 4.5 s
+ sent → confirmed  n 71 · median 0.7 s · 75% 0.8 s · 90% 0.9 s · max 4.1 s
+ made → confirmed  n 71 · median 0.9 s · 75% 1.2 s · 90% 2.1 s · max 5.2 s
+ failed because: {"never sent (stopped before signing)":1}
+
+SELL orders 71 · states {"confirmed":71}
+ made → sent       n 71 · median 0.2 s · 75% 0.3 s · 90% 0.6 s · max 1.1 s
+ sent → confirmed  n 71 · median 0.7 s · 75% 0.8 s · 90% 1.5 s · max 12.3 s
+ made → confirmed  n 71 · median 0.9 s · 75% 1.1 s · 90% 1.8 s · max 12.5 s
+
+CONFIRM tap → order made  n 35 · median 0.0 s · 75% 0.0 s · 90% 0.0 s · max 0.0 s
+17:03:25 buy rule confirmed send 0.5 conf 1.0 
+17:01:42 sell confirm-trail rebuy confirmed send 0.3 conf 12.5 
+16:59:20 buy rule confirmed send 0.9 conf 5.0 
+16:54:15 buy rule confirmed send 1.2 conf 2.0 
+14:55:18 sell confirm-trail rebuy confirmed send 0.2 conf 0.9 
+14:46:35 buy rule confirmed send 0.1 conf 0.7 
+13:36:53 sell confirm-trail rebuy confirmed send 0.1 conf 1.5 
+12:12:43 buy rule confirmed send 0.1 conf 0.8 
+02:13:51 sell confirm-trail 489 confirmed send 0.2 conf 0.9 
+01:37:43 buy rule confirmed send 1.2 conf 2.0 
+19:42:05 sell confirm-trail 415 confirmed send 0.1 conf 1.1 
+19:37:11 sell hand confirmed send 0.1 conf 1.0 
+finished 2026-12-05 17:04:06 UTC (exit 0)

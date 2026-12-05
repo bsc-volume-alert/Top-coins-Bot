@@ -1,0 +1,30 @@
+job pads1205eth · chain_pads.mjs DB eth · started 2026-12-05 17:23:56 UTC
+
+== trenches new_creation: 14 coins · created over 854.4 min → 24 a day at this pace ==
+  pool_uniswap_v2: 8 (57%) · median mc $11200 · max $448993330 · over $50K: 3 · over $100K: 3
+  clanker: 5 (36%) · median mc $3 · max $26097447000 · over $50K: 1 · over $100K: 1
+  pool_uniswap_v3: 1 (7%) · median mc $8098 · max $8098 · over $50K: 0 · over $100K: 0
+  row fields: address, bot_degen_count, bot_degen_rate, bundler_trader_amount_rate, burn_status, buy_tax, buys_24h, callout_count, chain, complete_timestamp, created_timestamp, creator, creator_balance_rate, creator_created_inner_count, creator_created_open_count, creator_created_open_ratio, creator_token_status, cto_flag, dev_team_hold_rate, dev_token_burn_amount, dev_token_burn_ratio, dexscr_ad, dexscr_boost_fee, dexscr_trending_bar, dexscr_update_link, entrapment_ratio, exchange, fee_params, fresh_wallet_rate, fund_from, fund_from_address, fund_from_ts, hd_c, holder_count, image_dup, is_honeypot, is_wash_trading, launchpad, launchpad_platform, launchpad_status, liquidity, market_cap, mk, name, net_buy_
+
+== trenches near_completion: 6 coins · created over 846.2 min → 10 a day at this pace ==
+  pool_uniswap_v2: 5 (83%) · median mc $9292 · max $448993330 · over $50K: 1 · over $100K: 1
+  pool_uniswap_v3: 1 (17%) · median mc $8098 · max $8098 · over $50K: 0 · over $100K: 0
+  row fields: address, bot_degen_count, bot_degen_rate, bundler_trader_amount_rate, burn_status, buy_tax, buys_24h, callout_count, chain, complete_timestamp, created_timestamp, creator, creator_balance_rate, creator_created_inner_count, creator_created_open_count, creator_created_open_ratio, creator_token_status, cto_flag, dev_team_hold_rate, dev_token_burn_amount, dev_token_burn_ratio, dexscr_ad, dexscr_boost_fee, dexscr_trending_bar, dexscr_update_link, entrapment_ratio, exchange, fee_params, fresh_wallet_rate, fund_from, fund_from_address, fund_from_ts, hd_c, holder_count, image_dup, is_honeypot, is_wash_trading, launchpad, launchpad_platform, launchpad_status, liquidity, market_cap, mk, name, net_buy_
+
+completed: error GMGN rate limited
+rank 1h: error GMGN rate limited
+rank 24h: error GMGN rate limited
+
+GMGN {"calls":5,"errors":0,"limited":3,"lastErr":""}
+
+-- STABLE 0x04ed6730efa1b3a6e8baa372b4cf3a578ebb0e35 · pool_uniswap_v3 · holders 33 · age 1321 min · trade_fee 0.003319835631753313 · total_fee 0.06640849439677057 · progress 0 · status 0
+  stat: holder_count=33 · signal_count=0 · degen_call_count=0 · top_rat_trader_percentage=0 · top_bundler_trader_percentage=0 · top_entrapment_trader_percentage=0 · top_bot_degen_percentage=0 · creator_created_count=0 · bot_degen_count=0 · bot_degen_rate=0 · fresh_wallet_rate=0 · top_10_holder_rate=0.8382 · dev_team_hold_rate=0 · creator_hold_rate=0.6815 · creator_token_balance=174464000 · private_vault_hold_rate=0 · top70_sniper_hold_rate=0
+  wallet_tags_stat: smart_wallets=11 · fresh_wallets=3 · renowned_wallets=2 · creator_wallets=0 · sniper_wallets=0 · rat_trader_wallets=0 · whale_wallets=0 · top_wallets=7 · bundler_wallets=0
+  security: is_show_alert=true · top_10_holder_rate=0.8382 · burn_ratio=0 · dev_token_burn_amount=0 · dev_token_burn_ratio=0 · is_open_source=true · open_source=1 · blacklist=-1 · honeypot=-1 · is_renounced=true · renounced=1 · renounced_freeze_account=false · renounced_mint=false · can_sell=0 · can_not_sell=0 · buy_tax=0 · sell_tax=0 · average_tax=0 · high_tax=0 · hide_risk=false
+
+-- Casper 0x0df2d659197b13d6e62c00a0eb1244d4bbff2705 · pool_uniswap_v2 · holders 21 · age 485 min · trade_fee 0 · total_fee 0.004762090844672947 · progress 0 · status 0
+  stat: holder_count=21 · signal_count=0 · degen_call_count=0 · top_rat_trader_percentage=0 · top_bundler_trader_percentage=0 · top_entrapment_trader_percentage=0 · top_bot_degen_percentage=0 · creator_created_count=0 · bot_degen_count=0 · bot_degen_rate=0 · fresh_wallet_rate=0 · top_10_holder_rate=0.3923 · dev_team_hold_rate=0 · creator_hold_rate=0 · creator_token_balance=0 · private_vault_hold_rate=0 · top70_sniper_hold_rate=0
+  wallet_tags_stat: smart_wallets=0 · fresh_wallets=0 · renowned_wallets=0 · creator_wallets=0 · sniper_wallets=0 · rat_trader_wallets=0 · whale_wallets=0 · top_wallets=2 · bundler_wallets=0
+  security: is_show_alert=true · top_10_holder_rate=0.3923 · burn_ratio=0 · dev_token_burn_amount=0 · dev_token_burn_ratio=0 · is_open_source=true · open_source=1 · blacklist=-1 · is_honeypot=true · honeypot=1 · is_renounced=false · renounced=0 · renounced_freeze_account=false · renounced_mint=false · can_sell=0 · can_not_sell=0 · buy_tax=0 · sell_tax=0.0531 · average_tax=0.050881 · high_tax=0.0526 · hide_risk=false
+chain eth · GMGN {"calls":10,"errors":0,"limited":3,"lastErr":""}
+finished 2026-12-05 17:25:14 UTC (exit 0)

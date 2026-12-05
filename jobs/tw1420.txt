@@ -1,0 +1,10 @@
+job tw1420 · tw_stats.mjs DB x 10000 50000 · started 2026-12-05 14:17:14 UTC
+TWEET-20K readings 2026-12-04T19:05 to 2026-12-05T12:10 UTC; coins 30376; read 1113; not read 27933; with a Twitter link 828; reached $100K 61
+band | coins | with link | $100K+ | % | $500K+ | $1M+
+no account found | 329 | 50 | 7 | 2.1% | 1 | 1
+<1K | 209 | 206 | 14 | 6.7% | 1 | 0
+1K-5K | 99 | 97 | 7 | 7.1% | 0 | 0
+5K-20K | 111 | 110 | 14 | 12.6% | 0 | 0
+20K-100K | 133 | 133 | 10 | 7.5% | 0 | 0
+100K+ | 232 | 232 | 9 | 3.9% | 0 | 0
+finished 2026-12-05 14:18:47 UTC (exit 0)

@@ -1,0 +1,17 @@
+job pc2309 · montra_pc.mjs DB · started 2026-12-04 23:07:57 UTC
+fields: id,chain,address,name,symbol,logo,price,price_change_percent,price_change_percent1m,price_change_percent5m,price_change_percent1h,volume,liquidity,market_cap,total_supply,initial_liquidity,history_highest_market_cap,swaps,buys,sells,holder_count,top_10_holder_rate,open_timestamp,creation_timestamp,pool_type,pool_type_str,launchpad,launchpad_platform,launchpad_status,exchange,twitter_username,website,telegram,renounced_mint,renounced_freeze_account,burn_ratio,burn_status,dev_token_burn_amount,dev_token_burn_ratio,creator,creator_token_status,creator_close,hot_level,is_show_alert,is_wash_trading,image_dup,dexscr_ad,dexscr_update_link,cto_flag,twitter_change_flag,twitter_rename_count,twitter_del_post_token_count,twitter_create_token_count,rat_trader_amount_rate,bluechip_owner_percentage,rug_ratio,sniper_count,smart_degen_count,renowned_count,bundler_rate,entrapment_ratio,dexscr_trending_bar,dexscr_boost_fee,is_og,gas_fee,is_token_live,start_live_timestamp,end_live_timestamp,tcid,dev_team_hold_rate,top70_sniper_hold_rate,bot_degen_count,buy_tax,sell_tax,is_honeypot,is_renounced,is_open_source,lock_percent,bot_degen_rate,dexscr_ad_ts,dexscr_update_link_ts,dexscr_boost_ts,dexscr_trending_bar_ts,twitter_dup,telegram_dup,website_dup,rank,square_mentions,visiting_count,trans_name,trans_symbol,trans_name_zhcn,trans_symbol_zhcn,launch_quote_address,migrated_pool_exchange
+MONTRA       mc 14190500 price 0.01615 | pc -15.6186 1m -3.79214 5m -6.45701 1h -14.923 | ath mc 131440079
+kHYPE        mc 7247950 price 59.8411 | pc -11.3236 1m -2.22744 5m -4.37588 1h -6.38275 | ath mc 9220357
+KNTQ         mc 6224470 price 0.188568 | pc -8.85087 1m -1.73681 5m -4.26957 1h -6.81974 | ath mc 8742116
+ICE          mc 2427600 price 0.0024276 | pc -45.6986 1m -5.27024 5m -11.8627 1h -25.1818 | ath mc 9680833
+POCKET       mc 1544730 price 0.00154473 | pc -23.9662 1m -10.4258 5m -9.70531 1h -20.576 | ath mc 4180416
+LiquidV      mc 1000610 price 0.00100468 | pc -15.8557 1m -2.23707 5m -3.0036 1h -10.8636 | ath mc 4582573
+HI           mc 909651 price 0.000909651 | pc -20.927 1m 0 5m -1.73108 1h -7.64419 | ath mc 2895030
+LONGCAT      mc 852409 price 0.000871121 | pc -34.0253 1m 0 5m -1.97561 1h -12.0483 | ath mc 2059360
+UNSEEN       mc 587463 price 0.000589154 | pc -24.887 1m -1.66571 5m -8.27814 1h -21.9621 | ath mc 3884565
+ELO          mc 490871 price 5.04287 | pc -17.9122 1m 0 5m -2.98871 1h -6.63057 | ath mc 2480762
+YTR          mc 481373 price 0.000483012 | pc -13.9062 1m -1.35567 5m -3.63091 1h -21.9768 | ath mc 1700511
+e/acc        mc 446371 price 0.000446371 | pc -24.1535 1m 0 5m -0.616892 1h -10.8133 | ath mc 11583757
+EACCAT       mc 354138 price 0.000359995 | pc -8.76388 1m -3.78282 5m -4.72814 1h -16.3108 | ath mc 6068566
+Troy         mc 346715 price 0.000361075 | pc 17.665 1m 2.20693 5m 6.02105 1h -12.8088 | ath mc 802539
+finished 2026-12-04 23:07:57 UTC (exit 0)

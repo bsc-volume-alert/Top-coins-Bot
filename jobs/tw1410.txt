@@ -1,0 +1,378 @@
+job tw1410 · tw_stats.mjs DB 4Y3HqFYc3EP5BMET3Aiy8GU6wCDAZ1gnQw8G9dn7Fvxa · started 2026-12-05 14:14:25 UTC
+ONE 11:53 mc 7705 age 304 null | not bought: market cap $8K (needs over $8K)
+ONE 11:58 mc 3049 age 602 null | not bought: market cap $3K (needs over $8K), holders 58 (needs over 100)
+ONE 12:03 mc 4990 age 904 null | not bought: market cap $5K (needs over $8K), holders 70 (needs over 100)
+ONE 12:08 mc 10695 age 1208 {"link":"https://x.com/StepCoinsol8/status/2129181062882369831","best":{"user":"profimoto","followers":11505,"how":"quoted by the linked tweet"},"accounts":[{"user":"profimoto","followers":11505,"how":"quoted by the linked tweet"},{"user":"DosukaSOL","followers":7601,"how":"tweeted the contract address"},{"user":"StepCoinsol8","followers":669,"how":"posted the linked tweet"},{"user":"kenszuo","fol | not bought: no linked account over 20K followers (biggest @profimoto 11505, quoted by the linked tweet)
+TWEET-20K readings 2026-12-04T19:05 to 2026-12-05T12:10 UTC; coins 30376; read 2443; not read 27933; with a Twitter link 1534; reached $100K 255
+band | coins | with link | $100K+ | % | $500K+ | $1M+
+no account found | 1067 | 166 | 71 | 6.7% | 32 | 17
+<1K | 403 | 400 | 47 | 11.7% | 14 | 4
+1K-5K | 172 | 168 | 20 | 11.6% | 2 | 0
+5K-20K | 176 | 175 | 34 | 19.3% | 10 | 3
+20K-100K | 201 | 201 | 34 | 16.9% | 6 | 2
+100K+ | 424 | 424 | 49 | 11.6% | 15 | 9
+RUNNERS ($100K+) by band:
+5zhu6imU 337495 no account found  mcSeen 0
+BEYwoeYf 1247653 no account found  mcSeen 0
+5PvNkuza 389410 no account found  mcSeen 0
+DcqFQyki 160586 no account found  mcSeen 160586
+3nikJAgo 649728 no account found  mcSeen 453045
+54RNEhFm 900720 no account found  mcSeen 0
+6FP1oJMz 101072 20K-100K @CounterpartyXCP 30713 the coin's Twitter account mcSeen 60635
+FKRVBNMR 189408 <1K @jesusinuz 1 the coin's Twitter account mcSeen 63188
+7RAaWQZe 101139 5K-20K @Arcanemeta_ 6003 posted the linked tweet mcSeen 71676
+FjWmR62X 119529 100K+ @fomo 182139 the coin's Twitter account mcSeen 111640
+s2VUiYCd 119347 <1K @bbaoo777 884 quoted by the linked tweet mcSeen 38892
+BJBqf9cR 100714 20K-100K @xQuantum_Cat 59332 the coin's Twitter account mcSeen 82564
+B9u681mi 994247 <1K @OfficialChadmas 291 the coin's Twitter account mcSeen 171922
+EwgkwrXK 199862 1K-5K @dAssetSOL 1401 the coin's Twitter account mcSeen 199862
+5srnsG91 1021031 5K-20K @jesse_0466 5398 posted the linked tweet mcSeen 626305
+FqjEpM6w 495304 20K-100K @xQuantum_Cat 59331 the coin's Twitter account mcSeen 495304
+AYRZEmGg 110643 <1K @Palunians 410 posted the linked tweet mcSeen 32360
+9cY5ZimL 651755 no account found  mcSeen 460727
+g658HTPQ 154899 1K-5K @Trencherbill77 1995 posted the linked tweet mcSeen 154899
+BagE66Jj 146695 100K+ @fomo 182149 the coin's Twitter account mcSeen 139425
+Bbtv4rer 123584 100K+ @ClaudeDevs 879612 posted the linked tweet mcSeen 92787
+2rCDcfui 120405 no account found  mcSeen 120405
+CQHTXcAp 2001497 20K-100K @solidintel_x 98921 posted the linked tweet mcSeen 1971827
+oTiYTTud 634467 no account found  mcSeen 454676
+A9wsNTmG 331876 no account found  mcSeen 299695
+3oU9eun7 712209 5K-20K @jesse_0466 5416 posted the linked tweet mcSeen 130811
+7tkktHnH 432330 <1K @xoraagent 191 the coin's Twitter account mcSeen 56992
+3KRU5sF7 120014 no account found  mcSeen 120014
+EbMKizjq 450304 no account found  mcSeen 450304
+HKSsaCea 635405 no account found  mcSeen 446497
+CyKoddiE 101204 <1K @furtiveapp 192 the coin's Twitter account mcSeen 88780
+AjnFZMWd 100278 1K-5K @qu_stream 4250 the coin's Twitter account mcSeen 63793
+GgCiqasM 1377658 100K+ @MartinShkreli 639272 posted the linked tweet mcSeen 179100
+H2Xw6ces 195857 <1K @DemocatMemeX 80 the coin's Twitter account mcSeen 15892
+9XxBf5DM 1153608 5K-20K @xWugi_wara 6638 posted the linked tweet mcSeen 312197
+EHjSG2zw 623374 no account found  mcSeen 441267
+GDKgbwK1 177257 100K+ @ilblackdragon 122300 posted the linked tweet mcSeen 142017
+Ho83h5LB 183901 1K-5K @tony080226 1984 tweeted the contract address mcSeen 29327
+EgHxUDiV 611070 <1K @anyquantpad 1 posted the linked tweet mcSeen 609680
+DR5ADHDx 610857 5K-20K @jesse_0466 5425 posted the linked tweet mcSeen 557367
+4YauXgc7 622317 no account found  mcSeen 438127
+2abX5Nko 101698 no account found  mcSeen 57348
+AMFuAnX5 622127 no account found  mcSeen 439301
+JDjis8V7 1202891 100K+ @Gizmodo 2467929 posted the linked tweet mcSeen 1202891
+Aty7S2uq 269785 1K-5K @fox_onrh 3091 the coin's Twitter account mcSeen 174621
+ABRa8fZY 118929 no account found  mcSeen 118929
+5n5ZMSaY 604680 no account found  mcSeen 604126
+21rXpwrb 198760 1K-5K @fox_onrh 3091 the coin's Twitter account mcSeen 198760
+48AabsDn 116399 <1K @theqbitz 52 the coin's Twitter account mcSeen 90864
+7gUTEsyj 518033 no account found  mcSeen 509838
+Dm4mVY6i 117501 no account found  mcSeen 117501
+GXpd7VTq 203132 5K-20K @DanielKuhn77510 7535 posted the linked tweet mcSeen 162604
+9V8kXv83 631080 no account found  mcSeen 452502
+5vGiRyC5 107297 5K-20K @xWugi_wara 6638 posted the linked tweet mcSeen 19591
+5NnvJh9o 127572 100K+ @fomo 182173 the coin's Twitter account mcSeen 127572
+676NtNqc 116460 100K+ @cz_binance 12884161 posted the linked tweet mcSeen 20306
+Ae6jEjVW 1558048 no account found  mcSeen 1505832
+B2t337HP 110494 1K-5K @GemChaserSOL 2514 tweeted the contract address mcSeen 36391
+BkhCkHsT 627836 no account found  mcSeen 445608
+23oC9unb 118885 no account found  mcSeen 118885
+9QdTwQRL 1753109 100K+ @iam_smx 193036 posted the linked tweet mcSeen 1753109
+8jGGkt9Z 141391 no account found  mcSeen 141391
+QNTMzcEg 127824 1K-5K @useDiversiFi 3948 the coin's Twitter account mcSeen 124010
+8LqQFbTr 108595 100K+ @fomo 182182 the coin's Twitter account mcSeen 99315
+FQ7LZpFK 637332 no account found  mcSeen 447877
+AfEF8mHJ 171378 20K-100K @MoonBoySPCX 37713 the coin's Twitter account mcSeen 70077
+F8VV9SWR 101327 5K-20K @thedevrrrrrrr 6945 posted the linked tweet mcSeen 59304
+5khoB6WR 184899 <1K @WagieDotFun 74 the coin's Twitter account mcSeen 184899
+75A6hx4T 101731 no account found  mcSeen 60264
+C5iMf6v9 855845 100K+ @udiWertheimer 228909 posted the linked tweet mcSeen 317994
+7iy7U61E 153728 5K-20K @Dex_trader0 7145 tweeted the contract address mcSeen 153728
+P8ADKqHr 628695 no account found  mcSeen 446899
+Et1vDWym 628695 no account found  mcSeen 446935
+9Yh19bSQ 107704 <1K @Quanything 4 posted the linked tweet mcSeen 90729
+EgKXoc42 2794096 no account found  mcSeen 25793
+41eLefF4 624443 no account found  mcSeen 442393
+FTkiBhUY 517147 <1K @TrumpKey 7 the coin's Twitter account mcSeen 517147
+9izu8Lv9 624198 no account found  mcSeen 446474
+4zuEcKnv 190394 no account found  mcSeen 190394
+9KZ7BMXj 632145 no account found  mcSeen 632145
+53ycyfU8 115997 no account found  mcSeen 115997
+GEmnGSfP 107949 100K+ @udiWertheimer 228924 posted the linked tweet mcSeen 78365
+83HCvPs1 1068327 <1K @Kestrelhyper 4 posted the linked tweet mcSeen 1068327
+BcUrq9sC 107412 no account found  mcSeen 100691
+HcrxkCeF 161367 no account found  mcSeen 112887
+CWxwuEta 447975 no account found  mcSeen 447975
+2668KYZn 107398 no account found  mcSeen 1723
+k9NVqMN7 110454 5K-20K @floatdotxyz 11756 the coin's Twitter account mcSeen 26283
+GHzEZ1o9 101080 1K-5K @LaunchOnPeak 1940 the coin's Twitter account mcSeen 15782
+F7UK9pdV 317404 1K-5K @saplingdotcash 3938 the coin's Twitter account mcSeen 317404
+C48rggfS 733729 no account found  mcSeen 601858
+5JX2CQ9D 348523 20K-100K @iamkadense 73883 posted the linked tweet mcSeen 348523
+B2TrcFFn 511199 <1K @BarcaPY 5 the coin's Twitter account mcSeen 504534
+2xsTbcey 132678 <1K @SuzyCTOSOL 208 the coin's Twitter account mcSeen 62900
+GAekd3q8 440587 no account found  mcSeen 330444
+EpitW9UQ 119293 no account found  mcSeen 119293
+6YGZoFCQ 381454 no account found  mcSeen 381454
+3RegKntj 109572 no account found  mcSeen 106853
+HBzHiUih 587652 5K-20K @xWugi_wara 6641 posted the linked tweet mcSeen 587652
+8bMvTbvG 140506 <1K @jeff_on_soll 73 the coin's Twitter account mcSeen 113794
+5mvmiqDT 263866 20K-100K @Heavy_Traffick 23232 tweeted the contract address mcSeen 26987
+FG3oXwC1 1290860 5K-20K @xWugi_wara 6641 posted the linked tweet mcSeen 996997
+GeZozuhC 104568 100K+ @WatcherGuru 4931730 posted the linked tweet mcSeen 12075
+FtNC6aoF 602263 no account found  mcSeen 426508
+FdsJC1Ld 596302 no account found  mcSeen 420212
+6tCQEQcp 1999199 no account found  mcSeen 1999199
+2iGYuv8T 225584 no account found  mcSeen 60337
+2zRUsHNZ 594427 no account found  mcSeen 421139
+9Ggvcfk1 141211 1K-5K @pumpscout555 3679 tweeted the contract address mcSeen 106213
+ArtuYhWp 103960 5K-20K @thedevrrrrrrr 6945 posted the linked tweet mcSeen 10467
+5smCVomn 543183 no account found  mcSeen 518990
+GoQhkY7z 619517 5K-20K @jesse_0466 5476 posted the linked tweet mcSeen 619517
+6WAooh2W 591963 no account found  mcSeen 421760
+4cfGRKr5 103461 5K-20K @early404 6074 posted the linked tweet mcSeen 9888
+4e2PoivR 102678 no account found  mcSeen 9926
+4Kjbw3aU 573123 20K-100K @IntelAI 29090 the coin's Twitter account mcSeen 573123
+9XVwWfsL 508797 1K-5K @hogecoinpump 1632 the coin's Twitter account mcSeen 508797
+8vj9Pm5j 293590 5K-20K @jesse_0466 5479 posted the linked tweet mcSeen 293590
+DxbTgHBg 200962 100K+ @alx 1039581 posted the linked tweet mcSeen 84282
+H5A73F26 103255 <1K @gggaaasss32131 356 posted the linked tweet mcSeen 22242
+DiWdc25A 121582 <1K @QIMemeX 531 the coin's Twitter account mcSeen 63630
+CzjywD8C 1952282082 no account found  mcSeen 1952282082
+14BcyHEf 101020 100K+ @beffjezos 312712 posted the linked tweet mcSeen 100263
+313qrguk 579706 no account found  mcSeen 409771
+AxMTKH68 321299 100K+ @EricLDaugh 1253665 posted the linked tweet mcSeen 274996
+GAhjCxdU 108431 no account found  mcSeen 108431
+C8wCpurn 588249 no account found  mcSeen 411546
+3cd9cYXQ 132388 5K-20K @jesse_0466 5496 posted the linked tweet mcSeen 82026
+229WRsFq 273243 no account found  mcSeen 0
+EfFKHqPd 787917 1K-5K @DebtCoinBonk 4734 the coin's Twitter account mcSeen 787917
+5MzSHj7g 166071 5K-20K @Juggernautrh 5394 the coin's Twitter account mcSeen 31509
+572jdVsa 417389 <1K @pota_tude 2 the coin's Twitter account mcSeen 30258
+GZ9QK2ja 125160 100K+ @BitcoinNews 3241527 posted the linked tweet mcSeen 114377
+EQYwzHy5 1699214 no account found  mcSeen 1699214
+AX9XjCfx 502009 20K-100K @ZK_shark 73247 quoted by the linked tweet mcSeen 502009
+7k7Nm2pV 189887 5K-20K @DosukaSOL 7605 tweeted the contract address mcSeen 151996
+47KNbQeZ 504417 no account found  mcSeen 504417
+USoV3wRR 2998462 no account found  mcSeen 0
+8N61ZGV3 585623 no account found  mcSeen 409956
+CYhqr7b3 185238 no account found  mcSeen 23858
+CaXfuSfV 100821 1K-5K @RingsSOL 3022 the coin's Twitter account mcSeen 60718
+2kGHTt86 116590 no account found  mcSeen 92321
+FFRcHBDS 102140 no account found  mcSeen 46343
+31TTTz3C 430140 20K-100K @ZK_shark 73247 quoted by the linked tweet mcSeen 430140
+E1jSPfy4 11727692 no account found  mcSeen 11727692
+BLXtqmvq 122146 100K+ @beffjezos 312818 posted the linked tweet mcSeen 67568
+CpxFJ9JH 584879 no account found  mcSeen 415220
+BTyLTpDX 111996 100K+ @0xcryptowizard 227768 posted the linked tweet mcSeen 81832
+28GxsGgd 103101 20K-100K @ZK_shark 73291 quoted by the linked tweet mcSeen 103101
+EXAAi6CL 221440 no account found  mcSeen 117562
+5riXjHYT 104755 no account found  mcSeen 10532
+2A4Mr7W5 11751732 no account found  mcSeen 11751732
+417BrRFR 110316 no account found  mcSeen 33661
+HVwAYnKW 597539 no account found  mcSeen 416854
+216zLPZ1 523002 no account found  mcSeen 505743
+5XTufAdg 598676 no account found  mcSeen 416700
+BS371h1W 119703 20K-100K @ZK_shark 73318 quoted by the linked tweet mcSeen 54053
+C4YxXwAT 576119 no account found  mcSeen 555515
+GNFynbYP 142741 <1K @pota_tude 8 the coin's Twitter account mcSeen 19486
+3yuAVEFv 157048 100K+ @elonmusk 239286347 posted the linked tweet mcSeen 42000
+5CgjAx96 118633 no account found  mcSeen 92322
+Fn96K9CS 2008784600 no account found  mcSeen 2008784600
+9f2m4nG3 597068 no account found  mcSeen 420083
+FJcunnbs 1174361 100K+ @RT_com 3573282 posted the linked tweet mcSeen 1125110
+Dt8V1d7R 101285 100K+ @WhiteHouse 5361818 posted the linked tweet mcSeen 59006
+BjUnrJRM 2782576 no account found  mcSeen 2645161
+A8RKSryk 105526 <1K @DemocatMemeX 80 the coin's Twitter account mcSeen 14659
+QGpAYUmg 813496 100K+ @ChinaDaily 4089075 posted the linked tweet mcSeen 813496
+DiuqGHDN 213794 100K+ @toly 2672419 posted the linked tweet mcSeen 58749
+AVHNX8FG 114279 no account found  mcSeen 114279
+HN2VVuXY 145761 100K+ @beffjezos 312862 posted the linked tweet mcSeen 58851
+AVpQkrHp 122040 1K-5K @FiatRogue_ 2514 tweeted the contract address mcSeen 20535
+HCEhSUVr 1996322494 no account found  mcSeen 1996322494
+b54uT59u 581364 no account found  mcSeen 418617
+F4d2LU8E 592843 no account found  mcSeen 418018
+2nAsrRHq 122132 1K-5K @GemChaserSOL 2517 tweeted the contract address mcSeen 32009
+67CRhJSQ 1811416 100K+ @ABC 18579216 posted the linked tweet mcSeen 1811416
+CqcH74xq 224954 no account found  mcSeen 95951
+EAvhoXYa 102379 5K-20K @gangdotfun 7347 the coin's Twitter account mcSeen 17854
+Ei3CmwxA 594756 no account found  mcSeen 417478
+3jF315Vn 561526 no account found  mcSeen 561526
+5CMQrBsP 110204 100K+ @beffjezos 312862 posted the linked tweet mcSeen 89750
+9j5Gvitg 596594 no account found  mcSeen 417283
+AbZ4ccqk 592632 no account found  mcSeen 418684
+TumbeBLd 110329 20K-100K @QRLedger 24499 the coin's Twitter account mcSeen 40918
+AHxGw6yW 538525 no account found  mcSeen 112923
+9qPCv4AS 100841 20K-100K @QRLedger 24501 the coin's Twitter account mcSeen 68698
+HRZLsJHS 598511 no account found  mcSeen 417678
+GG6hQxZ3 100365 20K-100K @QRLedger 24500 the coin's Twitter account mcSeen 57352
+EBLhzdQF 870934 20K-100K @AnimalLeague 65279 posted the linked tweet mcSeen 870934
+4ApgUAhD 688909 no account found  mcSeen 688909
+CcgFhJM3 100229 20K-100K @xQuantum_Cat 59365 the coin's Twitter account mcSeen 74644
+CVY4Exyc 110508 20K-100K @ZK_shark 73415 quoted by the linked tweet mcSeen 12825
+F2aXBgDE 3777123 no account found  mcSeen 3777123
+GtqWjtfd 105824 5K-20K @jesse_0466 5511 posted the linked tweet mcSeen 15456
+HzjQQB7Q 629913 no account found  mcSeen 629862
+2RD6RYP8 592784 no account found  mcSeen 414925
+5mzmmBaM 526481 no account found  mcSeen 526481
+ByXUSvTu 199118 no account found  mcSeen 178573
+3qLgfmhk 101590 100K+ @beffjezos 312894 posted the linked tweet mcSeen 16745
+FGhoV6Sc 598646 no account found  mcSeen 421918
+ADEfs1E5 834755739 no account found  mcSeen 834717169
+4dKW6rZe 1810754 no account found  mcSeen 1810669
+8xGixeec 467235 20K-100K @xQuantum_Cat 59365 the coin's Twitter account mcSeen 467235
+8BpgvoLW 600100 no account found  mcSeen 423596
+FJme7kyx 11983347 no account found  mcSeen 11983346
+EPZm4Vw6 597190 no account found  mcSeen 421413
+F9BgNpj2 101003 <1K @SOLTRACEHQ 338 the coin's Twitter account mcSeen 82329
+CTwTEKnJ 362712 20K-100K @ZK_shark 73429 quoted by the linked tweet mcSeen 40508
+4W9pTMHi 342840 no account found  mcSeen 100864
+7z1QTihG 110406 <1K @QIMemeX 535 the coin's Twitter account mcSeen 86729
+AKACSHiJ 607460 no account found  mcSeen 424749
+6eDkQv8y 805016 <1K @SOLTRACEHQ 336 the coin's Twitter account mcSeen 805016
+AeJv2CcL 162923 <1K @QBTCMeme 264 the coin's Twitter account mcSeen 162923
+3EwMUVye 102463 <1K @QepePF 0 posted the linked tweet mcSeen 8528
+4dxpnhxh 204538 no account found  mcSeen 202056
+BSgt4jws 279811 no account found  mcSeen 279811
+7WBiPVuL 600783 no account found  mcSeen 425737
+E8YhnZMp 111299 1K-5K @solhousesignals 3401 tweeted the contract address mcSeen 77420
+BZb2FY8c 102346 <1K @ocd67_ 323 posted the linked tweet mcSeen 19117
+CNZVLP3c 122898 no account found  mcSeen 122898
+ErrjgdbB 518546 no account found  mcSeen 93373
+MjyF6Vxv 204554 100K+ @GTAlphaintel 1015652 the coin's Twitter account mcSeen 188246
+GBRHh9bT 100313 no account found  mcSeen 68255
+48q6Yn2F 394331 <1K @voltagems 23 the coin's Twitter account mcSeen 69665
+F1gZ3uy3 282267 <1K @suzywifjob 44 the coin's Twitter account mcSeen 65248
+7pwvF8nq 1726281 100K+ @GTAlphaintel 1015651 the coin's Twitter account mcSeen 1726281
+C2JsB6Wp 102388 <1K @poojakumar53656 11 the coin's Twitter account mcSeen 23096
+FRQ3egqh 101478 5K-20K @nexchain_ai 16439 the coin's Twitter account mcSeen 22630
+575suZpp 153011 <1K @QBTCMeme 246 the coin's Twitter account mcSeen 44296
+D3hU7JLv 292450 no account found  mcSeen 102765
+DhenMhyJ 12090800 no account found  mcSeen 12065274
+CAFghTbJ 570273 100K+ @washingtonpost 19272378 posted the linked tweet mcSeen 570273
+BANbbpKh 601135 no account found  mcSeen 423752
+DykQTWGw 101999 100K+ @AnthropicAI 2057696 the coin's Twitter account mcSeen 19938
+7bxrdzP5 598221 no account found  mcSeen 421325
+6pVB7Bhd 121557 20K-100K @colinwu 81782 posted the linked tweet mcSeen 84491
+H1625mdE 417395 <1K @qaurameme 3 the coin's Twitter account mcSeen 417395
+648Wrz5X 606049 no account found  mcSeen 423763
+52ZHF6cU 101834 no account found  mcSeen 99288
+4fswDDow 166683 20K-100K @VictorTaelin 92685 quoted by the linked tweet mcSeen 120562
+GRLZasYo 607147 no account found  mcSeen 421863
+Ws7dDwuf 165817 no account found  mcSeen 46901
+56bdv5tA 102736 no account found  mcSeen 22546
+GBoBvxyj 1128918 20K-100K @QRLedger 24514 the coin's Twitter account mcSeen 1128918
+6o5DHET8 517941 <1K @OilHippo 0 the coin's Twitter account mcSeen 517941
+5b8rWu94 602285 no account found  mcSeen 424463
+89RKZqXC 101708 5K-20K @early404 6079 posted the linked tweet mcSeen 11796
+8KoziJDo 1398402 no account found  mcSeen 1398402
+3DynFDH8 102464 20K-100K @VictorTaelin 92838 quoted by the linked tweet mcSeen 28673
+4yBcRQHH 1612529 <1K @nymdotpay 1 the coin's Twitter account mcSeen 1612529
+4uQFeNa7 605429 no account found  mcSeen 426374
+7WZ5XPzi 119026 20K-100K @VictorTaelin 92851 quoted by the linked tweet mcSeen 37630
+FJU23q2k 2013261 no account found  mcSeen 2011107
+8hkgftpL 100572 5K-20K @vaultixltd 7753 the coin's Twitter account mcSeen 74867
+8k4iMjhY 603424 no account found  mcSeen 424603
+5dEdDE28 135356 20K-100K @VictorTaelin 92842 quoted by the linked tweet mcSeen 135356
+YdfJ52zy 120979 no account found  mcSeen 22511
+tDoL4MSL 138109 no account found  mcSeen 137460
+99b8tBQ2 2002778 no account found  mcSeen 2002778
+Dv2BX9FC 191895 no account found  mcSeen 191895
+5vwWbYg1 111003 20K-100K @VictorTaelin 92900 quoted by the linked tweet mcSeen 75199
+E7YFL9dS 107809 5K-20K @early404 6079 posted the linked tweet mcSeen 28981
+6rg2Eki5 650537 5K-20K @DanielKuhn77510 7558 quoted by the linked tweet mcSeen 566371
+9YPuxRAJ 104835 <1K @ocd67_ 323 posted the linked tweet mcSeen 58764
+BbwEAfyM 122146 20K-100K @ZK_shark 73502 quoted by the linked tweet mcSeen 21459
+GBdXfZbn 101461 <1K @Quantum__AI 83 the coin's Twitter account mcSeen 19168
+EDdkXCXa 105675 5K-20K @jesse_0466 5524 posted the linked tweet mcSeen 23237
+2ubo6yRo 319373 <1K @stevethenuker 528 posted the linked tweet mcSeen 283433
+FQVsSyGW 148153 no account found  mcSeen 124075
+7PCffb9G 600992 no account found  mcSeen 423873
+8BsaGXDQ 100988 20K-100K @ZK_shark 73512 quoted by the linked tweet mcSeen 18518
+BokbeXrE 218277 100K+ @dogeofficialceo 1703132 posted the linked tweet mcSeen 71628
+DRNyUYpy 1648108 100K+ @udiWertheimer 229005 quoted by the linked tweet mcSeen 1648108
+2UEizJ1y 12118041 no account found  mcSeen 12118041
+DYnNug5N 608386 no account found  mcSeen 427520
+CtdBvyrU 105430 no account found  mcSeen 23246
+yhoxN5un 157931 20K-100K @VictorTaelin 92929 quoted by the linked tweet mcSeen 35639
+7TsocnKN 109476 <1K @ocd67_ 323 posted the linked tweet mcSeen 61562
+4X4rLLYB 753779 no account found  mcSeen 753779
+5ZztZKpA 101413 no account found  mcSeen 12103
+HfYrfWtJ 100425 <1K @qpanics 14 the coin's Twitter account mcSeen 48969
+BGLuJzUx 2988428 no account found  mcSeen 2960595
+CrBf4Jak 361665 <1K @qpanics 14 the coin's Twitter account mcSeen 288007
+mJ21oc4z 113272 no account found  mcSeen 23373
+DzSowd2d 535184 <1K @FoilHat 0 the coin's Twitter account mcSeen 527803
+7n8yJSwq 1239349 100K+ @theunipcs 340033 posted the linked tweet mcSeen 1136971
+BkkX5TRh 597909 no account found  mcSeen 421278
+FmuFcCTk 596979 no account found  mcSeen 426361
+HAq256pC 142844 no account found  mcSeen 99652
+Dzf8XWx7 595803 no account found  mcSeen 422355
+4ZfsauqZ 601885 no account found  mcSeen 431329
+4p8HC2Bv 253349 100K+ @blknoiz06 1438988 quoted by the linked tweet mcSeen 15936
+FBSNarQ9 673739 <1K @safecoinquantum 41 the coin's Twitter account mcSeen 19980
+8pAFpEhG 106280 100K+ @beffjezos 312986 posted the linked tweet mcSeen 30764
+7nWbJWTK 567489 <1K @capwarsupdate 29 the coin's Twitter account mcSeen 566908
+47ENoSXe 2009069 no account found  mcSeen 2009069
+D9acGRD9 600646 no account found  mcSeen 422678
+4axfQrmg 299190 100K+ @dogeofficialceo 1703216 posted the linked tweet mcSeen 33896
+EPHUULmy 284568 100K+ @notthreadguy 411503 quoted by the linked tweet mcSeen 284568
+5Eqy8k1Q 12102588 no account found  mcSeen 12102588
+4gWdfDJS 604035 no account found  mcSeen 426488
+EeGve33n 219030 20K-100K @QuantusNetwork 32954 the coin's Twitter account mcSeen 40858
+9qC9F28K 100789 100K+ @nvidia 2794051 the coin's Twitter account mcSeen 68642
+7xxbSTY1 113474 no account found  mcSeen 82426
+27u7HjLb 121800 1K-5K @callerfiona11 1509 tweeted the contract address mcSeen 29330
+5Rd5n9nv 118654 no account found  mcSeen 118654
+Cam7Gkwo 108407 1K-5K @dogwifjob_sol 1332 the coin's Twitter account mcSeen 108407
+9jXD1fL6 570764 <1K @mega_quantum 125 the coin's Twitter account mcSeen 568992
+CB6DA9Mj 588170 no account found  mcSeen 416816
+9fb6sgTC 479423 no account found  mcSeen 209815
+GumcmRQc 106400 5K-20K @jesse_0466 5547 posted the linked tweet mcSeen 25424
+6tnqQdQY 101277 20K-100K @xQuantum_Cat 59388 the coin's Twitter account mcSeen 78434
+BDUxiN4P 103604 <1K @ocd67_ 323 posted the linked tweet mcSeen 33925
+6RZSva8q 467662 100K+ @blknoiz06 1438950 quoted by the linked tweet mcSeen 467662
+J9RQ8mHR 999446 no account found  mcSeen 999446
+7N4avi1A 110518 100K+ @binance 16023621 posted the linked tweet mcSeen 89159
+6h9KBtVi 594147 no account found  mcSeen 416428
+C7a55dDM 597110 no account found  mcSeen 418163
+9JzETBb9 999364 no account found  mcSeen 0
+3XWkFREG 592596 no account found  mcSeen 415805
+HNmu7mzw 11957967 no account found  mcSeen 11957967
+5BCfLJJf 598727 no account found  mcSeen 421057
+D47xBvQW 1363456 100K+ @WatcherGuru 4932906 posted the linked tweet mcSeen 1121565
+GUCpkBvS 100849 100K+ @blknoiz06 1438943 quoted by the linked tweet mcSeen 85390
+3q4jH8Yn 594348 no account found  mcSeen 418719
+DvaNq95y 784954 100K+ @cryptorover 1622093 quoted by the linked tweet mcSeen 721122
+3jNxLHon 565309 100K+ @armaniferrante 171472 quoted by the linked tweet mcSeen 565309
+DXEq5CsD 102050 no account found  mcSeen 102050
+5nhZsSZe 1127383 no account found  mcSeen 1125720
+8542t5H5 108149 no account found  mcSeen 98542
+Am2KYjWN 507005 no account found  mcSeen 507005
+B6r1kG13 730902 5K-20K @DanielKuhn77510 7560 posted the linked tweet mcSeen 560842
+62nreZ3e 591936 no account found  mcSeen 423626
+4TMrspWo 105600 5K-20K @thedevrrrrrrr 6950 posted the linked tweet mcSeen 44026
+HNshnj5s 3596481 no account found  mcSeen 3596481
+Bq47H8Q6 103337 100K+ @beffjezos 313019 posted the linked tweet mcSeen 12266
+5pgGYidc 580536 no account found  mcSeen 416888
+B3AN6uCe 582855 no account found  mcSeen 408915
+FpTWnuso 100996 no account found  mcSeen 95922
+34LKKDAd 3001902 no account found  mcSeen 2982018
+BsZ9AuoS 413942 no account found  mcSeen 158085
+DBGbJiDg 1358573 <1K @Palunians 418 posted the linked tweet mcSeen 1127036
+5HPBBExv 136986 100K+ @cryptorover 1622119 quoted by the linked tweet mcSeen 90626
+3HhaQQMj 295510 no account found  mcSeen 295510
+Ak1CdFvx 590338 no account found  mcSeen 418692
+G3My9ztq 833876 20K-100K @QRLedger 24565 the coin's Twitter account mcSeen 833876
+CaZmBu7b 107549 5K-20K @ARCArcoon 7525 the coin's Twitter account mcSeen 25866
+6NBwhrFe 1885979 no account found  mcSeen 1885979
+Gwtgv5Wy 180278 5K-20K @jesse_0466 5575 posted the linked tweet mcSeen 180278
+YbHMgxSE 960442 100K+ @MarioNawfal 3999131 posted the linked tweet mcSeen 960442
+7Xdt2gQk 105227 5K-20K @jesse_0466 5575 posted the linked tweet mcSeen 18959
+2JiX5JWj 121909 1K-5K @SolTokenScan 3691 tweeted the contract address mcSeen 33280
+D4UwYyD8 1134888 <1K @QuantumStonkSol 41 the coin's Twitter account mcSeen 1129566
+DF2YeFwK 4843202 no account found  mcSeen 4825363
+FbWWsg5z 100077 20K-100K @xQuantum_Cat 59413 the coin's Twitter account mcSeen 73711
+8uWYhwPf 583816 no account found  mcSeen 415763
+3NfwnfZZ 157049 no account found  mcSeen 23307
+7cLbYuA7 110956 no account found  mcSeen 110792
+AFC2AGm9 322281 no account found  mcSeen 322281
+3iKzAwwx 880345 5K-20K @_0xaryan 7835 posted the linked tweet mcSeen 880345
+21ygJQcR 170308 no account found  mcSeen 90461
+runners created since TWEET-20K started: 362; with a TWEET reading 359
+finished 2026-12-05 14:16:05 UTC (exit 0)

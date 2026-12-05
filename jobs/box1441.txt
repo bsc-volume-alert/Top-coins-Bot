@@ -1,0 +1,20 @@
+job box1441 · montra_box.mjs DB · started 2026-12-05 14:41:59 UTC
+http 200 page bytes 45639
+ Top coins on Elysium name → Axiom · 24 h change · GMGN 14:40 
+ 1 MONTRA fomo $16.03M $0.0183 ▼ −8.4% 
+ 2 KNTQ fomo $6.07M $0.1847 ▼ −10.2% 
+ 3 ICE fomo $2.86M $0.00286 ▼ −35.8% 
+ 4 POCKET fomo $1.75M $0.00175 ▼ −15.8% 
+ 5 LiquidV fomo $1.14M $0.00115 ▼ −26.7% 
+ 6 LONGCAT fomo $934.3K $0.000955 ▼ −30.1% 
+ 7 YTR fomo $833.6K $0.000836 ▲ +36.6% 
+ 8 HI fomo $818.7K $0.000819 ▼ −25.7% 
+ 9 UNSEEN fomo $735.8K $0.000738 ▼ −17.7% 
+ 10 BLOB fomo $487.3K $0.000489 ▼ −13.5% 
+ 11 Troy fomo $454.0K $0.000473 ▲ +8.0% 
+ 12 ELO fomo $445.2K $4.58 ▼ −38.4% 
+
+
+axiom links on page: 31 old-format links: 0 first in box: https://axiom.trade/token/0x063f7cc5339f92a5fd7baf3d22233044fda1f327?chain=ely
+topErr 0 last failure: -
+finished 2026-12-05 14:41:59 UTC (exit 0)
