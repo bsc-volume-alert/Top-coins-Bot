@@ -5927,3 +5927,9 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - The restart emptied the GMGN queue (873 → 5). From 11:29:30 to 11:49: no-answer 23% (33/141), against 55–63% before. The GMGN fix (older-11-gmgnfix) is still not live and still needs the owner's go. Expect the queue to build up again.
 - One refusal at the buy only because GMGN gave no answer: Jesus 7Xdt2g (MID15-30, $19K, 11:40). Its 11:35 reading showed fees 0 SOL and top 10 13%, so it would have failed anyway. $GOAT (11:20, 11:26) was before the restart; its readings at 11:10 and 11:15 showed fees 0.12 SOL. Not real misses.
 - Card 581 hedge expired (0.16×). No orders, nothing held. Result −1.339 SOL / 162; wallet 0.587. The 11:25 stale-price flag is cleared.
+
+### 12:30 UK 5 Dec check (d595b3f since 11:29:08, CONFIRM, data 12:22:32, prices fresh 12:19:42)
+- GMGN healthy since the restart: no-answer 11:49–12:22 at 6–7%, queue 0, limited 12, banned 1. No refusal at the buy because of GMGN. Median wait went up to ~20 s.
+- Observation: the queue was empty at 12:22 four hours earlier in the day than on the 01:55 run, so the backlog had built over hours. The fix (e5d068b, waiting for go) is still the way to stop it coming back.
+- Owner PASTE-BUY of Sitoshi 4Y3HqF at 12:12:43 (0.0515); value 0.0490 (−5%). The other chat looked the coin up first (job c4Y3H1210).
+- Card 582 Freeze BACK50 ($50K) was pending. Result −1.342 SOL / 163; wallet 0.535 plus Sitoshi ≈0.049.
