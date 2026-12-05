@@ -40,7 +40,16 @@ let remaining = null, resetAt = 0, coolUntil = 0, refillMs = REFILL0, afterWait 
 // only when no reading is waiting, and if a reading arrives while a repair call is being paced, the reading takes that turn (its
 // weight is no larger) and the repair call goes back to the head of its line. The pacing itself — bucket, reserve, refill time —
 // is exactly as before, one call at a time.
-const waitHi = [], waitLo = []; let pumping = false; export const gmQueue = () => ({ readings: waitHi.length, repair: waitLo.length });
+// THE RECORD LANE (5 Dec 2026, owner: "let's try to do it within the free plan"). Readings "for the record" (a near miss's
+// evidence, the token audit) used to stand in the READINGS line. From 5 Dec ~05:00 UK they were ~1,000 deep (TWEET-20K and
+// MID15-30 near misses), every one sent even after its caller had given up at 60 s, so a buy's own fallback reading stood behind
+// them and timed out (31 buy checks refused "no GMGN reading", 05:20–07:54). Now: (1) record readings have their own line, served
+// only when no buy reading and no repair call is waiting; (2) that line holds at most GMGN_RECORD_MAX (40) — a record reading
+// asked for when it is full is refused at once, nothing is sent; (3) a queued call whose caller has stopped waiting (ttl) is
+// dropped unsent — it no longer spends the allowance; (4) a record reading of a coin already being read, or read in the last
+// 30 s, gets that same answer (the same coin is often a near miss of 2–3 books in the same minute).
+const REC_MAX = Number(process.env.GMGN_RECORD_MAX || 40);
+const waitHi = [], waitLo = [], waitRec = []; let pumping = false; export const gmQueue = () => ({ readings: waitHi.length, repair: waitLo.length, record: waitRec.length });
 async function pace(path) { const w = WEIGHT[path] ?? 3;
     for (;;) { if (Date.now() < pausedUntil) { await nap(Math.min(500, pausedUntil - Date.now() + 5)); continue; }
       const d = next - Date.now(); if (d > 0) { await nap(Math.min(d, 250)); continue; }
@@ -49,11 +58,18 @@ async function pace(path) { const w = WEIGHT[path] ?? 3;
         if (remaining != null && remaining - w < gm.reserve) { coolUntil = Math.max(now + refillMs, resetAt > now ? resetAt + 5 : 0); remaining = null; afterWait = true; gm.held_back++; gm.refill_s = +(refillMs / 1000).toFixed(1); continue; } } // too little left for a buy-check after this call: wait for the refill, then take the allowance as refilled
       break; }
     next = Math.max(Date.now(), next) + (w / WPS) * 1000; }
+const stale = (job) => job.until && Date.now() > job.until;
+function drop(job) { gm.dropped_stale = (gm.dropped_stale || 0) + 1; job.no(new Error("GMGN call dropped unsent: its caller stopped waiting")); }
 async function pump() { if (pumping) return; pumping = true;
-  try { for (;;) { let job = waitHi.shift() || waitLo.shift(); if (!job) break; await pace(job.path);
-      if (job.low && waitHi.length && (WEIGHT[waitHi[0].path] ?? 3) <= (WEIGHT[job.path] ?? 3)) { waitLo.unshift(job); job = waitHi.shift(); gm.repair_yielded = (gm.repair_yielded || 0) + 1; } // a reading came in during the wait: it goes first
-      job.go(); } } finally { pumping = false; if (waitHi.length || waitLo.length) pump(); } }
-function slot(path, low = false) { return new Promise((go) => { (low ? waitLo : waitHi).push({ path, low, go }); pump(); }); }
+  try { for (;;) { let job = waitHi.shift() || waitLo.shift() || waitRec.shift(); if (!job) break; if (stale(job)) { drop(job); continue; } await pace(job.path);
+      const lane = job.rec ? 2 : job.low ? 1 : 0, w = WEIGHT[job.path] ?? 3; // a call that waited while being paced gives its turn to a waiting call of a higher line (its weight no larger)
+      const hi = lane > 0 && waitHi.length && (WEIGHT[waitHi[0].path] ?? 3) <= w ? waitHi : lane > 1 && waitLo.length && (WEIGHT[waitLo[0].path] ?? 3) <= w ? waitLo : null;
+      if (hi) { (job.rec ? waitRec : waitLo).unshift(job); job = hi.shift(); if (lane === 1) gm.repair_yielded = (gm.repair_yielded || 0) + 1; else gm.record_yielded = (gm.record_yielded || 0) + 1; }
+      if (stale(job)) { drop(job); continue; } // its caller gave up while it was being paced: nothing is sent (the paced turn is not refunded)
+      job.go(); } } finally { pumping = false; if (waitHi.length || waitLo.length || waitRec.length) pump(); } }
+function slot(path, low = false, rec = false, ttlMs = 0) { return new Promise((go, no) => {
+  if (rec && waitRec.length >= REC_MAX) { gm.record_full = (gm.record_full || 0) + 1; return no(new Error("GMGN record line full: not read")); }
+  (rec ? waitRec : low ? waitLo : waitHi).push({ path, low, rec, go, no, until: ttlMs > 0 ? Date.now() + ttlMs : 0 }); pump(); }); }
 function note(r) { for (const [k, v] of r.headers) if (/ratelimit|quota|plan|tier/i.test(k)) gm.headers[k] = v; // limit evidence only — never auth headers
   const rem = Number(r.headers.get("x-ratelimit-remaining")), rs = Number(r.headers.get("x-ratelimit-reset")); // ONE SHARED COUNT for calls in flight: an answer to an earlier call reports the allowance as it was when THAT call was
   // served; calls sent since are already counted here, so inside one window the lower figure stands. A new window (a later reset time) starts from the answer.
@@ -62,7 +78,7 @@ function note(r) { for (const [k, v] of r.headers) if (/ratelimit|quota|plan|tie
 /** learn the refill time from a repair call's outcome (see THE RESERVE NOW above) */
 function learn(refused, rem) { if (!(gm.reserve > 0)) return; if (refused) refillMs = Math.min(REFILL_MAX, refillMs * 2); else if (afterWait && rem != null && rem >= limitHdr - 2) refillMs = Math.max(REFILL_MIN, refillMs * 0.8); afterWait = false; gm.refill_s = +(refillMs / 1000).toFixed(1); }
 export const gmgnOn = () => !!KEY();
-export async function gcall(path, params = {}, { method = "GET", body = null, first = false, maxWaitMs = 0, low = false } = {}) {
+export async function gcall(path, params = {}, { method = "GET", body = null, first = false, maxWaitMs = 0, low = false, record = false, ttlMs = 0 } = {}) {
   if (!KEY()) throw new Error("no GMGN key configured");
   const t0 = Date.now();
   // a reading is not sent into an allowance the provider has just reported as used up (review of bbe1115): it would be refused,
@@ -71,7 +87,7 @@ export async function gcall(path, params = {}, { method = "GET", body = null, fi
   if (first) { gm.first.calls++; const now = Date.now(), w = WEIGHT[path] ?? 3, wait = Math.max(pausedUntil - now, remaining != null && remaining < w && now < resetAt ? resetAt - now : 0); if (wait > maxWaitMs) { gm.first.not_sent++; throw new Error(`GMGN allowance exhausted for another ${(wait / 1000).toFixed(1)} s`); } if (wait > 0) await nap(wait);
     if (Date.now() >= resetAt) remaining = null; // the reported window is over: the allowance is not known until the next answer
     next = Math.max(Date.now(), next) + ((WEIGHT[path] ?? 3) / WPS) * 1000; if (remaining != null) remaining -= WEIGHT[path] ?? 3; }
-  else { await slot(path, low); if (remaining != null) remaining -= WEIGHT[path] ?? 3; } // every call that is sent is counted against the last reported allowance, whichever kind it is
+  else { await slot(path, low, record, ttlMs); if (remaining != null) remaining -= WEIGHT[path] ?? 3; } // every call that is sent is counted against the last reported allowance, whichever kind it is
   gm.calls++;
   const q = new URLSearchParams({ ...(method === "GET" ? params : params.chain ? { chain: params.chain } : {}), timestamp: String(Math.floor(Date.now() / 1000)), client_id: randomUUID() });
   const r = await fetch(`${HOST}${path}?${q}`, { method, headers: { "X-APIKEY": KEY(), "Content-Type": "application/json" }, body: method === "POST" ? JSON.stringify(body ?? params) : undefined, signal: AbortSignal.timeout(15000) });
@@ -88,11 +104,19 @@ const N = (v) => (v == null || v === "" || isNaN(Number(v)) ? null : Number(v));
 /** older-11: the reading for a pending buy — one token-info answer, sent ahead of everything else (see "first" above) */
 export const tokenInfoFirst = (mint, maxWaitMs = 300) => gcall("/v1/token/info", { chain: "sol", address: mint }, { first: true, maxWaitMs });
 /** older-11, label mode: the same reading as an ORDINARY queued call (waits its turn and for the allowance) — used once when the first request failed, so a buy gets a late label rather than none */
-export const tokenInfoLate = (mint) => gcall("/v1/token/info", { chain: "sol", address: mint });
+export const tokenInfoLate = (mint, ttlMs = 0) => gcall("/v1/token/info", { chain: "sol", address: mint }, { ttlMs });
+/** a reading FOR THE RECORD (a near miss): the record line, at most one request per coin at a time, an answer reused for 30 s */
+const recSeen = new Map(); // mint → { t, p }
+export function tokenInfoRecord(mint, ttlMs = 60_000) { const now = Date.now(), h = recSeen.get(mint);
+  if (h && (h.t == null || now - h.t < 30_000)) { gm.record_shared = (gm.record_shared || 0) + 1; return h.p; }
+  const p = gcall("/v1/token/info", { chain: "sol", address: mint }, { record: true, ttlMs }); const e = { t: null, p }; recSeen.set(mint, e);
+  p.then(() => { e.t = Date.now(); }, () => { if (recSeen.get(mint) === e) recSeen.delete(mint); });
+  if (recSeen.size > 2000) for (const [k, v] of recSeen) if (v.t != null && now - v.t > 30_000) recSeen.delete(k);
+  return p; }
 /** GMGN's token-security answer (its "token audit": mint and freeze given up, liquidity burnt, top 10) — an ORDINARY queued call (1 unit): it waits its turn behind the buy-checks and is only ever a record */
-export const tokenSecurity = (mint) => gcall("/v1/token/security", { chain: "sol", address: mint });
+export const tokenSecurity = (mint) => gcall("/v1/token/security", { chain: "sol", address: mint }, { record: true });
 /** test hook: forget pacing and allowance state */
-export function _reset() { next = 0; pausedUntil = 0; remaining = null; resetAt = 0; waitHi.length = 0; waitLo.length = 0; coolUntil = 0; refillMs = REFILL0; afterWait = false; limitHdr = 5; gm.refill_s = undefined; }
+export function _reset() { next = 0; pausedUntil = 0; remaining = null; resetAt = 0; waitHi.length = 0; waitLo.length = 0; waitRec.length = 0; recSeen.clear(); coolUntil = 0; refillMs = REFILL0; afterWait = false; limitHdr = 5; gm.refill_s = undefined; }
 /** token creation time (unix s) — GMGN token info; null if GMGN does not give one */
 export async function creationTime(mint) {
   const i = await gcall("/v1/token/info", { chain: "sol", address: mint }, { low: true }); // history repair: behind the readings
