@@ -296,6 +296,7 @@ export const LIVE = { on: true /* 30 Nov 23:33 UK (owner: "a button on the websi
 // program since 10:53 UK that day. Move t when a rule next changes; nothing else reads it (display only).
 export const RULE_CHANGE = { t: 1795790088, what: "top-10 floor 16–30% on all four new-coin looks; positions priced every 3 seconds with no long pauses" };
 export const NEW_LOOK_S = 5;           // the provider's list of new coins is read this often, on its own clock (it holds only 30 coins: at 61 launches a minute that is ~30 s; was 20 s in one loop with the checks until 30 Nov 2026)
+export const NEW_LOOP_GUARD_S = { look: 60, check: 180, discovery: 180 }; // watchdog (5 Dec 2026): a pass not finished within this long is given up and its loop goes on (newcoin.mjs guard)
 export const NEW_CHECK_S = 10;         // the due age-point measurements are made this often (their own loop since 30 Nov 2026)
 export const NEW_CHECK_LATE_S = 90;    // a coin that could not be measured within this long after its age point is NOT judged (counted "too late") — never judged on later figures
 // THE FULL PICTURE OF A NEAR MISS (owner 26 Nov 2026 12:29–12:36 UK: "for the 100k coins that we're missing, list all the factors
