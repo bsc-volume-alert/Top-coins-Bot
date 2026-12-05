@@ -5969,3 +5969,11 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - New-coin checker running (last_look 15:44:21, last row 15:44:15); waiting 865 (828 at 15:15).
 - Cards 598–603 expired. FEAR BACK50 ($53K) peaked at 1.70× and is now 0.22×. fomo is at 1.19× and QAURA (FAST-3M, $997K) at 1.13×; the rest are 0.05–0.48×.
 - No orders, nothing held. Result −1.397 SOL / 166; wallet 0.529. Owner not answering since 10:37, so checks go hourly.
+
+### 16:20 UK 5 Dec — owner "Go + watchdog too" (15:59): both live
+- GMGN free-plan fix 71ee2dc pushed to older-11-review at 16:00; the other chat merged it in c260903.
+- New-coin watchdog ce94df9 pushed at 16:13 (521 tests). A look, measure or discovery pass not finished in 60/180/180 s is given up and its loop goes on (newcoins.hung / last_hung). A given-up measure pass never records late data, so no double measurement.
+- Running ce94df9 since 16:13:35. First 6 min:
+  - GMGN queue readings 2, repair 2, record 5 (was 231 readings at 15:45). Buy-check readings ok 28/30, not_sent 2, max 1.4 s; no coin refused at the buy because of GMGN.
+  - Record readings: 31 of 64 rows "no answer within 60 s". The ordinary lane is pacing at the learned refill_s 19.2 s after one early refusal; it shortens by a fifth after each clean wait. Only record readings, which decide nothing, are affected. Watch whether refill_s comes down.
+  - newcoins.last_look 16:18:48 (fresh), hung none, waiting 834 (stall backlog).
