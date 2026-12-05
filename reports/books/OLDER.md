@@ -5947,3 +5947,4 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Root cause not found: one look's request timed out and the loop never came back. Proposal (needs go): a new-coin watchdog that restarts the look loop if last_look is over 2 min old, as was done for the CONFIRM price poll in 50e5823.
 - Meanwhile: Sitoshi was trail-sold 13:36:53 for 0.0228 (−56%). bulldog (HIT100-NOW, $107K) expired and went to ~0. Result −1.368 SOL / 164; wallet 0.558; nothing held.
 - Every live check now also tests newcoins.last_look freshness.
+- 14:43 UK live (bb272b79): every CONFIRM card shows the biggest linked Twitter account + followers, or 'no Twitter account found'; coin lookup shows the same (cached 10 min). No new filter (1K+ followers 7.0% vs <1K 6.7% — no split). Note: new-coin checker was stalled 12:10–14:33 UK (timeout), restarted by the 14:32 nudge — Sitoshi's 25/30-min looks never ran.
