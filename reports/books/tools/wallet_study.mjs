@@ -6,7 +6,7 @@
 import { readFileSync } from "node:fs";
 let key = null; try { const m = readFileSync("/root/older/.env", "utf8").match(/^\s*HELIUS_API_KEY\s*=\s*["']?([^"'\s#]+)/m); if (m) key = m[1]; } catch {}
 const RPC = process.env.RPC_HTTP || (key ? "https://mainnet.helius-rpc.com/?api-key=" + key : null); if (!RPC) { console.log("no RPC"); process.exit(0); }
-const WS = process.argv.slice(2).filter((x) => x !== "DB" && !/\//.test(x) && x.length > 30), WSOL = "So11111111111111111111111111111111111111112";
+const PAGES = Number(process.argv.slice(2).find((x) => /^p\d+$/.test(x))?.slice(1) || 10), WS = process.argv.slice(2).filter((x) => x !== "DB" && !/\//.test(x) && x.length > 30), WSOL = "So11111111111111111111111111111111111111112";
 let calls = 0; const rpc = async (method, params) => { for (let i = 0; i < 4; i++) { calls++; try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(15000) }); if (r.status === 429) { await new Promise((z) => setTimeout(z, 800 * (i + 1))); continue; } const j = await r.json(); if (j.error) throw new Error(j.error.message); return j.result; } catch (e) { if (i === 3) return null; await new Promise((z) => setTimeout(z, 500)); } } return null; };
 const getTx = (s) => rpc("getTransaction", [s, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "confirmed" }]);
 async function pool(items, n, f) { const out = []; let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; out[k] = await f(items[k]); } })); return out; }
@@ -18,13 +18,14 @@ function deltas(tx, w) { const m = tx?.meta; if (!m || m.err) return null; const
 const T = (t) => (t ? new Date(t * 1000).toISOString().slice(5, 16).replace("T", " ") : "—"), hm = (s) => (s == null ? "—" : s < 120 ? Math.round(s) + "s" : s < 7200 ? Math.round(s / 60) + "m" : (s / 3600).toFixed(1) + "h");
 const study = {};
 for (const W of WS) {
-  let sigs = [], before; for (let p = 0; p < 3; p++) { const r = await rpc("getSignaturesForAddress", [W, { limit: 1000, ...(before ? { before } : {}) }]); if (!r?.length) break; sigs.push(...r); before = r[r.length - 1].signature; if (r.length < 1000) break; }
-  const ok = sigs.filter((s) => !s.err), recent = ok.slice(0, 250);
-  const txs = await pool(recent, 8, (s) => getTx(s.signature)), trades = [];
+  // SUCCESSFUL transactions only (Helius getTransactionsForAddress, status filter) — a busy wallet's failed spam is skipped server-side (5 Dec 22:45)
+  let sigs = [], txsAll = [], tok = null; for (let p = 0; p < PAGES; p++) { const r = await rpc("getTransactionsForAddress", [W, { transactionDetails: "full", encoding: "jsonParsed", maxSupportedTransactionVersion: 0, limit: 100, sortOrder: "desc", filters: { status: "succeeded" }, ...(tok ? { paginationToken: tok } : {}) }]);
+    const d = r?.data || []; for (const x of d) { const sig = x.transaction?.signatures?.[0]; sigs.push({ signature: sig, blockTime: x.blockTime, err: null }); txsAll.push(x); } tok = r?.paginationToken; if (!tok || d.length < 100) break; }
+  const ok = sigs, recent = sigs; const txs = txsAll, trades = [];
   recent.forEach((s, i) => { const d = deltas(txs[i], W); if (!d) return; for (const [mint, v] of d.tok) { if (v > 0 && d.sol < -0.0005) trades.push({ side: "buy", mint, sol: -d.sol, t: s.blockTime, sig: s.signature }); if (v < 0 && d.sol > 0.0005) trades.push({ side: "sell", mint, sol: d.sol, t: s.blockTime, sig: s.signature }); } });
   const per = new Map(); for (const x of trades) { const c = per.get(x.mint) || { mint: x.mint, buys: [], sells: [] }; c[x.side + "s"].push(x); per.set(x.mint, c); }
   const coins = [...per.values()].filter((c) => c.buys.length).sort((a, b) => Math.min(...b.buys.map((x) => x.t)) - Math.min(...a.buys.map((x) => x.t)));
-  console.log(`\n=== WALLET ${W}\nsignatures ${sigs.length} (span ${T(sigs[sigs.length - 1]?.blockTime)} → ${T(sigs[0]?.blockTime)} UTC) · read ${recent.length} · buys ${trades.filter((x) => x.side === "buy").length} · sells ${trades.filter((x) => x.side === "sell").length} · coins bought ${coins.length}`);
+  console.log(`\n=== WALLET ${W}\nsuccessful txs ${sigs.length} (span ${T(sigs[sigs.length - 1]?.blockTime)} → ${T(sigs[0]?.blockTime)} UTC) · read ${recent.length} · buys ${trades.filter((x) => x.side === "buy").length} · sells ${trades.filter((x) => x.side === "sell").length} · coins bought ${coins.length}`);
   // coin facts: symbol, MC now, creation time (oldest signature of the mint ≈ creation)
   let meta = new Map(); try { for (let i = 0; i < coins.length; i += 50) { const ids = coins.slice(i, i + 50).map((c) => c.mint).join(","); const r = await fetch("https://lite-api.jup.ag/tokens/v2/search?query=" + ids, { signal: AbortSignal.timeout(10000) }); for (const x of await r.json()) meta.set(x.id, x); } } catch {}
   const studied = coins.slice(0, 20), pre = new Map();
@@ -41,7 +42,7 @@ for (const W of WS) {
   const rep = [...pre].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]);
   console.log(`wallets that bought in the 30 txs before this wallet, on 2+ of its ${studied.length} studied coins: ${rep.length}`); for (const [p, n] of rep.slice(0, 25)) console.log("  ", p, n + " coins");
   // funding: oldest signatures → the first incoming SOL transfer
-  const old = sigs.length < 3000 ? sigs[sigs.length - 1] : null; if (old) { const tx = await getTx(old.signature); const ins = (tx?.transaction?.message?.instructions || []).filter((x) => x.parsed?.type === "transfer" && x.parsed.info?.destination === W);
+  const old = null; if (old) { const tx = await getTx(old.signature); const ins = (tx?.transaction?.message?.instructions || []).filter((x) => x.parsed?.type === "transfer" && x.parsed.info?.destination === W);
     console.log("oldest tx", T(old.blockTime), ins.length ? "funded by " + ins[0].parsed.info.source + " " + (ins[0].parsed.info.lamports / 1e9) + " SOL" : "(oldest tx is not a plain SOL transfer in: " + (tx?.transaction?.message?.instructions || []).map((x) => x.program || x.programId?.slice(0, 6)).join(",") + ")"); } else console.log("more than 3000 signatures: funding not reached");
   study[W] = { coins: new Set(coins.map((c) => c.mint)), pre };
 }
