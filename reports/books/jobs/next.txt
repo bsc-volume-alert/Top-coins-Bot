@@ -1,1 +1,1 @@
-ap1700 api_coin.mjs DB 5xpFkGq6bQ7YdBu55UNcqv75XUH3KMA5FqqtMgSupump
+bs1705 buy_speed.mjs DB 48
