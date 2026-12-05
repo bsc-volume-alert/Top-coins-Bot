@@ -5857,3 +5857,8 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 ### 20:25 UK 4 Dec — P=BQP and the Twitter line
 - P=BQP (8JJ19y): NEW-5M-EASY card 20:00:09 at $15.0K (no answer), also NEW-5M/10M/15M paper buys. TWEET-20K found @MartinShkreli 639K (linked tweet) but refused: bundlers 38.6% / 50.1% / 37.1% (needs <35%). Four other coins linked the same tweet (Akc4yn, ERw8Jr, DcMrYn…): fees 0 / top 10 4–6% — refused.
 - Fix pushed: Twitter line on every card.
+
+### 02:00 UK 5 Dec — P=NIS (8qaUqp), $1M+ runner, no early look
+- Created 00:31:58, migrated 00:35:16 (3.3 min, Token-2022). No 5/10/15/20-min looks: first admitted to the look list at 01:31:43 via Jupiter toptraded (age 60 min, $1.3M). Likely cause: feed met the pool at 00:35 but Jupiter token data not returned yet → found coin dropped for good (fixed: retried ~6 min).
+- Own pool bars: 5 min MC ~$35.8K, vol since migration ~$32.5K, 160–233 buyers/min; 10 min ~$48.8K, ~$83.5K; 15 min ~$150K→$197K, ~$202K; 20 min ~$323K, ~$572K. GMGN at 9.5 min: top 10 24.6%, bundlers 34.0%, fees 10.0 SOL; at 14 min top 10 19.4%, fees 83 SOL.
+- HIT50-NOW refused 00:41:32 $51.6K (bundlers 34% ≥ 30%) → paper HIT50-ALL max 25.3x; HIT100-NOW 00:46:13 $120.6K cancelled (no GMGN sells/top-10 in time). Fixes 01:41: bundlers <35%, HIT reading retried once (+15 s).
