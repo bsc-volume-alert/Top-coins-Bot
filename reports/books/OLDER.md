@@ -5939,3 +5939,11 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - TWEET-20K readings 4 Dec 19:05 – 5 Dec 12:10 UTC, coins read at $10K–$50K (1,113): reached $100K within 6 h —
   no account found 7/329 (2.1%); <1K 14/209 (6.7%); 1K–5K 7/99 (7.1%); 5K–20K 14/111 (12.6%); 20K–100K 10/133 (7.5%); 100K+ 9/232 (3.9%).
 - Conclusion: having a linked Twitter account at all ≈3× the hit rate of none (54/784 = 6.9% vs 2.1%). Follower size above 20K does NOT add (5.2% vs 8.4% under 20K); 100K+ accounts are mostly big names quoted/reposted (fomo, cz) — noise.
+
+### 14:42 UK 5 Dec — new-coin checker stall 12:10–14:32, fixed by restart
+- Found at the 12:47 check: newcoins.last_look stuck at 12:10:32 with last_error "The operation was aborted due to timeout", 616 waiting, 0 in flight, and no newcoins rows after 12:10:17. Every new-coin book (NEW-5M … NEW-20M, NEW-5M-EASY, MID15-30, TWEET-20K) was dead. The feed, live trading, prices and GMGN were all fine.
+- Self-fixed under the owner's standing rule ("just self-fix any problems") with a restart nudge, empty commit 74457c6 on older-11-review, same code as d595b3f. My push only went through at 14:32, so ~1 h 45 min was lost between finding the stall and the fix.
+- Back: started 14:32:47, last_look 14:38:19, rows flowing again.
+- Root cause not found: one look's request timed out and the loop never came back. Proposal (needs go): a new-coin watchdog that restarts the look loop if last_look is over 2 min old, as was done for the CONFIRM price poll in 50e5823.
+- Meanwhile: Sitoshi was trail-sold 13:36:53 for 0.0228 (−56%). bulldog (HIT100-NOW, $107K) expired and went to ~0. Result −1.368 SOL / 164; wallet 0.558; nothing held.
+- Every live check now also tests newcoins.last_look freshness.
