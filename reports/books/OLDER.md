@@ -5916,3 +5916,9 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
   4. Buy readings ("first") are unchanged.
 - Expected: buy readings no longer wait behind ~1,000 record readings, and record demand roughly halves. To check after deploy with gmgn_health.py: no-answer %, queue.record, dropped_stale, record_full, record_shared.
 - Deploy = push 9966847 to older-11-review; autoupdate restarts the bot within ~1 min. Nothing is held, so a restart now costs nothing.
+
+### 11:25 UK 5 Dec check (8138f46, CONFIRM, data 11:25:34)
+- GMGN still failing as expected; the fix (older-11-gmgnfix) is not live and no go yet. No-answer 10h 63%, 11h 55%; queue 873; limited 188, banned 28→29. No coin was refused at the buy because of GMGN in 10:17–11:25.
+- QUANTONK U4WvGs, HIT100-NOW $100.6K at 11:18. Its GMGN reading came in 104 ms, and the gates cancelled it on that reading: top 10 39%, bundlers 62%, snipers 62%, fees 0.08 SOL. So no card. A gate cancel, not a GMGN failure.
+- Prices: price_ok_t 11:06:14, 19 min before the data; price_errors 4. Nothing is held, so nothing depends on it. The feed dropped 60 s at 11:24 and came back. Watch at the next check.
+- Expired cards: PATOSHI ($22K, 2.97× at 5 min, high 3.88×, now 0.74×) and Freeze ($14K, high 3.19×, now 1.55×) were the big moves. ACT:E, Bliss and q/acc were flat or down. 581 hedge was pending. Result −1.339 SOL / 162; wallet 0.587.
