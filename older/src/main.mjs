@@ -170,7 +170,8 @@ const runInfo = () => (engine.books ? { name: process.env.OLDER_RUN_NAME || null
 let lastDump = null; // how long each part of the last status dump held the program (set by dump() below, shown as status.dump)
 // TWITTER ON EVERY LOOKUP (owner 5 Dec 14:38 UK): the token data's link when the bot has none, then the biggest linked account and its followers
 const twCache = new Map(); // the page refreshes an open lookup every 5 s: one Twitter reading per coin per 10 minutes
-const twitterLookup = async (mint, link) => { const h = twCache.get(mint); if (h && Date.now() - h.at < 600_000) return h.p; const p = twitterRead(mint, link); twCache.set(mint, { at: Date.now(), p }); if (twCache.size > 500) twCache.delete(twCache.keys().next().value); return p; };
+// FAST LOOKUP (owner 5 Dec 16:57 UK: "it must be rapid"): never waits — returns the Twitter reading when it is ready (null until then) and starts it in the background; the page's 5-s refresh picks it up
+const twitterLookup = (mint, link) => { let h = twCache.get(mint); if (!h || Date.now() - h.at > 600_000) { h = { at: Date.now(), v: null }; twCache.set(mint, h); if (twCache.size > 500) twCache.delete(twCache.keys().next().value); twitterRead(mint, link).then((v) => { h.v = v; }, () => { h.v = { tweet: { why: "Twitter not read" } }; }); } return h.v; };
 const twitterRead = async (mint, link) => { let tw = link; if (!tw) { const J = await import("./jupiter.mjs"); const a = await Promise.race([J.tokens([mint]), new Promise((r) => setTimeout(r, 4000))]).catch(() => null); const t = Array.isArray(a) ? a[0] : null; if (t?.twitter) tw = t.twitter; }
   const { tweetCheck } = await import("./tweet.mjs"); const v = await tweetCheck(mint, tw).catch(() => null);
   return { twitter: tw ?? null, tweet: v?.ok && v.best ? { best: v.best, accounts: (v.accounts || []).slice(0, 4) } : { why: v?.ok ? "no Twitter account found" : "Twitter not read" } }; };
