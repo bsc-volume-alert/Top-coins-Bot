@@ -5891,3 +5891,15 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
   - Satoshi HfA9be TWEET-20K: 0.01–0.02 SOL, top 10 37–54%.
   - Terrorist Enm5LR MID15-30: 0.01 SOL at 10:01 and 10:06.
 - Cards 572–575 expired (0.16–1.06×); 576 Bliss was pending. No orders, nothing held. Result −1.339 SOL / 162; wallet 0.587. Checks go to hourly (owner not answering).
+
+### 10:40 UK 5 Dec — owner: "How are we going to fix GMGN? Do we need a higher plan? We may need it anyway for BNB coins."
+- Facts:
+  - Our key is on the FREE plan: header x-ratelimit-limit 5; gmgn.mjs notes it was verified 20 Nov.
+  - GMGN's own CLI docs give bucket capacity Free 5, Plus 20, Pro 50; a token-info reading costs 2 (measured). Prices are not published in the docs; check them in the GMGN account.
+  - Calls actually served are 6,944 from 01:55 to 10:17, ≈14/min. Demand is ≈800 newcoins rows/hour, of which ~60% go unanswered. Current Solana demand needs roughly 2.5–3× today's served rate.
+  - GMGN covers sol, bsc, base, eth and others on the same key, so BNB coins would share this allowance.
+- Advice given:
+  1. Code fix first; it is free and needs a go: buy readings jump the queue, record readings are dropped when the queue is over 50, and TWEET-20K asks GMGN only after its other checks. This stops buys failing on any plan.
+  2. Plus (4× capacity) should cover today's Solana load. Pro (10×) for Solana plus BNB.
+  3. Not verified: whether Plus also refills 4× faster (capacity ≠ refill). Check the headers after an upgrade.
+  4. Do not use several free accounts to dodge the limit: the docs say ban time grows with every call made during a cooldown, and it likely breaks GMGN's terms.
