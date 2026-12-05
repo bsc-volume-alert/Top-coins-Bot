@@ -1,1 +1,1 @@
-tw0507 tw_rows.mjs DB 12
+tw1420 tw_stats.mjs DB x 10000 50000
