@@ -15,10 +15,10 @@ const repair = (mint) => gcall("/v1/market/token_kline", { chain: "sol", address
 test("readings that are waiting go before repair calls that were asked for earlier", async () => {
   install(); gm.reserve = 2; plan.push({ remaining: 3 }); await repair("first"); // 3 units left: the next 2-unit call is held back one refill time (0.4 s)
   const r1 = repair("r1"), r2 = repair("r2"), r3 = repair("r3"); await sleep(40); assert.equal(calls.length, 1, "the repair calls wait for the refill");
-  assert.deepEqual(gmQueue(), { readings: 0, repair: 2 }, "one repair call is being paced, two wait in the repair line");
+  assert.deepEqual(gmQueue(), { readings: 0, repair: 2, record: 0 }, "one repair call is being paced, two wait in the repair line");
   const yielded = gm.repair_yielded || 0, a = tokenInfoLate("readA"), b = tokenInfoLate("readB"); await Promise.all([a, b, r1, r2, r3]);
   assert.deepEqual(calls.map((c) => c.mint), ["first", "readA", "readB", "r1", "r2", "r3"], "both readings went out before any waiting repair call — the one being paced gave up its turn");
-  assert.equal(gm.repair_yielded, yielded + 1); assert.deepEqual(gmQueue(), { readings: 0, repair: 0 });
+  assert.equal(gm.repair_yielded, yielded + 1); assert.deepEqual(gmQueue(), { readings: 0, repair: 0, record: 0 });
 });
 test("with no reading waiting the repair line is served in order, exactly as the single line was; one-minute bars and creation time are repair calls", async () => {
   install(); const order = []; await Promise.all(["a", "b", "c"].map((m) => repair(m).then(() => order.push(m)))); assert.deepEqual(order, ["a", "b", "c"]);
