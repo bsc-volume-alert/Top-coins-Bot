@@ -5862,3 +5862,14 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Created 00:31:58, migrated 00:35:16 (3.3 min, Token-2022). No 5/10/15/20-min looks: first admitted to the look list at 01:31:43 via Jupiter toptraded (age 60 min, $1.3M). Likely cause: feed met the pool at 00:35 but Jupiter token data not returned yet → found coin dropped for good (fixed: retried ~6 min).
 - Own pool bars: 5 min MC ~$35.8K, vol since migration ~$32.5K, 160–233 buyers/min; 10 min ~$48.8K, ~$83.5K; 15 min ~$150K→$197K, ~$202K; 20 min ~$323K, ~$572K. GMGN at 9.5 min: top 10 24.6%, bundlers 34.0%, fees 10.0 SOL; at 14 min top 10 19.4%, fees 83 SOL.
 - HIT50-NOW refused 00:41:32 $51.6K (bundlers 34% ≥ 30%) → paper HIT50-ALL max 25.3x; HIT100-NOW 00:46:13 $120.6K cancelled (no GMGN sells/top-10 in time). Fixes 01:41: bundlers <35%, HIT reading retried once (+15 s).
+
+### 08:48 UK 5 Dec — GMGN FAILING: ~60% of readings not answered since at least 05:00 (live check, 8138f46 since 01:55:29)
+- gmgn_health.py on newcoins 05:08–08:40 UK (3,000 rows): no-answer 05h 60%, 06h 58%, 07h 61%, 08h 58%, against 0–8% yesterday 03–08h.
+- state.gmgn: reading queue 984 (yesterday 0–4), limited 158, banned 28, held_back 4,433, rate limit 5/window. errors 0, so GMGN is not refusing; the bot's own queue cannot keep up.
+- Cause: TWEET-20K makes 1,221 of the 3,000 rows (41%), and MID15-30 another 352. Both arrived since yesterday and each needs a GMGN reading. Buy-decision readings wait behind ~1,000 record readings and time out (60 s, retry 30 s).
+- Coins refused at the BUY decision only because GMGN failed (every other check passed): 31 rows, 24 coins, 05:20–07:54. Afterwards, from later rows: best PORNHUB E4VMTC $9.5K → $28.1K (2.97×), QRL 4KUd8U 1.57×, 纳斯达克23h 1.22×, Quantum AI 1.21×. The rest were flat or down, or had no later row. No big runner lost in this window, but every MID15-30 and TWEET-20K decision is effectively off.
+- Proposed fix (needs owner "go"; the other chat pushes live code):
+  1. Buy-decision readings jump the queue.
+  2. "For the record" readings are dropped when the queue is over ~50.
+  3. Or TWEET-20K is asked GMGN only after its other checks pass.
+- Live: mode confirm, not paused, no mismatch, prices fresh 08:45. Cards 507–566 all expired, nothing held. Last order 02:13 (C2Ttvk trail sale 0.0435). Result −1.339 SOL / 162 trades; wallet 0.587 SOL.
