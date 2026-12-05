@@ -5873,3 +5873,8 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
   2. "For the record" readings are dropped when the queue is over ~50.
   3. Or TWEET-20K is asked GMGN only after its other checks pass.
 - Live: mode confirm, not paused, no mismatch, prices fresh 08:45. Cards 507–566 all expired, nothing held. Last order 02:13 (C2Ttvk trail sale 0.0435). Result −1.339 SOL / 162 trades; wallet 0.587 SOL.
+
+### 09:20 UK 5 Dec check (8138f46, CONFIRM, data 09:16:27, prices fresh 09:15:46)
+- GMGN still failing, no fix pushed: no-answer 08:40–09:16 at 57–64%. Queue 953 (984 at 08:48), limited 158→164, banned unchanged at 28.
+- No coin was refused at the buy decision because of GMGN in this window.
+- Card 567 CASH (TWEET-20K, $8.8K) expired and is now 1.42×. 568 GHOSTLHQ (PUMP30-OLD) was pending. No orders, nothing held. Result −1.339 SOL / 162 trades; wallet 0.587.
