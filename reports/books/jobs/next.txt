@@ -1,1 +1,1 @@
-bnb1205a bnb_probe.mjs DB 2000
+bnb1205b bnb_pads.mjs DB
