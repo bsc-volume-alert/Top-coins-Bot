@@ -1,1 +1,1 @@
-pads1205rh chain_pads.mjs DB robinhood
+pads1205eth chain_pads.mjs DB eth
