@@ -9,7 +9,7 @@ for (const k of ["RPC_WS", "RPC_HTTP"]) if (!process.env[k]) { console.error(`[o
 const { Store } = await import("./store.mjs"); const { Engine } = await import("./engine.mjs");
 const { startFeed, fs } = await import("./feed.mjs"); const { dec, IDL_PIN } = await import("./decoder.mjs");
 const { startSolUsd, solUsd, sp } = await import("./solusd.mjs"); const { startBackfill, bf, gapRequests } = await import("./backfill.mjs");
-const { inventory } = await import("./inventory.mjs"); const { gm, tokenInfoFirst, tokenInfoLate, tokenSecurity, gmgnOn, gmQueue } = await import("./gmgn.mjs"); const { parseAudit } = await import("./gates.mjs"); const { startWeb } = await import("./web.mjs");
+const { inventory } = await import("./inventory.mjs"); const { gm, tokenInfoFirst, tokenInfoLate, tokenInfoRecord, tokenSecurity, gmgnOn, gmQueue } = await import("./gmgn.mjs"); const { parseAudit } = await import("./gates.mjs"); const { startWeb } = await import("./web.mjs");
 const { verifyEntry, vf } = await import("./verify.mjs"); const { NEW_RULES: S_NEW_RULES, SPEC_VER, booksOf, GATES_11, NEW_BOOKS, POLICY_KEY, quotePlan, QUOTE_YOUNG_S: S_QUOTE_YOUNG_S, PAUSED, MODES, MODE_OLD: MODES_OLD } = await import("./spec.mjs"); const { riskStatus } = await import("./risk.mjs"); const { RISK_REFRESH_S } = await import("./spec.mjs");
 
 const store = new Store(process.env.OLDER_DB || "/root/older/older.db");
@@ -146,8 +146,8 @@ if (NEWCOINS) { const { NewCoins } = await import("./newcoin.mjs");
   newcoins = new NewCoins({ engine, jup: J, quoter, store, log, rules: S_NEW_RULES, file: process.env.OLDER_OUT ? `${process.env.OLDER_OUT}/newcoins-${process.env.OLDER_RUN_NAME || "run"}.json` : null,
     // ahead of the history repair, like the other books' readings, waiting out a short pause of the allowance; if that request
     // cannot be sent or is refused, ONE ordinary queued request follows (the coin is bought only if it answers within NEW_GMGN_WAIT_S)
-    readInfo: (mint) => tokenInfoFirst(mint, Number(process.env.NEWCOIN_GMGN_WAIT_MS ?? 5000)).catch(() => tokenInfoLate(mint)),
-    readEvidence: process.env.NEWCOIN_EVIDENCE === "0" ? null : (mint) => tokenInfoLate(mint), // a near miss is read for the record in the ordinary lane, never ahead of a buy's reading (spec NEW_EVIDENCE)
+    readInfo: (mint) => tokenInfoFirst(mint, Number(process.env.NEWCOIN_GMGN_WAIT_MS ?? 5000)).catch(() => tokenInfoLate(mint, 25_000)), // the fallback is dropped unsent once the 30 s check has (nearly) given up (5 Dec)
+    readEvidence: process.env.NEWCOIN_EVIDENCE === "0" ? null : (mint) => tokenInfoRecord(mint), // a near miss is read for the record in the ordinary lane, never ahead of a buy's reading (spec NEW_EVIDENCE)
     readRisk: async (mint) => classifyMintAccount((await rpc("getMultipleAccounts", [[mint], { encoding: "jsonParsed" }]))?.value?.[0]) });
   const back = newcoins.restore(); quoter.startQuotes(); newcoins.start();
   discoverSink = (d) => newcoins.discover(d.mint, "feed", { quote: d.quote, pool: d.pool }); // spec FOUND: any-quote pump.fun pools from the feed
