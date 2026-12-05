@@ -5878,3 +5878,8 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - GMGN still failing, no fix pushed: no-answer 08:40–09:16 at 57–64%. Queue 953 (984 at 08:48), limited 158→164, banned unchanged at 28.
 - No coin was refused at the buy decision because of GMGN in this window.
 - Card 567 CASH (TWEET-20K, $8.8K) expired and is now 1.42×. 568 GHOSTLHQ (PUMP30-OLD) was pending. No orders, nothing held. Result −1.339 SOL / 162 trades; wallet 0.587.
+
+### 09:52 UK 5 Dec check (8138f46, CONFIRM, data 09:46:56, prices fresh 09:45:45)
+- GMGN still failing: 09:16–09:47 no-answer 61% (237/388). Queue 947, limited 170, banned 28. No fix pushed.
+- STABLE 5jWoNz (MID15-30, $22.7K) was refused at 09:30 only because GMGN gave no answer. The 09:35 reading arrived (fees 0 SOL, top 10 1.8%), so it would have failed anyway. Not a real miss.
+- GHOSTLHQ (PUMP30-OLD, $10.6K) expired and is now 1.83× (high 2.16×). Cards 569–571 expired below or around card; 572 MMC was pending. No orders, nothing held. Result −1.339 SOL / 162 trades; wallet 0.587.
