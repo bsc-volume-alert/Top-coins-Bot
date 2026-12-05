@@ -1,5 +1,6 @@
 # $100K RUNNERS — 12-hour reports
 Owner 3 Dec 19:53 UK: every 12 hours store every coin that reached $100K with its fees, bundlers, snipers, top 10, holders (and MC, volume, insiders) at the 5/10/15/20-minute looks, and find what made them run. Tool: reports/books/tools/runners12h.mjs (job line "<id> runners12h.mjs DB 12"). "Catchable" = MC $8K–$100K at that look and not yet past $100K.
+From 5 Dec (owner: "see who was the original tweet, the followers"): the report also reads the TWEET-20K book's stored Twitter reading (no extra API call) — a runner-rate line by the biggest linked account's followers, and per runner in the CSV: tw_poster (posted the linked tweet) + followers, tw_biggest + followers + how linked, tw_read_mc (MC when read), tw_link. Only coins TWEET-20K read (it started 4 Dec ~19:05 UTC) have these.
 
 ## Report 1 — 3 Dec 07:59 → 19:59 UK
 == $100K RUNNERS — last 12 h (03 Dec, 07:59 → 03 Dec, 19:59 UK) ==

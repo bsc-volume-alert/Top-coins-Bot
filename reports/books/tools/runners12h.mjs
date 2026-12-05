@@ -16,7 +16,11 @@ const runners = new Map(db.prepare("SELECT mint, t, mc, created, peak, peak_t FR
 const coins = new Map(); // mint -> {sym, lp, looks: {5: reading, ...}, bought: [books]}
 for (const row of db.prepare("SELECT t, mint, book, j FROM nc_checks WHERE t >= ?").iterate(since - 1800)) {
   let j; try { j = JSON.parse(row.j); } catch { continue; }
-  const c = coins.get(row.mint) || { sym: j.sym, lp: j.lp, looks: {}, bought: [] }; coins.set(row.mint, c);
+  const c = coins.get(row.mint) || { sym: j.sym, lp: j.lp, looks: {}, bought: [], tw: null }; coins.set(row.mint, c);
+  // 5 Dec (owner: "with the coins that go 100k, see who was the original tweet, the followers"): the TWEET-20K book's stored reading — no API call here.
+  // Keep the reading with the biggest account; poster = the account that posted the linked tweet. t/mc = when it was read.
+  if (row.book === "TWEET-20K") { const tw = j.tweet; if (tw && !tw.why) { const f = tw.best?.followers ?? -1, post = (tw.accounts || []).find((x) => /posted the linked tweet/.test(x.how || ""));
+    if (!c.tw || f > c.tw.f) c.tw = { t: row.t, mc: j.mc ?? null, link: tw.link || "", f, user: tw.best?.user || "", how: tw.best?.how || "", pu: post?.user || "", pf: post?.followers ?? null }; } }
   if (/BOUGHT/.test(j.out || "")) c.bought.push(row.book);
   const m = LOOK[row.book]; if (!m || c.looks[m]) continue; const g = j.g || {};
   c.looks[m] = { t: row.t, mc: j.mc, holders: j.holders, vol: j.vol, fees: j.fees ?? null, top10: j.top10 ?? j.top_jup ?? null, bund: g.bundlers ?? null, snip: g.snipers ?? null, ins: g.insiders ?? null, phish: g.phishing ?? null, out: j.out };
@@ -42,8 +46,15 @@ for (const k of [5, 10, 15, 20]) { console.log(`\n-- ${k}-minute look --`);
     for (let i = 0; i < b.length - 1; i++) { const inB = (m, x) => catchable(m, x) && x[f] != null && x[f] >= b[i] && x[f] < b[i + 1]; const nr = R.filter(([m, c]) => inB(m, c.looks[k])).length, nc = C.filter(([m, c]) => inB(m, c.looks[k])).length;
       if (nr + nc) cells.push(`${fmt(f, b[i])}–${fmt(f, b[i + 1])}: ${nr}/${nr + nc} (${(100 * nr / (nr + nc)).toFixed(0)}%)`); }
     console.log(`  ${f.padEnd(7)} ${cells.join(" · ")}`); } }
+// Twitter: runner rate by the biggest linked account's followers, among coins whose TWEET-20K reading was taken while catchable (MC $8K–$100K, before $100K)
+{ const band = (f) => (f < 0 ? "no account" : f < 1e3 ? "<1K" : f < 5e3 ? "1K–5K" : f < 2e4 ? "5K–20K" : f < 1e5 ? "20K–100K" : "100K+"), B = {};
+  for (const [m, c] of coins) { const w = c.tw; if (!w || !catchable(m, w)) continue; const b = (B[band(w.f)] ||= [0, 0]); b[1]++; if (runners.has(m)) b[0]++; }
+  const R2 = R.filter(([, c]) => c.tw).length;
+  console.log(`\n== TWITTER (TWEET-20K's stored reading, biggest linked account; catchable coins only) — runners with a reading: ${R2} of ${R.length} ==`);
+  console.log("  followers " + ["no account", "<1K", "1K–5K", "5K–20K", "20K–100K", "100K+"].filter((k) => B[k]).map((k) => `${k}: ${B[k][0]}/${B[k][1]} (${(100 * B[k][0] / B[k][1]).toFixed(0)}%)`).join(" · ")); }
 console.log("\n== EVERY RUNNER (CSV: one line each; looks 5/10/15/20 → mc|holders|vol|fees|top10|bund|snip|ins) ==");
-console.log("symbol,mint,launchpad,created_uk,min_to_100k,peak_usd,bought_by,L5,L10,L15,L20");
+console.log("symbol,mint,launchpad,created_uk,min_to_100k,peak_usd,bought_by,L5,L10,L15,L20,tw_poster,tw_poster_followers,tw_biggest,tw_biggest_followers,tw_biggest_how,tw_read_mc,tw_link");
+const q = (v) => String(v ?? "").replace(/[,\n]/g, " ");
 const cell = (x) => (x ? [x.mc, x.holders, x.vol, x.fees, x.top10, x.bund, x.snip, x.ins].map((v) => (v == null ? "" : typeof v === "number" ? +v.toFixed(v < 10 ? 4 : 0) : v)).join("|") : "");
 for (const [m, c] of R.sort((x, y) => runners.get(y[0]).t - runners.get(x[0]).t)) { const r = runners.get(m);
-  console.log([String(c.sym || "").replace(/[,\n]/g, " "), m, c.lp || "", uk(r.created).replace(",", ""), Math.round((r.t - r.created) / 60), Math.round(r.peak || r.mc), [...new Set(c.bought)].join("+"), ...[5, 10, 15, 20].map((k) => cell(c.looks[k]))].join(",")); }
+  console.log([String(c.sym || "").replace(/[,\n]/g, " "), m, c.lp || "", uk(r.created).replace(",", ""), Math.round((r.t - r.created) / 60), Math.round(r.peak || r.mc), [...new Set(c.bought)].join("+"), ...[5, 10, 15, 20].map((k) => cell(c.looks[k])), ...(c.tw ? [c.tw.pu, c.tw.pf, c.tw.user, c.tw.f < 0 ? "" : c.tw.f, c.tw.how, c.tw.mc == null ? "" : Math.round(c.tw.mc), c.tw.link] : ["", "", "", "", "", "", ""]).map(q)].join(",")); }
