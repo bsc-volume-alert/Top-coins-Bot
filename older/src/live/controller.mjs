@@ -53,8 +53,14 @@ export class LiveController {
   _committed() { let n = 0, sol = 0; for (const p of this.positions()) { n++; sol += p.prin ?? p.cost; } for (const o of this.unresolved()) if (o.side === "buy") { n++; sol += o.sol_in; } return { n, sol }; }
 
   /** a buy signal from the paper engine. Every refusal is returned with its reason (recorded by the caller on paper). */
-  async buy({ mint, book, mode, research = false, valueOf, signal = null, walletSol, min_tok = null }) {
-    const L = this.L, why = (w) => ({ ok: false, why: w });
+  async buy({ mint, book, mode, research = false, valueOf, signal = null, walletSol, min_tok = null, add = null }) { // add: ADD TO A HELD COIN (owner 5 Dec 18:49 UK) — the SOL to add (0.1 / 0.2), his double tap
+    const L = this.L, why = (w) => ({ ok: false, why: w }), stake = add ?? L.stake_sol;
+    if (add != null) { if (![0.1, 0.2].includes(add)) return why("add 0.1 or 0.2 SOL"); if (!((this.inventory(mint)?.tok || 0) > 0)) return why("add: the coin is not held");
+      // ONE ADD AT A TIME (owner: "you can't buy again for another 30 seconds… wait 10 seconds after buy is confirmed"): the last add must be finished
+      // (confirmed, failed or expired) at least 10 s ago, and at least 30 s must have passed since it was asked
+      const la = this.db.prepare("SELECT state, t, done_t FROM orders WHERE mint=? AND side='buy' AND by='add' ORDER BY id DESC LIMIT 1").get(mint), now = this.clock();
+      if (la) { if (["planned", "submitted", "unknown"].includes(la.state)) return why("the last add is still waiting for the chain");
+        const wait = Math.max(la.t + 30 - now, (la.done_t ?? la.t) + 10 - now); if (wait > 0) return why(`wait ${Math.ceil(wait)} s before adding again`); } }
     if (research) return why("research buy: never the wallet");
     if (!this.ready) return why("not reconciled since start");
     if (this.standby) return why("live trading not started (press Start on the page)");
@@ -65,12 +71,12 @@ export class LiveController {
     if (!L.modes.includes(mode)) return why(`mode ${mode}: live buying only in ${L.modes.join("/")}`);
     if (!L.books.includes("*") && !L.books.includes(book)) return why(`${book} is not a live book`); /* "*": every paper wallet buy (owner 1 Dec 08:26 UK) */
     if (this.open(mint)) return why("an order for this coin is still open");
-    if ((this.inventory(mint)?.tok || 0) > 0) return why("already held (one position per coin)");
+    if (add == null && (this.inventory(mint)?.tok || 0) > 0) return why("already held (one position per coin)");
     const c = this._committed(); if (c.n >= L.max_positions) return why(`${c.n} positions/pending: limit ${L.max_positions}`);
-    if (c.sol + L.stake_sol > L.max_open_sol + 1e-9) return why(`open ${c.sol.toFixed(3)} SOL + ${L.stake_sol}: limit ${L.max_open_sol}`);
-    if (walletSol !== undefined) { if (walletSol == null) return why("wallet balance not read yet (or older than 5 minutes)"); const pend = this.unresolved().filter((o) => o.side === "buy").reduce((a, o) => a + o.sol_in + BUY_PAD, 0), held = this.positions().length; walletSol = walletSol - pend - EXIT_PAD * held; /* ChatGPT check of 56ed5f1, finding 2: EVERY buy still in flight is reserved at its stake + the most its fees and token account can cost; each coin held keeps its sale's fees */ if (walletSol - L.stake_sol - BUY_PAD < L.reserve_sol) return why(`wallet ${walletSol.toFixed(4)} SOL: a buy would leave less than the ${L.reserve_sol} SOL reserve`); }
+    if (c.sol + stake > L.max_open_sol + 1e-9) return why(`open ${c.sol.toFixed(3)} SOL + ${stake}: limit ${L.max_open_sol}`);
+    if (walletSol !== undefined) { if (walletSol == null) return why("wallet balance not read yet (or older than 5 minutes)"); const pend = this.unresolved().filter((o) => o.side === "buy").reduce((a, o) => a + o.sol_in + BUY_PAD, 0), held = this.positions().length; walletSol = walletSol - pend - EXIT_PAD * held; /* ChatGPT check of 56ed5f1, finding 2: EVERY buy still in flight is reserved at its stake + the most its fees and token account can cost; each coin held keeps its sale's fees */ if (walletSol - stake - BUY_PAD < L.reserve_sol) return why(`wallet ${walletSol.toFixed(4)} SOL: a buy would leave less than the ${L.reserve_sol} SOL reserve`); }
     if (L.daily_loss_sol != null && this.dayLoss(valueOf) >= L.daily_loss_sol) { this.pauseBuys(true, "daily loss limit"); return why("daily loss limit reached: new buys paused"); }
-    return this._send({ mint, side: "buy", by: "rule", book, sol_in: L.stake_sol, tok_in: null, signal: signal == null ? null : String(signal), min_tok });
+    return this._send({ mint, side: "buy", by: add != null ? "add" : "rule", book, sol_in: stake, tok_in: null, signal: signal == null ? null : String(signal), min_tok });
   }
   /** a sale — by the rule or by hand, the same path: one order per coin, the quantity from the CONFIRMED inventory */
   async sell({ mint, frac = 1, by = "rule", claim = null }) {
@@ -138,6 +144,12 @@ export class LiveController {
       if (!ch.changes) return; done = true;
       if (o.side === "buy") this.db.prepare("INSERT OR REPLACE INTO inv VALUES (?,?,?,?,?,?)").run(o.mint, (inv?.tok || 0) + Math.floor(s.tok_out), (inv?.cost || 0) + (s.sol_spent ?? o.sol_in + (s.fee_sol || 0)), o.book, inv?.t ?? t, (inv?.prin || 0) + o.sol_in); // cost: what really left the wallet when the chain was read
       else { const left = (inv?.tok || 0) - sold, k = inv && inv.tok > 0 ? left / inv.tok : 0; this.db.prepare("UPDATE inv SET tok=?, cost=?, prin=? WHERE mint=?").run(left > 0 ? left : 0, (inv?.cost || 0) * k, (inv?.prin || 0) * k, o.mint); } })();
+      // AN ADD TO A HELD COIN (owner 5 Dec 18:49 UK), in the SAME transaction as the inventory change, so no price check ever sees the extra tokens
+      // against the old buy: the coin's stop record becomes ONE blended buy — tokens and SOL added, the buy price the average paid, and the
+      // peak restarted at the price of this add (so the trail and "half at 2×" count from the blended buy, not the first one)
+      if (o.side === "buy" && o.by === "add") { try { const c = this.db.prepare("SELECT * FROM cstop WHERE mint=?").get(o.mint), tokAdd = Math.floor(s.tok_out), S = s.sol_spent ?? o.sol_in + (s.fee_sol || 0);
+        if (c && c.tok0 > 0 && c.sol0 > 0 && c.p_buy > 0 && tokAdd > 0 && S > 0) { const k = c.sol0 / (c.tok0 * c.p_buy), tok = c.tok0 + tokAdd, sol = c.sol0 + S, pb = sol / (k * tok), pAdd = S / (k * tokAdd);
+          this.db.prepare("UPDATE cstop SET tok0=?, sol0=?, p_buy=?, peak=? WHERE mint=?").run(tok, sol, pb, pAdd / pb, o.mint); } } catch {} }
     return done; }
   /** after a start: every unresolved order is asked about; new buys only when none is left unresolved */
   async reconcile() { for (const o of this.unresolved()) { if (this.ex.prepare && o.state === "planned" && !o.payload) { this.db.prepare("UPDATE orders SET state='failed', done_t=?, fee_sol=0, why=? WHERE id=? AND state='planned'").run(this.clock(), "never sent (stopped before signing)", o.id); continue; } /* a two-step order with no signed transaction in the journal was never sent */ await this.resolve(o.id); } const left = this.unresolved(); this.ready = left.length === 0; return { ready: this.ready, unresolved: left.map((o) => o.id) }; }

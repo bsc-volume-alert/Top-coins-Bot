@@ -119,3 +119,17 @@ test("owner 1 Dec 17:05: daily_loss_sol null = no daily limit, and an old daily-
   lc.L.daily_loss_sol = null; const r = await buyA(lc, C, { valueOf: () => 0.001 }); assert.ok(!/daily loss|paused/.test(r.why || ""), r.why); assert.equal(lc.paused, false);
   lc.pauseBuys(true, "page"); assert.match((await buyA(lc, D, { valueOf: () => 0.001 })).why, /paused/, "a pause from the page is never lifted");
 });
+
+test("ADD TO A HELD COIN (owner 5 Dec 18:49 UK): only a held coin, only 0.1 / 0.2, one at a time — 30 s after the ask and 10 s after it lands; the stop record is blended", async () => {
+  const { lc, at } = mk({ limits: { max_open_sol: 10, max_positions: 100, daily_loss_sol: null } }); await ready(lc);
+  assert.match((await buyA(lc, A, { add: 0.1 })).why, /not held/);
+  assert.equal((await buyA(lc, A)).ok, true); const tok0 = lc.inventory(A).tok;
+  lc.db.exec("CREATE TABLE IF NOT EXISTS cstop (mint TEXT PRIMARY KEY, card INTEGER, trail REAL, half INTEGER, p_buy REAL, peak REAL, t REAL, sol0 REAL, tok0 REAL, kind TEXT)");
+  lc.db.prepare("INSERT INTO cstop (mint, trail, half, p_buy, peak, t, sol0, tok0) VALUES (?,?,?,?,?,?,?,?)").run(A, 0.7, 0, 1, 1.5, T, 0.02, tok0);
+  assert.match((await buyA(lc, A, { add: 0.3 })).why, /0.1 or 0.2/);
+  const a = await buyA(lc, A, { add: 0.1 }); assert.equal(a.ok, true, a.why); assert.ok(lc.inventory(A).tok > tok0 * 5, "tokens added");
+  const c = lc.db.prepare("SELECT * FROM cstop WHERE mint=?").get(A); assert.ok(Math.abs(c.sol0 - 0.12) < 0.001, String(c.sol0)); assert.equal(c.tok0, lc.inventory(A).tok); assert.ok(Math.abs(c.p_buy - 1) < 0.01, "same price paid → same average"); assert.ok(Math.abs(c.peak - 1) < 0.01, "peak restarts at the add");
+  at(T + 20); assert.match((await buyA(lc, A, { add: 0.2 })).why, /wait \d+ s/);
+  at(T + 31); assert.equal((await buyA(lc, A, { add: 0.2 })).ok, true);
+  assert.match((await buyA(lc, A)).why, /already held/, "an ordinary buy of a held coin is still refused");
+});
