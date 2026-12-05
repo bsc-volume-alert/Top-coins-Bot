@@ -5954,3 +5954,12 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - GMGN since the 14:32 restart: no-answer 34% (45/133), queue 14, limited 0. Likely the post-stall burst of 600+ waiting coins. No refusal at the buy because of GMGN. Watch the next check.
 - IR FgW5h6: card 588 (NEW-FOUND, $24.1K) expired; owner page BUY-BACK at 14:46:35 (0.0515). Value 0.0841 (+63%).
 - Cards: 587 QUANTONK and 590 P=U55Y (DIPBACK-45M) are both at ~0.01–0.02× of card; 589 HEDGE 0.74×. Result −1.336 SOL / 165; wallet 0.506 plus IR ≈0.084.
+
+### 15:15 UK 5 Dec check (bb272b7 since 14:43:54, CONFIRM, data 15:14:25, prices fresh 15:14:10)
+- GMGN failing again 30 min after the restart: no-answer 61% at 14h and 56% at 15h. Queue 14 → 185 in 15 min; limited 21, banned 5; first-look not_sent 45 of 240.
+- The new-coin backlog is growing again (waiting 395 → 828), but the checker is running (last_look 15:14:05, last row 15:08:14).
+- So the queue builds up within minutes, not hours, once the stall backlog is being worked off. The free-plan fix (older-11-gmgnfix) is aimed at exactly this, and it still waits for the owner's go.
+- 3 TWEET-20K refusals at the buy were only because GMGN gave no answer: OPCAT 2vidgm, QRL AagcdE ($54.8K) and QRL 97kGDC. All three failed fees on the readings 5 min either side (0.01–0.02 SOL against 2 needed). Not real misses.
+- Seen again: the same coin in the same minute gets separate GMGN decision readings per book (OPCAT 14:52 TWEET-20K and MID15-30).
+- IR FgW5h6: trail-sold 14:55:18 for 0.0227, from 0.0515 cost (−56%). It was 0.0841 (+63%) at the 14:49 state. A 70% trail from a peak of ~0.085 sells at ≈0.025, so this fits.
+- Cards 591–597: FEAR ($22.5K) now 2.42× and BADGER ($9.1K) 1.98×. QUANTONK and P=U55Y (DIPBACK-45M) are at 0.01–0.03×. 598 FEAR BACK50 ($53K) was pending. Nothing held. Result −1.397 SOL / 166; wallet 0.529.
