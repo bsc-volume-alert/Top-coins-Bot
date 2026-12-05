@@ -5963,3 +5963,9 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Seen again: the same coin in the same minute gets separate GMGN decision readings per book (OPCAT 14:52 TWEET-20K and MID15-30).
 - IR FgW5h6: trail-sold 14:55:18 for 0.0227, from 0.0515 cost (−56%). It was 0.0841 (+63%) at the 14:49 state. A 70% trail from a peak of ~0.085 sells at ≈0.025, so this fits.
 - Cards 591–597: FEAR ($22.5K) now 2.42× and BADGER ($9.1K) 1.98×. QUANTONK and P=U55Y (DIPBACK-45M) are at 0.01–0.03×. 598 FEAR BACK50 ($53K) was pending. Nothing held. Result −1.397 SOL / 166; wallet 0.529.
+
+### 15:47 UK 5 Dec check (bb272b7 since 14:43:54; the other chat pushed c6f2468 "Live tables" at 15:46, restart pending; data 15:45:01)
+- GMGN 15:14–15:45: no-answer 63% (280/442). Queue 185 → 231, limited 30, banned 6. No refusal at the buy because of GMGN in this window.
+- New-coin checker running (last_look 15:44:21, last row 15:44:15); waiting 865 (828 at 15:15).
+- Cards 598–603 expired. FEAR BACK50 ($53K) peaked at 1.70× and is now 0.22×. fomo is at 1.19× and QAURA (FAST-3M, $997K) at 1.13×; the rest are 0.05–0.48×.
+- No orders, nothing held. Result −1.397 SOL / 166; wallet 0.529. Owner not answering since 10:37, so checks go hourly.
