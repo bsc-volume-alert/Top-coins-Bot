@@ -49,7 +49,7 @@ export function startWalletWatch({ db, atlasUrl = heliusAtlas(), wsUrl = process
   const rpc = async (method, params) => { const r = await fetchImpl(httpUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(8000) }); const j = await r.json(); if (j.error) throw new Error(j.error.message || "rpc error"); return j.result; };
   async function readTx(sig, w) {
     const h = Math.floor(Date.now() / 3600e3); if (hour.h !== h) { hour.h = h; hour.n = 0; } if (hour.n >= MAX_TX_HOUR) { ws_stats.skippedCap++; return; } hour.n++;
-    let tx = null; for (let i = 0; i < 4 && !tx; i++) { try { tx = await rpc("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "confirmed" }]); } catch {} if (!tx) await new Promise((r) => setTimeout(r, 700 * (i + 1))); }
+    let tx = null; for (let i = 0; i < 4 && !tx; i++) { try { tx = await rpc("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "confirmed" }]); } catch {} if (!tx) await new Promise((r) => setTimeout(r, 700 * (i + 1))); }
     if (!tx) { ws_stats.readFail++; return; } ws_stats.reads++; return onTx(sig, w, tx); }
   async function onTx(sig, w, tx) {
     for (const x of trades(tx, w.addr)) {
@@ -63,7 +63,7 @@ export function startWalletWatch({ db, atlasUrl = heliusAtlas(), wsUrl = process
   if (atlasUrl) { const handle = (r) => { const tx = r?.transaction; if (!tx?.meta || tx.meta.err) return; const sig = r.signature; ws_stats.notes++;
       for (const w of wallets) { const key = sig + w.addr; if (seen.has(key)) continue; seen.add(key); if (seen.size > 20000) seen.clear(); onTx(sig, w, { ...tx, slot: r.slot, blockTime: tx.blockTime ?? Math.floor(Date.now() / 1000) }).catch(() => {}); } };
     const conA = () => { if (stopped) return; sock = new WebSocket(atlasUrl);
-      sock.on("open", () => { ws_stats.up = true; backoff = 1000; sock.send(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "transactionSubscribe", params: [{ accountInclude: wallets.map((w) => w.addr), failed: false, vote: false }, { commitment: "confirmed", encoding: "jsonParsed", transactionDetails: "full", maxSupportedTransactionVersion: 0 }] })); pingT = setInterval(() => { try { sock.ping(); } catch {} }, 30000); });
+      sock.on("open", () => { ws_stats.up = true; backoff = 1000; sock.send(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "transactionSubscribe", params: [{ accountInclude: wallets.map((w) => w.addr), failed: false, vote: false }, { commitment: "confirmed", encoding: "jsonParsed", transactionDetails: "full", maxSupportedTransactionVersion: 1 }] })); pingT = setInterval(() => { try { sock.ping(); } catch {} }, 30000); });
       sock.on("message", (b) => { let j; try { j = JSON.parse(b); } catch { return; } if (j.id === 1 && typeof j.result === "number") { ws_stats.subs = 1; return; } if (j.method === "transactionNotification") handle(j.params?.result); });
       sock.on("close", () => { ws_stats.up = false; ws_stats.subs = 0; clearInterval(pingT); if (stopped) return; ws_stats.reconnects++; setTimeout(conA, backoff); backoff = Math.min(backoff * 2, 30000); });
       sock.on("error", () => { try { sock.close(); } catch {} }); };
