@@ -449,7 +449,7 @@ export class NewCoins {
   async foundPass() { if (!this.found.size) return 0; const batch = [...this.found.entries()].slice(0, 100); for (const [m] of batch) this.found.delete(m);
     let rows; try { rows = await this.jup.tokens(batch.map(([m]) => m)); } catch (e) { for (const [m, v] of batch) this.found.set(m, v); this.stats.last_error = "found coins: " + String(e.message).slice(0, 100); return 0; }
     const by = new Map(rows.map((t) => [t.mint, t])); let n = 0;
-    for (const [m, v] of batch) { if (this.seenAt.has(m) || this.young.has(m)) { this.stats.disc.feed_known++; continue; } const tok = by.get(m); if (!tok) { this.stats.disc.not_returned++; continue; } if (this.admit(tok, v.src, v)) n++; }
+    for (const [m, v] of batch) { if (this.seenAt.has(m) || this.young.has(m)) { this.stats.disc.feed_known++; continue; } const tok = by.get(m); if (!tok) { this.stats.disc.not_returned++; if ((v.tries = (v.tries || 0) + 1) < 36) this.found.set(m, v); else this.stats.disc.not_returned_gave_up = (this.stats.disc.not_returned_gave_up || 0) + 1; continue; } /* NOT YET IN JUPITER: asked again every pass for ~6 min (5 Dec 01:55 UK, P=NIS: its pool was met at 00:35 but it reached the looks only at 01:31) — before, it was dropped for good */ if (this.admit(tok, v.src, v)) n++; }
     return n; }
   /** reconciliation: Jupiter's top-traded / top-trending 5-minute lists, one each in turn — every young coin there we have not seen is a miss */
   async reconcile() { const F = S.FOUND, D = this.stats.disc, list = F.lists[this.recI++ % F.lists.length]; let rows;
