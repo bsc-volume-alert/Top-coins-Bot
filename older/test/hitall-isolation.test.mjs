@@ -36,7 +36,8 @@ test("HIT50-ALL isolation: a coin the screen REFUSES is still bought — as a RE
 });
 
 test("HIT50-ALL isolation: no GMGN reading in time is a research buy too, and lands on HIT50-UNKNOWN (never a pass or a fail)", async () => {
-  const e = mk(null, "sleep"); e.readGate = () => new Promise(() => {}); const en = (await run(e)).find((x) => x.status === "filled"); assert.ok(en && en.research);
+  const e = mk(null, "sleep"); e.readGate = () => new Promise(() => {}); await run(e); swap(e, T0 + 37, 61_000); swap(e, T0 + 38, 61_000); swap(e, T0 + 39, 61_000); // 5 Dec: asked again once, buy 15 s later
+  const en = [...e.entries.values()].find((x) => x.status === "filled"); assert.ok(en && en.research, "still no reading after the retry: a research buy"); assert.ok(en.hitRetry, "the reading was asked again");
   assert.equal(en.hit_all.timely, false); assert.equal(en.hit_all.sells, null);
   const j = booksApi([en], { stop: 0.2, run: { books: [S.HIT_ALL.family], newcoins: true } }); assert.ok(j.books["HIT50-UNKNOWN"].some((x) => x.id === en.id));
   for (const c of ["HIT50-WIDE", "HIT50-WIDE-EXTRA", "HIT50-WIDE-DROPPED", "HIT50-FRESH15", "HIT50-FRESH-CTRL"]) assert.equal(j.books[c].length, 0, c);

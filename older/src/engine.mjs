@@ -119,6 +119,11 @@ export class Engine {
    *  now restricted, now known to charge a fee, or whose fee is no longer known is CANCELLED, never filled. Positions that
    *  are already filled are never cancelled here; a later change is recorded on them (riskUpdated). Returns true if cancelled. */
   _blocked(e, c, was, sig, ids, t = null) { if (e.exec === "routed-quote" || e.status !== "pending") return false; const bad = liveBlock(c.info);
+    // HIT READING RETRY (owner 5 Dec 2026 01:34 UK, P=NIS: HIT100-NOW cancelled "no sells / top-10 reading in time" — "you need to repeat that if they're
+    // not sending it… make sure we don't miss on coins"): a HIT50/HIT100 buy whose GMGN reading has not come (or came without sells or top 10) by the buy
+    // time is asked again ONCE and its buy moved 15 s later; the screen then judges the second reading.
+    if (!bad && e.gate && t != null && t >= e.schedT && !e.hitRetry && this.readGate && this.mode && e.families.some((f) => S.HITSCREEN.sleep_books.includes(f)) && !(e.gate.reading && e.gate.reading.sells_1h != null && e.gate.reading.top10 != null)) {
+      e.hitRetry = { t: Math.round(t), had: e.gate.reading ? "partial" : e.gate.error ? "error" : "none" }; e.flags.push("GMGN reading not there at the buy — asked again, buy moved 15 s later"); e.schedT = t + 15; this._gateAsk(e, e.mint, t); (this.stats.hit_retry ||= 0); this.stats.hit_retry++; this.store?.saveEntry(e); return false; }
     if (!bad) { const why = e.gate && t != null && t >= e.schedT ? (this.gateMode === "label" ? this._gateLabel(e, c) : this._gate(e)) : null; if (!why) return false; // older-11: the owner's gates, decided once, at the time of the buy
       e.status = "cancelled"; e.flags.push("cancelled before the buy: " + why); if (e.gate.verdict === "no reading") this._giveBack(e, c); this._after(e, was, sig, ids, c); return true; }
     e.status = "cancelled"; e.flags.push(`cancelled before the buy: the coin's transfer restrictions changed between the decision and the fill — now ${bad}`); this.stats.cancelledAtFill = (this.stats.cancelledAtFill || 0) + 1; this._after(e, was, sig, ids, c); return true; }
