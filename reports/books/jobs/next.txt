@@ -1,1 +1,1 @@
-wst2250 wallet_study.mjs DB CyaE1VxvBrahnPWkqm5VsdCvyS2QmNht2UFrKJHga54o p12
+wst2252 wallet_study.mjs DB CyaE1VxvBrahnPWkqm5VsdCvyS2QmNht2UFrKJHga54o p8

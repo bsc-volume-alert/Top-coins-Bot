@@ -19,8 +19,9 @@ const T = (t) => (t ? new Date(t * 1000).toISOString().slice(5, 16).replace("T",
 const study = {};
 for (const W of WS) {
   // SUCCESSFUL transactions only (Helius getTransactionsForAddress, status filter) — a busy wallet's failed spam is skipped server-side (5 Dec 22:45)
-  let sigs = [], txsAll = [], tok = null; for (let p = 0; p < PAGES; p++) { const r = await rpc("getTransactionsForAddress", [W, { transactionDetails: "full", encoding: "jsonParsed", maxSupportedTransactionVersion: 0, limit: 100, sortOrder: "desc", filters: { status: "succeeded" }, ...(tok ? { paginationToken: tok } : {}) }]);
-    const d = r?.data || []; for (const x of d) { const sig = x.transaction?.signatures?.[0]; sigs.push({ signature: sig, blockTime: x.blockTime, err: null }); txsAll.push(x); } tok = r?.paginationToken; if (!tok || d.length < 100) break; }
+  let sigs = [], txsAll = [], tok = null; for (let p = 0; p < PAGES; p++) { const r = await rpc("getTransactionsForAddress", [W, { transactionDetails: "signatures", limit: 100, sortOrder: "desc", filters: { status: "succeeded" }, ...(tok ? { paginationToken: tok } : {}) }]);
+    const d = r?.data || []; for (const x of d) sigs.push({ signature: x.signature, blockTime: x.blockTime, err: null }); tok = r?.paginationToken; if (!tok || d.length < 100) break; }
+  txsAll = await pool(sigs, 10, (x) => getTx(x.signature));
   const ok = sigs, recent = sigs; const txs = txsAll, trades = [];
   recent.forEach((s, i) => { const d = deltas(txs[i], W); if (!d) return; for (const [mint, v] of d.tok) { if (v > 0 && d.sol < -0.0005) trades.push({ side: "buy", mint, sol: -d.sol, t: s.blockTime, sig: s.signature }); if (v < 0 && d.sol > 0.0005) trades.push({ side: "sell", mint, sol: d.sol, t: s.blockTime, sig: s.signature }); } });
   const per = new Map(); for (const x of trades) { const c = per.get(x.mint) || { mint: x.mint, buys: [], sells: [] }; c[x.side + "s"].push(x); per.set(x.mint, c); }
