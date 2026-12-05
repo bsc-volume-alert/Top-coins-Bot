@@ -5948,3 +5948,9 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Meanwhile: Sitoshi was trail-sold 13:36:53 for 0.0228 (−56%). bulldog (HIT100-NOW, $107K) expired and went to ~0. Result −1.368 SOL / 164; wallet 0.558; nothing held.
 - Every live check now also tests newcoins.last_look freshness.
 - 14:43 UK live (bb272b79): every CONFIRM card shows the biggest linked Twitter account + followers, or 'no Twitter account found'; coin lookup shows the same (cached 10 min). No new filter (1K+ followers 7.0% vs <1K 6.7% — no split). Note: new-coin checker was stalled 12:10–14:33 UK (timeout), restarted by the 14:32 nudge — Sitoshi's 25/30-min looks never ran.
+
+### 14:59 UK 5 Dec check (bb272b7 merge by the other chat, restarted 14:43:54; CONFIRM; data 14:53:58; prices fresh 14:49:12)
+- New-coin checker healthy: last_look 14:49:08, last row 14:48:29, 10 in flight. The backlog left by the stall is draining (waiting 625 → 395).
+- GMGN since the 14:32 restart: no-answer 34% (45/133), queue 14, limited 0. Likely the post-stall burst of 600+ waiting coins. No refusal at the buy because of GMGN. Watch the next check.
+- IR FgW5h6: card 588 (NEW-FOUND, $24.1K) expired; owner page BUY-BACK at 14:46:35 (0.0515). Value 0.0841 (+63%).
+- Cards: 587 QUANTONK and 590 P=U55Y (DIPBACK-45M) are both at ~0.01–0.02× of card; 589 HEDGE 0.74×. Result −1.336 SOL / 165; wallet 0.506 plus IR ≈0.084.
