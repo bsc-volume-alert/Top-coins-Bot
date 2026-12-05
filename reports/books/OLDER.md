@@ -5922,3 +5922,8 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - QUANTONK U4WvGs, HIT100-NOW $100.6K at 11:18. Its GMGN reading came in 104 ms, and the gates cancelled it on that reading: top 10 39%, bundlers 62%, snipers 62%, fees 0.08 SOL. So no card. A gate cancel, not a GMGN failure.
 - Prices: price_ok_t 11:06:14, 19 min before the data; price_errors 4. Nothing is held, so nothing depends on it. The feed dropped 60 s at 11:24 and came back. Watch at the next check.
 - Expired cards: PATOSHI ($22K, 2.97× at 5 min, high 3.88×, now 0.74×) and Freeze ($14K, high 3.19×, now 1.55×) were the big moves. ACT:E, Bliss and q/acc were flat or down. 581 hedge was pending. Result −1.339 SOL / 162; wallet 0.587.
+
+### 11:57 UK 5 Dec check (d595b3f coin-lookup pushed by the other chat 11:28, restarted 11:29:08; CONFIRM; data 11:49:20; prices fresh 11:44:41)
+- The restart emptied the GMGN queue (873 → 5). From 11:29:30 to 11:49: no-answer 23% (33/141), against 55–63% before. The GMGN fix (older-11-gmgnfix) is still not live and still needs the owner's go. Expect the queue to build up again.
+- One refusal at the buy only because GMGN gave no answer: Jesus 7Xdt2g (MID15-30, $19K, 11:40). Its 11:35 reading showed fees 0 SOL and top 10 13%, so it would have failed anyway. $GOAT (11:20, 11:26) was before the restart; its readings at 11:10 and 11:15 showed fees 0.12 SOL. Not real misses.
+- Card 581 hedge expired (0.16×). No orders, nothing held. Result −1.339 SOL / 162; wallet 0.587. The 11:25 stale-price flag is cleared.
