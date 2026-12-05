@@ -10,6 +10,9 @@ const w = { address, sign: () => { throw new Error("dry run: never signs"); } };
 const ex = new JupiterExecutor({ wallet: w, altRouters: true, rpc: LIVE.rpc, readRpc: process.env.RPC_HTTP || null, retryMs: 250 });
 let mints = process.argv.slice(2).filter((x) => x !== "DB" && !/\//.test(x) && x.length > 30);
 if (!mints.length) { const db = new Database("/root/live-wallet/live.db", { readonly: true }); mints = db.prepare("SELECT mint, max(t) t FROM orders WHERE side = 'buy' AND why LIKE '%Failed to get quotes%' GROUP BY mint ORDER BY t DESC LIMIT 8").all().map((r) => r.mint); }
-for (const m of mints) { const t0 = Date.now();
-  try { const d = await ex.prepare({ side: "buy", mint: m, sol_in: 0.05, dry: true }); console.log(m.slice(0, 8), Date.now() - t0, "ms", JSON.stringify(d)); }
-  catch (e) { console.log(m.slice(0, 8), Date.now() - t0, "ms REFUSED/ERROR:", String(e.message).slice(0, 220)); } }
+const FORCE = process.argv.includes("force");
+if (FORCE) { const db = new Database("/root/live-wallet/live.db", { readonly: true }); mints = db.prepare("SELECT mint, max(t) t FROM cards GROUP BY mint ORDER BY t DESC LIMIT 6").all().map((r) => r.mint); }
+const modes = FORCE ? [["OKX only", "iris,metis,dflow,jupiterz"], ["DFlow only", "iris,metis,okx,jupiterz"], ["JupiterZ only", "iris,metis,okx,dflow"]] : [["normal", false]];
+for (const m of mints) for (const [name, f] of modes) { const t0 = Date.now();
+  try { const d = await ex.prepare({ side: "buy", mint: m, sol_in: 0.05, dry: true, forceAlt: f }); console.log(m.slice(0, 8), name, Date.now() - t0, "ms", JSON.stringify(d)); }
+  catch (e) { console.log(m.slice(0, 8), name, Date.now() - t0, "ms REFUSED/ERROR:", String(e.message).slice(0, 220)); } }
