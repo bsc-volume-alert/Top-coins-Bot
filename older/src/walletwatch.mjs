@@ -9,9 +9,10 @@ import { WSOL } from "./jupiter.mjs";
 const STABLE = ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"]; // USDC, USDT
 
 export const WATCH_WALLETS = [
-  // W1 CyaE1Vxv… OFF (5 Dec 22:27 UK): about 260 transactions a SECOND mention it (20,000 in 77 s, 3 successful — an arbitrage/spam bot's account);
-  // a WebSocket on it would stream ~0.5 MB/s of logs (Helius bills the data received). Watch it only by a cheaper method if he still wants it.
-  // { addr: "CyaE1VxvBrahnPWkqm5VsdCvyS2QmNht2UFrKJHga54o", name: "W1 CyaE" },
+  // W1 = Axiom "Center" @flipski77 (owner's screenshot 22:38 UK: 8,404 buys / 2,033 sells in 7 days). About 260 FAILED transactions a second
+  // also mention it, so it is followed with Helius's enhanced transactionSubscribe (successful transactions only, full detail in the message —
+  // no extra reads), never with logsSubscribe.
+  { addr: "CyaE1VxvBrahnPWkqm5VsdCvyS2QmNht2UFrKJHga54o", name: "W1 Center (flipski77)" },
   { addr: "CoSBdHyBnZA8uAeu3fJn1mByCK3qeX2q6mqUVTsagDDT", name: "W2 CoSB" },
 ];
 const MAX_TX_HOUR = 600;
@@ -37,8 +38,11 @@ export function trades(tx, wallet) { const d = walletDelta(tx, wallet); if (!d) 
   if (down.length && got) for (const x of down) out.push({ side: "sell", mint: x.mint, tokens: -x.ui, sol: Math.max(0, d.sol) / down.length, usd: Math.max(0, d.usd) / down.length });
   return out; }
 
-export function startWalletWatch({ db, wsUrl = process.env.RPC_WS, httpUrl = process.env.RPC_HTTP, wallets = WATCH_WALLETS, send, tokenInfo, log = console.log, fetchImpl = fetch } = {}) {
-  if (!wsUrl || !httpUrl || !wallets.length) return { stats: ws_stats, stop() {} };
+/** Helius's enhanced WebSocket address, from HELIUS_API_KEY or the key inside a Helius RPC_WS / RPC_HTTP address */
+function heliusAtlas() { let k = process.env.HELIUS_API_KEY || null; for (const u of [process.env.RPC_WS, process.env.RPC_HTTP]) if (!k && u && /helius/.test(u)) k = (u.match(/api-key=([^&]+)/) || [])[1] || null; return k ? "wss://atlas-mainnet.helius-rpc.com/?api-key=" + k : null; }
+export function startWalletWatch({ db, atlasUrl = heliusAtlas(), wsUrl = process.env.RPC_WS, httpUrl = process.env.RPC_HTTP, wallets = WATCH_WALLETS, send, tokenInfo, log = console.log, fetchImpl = fetch } = {}) {
+  if (!atlasUrl) { wallets = wallets.filter((w) => !/flipski/.test(w.name)); log("[watch] no Helius enhanced socket: the busy wallet W1 is not watched"); } // never a logs socket on W1
+  if ((!atlasUrl && (!wsUrl || !httpUrl)) || !wallets.length) return { stats: ws_stats, stop() {} };
   db.exec("CREATE TABLE IF NOT EXISTS wallet_buys (sig TEXT, wallet TEXT, side TEXT, mint TEXT, sol REAL, tokens REAL, t REAL, slot INTEGER, mc REAL, sym TEXT, PRIMARY KEY (sig, wallet, mint))");
   const ins = db.prepare("INSERT OR IGNORE INTO wallet_buys VALUES (?,?,?,?,?,?,?,?,?,?)"), seen = new Set(), hour = { h: 0, n: 0 };
   let sock = null, stopped = false, pingT = null, byId = new Map(), backoff = 1000;
@@ -46,13 +50,24 @@ export function startWalletWatch({ db, wsUrl = process.env.RPC_WS, httpUrl = pro
   async function readTx(sig, w) {
     const h = Math.floor(Date.now() / 3600e3); if (hour.h !== h) { hour.h = h; hour.n = 0; } if (hour.n >= MAX_TX_HOUR) { ws_stats.skippedCap++; return; } hour.n++;
     let tx = null; for (let i = 0; i < 4 && !tx; i++) { try { tx = await rpc("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "confirmed" }]); } catch {} if (!tx) await new Promise((r) => setTimeout(r, 700 * (i + 1))); }
-    if (!tx) { ws_stats.readFail++; return; } ws_stats.reads++;
+    if (!tx) { ws_stats.readFail++; return; } ws_stats.reads++; return onTx(sig, w, tx); }
+  async function onTx(sig, w, tx) {
     for (const x of trades(tx, w.addr)) {
       let sym = null, mc = null; try { const i = await tokenInfo?.(x.mint); sym = i?.symbol ?? null; mc = i?.mcap ?? null; } catch {}
       ins.run(sig, w.addr, x.side, x.mint, x.sol, x.tokens, tx.blockTime ?? Date.now() / 1000, tx.slot ?? null, mc, sym);
       ws_stats[x.side === "buy" ? "buys" : "sells"]++; ws_stats.last = { wallet: w.name, side: x.side, sym, mint: x.mint, sol: x.sol, t: Date.now() / 1000 };
       log(`[watch] ${w.name} ${x.side.toUpperCase()} ${sym || x.mint.slice(0, 6)} ${x.sol.toFixed(3)} SOL mc ${mc ? Math.round(mc) : "?"}`);
       if (x.side === "buy" && send) { try { await send(w, x, { sym, mc, sig, t: tx.blockTime }); ws_stats.alerts++; } catch {} } } }
+  // ENHANCED MODE (5 Dec 22:41 UK): one transactionSubscribe for all watched wallets, failed transactions excluded by Helius; each message
+  // already carries the whole transaction (balances included), so nothing else is read
+  if (atlasUrl) { const handle = (r) => { const tx = r?.transaction; if (!tx?.meta || tx.meta.err) return; const sig = r.signature; ws_stats.notes++;
+      for (const w of wallets) { const key = sig + w.addr; if (seen.has(key)) continue; seen.add(key); if (seen.size > 20000) seen.clear(); onTx(sig, w, { ...tx, slot: r.slot, blockTime: tx.blockTime ?? Math.floor(Date.now() / 1000) }).catch(() => {}); } };
+    const conA = () => { if (stopped) return; sock = new WebSocket(atlasUrl);
+      sock.on("open", () => { ws_stats.up = true; backoff = 1000; sock.send(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "transactionSubscribe", params: [{ accountInclude: wallets.map((w) => w.addr), failed: false, vote: false }, { commitment: "confirmed", encoding: "jsonParsed", transactionDetails: "full", maxSupportedTransactionVersion: 0 }] })); pingT = setInterval(() => { try { sock.ping(); } catch {} }, 30000); });
+      sock.on("message", (b) => { let j; try { j = JSON.parse(b); } catch { return; } if (j.id === 1 && typeof j.result === "number") { ws_stats.subs = 1; return; } if (j.method === "transactionNotification") handle(j.params?.result); });
+      sock.on("close", () => { ws_stats.up = false; ws_stats.subs = 0; clearInterval(pingT); if (stopped) return; ws_stats.reconnects++; setTimeout(conA, backoff); backoff = Math.min(backoff * 2, 30000); });
+      sock.on("error", () => { try { sock.close(); } catch {} }); };
+    conA(); return { stats: ws_stats, stop() { stopped = true; try { sock?.close(); } catch {} }, recent: (n = 50) => db.prepare("SELECT * FROM wallet_buys ORDER BY t DESC LIMIT ?").all(n) }; }
   function connect() { if (stopped) return; sock = new WebSocket(wsUrl); byId = new Map();
     sock.on("open", () => { ws_stats.up = true; backoff = 1000; wallets.forEach((w, i) => { byId.set(i + 1, w); sock.send(JSON.stringify({ jsonrpc: "2.0", id: i + 1, method: "logsSubscribe", params: [{ mentions: [w.addr] }, { commitment: "confirmed" }] })); });
       pingT = setInterval(() => { try { sock.ping(); } catch {} }, 30000); });
