@@ -5933,3 +5933,9 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Observation: the queue was empty at 12:22 four hours earlier in the day than on the 01:55 run, so the backlog had built over hours. The fix (e5d068b, waiting for go) is still the way to stop it coming back.
 - Owner PASTE-BUY of Sitoshi 4Y3HqF at 12:12:43 (0.0515); value 0.0490 (−5%). The other chat looked the coin up first (job c4Y3H1210).
 - Card 582 Freeze BACK50 ($50K) was pending. Result −1.342 SOL / 163; wallet 0.535 plus Sitoshi ≈0.049.
+
+### 5 Dec 2026 14:20 UK — Twitter link vs runners (job tw1410/tw1420, tool tw_stats.mjs)
+- Sitoshi (4Y3HqF…): linked tweet x.com/StepCoinsol8/status/2129181062882369831 (@StepCoinsol8 669); quotes @profimoto 11,505; @DosukaSOL 7,601 tweeted the CA. Only read at the 20-min look (earlier looks failed MC $8K before the Twitter step).
+- TWEET-20K readings 4 Dec 19:05 – 5 Dec 12:10 UTC, coins read at $10K–$50K (1,113): reached $100K within 6 h —
+  no account found 7/329 (2.1%); <1K 14/209 (6.7%); 1K–5K 7/99 (7.1%); 5K–20K 14/111 (12.6%); 20K–100K 10/133 (7.5%); 100K+ 9/232 (3.9%).
+- Conclusion: having a linked Twitter account at all ≈3× the hit rate of none (54/784 = 6.9% vs 2.1%). Follower size above 20K does NOT add (5.2% vs 8.4% under 20K); 100K+ accounts are mostly big names quoted/reposted (fomo, cz) — noise.
