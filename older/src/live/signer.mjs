@@ -45,7 +45,7 @@ export function parseTx(buf) { const [ns, a] = sv(buf, 0); let o = a + 64 * ns; 
   return { v0, sigCount: ns, sigOffset: a, sigs, msg, header, keys, ix, blockhash, lookups }; }
 
 /** the checks before signing; returns null when it may be signed, else the reason. o.side / o.inAmount / o.minOut bind the swap to the order. */
-export function checkTx(t, { address, maxLamportsOut, maxPriorityLamports = 3_000_000, maxLooseLamports = 2_000_000, side = null, inAmount = null, minOut = null, maxSlippageBps = 3000, inMint = null, outMint = null, loaded = null, ownAccounts = null }) { // ownAccounts: token accounts the CHAIN says belong to our wallet for outMint (read by the executor)
+export function checkTx(t, { address, maxLamportsOut, maxPriorityLamports = 3_000_000, maxLooseLamports = 2_000_000, side = null, inAmount = null, minOut = null, maxSlippageBps = 3000, inMint = null, outMint = null, loaded = null, ownAccounts = null, foreign = false }) { // foreign: OTHER ROUTERS (owner 5 Dec 18:36 UK) — the swap program is not Jupiter's, so its instruction cannot be read here: the executor's SIMULATION (jupexec _simCheck) proves the outcome instead; every other check below still applies // ownAccounts: token accounts the CHAIN says belong to our wallet for outMint (read by the executor)
   const key = (i) => (i < t.keys.length ? t.keys[i] : loaded ? loaded[i - t.keys.length] ?? null : null); // an account by its slot: static, or loaded from a lookup table (resolved by the executor)
   if (!t.v0) return "not a v0 transaction (Jupiter sends v0)";
   let total = 0, loose = 0, cuLimit = null, cuPrice = 0, routes = [], other = 0;
@@ -66,8 +66,10 @@ export function checkTx(t, { address, maxLamportsOut, maxPriorityLamports = 3_00
       if (k === 3 || k === 12) return "a token transfer outside the swap"; if (k === 9 && x.acc[1] !== me) return "an account is closed to someone else's wallet"; continue; }
     if (x.program === COMPUTE) { const k = x.data[0]; if (k === 2 && x.data.length >= 5) cuLimit = x.data.readUInt32LE(1); if (k === 3 && x.data.length >= 9) cuPrice = Number(x.data.readBigUInt64LE(1)); continue; }
     if (x.program === ATA) { if (x.acc.length >= 4 && x.acc[2] !== me) return "a token account created for someone else"; continue; }
-    if (x.program === JUP6) { const r = jupRoute(x.data); if (r) routes.push({ ...r, acc: x.acc }); else other++; continue; } // ChatGPT check of 56ed5f1: an instruction the bot cannot read is refused for sales too
+    if (x.program === JUP6) { const r = jupRoute(x.data); if (r) routes.push({ ...r, acc: x.acc }); else other++; continue; }
+    if (foreign) { other++; continue; } // another router's swap program: allowed ONLY in foreign mode, where the simulation must prove the result before signing // ChatGPT check of 56ed5f1: an instruction the bot cannot read is refused for sales too
     return `program ${String(x.program).slice(0, 8)}… is not allowed (only Jupiter, System, Token, token accounts, compute budget)`; }
+  if (foreign) { if (!(routes.length + other)) return "no swap instruction: this is not a swap"; return prioCheck(cuLimit, cuPrice, maxPriorityLamports); } // the outcome (amounts, mints, accounts) is checked by the simulation
   if (routes.length + other !== 1) return routes.length + other ? "more than one swap instruction" : "no swap instruction: this is not a swap";
   if (!routes.length) return "Jupiter's instruction is not one the bot can check (refused, buy or sale)";
   const r = routes[0];
@@ -87,8 +89,8 @@ export function checkTx(t, { address, maxLamportsOut, maxPriorityLamports = 3_00
   if (r && inAmount != null && r.inAmount !== BigInt(inAmount)) return `the swap spends ${r.inAmount}, not the ${inAmount} ordered`;
   if (r && side === "buy") { if (r.slippageBps > maxSlippageBps) return `slippage ${r.slippageBps} bps is over ${maxSlippageBps}`;
     if (minOut != null && (r.quotedOut * BigInt(10000 - r.slippageBps)) / 10000n < BigInt(Math.floor(minOut))) return `the swap's minimum ${(r.quotedOut * BigInt(10000 - r.slippageBps)) / 10000n} tokens is under the ${Math.floor(minOut)} the paper buy allows`; }
-  const prio = Math.ceil(((cuLimit ?? 1_400_000) * cuPrice) / 1e6); if (prio > maxPriorityLamports) return `priority fee ${prio / 1e9} SOL is over the ${maxPriorityLamports / 1e9} SOL cap`; // ChatGPT review: the network fee is capped too
-  return null; }
+  return prioCheck(cuLimit, cuPrice, maxPriorityLamports); }
+function prioCheck(cuLimit, cuPrice, maxPriorityLamports) { const prio = Math.ceil(((cuLimit ?? 1_400_000) * cuPrice) / 1e6); if (prio > maxPriorityLamports) return `priority fee ${prio / 1e9} SOL is over the ${maxPriorityLamports / 1e9} SOL cap`; return null; } // ChatGPT review: the network fee is capped too
 
 /** sign at the wallet's own signer slot; returns the signed transaction (base64) and its id (the first signature, base58) */
 export function signTx(b64, wallet, opts) { const buf = Buffer.from(b64, "base64"), t = parseTx(buf), bad = checkTx(t, { address: wallet.address, ...opts }); if (bad) throw new Error("refused to sign: " + bad);

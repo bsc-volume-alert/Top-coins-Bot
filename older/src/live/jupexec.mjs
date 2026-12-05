@@ -9,7 +9,7 @@
 //                   valid it can never land → final (the controller then expires it). (ChatGPT final review 1 Dec 2026, P0-04/08/11/14.)
 // Chain reads go to a public RPC (spec LIVE.rpc) — a handful per trade, no Helius. Keys: the Jupiter key from the environment, never logged.
 import { WSOL } from "../jupiter.mjs";
-import { signTx, parseTx } from "./signer.mjs";
+import { signTx, parseTx, checkTx } from "./signer.mjs";
 const BASE = () => process.env.JUP_BASE || "https://api.jup.ag";
 const KEY_VAR = "JUP_" + "API_" + "KEY", KEY_HDR = "x-" + "api" + "-key"; // names split so the repo key check stays at 0
 const hdr = () => ({ "content-type": "application/json", ...(process.env[KEY_VAR] ? { [KEY_HDR]: process.env[KEY_VAR] } : {}) });
@@ -17,12 +17,12 @@ const nap = (ms) => new Promise((r) => setTimeout(r, ms));
 const ALT_PROGRAM = "AddressLookupTab1e" + "1".repeat(25) /* split so the repo key check stays at 0 */;
 
 export class JupiterExecutor {
-  constructor({ wallet, fetchImpl = (...a) => fetch(...a), rpc = null, maxFeeBps = 100, maxImpactPct = 40 /* owner 1 Dec 17:26 UK: "price impact under 40%" — was null 17:05; before that 10 */ /* owner 1 Dec 17:05 UK: no price-impact refusal — buy whatever the book buys (Jupiter's USD impact lags on a pumping coin: FORTFINITE showed −20.7% for a 0.05 SOL buy) */, timeoutMs = 20000, chainWaitMs = 2000, retryMs = 250, readRpc = null, prepMs = 10000, readMs = 1500, readGapMs = 300, log = () => {} } = {}) {
+  constructor({ wallet, fetchImpl = (...a) => fetch(...a), rpc = null, maxFeeBps = 100, maxImpactPct = 40 /* owner 1 Dec 17:26 UK: "price impact under 40%" — was null 17:05; before that 10 */ /* owner 1 Dec 17:05 UK: no price-impact refusal — buy whatever the book buys (Jupiter's USD impact lags on a pumping coin: FORTFINITE showed −20.7% for a 0.05 SOL buy) */, altRouters = false, timeoutMs = 20000, chainWaitMs = 2000, retryMs = 250, readRpc = null, prepMs = 10000, readMs = 1500, readGapMs = 300, log = () => {} } = {}) {
     if (!wallet) throw new Error("no wallet"); this.w = wallet; this.f = fetchImpl; this.rpc = rpc; this.maxFeeBps = maxFeeBps; this.maxImpact = maxImpactPct; this.tms = timeoutMs; this.wait = chainWaitMs; this.retryMs = retryMs;
     // PREPARATION READS (Jellykit, 2 Dec 08:22 UK: a lookup-table read on the public RPC failed after 20 s and a 17× coin was not bought —
     // ChatGPT reviews of 64ef493, stage 1): the paid reader first (Helius, built from the environment, never logged), the public one as fallback,
     // then the paid one again; every read at most 1.5 s, everything before signing inside ONE 10 s budget.
-    this.reads = [...new Set([readRpc, rpc].filter(Boolean))]; this.prepMs = prepMs; this.readMs = readMs; this.readGap = readGapMs; this.log = log; }
+    this.alt = altRouters; this.reads = [...new Set([readRpc, rpc].filter(Boolean))]; this.prepMs = prepMs; this.readMs = readMs; this.readGap = readGapMs; this.log = log; }
   /** time left before the preparation deadline (capped); throws when it has run out — nothing is ever signed after the deadline */
   _left(deadline, cap = Infinity) { const left = Math.floor(deadline - Date.now()); if (left <= 0) throw new Error("preparation deadline exceeded"); return Math.min(left, cap); }
   /** one JSON-RPC read on ONE endpoint, its whole reply checked: HTTP status, a JSON body, no error, a result present. The error names only the
@@ -44,7 +44,14 @@ export class JupiterExecutor {
     const ask = () => this._json(`/swap/v2/order?inputMint=${inMint}&outputMint=${outMint}&amount=${amt}&taker=${this.w.address}&excludeRouters=jupiterz,dflow,okx`, { method: "GET" }, this._left(deadline, this.tms));
     // ONE QUOTE RETRY (ChatGPT review 1 Dec 17:21, owner "deploy all the ideas"): asking for a quote is read-only — nothing is signed or sent —
     // so a failed ask ("HTTP 400: Failed to get quotes", a timeout) is asked once more after 250 ms before the signal is given up
-    let q; try { q = await ask(); } catch (x) { if (this._left(deadline) <= this.retryMs) throw x; await nap(this.retryMs); q = await ask(); } // the retry only inside the 10 s budget
+    let q, alt = false; try { q = await ask(); } catch (x) { if (this._left(deadline) <= this.retryMs) throw x; await nap(this.retryMs);
+      try { q = await ask(); } catch (y) { // the retry only inside the 10 s budget
+        // OTHER ROUTERS WHEN JUPITER'S OWN HAS NO ROUTE (owner 5 Dec 18:36 UK, "go ahead and build it": Ansem — Jupiter "Failed to get quotes" three times,
+        // OKX quoted 0.05 SOL at 0.01% impact; 19 buys failed this way in 7 days). Asked ONLY after Jupiter's own route has failed twice; the reply is
+        // checked exactly as before, then — the swap program being one the signer cannot read — the transaction is SIMULATED on the chain and only
+        // signed when the simulation shows the wallet spends no more than the order allows and receives at least what the paper buy allows.
+        if (!this.alt || !this.reads.length || !/HTTP 4\d\d|Failed to get quotes|no route/i.test(String(y?.message))) throw y;
+        q = await this._json(`/swap/v2/order?inputMint=${inMint}&outputMint=${outMint}&amount=${amt}&taker=${this.w.address}`, { method: "GET" }, this._left(deadline, this.tms)); alt = true; } }
     // PRICE IMPACT BY FIELD NAME, never by size (ChatGPT check of b691c0b): priceImpact is in percentage points; priceImpactPct (deprecated) is a
     // decimal ratio (× 100). Owner 1 Dec 17:26 UK: a buy is refused only when the impact is READ and is over the ceiling — a missing or unreadable figure does not block it (his choice; ChatGPT 2 Dec: the risk is real, the policy is his).
     const num = (x) => (x === null || x === undefined || String(x).trim() === "" ? null : Number(x)), pI = num(q?.priceImpact), pP = num(q?.priceImpactPct);
@@ -58,8 +65,41 @@ export class JupiterExecutor {
     const maxOut = buy ? Number(amt) + 5_000_000 /* the SOL being swapped (wrapped) + rent/tips up to 0.005 SOL, all transfers together */ : 5_000_000;
     const loaded = await this._lookups(parseTx(Buffer.from(q.transaction, "base64")).lookups, deadline); // accounts from lookup tables, so the signer can see every mint and account
     const ownAccounts = await this._own(outMint, deadline); this._left(deadline); // nothing is signed once the budget is spent // the wallet's existing token accounts for the coin it is buying (or wrapped SOL it is selling into), from the chain
-    const s = signTx(q.transaction, this.w, { maxLamportsOut: maxOut, side: o.side, inAmount: amt, minOut: buy && o.min_tok ? o.min_tok : null, inMint, outMint, loaded, ownAccounts }); // the signed swap must be THIS order: amount, mints, our accounts (ChatGPT checks of 47769df / 56ed5f1)
-    return { sig: s.txid, payload: JSON.stringify({ t: Date.now() / 1000, signedTransaction: s.signed, requestId: q.requestId, blockhash: s.blockhash, mine: s.mine, mint: o.mint, side: o.side, quote: { out: String(q.outAmount), feeBps: q.feeBps ?? null, router: q.router ?? null, impact: imp } }) }; }
+    const opts = { maxLamportsOut: maxOut, side: o.side, inAmount: amt, minOut: buy && o.min_tok ? o.min_tok : null, inMint, outMint, loaded, ownAccounts };
+    let sim = null; if (alt) { const t = parseTx(Buffer.from(q.transaction, "base64")); const strict = checkTx(t, { address: this.w.address, ...opts });
+      if (strict && /is not allowed/.test(strict)) { opts.foreign = true; sim = await this._simCheck(q, t, loaded, { buy, amt, inMint, outMint, maxOut, minTok: buy && o.min_tok ? o.min_tok : null }, deadline); this._left(deadline); } }
+    if (o.dry) return { dry: true, router: q.router ?? null, alt, foreign: !!opts.foreign, sim, check: checkTx(parseTx(Buffer.from(q.transaction, "base64")), { address: this.w.address, ...opts }), impact: imp, out: String(q.outAmount) }; // a read-only check (jobs): nothing signed
+    const s = signTx(q.transaction, this.w, opts); // the signed swap must be THIS order: amount, mints, our accounts (ChatGPT checks of 47769df / 56ed5f1)
+    return { sig: s.txid, payload: JSON.stringify({ t: Date.now() / 1000, signedTransaction: s.signed, requestId: q.requestId, blockhash: s.blockhash, mine: s.mine, mint: o.mint, side: o.side, quote: { out: String(q.outAmount), feeBps: q.feeBps ?? null, router: q.router ?? null, impact: imp, alt, sim } }) }; }
+  /** THE SIMULATION CHECK for another router's swap (owner 5 Dec 18:36 UK). Every account the transaction may WRITE is read before (confirmed)
+   *  and after a simulation of the unsigned transaction (the chain runs it without recording it). It is signed only when:
+   *  the simulation succeeds; the wallet's SOL falls by no more than the order allows (+ 0.0002 SOL network fee); every token account the wallet
+   *  owned before is still the wallet's, with no delegate, and lost nothing except the coin being sold (a sale, at most the amount ordered) or
+   *  this swap's wrapped SOL (closed back to the wallet); a buy brings the wallet at least the tokens the paper buy allows; a sale brings SOL in.
+   *  Any read that fails refuses the order — never "assumed fine". */
+  async _simCheck(q, t, loaded, { buy, amt, inMint, outMint, maxOut, minTok }, deadline) {
+    const all = [...t.keys, ...loaded], h = t.header, nk = t.keys.length, nW = t.lookups.reduce((s, l) => s + l.w.length, 0);
+    const writable = all.filter((k, i) => (i < nk ? (i < h.sigs ? i < h.sigs - h.roSigned : i < nk - h.roUnsigned) : i - nk < nW));
+    const addrs = [...new Set(writable)]; if (addrs.length > 64) throw new Error(`order refused: the swap writes ${addrs.length} accounts, too many to check`); if (!addrs.includes(this.w.address)) throw new Error("simulation: the wallet is not written by this swap");
+    const tryR = async (method, params) => { let last; for (const i of this._order()) { try { return await this._rpcAt(i, method, params, this._left(deadline, 3000)); } catch (x) { last = x; if (/deadline/.test(String(x.message))) break; } } throw last; };
+    const pre = await tryR("getMultipleAccounts", [addrs, { encoding: "jsonParsed", commitment: "confirmed" }]);
+    const sim = await tryR("simulateTransaction", [q.transaction, { encoding: "base64", sigVerify: false, replaceRecentBlockhash: false, commitment: "confirmed", accounts: { encoding: "jsonParsed", addresses: addrs } }]);
+    const v = sim?.value; if (!v) throw new Error("simulation: no result"); if (v.err) throw new Error("order refused: the simulation failed: " + JSON.stringify(v.err).slice(0, 100));
+    if (!Array.isArray(pre?.value) || pre.value.length !== addrs.length || !Array.isArray(v.accounts) || v.accounts.length !== addrs.length) throw new Error("simulation: account lists incomplete");
+    const tok = (a) => { const i = a?.data?.parsed?.type === "account" ? a.data.parsed.info : null; return i && typeof i.mint === "string" ? { owner: i.owner, mint: i.mint, amt: BigInt(i.tokenAmount?.amount ?? "0"), del: i.delegate ?? null } : null; };
+    const me = addrs.indexOf(this.w.address), lam0 = Number(pre.value[me]?.lamports ?? NaN), lam1 = Number(v.accounts[me]?.lamports ?? NaN);
+    if (!Number.isFinite(lam0) || !Number.isFinite(lam1)) throw new Error("simulation: the wallet's SOL could not be read");
+    const spent = lam0 - lam1; if (spent > maxOut + 200_000) throw new Error(`order refused: the simulation spends ${spent / 1e9} SOL, more than the ${(maxOut + 200_000) / 1e9} this order allows`);
+    let got = 0n, sold = 0n;
+    for (let i = 0; i < addrs.length; i++) { const a = tok(pre.value[i]), b = tok(v.accounts[i]), mineA = a && a.owner === this.w.address, mineB = b && b.owner === this.w.address;
+      if (mineA) { if (!b) { if (a.mint === WSOL) continue; throw new Error(`order refused: the simulation closes the wallet's ${a.mint.slice(0, 6)} token account`); }
+        if (!mineB) throw new Error("order refused: the simulation moves a wallet token account to another owner"); if (b.del) throw new Error("order refused: the simulation sets a delegate on a wallet token account");
+        const d = b.amt - a.amt; if (a.mint === outMint && d > 0n) got += d;
+        if (d < 0n) { if (a.mint === WSOL && buy) continue; if (!buy && a.mint === inMint) { sold += -d; continue; } throw new Error(`order refused: the simulation takes ${-d} of the wallet's ${a.mint.slice(0, 6)} tokens`); } }
+      else if (mineB) { if (b.del) throw new Error("order refused: the simulation sets a delegate on a new wallet token account"); if (b.mint === outMint) got += b.amt; } }
+    if (buy) { if (!(got > 0n)) throw new Error("order refused: the simulation brings the wallet no tokens"); if (minTok != null && got < BigInt(Math.floor(minTok))) throw new Error(`order refused: the simulation brings ${got} tokens, the paper buy allows no fewer than ${Math.floor(minTok)}`); }
+    else { if (sold > amt) throw new Error(`order refused: the simulation sells ${sold}, more than the ${amt} ordered`); if (!(lam1 - lam0 > 0)) throw new Error("order refused: the simulated sale brings no SOL"); }
+    return { router: q.router ?? null, spent_sol: spent / 1e9, tokens: String(got), sold: String(sold), accounts: addrs.length }; }
   /** the accounts a v0 transaction loads from lookup tables, in the chain's order (every table's writable ones, then every table's read-only
    *  ones). A table kept from an earlier read is used as it is when it covers every index asked; the rest are read TOGETHER (getMultipleAccounts,
    *  confirmed) — paid reader, public, paid, 0.3 s apart, each at most 1.5 s, inside the order's 10 s budget. Every table read is checked: owned by
