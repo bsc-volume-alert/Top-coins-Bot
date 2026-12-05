@@ -5883,3 +5883,11 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - GMGN still failing: 09:16–09:47 no-answer 61% (237/388). Queue 947, limited 170, banned 28. No fix pushed.
 - STABLE 5jWoNz (MID15-30, $22.7K) was refused at 09:30 only because GMGN gave no answer. The 09:35 reading arrived (fees 0 SOL, top 10 1.8%), so it would have failed anyway. Not a real miss.
 - GHOSTLHQ (PUMP30-OLD, $10.6K) expired and is now 1.83× (high 2.16×). Cards 569–571 expired below or around card; 572 MMC was pending. No orders, nothing held. Result −1.339 SOL / 162 trades; wallet 0.587.
+
+### 10:23 UK 5 Dec check (8138f46, CONFIRM, data 10:17:25, prices fresh 10:15:46)
+- GMGN still failing: 09:47–10:17 no-answer 58–61%. Queue 949, limited 179, banned 28. No fix pushed and no owner go.
+- 3 coins (4 rows) refused only because GMGN gave no answer. All 3 failed fees on the reading that did arrive 5 min earlier or later, so none is a real miss:
+  - 量子抗性账本 Hv7psQ MID15-30: 0.01 SOL at 10:10.
+  - Satoshi HfA9be TWEET-20K: 0.01–0.02 SOL, top 10 37–54%.
+  - Terrorist Enm5LR MID15-30: 0.01 SOL at 10:01 and 10:06.
+- Cards 572–575 expired (0.16–1.06×); 576 Bliss was pending. No orders, nothing held. Result −1.339 SOL / 162; wallet 0.587. Checks go to hourly (owner not answering).
