@@ -6,9 +6,12 @@
 // signature is still logged, unread. Keys (Helius, Telegram) come from the environment and are never printed.
 import WebSocket from "ws";
 import { WSOL } from "./jupiter.mjs";
+const STABLE = ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"]; // USDC, USDT
 
 export const WATCH_WALLETS = [
-  { addr: "CyaE1VxvBrahnPWkqm5VsdCvyS2QmNht2UFrKJHga54o", name: "W1 CyaE" },
+  // W1 CyaE1Vxv… OFF (5 Dec 22:27 UK): about 260 transactions a SECOND mention it (20,000 in 77 s, 3 successful — an arbitrage/spam bot's account);
+  // a WebSocket on it would stream ~0.5 MB/s of logs (Helius bills the data received). Watch it only by a cheaper method if he still wants it.
+  // { addr: "CyaE1VxvBrahnPWkqm5VsdCvyS2QmNht2UFrKJHga54o", name: "W1 CyaE" },
   { addr: "CoSBdHyBnZA8uAeu3fJn1mByCK3qeX2q6mqUVTsagDDT", name: "W2 CoSB" },
 ];
 const MAX_TX_HOUR = 600;
@@ -23,13 +26,15 @@ export function walletDelta(tx, wallet) {
   for (const b of m.preTokenBalances || []) add(b, -1n); // pre counts negative
   for (const b of m.postTokenBalances || []) add(b, 1n);
   let wsol = 0; const w = tok.get(WSOL); if (w) { wsol = w.ui; tok.delete(WSOL); }
-  return { sol: solNative + wsol, tokens: [...tok].map(([mint, r]) => ({ mint, raw: r.raw, ui: r.ui })).filter((x) => x.raw !== 0n) };
+  let usd = 0; for (const k of STABLE) { const x = tok.get(k); if (x) { usd += x.ui; tok.delete(k); } } // a buy paid in USDC / USDT counts too
+  return { usd, sol: solNative + wsol, tokens: [...tok].map(([mint, r]) => ({ mint, raw: r.raw, ui: r.ui })).filter((x) => x.raw !== 0n) };
 }
 /** buys and sells in a transaction, for one wallet */
 export function trades(tx, wallet) { const d = walletDelta(tx, wallet); if (!d) return [];
   const up = d.tokens.filter((x) => x.raw > 0n), down = d.tokens.filter((x) => x.raw < 0n), out = [];
-  if (up.length && d.sol < -0.0005) for (const x of up) out.push({ side: "buy", mint: x.mint, tokens: x.ui, sol: -d.sol / up.length });
-  if (down.length && d.sol > 0.0005) for (const x of down) out.push({ side: "sell", mint: x.mint, tokens: -x.ui, sol: d.sol / down.length });
+  const paid = d.sol < -0.0005 || d.usd < -0.01, got = d.sol > 0.0005 || d.usd > 0.01;
+  if (up.length && paid) for (const x of up) out.push({ side: "buy", mint: x.mint, tokens: x.ui, sol: Math.max(0, -d.sol) / up.length, usd: Math.max(0, -d.usd) / up.length });
+  if (down.length && got) for (const x of down) out.push({ side: "sell", mint: x.mint, tokens: -x.ui, sol: Math.max(0, d.sol) / down.length, usd: Math.max(0, d.usd) / down.length });
   return out; }
 
 export function startWalletWatch({ db, wsUrl = process.env.RPC_WS, httpUrl = process.env.RPC_HTTP, wallets = WATCH_WALLETS, send, tokenInfo, log = console.log, fetchImpl = fetch } = {}) {
