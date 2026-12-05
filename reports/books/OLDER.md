@@ -5903,3 +5903,16 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
   2. Plus (4× capacity) should cover today's Solana load. Pro (10×) for Solana plus BNB.
   3. Not verified: whether Plus also refills 4× faster (capacity ≠ refill). Check the headers after an upgrade.
   4. Do not use several free accounts to dodge the limit: the docs say ban time grows with every call made during a cooldown, and it likely breaks GMGN's terms.
+
+### 10:58 UK 5 Dec — GMGN fix on the free plan, built and tested, waiting for the owner's go (branch older-11-gmgnfix, 9966847 on top of live 8138f46)
+- Owner 10:37: "let's try to do it within the free plan. Can you manage it?"
+- Why the free plan looked too small: the key served ≈826 calls/hour (6,944 from 01:55 to 10:17) against ≈707 GMGN-wanting rows/hour, so capacity was roughly enough. The capacity was wasted:
+  - Record readings stayed queued and were sent even after their 60 s caller had given up.
+  - 47% of GMGN-wanting rows (05:08–08:40) were the same coin in the same minute (2,474 rows, 1,309 coin-minutes).
+- Change (gmgn.mjs + main.mjs; 518 tests, 7 new):
+  1. Near-miss evidence and the token audit go in a new record line. It is served only when no buy reading and no repair call waits, and holds at most 40; extra record readings are refused unsent.
+  2. A queued call whose caller has given up is dropped unsent. The buy check's fallback reading has a 25 s ttl.
+  3. A record reading of a coin read in the last 30 s, or being read now, reuses that answer.
+  4. Buy readings ("first") are unchanged.
+- Expected: buy readings no longer wait behind ~1,000 record readings, and record demand roughly halves. To check after deploy with gmgn_health.py: no-answer %, queue.record, dropped_stale, record_full, record_shared.
+- Deploy = push 9966847 to older-11-review; autoupdate restarts the bot within ~1 min. Nothing is held, so a restart now costs nothing.
