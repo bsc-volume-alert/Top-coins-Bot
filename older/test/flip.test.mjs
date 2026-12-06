@@ -87,3 +87,14 @@ test("chain check runs once per coin ~40 s after launch and records the comparis
   for (let i = 0; i < 125; i++) { T += 1000; f.tick(); } await new Promise((r) => setImmediate(r)); await new Promise((r) => setImmediate(r));
   assert.equal(calls, 1); assert.equal(f.valSt.incomplete, 1, "no creation in an empty answer: left out"); assert.equal(f.view().val.n, 0);
 });
+
+test("ledger mode: no decision before the chain record is ready; the dev's launch figures come from the chain; not ready by 20 s = NOT_DECIDABLE", async () => {
+  let T = 1_000_000; const watched = []; const ledger = { watch: (x) => watched.push(x), unwatch() {}, coins: new Map(), view: () => ({}) };
+  const f = new Flip({ timers: false, now: () => T, ledger, fetchImpl: async () => ({ json: async () => ({ twitter: "https://x.com/c" }) }) }); f.apiKey = "k";
+  f.onMsg({ txType: "create", mint: "L1", signature: "C1", traderPublicKey: "DEV", solAmount: 2, initialBuy: 6e7, vSolInBondingCurve: 32, vTokensInBondingCurve: 1.0e9, bondingCurveKey: "CV", symbol: "L", uri: "https://ipfs.io/ipfs/abc" });
+  await new Promise((r) => setImmediate(r)); assert.equal(watched[0].createSig, "C1"); assert.equal(f.pos.length, 0, "not ready: no decision");
+  f.onLedger("L1", { sig: "C1", slot: 50, buy: true, user: "DEV", sol: 2.1, tok: 6.3e7, vS: 32.1, vT: 1.0e9, inCreate: true }); assert.equal(f.coins.get("L1").devTok, 6.3e7);
+  f.onLedgerReady("L1", { slot: 51 }); assert.ok(f.pos.some((p) => p.book === "DEV-ONLY"), "decides once ready");
+  f.onMsg({ txType: "create", mint: "L2", signature: "C2", traderPublicKey: "DEV", solAmount: 2, initialBuy: 6e7, vSolInBondingCurve: 32, vTokensInBondingCurve: 1.0e9, bondingCurveKey: "CV2", symbol: "M" });
+  for (let i = 0; i < 22; i++) { T += 1000; f.tick(); } assert.equal(f.st.notDecidable, 1);
+});

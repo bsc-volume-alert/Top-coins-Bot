@@ -18,7 +18,7 @@
 //   at 1.5×; trail the rest 30% from its high; close at 24 h. P0 = P without the 180 s rule. R2 = floor as P; at ~2× sell enough to
 //   get the stake back after costs, trail the rest 30%. T70 = plain 70% trail. SRC (COPY only) = flipski's sell fractions.
 //   A triggered sale is executed 2 s later at the curve then; while it is pending no other rule can send a second sale.
-import { readFileSync, writeFileSync, existsSync, renameSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, renameSync, appendFileSync } from "node:fs";
 import { chainTrades, compare } from "./chaincheck.mjs";
 
 export const FLIPSKI = "CyaE1VxvBrahnPWkqm5VsdCvyS2QmNht2UFrKJHga54o";
@@ -59,14 +59,15 @@ export const RULES = {
 };
 
 export class Flip {
-  constructor({ log = () => {}, file = null, apiKey = null, WebSocket = null, fetchImpl = globalThis.fetch, now = () => Date.now(), timers = true, rpcUrl = null, checkMax = 300 } = {}) {
-    Object.assign(this, { log, file, apiKey, WS: WebSocket, fetch: fetchImpl, now, timers, rpcUrl, checkMax }); this.val = []; this.valSt = { asked: 0, done: 0, failed: 0, bytes: 0 };
+  constructor({ log = () => {}, file = null, apiKey = null, WebSocket = null, fetchImpl = globalThis.fetch, now = () => Date.now(), timers = true, rpcUrl = null, checkMax = 300, ledger = null, evalFile = null } = {}) {
+    Object.assign(this, { log, file, apiKey, WS: WebSocket, fetch: fetchImpl, now, timers, rpcUrl, checkMax, ledger, evalFile }); this.val = []; this.valSt = { asked: 0, done: 0, failed: 0, bytes: 0 };
     this.coins = new Map(); this.recent = new Map(); this.pos = []; this.nid = 1; this.subs = new Set(); this.ws = null;
     this.st = { since: now(), creates: 0, dev1: 0, tradeMsgs: 0, flipMsgs: 0, migrations: 0, connects: 0, connected: false, lastMsg: null, errors: 0, lastErr: null, pp: null, tw_ok: 0, tw_fail: 0, signals: 0 };
     this.restore();
   }
   // ---------- feed ----------
   start() {
+    if (this.ledger) this.interrupt("restart — the trade stream is not continuous");
     if (!this.WS) { this.log("[flip] no WebSocket — not started"); return; }
     const url = "wss://pumpportal.fun/api/data" + (this.apiKey ? "?api-key=" + encodeURIComponent(this.apiKey) : "");
     const connect = () => { const ws = new this.WS(url); this.ws = ws; let up = false;
@@ -109,12 +110,12 @@ export class Flip {
   newCoin(m, t) { return { mint: m.mint, sym: m.symbol || "?", name: m.name || "", creator: m.traderPublicKey, t0: t, devSol: Number(m.solAmount) || 0, devTok: Number(m.initialBuy) || 0,
     vS: Number(m.vSolInBondingCurve) || 30, vT: Number(m.vTokensInBondingCurve) || 1.073e9, vS0: Number(m.vSolInBondingCurve) || 30, vT0: Number(m.vTokensInBondingCurve) || 1.073e9,
     uri: m.uri || null, tw: null, bal: new Map(m.initialBuy > 0 ? [[m.traderPublicKey, Number(m.initialBuy)]] : []), sol: new Map(), devSoldTok: 0, vol: 0, bundle: false, sniper: false,
-    decided: {}, trades: 0, migrated: null, now: t, lastT: t, flip: null, curve: m.bondingCurveKey || null, pp: [] }; }
+    decided: {}, trades: 0, migrated: null, now: t, lastT: t, flip: null, curve: m.bondingCurveKey || null, createSig: m.signature || null, pp: [], ready: !this.ledger }; }
   onCreate(m) {
     const t = this.now(); this.st.creates++; const dev = Number(m.solAmount) || 0;
     this.recent.set(m.mint, { m, t }); if (this.recent.size > 5000) for (const [k, v] of this.recent) { if (t - v.t > F.keepAll_s * 1000) this.recent.delete(k); else break; }
     if (dev < F.devMin) return;
-    this.st.dev1++; const c = this.newCoin(m, t); this.coins.set(m.mint, c); this.sub(m.mint); this.readTwitter(c); this.decide(c);
+    this.st.dev1++; const c = this.newCoin(m, t); this.coins.set(m.mint, c); this.sub(m.mint); if (this.ledger) this.ledger.watch({ mint: c.mint, curve: c.curve, createSig: c.createSig, t0: t }); this.readTwitter(c); this.decide(c);
   }
   async readTwitter(c) { // the coin's metadata from several IPFS gateways at once — the first answer wins (ipfs.io alone timed out on 10 of 13, 6 Dec 15:05)
     if (!c.uri) return; const h = c.uri.match(/\/ipfs\/([^?#]+)/); const urls = h ? [c.uri, ...["https://dweb.link/ipfs/", "https://gateway.pinata.cloud/ipfs/", "https://cloudflare-ipfs.com/ipfs/", "https://4everland.io/ipfs/"].map((g) => g + h[1])] : [c.uri];
@@ -164,13 +165,23 @@ export class Flip {
       missed: ce - seen, missed_when: V.reduce((o, x) => { for (const [k, m] of Object.entries(x.missed_when || {})) o[k] = (o[k] || 0) + m; return o; }, {}), wrong_user: sum((x) => x.wrong_user), missed_raw: sum((x) => x.missed_raw || 0), rechecked: V.filter((x) => x.stable != null).length, changed_later: V.filter((x) => x.stable === false).length, missed_listed: sum((x) => (x.missed_sigs || []).length), dev_tok_mismatch: V.filter((x) => x.launch && x.launch.dev_tok_chain != null && Math.abs(x.launch.dev_tok_pp - x.launch.dev_tok_chain) > 1e-6).length, sol_gap: +sum((x) => x.sol_gap).toFixed(4),
       gaps: { buyers: dist("buyers"), inflow: dist("inflow"), holders: dist("holders"), top10: dist("top10") }, same_slot: V.filter((x) => x.facts.same_slot).length, early_2_slots: V.filter((x) => x.facts.early_2_slots).length, in_create_tx: V.filter((x) => x.facts.in_create_tx > 0).length,
       calls: this.valSt.calls || 0, mb: +(this.valSt.bytes / 1e6).toFixed(1), recent: V.slice(-25).reverse().map((x) => ({ ...x, fp: undefined })) }; }
+  /** an event from the Helius ledger, in chain order; the dev's launch buy sets the coin's launch figures from the chain itself */
+  onLedger(mint, ev) {
+    const c = this.coins.get(mint); if (!c) return; this.st.ledgerEv = (this.st.ledgerEv || 0) + 1;
+    if (ev.inCreate && c.createSlot == null) c.createSlot = ev.slot;
+    if (ev.inCreate && ev.buy && ev.user === c.creator && !c.devChecked) { c.devChecked = true; if (Math.abs(ev.tok - c.devTok) > 1e-6) this.st.devFix = (this.st.devFix || 0) + 1;
+      c.bal.set(c.creator, (c.bal.get(c.creator) || 0) - c.devTok + ev.tok); c.devTok = ev.tok; c.devSol = ev.sol; c.vS0 = ev.vS; c.vT0 = ev.vT; if (!(c.trades > 0)) { c.vS = ev.vS; c.vT = ev.vT; } c.curveT = this.now(); return; }
+    this.onTrade({ signature: ev.sig, txType: ev.buy ? "buy" : "sell", mint, traderPublicKey: ev.user, tokenAmount: ev.tok, solAmount: ev.sol, vSolInBondingCurve: ev.vS, vTokensInBondingCurve: ev.vT, slot: ev.slot, via: "ledger" });
+  }
+  onLedgerReady(mint, info) { const c = this.coins.get(mint); if (!c) return; c.ready = true; c.readyInfo = info; c.now = this.now(); this.decide(c); }
+  logEval(o) { if (!this.evalFile) return; try { appendFileSync(this.evalFile, JSON.stringify(o) + "\n"); } catch {} }
   onTrade(m) {
     const c = this.coins.get(m.mint), t = this.now(); c.now = t; c.lastT = t; c.trades++;
     const w = m.traderPublicKey, tok = Number(m.tokenAmount) || 0, sol = Number(m.solAmount) || 0, buy = m.txType === "buy";
     if (m.newTokenBalance != null && Number.isFinite(Number(m.newTokenBalance))) c.bal.set(w, Number(m.newTokenBalance)); else c.bal.set(w, (c.bal.get(w) || 0) + (buy ? tok : -tok));
     c.sol.set(w, (c.sol.get(w) || 0) + (buy ? sol : -sol)); c.vol += sol;
     if (!buy && w === c.creator) c.devSoldTok += tok;
-    if (buy && w !== c.creator) { const dt = t - c.t0; if (dt <= 400) c.bundle = true; if (dt <= 2000) c.sniper = true; }
+    if (buy && w !== c.creator) { if (m.slot != null && c.createSlot != null) { if (m.slot === c.createSlot) c.bundle = true; if (m.slot - c.createSlot <= 5) c.sniper = true; } else { const dt = t - c.t0; if (dt <= 400) c.bundle = true; if (dt <= 2000) c.sniper = true; } } // ledger: bundle = same slot as the creation, sniper = within 5 slots (~2 s)
     const vS = Number(m.vSolInBondingCurve), vT = Number(m.vTokensInBondingCurve);
     if (vS > 0 && vT > 0) { c.vS = vS; c.vT = vT; c.pxTrade = null; c.curveT = t; } else if (tok > 0 && sol > 0 && (c.migrated || (m.pool && m.pool !== "pump"))) { c.pxTrade = sol / tok; if (!c.migrated) c.migrated = t; c.pxApprox = true; } else this.st.noReserves = (this.st.noReserves || 0) + 1; // after migration: last trade's price
     if (t - c.t0 <= F.window_s * 1000) { this.decide(c); }
@@ -184,7 +195,7 @@ export class Flip {
   onFlip(m) {
     const t = this.now(), tok = Number(m.tokenAmount) || 0, buy = m.txType === "buy";
     let c = this.coins.get(m.mint);
-    if (!c) { const r = this.recent.get(m.mint); c = this.newCoin(r ? r.m : { mint: m.mint, traderPublicKey: null, symbol: "?", solAmount: 0, initialBuy: 0 }, r ? r.t : t); c.unknownStart = !r; c.viaFlip = true; this.coins.set(m.mint, c); this.sub(m.mint); if (r) this.readTwitter(c); }
+    if (!c) { const r = this.recent.get(m.mint); c = this.newCoin(r ? r.m : { mint: m.mint, traderPublicKey: null, symbol: "?", solAmount: 0, initialBuy: 0 }, r ? r.t : t); c.unknownStart = !r; c.viaFlip = true; this.coins.set(m.mint, c); this.sub(m.mint); if (this.ledger && r) this.ledger.watch({ mint: c.mint, curve: c.curve, createSig: c.createSig, t0: c.t0 }); if (r) this.readTwitter(c); }
     const vS = Number(m.vSolInBondingCurve), vT = Number(m.vTokensInBondingCurve); if (vS > 0 && vT > 0) { c.vS = vS; c.vT = vT; c.curveT = t; }
     const f = c.flip || (c.flip = { tok: 0, first: null, sells: 0 });
     const before = f.tok; const after = m.newTokenBalance != null && Number.isFinite(Number(m.newTokenBalance)) ? Number(m.newTokenBalance) : before + (buy ? tok : -tok); f.tok = Math.max(0, after); f.max = Math.max(f.max || 0, f.tok);
@@ -193,10 +204,11 @@ export class Flip {
   }
   // ---------- decisions and fills ----------
   decide(c) {
-    if (c.devSol < F.devMin) return; const f = features(c); if (f.age_s > F.window_s) return;
+    if (c.devSol < F.devMin || !c.ready) return; const f = features(c); if (f.age_s > F.window_s) return; // ledger mode: decisions only once the chain record is complete (watermark)
     for (const b of Object.keys(RULES)) if (!c.decided[b] && RULES[b](f)) { c.decided[b] = this.now(); this.signal(c, b, f); }
   }
   signal(c, book, f) {
+    this.logEval({ kind: "pass", rule: "flip-v2-ledger", t: this.now(), age_ms: this.now() - c.t0, mint: c.mint, sym: c.sym, book, source: this.ledger ? "helius-ledger" : "pumpportal", watermark: c.readyInfo || null, f });
     this.st.signals++; const t = this.now(), px = this.price(c);
     for (const d of F.delays) for (const pol of polsOf(book)) {
       const p = { id: this.nid++, book, delay: d, pol, mint: c.mint, sym: c.sym, sigT: t, sigPx: px, sigPx0: !c.viaFlip, age_s: +((t - c.t0) / 1000).toFixed(1), f: d === F.primaryDelay ? slim(f) : undefined,
@@ -243,12 +255,13 @@ export class Flip {
     this.runQueue(); const t = this.now();
     for (const c of this.coins.values()) { c.now = t;
       if (c.devSol >= F.devMin && t - c.t0 <= F.window_s * 1000) this.decide(c);
+      if (this.ledger && !c.ready && !c.nd && c.devSol >= F.devMin && !c.viaFlip && t - c.t0 > F.window_s * 1000) { c.nd = true; this.st.notDecidable = (this.st.notDecidable || 0) + 1; this.logEval({ kind: "not_decidable", t, mint: c.mint, sym: c.sym, why: this.ledger.coins.get(c.mint)?.why || "not ready by 20 s" }); }
       if (!this.st.connected && t - c.t0 <= 60000) c.gap = true; // PumpPortal was down during this coin's watch
       if (c.valRow && !c.rechecked && t - c.t0 > 300000) { c.rechecked = true; this.chainRecheck(c); }
       if (!c.checked && c.pp && c.curve && t - c.t0 > 120000 && this.rpcUrl && this.valSt.asked < this.checkMax) { c.checked = true; this.chainCheck(c); }
       if (this.pos.some((p) => p.mint === c.mint && p.state === "open")) { this.manage(c); continue; }
-      const busy = this.pos.some((p) => p.mint === c.mint && p.state === "pending") || (c.flip && c.flip.tok > 0);
-      if (!busy && t - c.t0 > (this.rpcUrl && this.valSt.asked < this.checkMax ? 60000 : F.window_s * 1000 + 5000)) { /* a coin in the chain check stays subscribed 60 s: the same observation for every coin (ChatGPT 17:37) */ this.unsub(c.mint); if (t - c.lastT > F.watchAfter_s * 1000 || t - c.t0 > 3600e3) this.coins.delete(c.mint); }
+      const busy = this.pos.some((p) => p.mint === c.mint && (p.state === "pending" || p.pend)) || (c.flip && c.flip.tok > 0 && t - c.t0 < 600000); // flipski holding keeps a coin watched 10 min at most
+      if (!busy && t - c.t0 > (this.rpcUrl && this.valSt.asked < this.checkMax ? 60000 : F.window_s * 1000 + 5000)) { /* a coin in the chain check stays subscribed 60 s: the same observation for every coin (ChatGPT 17:37) */ this.unsub(c.mint); if (this.ledger) this.ledger.unwatch(c.mint); if (t - c.lastT > F.watchAfter_s * 1000 || t - c.t0 > 3600e3) this.coins.delete(c.mint); }
     }
   }
   // ---------- record ----------
@@ -268,7 +281,7 @@ export class Flip {
     const prim = BOOKS.map((b) => { const pol = polsOf(b)[0]; const L = this.pos.filter((p) => p.book === b && p.pol === pol && p.delay === F.primaryDelay); return { ...sumOf(L, b, pol, F.primaryDelay, (p) => this.mark(p)), one: oneAtATime(L, (p) => this.mark(p)) }; });
     const recent = this.pos.filter((p) => p.delay === F.primaryDelay && p.pol === polsOf(p.book)[0]).slice(-60).reverse().map((p) => ({ id: p.id, book: p.book, sym: p.sym, mint: p.mint, t: p.sigT, age_s: p.age_s, state: p.state, why: p.why, fillX: p.fillX, res: p.state === "closed" ? +p.res.toFixed(6) : p.state === "open" ? +this.mark(p).toFixed(6) : null, x: p.entryPx && this.coins.get(p.mint) ? +(this.price(this.coins.get(p.mint)) / p.entryPx).toFixed(3) : null, exits: p.exits, f: p.f, twx: p.twx || null }));
     const cost = (this.st.ppRaw ?? this.st.tradeMsgs) / 10000 * 0.01, flipCost = 0; // PumpPortal bills its messages; Helius flipski trades are not on its bill (ChatGPT 18:45)
-    return { at: t, val: this.valView(), since: this.st.since, st: { ...this.st, subs: this.subs.size, coins: this.coins.size, positions: this.pos.length }, data_sol: +(cost + flipCost).toFixed(4), stake_filled: +(this.pos.filter((p) => p.fillT).length * F.stake).toFixed(3), prim, rows, bench, recent, F };
+    return { at: t, ledger: this.ledger ? this.ledger.view() : null, val: this.valView(), since: this.st.since, st: { ...this.st, subs: this.subs.size, coins: this.coins.size, positions: this.pos.length }, data_sol: +(cost + flipCost).toFixed(4), stake_filled: +(this.pos.filter((p) => p.fillT).length * F.stake).toFixed(3), prim, rows, bench, recent, F };
   }
   mark(p) { if (p.state === "closed") return p.res; if (p.state !== "open") return 0; const c = this.coins.get(p.mint); return c ? p.got + this.valueOf(c, p.tok) - F.txCost - p.cost : p.got - p.cost; }
 }
