@@ -95,7 +95,8 @@ export class Flip {
     if (m.message || m.errors) { this.st.pp = String(m.message || JSON.stringify(m.errors)).slice(0, 160); return; }
     if (m.txType === "create") return this.onCreate(m);
     if (m.txType === "migrate" || (m.mint && m.pool && !m.txType && m.signature)) { this.st.migrations++; const c = this.coins.get(m.mint); if (c) c.migrated = this.now(); return; }
-    if (m.txType === "buy" || m.txType === "sell") { if (m.traderPublicKey === FLIPSKI) { const k = m.signature ? m.signature + m.mint : null; (this.flipSeen ||= new Set()); if (!k || !this.flipSeen.has(k)) { if (k) this.flipSeen.add(k); if (this.flipSeen.size > 5000) this.flipSeen.clear(); this.st.flipMsgs++; if (m.via === "helius") this.st.flipHelius = (this.st.flipHelius || 0) + 1; this.onFlip(m); } } if (this.coins.has(m.mint)) { this.st.tradeMsgs++; this.onTrade(m); } }
+    if (m.txType === "buy" || m.txType === "sell") { if (m.traderPublicKey === FLIPSKI) { const k = m.signature ? m.signature + m.mint : null; (this.flipSeen ||= new Set()); if (!k || !this.flipSeen.has(k)) { if (k) this.flipSeen.add(k); if (this.flipSeen.size > 5000) this.flipSeen.clear(); this.st.flipMsgs++; if (m.via === "helius") this.st.flipHelius = (this.st.flipHelius || 0) + 1; this.onFlip(m); } } if (this.coins.has(m.mint) && m.via !== "helius") { const k = m.signature ? m.signature + "|" + m.traderPublicKey + "|" + m.txType + "|" + m.tokenAmount : null; (this.tradeSeen ||= new Set());
+        if (k && this.tradeSeen.has(k)) { this.st.dupes = (this.st.dupes || 0) + 1; return; } if (k) { this.tradeSeen.add(k); if (this.tradeSeen.size > 50000) this.tradeSeen.clear(); } this.st.tradeMsgs++; this.onTrade(m); } } // ChatGPT 6 Dec 16:19: a repeated message was counted twice; a Helius flipski trade (no reserves) wrongly marked the coin migrated
   }
   newCoin(m, t) { return { mint: m.mint, sym: m.symbol || "?", name: m.name || "", creator: m.traderPublicKey, t0: t, devSol: Number(m.solAmount) || 0, devTok: Number(m.initialBuy) || 0,
     vS: Number(m.vSolInBondingCurve) || 30, vT: Number(m.vTokensInBondingCurve) || 1.073e9, vS0: Number(m.vSolInBondingCurve) || 30, vT0: Number(m.vTokensInBondingCurve) || 1.073e9,
@@ -135,7 +136,7 @@ export class Flip {
     if (!buy && w === c.creator) c.devSoldTok += tok;
     if (buy && w !== c.creator) { const dt = t - c.t0; if (dt <= 400) c.bundle = true; if (dt <= 2000) c.sniper = true; }
     const vS = Number(m.vSolInBondingCurve), vT = Number(m.vTokensInBondingCurve);
-    if (vS > 0 && vT > 0) { c.vS = vS; c.vT = vT; c.pxTrade = null; c.curveT = t; } else if (tok > 0 && sol > 0) { c.pxTrade = sol / tok; if (!c.migrated) c.migrated = t; } // after migration: last trade's price
+    if (vS > 0 && vT > 0) { c.vS = vS; c.vT = vT; c.pxTrade = null; c.curveT = t; } else if (tok > 0 && sol > 0 && (c.migrated || (m.pool && m.pool !== "pump"))) { c.pxTrade = sol / tok; if (!c.migrated) c.migrated = t; c.pxApprox = true; } else this.st.noReserves = (this.st.noReserves || 0) + 1; // after migration: last trade's price
     if (t - c.t0 <= F.window_s * 1000) this.decide(c);
     this.manage(c);
   }
@@ -173,6 +174,7 @@ export class Flip {
   runQueue() { if (!this.queue) return; const t = this.now(); const due = this.queue.filter((q) => q.t <= t); this.queue = this.queue.filter((q) => q.t > t); for (const q of due) q.fn(); }
   fill(p) {
     const c = this.coins.get(p.mint); if (!c || p.state !== "pending") return;
+    if (this.timers && (!this.st.connected || this.now() - (this.st.lastMsg || 0) > 5000)) { p.state = "missed"; p.why = "feed down or silent at the fill — not counted as a fill"; p.closeT = this.now(); this.st.feedMiss = (this.st.feedMiss || 0) + 1; return; }
     if (c.viaFlip && !(c.curveT >= p.sigT)) { if (this.now() - p.sigT < 8000) return this.at(500, () => this.fill(p)); p.state = "missed"; p.why = "no curve reading within 8 s of flipski's buy"; p.closeT = this.now(); return; }
     const px = p.sigPx0 ? this.price(c) : (p.sigPx = this.price(c));
     if (px >= p.sigPx * F.missMove) { p.state = "missed"; p.why = `price ${(px / p.sigPx).toFixed(2)}× the decision price by the fill`; p.closeT = this.now(); return; }

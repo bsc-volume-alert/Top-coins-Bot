@@ -72,3 +72,11 @@ test("COPY on a coin first seen through flipski (Helius, no curve in the message
   assert.equal(B.state, "open"); const S = f.pos.find((p) => p.book === "COPY-FIRST" && p.delay === 2 && p.pol === "SRC"); adv(3000); assert.equal(S.state, "open");
   const N = f.pos.find((p) => p.book === "COPY-FIRST" && p.delay === 1); assert.ok(N.state === "open");
 });
+
+test("ChatGPT's reproductions: a repeated trade counts once; a Helius flipski trade does not mark the coin migrated", async () => {
+  const { f } = mk(); create(f, "M9"); const c = f.coins.get("M9");
+  const m = { signature: "X1", txType: "buy", mint: "M9", traderPublicKey: "B", tokenAmount: 1e6, solAmount: 0.1, vSolInBondingCurve: c.vS + 0.1, vTokensInBondingCurve: c.vT - 1e6 };
+  f.onMsg(m); f.onMsg({ ...m }); assert.ok(Math.abs(c.sol.get("B") - 0.1) < 1e-12); assert.equal(f.st.dupes, 1);
+  f.onMsg({ signature: "H1", txType: "buy", mint: "M9", traderPublicKey: FLIPSKI, tokenAmount: 1e7, solAmount: 0.25, via: "helius" });
+  assert.equal(c.migrated, null); assert.equal(c.pxTrade ?? null, null);
+});

@@ -33,7 +33,7 @@ export function walletDelta(tx, wallet) {
 /** buys and sells in a transaction, for one wallet */
 export function trades(tx, wallet) { const d = walletDelta(tx, wallet); if (!d) return [];
   const up = d.tokens.filter((x) => x.raw > 0n), down = d.tokens.filter((x) => x.raw < 0n), out = [];
-  const paid = d.sol < -0.0005 || d.usd < -0.01, got = d.sol > 0.0005 || d.usd > 0.01;
+  const paid = d.sol < -0.005 || d.usd < -0.5, got = d.sol > 0.005 || d.usd > 0.5; // ChatGPT 6 Dec 16:19: a token transfer paying ~0.002 SOL account rent was read as a buy — a trade now needs ≥0.005 SOL (or $0.50) moved
   if (up.length && paid) for (const x of up) out.push({ side: "buy", mint: x.mint, tokens: x.ui, sol: Math.max(0, -d.sol) / up.length, usd: Math.max(0, -d.usd) / up.length });
   if (down.length && got) for (const x of down) out.push({ side: "sell", mint: x.mint, tokens: -x.ui, sol: Math.max(0, d.sol) / down.length, usd: Math.max(0, d.usd) / down.length });
   return out; }
