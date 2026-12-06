@@ -1,1 +1,1 @@
-wc1150 w1_coins.mjs DB CyaE1VxvBrahnPWkqm5VsdCvyS2QmNht2UFrKJHga54o 2026-12-02 2026-12-06
+wb1205 w1_before.mjs DB w1coins_2_5dec.txt 2026-12-04 10
