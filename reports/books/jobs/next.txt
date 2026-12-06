@@ -1,1 +1,1 @@
-dv2026120611 devbuy100k.mjs DB 72
+dc2026120611 devbuy_chain.mjs DB 48 500 12
