@@ -5,10 +5,10 @@
 // cap at ITS first buy (from its own trade); at the 5-min look (AFTER its buy — affected by it) market cap, holders, volume, buys/sells,
 // traders, top holders (Jupiter), launchpad, same-ticker launches in the 15 min before, and the creator (first transaction of the mint) for its
 // coins and for an equal random sample of skipped coins, with each creator's launches that day in our universe. Helius key never printed.
-// usage: node wallet_entry.mjs <database> <wallet> <pages> <UK day dd/mm/yyyy for part B>
+// usage: node wallet_entry.mjs <database> <wallet> <pages> <UK day yyyy-mm-dd for part B>
 import { readFileSync } from "node:fs"; import Database from "better-sqlite3";
 let key = null; try { const m = readFileSync("/root/older/.env", "utf8").match(/^\s*HELIUS_API_KEY\s*=\s*["']?([^"'\s#]+)/m); if (m) key = m[1]; } catch {}
-const RPC = "https://mainnet.helius-rpc.com/?api-key=" + key, a = process.argv.slice(2), DBP = a[0], W = a.find((x) => x.length > 30 && !/\//.test(x)), PAGES = Number(a.find((x) => /^\d+$/.test(x)) || 40), DAYB = a.find((x) => /^\d\d\/\d\d\/\d{4}$/.test(x)) || "05/12/2026";
+const RPC = "https://mainnet.helius-rpc.com/?api-key=" + key, a = process.argv.slice(2), DBP = a[0], W = a.find((x) => x.length > 30 && !/\//.test(x)), PAGES = Number(a.find((x) => /^\d+$/.test(x)) || 40), DAYI = a.find((x) => /^\d{4}-\d\d-\d\d$/.test(x)) || "2026-12-05", DAYB = DAYI.split("-").reverse().join("/");
 const WSOL = "So11111111111111111111111111111111111111112", SKIP = new Set([WSOL, "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"]);
 const rpc = async (method, params) => { for (let i = 0; i < 4; i++) { try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }); if (r.status === 429) { await new Promise((z) => setTimeout(z, 800)); continue; } const j = await r.json(); if (j.error) return null; return j.result; } catch {} } return null; };
 async function pool(items, n, f) { const out = []; let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; out[k] = await f(items[k]); } })); return out; }
