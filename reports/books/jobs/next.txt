@@ -1,1 +1,1 @@
-flapfind1206 flap_find.mjs DB
+flapdev1206a flap_devstudy.mjs DB 64000 5
