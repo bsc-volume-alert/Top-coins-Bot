@@ -1,1 +1,1 @@
-fr1 flap_rows.mjs DB 192000 240000
+fr2 flap_rows.mjs DB 384000 240000
