@@ -6032,3 +6032,7 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - First 20 min: 110 launches, 19 with dev ≥1 SOL, 14 signals; data ≈0.0005 SOL (≈0.05 SOL/day pace). Twitter metadata: ipfs.io timed out on most → now raced across 5 gateways + pump.fun's own record.
 - flipski: 0 trades seen so far (its first buys are never 09:00–15:00 UK). If none by the evening, PumpPortal's account stream may not see its FLASHX trades → switch COPY to the Helius wallet stream (walletwatch.mjs).
 - NEXT: live executor for EARLY-FLOW (0.01 SOL, one at a time, close account after sale, wallet lock), then supervised test trades.
+
+## 6 Dec 2026 15:30 UK — EARLY-FLOW rule change (owner)
+- First 30 min showed most books buying at 0.1–0.8 s after launch (flipski's weaker <5 s zone) and Clavicular relaunched 4× with a 69 SOL (74.8%) dev buy, dumped each time.
+- EARLY-FLOW (future live) now: only 5–20 s after launch; dev buy ≤30% of supply; other rules unchanged. Old rule kept on paper as EF-ANYTIME (EARLY-FLOW buys before 15:30 moved there). Other paper books unchanged (analysis). 09:00–15:00 UK gap: a label to check, not a rule.
