@@ -91,12 +91,15 @@ export class Flip {
     if (dev < F.devMin) return;
     this.st.dev1++; const c = this.newCoin(m, t); this.coins.set(m.mint, c); this.sub(m.mint); this.readTwitter(c); this.decide(c);
   }
-  async readTwitter(c) {
-    if (!c.uri) return; const urls = [c.uri]; const h = c.uri.match(/\/ipfs\/(.+)$/); if (h) urls.push("https://dweb.link/ipfs/" + h[1]);
-    for (const u of urls) { try { const ac = new AbortController(), to = setTimeout(() => ac.abort(), 6000); const r = await this.fetch(u, { signal: ac.signal }); clearTimeout(to); const j = await r.json();
+  async readTwitter(c) { // the coin's metadata from several IPFS gateways at once — the first answer wins (ipfs.io alone timed out on 10 of 13, 6 Dec 15:05)
+    if (!c.uri) return; const h = c.uri.match(/\/ipfs\/([^?#]+)/); const urls = h ? [c.uri, ...["https://dweb.link/ipfs/", "https://gateway.pinata.cloud/ipfs/", "https://cloudflare-ipfs.com/ipfs/", "https://4everland.io/ipfs/"].map((g) => g + h[1])] : [c.uri];
+    const ac = new AbortController(), to = setTimeout(() => ac.abort(), 9000);
+    const one = (u) => this.fetch(u, { signal: ac.signal }).then((r) => { if (!r.ok && r.ok !== undefined) throw new Error("HTTP " + r.status); return r.json(); }).then((j) => ({ j, u }));
+    try { const { j, u } = await Promise.any(urls.map(one)); ac.abort(); clearTimeout(to);
       const cands = [j.twitter, j.x, j.extensions?.twitter, j.website].filter((x) => typeof x === "string"); const tw = cands.find((x) => TW.test(x.trim()));
-      if (tw) { c.tw = { link: tw.trim(), t: this.now() }; this.st.tw_ok++; c.now = this.now(); this.decide(c); } return; } catch {} }
-    this.st.tw_fail++;
+      const g = (u.match(/^https?:\/\/([^/]+)/) || [])[1] || "?"; (this.st.tw_gw ||= {})[g] = (this.st.tw_gw[g] || 0) + 1; c.meta_ms = this.now() - c.t0;
+      if (tw) { c.tw = { link: tw.trim(), t: this.now() }; this.st.tw_ok++; c.now = this.now(); this.decide(c); } else this.st.tw_none = (this.st.tw_none || 0) + 1;
+    } catch { clearTimeout(to); this.st.tw_fail++; }
   }
   onTrade(m) {
     const c = this.coins.get(m.mint), t = this.now(); c.now = t; c.lastT = t; c.trades++;
@@ -182,7 +185,7 @@ export class Flip {
     const coins = [...this.coins.values()].filter((c) => keep.some((p) => p.mint === c.mint && (p.state === "open" || p.state === "pending"))).map((c) => ({ ...c, bal: [...c.bal], sol: [...c.sol] }));
     writeFileSync(this.file + ".tmp", JSON.stringify({ at: this.now(), nid: this.nid, st: this.st, pos: keep, coins })); renameSync(this.file + ".tmp", this.file); } catch (e) { this.st.lastErr = "save " + e.message; } }
   restore() { if (!this.file || !existsSync(this.file)) return; try { const j = JSON.parse(readFileSync(this.file, "utf8")); this.nid = j.nid || 1; Object.assign(this.st, { ...j.st, connected: false, since: j.st?.since ?? this.st.since });
-    this.pos = (j.pos || []).map((p) => (p.state === "pending" ? { ...p, state: "missed", why: "restart before the fill" } : { ...p, pend: null }));
+    this.pos = (j.pos || []).map((p) => (p.state === "pending" ? { ...p, state: "void", why: "restart before the fill (not counted)" } : { ...p, pend: null }));
     for (const c of j.coins || []) { c.bal = new Map(c.bal); c.sol = new Map(c.sol); this.coins.set(c.mint, c); this.subs.add(c.mint); }
     this.log(`[flip] restored ${this.pos.length} positions (${this.pos.filter((p) => p.state === "open").length} open), ${this.coins.size} coins`); } catch (e) { this.log("[flip] restore failed: " + e.message); } }
   // ---------- page ----------
