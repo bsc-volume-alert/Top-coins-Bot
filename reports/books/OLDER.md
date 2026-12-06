@@ -6050,3 +6050,9 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Twitter (owner 16:24): record the linked tweet itself — poster, followers, post/reply/quote/repost, text; not contract-address search, not the replied-to account.
 - Chain check v1 (16:3x) gave "PumpPortal saw 39%" — WRONG: it read only 100 transactions (Jjaemu: PP 171 trades vs 56 counted). ChatGPT (17:14) found more: lamport-change netting (3 in / 2 out → 1/1), last-owner matching, mismatched windows. v2 (834d58bb): pump.fun TradeEvent/CreateEvent records per swap, cursor pagination (truncated/incomplete left out), check at +2 min, event-by-event matching, same ledger function on both sides, median/p95/max gaps.
 - Still to do (ChatGPT): replay every actual decision with independently rebuilt fields; holders/top10 stay estimates; post-migration price from real quotes.
+
+## 6 Dec 2026 20:25–21:25 UK — FLIP moved to the Helius chain ledger
+- PumpPortal paid trades OFF 20:24 (51-coin check: it never sent ~38% of first-20 s trades; SOL amounts often wrong). Free launch events kept.
+- Helius ledger (src/flip/ledger.mjs): per-coin curve transactionSubscribe (confirmed) + prefix to the acknowledged slot; ready only with creation decoded and no socket break; books decide only when ready, else NOT_DECIDABLE. Fix 20:45: launch announced before confirmation. Chain check since: 10 coins, 338 trades, 100% seen, 0 wrong, 0 SOL gap; ready ~0.5 s after the launch message.
+- Cost: jsonParsed stream 224 MB / 9 min (~700k credits/day) → base64 19 MB / 9 min (~62k/day), accuracy unchanged. Safety cap 15 GB/day. Owner: plan ~50M credits/month.
+- Owner 21:22: results counted only from 20:46:03 (accurate data); 14:56–20:46 kept as an archive marked not reliable.
