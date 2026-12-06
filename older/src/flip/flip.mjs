@@ -139,16 +139,16 @@ export class Flip {
         const txt = await r.text(); this.valSt.bytes += txt.length; this.valSt.calls = (this.valSt.calls || 0) + 1; const j = JSON.parse(txt); if (j.error) throw new Error(j.error.message || "rpc error"); txs.push(...(j.result?.data || [])); tok = j.result?.paginationToken || null; if (!tok) break; } }
     catch (e) { this.valSt.failed++; this.valSt.lastErr = String(e.message).slice(0, 120); return; }
     if (truncated) { this.valSt.truncated = (this.valSt.truncated || 0) + 1; return; }
-    try { const ct = chainTrades(txs, { mint: c.mint }); const r = compare(ct, c.pp || [], { creator: c.creator });
-      if (!r.complete) { this.valSt.incomplete = (this.valSt.incomplete || 0) + 1; return; }
+    try { const ct = chainTrades(txs, { mint: c.mint }); const r = compare(ct, c.pp || [], { creator: c.creator, devTokPP: c.devTok });
+      if (!r.complete) { this.valSt.incomplete = (this.valSt.incomplete || 0) + 1; (this.valSt.why ||= {})[r.why] = (this.valSt.why[r.why] || 0) + 1; return; }
       this.val.push({ mint: c.mint, sym: c.sym, t: c.t0, txs: txs.length, ...r }); if (this.val.length > 400) this.val.shift(); this.valSt.done++;
     } catch (e) { this.valSt.failed++; this.valSt.lastErr = "compare " + String(e.message).slice(0, 100); }
   }
   valView() { const V = this.val, n = V.length; if (!n) return { ...this.valSt, n: 0 }; const sum = (f) => V.reduce((s, x) => s + f(x), 0);
     const dist = (k) => { const a = V.map((x) => Math.abs(x.diff?.[k] || 0)).sort((p, q) => p - q); return { median: a[Math.floor(a.length / 2)], p95: a[Math.min(a.length - 1, Math.floor(a.length * 0.95))], max: a[a.length - 1] }; };
     const ce = sum((x) => x.chain_events), seen = sum((x) => x.seen);
-    return { ...this.valSt, n, chain_events: ce, seen, timely: sum((x) => x.timely), coverage: ce ? +(seen / ce).toFixed(4) : null, timely_share: ce ? +(sum((x) => x.timely) / ce).toFixed(4) : null,
-      missed: ce - seen, missed_when: V.reduce((o, x) => { for (const [k, m] of Object.entries(x.missed_when || {})) o[k] = (o[k] || 0) + m; return o; }, {}), wrong_user: sum((x) => x.wrong_user), side_wrong: sum((x) => x.side_wrong), sol_gap: +sum((x) => x.sol_gap).toFixed(4),
+    return { ...this.valSt, n, chain_events: ce, seen, by20: ce ? +(sum((x) => x.by.s20) / ce).toFixed(4) : null, by40: ce ? +(sum((x) => x.by.s40) / ce).toFixed(4) : null, by60: ce ? +(sum((x) => x.by.s60) / ce).toFixed(4) : null, coverage: ce ? +(seen / ce).toFixed(4) : null, ambiguous: sum((x) => x.ambiguous), pp_unmatched: sum((x) => x.pp_unmatched),
+      missed: ce - seen, missed_when: V.reduce((o, x) => { for (const [k, m] of Object.entries(x.missed_when || {})) o[k] = (o[k] || 0) + m; return o; }, {}), wrong_user: sum((x) => x.wrong_user), dev_tok_mismatch: V.filter((x) => x.launch && x.launch.dev_tok_chain != null && Math.abs(x.launch.dev_tok_pp - x.launch.dev_tok_chain) > 1e-6).length, sol_gap: +sum((x) => x.sol_gap).toFixed(4),
       gaps: { buyers: dist("buyers"), inflow: dist("inflow"), holders: dist("holders"), top10: dist("top10") }, same_slot: V.filter((x) => x.facts.same_slot).length, early_2_slots: V.filter((x) => x.facts.early_2_slots).length, in_create_tx: V.filter((x) => x.facts.in_create_tx > 0).length,
       calls: this.valSt.calls || 0, mb: +(this.valSt.bytes / 1e6).toFixed(1), recent: V.slice(-25).reverse() }; }
   onTrade(m) {
@@ -161,7 +161,7 @@ export class Flip {
     const vS = Number(m.vSolInBondingCurve), vT = Number(m.vTokensInBondingCurve);
     if (vS > 0 && vT > 0) { c.vS = vS; c.vT = vT; c.pxTrade = null; c.curveT = t; } else if (tok > 0 && sol > 0 && (c.migrated || (m.pool && m.pool !== "pump"))) { c.pxTrade = sol / tok; if (!c.migrated) c.migrated = t; c.pxApprox = true; } else this.st.noReserves = (this.st.noReserves || 0) + 1; // after migration: last trade's price
     if (t - c.t0 <= F.window_s * 1000) { this.decide(c); }
-    if (c.pp && m.signature && t - c.t0 <= 40000) c.pp.push({ sig: m.signature, trader: w, buy, sol, tok, at: t - c.t0 }); // the log the chain check compares (every message, with when it arrived)
+    if (c.pp && m.signature && t - c.t0 <= 60000) c.pp.push({ sig: m.signature, trader: w, buy, sol, tok, at: t - c.t0 }); // the log the chain check compares (every message, with when it arrived)
     this.manage(c);
   }
   price(c) { return c.pxTrade != null ? c.pxTrade : c.vS / c.vT; }
@@ -233,7 +233,7 @@ export class Flip {
       if (!c.checked && c.pp && c.curve && t - c.t0 > 120000 && this.rpcUrl && this.valSt.asked < this.checkMax) { c.checked = true; this.chainCheck(c); }
       if (this.pos.some((p) => p.mint === c.mint && p.state === "open")) { this.manage(c); continue; }
       const busy = this.pos.some((p) => p.mint === c.mint && p.state === "pending") || (c.flip && c.flip.tok > 0);
-      if (!busy && t - c.t0 > F.window_s * 1000 + 5000) { this.unsub(c.mint); if (t - c.lastT > F.watchAfter_s * 1000 || t - c.t0 > 3600e3) this.coins.delete(c.mint); }
+      if (!busy && t - c.t0 > (this.rpcUrl && this.valSt.asked < this.checkMax ? 60000 : F.window_s * 1000 + 5000)) { /* a coin in the chain check stays subscribed 60 s: the same observation for every coin (ChatGPT 17:37) */ this.unsub(c.mint); if (t - c.lastT > F.watchAfter_s * 1000 || t - c.t0 > 3600e3) this.coins.delete(c.mint); }
     }
   }
   // ---------- record ----------

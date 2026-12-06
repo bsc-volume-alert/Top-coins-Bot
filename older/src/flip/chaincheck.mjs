@@ -15,24 +15,30 @@ const pk = (b, o) => b58(b.subarray(o, o + 32)), u64 = (b, o) => b.readBigUInt64
 /** decode one TradeEvent payload (after its 8-byte discriminator) */
 export function decodeTrade(p) { if (p.length < 32 + 8 + 8 + 1 + 32 + 8 + 8 * 4) return null; let o = 0; const mint = pk(p, o); o += 32; const sol = u64(p, o); o += 8; const tok = u64(p, o); o += 8; const buy = p[o] === 1; o += 1; const user = pk(p, o); o += 32; const ts = Number(p.readBigInt64LE(o)); o += 8;
   const vS = u64(p, o), vT = u64(p, o + 8); return { mint, sol: Number(sol) / 1e9, tok: Number(tok) / 1e6, buy, user, ts, vS: Number(vS) / 1e9, vT: Number(vT) / 1e6 }; }
-const decodeCreate = (p) => { try { let o = 0; const str = () => { const n = p.readUInt32LE(o); o += 4; const s = p.subarray(o, o + n).toString("utf8"); o += n; return s; }; str(); str(); str(); return { mint: pk(p, o), curve: pk(p, o + 32), user: pk(p, o + 64) }; } catch { return null; } };
+const decodeCreate = (p) => { try { let o = 0; const str = () => { const n = p.readUInt32LE(o); o += 4; const s = p.subarray(o, o + n).toString("utf8"); o += n; return s; }; str(); str(); str(); return { mint: pk(p, o), curve: pk(p, o + 32), user: pk(p, o + 64), creator: pk(p, o + 96) }; } catch { return null; } };
 
-/** every pump.fun event in a transaction, in order: logs first ("Program data:"), else self-CPI inner instructions */
+export const PUMP = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P";
+/** every pump.fun event in a transaction, in order — only events the PUMP PROGRAM itself emitted (ChatGPT 17:37: another program can log the
+ *  same bytes): "Program data:" lines while pump.fun is the running program, and self-CPI event instructions addressed to pump.fun. Both are
+ *  read; the fuller list wins (a truncated log can hold fewer). truncated = the log says so. */
 export function eventsOf(tx) {
-  const out = [], push = (buf) => { if (buf.length < 16) return; const d = buf.subarray(0, 8), p = buf.subarray(8); if (d.equals(TRADE)) { const e = decodeTrade(p); if (e) out.push({ kind: "trade", ...e }); } else if (d.equals(CREATE)) { const e = decodeCreate(p); if (e) out.push({ kind: "create", ...e }); } };
-  for (const l of tx.meta?.logMessages || []) if (l.startsWith("Program data: ")) { try { push(Buffer.from(l.slice(14), "base64")); } catch {} }
-  if (!out.length) for (const g of tx.meta?.innerInstructions || []) for (const ix of g.instructions || []) { if (typeof ix.data !== "string") continue; let b; try { b = Buffer.from(bs58dec(ix.data)); } catch { continue; } if (b.length > 16 && b.subarray(0, 8).equals(EVENT_IX)) push(b.subarray(8)); }
-  return out;
+  const dec = (buf, out) => { if (buf.length < 16) return; const d = buf.subarray(0, 8), p = buf.subarray(8); if (d.equals(TRADE)) { const e = decodeTrade(p); if (e) out.push({ kind: "trade", ...e }); } else if (d.equals(CREATE)) { const e = decodeCreate(p); if (e) out.push({ kind: "create", ...e }); } };
+  const fromLogs = [], stack = []; let truncated = false;
+  for (const l of tx.meta?.logMessages || []) { const inv = l.match(/^Program (\w+) invoke/); if (inv) { stack.push(inv[1]); continue; } if (/^Program \w+ (success|failed)/.test(l)) { stack.pop(); continue; } if (/truncated/i.test(l)) truncated = true;
+    if (l.startsWith("Program data: ") && stack.at(-1) === PUMP) { try { dec(Buffer.from(l.slice(14), "base64"), fromLogs); } catch {} } }
+  const keys = [...(tx.transaction?.message?.accountKeys || []), ...(tx.meta?.loadedAddresses?.writable || []), ...(tx.meta?.loadedAddresses?.readonly || [])].map((k) => (typeof k === "string" ? k : k.pubkey)), fromCpi = [];
+  for (const g of tx.meta?.innerInstructions || []) for (const ix of g.instructions || []) { const prog = ix.programId ?? keys[ix.programIdIndex]; if (prog !== PUMP || typeof ix.data !== "string") continue; let b; try { b = Buffer.from(bs58dec(ix.data)); } catch { continue; } if (b.length > 16 && b.subarray(0, 8).equals(EVENT_IX)) dec(b.subarray(8), fromCpi); }
+  const out = fromCpi.length > fromLogs.length ? fromCpi : fromLogs; out.truncated = truncated && fromCpi.length <= fromLogs.length; return out;
 }
 
 /** chain events of one coin, from Helius full transactions; { complete:false } when the creation was not found */
 export function chainTrades(txs, { mint }) {
-  const trades = []; let create = null;
-  for (const tx of txs) { if (!tx?.meta || tx.meta.err) continue; const sig = tx.transaction?.signatures?.[0] ?? tx.signature; let pos = 0;
-    for (const e of eventsOf(tx)) { if (e.mint !== mint) continue; if (e.kind === "create" && !create) create = { sig, slot: tx.slot, t: tx.blockTime, user: e.user };
-      if (e.kind === "trade") trades.push({ sig, slot: tx.slot, idx: tx.transactionIndex ?? null, pos: pos++, t: tx.blockTime, user: e.user, buy: e.buy, sol: e.sol, tok: e.tok, vS: e.vS, vT: e.vT, inCreate: false }); } }
-  if (create) for (const x of trades) if (x.sig === create.sig) x.inCreate = true;
-  return { complete: !!create, create, trades };
+  const trades = []; let create = null, truncated = 0, noSol = 0;
+  for (const tx of txs) { if (!tx?.meta || tx.meta.err || tx.blockTime == null) continue; const sig = tx.transaction?.signatures?.[0] ?? tx.signature; let pos = 0; const evs = eventsOf(tx); if (evs.truncated) truncated++;
+    for (const e of evs) { if (e.mint !== mint) continue; if (e.kind === "create" && !create) create = { sig, slot: tx.slot, t: tx.blockTime, user: e.user, creator: e.creator };
+      if (e.kind === "trade") { if (!(e.sol > 0) && e.tok > 0) noSol++; trades.push({ sig, slot: tx.slot, idx: tx.transactionIndex ?? null, pos: pos++, t: tx.blockTime, user: e.user, buy: e.buy, sol: e.sol, tok: e.tok, vS: e.vS, vT: e.vT, inCreate: false, devBuy: false }); } } }
+  if (create) { for (const x of trades) if (x.sig === create.sig) x.inCreate = true; const d = trades.find((x) => x.inCreate && x.buy && x.user === create.user); if (d) d.devBuy = true; }
+  return { complete: !!create && !truncated && !noSol, why: !create ? "no creation event" : truncated ? "truncated log" : noSol ? "not a SOL-quoted coin" : null, create, trades };
 }
 
 /** the books' ledger features from a list of trades {w, buy, sol, tok} — the SAME function for both sides, so only the data differs */
@@ -44,20 +50,24 @@ export function ledger(list, { creator, devTok = 0 }) {
   bals.sort((a, b) => b - a); return { trades: list.length, buyers, inflow: +inflow.toFixed(4), holders, top10: +(bals.slice(0, 10).reduce((s, x) => s + x, 0) / 1e9).toFixed(4) };
 }
 
-/** compare: pp = PumpPortal messages [{sig, trader, buy, sol, tok, at}] (at = ms after our launch message), cutMs = our decision cutoff (20 s) */
-export function compare(ct, pp, { creator, cutMs = 20000 }) {
-  if (!ct.complete) return { complete: false };
-  const W = ct.trades.filter((x) => !x.inCreate && x.t <= ct.create.t + 20); // the chain's first 20 s (block time, 1 s resolution); the dev's own buy left out on both sides
-  const used = new Set(), match = (x) => { let best = -1; for (let i = 0; i < pp.length; i++) { if (used.has(i)) continue; const p = pp[i]; if (p.sig !== x.sig || p.buy !== x.buy) continue; if (Math.abs(p.tok - x.tok) <= Math.max(1e-6 * x.tok, 1e-6)) { best = i; break; } if (best < 0) best = i; } if (best >= 0) used.add(best); return best; };
-  let seen = 0, timely = 0, wrongUser = 0, solGap = 0; const missWhen = { s0_1: 0, s1_3: 0, s3_10: 0, s10_20: 0 }, gaps = [];
+/** compare: pp = PumpPortal messages [{sig, trader, buy, sol, tok, at}] (at = ms after our launch message), devTokPP = PumpPortal's own launch figure */
+export function compare(ct, pp, { creator, devTokPP = 0 }) {
+  if (!ct.complete) return { complete: false, why: ct.why };
+  const W = ct.trades.filter((x) => !x.devBuy && x.t <= ct.create.t + 20); // the chain's first 20 s (block time); only the dev's own launch buy is left out (other buys in the creation transaction stay — ChatGPT 17:37)
+  const used = new Set(); let ambiguous = 0;
+  const match = (x) => { const c = []; for (let i = 0; i < pp.length; i++) { if (used.has(i)) continue; const p = pp[i]; if (p.sig === x.sig && p.buy === x.buy && Math.abs(p.tok - x.tok) <= 1e-6) c.push(i); } // exact tokens (one base unit), no fallback
+    if (!c.length) return -1; let i = c.find((k) => pp[k].trader === x.user); if (i == null) { i = c[0]; if (c.length > 1) ambiguous++; } used.add(i); return i; };
+  let seen = 0, wrongUser = 0, solGap = 0; const by = { s20: 0, s40: 0, s60: 0 }, missWhen = { s0_1: 0, s1_3: 0, s3_10: 0, s10_20: 0 }, gaps = [], missedSigs = [];
   for (const x of W) { const i = match(x); const d = x.t - ct.create.t;
-    if (i < 0) { missWhen[d <= 1 ? "s0_1" : d <= 3 ? "s1_3" : d <= 10 ? "s3_10" : "s10_20"]++; continue; }
-    const p = pp[i]; seen++; if (p.at <= cutMs) timely++; if (p.trader !== x.user) wrongUser++; const g = Math.abs(p.sol - x.sol); solGap += g; if (g > 1e-6) gaps.push({ sig: x.sig.slice(0, 12), pp: p.sol, chain: x.sol, buy: x.buy }); }
-  const dirWrong = pp.filter((p, i) => !used.has(i) && W.some((x) => x.sig === p.sig && x.buy !== p.buy)).length; // a PumpPortal message whose transaction has only the other direction on chain
-  const devTok = ct.trades.find((x) => x.inCreate && x.buy)?.tok || 0;
-  const chainF = ledger(W.map((x) => ({ w: x.user, buy: x.buy, sol: x.sol, tok: x.tok })), { creator, devTok });
-  const ppF = ledger(pp.filter((p) => p.at <= cutMs).map((p) => ({ w: p.trader, buy: p.buy, sol: p.sol, tok: p.tok })), { creator, devTok });
-  return { complete: true, chain_events: W.length, seen, timely, missed: W.length - seen, missed_when: missWhen, wrong_user: wrongUser, side_wrong: dirWrong, sol_gap: +solGap.toFixed(6), gaps: gaps.sort((a, b) => Math.abs(b.pp - b.chain) - Math.abs(a.pp - a.chain)).slice(0, 5),
-    facts: { same_slot: W.some((x) => x.slot === ct.create.slot), early_2_slots: W.some((x) => x.slot - ct.create.slot <= 2), in_create_tx: Math.max(0, ct.trades.filter((x) => x.inCreate).length - 1) }, chain: chainF, pp: ppF,
+    if (i < 0) { missWhen[d <= 1 ? "s0_1" : d <= 3 ? "s1_3" : d <= 10 ? "s3_10" : "s10_20"]++; if (missedSigs.length < 5) missedSigs.push(x.sig); continue; }
+    const p = pp[i]; seen++; if (p.at <= 20000) by.s20++; if (p.at <= 40000) by.s40++; if (p.at <= 60000) by.s60++; if (p.trader !== x.user) wrongUser++; const g = Math.abs(p.sol - x.sol); solGap += g; if (g > 1e-9) gaps.push({ sig: x.sig.slice(0, 12), pp: p.sol, chain: x.sol, buy: x.buy }); }
+  const inWin = new Set(W.map((x) => x.sig)), ppUnmatched = pp.filter((p, i) => !used.has(i) && inWin.has(p.sig)).length; // PumpPortal messages for chain-window transactions that match no chain event
+  const devChain = ct.trades.find((x) => x.devBuy);
+  const chainF = ledger(W.map((x) => ({ w: x.user, buy: x.buy, sol: x.sol, tok: x.tok })), { creator: ct.create.user, devTok: devChain?.tok || 0 });
+  const ppF = ledger(pp.filter((p) => p.at <= 20000).map((p) => ({ w: p.trader, buy: p.buy, sol: p.sol, tok: p.tok })), { creator, devTok: devTokPP });
+  return { complete: true, chain_events: W.length, seen, by, missed: W.length - seen, missed_when: missWhen, missed_sigs: missedSigs, wrong_user: wrongUser, ambiguous, pp_unmatched: ppUnmatched, sol_gap: +solGap.toFixed(6),
+    gaps: gaps.sort((a, b) => Math.abs(b.pp - b.chain) - Math.abs(a.pp - a.chain)).slice(0, 5),
+    launch: { dev_tok_pp: devTokPP, dev_tok_chain: devChain?.tok ?? null, creator_pp: creator, user_chain: ct.create.user, creator_chain: ct.create.creator },
+    facts: { same_slot: W.some((x) => x.slot === ct.create.slot), early_2_slots: W.some((x) => x.slot - ct.create.slot <= 2), in_create_tx: W.filter((x) => x.inCreate).length }, chain: chainF, pp: ppF,
     diff: { buyers: ppF.buyers - chainF.buyers, inflow: +(ppF.inflow - chainF.inflow).toFixed(4), holders: ppF.holders - chainF.holders, top10: +(ppF.top10 - chainF.top10).toFixed(4) } };
 }
