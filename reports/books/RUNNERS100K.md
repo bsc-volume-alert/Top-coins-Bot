@@ -389,3 +389,86 @@ already at/over $100K by the 5-minute look: 82 of 162 runners (too fast for any 
 - Caution on the Twitter rows: 45 of the 107 runner readings were taken with the coin already over $100K (several at ~$1.1M), so the account is often read after the run — those rows say who was linked, not what was visible early. Only 41 were read under $50K.
 - Biggest runners with a tweet: PQC $1.36M — WatcherGuru (4.93M followers) posted the linked tweet; Warren $1.36M — Palunians (418); WAGMI $1.24M — theunipcs (340K); BTC $1.13M — cz_binance (12.9M) posted, quoting elonmusk; LORIA $1.09M — AndyAyrey (110K); GOLD $880K — _0xaryan (7.8K); Blep $868K — lebombjam (4.5K, also the poster for the bought Blep). The two $12M runners (OPCAT, Snowball) had no account found. Big names appear, but so do 0–500-follower posters on $1M+ coins.
 - Caveat: "reached $100K" is not profit — from $60K the move to $100K is only +67%, and this says which coins run, not where a buy would have made money.
+
+## Report 6 — 5 Dec 19:33 → 6 Dec 07:33 UK
+== $100K RUNNERS — last 12 h (05 Dec, 19:33 → 06 Dec, 07:33 UK) ==
+new coins measured: 23045 · reached $100K within 6 h of creation: 194 (0.8%) · of them bought by a NEW book: 4
+(runners recorded in this window, incl. coins not measured by the looks: 200)
+
+already at/over $100K by the 5-minute look: 68 of 194 runners (too fast for any look)
+
+== MEDIANS: runners vs the rest, per look (catchable coins only: MC $8K–$100K, not yet at $100K) ==
+5 min — runners (106): MC $26.8K · holders 113 · vol $6.5K · fees 4.2 · top 10 7.7% · bund 36.1% · snip* 9.1% · ins 0.0%
+        rest (1306): MC $16.9K · holders 136 · vol $8.7K · fees 0.0 · top 10 9.1% · bund 23.9% · snip* 6.2% · ins 0.0%
+10 min — runners (97): MC $27.2K · holders 184 · vol $13.8K · fees 0.6 · top 10 8.9% · bund 19.5% · snip* 0.8% · ins 0.0%
+         rest (1068): MC $18.4K · holders 135 · vol $12.5K · fees 0.0 · top 10 10.2% · bund 19.9% · snip* 0.8% · ins 0.0%
+15 min — runners (83): MC $37.6K · holders 310 · vol $21.9K · fees 0.0 · top 10 10.8% · bund 30.1% · snip* 0.0% · ins 0.1%
+         rest (848): MC $19.0K · holders 172 · vol $16.3K · fees 0.0 · top 10 12.1% · bund 17.3% · snip* 0.2% · ins 0.0%
+20 min — runners (68): MC $39.8K · holders 705 · vol $34.8K · fees 0.0 · top 10 14.3% · bund 17.7% · snip* 0.0% · ins 0.0%
+         rest (677): MC $18.8K · holders 193 · vol $20.0K · fees 0.0 · top 10 16.3% · bund 15.9% · snip* 0.0% · ins 0.0%
+
+== RUNNER RATE BY BAND (catchable coins only; runners/coins in band) ==
+
+-- 5-minute look --
+  mc      $8K–$15K: 15/548 (3%) · $15K–$30K: 41/562 (7%) · $30K–$60K: 21/224 (9%) · $60K–$100K: 29/78 (37%)
+  holders 0–50: 18/376 (5%) · 50–100: 27/212 (13%) · 100–200: 20/269 (7%) · 200–400: 23/265 (9%) · 400–∞: 18/290 (6%)
+  vol     $0K–$10K: 65/751 (9%) · $10K–$30K: 14/322 (4%) · $30K–$60K: 7/64 (11%) · $60K–$120K: 3/47 (6%) · $120K–∞: 17/228 (7%)
+  fees    0–1: 4/47 (9%) · 1–2: 0/1 (0%) · 2–5: 2/15 (13%) · 5–10: 2/16 (13%) · 10–∞: 0/8 (0%)
+  top10   0%–10%: 66/774 (9%) · 10%–16%: 5/102 (5%) · 16%–23%: 13/130 (10%) · 23%–30%: 3/58 (5%) · 30%–35%: 1/13 (8%) · 35%–∞: 16/324 (5%)
+  bund    0%–5%: 0/18 (0%) · 5%–10%: 0/1 (0%) · 10%–20%: 4/18 (22%) · 20%–30%: 0/20 (0%) · 30%–45%: 4/21 (19%) · 45%–∞: 0/9 (0%)
+  snip    0%–0.1%: 4/32 (13%) · 0.1%–2%: 0/1 (0%) · 2%–5%: 0/4 (0%) · 5%–15%: 2/33 (6%) · 15%–∞: 2/17 (12%)
+  ins     0%–0.1%: 5/58 (9%) · 0.1%–1%: 1/7 (14%) · 1%–∞: 2/22 (9%)
+  phish   0%–1%: 1/34 (3%) · 1%–5%: 3/31 (10%) · 5%–9%: 2/11 (18%) · 9%–∞: 2/11 (18%)
+
+-- 10-minute look --
+  mc      $8K–$15K: 10/364 (3%) · $15K–$30K: 41/552 (7%) · $30K–$60K: 22/182 (12%) · $60K–$100K: 24/67 (36%)
+  holders 0–50: 12/336 (4%) · 50–100: 10/85 (12%) · 100–200: 30/233 (13%) · 200–400: 9/134 (7%) · 400–∞: 36/377 (10%)
+  vol     $0K–$10K: 46/556 (8%) · $10K–$30K: 20/274 (7%) · $30K–$60K: 6/99 (6%) · $60K–$120K: 6/41 (15%) · $120K–∞: 19/195 (10%)
+  fees    0–1: 6/43 (14%) · 2–5: 0/4 (0%) · 5–10: 3/14 (21%) · 10–∞: 1/18 (6%)
+  top10   0%–10%: 53/573 (9%) · 10%–16%: 7/122 (6%) · 16%–23%: 17/117 (15%) · 23%–30%: 4/52 (8%) · 30%–35%: 0/7 (0%) · 35%–∞: 14/290 (5%)
+  bund    0%–5%: 1/20 (5%) · 5%–10%: 1/1 (100%) · 10%–20%: 4/20 (20%) · 20%–30%: 0/18 (0%) · 30%–45%: 4/17 (24%) · 45%–∞: 0/3 (0%)
+  snip    0%–0.1%: 4/33 (12%) · 0.1%–2%: 3/14 (21%) · 2%–5%: 0/5 (0%) · 5%–15%: 3/26 (12%) · 15%–∞: 0/1 (0%)
+  ins     0%–0.1%: 6/55 (11%) · 0.1%–1%: 1/8 (13%) · 1%–∞: 3/16 (19%)
+  phish   0%–1%: 2/28 (7%) · 1%–5%: 4/28 (14%) · 5%–9%: 1/11 (9%) · 9%–∞: 3/12 (25%)
+
+-- 15-minute look --
+  mc      $8K–$15K: 7/288 (2%) · $15K–$30K: 27/390 (7%) · $30K–$60K: 31/187 (17%) · $60K–$100K: 18/66 (27%)
+  holders 0–50: 3/266 (1%) · 50–100: 4/37 (11%) · 100–200: 24/178 (13%) · 200–400: 13/93 (14%) · 400–∞: 39/357 (11%)
+  vol     $0K–$10K: 26/399 (7%) · $10K–$30K: 23/181 (13%) · $30K–$60K: 9/150 (6%) · $60K–$120K: 6/49 (12%) · $120K–∞: 19/152 (13%)
+  fees    0–1: 6/38 (16%) · 10–∞: 4/15 (27%)
+  top10   0%–10%: 38/392 (10%) · 10%–16%: 11/130 (8%) · 16%–23%: 16/89 (18%) · 23%–30%: 6/49 (12%) · 30%–35%: 1/14 (7%) · 35%–∞: 11/255 (4%)
+  bund    0%–5%: 0/12 (0%) · 5%–10%: 1/1 (100%) · 10%–20%: 4/19 (21%) · 20%–30%: 0/12 (0%) · 30%–45%: 5/9 (56%)
+  snip    0%–0.1%: 6/25 (24%) · 0.1%–2%: 2/9 (22%) · 2%–5%: 0/1 (0%) · 5%–15%: 1/17 (6%) · 15%–∞: 1/1 (100%)
+  ins     0%–0.1%: 6/42 (14%) · 0.1%–1%: 1/4 (25%) · 1%–∞: 3/7 (43%)
+  phish   0%–1%: 2/21 (10%) · 1%–5%: 3/17 (18%) · 5%–9%: 3/7 (43%) · 9%–∞: 2/8 (25%)
+
+-- 20-minute look --
+  mc      $8K–$15K: 7/238 (3%) · $15K–$30K: 16/308 (5%) · $30K–$60K: 24/140 (17%) · $60K–$100K: 21/59 (36%)
+  holders 0–50: 2/256 (1%) · 50–100: 4/21 (19%) · 100–200: 12/87 (14%) · 200–400: 13/87 (15%) · 400–∞: 37/294 (13%)
+  vol     $0K–$10K: 10/295 (3%) · $10K–$30K: 19/119 (16%) · $30K–$60K: 11/142 (8%) · $60K–$120K: 7/66 (11%) · $120K–∞: 21/123 (17%)
+  fees    0–1: 5/31 (16%) · 10–∞: 3/18 (17%)
+  top10   0%–10%: 26/256 (10%) · 10%–16%: 13/119 (11%) · 16%–23%: 13/74 (18%) · 23%–30%: 6/46 (13%) · 30%–35%: 0/9 (0%) · 35%–∞: 10/239 (4%)
+  bund    0%–5%: 0/9 (0%) · 5%–10%: 0/1 (0%) · 10%–20%: 5/24 (21%) · 20%–30%: 1/8 (13%) · 30%–45%: 2/7 (29%)
+  snip    0%–0.1%: 6/29 (21%) · 0.1%–2%: 1/7 (14%) · 2%–5%: 0/3 (0%) · 5%–15%: 1/10 (10%)
+  ins     0%–0.1%: 6/38 (16%) · 0.1%–1%: 1/4 (25%) · 1%–∞: 1/7 (14%)
+  phish   0%–1%: 1/15 (7%) · 1%–5%: 5/18 (28%) · 5%–9%: 1/9 (11%) · 9%–∞: 1/7 (14%)
+
+== TWITTER (TWEET-20K's stored reading, biggest linked account; catchable coins only) — runners with a reading: 129 of 194 ==
+  followers no account: 19/281 (7%) · <1K: 23/274 (8%) · 1K–5K: 16/130 (12%) · 5K–20K: 14/122 (11%) · 20K–100K: 13/117 (11%) · 100K+: 14/188 (7%)
+
+### Reading
+- 194 of 23,045 new coins measured reached $100K within 6 h (0.8% — the lowest of six reports; R1–R3 1.2%, R4–R5 1.0%). 68 (35%) were already at $100K by the 5-minute look — well under R1–R5 (48–53%), so more runners were catchable this time (106 at 5 min vs 62 in R5). Median runner peak $148K (R5 $324K, R4 $318K).
+- Bought by the bot's books: 4 runners — Pinu (pump.fun one; NEW-5M, NEW-5M-EASY, NEW-10M, NEW-15M, TWEET-20K; peak $234K), EET (every NEW book + TWEET-20K; peak $277K), CALLING (NEW-5M, NEW-5M-EASY, NEW-10M, NEW-15M, TWEET-20K; peak $113K), guy (NEW-10M/15M/20M, TWEET-20K, MID15-30; peak $111K). R5: 4. TWEET-20K was on all four.
+- Base runner rate among catchable coins: 7.5% at 5 min, 8.3% at 10, 8.9% at 15, 9.1% at 20 (R5 5.9/7.5/7.3/8.0%).
+- DATA NOTE (new, checked across all six CSVs): about a third of the "runners" in every window had 10 or fewer holders at their first look and no launchpad (R1–R6: 103, 79, 88, 81, 54, 69). Many show 1 holder, top 10 100% and MC ~$160K at 5 min. The top peaks this window are of that kind — MONERO $1.83B, HBAR $12.3M, SOAR $3.0M, CKB $1.5M, OKKG $1.0M (1–133 holders) — bad price readings from thin pools, not real runs. They sit mostly in the "already at $100K by 5 min" count, so the catchable-coin bands below are little affected. The real biggest were UNKN $4.7M (bags.fun), KORICA $2.5M (pump.fun), Pinu $1.57M (a different Pinu from the bought one), Warren $1.71M and LOREUM $1.36M (both met-dbc; their names are written backwards with a right-to-left character).
+- DATA GAP continues: bundler bands at the 5-minute look hold 87 coins (R5 98, R4 146, R3 704); fees known for 87 catchable coins at 5 min.
+- Highest bands per look (≥20 coins): 5 min — MC $60K–$100K 37% (78), holders 50–100 13% (212), snipers 0–0.1% 13% (32), volume $30K–$60K 11% (64), phishing 1–5% 10% (31), top 10 16–23% 10% (130). 10 min — MC $60K–$100K 36% (67), bundlers 10–20% 20% (20), volume $60K–$120K 15% (41), top 10 16–23% 15% (117), fees 0–1 14% (43), phishing 1–5% 14% (28), holders 100–200 13% (233), MC $30K–$60K 12% (182). 15 min — MC $60K–$100K 27% (66), snipers 0–0.1% 24% (25), top 10 16–23% 18% (89), MC $30K–$60K 17% (187), fees 0–1 16% (38), holders 200–400 14% (93), insiders 0–0.1% 14% (42). 20 min — MC $60K–$100K 36% (59), bundlers 10–20% 21% (24), snipers 0–0.1% 21% (29), top 10 16–23% 18% (74), MC $30K–$60K 17% (140), volume $120K+ 17% (123), volume $10K–$30K 16% (119), holders 200–400 15% (87).
+- Up against R5: top 10 16–23% at 10/15/20 min (13/14/17% → 15/18/18%) — now above 1.5x base in two windows running; holders 400+ recovered a little (10/15/20 min 7/9/12% → 10/11/13%); holders 50–100 at 5 min 7% → 13%; MC $30K–$60K at 15/20 min (15/13% → 17/17%); bundlers 10–20% back to 20–22% at every look (R5 14–22%), crossing the 20-coin bar at 10 and 20 min.
+- Down against R5: MC $60K–$100K at 15 min 34% → 27% (lowest at that look in six reports; 5/10/20 min held 36–37%); volume $120K+ at 15 min 15% → 13%.
+- Top 10 10–16% at base rate for the third window running (5/6/8/11%) — dropped from the steady list.
+- Steady in all six reports: MC $60K–$100K 27–43% at every look; MC $8K–$15K 2–5% (R6 2–3%); top 10 35%+ poor (R6 4–5%); holders under 50 at 15–20 min 0–2% (R6 1%); bundlers 10–20% about 2–3x base at every look (R6 20–22%, small bands); snipers 0–0.1% above base (R6 12–24%, small). Runners carry more holders by 20 min (705 vs 193, 3.7x) and more volume ($34.8K vs $20.0K, 1.7x).
+- TWITTER (second report with it): 129 of 194 runners had a reading, 98 with an account found, 61 with the tweet's poster recorded. Runner rate by biggest linked account — no account 19/281 (7%), <1K 23/274 (8%), 1K–5K 16/130 (12%), 5K–20K 14/122 (11%), 20K–100K 13/117 (11%), 100K+ 14/188 (7%). Any account 80/831 (9.6%) vs none 6.8% — 1.4x (R5 1.2x; OLDER.md 5 Dec ≈3x). Under 20K 10.1% vs 20K+ 8.9%. Two reports pooled: none 6.1% (556), <1K 7.6%, 1K–5K 10.5% (210), 5K–20K 10.5% (200), 20K–100K 8.0%, 100K+ 7.3% (423). So: 1K–20K is the best part in both windows (agrees with OLDER.md), 100K+ is no better than having no account, and size above 20K does not add.
+- Caution on Twitter rows: 26 of the 129 runner readings were taken with the coin already at $100K+, 61 under $50K.
+- Biggest runners with a tweet poster: Warren $1.71M — Palunians (429 followers) posted it, the same poster as R5's $1.36M Warren; DOLLAR $640K — thedollarpad (0); IGU $633K — EvyyQuant (360) quoting SPYDA000 (3.3K); Blep $554K — lebombjam (4.5K, again the R5 Blep poster); Satoshi $488K — WatcherGuru (4.93M); EET $402K — Chilldev69 (4.2K) quoting orangie (444K); SOL2.0 $329K — solana (4.2M). LOREUM $1.36M and CLAUDIA $838K had only the coin's own account (40 and 4.3K followers). Small posters are again behind some of the biggest runs.
+- Caveat: "reached $100K" is not profit — from $60K the move to $100K is only +67%, and this says which coins run, not where a buy would have made money.
+- Next two-day check (step 4) is due at report 8.
