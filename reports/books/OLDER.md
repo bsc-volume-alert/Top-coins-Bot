@@ -6043,3 +6043,10 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Final CONFIRM result: −2.535 SOL / 216 trades; wallet 1.237 SOL.
 - The chained live-check task was disabled on the owner's question "do we need this anymore?".
 - The GMGN record-lane fix and the new-coin watchdog stay in the code; FLIP shares the same gmgn.mjs if it reads GMGN.
+
+## 6 Dec 2026 16:00–17:18 UK — FLIP data accuracy work
+- COPY: PumpPortal's account stream showed ZERO flipski trades (it trades via its FLASHX program); now read from Helius transactionSubscribe on the wallet → 87 trades in the first hour, COPY 9 buys +0.004 SOL.
+- ChatGPT code review (16:19) reproduced 4 faults, all fixed (21ce74e0): duplicate trade messages; Helius trades marking a coin migrated (my 16:12 bug); fills while the feed was down; rent-only transfers read as buys.
+- Twitter (owner 16:24): record the linked tweet itself — poster, followers, post/reply/quote/repost, text; not contract-address search, not the replied-to account.
+- Chain check v1 (16:3x) gave "PumpPortal saw 39%" — WRONG: it read only 100 transactions (Jjaemu: PP 171 trades vs 56 counted). ChatGPT (17:14) found more: lamport-change netting (3 in / 2 out → 1/1), last-owner matching, mismatched windows. v2 (834d58bb): pump.fun TradeEvent/CreateEvent records per swap, cursor pagination (truncated/incomplete left out), check at +2 min, event-by-event matching, same ledger function on both sides, median/p95/max gaps.
+- Still to do (ChatGPT): replay every actual decision with independently rebuilt fields; holders/top10 stay estimates; post-migration price from real quotes.
