@@ -123,7 +123,7 @@ export class Flip {
    *  an original, a quote, a repost or a reply and of whom (with their followers), or the profile / community linked. RECORDED ONLY — no book uses it yet. */
   async twCheck(c) {
     if (!this.tweet) { try { this.tweet = await import("../tweet.mjs"); } catch { this.tweet = false; } } if (!this.tweet || !this.tweet.tweetKeyOk()) return;
-    const t0 = this.now(); let v = null; try { v = await this.tweet.tweetCheck(c.mint, c.tw.link, { search: false, replyInfo: false }); // owner 6 Dec 16:24: the linked tweet itself matters (who posted it, followers, post or reply) — not the contract address, not the replied-to account } catch {}
+    const t0 = this.now(); let v = null; try { v = await this.tweet.tweetCheck(c.mint, c.tw.link, { search: false, replyInfo: false }); } catch {}
     if (!v?.ok) { this.st.twx_fail = (this.st.twx_fail || 0) + 1; return; } this.st.twx_ok = (this.st.twx_ok || 0) + 1;
     c.twx = { kind: v.kind, ms: this.now() - t0, at_s: +((this.now() - c.t0) / 1000).toFixed(1), best: v.best, accounts: v.accounts.slice(0, 4), tweet: v.tweet };
     for (const p of this.pos) if (p.mint === c.mint) p.twx = c.twx;
