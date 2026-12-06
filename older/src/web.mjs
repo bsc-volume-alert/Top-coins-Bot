@@ -22,7 +22,8 @@ export function coinLookup({ mint, store, engine, lookup = null, run = null, now
   else verdict = "No record of this coin";
   return { ok: true, mint, sym, at: now, verdict, newcoins: nc, buys, notes, known: !!coin, created: coin?.createTs ?? nc.waiting?.created ?? null, pool: coin?.pool ?? null };
 }
-export function startWeb({ port, store, engine, status, run = () => null, sell = null, writeOff = null, ban = null, lookup = null, runners = null, setMode = null, real = () => null, twitter = null }) { // twitter(mint, link): the coin's Twitter accounts for the lookup (main.mjs); null = none (tests) // runners(): the runners list (newcoin.mjs, runnersView) // lookup(mint): what the new-coin books know about one coin (newcoin.mjs); null = no new-coin books in this program // sell(id, frac): the owner's paper "sell now" (engine.manualSell); null = the page has no such button // run(): older-11 — the run's own books and settings, or null (every book, as before)
+import { FLIP_PAGE } from "./flip/page.mjs";
+export function startWeb({ port, store, engine, status, run = () => null, sell = null, writeOff = null, ban = null, lookup = null, runners = null, setMode = null, real = () => null, twitter = null, flip = null }) { // flip: the FLIP books (src/flip/flip.mjs) — the site's main page since 6 Dec 2026 // twitter(mint, link): the coin's Twitter accounts for the lookup (main.mjs); null = none (tests) // runners(): the runners list (newcoin.mjs, runnersView) // lookup(mint): what the new-coin books know about one coin (newcoin.mjs); null = no new-coin books in this program // sell(id, frac): the owner's paper "sell now" (engine.manualSell); null = the page has no such button // run(): older-11 — the run's own books and settings, or null (every book, as before)
   const KEY = process.env.OLDER_SITE_KEY || "";
   const cache = new Map(), BUILD = String(process.env.OLDER_COMMIT || "dev").slice(0, 12) + ":" + Math.round(Date.now() / 1000); // changes on every start: the books page reloads itself when it sees a new one
   const state = (pop = "", given = null, tm = null) => { // given: every buy, already read (the status dump reads them once, in slices, for all its files)
@@ -150,7 +151,9 @@ export function startWeb({ port, store, engine, status, run = () => null, sell =
       return sendZ(req, res, "application/json", hit); }
     if (u.pathname === "/table") { res.writeHead(200, { "content-type": "text/html; charset=utf-8" }); return res.end(PAGE); }
     if (u.pathname === "/api/state") { res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify(state(u.searchParams.get("pop") || ""))); }
-    if (u.pathname === "/") return sendZ(req, res, "text/html; charset=utf-8", PAGE_HIT);
+    if (u.pathname === "/api/flip") { res.writeHead(200, { "content-type": "application/json" }); let o; try { o = flip ? flip.view() : { on: false }; } catch (e) { o = { on: false, err: String(e.message) }; } return res.end(JSON.stringify(o)); }
+    if (u.pathname === "/" && flip) { res.writeHead(200, { "content-type": "text/html; charset=utf-8" }); return res.end(FLIP_PAGE); } // the FLIP books are the main page (owner 6 Dec 14:35 UK)
+    if (u.pathname === "/" || u.pathname === "/old") return sendZ(req, res, "text/html; charset=utf-8", PAGE_HIT); // the old books page, now a small link
     res.writeHead(404); res.end();
   }).listen(port, () => console.log(`[web] :${port}`));
   return { state, server, cached: () => cache.size, books: () => ({ ...stats, selections: KEPT.size }) };

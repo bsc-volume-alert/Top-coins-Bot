@@ -1,0 +1,59 @@
+import { test } from "node:test"; import assert from "node:assert/strict";
+import { Flip, FLIPSKI, F, buyOut, sellOut } from "../src/flip/flip.mjs";
+
+const mk = () => { let T = 1_000_000; const f = new Flip({ timers: false, now: () => T, fetchImpl: async () => ({ json: async () => ({ twitter: "https://x.com/coin" }) }) }); f.apiKey = "k"; return { f, adv: (ms) => { T += ms; f.runQueue(); f.tick(); }, now: () => T }; };
+const create = (f, mint, dev = 2) => { const net = dev * (1 - 0.0125), tok = (1.073e9 * net) / (30 + net); f.onMsg({ txType: "create", mint, traderPublicKey: "DEV", solAmount: dev, initialBuy: tok, vSolInBondingCurve: 30 + net, vTokensInBondingCurve: 1.073e9 - tok, symbol: "TST", uri: "https://ipfs.io/ipfs/abc" }); };
+const trade = (f, mint, who, buy, sol) => { const c = f.coins.get(mint); const net = sol * (1 - 0.0125); let tok, vS, vT;
+  if (buy) { tok = (c.vT * net) / (c.vS + net); vS = c.vS + net; vT = c.vT - tok; } else { tok = (c.vT * sol) / (c.vS - sol); vS = c.vS - sol; vT = c.vT + tok; }
+  f.onMsg({ txType: buy ? "buy" : "sell", mint, traderPublicKey: who, tokenAmount: tok, solAmount: sol, vSolInBondingCurve: vS, vTokensInBondingCurve: vT }); return tok; };
+const tick0 = () => new Promise((r) => setImmediate(r));
+
+test("curve maths: buy then sell back loses only the fees", () => { const t = buyOut(30, 1.073e9, 1, 0); const s = sellOut(30 + 1, 1.073e9 - t, t, 0); assert.ok(Math.abs(s - 1) < 1e-9); });
+
+test("DEV-ONLY and EARLY-FLOW decide inside 20 s, fill 1/2/3.5 s later at the curve then; half at 1.5× then 30% trail", async () => {
+  const { f, adv } = mk(); create(f, "M1"); await tick0(); // twitter read
+  assert.ok(f.coins.get("M1").tw); assert.ok(f.pos.some((p) => p.book === "DEV-ONLY"));
+  for (let i = 0; i < 6; i++) { adv(500); trade(f, "M1", "B" + i, true, 0.6); }
+  assert.ok(f.pos.some((p) => p.book === "EARLY-FLOW"), "EARLY-FLOW signalled");
+  adv(4000); const p = f.pos.find((p) => p.book === "EARLY-FLOW" && p.delay === 2 && p.pol === "P"); assert.equal(p.state, "open");
+  for (let i = 0; i < 12; i++) { adv(300); trade(f, "M1", "C" + i, true, 1); } // price up well over 1.5×
+  adv(2500); assert.ok(p.half, "half sold"); assert.equal(p.exits[0].why, "half at 1.5×"); assert.ok(Math.abs(p.tok - p.tok0 / 2) < 1);
+  for (let i = 0; i < 12; i++) { adv(300); trade(f, "M1", "C" + i, false, 1.2); }
+  adv(2500); assert.equal(p.state, "closed"); assert.equal(p.exits.at(-1).why, "30% trail"); assert.ok(p.res > 0, "the run paid: " + p.res);
+});
+
+test("a fill whose price ran ≥1.3× is MISSED, not filled", async () => {
+  const { f, adv } = mk(); create(f, "M2"); await tick0(); const n = f.pos.length; assert.ok(n > 0);
+  for (let i = 0; i < 10; i++) trade(f, "M2", "X" + i, true, 2); adv(4000);
+  assert.ok(f.pos.filter((p) => p.mint === "M2" && p.book === "DEV-ONLY").every((p) => p.state === "missed"));
+});
+
+test("180 s rule sells a flat position; P0 keeps it", async () => {
+  const { f, adv } = mk(); create(f, "M3"); await tick0(); adv(4000);
+  const P = f.pos.find((p) => p.book === "DEV-ONLY" && p.delay === 2 && p.pol === "P"), P0 = f.pos.find((p) => p.book === "DEV-ONLY" && p.delay === 2 && p.pol === "P0");
+  for (let i = 0; i < 190; i++) adv(1000);
+  assert.equal(P.state, "closed"); assert.equal(P.exits[0].why, "180 s, ≤1.10×"); assert.equal(P0.state, "open");
+});
+
+test("floor: a dump sells all once (no second sale while one is pending)", async () => {
+  const { f, adv } = mk(); create(f, "M4", 3); await tick0(); adv(4000); const P = f.pos.find((p) => p.book === "DEV-ONLY" && p.delay === 2 && p.pol === "P");
+  trade(f, "M4", "DEV", false, 2.5); trade(f, "M4", "DEV", false, 0.45); adv(3000);
+  assert.equal(P.state, "closed"); assert.equal(P.exits.length, 1); assert.equal(P.exits[0].why, "floor 0.8×");
+});
+
+test("COPY-FIRST copies flipski's sell FRACTIONS; zero-delay benchmark recorded", async () => {
+  const { f, adv } = mk(); create(f, "M5", 0.5); // dev under 1 SOL: not tracked by the dev books, but COPY follows flipski anyway
+  assert.equal(f.coins.has("M5"), false);
+  adv(3000); const c0 = f.recent.get("M5").m; f.onMsg({ txType: "buy", mint: "M5", traderPublicKey: FLIPSKI, tokenAmount: 1e8, solAmount: 5, newTokenBalance: 1e8, vSolInBondingCurve: c0.vSolInBondingCurve + 5, vTokensInBondingCurve: c0.vTokensInBondingCurve - 1e8 });
+  assert.ok(f.coins.has("M5")); const bench = f.pos.find((p) => p.bench); assert.equal(bench.state, "open");
+  adv(4000); const S = f.pos.find((p) => p.book === "COPY-FIRST" && p.pol === "SRC" && p.delay === 2); assert.equal(S.state, "open");
+  const tok0 = S.tok; f.onMsg({ txType: "sell", mint: "M5", traderPublicKey: FLIPSKI, tokenAmount: 4e7, solAmount: 2, newTokenBalance: 6e7, vSolInBondingCurve: 33, vTokensInBondingCurve: 1.0e9 });
+  adv(2500); assert.ok(Math.abs(S.tok - tok0 * 0.6) / tok0 < 1e-9, "40% sold");
+  f.onMsg({ txType: "sell", mint: "M5", traderPublicKey: FLIPSKI, tokenAmount: 6e7, solAmount: 3, newTokenBalance: 0, vSolInBondingCurve: 31, vTokensInBondingCurve: 1.04e9 });
+  adv(2500); assert.equal(S.state, "closed"); assert.equal(bench.state, "closed");
+});
+
+test("view: per-book rows, one-at-a-time and data cost", async () => {
+  const { f, adv } = mk(); create(f, "M6"); await tick0(); adv(4000); const v = f.view();
+  assert.equal(v.prim.length, 6); assert.ok(v.prim.find((r) => r.book === "DEV-ONLY").filled >= 1); assert.ok(v.prim[0].one); assert.ok(v.data_sol >= 0);
+});

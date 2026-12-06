@@ -1,0 +1,212 @@
+// FLIP — the flipski-style books (owner 6 Dec 2026 14:35 UK; plan agreed with ChatGPT, reports/books/OLDER.md 6 Dec).
+// PAPER REHEARSAL: six books decide within 20 s of a pump.fun launch; every decision is filled at +1 / +2 / +3.5 s against the
+// coin's REAL curve state at that moment (PumpPortal trade stream), fees included; exits replayed on every real trade.
+// Nothing here signs or sends anything. Live trading is a separate, explicit stage (owner's yes per stage).
+//
+// BOOKS (decide within 20 s of launch; each book its own first qualifying time and fill):
+//   EARLY-FLOW  dev buy ≥1 SOL; Twitter link at decision; ≥5 non-creator buyers each net ≥0.05 SOL and holding; non-creator net
+//               inflow ≥3 SOL; price ≤2× the post-dev-buy price; top10 ≤30%; dev sold ≤half
+//   DEV-ONLY    dev ≥1 SOL + Twitter
+//   OPEN        dev ≥1 SOL; Twitter; ≥5 holders; ≥1 SOL net inflow; top10 ≤60%
+//   STRICT      dev ≥1 SOL and ≥3% of supply; Twitter; 5–30 holders; top10 ≤40%; ≥1 bundle or sniper; fees ≥0.01 SOL; ≥3 SOL inflow; price ≤2×
+//   RED-FLAG    dev ≥1 SOL + Twitter + at most one of: top10 >40%; no bundle and no sniper; <5 holders; fees <0.01 SOL; dev buy <3%
+//   COPY-FIRST  one buy on flipski's first buy of a coin (any dev size); sells flipski's sell FRACTIONS (primary), protected exit shown beside
+// DEFINITIONS (estimates from the trade stream — labelled so on the page): holders = wallets with tokens from observed trades;
+//   top10 = their 10 largest balances ÷ 1B supply (the curve excluded); bundle = a non-creator buy within 0.4 s of the launch;
+//   sniper = a non-creator buy within 2 s; fees = 1.25% × traded SOL.
+// EXITS: P = sell all when realised + executable value ≤0.8× cost; at +180 s sell all if no partial sale and ≤1.10× cost; half once
+//   at 1.5×; trail the rest 30% from its high; close at 24 h. P0 = P without the 180 s rule. R2 = floor as P; at ~2× sell enough to
+//   get the stake back after costs, trail the rest 30%. T70 = plain 70% trail. SRC (COPY only) = flipski's sell fractions.
+//   A triggered sale is executed 2 s later at the curve then; while it is pending no other rule can send a second sale.
+import { readFileSync, writeFileSync, existsSync, renameSync } from "node:fs";
+
+export const FLIPSKI = "CyaE1VxvBrahnPWkqm5VsdCvyS2QmNht2UFrKJHga54o";
+export const F = {
+  stake: 0.01, delays: [1, 2, 3.5], primaryDelay: 2, window_s: 20, devMin: 1, fee: 0.0125 + 0.005 /* pump.fun 1.25% + Jupiter 0.5% (<24 h tokens) */,
+  txCost: 0.00006 /* base 5,000 + priority cap 50,000 lamports */, missMove: 1.3 /* fill refused if price ≥1.3× the decision price (slippage) */,
+  exitDelay_s: 2, supply: 1e9, keepAll_s: 600, watchAfter_s: 1800,
+};
+const BOOKS = ["EARLY-FLOW", "COPY-FIRST", "DEV-ONLY", "OPEN", "STRICT", "RED-FLAG"];
+const POLS = { "COPY-FIRST": ["SRC", "P"], _: ["P", "P0", "R2", "T70"] };
+export const polsOf = (b) => POLS[b] || POLS._;
+const TW = /^https?:\/\/(www\.)?(x|twitter)\.com\/./i;
+
+/** pump.fun constant product: tokens for SOL in (fees off the input) and SOL for tokens out (fees off the output) */
+export const buyOut = (vS, vT, sol, fee = F.fee) => { const n = sol * (1 - fee); return (vT * n) / (vS + n); };
+export const sellOut = (vS, vT, tok, fee = F.fee) => ((vS * tok) / (vT + tok)) * (1 - fee);
+
+export function features(c) {
+  let buyers = 0, inflow = 0, holders = 0; const bals = [];
+  for (const [w, b] of c.bal) { if (b > 1e-6) { holders++; bals.push(b); } if (w === c.creator) continue; const s = c.sol.get(w) || 0; inflow += s; if (s >= 0.05 && b > 1e-6) buyers++; }
+  bals.sort((a, b) => b - a); const top10 = bals.slice(0, 10).reduce((s, x) => s + x, 0) / F.supply;
+  return { devSol: c.devSol, devPct: c.devTok / F.supply, tw: !!c.tw, buyers, inflow, holders, top10, px: c.vS0 > 0 && c.vT > 0 ? (c.vS / c.vT) / (c.vS0 / c.vT0) : null,
+    devSold: c.devTok > 0 ? c.devSoldTok / c.devTok : 0, bundle: c.bundle, sniper: c.sniper, fees: c.vol * 0.0125, age_s: (c.now - c.t0) / 1000 };
+}
+export const RULES = {
+  "EARLY-FLOW": (f) => f.devSol >= 1 && f.tw && f.buyers >= 5 && f.inflow >= 3 && f.px != null && f.px <= 2 && f.top10 <= 0.3 && f.devSold <= 0.5,
+  "DEV-ONLY": (f) => f.devSol >= 1 && f.tw,
+  OPEN: (f) => f.devSol >= 1 && f.tw && f.holders >= 5 && f.inflow >= 1 && f.top10 <= 0.6,
+  STRICT: (f) => f.devSol >= 1 && f.devPct >= 0.03 && f.tw && f.holders >= 5 && f.holders <= 30 && f.top10 <= 0.4 && (f.bundle || f.sniper) && f.fees >= 0.01 && f.inflow >= 3 && f.px != null && f.px <= 2,
+  "RED-FLAG": (f) => f.devSol >= 1 && f.tw && [f.top10 > 0.4, !f.bundle && !f.sniper, f.holders < 5, f.fees < 0.01, f.devPct < 0.03].filter(Boolean).length <= 1,
+};
+
+export class Flip {
+  constructor({ log = () => {}, file = null, apiKey = null, WebSocket = null, fetchImpl = globalThis.fetch, now = () => Date.now(), timers = true } = {}) {
+    Object.assign(this, { log, file, apiKey, WS: WebSocket, fetch: fetchImpl, now, timers });
+    this.coins = new Map(); this.recent = new Map(); this.pos = []; this.nid = 1; this.subs = new Set(); this.ws = null;
+    this.st = { since: now(), creates: 0, dev1: 0, tradeMsgs: 0, flipMsgs: 0, migrations: 0, connects: 0, connected: false, lastMsg: null, errors: 0, lastErr: null, pp: null, tw_ok: 0, tw_fail: 0, signals: 0 };
+    this.restore();
+  }
+  // ---------- feed ----------
+  start() {
+    if (!this.WS) { this.log("[flip] no WebSocket — not started"); return; }
+    const url = "wss://pumpportal.fun/api/data" + (this.apiKey ? "?api-key=" + encodeURIComponent(this.apiKey) : "");
+    const connect = () => { const ws = new this.WS(url); this.ws = ws; let up = false;
+      ws.on("open", () => { up = true; this.st.connected = true; this.st.connects++; this.log("[flip] PumpPortal connected");
+        this.send({ method: "subscribeNewToken" }); this.send({ method: "subscribeMigration" }); if (this.apiKey) this.send({ method: "subscribeAccountTrade", keys: [FLIPSKI] });
+        const keys = [...this.subs]; this.subs.clear(); for (const k of keys) this.sub(k); });
+      ws.on("message", (d) => { try { this.onMsg(JSON.parse(d)); } catch (e) { this.st.errors++; this.st.lastErr = String(e.message).slice(0, 120); } });
+      const down = (why) => { if (this.ws !== ws) return; this.ws = null; this.st.connected = false; this.log(`[flip] PumpPortal down (${why}) — reconnect in 5 s`); setTimeout(connect, up ? 5000 : 15000); };
+      ws.on("close", () => down("closed")); ws.on("error", (e) => { this.st.lastErr = String(e.message).slice(0, 120); try { ws.close(); } catch {} down("error"); }); };
+    connect();
+    if (this.timers) { setInterval(() => { try { this.tick(); } catch (e) { this.st.errors++; this.st.lastErr = "tick " + e.message; } }, 1000).unref?.(); setInterval(() => this.save(), 30000).unref?.(); }
+  }
+  send(o) { try { if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify(o)); } catch {} }
+  sub(mint) { if (this.subs.has(mint) || !this.apiKey) return; this.subs.add(mint); this.send({ method: "subscribeTokenTrade", keys: [mint] }); }
+  unsub(mint) { if (!this.subs.delete(mint)) return; this.send({ method: "unsubscribeTokenTrade", keys: [mint] }); }
+  onMsg(m) {
+    this.st.lastMsg = this.now();
+    if (m.message || m.errors) { this.st.pp = String(m.message || JSON.stringify(m.errors)).slice(0, 160); return; }
+    if (m.txType === "create") return this.onCreate(m);
+    if (m.txType === "migrate" || (m.mint && m.pool && !m.txType && m.signature)) { this.st.migrations++; const c = this.coins.get(m.mint); if (c) c.migrated = this.now(); return; }
+    if (m.txType === "buy" || m.txType === "sell") { if (m.traderPublicKey === FLIPSKI) { this.st.flipMsgs++; this.onFlip(m); } if (this.coins.has(m.mint)) { this.st.tradeMsgs++; this.onTrade(m); } }
+  }
+  newCoin(m, t) { return { mint: m.mint, sym: m.symbol || "?", name: m.name || "", creator: m.traderPublicKey, t0: t, devSol: Number(m.solAmount) || 0, devTok: Number(m.initialBuy) || 0,
+    vS: Number(m.vSolInBondingCurve) || 30, vT: Number(m.vTokensInBondingCurve) || 1.073e9, vS0: Number(m.vSolInBondingCurve) || 30, vT0: Number(m.vTokensInBondingCurve) || 1.073e9,
+    uri: m.uri || null, tw: null, bal: new Map(m.initialBuy > 0 ? [[m.traderPublicKey, Number(m.initialBuy)]] : []), sol: new Map(), devSoldTok: 0, vol: 0, bundle: false, sniper: false,
+    decided: {}, trades: 0, migrated: null, now: t, lastT: t, flip: null }; }
+  onCreate(m) {
+    const t = this.now(); this.st.creates++; const dev = Number(m.solAmount) || 0;
+    this.recent.set(m.mint, { m, t }); if (this.recent.size > 5000) for (const [k, v] of this.recent) { if (t - v.t > F.keepAll_s * 1000) this.recent.delete(k); else break; }
+    if (dev < F.devMin) return;
+    this.st.dev1++; const c = this.newCoin(m, t); this.coins.set(m.mint, c); this.sub(m.mint); this.readTwitter(c); this.decide(c);
+  }
+  async readTwitter(c) {
+    if (!c.uri) return; const urls = [c.uri]; const h = c.uri.match(/\/ipfs\/(.+)$/); if (h) urls.push("https://dweb.link/ipfs/" + h[1]);
+    for (const u of urls) { try { const ac = new AbortController(), to = setTimeout(() => ac.abort(), 6000); const r = await this.fetch(u, { signal: ac.signal }); clearTimeout(to); const j = await r.json();
+      const cands = [j.twitter, j.x, j.extensions?.twitter, j.website].filter((x) => typeof x === "string"); const tw = cands.find((x) => TW.test(x.trim()));
+      if (tw) { c.tw = { link: tw.trim(), t: this.now() }; this.st.tw_ok++; c.now = this.now(); this.decide(c); } return; } catch {} }
+    this.st.tw_fail++;
+  }
+  onTrade(m) {
+    const c = this.coins.get(m.mint), t = this.now(); c.now = t; c.lastT = t; c.trades++;
+    const w = m.traderPublicKey, tok = Number(m.tokenAmount) || 0, sol = Number(m.solAmount) || 0, buy = m.txType === "buy";
+    if (m.newTokenBalance != null && Number.isFinite(Number(m.newTokenBalance))) c.bal.set(w, Number(m.newTokenBalance)); else c.bal.set(w, (c.bal.get(w) || 0) + (buy ? tok : -tok));
+    c.sol.set(w, (c.sol.get(w) || 0) + (buy ? sol : -sol)); c.vol += sol;
+    if (!buy && w === c.creator) c.devSoldTok += tok;
+    if (buy && w !== c.creator) { const dt = t - c.t0; if (dt <= 400) c.bundle = true; if (dt <= 2000) c.sniper = true; }
+    const vS = Number(m.vSolInBondingCurve), vT = Number(m.vTokensInBondingCurve);
+    if (vS > 0 && vT > 0) { c.vS = vS; c.vT = vT; c.pxTrade = null; } else if (tok > 0 && sol > 0) { c.pxTrade = sol / tok; if (!c.migrated) c.migrated = t; } // after migration: last trade's price
+    if (t - c.t0 <= F.window_s * 1000) this.decide(c);
+    this.manage(c);
+  }
+  price(c) { return c.pxTrade != null ? c.pxTrade : c.vS / c.vT; }
+  valueOf(c, tok) { return c.pxTrade != null ? c.pxTrade * tok * (1 - F.fee) : sellOut(c.vS, c.vT, tok); }
+  costIn(c, sol) { return c.pxTrade != null ? (sol * (1 - F.fee)) / c.pxTrade : buyOut(c.vS, c.vT, sol); }
+  // ---------- flipski ----------
+  onFlip(m) {
+    const t = this.now(), tok = Number(m.tokenAmount) || 0, buy = m.txType === "buy";
+    let c = this.coins.get(m.mint);
+    if (!c) { const r = this.recent.get(m.mint); c = this.newCoin(r ? r.m : { mint: m.mint, traderPublicKey: null, symbol: "?", solAmount: 0, initialBuy: 0 }, r ? r.t : t); c.unknownStart = !r; this.coins.set(m.mint, c); this.sub(m.mint); if (r) this.readTwitter(c); }
+    const vS = Number(m.vSolInBondingCurve), vT = Number(m.vTokensInBondingCurve); if (vS > 0 && vT > 0) { c.vS = vS; c.vT = vT; }
+    const f = c.flip || (c.flip = { tok: 0, first: null, sells: 0 });
+    const before = f.tok; const after = m.newTokenBalance != null && Number.isFinite(Number(m.newTokenBalance)) ? Number(m.newTokenBalance) : before + (buy ? tok : -tok); f.tok = Math.max(0, after); f.max = Math.max(f.max || 0, f.tok);
+    if (buy && f.first == null) { f.first = t; const age = (t - c.t0) / 1000; this.signal(c, "COPY-FIRST", { flip_age_s: +age.toFixed(1), dev: c.devSol, zero_delay: true }); }
+    if (!buy) { f.sells++; const prev = Math.max(before, f.tok + tok); const frac = prev > 0 ? Math.min(1, tok / prev) : 1; for (const p of this.pos) if (p.mint === c.mint && p.book === "COPY-FIRST" && p.pol === "SRC" && p.state === "open") this.trigger(p, f.tok <= 1e-6 ? 1 : frac, "flipski sold " + Math.round(frac * 100) + "%"); }
+  }
+  // ---------- decisions and fills ----------
+  decide(c) {
+    if (c.devSol < F.devMin) return; const f = features(c); if (f.age_s > F.window_s) return;
+    for (const b of Object.keys(RULES)) if (!c.decided[b] && RULES[b](f)) { c.decided[b] = this.now(); this.signal(c, b, f); }
+  }
+  signal(c, book, f) {
+    this.st.signals++; const t = this.now(), px = this.price(c);
+    for (const d of F.delays) for (const pol of polsOf(book)) {
+      const p = { id: this.nid++, book, delay: d, pol, mint: c.mint, sym: c.sym, sigT: t, sigPx: px, age_s: +((t - c.t0) / 1000).toFixed(1), f: d === F.primaryDelay ? slim(f) : undefined,
+        state: "pending", cost: F.stake + F.txCost, tok: 0, tok0: 0, got: 0, high: null, half: false, rec: false, pend: null, exits: [] };
+      this.pos.push(p); this.at(d * 1000, () => this.fill(p));
+    }
+    if (book === "COPY-FIRST") { // the zero-delay benchmark: bought at the curve right after flipski's own buy
+      const z = { id: this.nid++, book, delay: 0, pol: "SRC", mint: c.mint, sym: c.sym, sigT: t, sigPx: px, age_s: +((t - c.t0) / 1000).toFixed(1), state: "pending", cost: F.stake + F.txCost, tok: 0, tok0: 0, got: 0, high: null, half: false, rec: false, pend: null, exits: [], bench: true };
+      this.pos.push(z); this.fill(z); }
+  }
+  at(ms, fn) { if (this.timers) setTimeout(fn, ms); else (this.queue ||= []).push({ t: this.now() + ms, fn }); }
+  runQueue() { if (!this.queue) return; const t = this.now(); const due = this.queue.filter((q) => q.t <= t); this.queue = this.queue.filter((q) => q.t > t); for (const q of due) q.fn(); }
+  fill(p) {
+    const c = this.coins.get(p.mint); if (!c || p.state !== "pending") return; const px = this.price(c);
+    if (px >= p.sigPx * F.missMove) { p.state = "missed"; p.why = `price ${(px / p.sigPx).toFixed(2)}× the decision price by the fill`; p.closeT = this.now(); return; }
+    p.tok = p.tok0 = this.costIn(c, F.stake); p.fillT = this.now(); p.entryPx = px; p.high = px; p.state = "open"; p.fillX = +(px / p.sigPx).toFixed(4);
+    if (p.pol === "SRC" && c.flip && c.flip.max > 0 && c.flip.tok < c.flip.max) { const gone = 1 - c.flip.tok / c.flip.max; this.trigger(p, c.flip.tok <= 1e-6 ? 1 : gone, `flipski had sold ${Math.round(gone * 100)}% before our fill`); }
+  }
+  // ---------- exits ----------
+  manage(c) { for (const p of this.pos) if (p.mint === c.mint && p.state === "open") this.check(p, c); }
+  check(p, c) {
+    if (p.pend) return; const t = this.now(), px = this.price(c); if (px > p.high) p.high = px;
+    const V = this.valueOf(c, p.tok), held = (t - p.fillT) / 1000, x = px / p.entryPx;
+    if (held >= 86400) return this.trigger(p, 1, "24 h");
+    if (p.pol === "SRC") return;
+    if (p.pol === "T70") { if (px <= p.high * 0.3) this.trigger(p, 1, "70% trail"); return; }
+    if (!p.half && !p.rec && p.got + V <= 0.8 * p.cost) return this.trigger(p, 1, "floor 0.8×");
+    if ((p.pol === "P" || p.pol === "R2") && !p.half && !p.rec && held >= 180 && p.got + V <= 1.1 * p.cost) return this.trigger(p, 1, "180 s, ≤1.10×");
+    if (p.pol === "R2") { if (!p.rec && V >= 2 * p.cost) return this.trigger(p, Math.min(1, (p.cost + F.txCost) / V), "stake back at 2×", () => (p.rec = true)); if (p.rec && px <= p.high * 0.7) this.trigger(p, 1, "30% trail"); return; }
+    if (!p.half && x >= 1.5) return this.trigger(p, 0.5, "half at 1.5×", () => (p.half = true));
+    if (p.half && px <= p.high * 0.7) this.trigger(p, 1, "30% trail");
+  }
+  trigger(p, frac, why, after = null) {
+    if (p.pend || p.state !== "open") return; p.pend = { frac, why, t: this.now() };
+    const run = () => { const c = this.coins.get(p.mint); if (!c || p.state !== "open") { p.pend = null; return; }
+      const sell = frac >= 1 ? p.tok : p.tok * frac, got = this.valueOf(c, sell) - F.txCost; p.tok -= sell; p.got += got; p.exits.push({ t: this.now(), frac: +frac.toFixed(3), why, sol: +got.toFixed(6) }); p.pend = null; if (after) after();
+      if (p.tok <= p.tok0 * 1e-6 || frac >= 1) { p.tok = 0; p.state = "closed"; p.closeT = this.now(); p.res = p.got - p.cost; } };
+    if (p.bench) run(); else this.at(F.exitDelay_s * 1000, run);
+  }
+  tick() {
+    this.runQueue(); const t = this.now();
+    for (const c of this.coins.values()) { c.now = t;
+      if (this.pos.some((p) => p.mint === c.mint && p.state === "open")) { this.manage(c); continue; }
+      const busy = this.pos.some((p) => p.mint === c.mint && p.state === "pending") || (c.flip && c.flip.tok > 0);
+      if (!busy && t - c.t0 > F.window_s * 1000 + 5000) { this.unsub(c.mint); if (t - c.lastT > F.watchAfter_s * 1000 || t - c.t0 > 3600e3) this.coins.delete(c.mint); }
+    }
+  }
+  // ---------- record ----------
+  save() { if (!this.file) return; try { const keep = this.pos.filter((p) => p.state === "open" || p.state === "pending" || this.now() - (p.closeT || 0) < 7 * 86400e3);
+    const coins = [...this.coins.values()].filter((c) => keep.some((p) => p.mint === c.mint && (p.state === "open" || p.state === "pending"))).map((c) => ({ ...c, bal: [...c.bal], sol: [...c.sol] }));
+    writeFileSync(this.file + ".tmp", JSON.stringify({ at: this.now(), nid: this.nid, st: this.st, pos: keep, coins })); renameSync(this.file + ".tmp", this.file); } catch (e) { this.st.lastErr = "save " + e.message; } }
+  restore() { if (!this.file || !existsSync(this.file)) return; try { const j = JSON.parse(readFileSync(this.file, "utf8")); this.nid = j.nid || 1; Object.assign(this.st, { ...j.st, connected: false, since: j.st?.since ?? this.st.since });
+    this.pos = (j.pos || []).map((p) => (p.state === "pending" ? { ...p, state: "missed", why: "restart before the fill" } : { ...p, pend: null }));
+    for (const c of j.coins || []) { c.bal = new Map(c.bal); c.sol = new Map(c.sol); this.coins.set(c.mint, c); this.subs.add(c.mint); }
+    this.log(`[flip] restored ${this.pos.length} positions (${this.pos.filter((p) => p.state === "open").length} open), ${this.coins.size} coins`); } catch (e) { this.log("[flip] restore failed: " + e.message); } }
+  // ---------- page ----------
+  view() {
+    const t = this.now(), rows = [];
+    for (const b of BOOKS) for (const pol of polsOf(b)) for (const d of F.delays) rows.push(sumOf(this.pos.filter((p) => p.book === b && p.pol === pol && p.delay === d && !p.bench), b, pol, d, (p) => this.mark(p)));
+    const bench = sumOf(this.pos.filter((p) => p.bench), "COPY-FIRST", "SRC", 0, (p) => this.mark(p));
+    const prim = BOOKS.map((b) => { const pol = polsOf(b)[0]; const L = this.pos.filter((p) => p.book === b && p.pol === pol && p.delay === F.primaryDelay); return { ...sumOf(L, b, pol, F.primaryDelay, (p) => this.mark(p)), one: oneAtATime(L, (p) => this.mark(p)) }; });
+    const recent = this.pos.filter((p) => p.delay === F.primaryDelay && p.pol === polsOf(p.book)[0]).slice(-60).reverse().map((p) => ({ id: p.id, book: p.book, sym: p.sym, mint: p.mint, t: p.sigT, age_s: p.age_s, state: p.state, why: p.why, fillX: p.fillX, res: p.state === "closed" ? +p.res.toFixed(6) : p.state === "open" ? +this.mark(p).toFixed(6) : null, x: p.entryPx && this.coins.get(p.mint) ? +(this.price(this.coins.get(p.mint)) / p.entryPx).toFixed(3) : null, exits: p.exits, f: p.f }));
+    const cost = this.st.tradeMsgs / 10000 * 0.01, flipCost = this.st.flipMsgs / 10000 * 0.01;
+    return { at: t, since: this.st.since, st: { ...this.st, subs: this.subs.size, coins: this.coins.size, positions: this.pos.length }, data_sol: +(cost + flipCost).toFixed(4), stake_filled: +(this.pos.filter((p) => p.fillT).length * F.stake).toFixed(3), prim, rows, bench, recent, F };
+  }
+  mark(p) { if (p.state === "closed") return p.res; if (p.state !== "open") return 0; const c = this.coins.get(p.mint); return c ? p.got + this.valueOf(c, p.tok) - F.txCost - p.cost : p.got - p.cost; }
+}
+const slim = (f) => f.devSol == null ? f : ({ dev: +f.devSol.toFixed(2), devPct: +(f.devPct * 100).toFixed(1), buyers: f.buyers, inflow: +f.inflow.toFixed(2), holders: f.holders, top10: +(f.top10 * 100).toFixed(1), px: f.px != null ? +f.px.toFixed(2) : null, devSold: +(f.devSold * 100).toFixed(0), bundle: f.bundle, sniper: f.sniper, fees: +f.fees.toFixed(3), age: +f.age_s.toFixed(1), tw: f.tw });
+function sumOf(L, book, pol, delay, mark) {
+  const filled = L.filter((p) => p.fillT), res = filled.map(mark), closed = filled.filter((p) => p.state === "closed");
+  const net = res.reduce((s, x) => s + x, 0), cost = filled.length * (F.stake + F.txCost), rets = res.map((r) => r / (F.stake + F.txCost)).sort((a, b) => a - b);
+  const top = [...res].sort((a, b) => b - a), best = top[0] ?? 0, wo3 = net - top.slice(0, 3).reduce((s, x) => s + x, 0);
+  let eq = 0, peak = 0, dd = 0; for (const p of [...filled].sort((a, b) => (a.closeT || 9e15) - (b.closeT || 9e15))) { eq += mark(p); if (eq > peak) peak = eq; dd = Math.min(dd, eq - peak); }
+  const half = Math.floor(filled.length / 2), h1 = filled.slice(0, half).map(mark).reduce((s, x) => s + x, 0), h2 = filled.slice(half).map(mark).reduce((s, x) => s + x, 0);
+  return { book, pol, delay, signals: L.length, filled: filled.length, missed: L.filter((p) => p.state === "missed").length, open: L.filter((p) => p.state === "open").length, closed: closed.length,
+    net: +net.toFixed(5), roi: cost ? +(net / cost).toFixed(4) : null, mean: rets.length ? +(rets.reduce((s, x) => s + x, 0) / rets.length).toFixed(4) : null, median: rets.length ? +rets[Math.floor(rets.length / 2)].toFixed(4) : null,
+    win: res.length ? +(res.filter((r) => r > 0).length / res.length).toFixed(3) : null, best: +best.toFixed(5), best_share: net > 0 ? +(best / net).toFixed(3) : null, without3: +wo3.toFixed(5), maxdd: +dd.toFixed(5), half1: +h1.toFixed(5), half2: +h2.toFixed(5) };
+}
+/** the live book's limit applied to a research book: one position at a time, the next signal taken only after the last closed */
+function oneAtATime(L, mark) { let freeAt = 0, n = 0, net = 0; for (const p of [...L].filter((p) => p.fillT).sort((a, b) => a.sigT - b.sigT)) { if (p.sigT < freeAt) continue; n++; net += mark(p); freeAt = p.state === "closed" ? p.closeT : 9e15; } return { trades: n, net: +net.toFixed(5) }; }
