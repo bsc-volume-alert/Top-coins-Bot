@@ -1,1 +1,1 @@
-wd0012 wallet_deep.mjs DB CyaE1VxvBrahnPWkqm5VsdCvyS2QmNht2UFrKJHga54o 30
+ns0040 nc_sample.mjs DB NEW-5M NEW-FOUND
