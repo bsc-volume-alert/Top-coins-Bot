@@ -1,0 +1,34 @@
+# BNB — the BNB Chain CONFIRM bot (paper first)
+
+Owner's brief: 4 Dec 2026 19:42 UK (same CONFIRM cards/page/books as Solana, paper record of every book, no wallet until reviewed).
+
+## 5 Dec 2026 16:19–16:29 UK — first probes (jobs bnb1205a = tools/bnb_probe.mjs, bnb1205b = tools/bnb_pads.mjs; printouts on older-data jobs/)
+- **GMGN answers for chain=bsc on our existing key**: 18 calls, 0 errors, 0 refusals, token info in ~110 ms. Same blocks as Solana: stat (top_10_holder_rate, top_bundler_trader_percentage, top_rat_trader_percentage, fresh_wallet_rate, top70_sniper_hold_rate, dev_team_hold_rate), wallet_tags_stat (sniper/bundler/fresh/rat wallets), total_fee + trade_fee, holder_count, launchpad, launchpad_status, launchpad_progress. Security adds is_honeypot, buy_tax, sell_tax (2–3% seen on Four.meme coins), blacklist.
+- **Fees are in BNB and small**: an 18-min coin 0.0007, a 56-min coin with 3,657 holders 0.0103, a 12-hour coin with 23,275 holders 0.0191. Solana's "fees ≥ 2" style bars cannot be copied — set BNB fee bars from recorded data.
+- **Empty-looking readings exist here too**: the 18-min coin (37 holders) read top 10 0.67%, bundlers 0, snipers 0 — treat as "not read yet" as on Solana.
+- **Launchpad share (GMGN labels)**: newest 60 coins: flap 42 (70%), fourmeme 18 (30%), ≈7,800 new coins a day at that pace. Graduated list: flap 58 of 60. Coins under 24 h old in the top 100 by 24h volume: flap 15, fourmeme 1, stoxes_tax 1. Top 100 by 1h volume, all ages: flap 43 + flap_pool_launch 6, fourmeme 12, geniusfun 1, brew 1, openfour 1, gang 1, pangea 1, stoxes_tax 1 (rest are ordinary PancakeSwap/Uniswap pools). **Flap is the main launchpad now; Four.meme second; the others are 1 coin each.**
+- **Four.meme contract load** (0x5c95…762b, 15-min window Sat 16:18 UTC): 270 logs → ~26,000 a day, 853 bytes each → ~27M NodeReal units a month by websocket. Far below the 0.5–2M events/day guessed on 4 Dec. One window only; other Four.meme contracts (OpenFour, tax tokens) not counted.
+- **Free RPCs from the droplet**: bsc-rpc.publicnode.com and bsc.drpc.org answer eth_getLogs for a named contract (not chain-wide); bsc-dataseed refuses logs; 1rpc, llamarpc, ankr no.
+- **GMGN /v1/trenches chain=bsc** (2 units) lists the newest coins of every launchpad with holders, bundler rate, fresh rate, taxes, launchpad — a discovery route that needs no node.
+- Old BNB droplet 165.227.169.96: not checked (no DigitalOcean access from the session).
+
+## Open
+- Owner to confirm scope: Flap + Four.meme (recommended 5 Dec) and same droplet.
+- Flap contract address and events to be read from chain before the recorder is written.
+
+## 5 Dec 2026 17:22–17:25 UK — same check on Robinhood Chain and Ethereum (tools/chain_pads.mjs; jobs pads1205rh, pads1205eth)
+- **Robinhood Chain (GMGN chain name `robinhood`)**: GMGN answers with the same fields (top 10, bundlers, snipers, insiders, fresh, total_fee, launchpad, progress, honeypot, taxes); 10 calls, 0 errors. Launchpad labels seen: longxyz, pons / pons_v2 / pons_v3, flap, clanker, bankr, o1, noxa, lift, pangea. GMGN's new-coin list held only 60 coins over 16 h (longxyz 41, flap 12, clanker 4, bankr 2, o1 1) and **no Pons coin at all**, while pons_v2 is the biggest launchpad label in the top 100 by 1h volume (20, + pons_v3 3, pons 2; longxyz 7). So GMGN's new-coin list cannot be the discovery route for Pons — Pons needs its own contract events. Some clanker rows carry nonsense market caps (up to $6e15): market cap must come from our own maths.
+- **Ethereum (`eth`)**: fields answer, but there is no launchpad market: 14 new coins in 14 h on GMGN's list (8 Uniswap v2 pools, 5 clanker, 1 v3); one of the two coins read was a honeypot with a 5.3% sell tax. 3 of 8 list calls were refused ("rate limited") while the Solana bot was using the shared key — the shared free allowance is not enough for a second chain.
+
+## 6 Dec 2026 13:24–13:32 UK — owner's idea: "dev invests big → better chance; enter in the first 1–2 minutes; out at a loss, sell at 2x"
+Tools: bnb_devstudy.mjs (Four.meme, job bnbdev1206a), flap_find.mjs (job flapfind1206), flap_devstudy.mjs (Flap, job flapdev1206a). Chain events only, free RPC.
+- **Flap portal confirmed**: 0xe2ce6ab80874fa9fa2aae65d277dd6b8e65c9de0. Events matched by name: TokenCreated(uint256,address,uint256,address,string,string,string), TokenBought / TokenSold(uint256 ts,address token,address who,uint256 amount,uint256 eth,uint256 fee,uint256 postPrice), LaunchedToDEX(address,address,uint256,uint256), FlapTokenTaxSet(address,uint256). Load ≈ 905,000 logs a day (685 MB a day as websocket messages ≈ 820M NodeReal units a month → poll logs instead). ≈ 7,100–11,600 coins a day.
+- **Four.meme events matched by name**: TokenCreate(address,address,uint256,string,string,uint256,uint256,uint256), TokenPurchase / TokenSale(address token,address account,uint256 price,uint256 amount,uint256 cost,uint256 fee,uint256 offers,uint256 funds). 24 h: 1,377 coins, only 15 had 5+ buyers at 60 s, 15 had a dev buy of 3%+ — too few to test anything. Four.meme (this contract) is nearly dead for first-minute trading.
+- **Flap, 1,788 coins created 05:30–11:30 UTC Sun 6 Dec, each followed 2 h. Entry at 60 s if 5+ buyers; sell at 2x; stop −30% filled at the crossing trade; price only, before costs:**
+  - dev 3%+: 313 coins, 116 entered, 11 hit 2x (9%), 30 stopped (26%), 75 neither; average −5.9% (−10.6% after an assumed 5% round trip).
+  - dev under 3%: 1,475 coins, 53 entered, 4 hit 2x (8%), 11 stopped (21%); average −7.5%.
+  - By size (entered / 2x): 1–3% 40 / 3; 3–6% 57 / 5; 6–10% 32 / 3; 10–20% 16 / 2; 20%+ 11 / 1. No bucket is positive at 60 s with the −30% stop. Entry at 120 s is worse (dev 3%+: 134 entered, 5 hit 2x = 4%, average −8.5%).
+  - **Where dev size does matter**: getting any action (5+ buyers at 60 s: 37% of dev-3%+ coins vs 3.6% of the rest) and launching to DEX (11 of 313 = 3.5% vs 3 of 1,475 = 0.2%; dev 20%+: 6 of 21).
+  - Dev sold before the 60 s entry: 6 entered, 0 hit 2x. Buyers at 60 s: 5–9 → 4% hit 2x (89 coins); 10–24 → 12% (78 coins).
+  - Stop fills median 0.69x; median 179 s from entry to the stop, 214 s to the 2x. Median best multiple of an entered coin: 1.01x — most coins simply die flat.
+- Verdict so far (one 8-hour Sunday window, 116 entries): dev size alone does not make a 2x-or-stop trade pay on Flap; it does mark the coins that reach the DEX. Not yet tested: holding dev-10%+ coins to the DEX launch, earlier entry (10–30 s), buyers-at-60-s bars of 10+, weekday hours.
