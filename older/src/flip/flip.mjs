@@ -94,7 +94,8 @@ export class Flip {
   async readTwitter(c) { // the coin's metadata from several IPFS gateways at once — the first answer wins (ipfs.io alone timed out on 10 of 13, 6 Dec 15:05)
     if (!c.uri) return; const h = c.uri.match(/\/ipfs\/([^?#]+)/); const urls = h ? [c.uri, ...["https://dweb.link/ipfs/", "https://gateway.pinata.cloud/ipfs/", "https://cloudflare-ipfs.com/ipfs/", "https://4everland.io/ipfs/"].map((g) => g + h[1])] : [c.uri];
     const ac = new AbortController(), to = setTimeout(() => ac.abort(), 9000);
-    const one = (u) => this.fetch(u, { signal: ac.signal }).then((r) => { if (!r.ok && r.ok !== undefined) throw new Error("HTTP " + r.status); return r.json(); }).then((j) => ({ j, u }));
+    urls.push("https://frontend-api-v3.pump.fun/coins/" + c.mint); // pump.fun's own copy of the metadata (twitter field) — another racer
+    const one = (u) => this.fetch(u, { signal: ac.signal }).then((r) => { if (!r.ok && r.ok !== undefined) throw new Error("HTTP " + r.status); return r.json(); }).then((j) => { if (u.includes("pump.fun/coins/") && !j?.twitter && !j?.website) throw new Error("no links there"); return { j, u }; });
     try { const { j, u } = await Promise.any(urls.map(one)); ac.abort(); clearTimeout(to);
       const cands = [j.twitter, j.x, j.extensions?.twitter, j.website].filter((x) => typeof x === "string"); const tw = cands.find((x) => TW.test(x.trim()));
       const g = (u.match(/^https?:\/\/([^/]+)/) || [])[1] || "?"; (this.st.tw_gw ||= {})[g] = (this.st.tw_gw[g] || 0) + 1; c.meta_ms = this.now() - c.t0;
