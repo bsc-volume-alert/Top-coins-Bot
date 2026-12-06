@@ -1,0 +1,64 @@
+// READ-ONLY (owner 6 Dec 2026 13:30 UK: "do a deeper analysis of all the coins… target the early coins with the devs buying… a few buyers… calculate what timing
+// would be good"): reads every Montra launch and every trade on the PoolManager for the last N hours straight from the public RPC and answers:
+//   1. by size of the creator's launch buy: how many launches, how many got other buyers, how high they went, how many reached $20K
+//   2. paper result of buying 1 HYPE at launch (1 s later) or after a "few buyers" check, for several window / buyer-count settings, runner exit (40% trail, 24 h)
+//   3. timing: how soon the other buyers arrive on the coins that went on to 3x
+// Opens no file; changes nothing. Fee assumed 3% each way; fills at the pool price 1 s after the signal. usage: node montra_devscan.mjs DB [hours, default 24, max 96]
+const RPC = process.env.ELYS_RPC || "https://rpc.elysium.kinetiq.xyz", PM = "0xe2e105d3f7209a9da11f83ccf3e7398a753823f1", HOOK = "0x6b1216a40b65c83e9c9e18a562c446697b8cf8ec";
+const T_INIT = "0xdd466e674ea557f56295e2d0218a125ea4b4f0f6f3307b95f85e6110838d6438", T_SWAP = "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f", ZERO_T = "0x" + "0".repeat(64);
+const HOURS = Math.min(Number(process.argv[3]) || 24, 96), t0 = Date.now(), nap = (ms) => new Promise((r) => setTimeout(r, ms)), hex = (n) => "0x" + n.toString(16), num = (h) => parseInt(h, 16); let rid = 0, calls = 0;
+async function rpc(m, p, tries = 4) { calls++; for (let i = 0; i < tries; i++) { try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++rid, method: m, params: p }), signal: AbortSignal.timeout(30000) });
+  const j = await r.json(); if (j.error) throw new Error(m + ": " + String(j.error.message).slice(0, 140)); return j.result; } catch (e) { if (i === tries - 1) throw e; await nap(800 * (i + 1)); } } }
+const words = (d) => { const o = []; for (let i = 2; i < d.length; i += 64) o.push(d.slice(i, i + 64)); return o; }, sInt = (w) => { const v = BigInt("0x" + w); return v >> 255n ? v - (1n << 256n) : v; };
+const mcH = (w) => { const p = (Number(BigInt("0x" + w)) / 2 ** 96) ** 2; return p > 0 ? 1e9 / p : null; };
+let hype = 60; try { const r = await fetch("https://api.hyperliquid.xyz/info", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ type: "allMids" }), signal: AbortSignal.timeout(10000) }); hype = Number((await r.json()).HYPE) || 60; } catch {}
+const head = num(await rpc("eth_blockNumber", [])), bt = async (b) => num((await rpc("eth_getBlockByNumber", [hex(b), false])).timestamp);
+const tHead = await bt(head), tBack = await bt(head - 50000), bps0 = (tHead - tBack) / 50000, from = Math.max(1, head - Math.round((HOURS * 3600) / bps0));
+const anc = [[from, await bt(from)]]; // block → time by real timestamps every 20,000 blocks
+const T = (b) => { let i = anc.length - 1; while (i > 0 && anc[i][0] > b) i--; const [b0, s0] = anc[i], n = anc[i + 1]; return n ? s0 + ((b - b0) / (n[0] - b0)) * (n[1] - s0) : s0 + (b - b0) * bps0; };
+const P = new Map(); let nSw = 0, to = from - 1, stopped = false;
+for (let b = from, s = 4000; b <= head; ) { const e = Math.min(head, b + s - 1); let ls; try { ls = await rpc("eth_getLogs", [{ address: PM, topics: [[T_INIT, T_SWAP]], fromBlock: hex(b), toBlock: hex(e) }], 2); } catch (er) { if (s > 50) { s = Math.floor(s / 3); continue; } console.log("getLogs failed at", b, er.message); break; }
+  if (e - anc.at(-1)[0] >= 20000 || e === head) anc.push([e, await bt(e)]);
+  ls.sort((x, y) => num(x.blockNumber) - num(y.blockNumber) || num(x.logIndex) - num(y.logIndex));
+  for (const l of ls) { const w = words(l.data), bn = num(l.blockNumber);
+    if (l.topics[0] === T_INIT) { if ("0x" + w[2].slice(24) !== HOOK || l.topics[2] !== ZERO_T) continue; P.set(l.topics[1], { b: bn, tx: l.transactionHash, mc0: mcH(w[3]), e0: null, dev: 0, L: 0, ev: [] }); continue; }
+    const c = P.get(l.topics[1]); if (!c) continue; nSw++; const a0 = Number(sInt(w[0])) / 1e18, mc = mcH(w[2]), L = Number(BigInt("0x" + w[3])) / 1e18; if (L > 0) c.L = L;
+    if (l.transactionHash === c.tx) { if (a0 < 0) c.dev += -a0; if (mc) c.e0 = mc; } else if (mc) c.ev.push([bn, mc, a0]); }
+  to = e; b = e + 1; if (s < 4000) s = Math.min(4000, s * 2); if (Date.now() - t0 > 10.5 * 60000) { stopped = true; console.log("time limit reached while reading"); break; } }
+const tEnd = T(to); for (const c of P.values()) { c.t = T(c.b); if (!c.e0) c.e0 = c.mc0; for (const e of c.ev) e[0] = T(e[0]); }
+const all = [...P.values()].filter((c) => c.e0 > 0), old = all.filter((c) => tEnd - c.t >= 3600); // judged only if at least 1 h of life was seen
+console.log(`HYPE $${hype} · blocks ${from}–${to} (${((tEnd - anc[0][1]) / 3600).toFixed(1)} h, ${stopped ? "CUT SHORT" : "complete"}) · ${all.length} Montra launches, ${nSw} trades · ${old.length} launches at least 1 h old are judged · rpc calls ${calls} · ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+const BANDS = [[0, 0, "none"], [1e-9, 0.5, "under 0.5"], [0.5, 1, "0.5–1"], [1, 2, "1–2"], [2, 3, "2–3"], [3, 4, "3–4"], [4, 10, "4–10"], [10, 20, "10–20"], [20, 1e9, "20+"]], bandOf = (v) => (v === 0 ? 0 : BANDS.findIndex(([a, z], i) => i > 0 && v >= a && v < z));
+const pc = (n, d) => (d ? ((n / d) * 100).toFixed(1) + "%" : "-").padStart(6), f = (v, d = 2) => (v == null || !isFinite(v) ? "-" : v.toFixed(d)), med = (a) => (a.length ? [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)] : null), q = (a, k) => (a.length ? [...a].sort((x, y) => x - y)[Math.min(a.length - 1, Math.floor(a.length * k))] : null);
+for (const c of old) { c.band = bandOf(c.dev); let pk = c.e0; c.nb = 0; for (const e of c.ev) { if (e[1] > pk) pk = e[1]; if (e[2] < 0) c.nb++; } c.x = pk / c.e0; c.pk = pk; c.last = c.ev.length ? c.ev.at(-1)[1] : c.e0; }
+console.log(`\n== 1. Launches by the creator's own launch buy (× = highest price afterwards ÷ price right after his buy)`);
+console.log("creator buy HYPE  launches  share  others bought   2x+     3x+     5x+    10x+   reached $20K   entry mc $   median buys by others   now under half of entry");
+for (let i = 0; i < BANDS.length; i++) { const g = old.filter((c) => c.band === i), n = g.length; if (!n) { console.log(BANDS[i][2].padEnd(16), "0".padStart(7)); continue; } const ge = (k) => g.filter((c) => c.x >= k).length;
+  console.log(BANDS[i][2].padEnd(16), String(n).padStart(7), pc(n, old.length), pc(g.filter((c) => c.nb > 0).length, n).padStart(10), "   ", pc(ge(2), n), pc(ge(3), n), pc(ge(5), n), pc(ge(10), n), `${g.filter((c) => c.pk * hype >= 20000).length}`.padStart(8), pc(g.filter((c) => c.pk * hype >= 20000).length, n), ("$" + Math.round(med(g.map((c) => c.e0)) * hype)).padStart(10), String(med(g.map((c) => c.nb))).padStart(12), pc(g.filter((c) => c.last < c.e0 * 0.5).length, n).padStart(20)); }
+// ---------- 2. paper books ----------
+const FEE = 0.03, buyTok = (h, m, L) => { const sp = Math.sqrt(1e9 / m), dx = h * (1 - FEE); return L > 0 ? L * (sp - (L * sp) / (L + dx * sp)) : dx * sp * sp; }, sellH = (tok, m, L) => { const sp = Math.sqrt(1e9 / m), dy = tok * (1 - FEE); return L > 0 ? L * (1 / sp - 1 / (sp + dy / L)) : dy / (sp * sp); };
+const priceAt = (c, t) => { let m = c.e0; for (const e of c.ev) { if (e[0] > t) break; m = e[1]; } return m; };
+function run(c, tBuy, trail = 0.4) { const mIn = priceAt(c, tBuy), tok = buyTok(1, mIn, c.L); let pk = mIn, sellT = null; for (const e of c.ev) { if (e[0] <= tBuy) continue; if (e[0] > tBuy + 86400) { sellT = tBuy + 86400; break; } if (e[1] > pk) pk = e[1]; if (e[1] <= pk * (1 - trail)) { sellT = e[0] + 1; break; } }
+  const mOut = sellT == null ? c.last : priceAt(c, sellT); return { r: sellH(tok, mOut, c.L) - 1, open: sellT == null && tEnd - tBuy < 86400, pkX: pk / mIn }; }
+// entry check: within W s of launch, N+ buys by others and NET+ HYPE net in, price ≤ 2× entry → buy 1 s later; W = 0 means buy 1 s after launch with no check
+function entry(c, W, N, NET) { if (!W) return c.t + 1; let nb = 0, net = 0; for (const e of c.ev) { if (e[0] > c.t + W) return null; if (e[2] < 0) nb++; net += -e[2]; if (nb >= N && net >= NET) return e[1] <= c.e0 * 2 ? e[0] + 1 : null; } return null; }
+const MODES = [[0, 0, 0, "NOW (1 s after launch)"], [20, 1, 0.3, "20 s · 1 buy · 0.3 HYPE"], [20, 3, 1, "20 s · 3 buys · 1 HYPE"], [60, 1, 0.3, "60 s · 1 buy · 0.3 HYPE"], [60, 3, 1, "60 s · 3 buys · 1 HYPE"], [60, 5, 2, "60 s · 5 buys · 2 HYPE"], [180, 3, 1, "3 min · 3 buys · 1 HYPE"], [180, 5, 2, "3 min · 5 buys · 2 HYPE"], [600, 5, 2, "10 min · 5 buys · 2 HYPE"], [600, 10, 5, "10 min · 10 buys · 5 HYPE"]];
+const GROUPS = [["0.5–1", (c) => c.band === 2], ["1–2", (c) => c.band === 3], ["2–3", (c) => c.band === 4], ["3–4", (c) => c.band === 5], ["4–10", (c) => c.band === 6], ["10–20", (c) => c.band === 7], ["20+", (c) => c.band === 8], ["ALL 1+", (c) => c.band >= 3], ["ALL 1–10", (c) => c.band >= 3 && c.band <= 6]];
+console.log(`\n== 2. Paper books: 1 HYPE a buy, runner exit (40% trail, 24 h; unsold = valued at the last price). Each cell: buys / won / net HYPE / net without the best trade`);
+console.log("entry rule".padEnd(28) + GROUPS.map(([g]) => g.padStart(24)).join(""));
+const best = [];
+for (const [W, N, NET, lab] of MODES) { let line = lab.padEnd(28); for (const [g, fn] of GROUPS) { const rs = []; for (const c of old) { if (!fn(c)) continue; const tb = entry(c, W, N, NET); if (tb == null) continue; const r = run(c, tb); rs.push(r.r); if (g === "ALL 1+" && W === 60 && N === 3) best.push([r.r, c]); }
+    const net = rs.reduce((a, b) => a + b, 0), mx = rs.length ? Math.max(...rs) : 0; line += `${rs.length}/${rs.filter((v) => v > 0).length}/${(net >= 0 ? "+" : "") + net.toFixed(2)}/${rs.length > 1 ? ((net - mx >= 0 ? "+" : "") + (net - mx).toFixed(2)) : "-"}`.padStart(24); } console.log(line); }
+console.log(`\nsame with a 60% trail (wider stop), ALL 1+ and ALL 1–10:`); for (const [W, N, NET, lab] of MODES) { let line = lab.padEnd(28); for (const [g, fn] of GROUPS.slice(-2)) { const rs = []; for (const c of old) { if (!fn(c)) continue; const tb = entry(c, W, N, NET); if (tb != null) rs.push(run(c, tb, 0.6).r); } const net = rs.reduce((a, b) => a + b, 0), mx = rs.length ? Math.max(...rs) : 0; line += `${rs.length}/${rs.filter((v) => v > 0).length}/${(net >= 0 ? "+" : "") + net.toFixed(2)}/${rs.length > 1 ? ((net - mx >= 0 ? "+" : "") + (net - mx).toFixed(2)) : "-"}`.padStart(24); } console.log(line); }
+// ---------- 3. timing ----------
+console.log(`\n== 3. Timing on creator-buy 1+ HYPE launches (seconds after launch)`);
+const dv = old.filter((c) => c.band >= 3), tN = (c, n) => { let k = 0; for (const e of c.ev) if (e[2] < 0 && ++k >= n) return e[0] - c.t; return null; }, tX = (c, x) => { for (const e of c.ev) if (e[1] >= c.e0 * x) return e[0] - c.t; return null; };
+const show = (lab, g) => { const row = (name, a) => { const v = a.filter((x) => x != null); return `${name}: ${v.length} of ${g.length} · quarter ${f(q(v, 0.25), 0)} · median ${f(med(v), 0)} · three-quarters ${f(q(v, 0.75), 0)}`; };
+  console.log(`${lab} (${g.length} coins)\n   ${row("first other buy", g.map((c) => tN(c, 1)))}\n   ${row("3rd other buy", g.map((c) => tN(c, 3)))}\n   ${row("5th other buy", g.map((c) => tN(c, 5)))}\n   ${row("price 1.5x", g.map((c) => tX(c, 1.5)))}\n   ${row("price 2x", g.map((c) => tX(c, 2)))}`); };
+show("went 3x or more", dv.filter((c) => c.x >= 3)); show("never reached 1.5x", dv.filter((c) => c.x < 1.5));
+const firstSell = dv.map((c) => { const e = c.ev[0]; return e && e[2] > 0 && e[2] >= c.dev * 0.5 ? e[0] - c.t : null; }).filter((v) => v != null);
+console.log(`first trade after launch is a sale of half the creator's buy or more (creator-exit pattern): ${firstSell.length} of ${dv.length} · median ${f(med(firstSell), 0)} s after launch · within 60 s: ${firstSell.filter((v) => v <= 60).length}`);
+console.log(`\n== 4. Best and worst, creator buy 1+ HYPE`); const srt = [...dv].sort((a, b) => b.x - a.x);
+for (const c of srt.slice(0, 20)) console.log(`  dev ${f(c.dev, 1).padStart(6)}  entry $${String(Math.round(c.e0 * hype)).padStart(6)}  peak $${String(Math.round(c.pk * hype)).padStart(8)}  ${f(c.x, 1).padStart(6)}x  buys by others ${String(c.nb).padStart(5)}  3rd buy at ${f(tN(c, 3), 0)} s  2x at ${f(tX(c, 2), 0)} s  now $${Math.round(c.last * hype)}  launched ${new Date(c.t * 1000).toISOString().slice(5, 16)} UTC`);
+console.log(`creator buy 1+: ${dv.length} coins · reached 2x ${dv.filter((c) => c.x >= 2).length} · 3x ${dv.filter((c) => c.x >= 3).length} · 5x ${dv.filter((c) => c.x >= 5).length} · 10x ${dv.filter((c) => c.x >= 10).length} · never above entry ${dv.filter((c) => c.x <= 1.001).length} · no other buyer at all ${dv.filter((c) => c.nb === 0).length}`);
+console.log(`finished in ${((Date.now() - t0) / 1000).toFixed(0)} s`);

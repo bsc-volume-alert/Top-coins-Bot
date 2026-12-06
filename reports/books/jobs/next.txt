@@ -1,1 +1,1 @@
-flapdev1206a flap_devstudy.mjs DB 64000 5
+ds1342 montra_devscan.mjs DB 48
