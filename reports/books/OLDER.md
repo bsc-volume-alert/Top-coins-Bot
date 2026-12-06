@@ -6056,3 +6056,9 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Helius ledger (src/flip/ledger.mjs): per-coin curve transactionSubscribe (confirmed) + prefix to the acknowledged slot; ready only with creation decoded and no socket break; books decide only when ready, else NOT_DECIDABLE. Fix 20:45: launch announced before confirmation. Chain check since: 10 coins, 338 trades, 100% seen, 0 wrong, 0 SOL gap; ready ~0.5 s after the launch message.
 - Cost: jsonParsed stream 224 MB / 9 min (~700k credits/day) → base64 19 MB / 9 min (~62k/day), accuracy unchanged. Safety cap 15 GB/day. Owner: plan ~50M credits/month.
 - Owner 21:22: results counted only from 20:46:03 (accurate data); 14:56–20:46 kept as an archive marked not reliable.
+
+## 6 Dec 2026 22:15–22:50 UK
+- 22:16 bug: paper fills were refused on PumpPortal silence (>5 s) though the data came from Helius → fills check the coin's ledger; results restart 22:25.
+- Owner 22:24: COPY-FIRST book off (copy trading crowded). Flipski kept as a LABEL: per watched coin, snapshots at 5/10/20 s + whether/when/how much he bought (flip-labels.jsonl; page card "Flipski's coins vs the rest"). Coins with dev <1 SOL are only counted.
+- ChatGPT review 22:42 of the ledger → fixed: barrier slot after creation on every coin; same-slot chain order; index kept; truncation after readiness breaks the coin; socket break drops coins + interrupts positions; fail-closed decision and fill; migrated coins never decided/filled on the old curve.
+- Still open: expected-swap reconciliation (stream and check share one decoder), log every evaluation (not only passes), flipski decoder event-level, decision replay, execution plumbing. Automatic entries stay off.
