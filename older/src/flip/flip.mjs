@@ -75,6 +75,18 @@ export class Flip {
     connect();
     if (this.timers) { setInterval(() => { try { this.tick(); } catch (e) { this.st.errors++; this.st.lastErr = "tick " + e.message; } }, 1000).unref?.(); setInterval(() => this.save(), 30000).unref?.(); }
   }
+  /** FLIPSKI ON HELIUS (6 Dec 16:05 UK): PumpPortal's wallet feed showed none of flipski's trades (its own FLASHX program; on-chain it traded at
+   *  16:01) — so its successful transactions come from Helius's enhanced socket and are read with walletwatch's owner-based decoder. */
+  startHelius(atlasUrl) {
+    if (!atlasUrl || !this.WS) return; let backoff = 1000; const conn = () => { const ws = new this.WS(atlasUrl); this.hws = ws;
+      ws.on("open", () => { backoff = 1000; this.st.helius = true; ws.send(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "transactionSubscribe", params: [{ accountInclude: [FLIPSKI], failed: false, vote: false }, { commitment: "confirmed", encoding: "jsonParsed", transactionDetails: "full", maxSupportedTransactionVersion: 1 }] })); });
+      ws.on("message", async (b) => { let j; try { j = JSON.parse(b); } catch { return; } if (j.method !== "transactionNotification") return; const r = j.params?.result, tx = r?.transaction; if (!tx?.meta || tx.meta.err) return;
+        this.st.heliusTx = (this.st.heliusTx || 0) + 1; if (!this.ww) this.ww = await import("../walletwatch.mjs");
+        for (const x of this.ww.trades(tx, FLIPSKI)) { const post = (tx.meta.postTokenBalances || []).find((q) => q.owner === FLIPSKI && q.mint === x.mint);
+          this.onMsg({ signature: r.signature, txType: x.side, mint: x.mint, traderPublicKey: FLIPSKI, tokenAmount: x.tokens, solAmount: x.sol, newTokenBalance: post ? Number(post.uiTokenAmount?.uiAmount ?? 0) : x.side === "sell" ? 0 : undefined, via: "helius" }); } });
+      const again = () => { this.st.helius = false; setTimeout(conn, backoff); backoff = Math.min(backoff * 2, 30000); }; ws.on("close", again); ws.on("error", () => { try { ws.close(); } catch {} }); };
+    conn();
+  }
   send(o) { try { if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify(o)); } catch {} }
   sub(mint) { if (this.subs.has(mint) || !this.apiKey) return; this.subs.add(mint); this.send({ method: "subscribeTokenTrade", keys: [mint] }); }
   unsub(mint) { if (!this.subs.delete(mint)) return; this.send({ method: "unsubscribeTokenTrade", keys: [mint] }); }
@@ -83,7 +95,7 @@ export class Flip {
     if (m.message || m.errors) { this.st.pp = String(m.message || JSON.stringify(m.errors)).slice(0, 160); return; }
     if (m.txType === "create") return this.onCreate(m);
     if (m.txType === "migrate" || (m.mint && m.pool && !m.txType && m.signature)) { this.st.migrations++; const c = this.coins.get(m.mint); if (c) c.migrated = this.now(); return; }
-    if (m.txType === "buy" || m.txType === "sell") { if (m.traderPublicKey === FLIPSKI) { this.st.flipMsgs++; this.onFlip(m); } if (this.coins.has(m.mint)) { this.st.tradeMsgs++; this.onTrade(m); } }
+    if (m.txType === "buy" || m.txType === "sell") { if (m.traderPublicKey === FLIPSKI) { const k = m.signature ? m.signature + m.mint : null; (this.flipSeen ||= new Set()); if (!k || !this.flipSeen.has(k)) { if (k) this.flipSeen.add(k); if (this.flipSeen.size > 5000) this.flipSeen.clear(); this.st.flipMsgs++; if (m.via === "helius") this.st.flipHelius = (this.st.flipHelius || 0) + 1; this.onFlip(m); } } if (this.coins.has(m.mint)) { this.st.tradeMsgs++; this.onTrade(m); } }
   }
   newCoin(m, t) { return { mint: m.mint, sym: m.symbol || "?", name: m.name || "", creator: m.traderPublicKey, t0: t, devSol: Number(m.solAmount) || 0, devTok: Number(m.initialBuy) || 0,
     vS: Number(m.vSolInBondingCurve) || 30, vT: Number(m.vTokensInBondingCurve) || 1.073e9, vS0: Number(m.vSolInBondingCurve) || 30, vT0: Number(m.vTokensInBondingCurve) || 1.073e9,
@@ -123,7 +135,7 @@ export class Flip {
     if (!buy && w === c.creator) c.devSoldTok += tok;
     if (buy && w !== c.creator) { const dt = t - c.t0; if (dt <= 400) c.bundle = true; if (dt <= 2000) c.sniper = true; }
     const vS = Number(m.vSolInBondingCurve), vT = Number(m.vTokensInBondingCurve);
-    if (vS > 0 && vT > 0) { c.vS = vS; c.vT = vT; c.pxTrade = null; } else if (tok > 0 && sol > 0) { c.pxTrade = sol / tok; if (!c.migrated) c.migrated = t; } // after migration: last trade's price
+    if (vS > 0 && vT > 0) { c.vS = vS; c.vT = vT; c.pxTrade = null; c.curveT = t; } else if (tok > 0 && sol > 0) { c.pxTrade = sol / tok; if (!c.migrated) c.migrated = t; } // after migration: last trade's price
     if (t - c.t0 <= F.window_s * 1000) this.decide(c);
     this.manage(c);
   }
@@ -134,8 +146,8 @@ export class Flip {
   onFlip(m) {
     const t = this.now(), tok = Number(m.tokenAmount) || 0, buy = m.txType === "buy";
     let c = this.coins.get(m.mint);
-    if (!c) { const r = this.recent.get(m.mint); c = this.newCoin(r ? r.m : { mint: m.mint, traderPublicKey: null, symbol: "?", solAmount: 0, initialBuy: 0 }, r ? r.t : t); c.unknownStart = !r; this.coins.set(m.mint, c); this.sub(m.mint); if (r) this.readTwitter(c); }
-    const vS = Number(m.vSolInBondingCurve), vT = Number(m.vTokensInBondingCurve); if (vS > 0 && vT > 0) { c.vS = vS; c.vT = vT; }
+    if (!c) { const r = this.recent.get(m.mint); c = this.newCoin(r ? r.m : { mint: m.mint, traderPublicKey: null, symbol: "?", solAmount: 0, initialBuy: 0 }, r ? r.t : t); c.unknownStart = !r; c.viaFlip = true; this.coins.set(m.mint, c); this.sub(m.mint); if (r) this.readTwitter(c); }
+    const vS = Number(m.vSolInBondingCurve), vT = Number(m.vTokensInBondingCurve); if (vS > 0 && vT > 0) { c.vS = vS; c.vT = vT; c.curveT = t; }
     const f = c.flip || (c.flip = { tok: 0, first: null, sells: 0 });
     const before = f.tok; const after = m.newTokenBalance != null && Number.isFinite(Number(m.newTokenBalance)) ? Number(m.newTokenBalance) : before + (buy ? tok : -tok); f.tok = Math.max(0, after); f.max = Math.max(f.max || 0, f.tok);
     if (buy && f.first == null) { f.first = t; const age = (t - c.t0) / 1000; this.signal(c, "COPY-FIRST", { flip_age_s: +age.toFixed(1), dev: c.devSol, zero_delay: true }); }
@@ -149,18 +161,20 @@ export class Flip {
   signal(c, book, f) {
     this.st.signals++; const t = this.now(), px = this.price(c);
     for (const d of F.delays) for (const pol of polsOf(book)) {
-      const p = { id: this.nid++, book, delay: d, pol, mint: c.mint, sym: c.sym, sigT: t, sigPx: px, age_s: +((t - c.t0) / 1000).toFixed(1), f: d === F.primaryDelay ? slim(f) : undefined,
+      const p = { id: this.nid++, book, delay: d, pol, mint: c.mint, sym: c.sym, sigT: t, sigPx: px, sigPx0: !c.viaFlip, age_s: +((t - c.t0) / 1000).toFixed(1), f: d === F.primaryDelay ? slim(f) : undefined,
         state: "pending", cost: F.stake + F.txCost, tok: 0, tok0: 0, got: 0, high: null, half: false, rec: false, pend: null, exits: [], twx: c.twx };
       this.pos.push(p); this.at(d * 1000, () => this.fill(p));
     }
     if (book === "COPY-FIRST") { // the zero-delay benchmark: bought at the curve right after flipski's own buy
-      const z = { id: this.nid++, book, delay: 0, pol: "SRC", mint: c.mint, sym: c.sym, sigT: t, sigPx: px, age_s: +((t - c.t0) / 1000).toFixed(1), state: "pending", cost: F.stake + F.txCost, tok: 0, tok0: 0, got: 0, high: null, half: false, rec: false, pend: null, exits: [], bench: true };
-      this.pos.push(z); this.fill(z); }
+      const z = { id: this.nid++, book, delay: 0, pol: "SRC", mint: c.mint, sym: c.sym, sigT: t, sigPx: px, sigPx0: !c.viaFlip, age_s: +((t - c.t0) / 1000).toFixed(1), state: "pending", cost: F.stake + F.txCost, tok: 0, tok0: 0, got: 0, high: null, half: false, rec: false, pend: null, exits: [], bench: true };
+      this.pos.push(z); this.fill(z); } // zero delay: the first curve reading after flipski's buy
   }
   at(ms, fn) { if (this.timers) setTimeout(fn, ms); else (this.queue ||= []).push({ t: this.now() + ms, fn }); }
   runQueue() { if (!this.queue) return; const t = this.now(); const due = this.queue.filter((q) => q.t <= t); this.queue = this.queue.filter((q) => q.t > t); for (const q of due) q.fn(); }
   fill(p) {
-    const c = this.coins.get(p.mint); if (!c || p.state !== "pending") return; const px = this.price(c);
+    const c = this.coins.get(p.mint); if (!c || p.state !== "pending") return;
+    if (c.viaFlip && !(c.curveT >= p.sigT)) { if (this.now() - p.sigT < 8000) return this.at(500, () => this.fill(p)); p.state = "missed"; p.why = "no curve reading within 8 s of flipski's buy"; p.closeT = this.now(); return; }
+    const px = p.sigPx0 ? this.price(c) : (p.sigPx = this.price(c));
     if (px >= p.sigPx * F.missMove) { p.state = "missed"; p.why = `price ${(px / p.sigPx).toFixed(2)}× the decision price by the fill`; p.closeT = this.now(); return; }
     p.tok = p.tok0 = this.costIn(c, F.stake); p.fillT = this.now(); p.entryPx = px; p.high = px; p.state = "open"; p.fillX = +(px / p.sigPx).toFixed(4);
     if (p.pol === "SRC" && c.flip && c.flip.max > 0 && c.flip.tok < c.flip.max) { const gone = 1 - c.flip.tok / c.flip.max; this.trigger(p, c.flip.tok <= 1e-6 ? 1 : gone, `flipski had sold ${Math.round(gone * 100)}% before our fill`); }

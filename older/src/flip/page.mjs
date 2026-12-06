@@ -33,7 +33,7 @@ function TWX(x){if(!x)return '<span class="mut">–</span>';var t=x.tweet;if(t){
 function draw(v){var s=v.st;
  document.getElementById('st').innerHTML='<span class="pill '+(s.connected?'paper':'live')+'">PumpPortal '+(s.connected?'connected':'DOWN')+'</span>'+
  '<span class="pill">since '+T(v.since)+' ('+ago(v.since)+')</span><span class="pill">launches '+s.creates+'</span><span class="pill">dev ≥1 SOL '+s.dev1+'</span><span class="pill">signals '+s.signals+'</span>'+
- '<span class="pill">flipski trades seen '+s.flipMsgs+'</span><span class="pill">watching '+s.subs+'</span><span class="pill">data spent ≈'+v.data_sol+' SOL</span><span class="pill">migrations '+s.migrations+'</span>'+
+ '<span class="pill">flipski trades seen '+s.flipMsgs+(s.helius?' · Helius on':' · Helius off')+'</span><span class="pill">watching '+s.subs+'</span><span class="pill">data spent ≈'+v.data_sol+' SOL</span><span class="pill">migrations '+s.migrations+'</span>'+
  (s.pp?'<div class="small y" style="margin-top:4px">PumpPortal: '+s.pp+'</div>':'')+(s.lastErr?'<div class="small r">last error: '+s.lastErr+'</div>':'')+
  '<div class="small mut" style="margin-top:4px">Twitter read: '+s.tw_ok+' found · '+s.tw_fail+' unreadable · paper stake filled '+v.stake_filled+' SOL</div>';
  var h='<table><thead><tr><th>book</th><th>signals</th><th>bought</th><th>missed</th><th>open</th><th>net SOL</th><th>roi</th><th>median</th><th>win</th><th>best coin</th><th>without best 3</th><th>max drop</th><th>1st half</th><th>2nd half</th><th>one-at-a-time</th></tr></thead><tbody>';

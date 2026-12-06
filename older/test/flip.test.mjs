@@ -63,3 +63,12 @@ test("view: per-book rows, one-at-a-time and data cost", async () => {
   const { f, adv } = mk(); create(f, "M6"); await tick0(); adv(4000); const v = f.view();
   assert.equal(v.prim.length, 7); assert.ok(v.prim.find((r) => r.book === "DEV-ONLY").filled >= 1); assert.ok(v.prim[0].one); assert.ok(v.data_sol >= 0);
 });
+
+test("COPY on a coin first seen through flipski (Helius, no curve in the message) waits for a curve reading; the same trade twice counts once", async () => {
+  const { f, adv } = mk(); f.onMsg({ signature: "S1", txType: "buy", mint: "M8", traderPublicKey: FLIPSKI, tokenAmount: 1e8, solAmount: 5, newTokenBalance: 1e8, via: "helius" });
+  f.onMsg({ signature: "S1", txType: "buy", mint: "M8", traderPublicKey: FLIPSKI, tokenAmount: 1e8, solAmount: 5, newTokenBalance: 1e8 }); assert.equal(f.st.flipMsgs, 1);
+  const B = f.pos.find((p) => p.bench); assert.equal(B.state, "pending", "no curve yet");
+  adv(1500); f.onMsg({ txType: "buy", mint: "M8", traderPublicKey: "Z", tokenAmount: 1e6, solAmount: 0.05, vSolInBondingCurve: 40, vTokensInBondingCurve: 0.8e9 }); adv(600);
+  assert.equal(B.state, "open"); const S = f.pos.find((p) => p.book === "COPY-FIRST" && p.delay === 2 && p.pol === "SRC"); adv(3000); assert.equal(S.state, "open");
+  const N = f.pos.find((p) => p.book === "COPY-FIRST" && p.delay === 1); assert.ok(N.state === "open");
+});
