@@ -1,1 +1,1 @@
-wb1205 w1_before.mjs DB w1coins_2_5dec.txt 2026-12-04 10
+wb1210 w1_before.mjs DB 2026-12-04 10
