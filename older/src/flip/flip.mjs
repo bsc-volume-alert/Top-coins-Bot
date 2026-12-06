@@ -271,16 +271,16 @@ export class Flip {
     writeFileSync(this.file + ".tmp", JSON.stringify({ at: this.now(), nid: this.nid, st: this.st, pos: keep, coins })); renameSync(this.file + ".tmp", this.file); } catch (e) { this.st.lastErr = "save " + e.message; } }
   restore() { if (!this.file || !existsSync(this.file)) return; try { const j = JSON.parse(readFileSync(this.file, "utf8")); this.nid = j.nid || 1; Object.assign(this.st, { ...j.st, connected: false, since: j.st?.since ?? this.st.since });
     const RULE_T = Date.UTC(2026, 11, 6, 15, 30); for (const p of j.pos || []) if (p.book === "EARLY-FLOW" && p.sigT < RULE_T) p.book = "EF-ANYTIME"; // 5–20 s rule from 15:30 UK
-    this.pos = (j.pos || []).map((p) => (p.state === "pending" ? { ...p, state: "void", why: "restart before the fill (not counted)" } : { ...p, pend: null }));
+    this.pos = (j.pos || []).filter((p) => p.sigT >= F.epoch).map((p) => // PumpPortal-era trades (before the accurate-data epoch) are not kept (owner 6 Dec 22:02)
+ (p.state === "pending" ? { ...p, state: "void", why: "restart before the fill (not counted)" } : { ...p, pend: null }));
     for (const c of j.coins || []) { c.bal = new Map(c.bal); c.sol = new Map(c.sol); c.raw = Array.isArray(c.raw) ? new Set(c.raw) : null; c.checked = true; /* a restored coin is not chain-checked: its log is broken by the restart */ this.coins.set(c.mint, c); this.subs.add(c.mint); }
     this.log(`[flip] restored ${this.pos.length} positions (${this.pos.filter((p) => p.state === "open").length} open), ${this.coins.size} coins`); } catch (e) { this.log("[flip] restore failed: " + e.message); } }
   // ---------- page ----------
   view() {
     // ACCURATE-DATA EPOCH (owner 6 Dec 21:22 UK): the main results count only buys decided on the Helius chain ledger (live from 20:46:03 UK,
     // 100% of trades seen on the chain check); earlier buys (PumpPortal data, ~38% of trades missing) are shown apart as an archive.
-    const EPOCH = F.epoch, all = this.pos, A = all.filter((p) => p.sigT >= EPOCH), Z = all.filter((p) => p.sigT < EPOCH);
-    const archive = BOOKS.map((b) => { const pol = polsOf(b)[0]; return sumOf(Z.filter((p) => p.book === b && p.pol === pol && p.delay === F.primaryDelay && !p.bench), b, pol, F.primaryDelay, (p) => this.mark(p)); });
-    const saved = this.pos; this.pos = A; try { return { ...this.view0(), epoch: EPOCH, archive }; } finally { this.pos = saved; }
+    // owner 6 Dec 22:02 UK: start fresh — only buys decided on the Helius chain ledger exist (earlier PumpPortal-era trades dropped)
+    const saved = this.pos; this.pos = this.pos.filter((p) => p.sigT >= F.epoch); try { return { ...this.view0(), epoch: F.epoch }; } finally { this.pos = saved; }
   }
   view0() {
     const t = this.now(), rows = [];
