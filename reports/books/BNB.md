@@ -32,3 +32,8 @@ Tools: bnb_devstudy.mjs (Four.meme, job bnbdev1206a), flap_find.mjs (job flapfin
   - Dev sold before the 60 s entry: 6 entered, 0 hit 2x. Buyers at 60 s: 5–9 → 4% hit 2x (89 coins); 10–24 → 12% (78 coins).
   - Stop fills median 0.69x; median 179 s from entry to the stop, 214 s to the 2x. Median best multiple of an entered coin: 1.01x — most coins simply die flat.
 - Verdict so far (one 8-hour Sunday window, 116 entries): dev size alone does not make a 2x-or-stop trade pay on Flap; it does mark the coins that reach the DEX. Not yet tested: holding dev-10%+ coins to the DEX launch, earlier entry (10–30 s), buyers-at-60-s bars of 10+, weekday hours.
+
+## 6 Dec 2026 14:55 UK — JOB CHANNEL STUCK (caused by this work)
+- Job flap2_1206a (tools/flap_study2.mjs, 576000 blocks = 72 h of Flap logs, ~3.3M logs) started 14:55:09 UTC and never returned: older-data still shows jobs/flap2_1206a.txt.tmp with only the start line 40 minutes later, past the 15-minute limit. The follow-up job flap2_1206b (192000 blocks) queued at 15:28 UTC was not picked up. The bot itself kept running and publishing (state 15:12:53 UTC, log lines 15:13 UTC, publishes 15:17 and 15:25 UTC).
+- Cause not established (no shell on the droplet from the session). Lesson: keep chain-scan jobs to about 64000 blocks (the 8-hour Flap run finished in 42 s) and split longer windows into several jobs.
+- No results from flap_study2 yet. Nothing in it has been verified beyond the syntax check.
