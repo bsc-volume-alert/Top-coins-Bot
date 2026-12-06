@@ -33,3 +33,16 @@ test("two equal buys by different wallets delivered in the other order: matched 
   assert.equal(r.seen, 2); assert.equal(r.wrong_user, 0); assert.equal(r.ambiguous, 0);
 });
 test("no creation event → incomplete, left out", () => { const ct = chainTrades(TXS.slice(1), { mint: m }); assert.equal(compare(ct, [], { creator: "x" }).complete, false); });
+test("ChatGPT 17:49: A,B equal buys vs PP messages B,X — B matched to B; X vs A is one definite wrong wallet, not two", () => {
+  const T2 = [tx("C", 100, 1000, [create(), trade(DEV, true, 2, 6e7)]), tx("EQ", 101, 1000, [trade(A, true, 0.2, 5e6), trade(Bw, true, 0.2, 5e6)])];
+  const r = compare(chainTrades(T2, { mint: m }), [{ sig: "EQ", trader: b58(Bw), buy: true, sol: 0.2, tok: 5e6, at: 900 }, { sig: "EQ", trader: "X", buy: true, sol: 0.2, tok: 5e6, at: 900 }], { creator: b58(DEV), devTokPP: 6e7 });
+  assert.equal(r.seen, 2); assert.equal(r.wrong_user, 1); assert.equal(r.ambiguous, 0);
+  const r2 = compare(chainTrades(T2, { mint: m }), [{ sig: "EQ", trader: "X", buy: true, sol: 0.2, tok: 5e6, at: 900 }, { sig: "EQ", trader: "Y", buy: true, sol: 0.2, tok: 5e6, at: 900 }], { creator: b58(DEV), devTokPP: 6e7 });
+  assert.equal(r2.wrong_user, 0); assert.equal(r2.ambiguous, 2, "two unresolved pairs are ambiguous, not wrong");
+});
+test("a sale in the creation transaction is not a 'buy in the launch slot'; a missed trade records whether PumpPortal sent its signature", () => {
+  const T3 = [tx("C", 100, 1000, [create(), trade(DEV, true, 2, 6e7), trade(A, false, 0.1, 3e6)]), tx("L", 120, 1005, [trade(Bw, true, 0.3, 8e6)])];
+  const r = compare(chainTrades(T3, { mint: m }), [], { creator: b58(DEV), devTokPP: 6e7, rawSigs: new Set(["L"]) });
+  assert.equal(r.facts.same_slot, false); assert.equal(r.facts.in_create_tx, 0); assert.equal(r.missed_raw, 1);
+  assert.equal(compare(chainTrades(T3, { mint: m }), [], { creator: "x", range: { gte: 1001, lt: 1030 } }).complete, false, "window misses creation");
+});

@@ -96,6 +96,7 @@ export class Flip {
     if (m.message || m.errors) { this.st.pp = String(m.message || JSON.stringify(m.errors)).slice(0, 160); return; }
     if (m.txType === "create") return this.onCreate(m);
     if (m.txType === "migrate" || (m.mint && m.pool && !m.txType && m.signature)) { this.st.migrations++; const c = this.coins.get(m.mint); if (c) c.migrated = this.now(); return; }
+    if (m.signature && m.mint) { const c0 = this.coins.get(m.mint); if (c0 && this.now() - c0.t0 <= 60000) (c0.raw ||= new Set()).add(m.signature); } // RAW INGRESS: every signature PumpPortal sent for a watched coin, before any filtering (ChatGPT 17:49)
     if (m.txType === "buy" || m.txType === "sell") { if (m.traderPublicKey === FLIPSKI) { const k = m.signature ? m.signature + m.mint : null; (this.flipSeen ||= new Set()); if (!k || !this.flipSeen.has(k)) { if (k) this.flipSeen.add(k); if (this.flipSeen.size > 5000) this.flipSeen.clear(); this.st.flipMsgs++; if (m.via === "helius") this.st.flipHelius = (this.st.flipHelius || 0) + 1; this.onFlip(m); } } if (this.coins.has(m.mint) && m.via !== "helius") { const k = m.signature ? m.signature + "|" + m.traderPublicKey + "|" + m.txType + "|" + m.tokenAmount : null; (this.tradeSeen ||= new Set());
         if (k && this.tradeSeen.has(k)) { this.st.dupes = (this.st.dupes || 0) + 1; return; } if (k) { this.tradeSeen.add(k); if (this.tradeSeen.size > 50000) this.tradeSeen.clear(); } this.st.tradeMsgs++; this.onTrade(m); } } // ChatGPT 6 Dec 16:19: a repeated message was counted twice; a Helius flipski trade (no reserves) wrongly marked the coin migrated
   }
@@ -132,23 +133,29 @@ export class Flip {
   /** THE CHAIN CHECK v2 (src/flip/chaincheck.mjs; rebuilt 6 Dec 17:20 UK after ChatGPT's review): ~120 s after launch (indexing caught up),
    *  every transaction on the coin's curve from 15 s before to 25 s after our launch message, page by page while a cursor exists (8 pages
    *  at most — still more = TRUNCATED, left out); pump.fun's own TradeEvents compared one by one with PumpPortal's messages. Recording only. */
+  async chainTxs(c) { // every transaction on the curve in the window, page by page while a cursor exists; 8+ pages → truncated
+    const txs = []; let tok = null;
+    for (let pg = 0; ; pg++) { if (pg >= 8) return { txs, truncated: true };
+      const r = await this.fetch(this.rpcUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getTransactionsForAddress", params: [c.curve, { transactionDetails: "full", limit: 100, sortOrder: "asc", encoding: "json", maxSupportedTransactionVersion: 1, filters: { status: "succeeded", blockTime: { gte: Math.floor(c.t0 / 1000) - 15, lt: Math.floor(c.t0 / 1000) + 25 } }, ...(tok ? { paginationToken: tok } : {}) }] }) });
+      const txt = await r.text(); this.valSt.bytes += txt.length; this.valSt.calls = (this.valSt.calls || 0) + 1; const j = JSON.parse(txt); if (j.error) throw new Error(j.error.message || "rpc error"); txs.push(...(j.result?.data || [])); tok = j.result?.paginationToken || null; if (!tok) return { txs, truncated: false }; } }
   async chainCheck(c) {
-    this.valSt.asked++; const txs = []; let truncated = false;
-    try { let tok = null; for (let pg = 0; ; pg++) { if (pg >= 8) { truncated = true; break; }
-        const r = await this.fetch(this.rpcUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getTransactionsForAddress", params: [c.curve, { transactionDetails: "full", limit: 100, sortOrder: "asc", encoding: "json", maxSupportedTransactionVersion: 1, filters: { status: "succeeded", blockTime: { gte: Math.floor(c.t0 / 1000) - 15, lt: Math.floor(c.t0 / 1000) + 25 } }, ...(tok ? { paginationToken: tok } : {}) }] }) });
-        const txt = await r.text(); this.valSt.bytes += txt.length; this.valSt.calls = (this.valSt.calls || 0) + 1; const j = JSON.parse(txt); if (j.error) throw new Error(j.error.message || "rpc error"); txs.push(...(j.result?.data || [])); tok = j.result?.paginationToken || null; if (!tok) break; } }
-    catch (e) { this.valSt.failed++; this.valSt.lastErr = String(e.message).slice(0, 120); return; }
-    if (truncated) { this.valSt.truncated = (this.valSt.truncated || 0) + 1; return; }
-    try { const ct = chainTrades(txs, { mint: c.mint }); const r = compare(ct, c.pp || [], { creator: c.creator, devTokPP: c.devTok });
+    this.valSt.asked++; let got;
+    try { got = await this.chainTxs(c); } catch (e) { this.valSt.failed++; this.valSt.lastErr = String(e.message).slice(0, 120); return; }
+    const txs = got.txs; if (got.truncated) { this.valSt.truncated = (this.valSt.truncated || 0) + 1; return; }
+    try { const ct = chainTrades(txs, { mint: c.mint }); const range = { gte: Math.floor(c.t0 / 1000) - 15, lt: Math.floor(c.t0 / 1000) + 25 }; const r = compare(ct, c.pp || [], { creator: c.creator, devTokPP: c.devTok, rawSigs: c.raw || null, range });
       if (!r.complete) { this.valSt.incomplete = (this.valSt.incomplete || 0) + 1; (this.valSt.why ||= {})[r.why] = (this.valSt.why[r.why] || 0) + 1; return; }
-      this.val.push({ mint: c.mint, sym: c.sym, t: c.t0, txs: txs.length, ...r }); if (this.val.length > 400) this.val.shift(); this.valSt.done++;
+      if (c.gap) { this.valSt.incomplete = (this.valSt.incomplete || 0) + 1; (this.valSt.why ||= {})["feed down during the watch"] = (this.valSt.why["feed down during the watch"] || 0) + 1; return; }
+      const row = { mint: c.mint, sym: c.sym, t: c.t0, txs: txs.length, sigs: new Set(ct.trades.map((x) => x.sig)).size, stable: null, ...r }; c.valRow = row;
+      this.val.push(row); if (this.val.length > 400) this.val.shift(); this.valSt.done++;
     } catch (e) { this.valSt.failed++; this.valSt.lastErr = "compare " + String(e.message).slice(0, 100); }
   }
+  /** the same read again at +5 min (ChatGPT): does the chain's event set change once indexing has fully caught up? */
+  async chainRecheck(c) { try { const got = await this.chainTxs(c); if (got.truncated) return; const ct = chainTrades(got.txs, { mint: c.mint }); const n = new Set(ct.trades.map((x) => x.sig)).size; c.valRow.stable = n === c.valRow.sigs; if (!c.valRow.stable) c.valRow.sigs_later = n; } catch {} }
   valView() { const V = this.val, n = V.length; if (!n) return { ...this.valSt, n: 0 }; const sum = (f) => V.reduce((s, x) => s + f(x), 0);
     const dist = (k) => { const a = V.map((x) => Math.abs(x.diff?.[k] || 0)).sort((p, q) => p - q); return { median: a[Math.floor(a.length / 2)], p95: a[Math.min(a.length - 1, Math.floor(a.length * 0.95))], max: a[a.length - 1] }; };
     const ce = sum((x) => x.chain_events), seen = sum((x) => x.seen);
     return { ...this.valSt, n, chain_events: ce, seen, by20: ce ? +(sum((x) => x.by.s20) / ce).toFixed(4) : null, by40: ce ? +(sum((x) => x.by.s40) / ce).toFixed(4) : null, by60: ce ? +(sum((x) => x.by.s60) / ce).toFixed(4) : null, coverage: ce ? +(seen / ce).toFixed(4) : null, ambiguous: sum((x) => x.ambiguous), pp_unmatched: sum((x) => x.pp_unmatched),
-      missed: ce - seen, missed_when: V.reduce((o, x) => { for (const [k, m] of Object.entries(x.missed_when || {})) o[k] = (o[k] || 0) + m; return o; }, {}), wrong_user: sum((x) => x.wrong_user), dev_tok_mismatch: V.filter((x) => x.launch && x.launch.dev_tok_chain != null && Math.abs(x.launch.dev_tok_pp - x.launch.dev_tok_chain) > 1e-6).length, sol_gap: +sum((x) => x.sol_gap).toFixed(4),
+      missed: ce - seen, missed_when: V.reduce((o, x) => { for (const [k, m] of Object.entries(x.missed_when || {})) o[k] = (o[k] || 0) + m; return o; }, {}), wrong_user: sum((x) => x.wrong_user), missed_raw: sum((x) => x.missed_raw || 0), rechecked: V.filter((x) => x.stable != null).length, changed_later: V.filter((x) => x.stable === false).length, missed_listed: sum((x) => (x.missed_sigs || []).length), dev_tok_mismatch: V.filter((x) => x.launch && x.launch.dev_tok_chain != null && Math.abs(x.launch.dev_tok_pp - x.launch.dev_tok_chain) > 1e-6).length, sol_gap: +sum((x) => x.sol_gap).toFixed(4),
       gaps: { buyers: dist("buyers"), inflow: dist("inflow"), holders: dist("holders"), top10: dist("top10") }, same_slot: V.filter((x) => x.facts.same_slot).length, early_2_slots: V.filter((x) => x.facts.early_2_slots).length, in_create_tx: V.filter((x) => x.facts.in_create_tx > 0).length,
       calls: this.valSt.calls || 0, mb: +(this.valSt.bytes / 1e6).toFixed(1), recent: V.slice(-25).reverse() }; }
   onTrade(m) {
@@ -230,6 +237,8 @@ export class Flip {
     this.runQueue(); const t = this.now();
     for (const c of this.coins.values()) { c.now = t;
       if (c.devSol >= F.devMin && t - c.t0 <= F.window_s * 1000) this.decide(c);
+      if (!this.st.connected && t - c.t0 <= 60000) c.gap = true; // PumpPortal was down during this coin's watch
+      if (c.valRow && !c.rechecked && t - c.t0 > 300000) { c.rechecked = true; this.chainRecheck(c); }
       if (!c.checked && c.pp && c.curve && t - c.t0 > 120000 && this.rpcUrl && this.valSt.asked < this.checkMax) { c.checked = true; this.chainCheck(c); }
       if (this.pos.some((p) => p.mint === c.mint && p.state === "open")) { this.manage(c); continue; }
       const busy = this.pos.some((p) => p.mint === c.mint && p.state === "pending") || (c.flip && c.flip.tok > 0);
