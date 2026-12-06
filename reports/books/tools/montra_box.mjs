@@ -6,4 +6,5 @@ const r = await fetch(`http://127.0.0.1:8794/?k=${encodeURIComponent(k)}`, { sig
 const a = h.indexOf("<div class=top5>"), b = h.indexOf("<h1>", a); console.log("http", r.status, "page bytes", h.length);
 console.log(a < 0 ? "box not found" : h.slice(a, b < 0 ? a + 3000 : b).replace(/<\/div>/g, "\n").replace(/<[^>]*>/g, " ").replace(/[ \t]+/g, " ").split(k).join("*"));
 console.log("axiom links on page:", (h.match(/axiom\.trade\/token\/0x[0-9a-f]{40}\?chain=ely"/g) || []).length, "old-format links:", (h.match(/axiom\.trade\/meme\//g) || []).length, "first in box:", (h.slice(a).match(/https:\/\/axiom\.trade[^"]*/) || ["-"])[0]);
+{ const i = h.indexOf("Dev book — creator"), j = h.indexOf("Paper trading — $20K"); console.log(i < 0 ? "DEV20 box not on the page" : h.slice(i, j < 0 ? i + 4000 : j).replace(/<\/tr>|<\/div>/g, "\n").replace(/<\/t[dh]>/g, " | ").replace(/<[^>]*>/g, " ").replace(/[ \t]+/g, " ").slice(0, 1500)); }
 try { const s = JSON.parse(readFileSync("/root/montra-data/state.json", "utf8")).stats; console.log("topErr", s.topErr ?? 0, "last failure:", s.topMsg ?? "-"); } catch {}
