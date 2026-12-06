@@ -91,7 +91,9 @@ const backfill = startBackfill({ engine, store, jup: J, log, paused: repairPause
 engine.needCreation = (mint) => backfill.want(mint, 2);
 const { WSOL } = await import("./decoder.mjs"); const pools = store.loadPools(WSOL); // SOL-quoted pools only (feed.mjs, BOUNDED MEMORY)
 let discoverSink = null; // set once the new-coin books start (spec FOUND): the feed hands in any-quote pump.fun pools
-const feed = startFeed({ engine, store, backfill, pools, log, onDiscover: (d) => { try { discoverSink?.(d); } catch {} } });
+const OLD_PAUSED = (await import("./spec.mjs")).OLD_BOT_PAUSED === true; // spec OLD_BOT_PAUSED (owner 6 Dec 13:15 UK): save Helius
+const feed = OLD_PAUSED ? null : startFeed({ engine, store, backfill, pools, log, onDiscover: (d) => { try { discoverSink?.(d); } catch {} } });
+if (OLD_PAUSED) log("[older] OLD BOT PAUSED (spec OLD_BOT_PAUSED): no pool feed, no new-coin looks, no new cards — website and live wallet sales stay on");
 // DIAGNOSTICS ONLY (no decision reads this): where the memory is. Recomputed at most once a minute.
 let sizesAt = 0, sizesV = null;
 const sizes = () => { const now = Date.now(); if (sizesV && now - sizesAt < 60000) return sizesV; sizesAt = now;
@@ -149,13 +151,13 @@ if (NEWCOINS) { const { NewCoins } = await import("./newcoin.mjs");
     readInfo: (mint) => tokenInfoFirst(mint, Number(process.env.NEWCOIN_GMGN_WAIT_MS ?? 5000)).catch(() => tokenInfoLate(mint, 25_000)), // the fallback is dropped unsent once the 30 s check has (nearly) given up (5 Dec)
     readEvidence: process.env.NEWCOIN_EVIDENCE === "0" ? null : (mint) => tokenInfoRecord(mint), // a near miss is read for the record in the ordinary lane, never ahead of a buy's reading (spec NEW_EVIDENCE)
     readRisk: async (mint) => classifyMintAccount((await rpc("getMultipleAccounts", [[mint], { encoding: "jsonParsed" }]))?.value?.[0]) });
-  const back = newcoins.restore(); quoter.startQuotes(); newcoins.start();
+  const back = newcoins.restore(); if (OLD_PAUSED) log("[new coins] paused (spec OLD_BOT_PAUSED): kept for the page and lookups only"); else { quoter.startQuotes(); newcoins.start();
   discoverSink = (d) => newcoins.discover(d.mint, "feed", { quote: d.quote, pool: d.pool }); // spec FOUND: any-quote pump.fun pools from the feed
   engine.onLine = (mint, mc, t, sawUnder) => newcoins.runnerHit(mint, mc, t, sawUnder); // the runners list: a measured new coin that reaches $100K on the pool feed (spec RUN_LINE_USD)
   // THE RUNNERS WATCHER (runwatch.mjs; owner's go 28 Nov 2026 21:31 UK): coins the pool feed cannot see, read once a minute in Jupiter's background floor lane. Recording only.
   if (process.env.OLDER_RUNWATCH !== "0") { const { RunWatch } = await import("./runwatch.mjs"); const rw = new RunWatch({ engine, store, log, prices: (m, o) => J.prices(m, o), onHit: (mint, cap, t, below, ev) => newcoins.runnerHit(mint, cap, t, below, "price", ev) });
-    newcoins.watcher = rw; setInterval(() => { try { rw.tick(); } catch (e) { log("[runners watch] " + e.message); } }, 5000).unref?.(); }
-  log(`[new coins] started: the newest coins are read every ${(await import("./spec.mjs")).NEW_LOOK_S} s and measured at 5, 10, 15 and 20 minutes old${back ? `; ${back} open new-coin buys back on the quote list` : ""}`); }
+    newcoins.watcher = rw; setInterval(() => { try { rw.tick(); } catch (e) { log("[runners watch] " + e.message); } }, 5000).unref?.(); } }
+  if (!OLD_PAUSED) log(`[new coins] started: the newest coins are read every ${(await import("./spec.mjs")).NEW_LOOK_S} s and measured at 5, 10, 15 and 20 minutes old${back ? `; ${back} open new-coin buys back on the quote list` : ""}`); }
 // TRANSFER RESTRICTIONS are read from the chain for BOTH observation methods, whether or not the sampled adapter is on (ninth
 // review, A): coins with a position first, then coins a decision is waiting on, then — every RISK_REFRESH_S — coins we hold,
 // because a fee can be raised while a position is open. One getMultipleAccounts call per round (risk.riskReadOnce). Until a
