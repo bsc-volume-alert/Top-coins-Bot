@@ -28,8 +28,8 @@ function P(x){if(x==null)return '<span class="mut">–</span>';return '<span cla
 function T(t){var d=new Date(t);return d.toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',second:'2-digit'})}
 function ago(t){var s=Math.round((Date.now()-t)/1000);return s<60?s+' s':s<3600?Math.round(s/60)+' min':Math.round(s/3600)+' h'}
 function AX(m){return '<a href="https://axiom.trade/t/'+m+'" target="_blank">Axiom</a> <a href="https://fomo.family/tokens/solana/'+m+'" target="_blank">FOMO</a>'}
-function K(n){return n==null?'?':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(n)}
-function TWX(x){if(!x)return '<span class="mut">–</span>';var t=x.tweet;if(t){var s='@'+(t.author||'?')+' '+K(t.author_followers);if(t.type!=='original'&&t.of)s+=' · '+t.type+' of @'+t.of.user+(t.of.followers!=null?' '+K(t.of.followers):'');else s+=' · own tweet';return s}if(x.kind==='community')return 'community link';if(x.best)return 'profile @'+x.best.user+' '+K(x.best.followers);return '<span class="mut">'+(x.kind||'unread')+'</span>'}
+function KF(n){return n==null?'?':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(n)}
+function TWX(x){if(!x)return '<span class="mut">–</span>';var t=x.tweet;if(t){var s='@'+(t.author||'?')+' '+KF(t.author_followers);if(t.type!=='original'&&t.of)s+=' · '+t.type+' of @'+t.of.user+(t.of.followers!=null?' '+KF(t.of.followers):'');else s+=' · own tweet';return s}if(x.kind==='community')return 'community link';if(x.best)return 'profile @'+x.best.user+' '+KF(x.best.followers);return '<span class="mut">'+(x.kind||'unread')+'</span>'}
 function draw(v){var s=v.st;
  document.getElementById('st').innerHTML='<span class="pill '+(s.connected?'paper':'live')+'">PumpPortal '+(s.connected?'connected':'DOWN')+'</span>'+
  '<span class="pill">since '+T(v.since)+' ('+ago(v.since)+')</span><span class="pill">launches '+s.creates+'</span><span class="pill">dev ≥1 SOL '+s.dev1+'</span><span class="pill">signals '+s.signals+'</span>'+
