@@ -17,17 +17,17 @@ const userInfo = async (u) => { const j = await get(`/twitter/user/info?userName
 export function parseLink(link) { if (!link) return null; const s = String(link); const t = s.match(/(?:x|twitter)\.com\/([A-Za-z0-9_]{1,20})\/status(?:es)?\/(\d{6,25})/i); if (t) return { kind: "tweet", user: t[1], id: t[2] };
   const c = s.match(/(?:x|twitter)\.com\/i\/communities\/(\d+)/i); if (c) return { kind: "community", id: c[1] }; const p = s.match(/(?:x|twitter)\.com\/([A-Za-z0-9_]{1,20})\/?(?:\?|$)/i); return p && !/^(i|home|search|intent)$/i.test(p[1]) ? { kind: "profile", user: p[1] } : null; }
 /** @returns {Promise<{ ok, link, accounts: [{user, followers, how}], best, tweet }>} */
-export async function tweetCheck(mint, link, { search = true } = {}) {
+export async function tweetCheck(mint, link, { search = true, replyInfo = true } = {}) {
   if (!KEY) return { ok: false, why: "no TwitterAPI key" };
   const accounts = [], add = (a, how) => { if (a?.user) accounts.push({ user: a.user, followers: a.followers ?? null, how }); }, L = parseLink(link); let tweet = null;
   if (L?.kind === "tweet") { const j = await get(`/twitter/tweets?tweet_ids=${L.id}`), tw = j?.tweets?.[0];
     if (tw) { tweet = { id: tw.id, views: tw.viewCount ?? null, likes: tw.likeCount ?? null, created: tw.createdAt ?? null, // + what kind of tweet it is (FLIP, owner 6 Dec 15:48 UK)
-        type: tw.retweeted_tweet ? "repost" : tw.quoted_tweet ? "quote" : tw.inReplyToUsername ? "reply" : "original", author: tw.author?.userName ?? null, author_followers: tw.author?.followers ?? null, author_since: tw.author?.createdAt ?? null,
+        type: tw.retweeted_tweet ? "repost" : tw.quoted_tweet ? "quote" : tw.inReplyToUsername ? "reply" : "original", author: tw.author?.userName ?? null, author_followers: tw.author?.followers ?? null, author_since: tw.author?.createdAt ?? null, text: typeof tw.text === "string" ? tw.text.slice(0, 160) : null,
         of: (tw.retweeted_tweet || tw.quoted_tweet)?.author ? { user: (tw.retweeted_tweet || tw.quoted_tweet).author.userName, followers: (tw.retweeted_tweet || tw.quoted_tweet).author.followers ?? null } : tw.inReplyToUsername ? { user: tw.inReplyToUsername } : null };
       add({ user: tw.author?.userName, followers: tw.author?.followers }, "posted the linked tweet");
       if (tw.quoted_tweet?.author) add({ user: tw.quoted_tweet.author.userName, followers: tw.quoted_tweet.author.followers }, "quoted by the linked tweet");
       if (tw.retweeted_tweet?.author) add({ user: tw.retweeted_tweet.author.userName, followers: tw.retweeted_tweet.author.followers }, "reposted by the linked tweet");
-      if (tw.inReplyToUsername) add(await userInfo(tw.inReplyToUsername), "the linked tweet replies to them"); } }
+      if (tw.inReplyToUsername && replyInfo) add(await userInfo(tw.inReplyToUsername), "the linked tweet replies to them"); } }
   else if (L?.kind === "profile") add(await userInfo(L.user), "the coin's Twitter account");
   if (search) { const j = await get(`/twitter/tweet/advanced_search?query=${encodeURIComponent(mint)}&queryType=Latest`);
     for (const tw of (j?.tweets || []).slice(0, 20)) add({ user: tw.author?.userName, followers: tw.author?.followers }, "tweeted the contract address"); }
