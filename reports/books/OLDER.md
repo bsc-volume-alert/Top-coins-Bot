@@ -6014,3 +6014,8 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Adopted: buy only if ≥0.02 SOL available after the buy's needs; paper positions keep the trade-stream replay while open (no Jupiter switch — a 30% trail needs it; most close by 180 s so cost stays bounded); COPY subscribes on flipski's own buy even when dev <1 SOL; COPY exits = flipski's sell fractions; a paper book replaces EARLY-FLOW only after it wins on a NEW frozen week; data cost shown whole-system and live-only; "bundle" = same-slot buys, unknown holdings = unknown.
 - Correction to ChatGPT: the dev filter misses ~16% of flipski's coins (dev buy <3% of supply), not 21% (21% was its <5-holders figure).
 - Start: 24 h paper rehearsal of all six + a few supervised 0.01 SOL live trades to test buy, sell, half-sale, account close, restart; then EARLY-FLOW live.
+
+## 6 Dec 2026 14:30 UK — empty token accounts closed (owner 14:27)
+- Bot wallet 5oyK… had 356 token accounts left by past trades (the old bot never closed them after a sale). 352 empty ones closed in 18 batches (job ce1433, each batch simulated first): rent back 0.533822 SOL, fees ~0.00009. Balance 0.703076 → 1.236807 SOL.
+- Left: 4 dust accounts (USDC 0.002, 3 coins with crumbs) — worth less than the fee to sell.
+- LESSON: the new bot must close a coin's token account after every full sale (≈0.002 SOL each).
