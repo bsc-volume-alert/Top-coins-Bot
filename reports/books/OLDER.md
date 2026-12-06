@@ -6036,3 +6036,10 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 ## 6 Dec 2026 15:30 UK — EARLY-FLOW rule change (owner)
 - First 30 min showed most books buying at 0.1–0.8 s after launch (flipski's weaker <5 s zone) and Clavicular relaunched 4× with a 69 SOL (74.8%) dev buy, dumped each time.
 - EARLY-FLOW (future live) now: only 5–20 s after launch; dev buy ≤30% of supply; other rules unchanged. Old rule kept on paper as EF-ANYTIME (EARLY-FLOW buys before 15:30 moved there). Other paper books unchanged (analysis). 09:00–15:00 UK gap: a label to check, not a rule.
+
+### 16:10 UK 6 Dec — valid11 live checks stopped
+- The owner paused the old CONFIRM bot (~13:00 6 Dec, to save Helius); the site now runs the FLIP pages (e19ea67, started 15:50:58).
+- Data at 16:01 confirms it is idle: newcoins last_look 13:19:45, GMGN 0 calls since the restart, nothing held.
+- Final CONFIRM result: −2.535 SOL / 216 trades; wallet 1.237 SOL.
+- The chained live-check task was disabled on the owner's question "do we need this anymore?".
+- The GMGN record-lane fix and the new-coin watchdog stay in the code; FLIP shares the same gmgn.mjs if it reads GMGN.
