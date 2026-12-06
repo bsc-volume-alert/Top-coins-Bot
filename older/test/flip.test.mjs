@@ -14,7 +14,8 @@ test("DEV-ONLY and EARLY-FLOW decide inside 20 s, fill 1/2/3.5 s later at the cu
   const { f, adv } = mk(); create(f, "M1"); await tick0(); // twitter read
   assert.ok(f.coins.get("M1").tw); assert.ok(f.pos.some((p) => p.book === "DEV-ONLY"));
   for (let i = 0; i < 6; i++) { adv(500); trade(f, "M1", "B" + i, true, 0.6); }
-  assert.ok(f.pos.some((p) => p.book === "EARLY-FLOW"), "EARLY-FLOW signalled");
+  assert.ok(f.pos.some((p) => p.book === "EF-ANYTIME"), "the old rule signals at once"); assert.ok(!f.pos.some((p) => p.book === "EARLY-FLOW"), "EARLY-FLOW waits for 5 s");
+  adv(2500); assert.ok(f.pos.some((p) => p.book === "EARLY-FLOW"), "EARLY-FLOW signalled at 5 s");
   adv(4000); const p = f.pos.find((p) => p.book === "EARLY-FLOW" && p.delay === 2 && p.pol === "P"); assert.equal(p.state, "open");
   for (let i = 0; i < 12; i++) { adv(300); trade(f, "M1", "C" + i, true, 1); } // price up well over 1.5×
   adv(2500); assert.ok(p.half, "half sold"); assert.equal(p.exits[0].why, "half at 1.5×"); assert.ok(Math.abs(p.tok - p.tok0 / 2) < 1);
@@ -53,7 +54,12 @@ test("COPY-FIRST copies flipski's sell FRACTIONS; zero-delay benchmark recorded"
   adv(2500); assert.equal(S.state, "closed"); assert.equal(bench.state, "closed");
 });
 
+test("EARLY-FLOW skips a dev holding over 30% of supply", async () => {
+  const { f, adv } = mk(); create(f, "M7", 40); await tick0(); for (let i = 0; i < 6; i++) { adv(500); trade(f, "M7", "B" + i, true, 0.6); } adv(3000);
+  assert.ok(!f.pos.some((p) => p.book === "EARLY-FLOW")); assert.ok(f.coins.get("M7").devTok / 1e9 > 0.3);
+});
+
 test("view: per-book rows, one-at-a-time and data cost", async () => {
   const { f, adv } = mk(); create(f, "M6"); await tick0(); adv(4000); const v = f.view();
-  assert.equal(v.prim.length, 6); assert.ok(v.prim.find((r) => r.book === "DEV-ONLY").filled >= 1); assert.ok(v.prim[0].one); assert.ok(v.data_sol >= 0);
+  assert.equal(v.prim.length, 7); assert.ok(v.prim.find((r) => r.book === "DEV-ONLY").filled >= 1); assert.ok(v.prim[0].one); assert.ok(v.data_sol >= 0);
 });

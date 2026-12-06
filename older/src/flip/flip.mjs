@@ -26,7 +26,7 @@ export const F = {
   txCost: 0.00006 /* base 5,000 + priority cap 50,000 lamports */, missMove: 1.3 /* fill refused if price ≥1.3× the decision price (slippage) */,
   exitDelay_s: 2, supply: 1e9, keepAll_s: 600, watchAfter_s: 1800,
 };
-const BOOKS = ["EARLY-FLOW", "COPY-FIRST", "DEV-ONLY", "OPEN", "STRICT", "RED-FLAG"];
+const BOOKS = ["EARLY-FLOW", "EF-ANYTIME", "COPY-FIRST", "DEV-ONLY", "OPEN", "STRICT", "RED-FLAG"];
 const POLS = { "COPY-FIRST": ["SRC", "P"], _: ["P", "P0", "R2", "T70"] };
 export const polsOf = (b) => POLS[b] || POLS._;
 const TW = /^https?:\/\/(www\.)?(x|twitter)\.com\/./i;
@@ -43,7 +43,11 @@ export function features(c) {
     devSold: c.devTok > 0 ? c.devSoldTok / c.devTok : 0, bundle: c.bundle, sniper: c.sniper, fees: c.vol * 0.0125, age_s: (c.now - c.t0) / 1000 };
 }
 export const RULES = {
-  "EARLY-FLOW": (f) => f.devSol >= 1 && f.tw && f.buyers >= 5 && f.inflow >= 3 && f.px != null && f.px <= 2 && f.top10 <= 0.3 && f.devSold <= 0.5,
+  // EARLY-FLOW, the future live book (owner 6 Dec 15:30 UK): only 5–20 s after launch (flipski's best window: +236 SOL, 67% won) and
+  // never a coin whose dev bought over 30% of supply (Clavicular: 69 SOL = 74.8%, relaunched and dumped 4 times in 20 min)
+  "EARLY-FLOW": (f) => f.age_s >= 5 && f.devPct <= 0.3 && f.devSol >= 1 && f.tw && f.buyers >= 5 && f.inflow >= 3 && f.px != null && f.px <= 2 && f.top10 <= 0.3 && f.devSold <= 0.5,
+  // EF-ANYTIME (paper, for comparison): EARLY-FLOW as it was until 6 Dec 15:30 — any time in the first 20 s, any dev size
+  "EF-ANYTIME": (f) => f.devSol >= 1 && f.tw && f.buyers >= 5 && f.inflow >= 3 && f.px != null && f.px <= 2 && f.top10 <= 0.3 && f.devSold <= 0.5,
   "DEV-ONLY": (f) => f.devSol >= 1 && f.tw,
   OPEN: (f) => f.devSol >= 1 && f.tw && f.holders >= 5 && f.inflow >= 1 && f.top10 <= 0.6,
   STRICT: (f) => f.devSol >= 1 && f.devPct >= 0.03 && f.tw && f.holders >= 5 && f.holders <= 30 && f.top10 <= 0.4 && (f.bundle || f.sniper) && f.fees >= 0.01 && f.inflow >= 3 && f.px != null && f.px <= 2,
@@ -176,6 +180,7 @@ export class Flip {
   tick() {
     this.runQueue(); const t = this.now();
     for (const c of this.coins.values()) { c.now = t;
+      if (c.devSol >= F.devMin && t - c.t0 <= F.window_s * 1000) this.decide(c);
       if (this.pos.some((p) => p.mint === c.mint && p.state === "open")) { this.manage(c); continue; }
       const busy = this.pos.some((p) => p.mint === c.mint && p.state === "pending") || (c.flip && c.flip.tok > 0);
       if (!busy && t - c.t0 > F.window_s * 1000 + 5000) { this.unsub(c.mint); if (t - c.lastT > F.watchAfter_s * 1000 || t - c.t0 > 3600e3) this.coins.delete(c.mint); }
@@ -186,6 +191,7 @@ export class Flip {
     const coins = [...this.coins.values()].filter((c) => keep.some((p) => p.mint === c.mint && (p.state === "open" || p.state === "pending"))).map((c) => ({ ...c, bal: [...c.bal], sol: [...c.sol] }));
     writeFileSync(this.file + ".tmp", JSON.stringify({ at: this.now(), nid: this.nid, st: this.st, pos: keep, coins })); renameSync(this.file + ".tmp", this.file); } catch (e) { this.st.lastErr = "save " + e.message; } }
   restore() { if (!this.file || !existsSync(this.file)) return; try { const j = JSON.parse(readFileSync(this.file, "utf8")); this.nid = j.nid || 1; Object.assign(this.st, { ...j.st, connected: false, since: j.st?.since ?? this.st.since });
+    const RULE_T = Date.UTC(2026, 11, 6, 15, 30); for (const p of j.pos || []) if (p.book === "EARLY-FLOW" && p.sigT < RULE_T) p.book = "EF-ANYTIME"; // 5–20 s rule from 15:30 UK
     this.pos = (j.pos || []).map((p) => (p.state === "pending" ? { ...p, state: "void", why: "restart before the fill (not counted)" } : { ...p, pend: null }));
     for (const c of j.coins || []) { c.bal = new Map(c.bal); c.sol = new Map(c.sol); this.coins.set(c.mint, c); this.subs.add(c.mint); }
     this.log(`[flip] restored ${this.pos.length} positions (${this.pos.filter((p) => p.state === "open").length} open), ${this.coins.size} coins`); } catch (e) { this.log("[flip] restore failed: " + e.message); } }
