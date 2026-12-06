@@ -1,1 +1,1 @@
-flap2_1206a flap_study2.mjs DB 576000
+flap2_1206b flap_study2.mjs DB 192000
