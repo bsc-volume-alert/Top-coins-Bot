@@ -1,0 +1,4 @@
+// READ-ONLY: which commit the running bot was started from, and the live limits in force (reserve, stake). usage: node live_rev.mjs <database>
+import { readFileSync, existsSync, statSync } from "node:fs";
+for (const d of ["/root/older", "/root/older/older", "/root/Top-coins-Bot"]) { try { const h = readFileSync(d + "/.git/HEAD", "utf8").trim(); const ref = h.startsWith("ref:") ? readFileSync(d + "/.git/" + h.slice(5).trim(), "utf8").trim() : h; console.log(d, "HEAD", ref.slice(0, 10), "fetched", existsSync(d + "/.git/FETCH_HEAD") ? statSync(d + "/.git/FETCH_HEAD").mtime.toISOString() : "?"); } catch {} }
+try { const s = readFileSync("/root/older/older/src/spec.mjs", "utf8"); console.log("spec reserve:", (s.match(/reserve_sol: [^ ]+/) || ["none"])[0]); } catch (e) { console.log("spec not read", e.message); }
