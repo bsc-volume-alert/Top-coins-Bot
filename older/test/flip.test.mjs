@@ -1,7 +1,7 @@
 import { test } from "node:test"; import assert from "node:assert/strict";
 import { Flip, FLIPSKI, F, buyOut, sellOut } from "../src/flip/flip.mjs";
 
-F.epoch = 0; // the accurate-data epoch is a real date; tests run on a fake clock
+F.epoch = 0; F.copyBook = true; // the accurate-data epoch is a real date; tests run on a fake clock
 const mk = () => { let T = 1_000_000; const f = new Flip({ timers: false, now: () => T, fetchImpl: async () => ({ json: async () => ({ twitter: "https://x.com/coin" }) }) }); f.apiKey = "k"; return { f, adv: (ms) => { T += ms; f.runQueue(); f.tick(); }, now: () => T }; };
 const create = (f, mint, dev = 2) => { const net = dev * (1 - 0.0125), tok = (1.073e9 * net) / (30 + net); f.onMsg({ txType: "create", mint, traderPublicKey: "DEV", solAmount: dev, initialBuy: tok, vSolInBondingCurve: 30 + net, vTokensInBondingCurve: 1.073e9 - tok, symbol: "TST", uri: "https://ipfs.io/ipfs/abc" }); };
 const trade = (f, mint, who, buy, sol) => { const c = f.coins.get(mint); const net = sol * (1 - 0.0125); let tok, vS, vT;
@@ -62,7 +62,7 @@ test("EARLY-FLOW skips a dev holding over 30% of supply", async () => {
 
 test("view: per-book rows, one-at-a-time and data cost", async () => {
   const { f, adv } = mk(); create(f, "M6"); await tick0(); adv(4000); const v = f.view();
-  assert.equal(v.prim.length, 7); assert.ok(v.prim.find((r) => r.book === "DEV-ONLY").filled >= 1); assert.ok(v.prim[0].one); assert.ok(v.data_sol >= 0);
+  assert.equal(v.prim.length, 6); assert.ok(v.prim.find((r) => r.book === "DEV-ONLY").filled >= 1); assert.ok(v.prim[0].one); assert.ok(v.data_sol >= 0);
 });
 
 test("COPY on a coin first seen through flipski (Helius, no curve in the message) waits for a curve reading; the same trade twice counts once", async () => {
@@ -98,4 +98,12 @@ test("ledger mode: no decision before the chain record is ready; the dev's launc
   f.onLedgerReady("L1", { slot: 51 }); assert.ok(f.pos.some((p) => p.book === "DEV-ONLY"), "decides once ready");
   f.onMsg({ txType: "create", mint: "L2", signature: "C2", traderPublicKey: "DEV", solAmount: 2, initialBuy: 6e7, vSolInBondingCurve: 32, vTokensInBondingCurve: 1.0e9, bondingCurveKey: "CV2", symbol: "M" });
   for (let i = 0; i < 22; i++) { T += 1000; f.tick(); } assert.equal(f.st.notDecidable, 1);
+});
+
+test("flipski label: snapshots at 5/10/20 s, a row at 21 s with whether, when and how much flipski bought", async () => {
+  const { f, adv } = mk(); create(f, "LB"); await tick0();
+  adv(3000); f.onMsg({ txType: "buy", mint: "LB", traderPublicKey: FLIPSKI, tokenAmount: 1e7, solAmount: 0.2475, newTokenBalance: 1e7 });
+  for (let i = 0; i < 20; i++) adv(1000);
+  const v = f.view().labels; assert.equal(v.flip.n, 1); assert.equal(v.rest.n, 0); assert.ok(f.labels[0].s5 && f.labels[0].s10 && f.labels[0].s20); assert.ok(Math.abs(f.labels[0].flip.first_sol - 0.2475) < 0.001);
+  create(f, "LC"); await tick0(); for (let i = 0; i < 22; i++) adv(1000); assert.equal(f.view().labels.rest.n, 1);
 });
