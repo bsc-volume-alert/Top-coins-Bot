@@ -6019,3 +6019,9 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Bot wallet 5oyK… had 356 token accounts left by past trades (the old bot never closed them after a sale). 352 empty ones closed in 18 batches (job ce1433, each batch simulated first): rent back 0.533822 SOL, fees ~0.00009. Balance 0.703076 → 1.236807 SOL.
 - Left: 4 dust accounts (USDC 0.002, 3 coins with crumbs) — worth less than the fee to sell.
 - LESSON: the new bot must close a coin's token account after every full sale (≈0.002 SOL each).
+
+## 6 Dec 2026 14:35 UK — ChatGPT's fourth review (rehearsal checklist) adopted
+- Old bot: switch off its whole live part (auto sales, cleanup, page trade buttons) when the new bot starts — not just buying. Its 4 dust accounts stay outside the new bot's inventory.
+- Rehearsal: no automatic live buys; only supervised test trades. EARLY-FLOW goes live only when the checklist passes (buy→sell→close; half once; restart with open position; restart during pending order; manual+auto sale collision; failed tx; migration (else "unverified"); feed outage pauses entries) — not because 24 h passed.
+- Fresh baseline 1.236807 SOL at 14:30; the 0.534 SOL is released rent, not profit. Actual rent was 0.00152 SOL per account on average, not 0.00204.
+- Dev filter: re-count the share of flipski's coins with dev buy <1 SOL from actual dev SOL (the 16% is for <3% of supply, ≈<0.874 SOL).
