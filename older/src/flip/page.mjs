@@ -15,6 +15,7 @@ a{color:#58a6ff;text-decoration:none}.live{background:#3a2a00;color:#ffb020}.pap
 <h1>FLIP books <span class="pill paper">REHEARSAL · paper only</span> <span class="pill live">decision data: Helius chain ledger (confirmed) since 6 Dec 21:00</span></h1>
 <div class="mut small">Six books copy flipski's style: decide within 20 s of a pump.fun launch, 0.01 SOL, filled 1 / 2 / 3.5 s later on the coin's real curve, fees in. EARLY-FLOW is the book that will trade real money once the checklist passes — nothing is live yet.</div>
 <div id="st" class="card">loading…</div>
+<div class="card" id="livebox" style="border-color:#6b4e00"><b>LIVE — real money</b> <span class="mut small">· EARLY-FLOW · 0.01 SOL · one coin at a time · no re-buy · sells: 0.8× floor, 180 s, half at 1.5×, 30% trail; feed break or migration → sell at once</span><div id="live" class="small"></div></div>
 <div class="card"><b>The six books</b> <span class="mut small">· accurate chain data only, since <span id="ep"></span> · fill at +2 s · main exit (COPY: flipski's sells) · SOL</span><div class="tbl" id="prim"></div>
 <div class="mut small" style="margin-top:6px">net = profit after fees on 0.01 SOL buys · roi = net ÷ staked · win = share of buys in profit · without best 3 = net minus the 3 best coins · one-at-a-time = what this book would have made holding one coin at a time (the live book's limit)</div></div>
 <div class="card"><b>Flipski's coins vs the rest</b> <span class="mut small">· every coin the books watch (dev ≥1 SOL), on chain data · medians at 5 s after launch unless stated · recording only</span><div class="tbl" id="lab"></div></div>
@@ -33,6 +34,7 @@ function AX(m){return '<a href="https://axiom.trade/t/'+m+'" target="_blank">Axi
 function KF(n){return n==null?'?':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(n)}
 function TWX(x){if(!x)return '<span class="mut">–</span>';var t=x.tweet;if(t){var s='@'+(t.author||'?')+' '+KF(t.author_followers);s+=' · '+(t.type==='original'?'post':t.type==='reply'?'reply'+(t.of?' to @'+t.of.user:''):t.type+(t.of?' of @'+t.of.user+(t.of.followers!=null?' '+KF(t.of.followers):''):''));return '<span title="'+String(t.text||'').replace(/"/g,'&quot;')+'">'+s+'</span>'}if(x.kind==='community')return 'community link';if(x.best)return 'profile @'+x.best.user+' '+KF(x.best.followers);return '<span class="mut">'+(x.kind||'unread')+'</span>'}
 function draw(v){var s=v.st;
+ document.getElementById('live').innerHTML=LIVE(v.live);
  document.getElementById('val').innerHTML=VAL(v.val);
  document.getElementById('lab').innerHTML=LAB(v.labels,v.st);
  document.getElementById('st').innerHTML='<span class="pill '+(s.connected?'paper':'live')+'">PumpPortal '+(s.connected?'connected':'DOWN')+'</span>'+
@@ -64,6 +66,13 @@ function LAB(x,st){if(!x||!x.flip||(!x.flip.n&&!x.rest.n))return '<span class="m
  var h='<table><thead><tr><th>measure</th><th>flipski bought</th><th>flipski skipped</th></tr></thead><tbody>';R.forEach(function(r){h+='<tr><td>'+r[0]+'</td><td><b>'+f(x.flip[r[1]],r[2])+'</b></td><td>'+f(x.rest[r[1]],r[2])+'</td></tr>'});
  h+='</tbody></table><div class="small mut" style="margin-top:4px">flipski first buy: median '+(x.flipAge==null?'–':x.flipAge+' s')+' after launch, first chunk '+(x.flipSol==null?'–':x.flipSol+' SOL')+' · coins he bought that the books do not watch (dev under 1 SOL or older): '+(st.flipLowDev||0)+'</div>';
  if((x.recentFlip||[]).length){h+='<div class="small" style="margin-top:4px">his latest: '+x.recentFlip.map(function(r){return '<b>'+(r.sym||'?')+'</b> '+AX(r.mint)+' at '+r.flip.age_s+' s'}).join(' · ')+'</div>'}
+ return h}
+function LIVE(x){if(!x)return '<span class="mut">live trading part not loaded</span>';var a=x.armed||{};var st=a.auto?'<span class="pill live">AUTOMATIC</span>':a.left>0?'<span class="pill live">'+a.left+' supervised buy(s) armed'+(a.book?' · '+a.book:'')+'</span>':'<span class="pill">OFF — no real buys</span>';
+ var h=st+'<span class="pill">wallet '+(x.wallet==null?'?':x.wallet.toFixed(4))+' SOL</span>'+(x.ready?'':'<span class="pill live">journal not reconciled</span>')+(x.standby?'<span class="pill live">standby (Start not pressed)</span>':'')+(x.paused?'<span class="pill live">buys paused</span>':'')+(a.why?'<span class="y"> '+a.why+'</span>':'');
+ var rf=Object.keys(x.refused||{});if(rf.length)h+='<div class="mut">signals not taken: '+rf.map(function(k){return k+' '+x.refused[k]}).join(' · ')+'</div>';
+ (x.held||[]).forEach(function(p){h+='<div>HOLDING <b>'+(p.sym||p.mint.slice(0,6))+'</b> '+AX(p.mint)+' · cost '+p.cost.toFixed(5)+' SOL'+(p.emergency?' · <span class="r">emergency sale: '+p.emergency+'</span>':'')+'</div>'});
+ if((x.orders||[]).length){h+='<div class="tbl" style="margin-top:6px"><table><thead><tr><th>#</th><th>coin</th><th>side</th><th>why</th><th>state</th><th>asked</th><th>landed after</th><th>SOL out / in</th><th>fee</th><th>note</th></tr></thead><tbody>';
+  x.orders.forEach(function(o){h+='<tr><td>'+o.id+'</td><td>'+AX(o.mint)+'</td><td>'+o.side+'</td><td>'+(o.by||'')+'</td><td>'+(o.state==='confirmed'?'<span class="g">confirmed</span>':'<span class="y">'+o.state+'</span>')+'</td><td>'+T(o.t*1000)+'</td><td>'+(o.done_t?(o.done_t-o.t).toFixed(1)+' s':'–')+'</td><td>'+(o.side==='buy'?(o.sol_spent!=null?'−'+o.sol_spent.toFixed(5):'−'+o.sol_in):(o.sol_out!=null?'+'+o.sol_out.toFixed(5):'–'))+'</td><td>'+(o.fee_paid!=null?o.fee_paid.toFixed(6):'–')+'</td><td class="small mut">'+(o.why||'')+(o.sig?' <a target="_blank" href="https://solscan.io/tx/'+o.sig+'">tx</a>':'')+'</td></tr>'});h+='</tbody></table></div>'}
  return h}
 function load(){fetch('/api/flip'+KQ).then(function(r){return r.json()}).then(draw).catch(function(e){document.getElementById('st').textContent='could not load: '+e});}
 load();setInterval(load,5000);

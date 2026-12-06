@@ -103,7 +103,7 @@ export class Flip {
     this.st.lastMsg = this.now();
     if (m.message || m.errors) { this.st.pp = String(m.message || JSON.stringify(m.errors)).slice(0, 160); return; }
     if (m.txType === "create") return this.onCreate(m);
-    if (m.txType === "migrate" || (m.mint && m.pool && !m.txType && m.signature)) { this.st.migrations++; const c = this.coins.get(m.mint); if (c) c.migrated = this.now(); return; }
+    if (m.txType === "migrate" || (m.mint && m.pool && !m.txType && m.signature)) { this.st.migrations++; const c = this.coins.get(m.mint); if (c) c.migrated = this.now(); try { this.live?.emergency(m.mint, "migrated — sold through Jupiter, the old curve is not used"); } catch {} return; }
     if (m.signature && m.mint && m.via !== "helius") { const c0 = this.coins.get(m.mint); if (c0 && this.now() - c0.t0 <= 60000) { if (!(c0.raw instanceof Set)) c0.raw = new Set(Array.isArray(c0.raw) ? c0.raw : []); c0.raw.add(m.signature); } } // RAW INGRESS: every signature PumpPortal sent for a watched coin, before any filtering (ChatGPT 17:49)
     if ((m.txType === "buy" || m.txType === "sell") && m.via !== "helius") this.st.ppRaw = (this.st.ppRaw || 0) + 1; // every trade message PumpPortal billed, duplicates included
     if (m.txType === "buy" || m.txType === "sell") { if (m.traderPublicKey === FLIPSKI) { const k = m.signature ? m.signature + m.mint : null; (this.flipSeen ||= new Set()); if (!k || !this.flipSeen.has(k)) { if (k) this.flipSeen.add(k); if (this.flipSeen.size > 5000) this.flipSeen.clear(); this.st.flipMsgs++; if (m.via === "helius") this.st.flipHelius = (this.st.flipHelius || 0) + 1; this.onFlip(m); } } if (this.coins.has(m.mint) && m.via !== "helius") { const k = m.signature ? m.signature + "|" + m.traderPublicKey + "|" + m.txType + "|" + m.tokenAmount : null; (this.tradeSeen ||= new Set());
@@ -176,7 +176,7 @@ export class Flip {
       c.bal.set(c.creator, (c.bal.get(c.creator) || 0) - c.devTok + ev.tok); c.devTok = ev.tok; c.devSol = ev.sol; c.vS0 = ev.vS; c.vT0 = ev.vT; if (!(c.trades > 0)) { c.vS = ev.vS; c.vT = ev.vT; } c.curveT = this.now(); return; }
     this.onTrade({ signature: ev.sig, txType: ev.buy ? "buy" : "sell", mint, traderPublicKey: ev.user, tokenAmount: ev.tok, solAmount: ev.sol, vSolInBondingCurve: ev.vS, vTokensInBondingCurve: ev.vT, slot: ev.slot, idx: ev.idx ?? null, via: "ledger" });
   }
-  onLedgerBreak(mint, why) { const c = this.coins.get(mint); if (c) c.ready = false; this.st.ledgerBreaks = (this.st.ledgerBreaks || 0) + 1; this.interrupt(why, mint); }
+  onLedgerBreak(mint, why) { const c = this.coins.get(mint); if (c) c.ready = false; try { this.live?.emergency(mint, why); } catch {} this.st.ledgerBreaks = (this.st.ledgerBreaks || 0) + 1; this.interrupt(why, mint); }
   onLedgerReady(mint, info) { const c = this.coins.get(mint); if (!c) return; c.ready = true; c.readyInfo = info; c.now = this.now(); this.decide(c); }
   logEval(o) { if (!this.evalFile) return; try { appendFileSync(this.evalFile, JSON.stringify(o) + "\n"); } catch (e) { this.st.auditFail = (this.st.auditFail || 0) + 1; this.st.lastErr = "audit log: " + String(e.message).slice(0, 80); } }
   /** FLIPSKI AS A LABEL (owner 6 Dec 22:25 UK): for every coin the ledger watches, what was known at 5, 10 and 20 s (dev, buyers, inflow,
@@ -213,6 +213,7 @@ export class Flip {
     const old = m.slot != null && c.lastSlot != null && (m.slot < c.lastSlot || (m.slot === c.lastSlot && m.idx != null && c.lastIdx != null && m.idx < c.lastIdx)); // a notification that arrives out of chain order never moves the price back
     if (vS > 0 && vT > 0 && old) this.st.lateOrder = (this.st.lateOrder || 0) + 1; else if (vS > 0 && vT > 0) { c.vS = vS; c.vT = vT; c.pxTrade = null; c.curveT = t; if (m.slot != null) { c.lastSlot = m.slot; c.lastIdx = m.idx ?? null; } } else if (tok > 0 && sol > 0 && (c.migrated || (m.pool && m.pool !== "pump"))) { c.pxTrade = sol / tok; if (!c.migrated) c.migrated = t; c.pxApprox = true; } else this.st.noReserves = (this.st.noReserves || 0) + 1; // after migration: last trade's price
     if (t - c.t0 <= F.window_s * 1000) { this.decide(c); }
+    if (this.live && c.liveOrder != null && !c.migrated && c.pxTrade == null) this.live.manage(c.mint, (tok) => this.valueOf(c, tok), this.price(c)).catch((e) => { this.st.lastErr = "live exit: " + String(e.message).slice(0, 80); });
     if (c.pp && m.signature && t - c.t0 <= 60000) c.pp.push({ sig: m.signature, trader: w, buy, sol, tok, at: t - c.t0 }); // the log the chain check compares (every message, with when it arrived)
     this.manage(c);
   }
@@ -240,6 +241,7 @@ export class Flip {
   signal(c, book, f) {
     this.logEval({ kind: "pass", rule: "flip-v2-ledger", t: this.now(), age_ms: this.now() - c.t0, mint: c.mint, sym: c.sym, book, source: this.ledger ? "helius-ledger" : "pumpportal", watermark: c.readyInfo || null, f });
     this.st.signals++; const t = this.now(), px = this.price(c);
+    if (this.live && this.ledger && c.ready && !c.viaFlip) this.live.onSignal({ mint: c.mint, book, sym: c.sym, evidence: { age_ms: t - c.t0, watermark: c.readyInfo || null, f: slim(f), px } }).then((r) => { if (r.id != null) { c.liveOrder = r.id; this.st.liveBuys = (this.st.liveBuys || 0) + 1; } }).catch((e) => { this.st.lastErr = "live buy: " + String(e.message).slice(0, 80); });
     for (const d of F.delays) for (const pol of polsOf(book)) {
       const p = { id: this.nid++, book, delay: d, pol, mint: c.mint, sym: c.sym, sigT: t, sigPx: px, sigPx0: !c.viaFlip, age_s: +((t - c.t0) / 1000).toFixed(1), f: d === F.primaryDelay ? slim(f) : undefined,
         state: "pending", cost: F.stake + F.txCost, tok: 0, tok0: 0, got: 0, high: null, half: false, rec: false, pend: null, exits: [], twx: c.twx };
@@ -284,7 +286,7 @@ export class Flip {
     if (p.bench) run(); else this.at(F.exitDelay_s * 1000, run);
   }
   tick() {
-    this.runQueue(); const t = this.now(); if (this.enrich) this.enrich.tick();
+    this.runQueue(); const t = this.now(); if (this.enrich) this.enrich.tick(); if (this.live) this.live.tick().catch((e) => { this.st.lastErr = "live tick: " + String(e.message).slice(0, 80); });
     for (const c of this.coins.values()) { c.now = t;
       if (c.devSol >= F.devMin && t - c.t0 <= F.window_s * 1000) this.decide(c);
       if (c.ready && !c.viaFlip && c.devSol >= F.devMin) { const age = t - c.t0; if (c.s5 === undefined && age >= 5000) c.s5 = age <= 6500 ? this.snap(c) : false; if (c.s10 === undefined && age >= 10000) c.s10 = age <= 11500 ? this.snap(c) : false; /* a snapshot taken late is MISSING, never passed off as the 5 s / 10 s one (ChatGPT 23:14); each carries its actual age */ if (!c.labelled && age >= 21000) { c.labelled = true; this.labelRow(c); } }
@@ -293,7 +295,7 @@ export class Flip {
       if (c.valRow && !c.rechecked && t - c.t0 > 300000) { c.rechecked = true; this.chainRecheck(c); }
       if (!c.checked && c.pp && c.curve && t - c.t0 > 120000 && this.rpcUrl && this.valSt.asked < this.checkMax) { c.checked = true; this.chainCheck(c); }
       if (this.pos.some((p) => p.mint === c.mint && p.state === "open")) { this.manage(c); continue; }
-      const busy = this.pos.some((p) => p.mint === c.mint && (p.state === "pending" || p.pend)) || (c.flip && c.flip.tok > 0 && t - c.t0 < 600000); // flipski holding keeps a coin watched 10 min at most
+      const busy = this.pos.some((p) => p.mint === c.mint && (p.state === "pending" || p.pend)) || (c.flip && c.flip.tok > 0 && t - c.t0 < 600000) || (c.liveOrder != null && this.live && this.live.holds(c.mint)); /* a coin held with real money stays watched */ // flipski holding keeps a coin watched 10 min at most
       if (!busy && t - c.t0 > (this.rpcUrl && this.valSt.asked < this.checkMax ? 60000 : F.window_s * 1000 + 5000)) { /* a coin in the chain check stays subscribed 60 s: the same observation for every coin (ChatGPT 17:37) */ this.unsub(c.mint); if (this.ledger) this.ledger.unwatch(c.mint); if (t - c.lastT > F.watchAfter_s * 1000 || t - c.t0 > 3600e3) this.coins.delete(c.mint); }
     }
   }
@@ -321,7 +323,7 @@ export class Flip {
     const prim = BOOKS.map((b) => { const pol = polsOf(b)[0]; const L = this.pos.filter((p) => p.book === b && p.pol === pol && p.delay === F.primaryDelay); return { ...sumOf(L, b, pol, F.primaryDelay, (p) => this.mark(p)), one: oneAtATime(L, (p) => this.mark(p)) }; });
     const recent = this.pos.filter((p) => p.delay === F.primaryDelay && p.pol === polsOf(p.book)[0]).slice(-60).reverse().map((p) => ({ id: p.id, book: p.book, sym: p.sym, mint: p.mint, t: p.sigT, age_s: p.age_s, state: p.state, why: p.why, fillX: p.fillX, res: p.state === "closed" ? +p.res.toFixed(6) : p.state === "open" ? +this.mark(p).toFixed(6) : null, x: p.entryPx && this.coins.get(p.mint) ? +(this.price(this.coins.get(p.mint)) / p.entryPx).toFixed(3) : null, exits: p.exits, f: p.f, twx: p.twx || null, out: p.out || null }));
     const cost = (this.st.ppRaw ?? this.st.tradeMsgs) / 10000 * 0.01, flipCost = 0; // PumpPortal bills its messages; Helius flipski trades are not on its bill (ChatGPT 18:45)
-    return { at: t, labels: this.labelView(), ledger: this.ledger ? this.ledger.view() : null, val: this.valView(), since: this.st.since, st: { ...this.st, subs: this.subs.size, coins: this.coins.size, positions: this.pos.length }, data_sol: +(cost + flipCost).toFixed(4), stake_filled: +(this.pos.filter((p) => p.fillT).length * F.stake).toFixed(3), prim, rows, bench, recent, F };
+    return { at: t, live: this.live ? this.live.view() : null, labels: this.labelView(), ledger: this.ledger ? this.ledger.view() : null, val: this.valView(), since: this.st.since, st: { ...this.st, subs: this.subs.size, coins: this.coins.size, positions: this.pos.length }, data_sol: +(cost + flipCost).toFixed(4), stake_filled: +(this.pos.filter((p) => p.fillT).length * F.stake).toFixed(3), prim, rows, bench, recent, F };
   }
   mark(p) { if (p.state === "closed") return p.res; if (p.state !== "open") return 0; const c = this.coins.get(p.mint); return c ? p.got + this.valueOf(c, p.tok) - F.txCost - p.cost : p.got - p.cost; }
 }

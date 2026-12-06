@@ -53,8 +53,8 @@ export class LiveController {
   _committed() { let n = 0, sol = 0; for (const p of this.positions()) { n++; sol += p.prin ?? p.cost; } for (const o of this.unresolved()) if (o.side === "buy") { n++; sol += o.sol_in; } return { n, sol }; }
 
   /** a buy signal from the paper engine. Every refusal is returned with its reason (recorded by the caller on paper). */
-  async buy({ mint, book, mode, research = false, valueOf, signal = null, walletSol, min_tok = null, add = null }) { // add: ADD TO A HELD COIN (owner 5 Dec 18:49 UK) — the SOL to add (0.1 / 0.2), his double tap
-    const L = this.L, why = (w) => ({ ok: false, why: w }); let stake = add ?? L.stake_sol;
+  async buy({ mint, book, mode, research = false, valueOf, signal = null, walletSol, min_tok = null, add = null, stake: stakeOv = null }) { // stake: a SMALLER stake than the limit for one book (FLIP live 0.01 SOL, 6 Dec 2026) // add: ADD TO A HELD COIN (owner 5 Dec 18:49 UK) — the SOL to add (0.1 / 0.2), his double tap
+    const L = this.L, why = (w) => ({ ok: false, why: w }); let stake = add ?? (stakeOv > 0 && stakeOv <= L.stake_sol ? stakeOv : L.stake_sol);
     if (add != null) { if (![0.1, 0.2].includes(add)) return why("add 0.1 or 0.2 SOL"); if (!((this.inventory(mint)?.tok || 0) > 0)) return why("add: the coin is not held");
       // ONE ADD AT A TIME (owner: "you can't buy again for another 30 seconds… wait 10 seconds after buy is confirmed"): the last add must be finished
       // (confirmed, failed or expired) at least 10 s ago, and at least 30 s must have passed since it was asked
