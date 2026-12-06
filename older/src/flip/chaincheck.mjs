@@ -45,6 +45,11 @@ export function compare(ct, pp, { creator, ppFeat }) {
   const firstMissed = ct.trades.filter((x) => missed.includes(x.sig) && (x.created || x.slot === ct.createSlot)).length;
   const bySig = new Map(ct.trades.map((x) => [x.sig + "|" + (x.buy ? 1 : 0), x])); let wrongTrader = 0;
   for (const p of pp) { const c = bySig.get(p.sig + "|" + (p.buy ? 1 : 0)); if (c && c.owner !== p.trader) wrongTrader++; }
-  return { chain_trades: W.size - (W.has(ct.createSig) ? 1 : 0), pp_trades: pp.length, missed: missed.length, first_slot_missed: firstMissed, wrong_trader: wrongTrader, chain: cf, pp: ppFeat,
+  // the trades both saw: does PumpPortal give the same direction and SOL as the chain? (sums per transaction and wallet)
+  let matched = 0, sideWrong = 0, solGap = 0; const ppBy = new Map(); for (const p of pp) { const k = p.sig + "|" + p.trader; const o = ppBy.get(k) || { sol: 0 }; o.sol += p.buy ? p.sol : -p.sol; ppBy.set(k, o); }
+  const chBy = new Map(); for (const x of ct.trades) { const k = x.sig + "|" + x.owner; const o = chBy.get(k) || { sol: 0 }; o.sol += x.buy ? x.sol : -x.sol; chBy.set(k, o); }
+  for (const [k, o] of ppBy) { const c = chBy.get(k); if (!c) continue; matched++; if (Math.sign(o.sol) !== Math.sign(c.sol) && Math.abs(o.sol) > 1e-6) sideWrong++; solGap += Math.abs(o.sol - c.sol); }
+  const late = ct.createTime == null ? null : { s0_1: 0, s1_3: 0, s3_10: 0, s10_20: 0 }; if (late) for (const sg of missed) { const x = ct.trades.find((y) => y.sig === sg); const d = x.t - ct.createTime; late[d <= 1 ? "s0_1" : d <= 3 ? "s1_3" : d <= 10 ? "s3_10" : "s10_20"]++; }
+  return { matched, side_wrong: sideWrong, sol_gap: +solGap.toFixed(4), missed_when: late, chain_trades: W.size - (W.has(ct.createSig) ? 1 : 0), pp_trades: pp.length, missed: missed.length, first_slot_missed: firstMissed, wrong_trader: wrongTrader, chain: cf, pp: ppFeat,
     diff: ppFeat ? { buyers: ppFeat.buyers - cf.buyers, inflow: +(ppFeat.inflow - cf.inflow).toFixed(4), holders: ppFeat.holders - cf.holders, top10: +(ppFeat.top10 - cf.top10).toFixed(4) } : null };
 }
