@@ -29,7 +29,7 @@ export const F = {
   // PumpPortal PAID trade feed OFF (owner + ChatGPT, 6 Dec 20:25 UK): its data missed ~38% of trades; the 0.1 SOL wallet is kept for one timed
   // comparison with the Helius ledger. Free launch/migration events stay. Open paper positions are marked INTERRUPTED (not sold, not dropped).
   ppTrades: false,
-  epoch: Date.UTC(2026, 11, 6, 20, 46, 3), // results count from here: decisions on the Helius chain ledger
+  epoch: Date.UTC(2026, 11, 6, 22, 25, 0), // results count from here: Helius chain ledger + fills no longer refused by the old PumpPortal 'silent feed' check (fixed 22:20 UK)
 };
 const BOOKS = ["EARLY-FLOW", "EF-ANYTIME", "COPY-FIRST", "DEV-ONLY", "OPEN", "STRICT", "RED-FLAG"];
 const POLS = { "COPY-FIRST": ["SRC", "P"], _: ["P", "P0", "R2", "T70"] };
@@ -224,7 +224,8 @@ export class Flip {
   runQueue() { if (!this.queue) return; const t = this.now(); const due = this.queue.filter((q) => q.t <= t); this.queue = this.queue.filter((q) => q.t > t); for (const q of due) q.fn(); }
   fill(p) {
     const c = this.coins.get(p.mint); if (!c || p.state !== "pending") return;
-    if (this.timers && (!this.st.connected || this.now() - (this.st.lastMsg || 0) > 5000)) { p.state = "missed"; p.why = "feed down or silent at the fill — not counted as a fill"; p.closeT = this.now(); this.st.feedMiss = (this.st.feedMiss || 0) + 1; return; }
+    const lc = this.ledger ? this.ledger.coins.get(p.mint) : null; // the feed that matters: the Helius ledger for this coin (PumpPortal now only sends launches, often >5 s apart — 6 Dec 22:15 bug: every fill was refused as "silent")
+    if (this.timers && (this.ledger ? (!this.ledger.st.up || (lc && lc.broken)) : (!this.st.connected || this.now() - (this.st.lastMsg || 0) > 5000))) { p.state = "missed"; p.why = "feed down or silent at the fill — not counted as a fill"; p.closeT = this.now(); this.st.feedMiss = (this.st.feedMiss || 0) + 1; return; }
     if (c.viaFlip && !(c.curveT >= p.sigT)) { if (this.now() - p.sigT < 8000) return this.at(500, () => this.fill(p)); p.state = "missed"; p.why = "no curve reading within 8 s of flipski's buy"; p.closeT = this.now(); return; }
     const px = p.sigPx0 ? this.price(c) : (p.sigPx = this.price(c));
     if (px >= p.sigPx * F.missMove) { p.state = "missed"; p.why = `price ${(px / p.sigPx).toFixed(2)}× the decision price by the fill`; p.closeT = this.now(); return; }
