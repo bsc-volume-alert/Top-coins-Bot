@@ -7,7 +7,7 @@
 const RPC = process.env.ELYS_RPC || "https://rpc.elysium.kinetiq.xyz", PM = "0xe2e105d3f7209a9da11f83ccf3e7398a753823f1", HOOK = "0x6b1216a40b65c83e9c9e18a562c446697b8cf8ec";
 const T_INIT = "0xdd466e674ea557f56295e2d0218a125ea4b4f0f6f3307b95f85e6110838d6438", T_SWAP = "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f", ZERO_T = "0x" + "0".repeat(64);
 const HOURS = Math.min(Number(process.argv[3]) || 24, 96), t0 = Date.now(), nap = (ms) => new Promise((r) => setTimeout(r, ms)), hex = (n) => "0x" + n.toString(16), num = (h) => parseInt(h, 16); let rid = 0, calls = 0;
-async function rpc(m, p, tries = 4) { calls++; for (let i = 0; i < tries; i++) { try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++rid, method: m, params: p }), signal: AbortSignal.timeout(30000) });
+async function rpc(m, p, tries = 4) { calls++; for (let i = 0; i < tries; i++) { try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++rid, method: m, params: p }), signal: AbortSignal.timeout(15000) });
   const j = await r.json(); if (j.error) throw new Error(m + ": " + String(j.error.message).slice(0, 140)); return j.result; } catch (e) { if (i === tries - 1) throw e; await nap(800 * (i + 1)); } } }
 const words = (d) => { const o = []; for (let i = 2; i < d.length; i += 64) o.push(d.slice(i, i + 64)); return o; }, sInt = (w) => { const v = BigInt("0x" + w); return v >> 255n ? v - (1n << 256n) : v; };
 const mcH = (w) => { const p = (Number(BigInt("0x" + w)) / 2 ** 96) ** 2; return p > 0 ? 1e9 / p : null; };
@@ -17,14 +17,16 @@ const tHead = await bt(head), tBack = await bt(head - 50000), bps0 = (tHead - tB
 const anc = [[from, await bt(from)]]; // block → time by real timestamps every 20,000 blocks
 const T = (b) => { let i = anc.length - 1; while (i > 0 && anc[i][0] > b) i--; const [b0, s0] = anc[i], n = anc[i + 1]; return n ? s0 + ((b - b0) / (n[0] - b0)) * (n[1] - s0) : s0 + (b - b0) * bps0; };
 const P = new Map(); let nSw = 0, to = from - 1, stopped = false;
-for (let b = from, s = 4000; b <= head; ) { const e = Math.min(head, b + s - 1); let ls; try { ls = await rpc("eth_getLogs", [{ address: PM, topics: [[T_INIT, T_SWAP]], fromBlock: hex(b), toBlock: hex(e) }], 2); } catch (er) { if (s > 50) { s = Math.floor(s / 3); continue; } console.log("getLogs failed at", b, er.message); break; }
+let lastSay = 0; const READ_MS = 7.5 * 60000;
+for (let b = from, s = 4000; b <= head; ) { if (Date.now() - t0 > READ_MS) { stopped = true; console.log("time limit reached while reading, at block", b); break; } if (Date.now() - lastSay > 60000) { lastSay = Date.now(); console.log(`reading… block ${b} (${(((b - from) / (head - from)) * 100).toFixed(0)}%), step ${s}, ${calls} calls, ${((Date.now() - t0) / 1000).toFixed(0)} s`); }
+  const e = Math.min(head, b + s - 1); let ls; try { ls = await rpc("eth_getLogs", [{ address: PM, topics: [[T_INIT, T_SWAP]], fromBlock: hex(b), toBlock: hex(e) }], 2); } catch (er) { if (s > 50) { s = Math.floor(s / 3); continue; } console.log("getLogs failed at", b, er.message); break; }
   if (e - anc.at(-1)[0] >= 20000 || e === head) anc.push([e, await bt(e)]);
   ls.sort((x, y) => num(x.blockNumber) - num(y.blockNumber) || num(x.logIndex) - num(y.logIndex));
   for (const l of ls) { const w = words(l.data), bn = num(l.blockNumber);
     if (l.topics[0] === T_INIT) { if ("0x" + w[2].slice(24) !== HOOK || l.topics[2] !== ZERO_T) continue; P.set(l.topics[1], { b: bn, tx: l.transactionHash, mc0: mcH(w[3]), e0: null, dev: 0, L: 0, ev: [] }); continue; }
     const c = P.get(l.topics[1]); if (!c) continue; nSw++; const a0 = Number(sInt(w[0])) / 1e18, mc = mcH(w[2]), L = Number(BigInt("0x" + w[3])) / 1e18; if (L > 0) c.L = L;
     if (l.transactionHash === c.tx) { if (a0 < 0) c.dev += -a0; if (mc) c.e0 = mc; } else if (mc) c.ev.push([bn, mc, a0]); }
-  to = e; b = e + 1; if (s < 4000) s = Math.min(4000, s * 2); if (Date.now() - t0 > 10.5 * 60000) { stopped = true; console.log("time limit reached while reading"); break; } }
+  to = e; b = e + 1; if (s < 4000) s = Math.min(4000, s * 2); }
 const tEnd = T(to); for (const c of P.values()) { c.t = T(c.b); if (!c.e0) c.e0 = c.mc0; for (const e of c.ev) e[0] = T(e[0]); }
 const all = [...P.values()].filter((c) => c.e0 > 0), old = all.filter((c) => tEnd - c.t >= 3600); // judged only if at least 1 h of life was seen
 console.log(`HYPE $${hype} · blocks ${from}–${to} (${((tEnd - anc[0][1]) / 3600).toFixed(1)} h, ${stopped ? "CUT SHORT" : "complete"}) · ${all.length} Montra launches, ${nSw} trades · ${old.length} launches at least 1 h old are judged · rpc calls ${calls} · ${((Date.now() - t0) / 1000).toFixed(0)} s`);
