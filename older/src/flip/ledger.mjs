@@ -45,15 +45,23 @@ export class Ledger {
     return { sig, slot, idx: tx.transactionIndex ?? null, t: tx.blockTime ?? null, create, trades }; }
   /** the prefix up to the acknowledged slot: signatures from the standard index, every transaction fetched and decoded; the creation must be there */
   async prefix(c) {
-    try { c.subSlot = await this.rpc("getSlot", [{ commitment: "confirmed" }]);
-      for (let attempt = 0; attempt < 12 && !c.broken; attempt++) {
-        const sigs = ((await this.rpc("getSignaturesForAddress", [c.curve, { limit: 1000, commitment: "confirmed" }])) || []).filter((x) => !x.err && x.slot <= c.subSlot);
-        if (!sigs.some((x) => x.signature === c.createSig)) { await new Promise((r) => setTimeout(r, 700)); continue; } // the index has not caught up with the launch yet
-        const got = await Promise.all(sigs.map(async (x) => { const tx = await this.rpc("getTransaction", [x.signature, { commitment: "confirmed", encoding: "jsonParsed", maxSupportedTransactionVersion: 1 }]); this.st.prefixTx++; return tx ? this.decode(tx, x.signature, tx.slot, c.mint) : { sig: x.signature, bad: "transaction not returned" }; }));
-        const bad = got.find((e) => e.bad); if (bad) { c.why = bad.bad; break; } if (!got.some((e) => e.create)) { c.why = "creation event not decoded"; break; }
-        if (c.broken) break; c.ready = true; c.readyT = this.now(); this.st.ready++; this.st.readyMs.push(c.readyT - c.t0); if (this.st.readyMs.length > 2000) this.st.readyMs.shift();
-        const all = [...got, ...c.buf.filter((e) => !got.some((g) => g.sig === e.sig))]; c.buf = []; this.release(c, all); this.onReady(c.mint, { slot: c.subSlot, ms: c.readyT - c.t0, prefix: got.length }); return; }
-      if (!c.ready) { this.st.notReady++; c.why ||= c.broken ? "socket break" : "launch not in the index in time"; }
+    // FIX 6 Dec 20:45 UK: the launch message can come BEFORE the launch is confirmed — then the confirmed slot at the acknowledgement is older
+    // than the creation, the coin had no history yet, and the creation itself arrives on the stream. First 9 minutes: 7 of 11 coins never
+    // became ready because the creation was looked for below that slot.
+    try { c.subSlot = await this.rpc("getSlot", [{ commitment: "confirmed" }]); let ctx = null;
+      for (let a = 0; a < 25 && !ctx && !c.broken; a++) { ctx = await this.rpc("getTransaction", [c.createSig, { commitment: "confirmed", encoding: "jsonParsed", maxSupportedTransactionVersion: 1 }]); if (!ctx) await new Promise((r) => setTimeout(r, 400)); }
+      if (!ctx) { c.why = c.broken ? "socket break" : "launch not confirmed in time"; this.st.notReady++; return; }
+      const cev = this.decode(ctx, c.createSig, ctx.slot, c.mint); if (cev.bad || !cev.create) { c.why = cev.bad || "creation event not decoded"; this.st.notReady++; return; } c.createSlot = ctx.slot;
+      let got = [cev];
+      if (ctx.slot <= c.subSlot) { // the coin already had history when the stream started: everything from the creation to the acknowledged slot
+        let ok = false; for (let a = 0; a < 12 && !c.broken; a++) { const sigs = ((await this.rpc("getSignaturesForAddress", [c.curve, { limit: 1000, commitment: "confirmed" }])) || []).filter((x) => !x.err && x.slot <= c.subSlot);
+          if (!sigs.some((x) => x.signature === c.createSig)) { await new Promise((r) => setTimeout(r, 500)); continue; }
+          const more = await Promise.all(sigs.filter((x) => x.signature !== c.createSig).map(async (x) => { const tx = await this.rpc("getTransaction", [x.signature, { commitment: "confirmed", encoding: "jsonParsed", maxSupportedTransactionVersion: 1 }]); this.st.prefixTx++; return tx ? this.decode(tx, x.signature, tx.slot, c.mint) : { sig: x.signature, bad: "transaction not returned" }; }));
+          const bad = more.find((e) => e.bad); if (bad) { c.why = bad.bad; break; } got = got.concat(more); ok = true; break; }
+        if (!ok) { c.why ||= c.broken ? "socket break" : "launch not in the index in time"; this.st.notReady++; return; } }
+      if (c.broken) { c.why = "socket break"; this.st.notReady++; return; }
+      c.ready = true; c.readyT = this.now(); this.st.ready++; this.st.readyMs.push(c.readyT - c.t0); if (this.st.readyMs.length > 2000) this.st.readyMs.shift();
+      const all = [...got, ...c.buf.filter((e) => !got.some((g) => g.sig === e.sig))]; c.buf = []; this.release(c, all); this.onReady(c.mint, { slot: c.subSlot, createSlot: c.createSlot, ms: c.readyT - c.t0, prefix: got.length });
     } catch (e) { this.st.lastErr = String(e.message).slice(0, 120); c.why = "rpc " + String(e.message).slice(0, 60); this.st.notReady++; }
   }
   release(c, evs) { evs.sort((a, b) => (a.slot - b.slot) || ((a.idx ?? 0) - (b.idx ?? 0))); for (const e of evs) { if (c.seen.has(e.sig) || e.bad) continue; c.seen.add(e.sig); for (const x of e.trades) { this.st.events++; c.applied++; this.onEvent(c.mint, { ...x, sig: e.sig, slot: e.slot, t: e.t, inCreate: e.create }); } } }
