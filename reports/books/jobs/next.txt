@@ -1,1 +1,1 @@
-sv2056 svc_state.mjs DB
+ds2102 montra_devscan.mjs DB 50
