@@ -12,32 +12,36 @@
 import { eventsOf } from "./chaincheck.mjs";
 
 export class Ledger {
-  constructor({ WS, atlasUrl, rpcUrl, fetchImpl = globalThis.fetch, log = () => {}, now = () => Date.now(), onEvent = () => {}, onReady = () => {} } = {}) {
-    Object.assign(this, { WS, atlasUrl, rpcUrl, fetch: fetchImpl, log, now, onEvent, onReady }); this.coins = new Map(); this.byId = new Map(); this.bySub = new Map(); this.nid = 100;
+  constructor({ WS, atlasUrl, rpcUrl, fetchImpl = globalThis.fetch, log = () => {}, now = () => Date.now(), onEvent = () => {}, onReady = () => {}, capMB = 2000 } = {}) {
+    Object.assign(this, { WS, atlasUrl, rpcUrl, fetch: fetchImpl, log, now, onEvent, onReady }); this.capBytes = capMB * 1e6; this.coins = new Map(); this.byId = new Map(); this.bySub = new Map(); this.nid = 100;
     this.st = { up: false, bytes: 0, msgs: 0, events: 0, watched: 0, ready: 0, notReady: 0, prefixTx: 0, rpcCalls: 0, rpcBytes: 0, breaks: 0, readyMs: [], lastErr: null };
   }
   start() { if (!this.WS || !this.atlasUrl) { this.log("[ledger] no Helius socket — not started"); return; } this.connect(); }
   connect() {
     const ws = new this.WS(this.atlasUrl); this.ws = ws;
     ws.on("open", () => { this.st.up = true; this.log("[ledger] Helius socket up"); });
-    ws.on("message", (b) => { this.st.bytes += b.length ?? Buffer.byteLength(String(b)); this.st.msgs++; let j; try { j = JSON.parse(b); } catch { return; } this.onMsg(j); });
+    ws.on("message", (b) => { const n = b.length ?? Buffer.byteLength(String(b)); this.st.bytes += n; this.dayBytes(n); this.st.msgs++; let j; try { j = JSON.parse(b); } catch { return; } this.lastBytes = n; this.onMsg(j); });
     const down = () => { if (this.ws !== ws) return; this.ws = null; this.st.up = false; this.st.breaks++; // a break: every coin being watched loses its continuity
       for (const c of this.coins.values()) { c.broken = true; c.subId = null; } this.byId.clear(); this.bySub.clear(); setTimeout(() => { this.connect(); for (const c of this.coins.values()) if (c.keep) this.subscribe(c); }, 2000); };
     ws.on("close", down); ws.on("error", (e) => { this.st.lastErr = String(e.message).slice(0, 100); try { ws.close(); } catch {} });
   }
+  /** DAILY BUDGET (6 Dec 21:00 UK: 224 MB in 9 min ≈ 700k credits/day, over the plan): stream bytes per UTC day; over the cap only coins
+   *  the books HOLD stay watched (new coins are not taken: NOT_DECIDABLE, reason "Helius daily cap") */
+  dayBytes(n) { const d = new Date(this.now()).toISOString().slice(0, 10); if (this.st.day !== d) { this.st.day = d; this.st.dayBytes = 0; } this.st.dayBytes += n; }
+  overCap() { return (this.st.dayBytes || 0) > this.capBytes; }
   send(o) { try { if (this.ws && this.ws.readyState === 1) { this.ws.send(JSON.stringify(o)); return true; } } catch {} return false; }
   async rpc(method, params) { this.st.rpcCalls++; const r = await this.fetch(this.rpcUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }); const t = await r.text(); this.st.rpcBytes += t.length; const j = JSON.parse(t); if (j.error) throw new Error(method + ": " + (j.error.message || "error")); return j.result; }
   /** start watching a new coin (keep = stay subscribed after the decision window, e.g. while a paper position is open) */
   watch({ mint, curve, createSig, t0 }) {
-    if (this.coins.has(mint) || !curve) return; const c = { mint, curve, createSig, t0, buf: [], seen: new Set(), ready: false, broken: false, keep: true, subId: null, subSlot: null, applied: 0 };
+    if (this.coins.has(mint) || !curve) return; if (this.overCap()) { this.st.capSkips = (this.st.capSkips || 0) + 1; return; } const c = { mint, curve, createSig, t0, buf: [], seen: new Set(), ready: false, broken: false, keep: true, subId: null, subSlot: null, applied: 0 };
     this.coins.set(mint, c); this.st.watched++; this.subscribe(c);
   }
   subscribe(c) { const id = this.nid++; this.byId.set(id, c.mint); c.reqId = id;
-    if (!this.send({ jsonrpc: "2.0", id, method: "transactionSubscribe", params: [{ accountInclude: [c.curve], failed: false, vote: false }, { commitment: "confirmed", encoding: "jsonParsed", transactionDetails: "full", maxSupportedTransactionVersion: 1 }] })) c.broken = true; }
-  unwatch(mint) { const c = this.coins.get(mint); if (!c) return; if (c.subId != null) { this.send({ jsonrpc: "2.0", id: this.nid++, method: "transactionUnsubscribe", params: [c.subId] }); this.bySub.delete(c.subId); } this.coins.delete(mint); }
+    if (!this.send({ jsonrpc: "2.0", id, method: "transactionSubscribe", params: [{ accountInclude: [c.curve], failed: false, vote: false }, { commitment: "confirmed", encoding: "base64", transactionDetails: "full", maxSupportedTransactionVersion: 1 }] })) c.broken = true; } // base64 body: ~1/3 the bytes of jsonParsed; pump.fun events are read from the logs in meta
+  unwatch(mint) { const c = this.coins.get(mint); if (!c) return; const kb = (c.bytes || 0) / 1e3; (this.perCoin ||= []).push(kb); if (this.perCoin.length > 500) this.perCoin.shift(); if (c.subId != null) { this.send({ jsonrpc: "2.0", id: this.nid++, method: "transactionUnsubscribe", params: [c.subId] }); this.bySub.delete(c.subId); } this.coins.delete(mint); }
   onMsg(j) {
     if (j.id != null && j.result != null && this.byId.has(j.id)) { const c = this.coins.get(this.byId.get(j.id)); this.byId.delete(j.id); if (!c) return; c.subId = j.result; this.bySub.set(j.result, c.mint); c.ackT = this.now(); if (!c.ready && !c.broken && c.subSlot == null) this.prefix(c); return; }
-    if (j.method !== "transactionNotification") return; const r = j.params?.result, c = this.coins.get(this.bySub.get(j.params?.subscription)); if (!c || !r?.transaction?.meta || r.transaction.meta.err) return;
+    if (j.method !== "transactionNotification") return; const r = j.params?.result, c = this.coins.get(this.bySub.get(j.params?.subscription)); if (c) c.bytes = (c.bytes || 0) + (this.lastBytes || 0); if (!c || !r?.transaction?.meta || r.transaction.meta.err) return;
     const ev = this.decode(r.transaction, r.signature, r.slot, c.mint); if (!ev) return; if (c.ready) this.release(c, [ev]); else c.buf.push(ev);
   }
   decode(tx, sig, slot, mint) { sig = sig || tx.transaction?.signatures?.[0]; const evs = eventsOf(tx); if (evs.truncated) return { sig, slot, bad: "truncated log" };
@@ -66,5 +70,5 @@ export class Ledger {
   }
   release(c, evs) { evs.sort((a, b) => (a.slot - b.slot) || ((a.idx ?? 0) - (b.idx ?? 0))); for (const e of evs) { if (c.seen.has(e.sig) || e.bad) continue; c.seen.add(e.sig); for (const x of e.trades) { this.st.events++; c.applied++; this.onEvent(c.mint, { ...x, sig: e.sig, slot: e.slot, t: e.t, inCreate: e.create }); } } }
   view() { const a = [...this.st.readyMs].sort((p, q) => p - q), q = (f) => (a.length ? a[Math.min(a.length - 1, Math.floor(f * a.length))] : null);
-    return { ...this.st, readyMs: undefined, ready_p50_ms: q(0.5), ready_p95_ms: q(0.95), ready_by20: a.length ? +(a.filter((x) => x <= 20000).length / Math.max(1, this.st.watched)).toFixed(3) : null, mb: +(this.st.bytes / 1e6).toFixed(2), rpc_mb: +(this.st.rpcBytes / 1e6).toFixed(2), credits_ws_est: Math.round(this.st.bytes / 1e6 * 20), watching: this.coins.size }; }
+    return { ...this.st, readyMs: undefined, ready_p50_ms: q(0.5), ready_p95_ms: q(0.95), ready_by20: a.length ? +(a.filter((x) => x <= 20000).length / Math.max(1, this.st.watched)).toFixed(3) : null, mb: +(this.st.bytes / 1e6).toFixed(2), rpc_mb: +(this.st.rpcBytes / 1e6).toFixed(2), credits_ws_est: Math.round(this.st.bytes / 1e6 * 20), watching: this.coins.size, day_mb: +((this.st.dayBytes || 0) / 1e6).toFixed(1), cap_mb: this.capBytes / 1e6, per_coin_kb: (() => { const a = [...(this.perCoin || [])].sort((x, y) => x - y); return a.length ? { median: Math.round(a[Math.floor(a.length / 2)]), p95: Math.round(a[Math.floor(a.length * 0.95)]), max: Math.round(a[a.length - 1]), n: a.length } : null; })(), heaviest: [...this.coins.values()].sort((a, b) => (b.bytes || 0) - (a.bytes || 0)).slice(0, 5).map((c) => ({ mint: c.mint, mb: +((c.bytes || 0) / 1e6).toFixed(1) })) }; }
 }
