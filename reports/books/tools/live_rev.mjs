@@ -1,4 +1,5 @@
-// READ-ONLY: which commit the running bot was started from, and the live limits in force (reserve, stake). usage: node live_rev.mjs <database>
-import { readFileSync, existsSync, statSync } from "node:fs";
-for (const d of ["/root/older", "/root/older/older", "/root/Top-coins-Bot"]) { try { const h = readFileSync(d + "/.git/HEAD", "utf8").trim(); const ref = h.startsWith("ref:") ? readFileSync(d + "/.git/" + h.slice(5).trim(), "utf8").trim() : h; console.log(d, "HEAD", ref.slice(0, 10), "fetched", existsSync(d + "/.git/FETCH_HEAD") ? statSync(d + "/.git/FETCH_HEAD").mtime.toISOString() : "?"); } catch {} }
-try { const s = readFileSync("/root/older/older/src/spec.mjs", "utf8"); console.log("spec reserve:", (s.match(/reserve_sol: [^ ]+/) || ["none"])[0]); } catch (e) { console.log("spec not read", e.message); }
+// READ-ONLY: which code the running bot uses — the spec's live reserve and the git commit of the bot folder. usage: node live_rev.mjs <database>
+import { readFileSync, statSync, existsSync } from "node:fs"; import { fileURLToPath } from "node:url"; import { dirname, resolve } from "node:path";
+const here = dirname(fileURLToPath(import.meta.url)), bot = resolve(here, ".."); console.log("tool at", here, "bot folder", bot);
+try { const s = readFileSync(bot + "/src/spec.mjs", "utf8"); console.log("spec reserve:", (s.match(/reserve_sol: [^ ]+/) || ["none"])[0], "· spec modified", statSync(bot + "/src/spec.mjs").mtime.toISOString()); } catch (e) { console.log("spec not read", e.message); }
+for (let d = bot, i = 0; i < 4; i++, d = resolve(d, "..")) if (existsSync(d + "/.git")) { try { const h = readFileSync(d + "/.git/HEAD", "utf8").trim(); console.log(d, "HEAD", h.startsWith("ref:") ? readFileSync(d + "/.git/" + h.slice(5).trim(), "utf8").trim().slice(0, 10) : h.slice(0, 10)); } catch (e) { console.log(d, e.message); } break; }
