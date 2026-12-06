@@ -90,7 +90,7 @@ export class Flip {
       ws.on("message", async (b) => { let j; try { j = JSON.parse(b); } catch { return; } if (j.method !== "transactionNotification") return; const r = j.params?.result, tx = r?.transaction; if (!tx?.meta || tx.meta.err) return;
         this.st.heliusTx = (this.st.heliusTx || 0) + 1; if (!this.ww) this.ww = await import("../walletwatch.mjs");
         for (const x of this.ww.trades(tx, FLIPSKI)) { const post = (tx.meta.postTokenBalances || []).find((q) => q.owner === FLIPSKI && q.mint === x.mint);
-          this.onMsg({ signature: r.signature, txType: x.side, mint: x.mint, traderPublicKey: FLIPSKI, tokenAmount: x.tokens, solAmount: x.sol, newTokenBalance: post ? Number(post.uiTokenAmount?.uiAmount ?? 0) : x.side === "sell" ? 0 : undefined, via: "helius" }); } });
+          this.onMsg({ signature: r.signature, slot: r.slot ?? null, txType: x.side, mint: x.mint, traderPublicKey: FLIPSKI, tokenAmount: x.tokens, solAmount: x.sol, newTokenBalance: post ? Number(post.uiTokenAmount?.uiAmount ?? 0) : x.side === "sell" ? 0 : undefined, via: "helius" }); } });
       const again = () => { this.st.helius = false; setTimeout(conn, backoff); backoff = Math.min(backoff * 2, 30000); }; ws.on("close", again); ws.on("error", () => { try { ws.close(); } catch {} }); };
     conn();
   }
@@ -185,10 +185,10 @@ export class Flip {
   snap(c) { const f = features(c); return { age_s: +f.age_s.toFixed(1), dev: +f.devSol.toFixed(3), devPct: +(f.devPct * 100).toFixed(2), buyers: f.buyers, inflow: +f.inflow.toFixed(3), holders: f.holders, top10: +(f.top10 * 100).toFixed(1),
     px: f.px != null ? +f.px.toFixed(3) : null, devSold: +(f.devSold * 100).toFixed(0), bundle: !!f.bundle, sniper: !!f.sniper, vol: +c.vol.toFixed(3), trades: c.trades, tw: !!c.tw }; }
   flipLabel(c, m) { const t = this.now(), age = +((t - c.t0) / 1000).toFixed(1); const row = this.labelBy?.get(c.mint);
-    const at = c.ready && !c.viaFlip ? this.snap(c) : null; const fl = { det_t: t, age_s: age, first_sol: +(Number(m.solAmount) || 0).toFixed(3), at };
+    const at = c.ready && !c.viaFlip ? this.snap(c) : null; const fl = { det_t: t, sig: m.signature || null, slot: m.slot ?? null, age_s: age, at_is: "state when his trade was DETECTED — may already include his own buy", first_sol: +(Number(m.solAmount) || 0).toFixed(3), at };
     if (row) { if (!row.flip) { row.flip = fl; row.flip_late = true; } return; } c.flipAt = fl; }
   labelRow(c) { const twx = c.twx ? { kind: c.twx.kind, user: c.twx.tweet?.author || c.twx.best?.user || null, followers: c.twx.tweet?.author_followers ?? c.twx.best?.followers ?? null, type: c.twx.tweet?.type || (c.twx.best ? "profile" : c.twx.kind), of: c.twx.tweet?.of?.user || null } : null;
-    const row = { mint: c.mint, sym: c.sym, name: c.name, creator: c.creator, t0: c.t0, tw: c.tw?.link || null, twx, s5: c.s5 || null, s10: c.s10 || null, s20: this.snap(c), flip: c.flipAt || null };
+    const row = { mint: c.mint, sym: c.sym, name: c.name, creator: c.creator, t0: c.t0, tw: c.tw?.link || null, twx, s5: c.s5 || null, s10: c.s10 || null, s20: this.snap(c), p_ref_age_s: +((this.now() - c.t0) / 1000).toFixed(1), flip: c.flipAt || null }; // p_ref: the price the outcome multiples are measured against, taken now (≈21 s), with its real age
     (this.labels ||= []).push(row); if (this.labels.length > 5000) this.labels.shift(); (this.labelBy ||= new Map()).set(c.mint, row); if (this.labelBy.size > 5000) this.labelBy.delete(this.labelBy.keys().next().value);
     row.seen_before = (this.byCreator?.get(c.creator) || 1) - 1; // this creator's earlier launches seen by the bot since it started
     if (this.labelFile) { try { appendFileSync(this.labelFile, JSON.stringify(row) + "\n"); } catch {} }
@@ -287,7 +287,7 @@ export class Flip {
     this.runQueue(); const t = this.now(); if (this.enrich) this.enrich.tick();
     for (const c of this.coins.values()) { c.now = t;
       if (c.devSol >= F.devMin && t - c.t0 <= F.window_s * 1000) this.decide(c);
-      if (c.ready && !c.viaFlip && c.devSol >= F.devMin) { const age = t - c.t0; if (!c.s5 && age >= 5000) c.s5 = this.snap(c); if (!c.s10 && age >= 10000) c.s10 = this.snap(c); if (!c.labelled && age >= 21000) { c.labelled = true; this.labelRow(c); } }
+      if (c.ready && !c.viaFlip && c.devSol >= F.devMin) { const age = t - c.t0; if (c.s5 === undefined && age >= 5000) c.s5 = age <= 6500 ? this.snap(c) : false; if (c.s10 === undefined && age >= 10000) c.s10 = age <= 11500 ? this.snap(c) : false; /* a snapshot taken late is MISSING, never passed off as the 5 s / 10 s one (ChatGPT 23:14); each carries its actual age */ if (!c.labelled && age >= 21000) { c.labelled = true; this.labelRow(c); } }
       if (this.ledger && !c.ready && !c.nd && c.devSol >= F.devMin && !c.viaFlip && t - c.t0 > F.window_s * 1000) { c.nd = true; this.st.notDecidable = (this.st.notDecidable || 0) + 1; this.logEval({ kind: "not_decidable", t, mint: c.mint, sym: c.sym, why: this.ledger.coins.get(c.mint)?.why || "not ready by 20 s" }); }
       if (!this.st.connected && t - c.t0 <= 60000) c.gap = true; // PumpPortal was down during this coin's watch
       if (c.valRow && !c.rechecked && t - c.t0 > 300000) { c.rechecked = true; this.chainRecheck(c); }
