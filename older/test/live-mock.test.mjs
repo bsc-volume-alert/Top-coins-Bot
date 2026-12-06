@@ -133,3 +133,9 @@ test("ADD TO A HELD COIN (owner 5 Dec 18:49 UK): only a held coin, only 0.1 / 0.
   at(T + 31); assert.equal((await buyA(lc, A, { add: 0.2 })).ok, true);
   assert.match((await buyA(lc, A)).why, /already held/, "an ordinary buy of a held coin is still refused");
 });
+
+test("SPEND TO THE END (owner 6 Dec 03:05 UK): with too little for a full stake, the last buy uses what is left after its fee allowance (≥ 0.01 SOL)", async () => {
+  const { lc } = mk({ limits: { stake_sol: 0.05, reserve_sol: 0, spend_to_end: true, min_last_sol: 0.01, max_open_sol: 10, daily_loss_sol: null } }); await ready(lc);
+  const r = await buyA(lc, A, { walletSol: 0.0572 }); assert.equal(r.ok, true, r.why); assert.equal(lc.db.prepare("SELECT sol_in FROM orders").get().sol_in, 0.0497);
+  assert.match((await buyA(lc, "MintBBBpump", { walletSol: 0.015 })).why, /reserve/, "under 0.01 left after fees: no buy");
+});

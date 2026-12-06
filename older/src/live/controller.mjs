@@ -54,7 +54,7 @@ export class LiveController {
 
   /** a buy signal from the paper engine. Every refusal is returned with its reason (recorded by the caller on paper). */
   async buy({ mint, book, mode, research = false, valueOf, signal = null, walletSol, min_tok = null, add = null }) { // add: ADD TO A HELD COIN (owner 5 Dec 18:49 UK) — the SOL to add (0.1 / 0.2), his double tap
-    const L = this.L, why = (w) => ({ ok: false, why: w }), stake = add ?? L.stake_sol;
+    const L = this.L, why = (w) => ({ ok: false, why: w }); let stake = add ?? L.stake_sol;
     if (add != null) { if (![0.1, 0.2].includes(add)) return why("add 0.1 or 0.2 SOL"); if (!((this.inventory(mint)?.tok || 0) > 0)) return why("add: the coin is not held");
       // ONE ADD AT A TIME (owner: "you can't buy again for another 30 seconds… wait 10 seconds after buy is confirmed"): the last add must be finished
       // (confirmed, failed or expired) at least 10 s ago, and at least 30 s must have passed since it was asked
@@ -74,7 +74,10 @@ export class LiveController {
     if (add == null && (this.inventory(mint)?.tok || 0) > 0) return why("already held (one position per coin)");
     const c = this._committed(); if (c.n >= L.max_positions) return why(`${c.n} positions/pending: limit ${L.max_positions}`);
     if (c.sol + stake > L.max_open_sol + 1e-9) return why(`open ${c.sol.toFixed(3)} SOL + ${stake}: limit ${L.max_open_sol}`);
-    if (walletSol !== undefined) { if (walletSol == null) return why("wallet balance not read yet (or older than 5 minutes)"); const pend = this.unresolved().filter((o) => o.side === "buy").reduce((a, o) => a + o.sol_in + BUY_PAD, 0), held = this.positions().length; walletSol = walletSol - pend - EXIT_PAD * held; /* ChatGPT check of 56ed5f1, finding 2: EVERY buy still in flight is reserved at its stake + the most its fees and token account can cost; each coin held keeps its sale's fees */ if (walletSol - stake - BUY_PAD < L.reserve_sol) return why(`wallet ${walletSol.toFixed(4)} SOL: a buy would leave less than the ${L.reserve_sol} SOL reserve`); }
+    if (walletSol !== undefined) { if (walletSol == null) return why("wallet balance not read yet (or older than 5 minutes)"); const pend = this.unresolved().filter((o) => o.side === "buy").reduce((a, o) => a + o.sol_in + BUY_PAD, 0), held = this.positions().length; walletSol = walletSol - pend - EXIT_PAD * held; /* ChatGPT check of 56ed5f1, finding 2: EVERY buy still in flight is reserved at its stake + the most its fees and token account can cost; each coin held keeps its sale's fees */ if (walletSol - stake - BUY_PAD < L.reserve_sol) { // SPEND TO THE END (owner 6 Dec 03:05 UK: "just spend until we have nothing left"): the last buy is smaller — whatever is left after
+        // its own fee allowance — as long as it is at least min_last_sol; below that the wallet really is empty
+        const last = Math.floor((walletSol - BUY_PAD - L.reserve_sol) * 1e4) / 1e4; if (add == null && L.spend_to_end && last >= (L.min_last_sol ?? 0.01)) stake = last;
+        else return why(`wallet ${walletSol.toFixed(4)} SOL: a buy would leave less than the ${L.reserve_sol} SOL reserve`); } }
     if (L.daily_loss_sol != null && this.dayLoss(valueOf) >= L.daily_loss_sol) { this.pauseBuys(true, "daily loss limit"); return why("daily loss limit reached: new buys paused"); }
     return this._send({ mint, side: "buy", by: add != null ? "add" : "rule", book, sol_in: stake, tok_in: null, signal: signal == null ? null : String(signal), min_tok });
   }
