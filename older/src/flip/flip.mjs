@@ -19,6 +19,7 @@
 //   get the stake back after costs, trail the rest 30%. T70 = plain 70% trail. SRC (COPY only) = flipski's sell fractions.
 //   A triggered sale is executed 2 s later at the curve then; while it is pending no other rule can send a second sale.
 import { readFileSync, writeFileSync, existsSync, renameSync } from "node:fs";
+import { chainTrades, compare } from "./chaincheck.mjs";
 
 export const FLIPSKI = "CyaE1VxvBrahnPWkqm5VsdCvyS2QmNht2UFrKJHga54o";
 export const F = {
@@ -55,8 +56,8 @@ export const RULES = {
 };
 
 export class Flip {
-  constructor({ log = () => {}, file = null, apiKey = null, WebSocket = null, fetchImpl = globalThis.fetch, now = () => Date.now(), timers = true } = {}) {
-    Object.assign(this, { log, file, apiKey, WS: WebSocket, fetch: fetchImpl, now, timers });
+  constructor({ log = () => {}, file = null, apiKey = null, WebSocket = null, fetchImpl = globalThis.fetch, now = () => Date.now(), timers = true, rpcUrl = null, checkMax = 300 } = {}) {
+    Object.assign(this, { log, file, apiKey, WS: WebSocket, fetch: fetchImpl, now, timers, rpcUrl, checkMax }); this.val = []; this.valSt = { asked: 0, done: 0, failed: 0, bytes: 0 };
     this.coins = new Map(); this.recent = new Map(); this.pos = []; this.nid = 1; this.subs = new Set(); this.ws = null;
     this.st = { since: now(), creates: 0, dev1: 0, tradeMsgs: 0, flipMsgs: 0, migrations: 0, connects: 0, connected: false, lastMsg: null, errors: 0, lastErr: null, pp: null, tw_ok: 0, tw_fail: 0, signals: 0 };
     this.restore();
@@ -101,7 +102,7 @@ export class Flip {
   newCoin(m, t) { return { mint: m.mint, sym: m.symbol || "?", name: m.name || "", creator: m.traderPublicKey, t0: t, devSol: Number(m.solAmount) || 0, devTok: Number(m.initialBuy) || 0,
     vS: Number(m.vSolInBondingCurve) || 30, vT: Number(m.vTokensInBondingCurve) || 1.073e9, vS0: Number(m.vSolInBondingCurve) || 30, vT0: Number(m.vTokensInBondingCurve) || 1.073e9,
     uri: m.uri || null, tw: null, bal: new Map(m.initialBuy > 0 ? [[m.traderPublicKey, Number(m.initialBuy)]] : []), sol: new Map(), devSoldTok: 0, vol: 0, bundle: false, sniper: false,
-    decided: {}, trades: 0, migrated: null, now: t, lastT: t, flip: null }; }
+    decided: {}, trades: 0, migrated: null, now: t, lastT: t, flip: null, curve: m.bondingCurveKey || null, pp: [] }; }
   onCreate(m) {
     const t = this.now(); this.st.creates++; const dev = Number(m.solAmount) || 0;
     this.recent.set(m.mint, { m, t }); if (this.recent.size > 5000) for (const [k, v] of this.recent) { if (t - v.t > F.keepAll_s * 1000) this.recent.delete(k); else break; }
@@ -128,6 +129,23 @@ export class Flip {
     c.twx = { kind: v.kind, ms: this.now() - t0, at_s: +((this.now() - c.t0) / 1000).toFixed(1), best: v.best, accounts: v.accounts.slice(0, 4), tweet: v.tweet };
     for (const p of this.pos) if (p.mint === c.mint) p.twx = c.twx;
   }
+  /** THE CHAIN CHECK (owner 6 Dec 16:24 UK; src/flip/chaincheck.mjs): one Helius call per coin, ~40 s after launch — PumpPortal vs the chain */
+  async chainCheck(c) {
+    this.valSt.asked++; let txs = null;
+    try { const r = await this.fetch(this.rpcUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getTransactionsForAddress", params: [c.curve, { transactionDetails: "full", limit: 100, sortOrder: "asc", encoding: "jsonParsed", maxSupportedTransactionVersion: 1, filters: { status: "succeeded" } }] }) });
+      const txt = await r.text(); this.valSt.bytes += txt.length; const j = JSON.parse(txt); if (j.error) throw new Error(j.error.message || "rpc error"); txs = j.result?.data || []; }
+    catch (e) { this.valSt.failed++; this.valSt.lastErr = String(e.message).slice(0, 120); return; }
+    try { const ct = chainTrades(txs, { mint: c.mint, curve: c.curve }); const f = c.feat20; const ppFeat = { buyers: f.buyers, inflow: +f.inflow.toFixed(4), holders: f.holders, top10: +f.top10.toFixed(4), bundle: f.bundle, sniper: f.sniper };
+      const r = compare(ct, c.pp, { creator: c.creator, ppFeat }); const chainF = { ...f, buyers: r.chain.buyers, inflow: r.chain.inflow, holders: r.chain.holders, top10: r.chain.top10, bundle: r.chain.same_slot, sniper: r.chain.early_2_slots, age_s: 20 };
+      const books = {}; for (const b of Object.keys(RULES)) { const a = !!RULES[b]({ ...f, age_s: 20 }), z = !!RULES[b](chainF); if (a !== z) books[b] = a ? "PumpPortal yes, chain no" : "PumpPortal no, chain yes"; }
+      this.val.push({ mint: c.mint, sym: c.sym, t: c.t0, ...r, books, full: txs.length >= 100 }); if (this.val.length > 400) this.val.shift(); this.valSt.done++;
+    } catch (e) { this.valSt.failed++; this.valSt.lastErr = "compare " + String(e.message).slice(0, 100); }
+  }
+  valView() { const V = this.val, n = V.length; if (!n) return { ...this.valSt, n: 0 }; const sum = (f) => V.reduce((s, x) => s + f(x), 0), abs = (k) => +(sum((x) => Math.abs(x.diff?.[k] || 0)) / n).toFixed(3);
+    const ct = sum((x) => x.chain_trades); const bk = {}; for (const x of V) for (const [b, w] of Object.entries(x.books)) { bk[b] ||= { pp_yes_chain_no: 0, pp_no_chain_yes: 0 }; bk[b][w.startsWith("PumpPortal yes") ? "pp_yes_chain_no" : "pp_no_chain_yes"]++; }
+    return { ...this.valSt, n, chain_trades: ct, missed: sum((x) => x.missed), coverage: ct ? +(1 - sum((x) => x.missed) / ct).toFixed(4) : null, first_slot_missed: sum((x) => x.first_slot_missed), wrong_trader: sum((x) => x.wrong_trader), routed: sum((x) => x.chain.routed),
+      mean_abs_diff: { buyers: abs("buyers"), inflow: abs("inflow"), holders: abs("holders"), top10: abs("top10") }, bundle_mismatch: V.filter((x) => !!x.pp?.bundle !== x.chain.same_slot).length, sniper_mismatch: V.filter((x) => !!x.pp?.sniper !== x.chain.early_2_slots).length,
+      books: bk, over100: V.filter((x) => x.full).length, calls: this.valSt.asked, mb: +(this.valSt.bytes / 1e6).toFixed(1), recent: V.slice(-25).reverse() }; }
   onTrade(m) {
     const c = this.coins.get(m.mint), t = this.now(); c.now = t; c.lastT = t; c.trades++;
     const w = m.traderPublicKey, tok = Number(m.tokenAmount) || 0, sol = Number(m.solAmount) || 0, buy = m.txType === "buy";
@@ -137,7 +155,7 @@ export class Flip {
     if (buy && w !== c.creator) { const dt = t - c.t0; if (dt <= 400) c.bundle = true; if (dt <= 2000) c.sniper = true; }
     const vS = Number(m.vSolInBondingCurve), vT = Number(m.vTokensInBondingCurve);
     if (vS > 0 && vT > 0) { c.vS = vS; c.vT = vT; c.pxTrade = null; c.curveT = t; } else if (tok > 0 && sol > 0 && (c.migrated || (m.pool && m.pool !== "pump"))) { c.pxTrade = sol / tok; if (!c.migrated) c.migrated = t; c.pxApprox = true; } else this.st.noReserves = (this.st.noReserves || 0) + 1; // after migration: last trade's price
-    if (t - c.t0 <= F.window_s * 1000) this.decide(c);
+    if (t - c.t0 <= F.window_s * 1000) { this.decide(c); if (c.pp && m.signature) c.pp.push({ sig: m.signature, trader: w, buy, sol, tok }); }
     this.manage(c);
   }
   price(c) { return c.pxTrade != null ? c.pxTrade : c.vS / c.vT; }
@@ -206,6 +224,8 @@ export class Flip {
     this.runQueue(); const t = this.now();
     for (const c of this.coins.values()) { c.now = t;
       if (c.devSol >= F.devMin && t - c.t0 <= F.window_s * 1000) this.decide(c);
+      if (!c.feat20 && c.pp && t - c.t0 > F.window_s * 1000) c.feat20 = features(c);
+      if (c.feat20 && !c.checked && c.curve && t - c.t0 > 40000 && this.rpcUrl && this.valSt.asked < this.checkMax) { c.checked = true; this.chainCheck(c); }
       if (this.pos.some((p) => p.mint === c.mint && p.state === "open")) { this.manage(c); continue; }
       const busy = this.pos.some((p) => p.mint === c.mint && p.state === "pending") || (c.flip && c.flip.tok > 0);
       if (!busy && t - c.t0 > F.window_s * 1000 + 5000) { this.unsub(c.mint); if (t - c.lastT > F.watchAfter_s * 1000 || t - c.t0 > 3600e3) this.coins.delete(c.mint); }
@@ -228,7 +248,7 @@ export class Flip {
     const prim = BOOKS.map((b) => { const pol = polsOf(b)[0]; const L = this.pos.filter((p) => p.book === b && p.pol === pol && p.delay === F.primaryDelay); return { ...sumOf(L, b, pol, F.primaryDelay, (p) => this.mark(p)), one: oneAtATime(L, (p) => this.mark(p)) }; });
     const recent = this.pos.filter((p) => p.delay === F.primaryDelay && p.pol === polsOf(p.book)[0]).slice(-60).reverse().map((p) => ({ id: p.id, book: p.book, sym: p.sym, mint: p.mint, t: p.sigT, age_s: p.age_s, state: p.state, why: p.why, fillX: p.fillX, res: p.state === "closed" ? +p.res.toFixed(6) : p.state === "open" ? +this.mark(p).toFixed(6) : null, x: p.entryPx && this.coins.get(p.mint) ? +(this.price(this.coins.get(p.mint)) / p.entryPx).toFixed(3) : null, exits: p.exits, f: p.f, twx: p.twx || null }));
     const cost = this.st.tradeMsgs / 10000 * 0.01, flipCost = this.st.flipMsgs / 10000 * 0.01;
-    return { at: t, since: this.st.since, st: { ...this.st, subs: this.subs.size, coins: this.coins.size, positions: this.pos.length }, data_sol: +(cost + flipCost).toFixed(4), stake_filled: +(this.pos.filter((p) => p.fillT).length * F.stake).toFixed(3), prim, rows, bench, recent, F };
+    return { at: t, val: this.valView(), since: this.st.since, st: { ...this.st, subs: this.subs.size, coins: this.coins.size, positions: this.pos.length }, data_sol: +(cost + flipCost).toFixed(4), stake_filled: +(this.pos.filter((p) => p.fillT).length * F.stake).toFixed(3), prim, rows, bench, recent, F };
   }
   mark(p) { if (p.state === "closed") return p.res; if (p.state !== "open") return 0; const c = this.coins.get(p.mint); return c ? p.got + this.valueOf(c, p.tok) - F.txCost - p.cost : p.got - p.cost; }
 }

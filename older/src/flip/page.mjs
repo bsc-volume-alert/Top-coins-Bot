@@ -17,6 +17,7 @@ a{color:#58a6ff;text-decoration:none}.live{background:#3a2a00;color:#ffb020}.pap
 <div id="st" class="card">loading…</div>
 <div class="card"><b>The six books</b> <span class="mut small">· fill at +2 s · main exit (COPY: flipski's sells) · SOL</span><div class="tbl" id="prim"></div>
 <div class="mut small" style="margin-top:6px">net = profit after fees on 0.01 SOL buys · roi = net ÷ staked · win = share of buys in profit · without best 3 = net minus the 3 best coins · one-at-a-time = what this book would have made holding one coin at a time (the live book's limit)</div></div>
+<div class="card"><b>Data check: PumpPortal vs the chain</b> <span class="mut small">· one Helius read per coin ~40 s after launch, first 20 s compared · recording only</span><div id="val" class="small"></div></div>
 <div class="card"><b>Latest buys</b> <span class="mut small">(+2 s fill, main exit)</span><div class="tbl" id="rec"></div></div>
 <details class="card"><summary><b>Every book × delay × exit</b> <span class="mut small">research</span></summary><div class="tbl" id="all"></div></details>
 <div class="card small mut" id="defs">Exits — P: sell all at 0.8× cost; after 180 s sell all if no partial sale and ≤1.10×; half at 1.5×; trail the rest 30%; close at 24 h · P0: P without the 180 s rule · R2: stake back at 2×, trail the rest 30% · T70: plain 70% trail · SRC: flipski's sell fractions.<br>Estimates from the trade stream: holders and top 10 from observed trades; bundle = buy within 0.4 s of launch; sniper = buy within 2 s; fees = 1.25% of traded SOL. A fill is MISSED if the price ran to 1.3× the decision price.</div>
@@ -31,6 +32,7 @@ function AX(m){return '<a href="https://axiom.trade/t/'+m+'" target="_blank">Axi
 function KF(n){return n==null?'?':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(n)}
 function TWX(x){if(!x)return '<span class="mut">–</span>';var t=x.tweet;if(t){var s='@'+(t.author||'?')+' '+KF(t.author_followers);s+=' · '+(t.type==='original'?'post':t.type==='reply'?'reply'+(t.of?' to @'+t.of.user:''):t.type+(t.of?' of @'+t.of.user+(t.of.followers!=null?' '+KF(t.of.followers):''):''));return '<span title="'+String(t.text||'').replace(/"/g,'&quot;')+'">'+s+'</span>'}if(x.kind==='community')return 'community link';if(x.best)return 'profile @'+x.best.user+' '+KF(x.best.followers);return '<span class="mut">'+(x.kind||'unread')+'</span>'}
 function draw(v){var s=v.st;
+ document.getElementById('val').innerHTML=VAL(v.val);
  document.getElementById('st').innerHTML='<span class="pill '+(s.connected?'paper':'live')+'">PumpPortal '+(s.connected?'connected':'DOWN')+'</span>'+
  '<span class="pill">since '+T(v.since)+' ('+ago(v.since)+')</span><span class="pill">launches '+s.creates+'</span><span class="pill">dev ≥1 SOL '+s.dev1+'</span><span class="pill">signals '+s.signals+'</span>'+
  '<span class="pill">flipski trades seen '+s.flipMsgs+(s.helius?' · Helius on':' · Helius off')+'</span><span class="pill">watching '+s.subs+'</span><span class="pill">data spent ≈'+v.data_sol+' SOL</span><span class="pill">migrations '+s.migrations+'</span>'+
@@ -46,6 +48,13 @@ function draw(v){var s=v.st;
  var a='<table><thead><tr><th>book</th><th>exit</th><th>delay</th><th>bought</th><th>missed</th><th>net SOL</th><th>roi</th><th>win</th><th>without best 3</th></tr></thead><tbody>';
  v.rows.forEach(function(x){a+='<tr><td>'+x.book+'</td><td>'+x.pol+'</td><td>'+x.delay+' s</td><td>'+x.filled+'</td><td>'+x.missed+'</td><td>'+S(x.net)+'</td><td>'+P(x.roi)+'</td><td>'+(x.win==null?'–':Math.round(x.win*100)+'%')+'</td><td>'+S(x.without3)+'</td></tr>'});
  document.getElementById('all').innerHTML=a+'</tbody></table>';}
+function VAL(x){if(!x||!x.n)return '<span class="mut">waiting for the first checks'+(x&&x.asked?' ('+x.asked+' asked, '+x.failed+' failed'+(x.lastErr?': '+x.lastErr:'')+')':'')+'</span>';
+ var h='<div>coins checked <b>'+x.n+'</b> · chain trades '+x.chain_trades+' · PumpPortal saw <b>'+(x.coverage==null?'–':(x.coverage*100).toFixed(1)+'%')+'</b> · missed '+x.missed+' (in the launch slot '+x.first_slot_missed+') · wrong wallet named '+x.wrong_trader+' · routed through another program '+x.routed+' · Helius calls '+x.calls+' ('+x.mb+' MB)'+(x.failed?' · failed '+x.failed:'')+'</div>'+
+ '<div>average gap PumpPortal vs chain — buyers '+x.mean_abs_diff.buyers+' · inflow '+x.mean_abs_diff.inflow+' SOL · holders '+x.mean_abs_diff.holders+' · top 10 '+(x.mean_abs_diff.top10*100).toFixed(2)+' pts · bundle label wrong '+x.bundle_mismatch+' · sniper label wrong '+x.sniper_mismatch+'</div>';
+ var bk=Object.keys(x.books||{});h+='<div>book decisions that would differ: '+(bk.length?bk.map(function(b){return b+' '+x.books[b].pp_yes_chain_no+' false yes / '+x.books[b].pp_no_chain_yes+' false no'}).join(' · '):'none')+'</div>';
+ h+='<div class="tbl" style="margin-top:6px"><table><thead><tr><th>coin</th><th>chain trades</th><th>PP saw</th><th>missed</th><th>buyers PP/chain</th><th>inflow PP/chain</th><th>holders PP/chain</th><th>top10 PP/chain</th><th>same slot</th><th>decisions differ</th></tr></thead><tbody>';
+ (x.recent||[]).forEach(function(r){h+='<tr><td><b>'+r.sym+'</b> '+AX(r.mint)+'</td><td>'+r.chain_trades+(r.full?'+':'')+'</td><td>'+r.pp_trades+'</td><td>'+(r.missed?'<span class="y">'+r.missed+'</span>':0)+'</td><td>'+r.pp.buyers+' / '+r.chain.buyers+'</td><td>'+r.pp.inflow+' / '+r.chain.inflow+'</td><td>'+r.pp.holders+' / '+r.chain.holders+'</td><td>'+(r.pp.top10*100).toFixed(1)+' / '+(r.chain.top10*100).toFixed(1)+'%</td><td>'+(r.chain.same_slot?'yes':'no')+'</td><td class="small">'+(Object.keys(r.books).map(function(b){return b+': '+r.books[b]}).join('; ')||'–')+'</td></tr>'});
+ return h+'</tbody></table></div>'}
 function load(){fetch('/api/flip'+KQ).then(function(r){return r.json()}).then(draw).catch(function(e){document.getElementById('st').textContent='could not load: '+e});}
 load();setInterval(load,5000);
 </script></body></html>`;
