@@ -1,0 +1,5 @@
+job pp1450 · pp_probe.mjs DB · started 2026-12-06 14:50:23 UTC
+msg {"message":"Successfully subscribed to token creation events."}
+FIRST {"signature":"cHY9ddBvRfwLBgVboKkpv7M3VG4iEkpcweYjs8h4fJvJigTYLdatdE32JiJWUT7kavHxCVpittZ2Faxv3a7Ghqn","mint":"2y9wjenxbdN95GzttPj8c6EmjfJCfgXm1X43dHLPN8o8","traderPublicKey":"DoZu3R5Q63ZNHwLTcQDwuK8YcTNicRS4A9C4YFztsRCA","txType":"create","initialBuy":0,"solAmount":0,"bondingCurveKey":"G7cawfa5yXAbLcYLpZqNgtYyLdAMR8Uu7e2ezKJx9Y4e","vTokensInBondingCurve":1073000000,"vSolInBondingCurve":30,"marketCapSol":27.958993476234856,"name":"Lattice Pika","symbol":"QPIKA","uri":"https://ipfs.io/ipfs/bafkreidzeom6xzcse67iudcpmdjlue2mbiz7uklldr26mi4lqhk3grnu3e","is_mayhem_mode":false,"pool":"pump"}
+creates in 25 s: 2 (≈6912/day); dev SOL p50 0 p90 0; ≥1 SOL: 1 (50.0%)
+finished 2026-12-06 14:50:48 UTC (exit 0)

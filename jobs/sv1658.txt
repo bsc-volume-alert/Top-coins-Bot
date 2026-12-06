@@ -1,0 +1,13 @@
+job sv1658 · svc_state.mjs DB · started 2026-12-06 16:40:52 UTC
+pm2-logrotate online restarts 0 up since 2026-11-14T06:08:31.207Z mem MB 46
+wallets online restarts 1 up since 2026-11-27T11:11:44.324Z mem MB 3
+older-auto online restarts 0 up since 2026-11-28T00:35:54.677Z mem MB 3
+montra online restarts 25 up since 2026-12-06T15:25:02.606Z mem MB 129
+older online restarts 0 up since 2026-12-06T16:29:32.172Z mem MB 909
+older-pub online restarts 0 up since 2026-12-06T16:29:32.430Z mem MB 4
+
+
+
+
+
+finished 2026-12-06 16:40:52 UTC (exit 0)

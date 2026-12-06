@@ -1,0 +1,37 @@
+job box1445 · montra_box.mjs DB · started 2026-12-06 14:42:11 UTC
+http 200 page bytes 48180
+ Top coins on Elysium name → Axiom · 24 h change · GMGN 13:45 
+ 1 MONTRA fomo $21.77M $0.0249 ▲ +41.9% 
+ 2 kHYPE fomo $7.80M $64.42 ▲ +10.9% 
+ 3 KNTQ fomo $6.81M $0.2051 ▲ +13.4% 
+ 4 ICE fomo $3.81M $0.00381 ▲ +47.7% 
+ 5 POCKET fomo $2.86M $0.00286 ▲ +70.0% 
+ 6 LONGCAT fomo $1.61M $0.00164 ▲ +76.6% 
+ 7 LiquidV fomo $1.52M $0.00152 ▲ +37.5% 
+ 8 YTR fomo $1.04M $0.00104 ▲ +107% 
+ 9 UNSEEN fomo $1.00M $0.00101 ▲ +54.1% 
+ 10 HI fomo $983.9K $0.000984 ▲ +29.3% 
+ 11 BLOB fomo $825.0K $0.000828 ▲ +89.0% 
+ 12 e/acc fomo $756.7K $0.000757 ▲ +96.3% 
+
+
+axiom links on page: 32 old-format links: 0 first in box: https://axiom.trade/token/0x063f7cc5339f92a5fd7baf3d22233044fda1f327?chain=ely
+Dev book — creator bought 20+ HYPE at launch, sell at 2x 1 HYPE a buy · paper only · since 06 Dec, 14:40 UK 
+ Creator bought 20+ HYPE DEV20 +0.00 HYPE 
+ buys 1 s after launch · sells everything when the price is 2× the buy price · no stop · 24 h limit (a coin dead for 6 h is sold at its price then). In the 52 hours before it started this rule made +1.71 HYPE on 13 coins (7 won) — too few to trust; this box is the test.
+
+ 20+ launches seen 0 3-buyer check: passed 0 · failed 0 
+
+ entry | exit | buys | won | net HYPE | avg | ex-best | 
+
+ at launch | 2x sell at 2x · no stop | 0 | 0 | – | – | – | 
+
+ after 3 buyers | 2x sell at 2x · no stop | 0 | 0 | – | – | – | 
+
+ at launch | runner 40% trail (comparison) | 0 | 0 | – | – | – | 
+
+ after 3 buyers | runner 40% trail (comparison) | 0 | 0 | – | – | – | 
+ 
+ 
+topErr 0 last failure: -
+finished 2026-12-06 14:42:11 UTC (exit 0)

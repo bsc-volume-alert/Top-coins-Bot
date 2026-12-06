@@ -1,0 +1,9 @@
+job wb1428 · wbal.mjs DB 5oyKtoSiGVX6VjYQ1fffnvjH5JvqxYKmZ2MdJY6LP31h · started 2026-12-06 14:25:37 UTC
+5oyKtoSiGVX6VjYQ1fffnvjH5JvqxYKmZ2MdJY6LP31h: 0.703076 SOL
+  Tokenk: 24 token accounts, 1 holding tokens
+    EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v 0.002456
+  Tokenz: 332 token accounts, 3 holding tokens
+    Pre2ce4UVGe12icCHmg8Q1DLg2pYoQ6688ewYB1dnFZ 0.000000015
+    PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF 0.000000337
+    9TKbd3VFaMSXsEAicD9JVQWpWwAoLi4fSgWmZL2cpump 11.774777
+finished 2026-12-06 14:25:37 UTC (exit 0)

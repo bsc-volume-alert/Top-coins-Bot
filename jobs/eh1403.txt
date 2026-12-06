@@ -1,0 +1,198 @@
+job eh1403 · montra_health.mjs DB · started 2026-12-06 14:00:05 UTC
+now 2026-12-06T14:00:05.947Z | src 64b2669_ELYSIUM: notes — launch scan by creator buy; job eh1403
+pm2: {"status":"online","restarts":22,"upSince":"2026-12-06T13:40:02.362Z","memMB":96,"cpu":1.3}
+--- update.log
+2026-12-04T23:10:02Z updated to 9b8151a, restarted
+2026-12-05T14:30:01Z updated to 2bf67b1, restarted
+2026-12-05T14:40:01Z updated to 9cc955c, restarted
+2026-12-06T13:40:02Z updated to bb11338, restarted
+--- recorder log
+02:26:25 hot LETHE 0x4dc6fb57cd7af23d928b2ab29bd4f43b300ea402 56321$
+02:27:30 hot PABLO 0x9150c57fc305d136727306a14249bf75df089f44 4349$
+02:28:05 snapshot $50K LETHE: holders 125 top10 24.7% bundles 4 fresh24 0/50 insiders 0 linked 0
+03:15:05 hot Finance 0xc744545bd46289d169ddaf448824f4435b8cc535 5850$
+03:17:52 snapshot $20K Finance: holders 53 top10 34.7% bundles 9 fresh24 4/45 insiders 1 linked 9
+04:07:26 hot goodmemes 0x58272da446f480b84afc827e1e0745a4a06b3734 5146$
+05:08:02 hot ELYSIUM 0x57b3d65eda97727c8d9970844f95d034e8ca6f3b 5959$
+07:28:09 hot ALTERA 0x6ce1bfeea33f6317e1dc77cc4e18a474afb5bdb8 5223$
+07:50:45 hot GNO 0xaa771930cf1c817737b70c7eebc9f854c1d86a87 3257$
+09:59:30 hot GOSH 0x865feab5a776caf2b28c574c1e1fee784f41f5f9 5011$
+10:18:43 hot MANT3L 0xba006b68d188840b4157919c4cebe367c59cad79 5749$
+11:31:28 snapshot $20K MANT3L: holders 93 top10 26.7% bundles 1 fresh24 2/47 insiders 1 linked 6
+11:57:30 hot AENAOS 0x5db65668ccf2b92ca7a1debe05bbf2b1f8054512 5092$
+12:20:17 hot LAUREL 0xc1fa18a1f29b72b26171ca86bdec377ac296fca6 8597$
+12:34:40 hot MKRV 0xee61ace25fb222557298d4a97b9fdde939afd983 5627$
+12:47:26 hot PIXELELY 0x14ab9af06fe032d8a6d6230082af7a0286fbd999 5146$
+12:52:14 hot GOSH 0x865feab5a776caf2b28c574c1e1fee784f41f5f9 20098$
+12:53:34 snapshot $20K GOSH: holders 71 top10 29.9% bundles 1 fresh24 3/51 insiders 0 linked 5
+13:05:31 hot Rivol 0xa1f94af3aaa5fca8d716fbc2f0bc23bb2314e00f 6644$
+13:09:36 hot AGOUTA 0x5617ea74aa75b90c5e6a983a0dc66ff411301ec9 2659$
+13:33:56 hot PRECOG 0x6fe919e93b75d2fa09ef849c2910ba4ef365310b 6013$
+13:40:02 loaded 114 recorded coins
+13:40:02 montra recorder site on :8794
+13:40:02 resumed at block 18528410 with 1151 coins
+13:40:05 hot PRECOG 0x6fe919e93b75d2fa09ef849c2910ba4ef365310b 6534$
+--- recorder errors
+
+state.json 663 KB, written 3 s ago
+pools.json 537 KB, written 3 s ago
+started 13:40:02 lastBlock 18539570 lag 0 s rpc 2014 err 0 explorer 0 429s 0 saveErr -
+pools.json: lastBlock 18539570, 1192 coins followed, 147 hot
+pool-quote check (real tokens out ÷ predicted; should be about 1 − fee): GOSH 1.000 fee 3.1% n290 | MANT3L 1.000 fee 3.1% n495 | PIXELELY 1.000 fee 3.1% n36 | undefined 1.000 fee 1.0% n28 | AENAOS 1.000 fee 5.1% n162 | undefined 1.000 fee 2.0% n29 | MKRV 1.000 fee 3.1% n264 | Rivol 1.000 fee 2.0% n66 | undefined 1.000 fee 3.1% n27 | undefined 1.000 fee 2.0% n23 | PRECOG 1.000 fee 3.1% n148 | undefined 1.000 fee 2.0% n43
+paper cards since 19:14:54 {"HOLD20-5":{"pass":36,"fail":39,"thin":0},"HOLD20-10":{"pass":24,"fail":51,"thin":0},"HOLD20-20":{"pass":16,"fail":59,"thin":0},"BUY20":{"pass":74,"fail":0,"thin":1},"HOLD50-5":{"pass":13,"fail":4,"thin":0}}
+  FLOAT      BUY20     TRAIL40 closed  dec 12:15:35 inMcH 362 peakH 665 out 0.593 trailing stop 12:23:18
+  FLOAT      BUY20     QUICK   closed  dec 12:15:35 inMcH 362 peakH 566 out 1.507 target 12:21:01
+  FLOAT      HOLD20-5  TRAIL40 closed  dec 12:20:35 inMcH 477 peakH 665 out 0.451 trailing stop 12:23:18
+  FLOAT      HOLD20-5  QUICK   closed  dec 12:20:35 inMcH 477 peakH 665 out 0.451 stop 12:23:18
+  VAULT      HOLD20-5  TRAIL40 closed  dec 19:06:01 inMcH 637 peakH 955 out 0.064 trailing stop 19:21:21
+  VAULT      HOLD20-5  QUICK   closed  dec 19:06:01 inMcH 637 peakH 955 out 0.064 stop 19:21:21
+  VAULT      HOLD20-10 TRAIL40 closed  dec 19:11:01 inMcH 653 peakH 955 out 0.063 trailing stop 19:21:21
+  VAULT      HOLD20-10 QUICK   closed  dec 19:11:01 inMcH 653 peakH 955 out 0.063 stop 19:21:21
+  VAULT      HOLD20-10 T50     closed  dec 19:11:01 inMcH 653 peakH 955 out 0.063 stop 19:21:21
+  VAULT      HOLD20-10 HALF    closed  dec 19:11:01 inMcH 653 peakH 955 out 0.063 stop 19:21:21
+  VAULT      HOLD50-5  TRAIL40 closed  dec 19:18:09 inMcH 731 peakH 731 out 0.056 trailing stop 19:21:21
+  VAULT      HOLD50-5  QUICK   closed  dec 19:18:09 inMcH 731 peakH 731 out 0.056 stop 19:21:21
+  VAULT      HOLD20-20 TRAIL40 closed  dec 19:21:01 inMcH 703 peakH 703 out 0.058 trailing stop 19:21:21
+  VAULT      HOLD20-20 QUICK   closed  dec 19:21:01 inMcH 703 peakH 703 out 0.058 stop 19:21:21
+  TFG        BUY20     TRAIL40 closed  dec 01:04:57 inMcH 339 peakH 808 out 1.295 trailing stop 01:09:57
+  TFG        BUY20     QUICK   closed  dec 01:04:57 inMcH 339 peakH 573 out 1.682 target 01:05:24
+  TFG        HOLD20-5  TRAIL40 open    dec 01:09:57 inMcH 476 peakH 570 out -  
+  TFG        HOLD20-5  QUICK   closed  dec 01:09:57 inMcH 476 peakH 567 out 0.767 time limit 01:39:58
+  TFG        HOLD20-10 TRAIL40 open    dec 01:14:57 inMcH 450 peakH 570 out -  
+  TFG        HOLD20-10 QUICK   closed  dec 01:14:57 inMcH 450 peakH 567 out 0.754 time limit 01:44:58
+  TFG        HOLD20-10 T50     closed  dec 01:14:57 inMcH 450 peakH 570 out 1.102 time limit 07:14:58
+  TFG        HOLD20-10 HALF    closed  dec 01:14:57 inMcH 450 peakH 570 out 1.102 time limit 07:14:58
+  TFG        HOLD20-20 TRAIL40 open    dec 01:24:57 inMcH 567 peakH 570 out -  
+  TFG        HOLD20-20 QUICK   closed  dec 01:24:57 inMcH 567 peakH 567 out 0.731 stop 01:29:31
+  LETHE      HOLD50-5  TRAIL40 closed  dec 02:28:47 inMcH 902 peakH 1009 out 0.566 trailing stop 05:11:21
+  LETHE      HOLD50-5  QUICK   closed  dec 02:28:47 inMcH 902 peakH 902 out 0.909 time limit 02:58:48
+  Finance    BUY20     TRAIL40 closed  dec 03:16:38 inMcH 393 peakH 666 out 0.789 trailing stop 03:17:08
+  Finance    BUY20     QUICK   closed  dec 03:16:38 inMcH 393 peakH 631 out 1.509 target 03:17:03
+  Finance    HOLD20-5  TRAIL40 closed  dec 03:21:38 inMcH 392 peakH 401 out 0.585 trailing stop 03:22:47
+  Finance    HOLD20-5  QUICK   closed  dec 03:21:38 inMcH 392 peakH 401 out 0.648 stop 03:22:30
+  MANT3L     BUY20     TRAIL40 closed  dec 11:29:52 inMcH 338 peakH 338 out 0.549 trailing stop 11:43:28
+  MANT3L     BUY20     QUICK   closed  dec 11:29:52 inMcH 338 peakH 338 out 0.791 stop 11:31:45
+  MANT3L     HOLD20-5  TRAIL40 closed  dec 11:34:52 inMcH 315 peakH 315 out 0.542 trailing stop 12:27:51
+  MANT3L     HOLD20-5  QUICK   closed  dec 11:34:52 inMcH 315 peakH 315 out 0.711 stop 11:43:23
+  MANT3L     HOLD20-10 TRAIL40 closed  dec 11:39:52 inMcH 295 peakH 312 out 0.578 trailing stop 12:27:50
+  MANT3L     HOLD20-10 QUICK   closed  dec 11:39:52 inMcH 295 peakH 312 out 0.653 stop 11:43:26
+  MANT3L     HOLD20-10 T50     closed  dec 11:39:52 inMcH 295 peakH 312 out 0.488 stop 12:45:17
+  MANT3L     HOLD20-10 HALF    closed  dec 11:39:52 inMcH 295 peakH 312 out 0.488 stop 12:45:17
+  GOSH       BUY20     TRAIL40 closed  dec 12:51:54 inMcH 320 peakH 343 out 0.584 trailing stop 13:43:20
+  GOSH       BUY20     QUICK   closed  dec 12:51:54 inMcH 320 peakH 343 out 0.746 stop 12:54:49
+114 recorded coins:
+TSRA       15:41:38 upd 14:00:01 ath 45128 now 2618 20K RUG 15:54:24 b/s 215/233 | snap20 h35 top54 bg4 fresh0/28 link0 vol3105 t109 v2 looksOk
+PLATOMUS   15:43:56 upd 14:00:01 ath 42986 now 12629 20K b/s 1644/1112 | snap20 h57 top31 bg0 fresh9/47 link7 vol16788 t2863 v2 looksOk
+ROVE       15:51:39 upd 14:00:01 ath 30112 now 2617 20K RUG 16:20:40 b/s 124/117 | snap20 h84 top25 bg0 fresh51/51 link0 vol6989 t512 v1 looksOk
+SPH800     16:00:30 upd 14:00:01 ath 31651 now 3009 20K RUG 04:52:47 b/s 493/647 | snap20 h58 top32 bg10 fresh6/51 link7 vol17905 t100 v1 looksOk
+ROVE       16:04:36 upd 14:00:01 ath 107178 now 2635 100K RUG 20:40:22 b/s 742/550 | snap20 h87 top23 bg1 fresh47/48 link0 vol6579 t309 v1 +snap50 looksOk
+OFR        16:07:40 upd 14:00:01 ath 50982 now 4401 50K RUG 14:50:00 b/s 863/924 | snap20 h44 top32 bg6 fresh15/42 link4 vol4781 t15 v1 +snap50 looksOk
+OSREN      16:10:31 upd 14:00:01 ath 19557 now 13825 20K b/s 288/190 | snap20 none
+TSRA       16:11:49 upd 14:00:01 ath 41776 now 2617 20K RUG 16:22:20 b/s 164/185 | snap20 h33 top55 bg4 fresh1/35 link0 vol3219 t137 v1 looksOk
+OMBR       16:21:13 upd 14:00:01 ath 55141 now 37038 50K b/s 2084/1414 | snap20 h77 top20 bg10 fresh18/49 link3 vol14271 t609 v1 +snap50 looksOk
+TSRA       16:23:29 upd 14:00:01 ath 28809 now 2617 20K RUG 16:34:43 b/s 186/211 | snap20 h61 top35 bg4 fresh0/50 link0 vol4430 t216 v1 looksOk
+LAST20     16:27:32 upd 14:00:01 ath 20694 now 2617 20K RUG 16:29:39 b/s 13/23 | snap20 h11 top63 bg0 fresh10/11 link0 vol20 t1 v1 looksOk
+BOP        16:28:10 upd 14:00:01 ath 122550 now 2820 100K RUG 16:40:36 b/s 623/1051 | snap20 h29 top30 bg0 fresh7/15 link0 vol33 t0 v1 +snap50 looksOk
+KIMCHI     16:36:02 upd 14:00:01 ath 31282 now 2697 20K RUG 21:03:20 b/s 1079/776 | snap20 h141 top25 bg4 fresh11/53 link2 vol15711 t859 v1 looksOk
+HELIOS     16:41:03 upd 14:00:01 ath 321695 now 98571 100K b/s 2181/1651 | snap20 h21 top58 bg3 fresh2/37 link5 vol5852 t173 v1 +snap50 looksOk
+MELYON     16:42:56 upd 14:00:01 ath 23232 now 2617 20K RUG 16:52:05 b/s 142/96 | snap20 h46 top26 bg4 fresh0/40 link2 vol6017 t106 v1 looksOk
+HV         16:46:18 upd 14:00:01 ath 183486 now 2617 100K RUG 16:53:12 b/s 482/519 | snap20 h51 top28 bg1 fresh40/40 link0 vol8803 t0 v1 +snap50 looksOk
+BRANCH     16:47:10 upd 14:00:01 ath 61149 now 2617 50K RUG 17:19:47 b/s 560/665 | snap20 h45 top37 bg4 fresh3/47 link0 vol3227 t112 v1 +snap50 looksOk
+SPH800     17:02:33 upd 14:00:01 ath 44793 now 2617 20K RUG 17:12:47 b/s 336/246 | snap20 h133 top10 bg17 fresh45/45 link0 vol6528 t53 v1 looksOk
+ZENITH     17:07:35 upd 14:00:01 ath 24424 now 2617 20K RUG 17:11:06 b/s 210/150 | snap20 h164 top31 bg3 fresh14/53 link6 vol19471 t165 v1 looksOk
+ZENITH     17:13:28 upd 14:00:01 ath 32127 now 2617 20K RUG 17:17:21 b/s 119/56 | snap20 h36 top41 bg0 fresh33/37 link0 vol7258 t27 v1 looksOk
+Stepwell   17:20:23 upd 14:00:01 ath 91118 now 3442 50K RUG 21:05:53 b/s 790/599 | snap20 h51 top24 bg5 fresh10/46 link19 vol14647 t558 v1 +snap50 looksOk
+BRANCH     17:22:35 upd 14:00:01 ath 29632 now 2618 20K RUG 17:36:04 b/s 203/193 | snap20 h87 top30 bg5 fresh1/51 link0 vol7545 t389 v1 looksOk
+LABS       17:23:17 upd 14:00:01 ath 28803 now 2908 20K RUG 20:57:03 b/s 666/549 | snap20 h68 top26 bg5 fresh9/51 link0 vol13861 t1382 v1 looksOk
+ORDISIUM   17:28:18 upd 14:00:01 ath 49075 now 3075 20K RUG 19:47:08 b/s 657/543 | snap20 h90 top21 bg4 fresh13/30 link0 vol22245 t1551 v2 looksOk
+LIEN       17:30:02 upd 14:00:01 ath 45560 now 2617 20K RUG 17:33:07 b/s 165/166 | snap20 h106 top11 bg19 fresh40/43 link0 vol5429 t131 v1 looksOk
+PROBITY    17:33:50 upd 14:00:01 ath 22560 now 2617 20K RUG 17:44:31 b/s 199/103 | snap20 h48 top27 bg6 fresh7/41 link7 vol8313 t246 v1 looksOk
+ORDISIUM   17:34:57 upd 14:00:01 ath 49420 now 2617 20K RUG 17:38:50 b/s 216/207 | snap20 h109 top11 bg20 fresh39/42 link0 vol7521 t151 v1 looksOk
+ZELOS      18:03:09 upd 14:00:01 ath 48594 now 2617 20K RUG 18:13:11 b/s 279/260 | snap20 h122 top17 bg39 fresh33/34 link0 vol10597 t135 v2 looksOk
+KAIROS     18:17:20 upd 14:00:01 ath 69725 now 2619 50K RUG 19:07:12 b/s 1120/506 | snap20 h222 top16 bg0 fresh0/47 link0 vol20947 t1315 v2 +snap50 looksOk
+HUNCH      18:23:19 upd 14:00:01 ath 49063 now 2617 20K RUG 19:25:02 b/s 161/163 | snap20 h122 top9 bg28 fresh51/51 link0 vol4696 t39 v2 looksOk
+KLEND      18:25:51 upd 14:00:01 ath 25785 now 2720 20K RUG 02:15:29 b/s 1177/600 | snap20 h54 top33 bg2 fresh1/49 link0 vol23186 t2432 v2 looksOk
+TCATSS     18:26:00 upd 14:00:01 ath 24644 now 2617 20K RUG 18:47:09 b/s 234/290 | snap20 h127 top21 bg2 fresh46/49 link0 vol11626 t783 v2 looksOk
+Proppy     18:26:45 upd 14:00:01 ath 37617 now 2914 20K RUG 19:17:18 b/s 397/388 | snap20 h67 top22 bg2 fresh2/43 link8 vol15165 t43 v2 looksOk
+PAWW       18:32:07 upd 14:00:01 ath 127423 now 4172 100K RUG 13:36:13 b/s 2028/1650 | snap20 h42 top49 bg6 fresh7/44 link2 vol10224 t271 v2 +snap50 looksOk
+CATE       18:47:15 upd 14:00:01 ath 27119 now 2649 20K RUG 19:41:15 b/s 601/447 | snap20 h120 top27 bg0 fresh4/55 link6 vol29135 t2502 v2 looksOk
+BLOB       18:59:10 upd 14:00:01 ath 105796 now 3531 100K RUG 05:46:25 b/s 2449/1859 | snap20 h80 top22 bg0 fresh5/49 link4 vol10800 t806 v2 +snap50 looksOk
+PIRA       19:01:32 upd 14:00:01 ath 39141 now 3096 20K RUG 09:45:04 b/s 1344/995 | snap20 h67 top25 bg3 fresh1/47 link2 vol10583 t295 v2 looksOk
+BRANCH     19:07:31 upd 14:00:01 ath 25087 now 2618 20K RUG 19:34:14 b/s 340/473 | snap20 h62 top31 bg4 fresh0/50 link0 vol4759 t213 v2 looksOk
+HYM        19:28:49 upd 14:00:01 ath 38651 now 2617 20K RUG 19:36:44 b/s 355/330 | snap20 h119 top8 bg1 fresh42/43 link0 vol6391 t87 v2 looksOk
+ETHEL      19:37:55 upd 14:00:01 ath 66372 now 3088 50K RUG 23:11:36 b/s 1185/904 | snap20 h67 top31 bg3 fresh9/54 link25 vol39839 t4627 v2 +snap50 looksOk
+ELIZE      20:04:49 upd 14:00:01 ath 29125 now 10767 20K b/s 894/666 | snap20 h99 top28 bg2 fresh6/50 link2 vol40609 t26379 v2 looksOk
+KURVO      20:08:32 upd 14:00:01 ath 127460 now 73153 100K b/s 3162/2176 | snap20 h53 top21 bg5 fresh13/42 link0 vol7777 t217 v2 +snap50 looksOk
+N0NE       20:17:47 upd 14:00:01 ath 47848 now 3051 20K RUG 07:32:55 b/s 715/535 | snap20 h53 top27 bg2 fresh8/52 link12 vol15600 t598 v2 looksOk
+CINNAMON   20:17:57 upd 14:00:01 ath 37492 now 2856 20K RUG 05:30:40 b/s 1543/1282 | snap20 h90 top25 bg7 fresh3/45 link6 vol18918 t42 v2 looksOk
+QUANT      20:41:40 upd 14:00:01 ath 24291 now 2650 20K RUG 12:30:46 b/s 171/128 | snap20 h38 top32 bg1 fresh11/42 link2 vol10733 t2773 v2 looksOk
+GHILLIE    20:44:33 upd 14:00:01 ath 78964 now 2806 50K RUG 21:24:30 b/s 730/624 | snap20 h54 top24 bg5 fresh14/44 link0 vol11321 t286 v2 +snap50 looksOk
+BLACKOUT   20:58:43 upd 14:00:01 ath 28829 now 2617 20K RUG 21:29:17 b/s 836/320 | snap20 h224 top10 bg12 fresh51/54 link0 vol20265 t1258 v2 looksOk
+CASHCOWS   21:02:11 upd 14:00:01 ath 60226 now 2661 50K RUG 12:05:01 b/s 627/548 | snap20 h56 top33 bg3 fresh16/47 link2 vol4704 t17 v2 +snap50 looksOk
+WOJAK      21:11:09 upd 14:00:01 ath 33390 now 2625 20K RUG 23:52:17 b/s 582/441 | snap20 h62 top25 bg8 fresh4/49 link9 vol27100 t1611 v2 looksOk
+SOTTO      21:18:41 upd 14:00:01 ath 41970 now 2617 20K RUG 22:09:53 b/s 149/123 | snap20 h20 top59 bg2 fresh4/20 link0 vol3091 t3 v2 looksOk
+TIPPED     21:42:55 upd 14:00:01 ath 27053 now 2651 20K RUG 14:23:32 b/s 218/261 | snap20 h50 top25 bg0 fresh24/39 link2 vol8063 t20 v2 looksOk
+PANORA     21:43:05 upd 14:00:01 ath 24002 now 2686 20K RUG 11:55:10 b/s 212/188 | snap20 h64 top19 bg7 fresh13/44 link2 vol20819 t118 v2 looksOk
+CBRY       21:51:44 upd 14:00:01 ath 95613 now 3085 50K RUG 20:40:32 b/s 1090/737 | snap20 h48 top32 bg4 fresh15/40 link0 vol6770 t294 v2 +snap50 looksOk
+MAX        23:16:48 upd 14:00:01 ath 84514 now 2623 50K RUG 23:22:01 b/s 438/483 | snap20 h93 top24 bg1 fresh40/40 link0 vol4668 t0 v2 +snap50 looksOk
+ELISIA     23:23:37 upd 14:00:01 ath 23959 now 2632 20K RUG 23:50:08 b/s 213/103 | snap20 h51 top26 bg5 fresh4/37 link0 vol6316 t163 v2 looksOk
+ASS        23:33:48 upd 14:00:01 ath 27274 now 2625 20K RUG 01:45:42 b/s 577/421 | snap20 h44 top40 bg5 fresh20/40 link2 vol8791 t31 v2 looksOk
+SEALWORK   00:34:27 upd 14:00:01 ath 25652 now 2617 20K RUG 00:43:51 b/s 225/131 | snap20 h126 top24 bg15 fresh0/53 link0 vol8500 t405 v2 looksOk
+SPHYNX     00:47:54 upd 14:00:01 ath 54572 now 2654 50K RUG 03:05:12 b/s 1877/1372 | snap20 h134 top23 bg0 fresh50/53 link0 vol15870 t717 v2 +snap50 looksOk
+KAIROS     00:56:25 upd 14:00:01 ath 19393 now 2617 20K b/s 136/83 | snap20 none
+SEALWORK   01:04:09 upd 14:00:01 ath 41684 now 2617 20K RUG 01:20:26 b/s 349/221 | snap20 h100 top30 bg10 fresh1/52 link0 vol4558 t195 v2 looksOk
+ATLAS      01:09:25 upd 14:00:01 ath 102387 now 2619 100K RUG 02:59:00 b/s 1354/817 | snap20 h194 top17 bg0 fresh49/52 link0 vol20268 t1305 v2 +snap50 looksOk
+DRIFT      01:55:41 upd 14:00:01 ath 46771 now 2640 20K RUG 03:11:01 b/s 605/633 | snap20 h55 top25 bg3 fresh13/36 link2 vol4276 t6 v2 looksOk
+ATLAS      02:11:17 upd 14:00:01 ath 126565 now 2622 100K RUG 03:36:05 b/s 1458/1265 | snap20 h128 top24 bg7 fresh1/54 link0 vol8370 t457 v2 +snap50 looksOk
+JACKET     04:22:22 upd 14:00:01 ath 20443 now 2740 20K RUG 05:23:44 b/s 203/181 | snap20 h56 top29 bg0 fresh2/45 link7 vol6975 t3358 v2 looksOk
+TACIT      05:04:45 upd 14:00:01 ath 19726 now 2620 20K b/s 270/208 | snap20 none
+quantcum   05:04:59 upd 14:00:01 ath 20304 now 2617 20K RUG 05:25:19 b/s 271/218 | snap20 h141 top22 bg9 fresh0/55 link0 vol9112 t669 v2 looksOk
+INFERON    07:05:05 upd 14:00:01 ath 22896 now 2617 20K RUG 07:08:28 b/s 192/193 | snap20 h123 top9 bg1 fresh44/46 link0 vol8896 t179 v2 looksOk
+QUBIT      07:05:49 upd 14:00:01 ath 91604 now 4194 50K RUG 10:19:08 b/s 2461/1795 | snap20 h101 top26 bg3 fresh41/54 link0 vol7502 t166 v2 +snap50 looksOk
+LETHE      07:13:37 upd 14:00:01 ath 20010 now 2618 20K RUG 07:22:12 b/s 134/83 | snap20 h53 top25 bg3 fresh1/38 link2 vol6692 t330 v2 looksOk
+QPEPE      07:16:27 upd 14:00:01 ath 24535 now 2808 20K RUG 10:14:32 b/s 700/681 | snap20 h111 top26 bg4 fresh3/48 link2 vol17429 t261 v2 looksOk
+SAFEMOON   07:20:55 upd 14:00:01 ath 24405 now 2816 20K RUG 07:53:41 b/s 306/276 | snap20 h69 top30 bg1 fresh2/52 link0 vol18661 t626 v2 looksOk
+CLU        07:24:23 upd 14:00:01 ath 27026 now 2617 20K RUG 07:45:30 b/s 214/162 | snap20 h97 top43 bg0 fresh0/49 link0 vol7511 t470 v2 looksOk
+SAFEMOON   07:27:56 upd 14:00:01 ath 48765 now 2617 20K RUG 07:36:48 b/s 366/344 | snap20 h128 top8 bg6 fresh48/48 link0 vol10488 t219 v2 looksOk
+QI         07:46:03 upd 14:00:01 ath 29969 now 2617 20K RUG 08:14:23 b/s 379/475 | snap20 h183 top22 bg5 fresh1/52 link0 vol20365 t1107 v2 looksOk
+QI         08:29:19 upd 14:00:01 ath 27526 now 2618 20K RUG 09:00:42 b/s 401/482 | snap20 h207 top17 bg0 fresh0/53 link0 vol20013 t1293 v2 looksOk
+LETSGAME   08:36:34 upd 14:00:01 ath 48652 now 2617 20K RUG 08:42:04 b/s 243/228 | snap20 h115 top9 bg11 fresh47/48 link0 vol5017 t49 v2 looksOk
+QI         08:40:28 upd 14:00:01 ath 37811 now 2644 20K RUG 11:03:10 b/s 3247/1256 | snap20 h347 top20 bg0 fresh52/54 link0 vol14039 t1158 v2 looksOk
+q/acc      09:14:43 upd 14:00:01 ath 54280 now 2708 50K RUG 13:06:10 b/s 3654/1391 | snap20 h169 top21 bg2 fresh0/50 link0 vol13739 t973 v2 +snap50 looksOk
+SENTINEL   09:30:58 upd 14:00:01 ath 25685 now 7548 20K b/s 728/530 | snap20 h70 top27 bg3 fresh5/45 link3 vol12201 t1071 v2 looksOk
+QNTM       12:22:59 upd 14:00:01 ath 46351 now 14336 20K b/s 1756/1173 | snap20 h81 top27 bg26 fresh8/45 link5 vol17838 t711 v2 looksOk
+QUANTLANA  13:55:00 upd 14:00:01 ath 684553 now 2618 100K RUG 10:42:31 b/s 1107/424 | snap20 h79 top27 bg12 fresh1/37 link0 vol4730 t146 v2 +snap50 looksOk
+PQC        13:56:42 upd 14:00:01 ath 23921 now 2617 20K RUG 14:21:44 b/s 288/358 | snap20 h58 top35 bg1 fresh2/55 link0 vol21933 t1180 v2 looksOk
+PQC        14:27:02 upd 14:00:01 ath 72092 now 2634 50K RUG 19:16:57 b/s 4211/1111 | snap20 h165 top23 bg0 fresh1/55 link0 vol20743 t1107 v2 +snap50 looksOk
+QLC        14:41:31 upd 14:00:01 ath 56487 now 2636 50K RUG 00:32:05 b/s 8637/1711 | snap20 h220 top14 bg2 fresh45/48 link2 vol11549 t1360 v2 +snap50 looksOk
+NOESIS     15:00:27 upd 14:00:01 ath 23187 now 2617 20K RUG 15:31:54 b/s 142/166 | snap20 h89 top13 bg6 fresh3/55 link2 vol12365 t1012 v2 looksOk
+QUANTUMSQUIRREL 15:55:57 upd 14:00:01 ath 20600 now 2618 20K RUG 17:00:46 b/s 444/474 | snap20 h133 top36 bg0 fresh31/47 link2 vol19899 t2798 v2 looksOk
+HYVRA      16:09:47 upd 14:00:01 ath 25659 now 2617 20K RUG 16:18:13 b/s 176/92 | snap20 h48 top29 bg3 fresh1/44 link0 vol7699 t191 v2 looksOk
+Pearl      16:34:41 upd 14:00:01 ath 28201 now 2617 20K RUG 16:44:35 b/s 175/182 | snap20 h59 top32 bg7 fresh2/50 link0 vol3455 t160 v2 looksOk
+Pearl      16:48:20 upd 14:00:01 ath 31499 now 2619 20K RUG 17:14:04 b/s 419/387 | snap20 h66 top31 bg7 fresh1/51 link0 vol5028 t178 v2 looksOk
+KAIROS     17:09:59 upd 14:00:01 ath 20280 now 2617 20K RUG 17:10:34 b/s 31/12 | snap20 h34 top50 bg0 fresh2/34 link0 vol4032 t29 v2 looksOk
+CERB       18:58:46 upd 14:00:01 ath 29901 now 2617 20K RUG 19:43:42 b/s 246/230 | snap20 h36 top17 bg3 fresh6/35 link2 vol5202 t37 v2 looksOk
+LETHE      19:51:09 upd 14:00:01 ath 62466 now 47156 50K b/s 616/411 | snap20 h49 top27 bg4 fresh14/43 link0 vol18089 t114 v2 +snap50 looksOk
+QPC        20:05:17 upd 14:00:01 ath 20005 now 2712 20K RUG 00:08:34 b/s 288/270 | snap20 h53 top31 bg6 fresh15/44 link12 vol17377 t35 v2 looksOk
+TRBN       22:22:54 upd 14:00:01 ath 47932 now 3419 20K RUG 05:47:54 b/s 747/649 | snap20 h36 top45 bg5 fresh3/28 link2 vol4863 t4 v2 looksOk
+DROP       23:33:48 upd 14:00:01 ath 100503 now 2848 100K RUG 00:59:12 b/s 1257/1093 | snap20 h50 top35 bg0 fresh1/26 link0 vol5042 t29 v2 +snap50 looksOk
+UHI        06:32:09 upd 14:00:01 ath 35978 now 2882 20K RUG 05:15:10 b/s 414/430 | snap20 h83 top20 bg5 fresh15/53 link3 vol37120 t30009 v2 looksOk
+10         07:18:30 upd 14:00:01 ath 22362 now 2617 20K RUG 07:46:41 b/s 373/425 | snap20 h221 top19 bg0 fresh48/51 link2 vol15176 t1350 v2 looksOk
+HOLOS      07:46:40 upd 14:00:01 ath 45959 now 2627 20K RUG 07:52:00 b/s 215/205 | snap20 h119 top8 bg1 fresh13/47 link0 vol5967 t115 v2 looksOk
+KRYOS      09:26:03 upd 14:00:01 ath 21021 now 7487 20K b/s 610/493 | snap20 h80 top24 bg3 fresh3/42 link8 vol12855 t837 v2 looksOk
+KRYOS      10:46:14 upd 14:00:01 ath 46520 now 2617 20K RUG 10:52:30 b/s 221/219 | snap20 h120 top9 bg1 fresh11/40 link0 vol5635 t117 v2 looksOk
+GOLONG     11:09:52 upd 14:00:01 ath 37263 now 2657 20K RUG 11:40:54 b/s 340/459 | snap20 h62 top21 bg0 fresh27/46 link0 vol19275 t114 v2 looksOk
+LIQUID     13:51:01 upd 14:00:01 ath 41174 now 2617 20K RUG 13:58:11 b/s 140/150 | snap20 h52 top33 bg7 fresh0/48 link0 vol3459 t157 v2 looksOk
+FINDEX     16:59:48 upd 14:00:01 ath 20316 now 2742 20K RUG 19:24:07 b/s 677/491 | snap20 h128 top22 bg4 fresh3/52 link2 vol16649 t2078 v2 looksOk
+LANX       19:14:53 upd 14:00:01 ath 23306 now 2632 20K RUG 19:18:45 b/s 141/176 | snap20 h69 top22 bg2 fresh20/41 link2 vol15281 t175 v2 looksOk
+MAKARIA    19:41:51 upd 14:00:01 ath 25610 now 2617 20K RUG 19:58:44 b/s 452/554 | snap20 h101 top32 bg2 fresh44/48 link0 vol10107 t522 v2 looksOk
+MIRROR     21:50:58 upd 14:00:01 ath 20563 now 6410 20K RUG 01:32:30 b/s 661/494 | snap20 h87 top27 bg5 fresh5/51 link2 vol25030 t693 v2 looksOk
+PQAI/acc   02:02:56 upd 14:00:01 ath 24755 now 2617 20K RUG 02:13:16 b/s 37/20 | snap20 h28 top43 bg0 fresh0/31 link13 vol4499 t283 v2 looksOk
+PORTED     11:30:08 upd 14:00:01 ath 32794 now 2623 20K RUG 12:01:55 b/s 477/569 | snap20 h147 top22 bg2 fresh0/55 link0 vol26750 t1463 v2 looksOk
+FLOAT      12:04:44 upd 14:00:01 ath 37813 now 2617 20K RUG 12:23:23 b/s 282/348 | snap20 h99 top31 bg3 fresh0/55 link2 vol21239 t653 v2 looksOk
+VAULT      19:00:58 upd 14:00:01 ath 56117 now 2632 50K RUG 19:21:24 b/s 70/44 | snap20 h2 top74 bg0 fresh0/1 link0 vol1 t2 v2 +snap50 looksOk
+TFG        00:57:16 upd 14:00:01 ath 47671 now 28073 20K b/s 596/399 | snap20 h80 top21 bg5 fresh1/48 link0 vol6019 t463 v2 looksOk
+Finance    03:14:56 upd 14:00:01 ath 45287 now 2667 20K RUG 03:28:54 b/s 732/523 | snap20 h53 top35 bg9 fresh4/45 link9 vol9322 t103 v2 looksOk
+GOSH       09:42:15 upd 14:00:01 ath 21564 now 14437 20K b/s 290/182 | snap20 h71 top30 bg1 fresh3/51 link5 vol20746 t11379 v2 looksOk
+MANT3L     10:02:51 upd 14:00:01 ath 21039 now 14410 20K b/s 495/286 | snap20 h93 top27 bg1 fresh2/47 link6 vol19458 t5220 v2 looksOk
+finished 2026-12-06 14:00:06 UTC (exit 0)

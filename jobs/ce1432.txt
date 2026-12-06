@@ -1,0 +1,25 @@
+job ce1432 · close_empty.mjs DB · started 2026-12-06 14:28:48 UTC
+wallet 5oyKtoSiGVX6VjYQ1fffnvjH5JvqxYKmZ2MdJY6LP31h — DRY RUN (simulate only)
+balance before 0.703076 SOL
+coins with a bot order in the last 3 h (skipped): 0
+to close: 352 empty accounts, rent 0.533822 SOL; skipped {"holds tokens":4}
+batch 1: 20 accounts — simulation OK
+batch 2: 20 accounts — simulation OK
+batch 3: 20 accounts — simulation OK
+batch 4: 20 accounts — simulation OK
+batch 5: 20 accounts — simulation OK
+batch 6: 20 accounts — simulation OK
+batch 7: 20 accounts — simulation OK
+batch 8: 20 accounts — simulation OK
+batch 9: 20 accounts — simulation OK
+batch 10: 20 accounts — simulation OK
+batch 11: 20 accounts — simulation OK
+batch 12: 20 accounts — simulation OK
+batch 13: 20 accounts — simulation OK
+batch 14: 20 accounts — simulation OK
+batch 15: 20 accounts — simulation OK
+batch 16: 20 accounts — simulation OK
+batch 17: 20 accounts — simulation OK
+batch 18: 12 accounts — simulation OK
+closed 0, rent back 0.000000 SOL; balance after 0.703076 SOL (change 0.000000)
+finished 2026-12-06 14:28:52 UTC (exit 0)

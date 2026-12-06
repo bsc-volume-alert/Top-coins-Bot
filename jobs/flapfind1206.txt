@@ -1,0 +1,33 @@
+job flapfind1206 · flap_find.mjs DB · started 2026-12-06 13:28:47 UTC
+Artex mint tx → to 0xe2ce6ab80874fa9fa2aae65d277dd6b8e65c9de0 · selector 0x8cb5772c · logs from: 0xe2c5b8024a0137d017e2bf9d0f6d00760538d285, 0xd1d291101dff77021765bbb0d6e52ba2f2683d53, 0x1c9c0d2fb9bd9e33729c2784dae2586eb1a27777, 0xca143ce32fe78f1f7019d7d551a6402fc5350c73, 0xe2ce6ab80874fa9fa2aae65d277dd6b8e65c9de0, 0x6e3a2799d2fe3995a5478268bab2fc6f5e5380b1, 0x4db4fcfebbf3f0cbd20efff444b133b96abda2d6, 0x9b8e987e6fec8cf1380c4dca7071e2c7853aeea1
+
+== 0xe2ce6ab80874fa9fa2aae65d277dd6b8e65c9de0: 9662 logs in 2000 blocks (15 min) → 927,552 a day · 685 MB a day ==
+  0x115c78ad17c4763f × 2230 · indexed topics 0 · data words 2: 8ead18b7f93f4cc01eb01aca7c2a2119c5317777 | 214b3a789e9a23648eac9b6
+  0x4c35e20d1e9bce37 × 2230 · indexed topics 0 · data words 2: 8ead18b7f93f4cc01eb01aca7c2a2119c5317777 | 7686208344c5007
+  0xb4aa5d6b2390b2b8 × 1752 · indexed topics 1 · data words 1: 8caffd7d1b000
+  0xa800a2038683844f × 1344 · indexed topics 0 · data words 7: 6b155f89 | 8ead18b7f93f4cc01eb01aca7c2a2119c5317777 | 1de460f363af910f51726def188f9004276bf4bc | 66f57726b32ed526fdb0a | 36f4bf04de8c000 | 8caffd7d1b000 | 7619dffbe
+  0x03a4693e592f5e75 × 886 · indexed topics 0 · data words 7: 6b155f8c | ba1bc74b2d507c5f15c9c3c96e149376a6a47777 | 6b96b83fc1cac2aa5dba41ac6ae026e2b9bdb2be | 3b65638dd91f0ae336c35 | 34b45132732f16c | 89ad3c98af803 | c7df1147f
+  0x504e7f360b2e5fe3 × 121 · indexed topics 0 · data words 14: 6b155f92 | 4ec87b66f2a1543f5b3b3de6e21894ee52906666 | 3ae2d6 | eb45a8725b4449df03f76f7a60ff8c2db9a67777 | e0 | 120 | 160 | f | e796afe78b82e6b0b4e4b896e7958c0000000000000000000000000000000000 | f | e796afe78b82e6b0b4e4b896e7958c0000000000000000000000000000000000 | 3b
+  0x71a10912a55f73d3 × 121 · indexed topics 0 · data words 4: eb45a8725b4449df03f76f7a60ff8c2db9a67777 | 5535a97808e60000 | 5889e9f3e4c6e14f400000 | 15f6844905cece43c3e00000
+  0x6f10bbe115874317 × 121 · indexed topics 0 · data words 2: eb45a8725b4449df03f76f7a60ff8c2db9a67777 | 295be96e640669720000000
+  0x37502bf23c59a12e × 121 · indexed topics 0 · data words 2: eb45a8725b4449df03f76f7a60ff8c2db9a67777 | 6
+  0x3ceb902d3c555c21 × 121 · indexed topics 0 · data words 2: eb45a8725b4449df03f76f7a60ff8c2db9a67777 | 0
+  0x445abee511866300 × 121 · indexed topics 2 · data words 1: 1
+  0xcf2372b9357f0d39 × 121 · indexed topics 0 · data words 2: eb45a8725b4449df03f76f7a60ff8c2db9a67777 | 1
+
+== 0xe2c5b8024a0137d017e2bf9d0f6d00760538d285: 0 logs in 2000 blocks (15 min) → 0 a day · 0 MB a day ==
+
+== 0xd1d291101dff77021765bbb0d6e52ba2f2683d53: 0 logs in 2000 blocks (15 min) → 0 a day · 0 MB a day ==
+
+== 0xca143ce32fe78f1f7019d7d551a6402fc5350c73: 140 logs in 2000 blocks (15 min) → 13,440 a day · 10 MB a day ==
+  0x0d3648bd0f6ba801 × 140 · indexed topics 2 · data words 2: ac789f054787722ee86d82ca5c0d70055a2ebff7 | 3b3a0a
+
+== 0x6e3a2799d2fe3995a5478268bab2fc6f5e5380b1: 0 logs in 2000 blocks (15 min) → 0 a day · 0 MB a day ==
+
+== 0x4db4fcfebbf3f0cbd20efff444b133b96abda2d6: 121 logs in 2000 blocks (15 min) → 11,616 a day · 9 MB a day ==
+  0x0d3648bd0f6ba801 × 121 · indexed topics 2 · data words 2: 559c7f7f461f2c424764a2a5fa12c617ed9b6cf9 | 242d6e
+
+== 0x9b8e987e6fec8cf1380c4dca7071e2c7853aeea1: 5144 logs in 2000 blocks (15 min) → 493,824 a day · 357 MB a day ==
+  0xddf252ad1be2c89b × 3551 · indexed topics 2 · data words 1: 200b476194c2d66
+  0x8c5be1e5ebec7d5b × 1593 · indexed topics 2 · data words 1: 200b476194c2d66
+finished 2026-12-06 13:28:53 UTC (exit 0)

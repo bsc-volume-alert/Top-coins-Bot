@@ -1,0 +1,79 @@
+job ds1342 · montra_devscan.mjs DB 48 · started 2026-12-06 13:40:57 UTC
+HYPE $61.795 · blocks 16951447–18528953 (52.1 h, complete) · 12924 Montra launches, 52577 trades · 12681 launches at least 1 h old are judged · rpc calls 478 · 469 s
+
+== 1. Launches by the creator's own launch buy (× = highest price afterwards ÷ price right after his buy)
+creator buy HYPE  launches  share  others bought   2x+     3x+     5x+    10x+   reached $20K   entry mc $   median buys by others   now under half of entry
+none                9349  73.7%       3.4%       0.1%   0.0%   0.0%   0.0%        1   0.0%      $2612            0                 0.0%
+under 0.5           2305  18.2%      16.7%       1.2%   0.5%   0.1%   0.0%        2   0.1%      $2612            0                 0.0%
+0.5–1                545   4.3%      52.7%       7.2%   3.9%   1.1%   0.0%        2   0.4%      $2731            1                 0.0%
+1–2                  297   2.3%      53.5%       2.0%   1.3%   0.3%   0.0%        1   0.3%      $2795            1                 0.0%
+2–3                   43   0.3%      81.4%       9.3%   4.7%   2.3%   0.0%        1   2.3%      $2927            4                 0.0%
+3–4                   13   0.1%      61.5%       0.0%   0.0%   0.0%   0.0%        0   0.0%      $3077            1                 0.0%
+4–10                  63   0.5%      92.1%       9.5%   4.8%   4.8%   1.6%        3   4.8%      $3367           10                 0.0%
+10–20                 53   0.4%      77.4%       5.7%   3.8%   0.0%   0.0%        0   0.0%      $4663            3                22.6%
+20+                   13   0.1%     100.0%      61.5%  46.2%  15.4%   0.0%        7  53.8%      $6567          140               100.0%
+
+== 2. Paper books: 1 HYPE a buy, runner exit (40% trail, 24 h; unsold = valued at the last price). Each cell: buys / won / net HYPE / net without the best trade
+entry rule                                     0.5–1                     1–2                     2–3                     3–4                    4–10                   10–20                     20+                  ALL 1+                ALL 1–10
+NOW (1 s after launch)          545/38/-55.76/-57.81     297/5/-47.75/-49.39        43/3/-5.56/-6.89        13/0/-3.31/-3.12      63/4/-15.41/-17.07      53/0/-17.77/-17.67        13/1/-5.21/-5.83    482/13/-95.01/-96.67    416/12/-72.04/-73.69
+20 s · 1 buy · 0.3 HYPE         198/24/-27.10/-28.93     107/2/-23.74/-25.27        13/0/-3.54/-3.32         4/0/-1.24/-1.04       34/3/-8.47/-10.12      31/0/-13.99/-13.89         8/1/-3.46/-4.08     197/6/-54.43/-56.09     158/5/-36.98/-38.64
+20 s · 3 buys · 1 HYPE          106/17/-17.02/-18.11      50/0/-14.60/-14.58         5/0/-1.51/-1.27         3/0/-1.19/-0.83        22/2/-5.65/-6.63        16/0/-8.18/-7.97         5/1/-1.68/-2.30     101/3/-32.82/-33.79      80/2/-22.96/-23.93
+60 s · 1 buy · 0.3 HYPE         216/25/-31.26/-33.09     120/2/-26.45/-27.98        29/2/-6.33/-7.17         5/0/-1.68/-1.48      38/3/-10.21/-11.87      34/0/-15.29/-15.19        13/1/-5.70/-6.32     239/8/-65.66/-67.32     192/7/-44.67/-46.32
+60 s · 3 buys · 1 HYPE          133/18/-23.74/-24.83      67/2/-17.11/-18.40        17/2/-3.58/-4.37         4/0/-1.63/-1.27        24/2/-6.44/-7.41      22/0/-11.00/-10.79        12/1/-5.05/-5.67     146/7/-44.80/-46.09     112/6/-28.76/-30.04
+60 s · 5 buys · 2 HYPE          105/16/-20.30/-21.34      51/2/-13.34/-14.62        10/2/-1.72/-2.51         3/0/-1.18/-0.84        22/2/-6.51/-7.48        18/0/-9.34/-9.04        11/1/-4.37/-4.99     115/7/-36.45/-37.72      86/6/-22.74/-24.02
+3 min · 3 buys · 1 HYPE         145/21/-25.70/-26.79      79/2/-20.48/-21.76        22/2/-5.23/-6.03         4/0/-1.63/-1.27        27/3/-6.92/-7.90      22/0/-11.00/-10.79        13/1/-5.98/-6.60     167/8/-51.24/-52.52     132/7/-34.26/-35.54
+3 min · 5 buys · 2 HYPE         122/19/-22.98/-24.03      64/2/-17.45/-18.73        13/2/-2.97/-3.76         3/0/-1.18/-0.84        24/3/-6.72/-7.69        18/0/-9.34/-9.04        12/1/-5.30/-5.93     134/8/-42.96/-44.23     104/7/-28.31/-29.59
+10 min · 5 buys · 2 HYPE        132/23/-22.95/-23.99      73/2/-20.11/-21.39        16/2/-3.78/-4.58         3/0/-1.18/-0.84        25/3/-6.95/-7.93        18/0/-9.34/-9.04        12/1/-5.30/-5.93     147/8/-46.67/-47.95     117/7/-32.03/-33.30
+10 min · 10 buys · 5 HYPE        84/19/-14.82/-15.62      43/2/-13.68/-14.63         8/2/-1.47/-2.30             1/0/-0.35/-        16/1/-4.89/-6.16        13/0/-6.65/-6.36        11/1/-4.99/-5.62      92/6/-32.03/-33.30      68/5/-20.39/-21.66
+
+same with a 60% trail (wider stop), ALL 1+ and ALL 1–10:
+NOW (1 s after launch)         482/11/-96.75/-100.32    416/10/-71.59/-75.16
+20 s · 1 buy · 0.3 HYPE          197/6/-55.84/-58.81     158/5/-36.66/-39.63
+20 s · 3 buys · 1 HYPE           101/4/-34.36/-36.30      80/3/-23.20/-25.15
+60 s · 1 buy · 0.3 HYPE          239/8/-66.48/-69.45     192/7/-43.37/-46.34
+60 s · 3 buys · 1 HYPE           146/8/-45.51/-47.74     112/7/-27.47/-29.70
+60 s · 5 buys · 2 HYPE           115/8/-36.57/-38.81      86/7/-21.19/-23.42
+3 min · 3 buys · 1 HYPE          167/8/-52.79/-55.02     132/7/-33.82/-36.05
+3 min · 5 buys · 2 HYPE          134/8/-43.86/-46.10     104/7/-27.54/-29.78
+10 min · 5 buys · 2 HYPE         147/8/-47.72/-49.95     117/7/-31.40/-33.63
+10 min · 10 buys · 5 HYPE         92/7/-32.44/-34.66      68/6/-19.41/-21.63
+
+== 3. Timing on creator-buy 1+ HYPE launches (seconds after launch)
+went 3x or more (17 coins)
+   first other buy: 17 of 17 · quarter 0 · median 5 · three-quarters 23
+   3rd other buy: 17 of 17 · quarter 2 · median 23 · three-quarters 24
+   5th other buy: 17 of 17 · quarter 5 · median 24 · three-quarters 33
+   price 1.5x: 17 of 17 · quarter 33 · median 69 · three-quarters 104
+   price 2x: 17 of 17 · quarter 101 · median 116 · three-quarters 971
+never reached 1.5x (407 coins)
+   first other buy: 239 of 407 · quarter 0 · median 0 · three-quarters 10
+   3rd other buy: 154 of 407 · quarter 2 · median 19 · three-quarters 75
+   5th other buy: 124 of 407 · quarter 4 · median 26 · three-quarters 129
+   price 1.5x: 0 of 407 · quarter - · median - · three-quarters -
+   price 2x: 0 of 407 · quarter - · median - · three-quarters -
+first trade after launch is a sale of half the creator's buy or more (creator-exit pattern): 160 of 482 · median 79 s after launch · within 60 s: 54
+
+== 4. Best and worst, creator buy 1+ HYPE
+  dev    7.8  entry $  3671  peak $   46002    12.5x  buys by others   732  3rd buy at 2 s  2x at 48 s  now $2663  launched 12-06T03:15 UTC
+  dev    4.4  entry $  3178  peak $   26169     8.2x  buys by others    37  3rd buy at 5 s  2x at 24 s  now $2612  launched 12-05T02:01 UTC
+  dev    1.5  entry $  2797  peak $   20434     7.3x  buys by others   658  3rd buy at 45 s  2x at 101 s  now $5776  launched 12-04T21:50 UTC
+  dev    2.4  entry $  2920  peak $   21194     7.3x  buys by others   275  3rd buy at 24 s  2x at 1067 s  now $15154  launched 12-06T09:41 UTC
+  dev   20.8  entry $  5813  peak $   39759     6.8x  buys by others   140  3rd buy at 36 s  2x at 107 s  now $2612  launched 12-04T13:51 UTC
+  dev   24.8  entry $  6567  peak $   41118     6.3x  buys by others   282  3rd buy at 24 s  2x at 314 s  now $2612  launched 12-05T12:04 UTC
+  dev    5.5  entry $  3331  peak $   20111     6.0x  buys by others   677  3rd buy at 0 s  2x at 1219 s  now $2737  launched 12-04T16:58 UTC
+  dev   29.7  entry $  7572  peak $   35451     4.7x  buys by others   477  3rd buy at 20 s  2x at 971 s  now $2619  launched 12-05T11:30 UTC
+  dev    2.4  entry $  2920  peak $   13126     4.5x  buys by others   315  3rd buy at 24 s  2x at 2178 s  now $6449  launched 12-05T23:52 UTC
+  dev   42.4  entry $ 10468  peak $   36700     3.5x  buys by others   340  3rd buy at 1 s  2x at 116 s  now $2652  launched 12-04T11:09 UTC
+  dev   18.0  entry $  5314  peak $   18629     3.5x  buys by others   167  3rd buy at 5 s  2x at 106 s  now $2618  launched 12-05T23:08 UTC
+  dev   28.7  entry $  7365  peak $   25468     3.5x  buys by others   452  3rd buy at 24 s  2x at 281 s  now $2612  launched 12-04T19:41 UTC
+  dev    1.9  entry $  2852  peak $    9705     3.4x  buys by others   154  3rd buy at 23 s  2x at 3441 s  now $8456  launched 12-06T11:26 UTC
+  dev   27.1  entry $  7030  peak $   22807     3.2x  buys by others   141  3rd buy at 2 s  2x at 21 s  now $2628  launched 12-04T19:15 UTC
+  dev   19.8  entry $  5632  peak $   17894     3.2x  buys by others   144  3rd buy at 2 s  2x at 109 s  now $2612  launched 12-04T13:29 UTC
+  dev    2.0  entry $  2860  peak $    8835     3.1x  buys by others    70  3rd buy at 32 s  2x at 200 s  now $2860  launched 12-04T20:21 UTC
+  dev    1.3  entry $  2772  peak $    8518     3.1x  buys by others   125  3rd buy at 38 s  2x at 76 s  now $2612  launched 12-04T14:03 UTC
+  dev    2.5  entry $  2924  peak $    8284     2.8x  buys by others   191  3rd buy at 73 s  2x at 796 s  now $2613  launched 12-04T12:51 UTC
+  dev    8.6  entry $  3789  peak $    9497     2.5x  buys by others    31  3rd buy at 4 s  2x at 36 s  now $2612  launched 12-05T23:55 UTC
+  dev    2.0  entry $  2863  peak $    7104     2.5x  buys by others   106  3rd buy at 17 s  2x at 114 s  now $2613  launched 12-06T04:06 UTC
+creator buy 1+: 482 coins · reached 2x 27 · 3x 17 · 5x 7 · 10x 1 · never above entry 195 · no other buyer at all 168
+finished in 469 s
+finished 2026-12-06 13:48:46 UTC (exit 0)

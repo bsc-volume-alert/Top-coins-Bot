@@ -1,0 +1,34 @@
+[1m[90m[TAILING] Tailing last 30 lines for [older] process (change the value with --lines option)[39m[22m
+[90m/root/.pm2/logs/older-error.log last 30 lines:[39m
+[90m/root/.pm2/logs/older-out.log last 30 lines:[39m
+[32m480|older  | [39m2026-12-06T17:03:17: 2026-12-06T17:03:17.875Z [pub] status dump: state_build held the program 4131 ms — entries_read 87, note_counts 87, book_rows 758, overlap 2894, status 236, disk 151, state_build 4131, state_write 41, entries_compact 113, entries_write 1033, runners_view 1851, runners_write 6, newcoins_write 26
+[32m480|older  | [39m2026-12-06T17:08:17: 2026-12-06T17:08:17.168Z [pub] status dump: state_build held the program 3761 ms — entries_read 81, note_counts 85, book_rows 746, overlap 2557, status 220, disk 151, state_build 3761, state_write 32, entries_compact 109, entries_write 967, runners_view 1900, runners_write 8, newcoins_write 26
+[32m480|older  | [39m2026-12-06T17:13:17: 2026-12-06T17:13:17.828Z [pub] status dump: state_build held the program 4213 ms — entries_read 84, note_counts 109, book_rows 806, overlap 2881, status 259, disk 161, state_build 4213, state_write 35, entries_compact 119, entries_write 1011, runners_view 1873, runners_write 7, newcoins_write 27
+[32m480|older  | [39m2026-12-06T17:18:18: 2026-12-06T17:18:18.443Z [pub] status dump: state_build held the program 4191 ms — entries_read 91, note_counts 95, book_rows 787, overlap 2898, status 269, disk 144, state_build 4191, state_write 33, entries_compact 114, entries_write 1071, runners_view 1882, runners_write 6, newcoins_write 27
+[32m480|older  | [39m2026-12-06T17:18:50: 2026-12-06T17:18:50.791Z [older] SIGINT: 331 open positions saved, stopping
+[32m480|older  | [39m2026-12-06T17:18:51: 2026-12-06T17:18:51.538Z [older] price memory saved for the next start: 53143 coins, 51.6 MB, 746 ms
+[32m480|older  | [39m2026-12-06T17:18:55: 2026-12-06T17:18:55.035Z [books] VOL100K,VOL300K,VOL500K,FAST-1M,FAST-3M,FAST-5M,RUG450,RUG950,HIT50-NOW,HIT50-5M,HIT50-10M,HIT100-NOW,HIT100-5M,HIT100-10M,CONFIRM-15,CONFIRM-20,CONFIRM-30,WAIT5-UP,FARM-90K: 19 books make new buys — VOL100K, VOL300K, VOL500K, FAST-1M, FAST-3M, FAST-5M, RUG450, RUG950, HIT50-NOW, HIT50-5M, HIT50-10M, HIT100-NOW, HIT100-5M, HIT100-10M, CONFIRM-15, CONFIRM-20, CONFIRM-30, WAIT5-UP, FARM-90K
+[32m480|older  | [39m2026-12-06T17:18:55: 2026-12-06T17:18:55.037Z [books] new-coin books ON: NEW-5M, NEW-5M-EASY, NEW-10M, NEW-15M, NEW-20M, MID15-30, TWEET-20K (coins measured at 5, 10, 15 and 20 minutes old; bought and sold on routed quotes)
+[32m480|older  | [39m2026-12-06T17:18:55: 2026-12-06T17:18:55.037Z [books] HIT50-ALL ON (research): every HIT50-NOW signal on paper; what the screen refuses is a research buy, never the wallet
+[32m480|older  | [39m2026-12-06T17:18:55: 2026-12-06T17:18:55.037Z [books] NEW-FOUND ON: new coins the newest-coins list did not show (any-quote pump.fun pools from the feed; Jupiter top-traded / top-trending reconciliation), judged by the NEW look rules, bought by this book only (owner 30 Nov 17:10 UK)
+[32m480|older  | [39m2026-12-06T17:18:55: 2026-12-06T17:18:55.037Z [books] FARM-21K ON (buys in TRENCH only): holders 1800–2800, never traded $40K, market cap $10K–21K; all sold at $85K; wallet row: only a 70% stop under the buy (owner 30 Nov 12:31 UK)
+[32m480|older  | [39m2026-12-06T17:18:55: 2026-12-06T17:18:55.037Z [books] NEW5M-FEE ON: a NEW-5M coin bought again only if its fees are 1.07+ SOL per $10K of the 1-hour volume (owner 30 Nov 00:44 UK)
+[32m480|older  | [39m2026-12-06T17:18:55: 2026-12-06T17:18:55.037Z [books] bought-back books ON: BACK50, BACK100 (a coin a NEW book bought and sold, bought back at $50K / $100K)
+[32m480|older  | [39m2026-12-06T17:18:55: 2026-12-06T17:18:55.038Z [books] PAUSED since 29 Nov, 06:47 UK (no new buys, records kept): FARM-90K, VOL100K, RUG450, HIT50-5M, HIT50-10M, HIT100-5M, HIT100-10M, RUG950, VOL300K, VOL500K, FAST-1M, WAIT5-UP, CONFIRM-15, CONFIRM-20, CONFIRM-30, NEW5M-FEE
+[32m480|older  | [39m2026-12-06T17:18:55: 2026-12-06T17:18:55.038Z [mode] CONFIRM — every running book buys
+[32m480|older  | [39m2026-12-06T17:18:55: 2026-12-06T17:18:55.039Z [gates] older-11 gates ON (label): one GMGN reading per buy signal; history repair leaves 2 allowance units for them
+[32m480|older  | [39m2026-12-06T17:18:55: 2026-12-06T17:18:55.039Z [books] the 8-hour books are evaluated from 6 hours old in this run
+[32m480|older  | [39m2026-12-06T17:18:59: 2026-12-06T17:18:59.682Z [older] warm restart: price memory of 53143 coins read back, 7.6 s after the stop
+[32m480|older  | [39m2026-12-06T17:19:01: 2026-12-06T17:19:01.690Z [older] OLD BOT PAUSED (spec OLD_BOT_PAUSED): no pool feed, no new-coin looks, no new cards — website and live wallet sales stay on
+[32m480|older  | [39m2026-12-06T17:19:01: 2026-12-06T17:19:01.698Z [quotes] open positions: bought in the last 5 minutes every 3 s, older ones every 3–10 s inside 384 requests a minute, 8 at a time
+[32m480|older  | [39m2026-12-06T17:19:02: 2026-12-06T17:19:02.772Z [new coins] paused (spec OLD_BOT_PAUSED): kept for the page and lookups only
+[32m480|older  | [39m2026-12-06T17:19:02: 2026-12-06T17:19:02.888Z [flip] restored 2597 positions (736 open), 90 coins
+[32m480|older  | [39m2026-12-06T17:19:02: 2026-12-06T17:19:02.897Z [flip] FLIP books started (paper rehearsal) — PumpPortal key found
+[32m480|older  | [39m2026-12-06T17:19:02: 2026-12-06T17:19:02.920Z [live] LIVE TRADING READY — wallet 5oyKtoSiGVX6VjYQ1fffnvjH5JvqxYKmZ2MdJY6LP31h; * in sleep/surf/trench only; 0.05 SOL a buy, 1000 position(s); STARTED
+[32m480|older  | [39m2026-12-06T17:19:02: 2026-12-06T17:19:02.920Z [live] ON — wallet journal reconciled: ready
+[32m480|older  | [39m2026-12-06T17:19:02: 2026-12-06T17:19:02.921Z [older] started, spec older-11, paper only
+[32m480|older  | [39m2026-12-06T17:19:02: [web] :8793
+[32m480|older  | [39m2026-12-06T17:19:03: 2026-12-06T17:19:03.083Z [flip] PumpPortal connected
+[32m480|older  | [39m2026-12-06T17:20:32: 2026-12-06T17:20:32.071Z [pub] status dump: state_build held the program 6931 ms — entries_read 347, note_counts 116, book_rows 1060, overlap 5358, status 261, disk 153, state_build 6931, state_write 34, entries_compact 126, entries_write 1072, runners_view 1921, runners_write 7, newcoins_write 25
+[32m480|older  | [39m2026-12-06T17:24:27: 2026-12-06T17:24:27.472Z [pub] status dump: state_build held the program 3622 ms — entries_read 48, note_counts 87, book_rows 775, overlap 2407, status 216, disk 130, state_build 3622, state_write 28, entries_compact 107, entries_write 1104, runners_view 1823, runners_write 6, newcoins_write 26
+

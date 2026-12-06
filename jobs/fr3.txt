@@ -1,0 +1,4 @@
+job fr3 · flap_rows.mjs DB 576000 240000 · started 2026-12-06 16:20:23 UTC
+flap_rows · offset 576000 · 2026-12-02T09:56 → 2026-12-03T16:03 UTC (30.1 h) · 0 logs · scan 49 s · coins with 6 h to follow 0 · to DEX 0 · any trade by 60 s 0
+END rows=0 · 49 s · 86 MB
+finished 2026-12-06 16:21:12 UTC (exit 0)

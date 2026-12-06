@@ -1,0 +1,25 @@
+job ce1433 · close_empty.mjs DB send · started 2026-12-06 14:30:01 UTC
+wallet 5oyKtoSiGVX6VjYQ1fffnvjH5JvqxYKmZ2MdJY6LP31h — SEND
+balance before 0.703076 SOL
+coins with a bot order in the last 3 h (skipped): 0
+to close: 352 empty accounts, rent 0.533822 SOL; skipped {"holds tokens":4}
+batch 1: 20 closed ✓ 5zFsz65w6zzheKLSNrJu7XmMyEcfNZEvQbrexCr4gfSxfjD8Um1RHhj8uXQq7ZZNRqfCsCkAZfVcaid4MKESnDvT
+batch 2: 20 closed ✓ 3wG2PA69RwpL2dYQXbEZ8mJPGroL3S4Tgse59E4xtBVJ16bTB5Dwx2ti7E3BZpQN7XmL9pLDFuME1cjDoxzGSThN
+batch 3: 20 closed ✓ 2DUZdt4Wt6FnqbijtbmZ1Xx8mUP9GwgJETP6QZzHctwg4YzLDjJjg8AMzM4G7X697j1zovuqVpdPdvtqq5jchJJW
+batch 4: 20 closed ✓ 4SqcVxdxpywsZE3jG8y5pRqPvToNfuMF2CoRdxmCWyPSumVh77pmYGHe5QpUQTp2kbNeKhX8g32zTjYBV2oWzmmd
+batch 5: 20 closed ✓ 2eaeCvjzUKKYRMJeRBDkupE2nnxH71j9eaNP5ZxuSJB7QQVweeBxU86Tfc3Vs6YGHCHh9Zgi2hkS2GVPaz9uaB7c
+batch 6: 20 closed ✓ 5NdEWjw7LXjRoch8CSRP4tTUksN6SsdsX3v9u4pKRvdibY3pKRaqhNxNmd4JHZWWAhSJX7GvMuqedaANWEPCnPpS
+batch 7: 20 closed ✓ 4yWZtkMqgxcvrJ5waMahK4Wcd2qP5qfeGd7P44ro8eUGgfVM667cStTafJDUZqincNJzFC4x6nks5hKZx6ATCvyj
+batch 8: 20 closed ✓ 5Kwwhk2dSRAXnB23Hji3kr9y8w3KhwEXVpFAcsc8A49AuCUyZt3aSRUm2N7ei1ejmou1xv1TURdZ2D9qLMXzuAbd
+batch 9: 20 closed ✓ 4BueUG882qBnRXq6qDcWSP85mz5Eb1f3gR1RFkPjWAkRRGVeob463j3YQibUePeYiieBEcm1pakMGw1k1sN3rAnf
+batch 10: 20 closed ✓ 3VT14h8HfLdbtpWFGegMFn778Cez5STZWE5WyZcjpszEsfn8KFA6j8VcW36JHgqxzXEqNWu2zCpDPiKfVzMd6J2
+batch 11: 20 closed ✓ 2KK8C5NbsD7jWCucHnXGXt1SwYr36hRXZXMDp4NQqk6eKekMwtuXfU6VJcdVCYnEZs8tpVxv5T1eihQeBn9a7gUm
+batch 12: 20 closed ✓ 3ExgrsJxnRz9wMnggU4vvpByBYQwk7EwJak1Ah7LoSYiTypVF9tXxoR79GE65HCMwPvrrMu5m8CJ8ccwAc3KwhBG
+batch 13: 20 closed ✓ 2eVGdXvZix1JqKhVVBhMxx8ZHh3CVZwS9PKMWBZe1qs1mc7tX4yGK5ZxKr5dRZ7c4d5VxAQRtc8w7vo3p1egxDb3
+batch 14: 20 closed ✓ rPMawdSSPTiS9v4bwsip4aPXioRXRTn9ieQhpv8mdrC2ZPLsGh8NxxgVAqvQBfPrWMDtxc79fMSR4LFzMv9GA6r
+batch 15: 20 closed ✓ 36UXHLZMHtoxufaBjBTpdamCfh6bRtp7HLBmcqyy8CVxH12tvtnkNq9P78fjYUDL5htT3ekgjC6tTZPaJwq4wau3
+batch 16: 20 closed ✓ 5FWqmiv74qryeBXr4Y1mPUY5QRbZxwqHtEw1iqGJwvxMc5PQvqPNUWg5HEMUhqtDQP4mxevd7GJgQnLpg9gmBjgR
+batch 17: 20 closed ✓ vUvoLkMTHp9SpJMmogucvpE3XZ47bNCaMjuiMrXrdJLf3no4XJurUFcrFZ9VPd7pafTAko2A17z8HinzvPDZNDW
+batch 18: 12 closed ✓ 56jsLLbA97EApVMPgsEgCt4vQBLiSZsNAfCqv7zv6Ps4Qx5QK3CtzKrnVmrUcje3bYRxi6X7pyUNcbZR41JPjqPv
+closed 352, rent back 0.533822 SOL; balance after 1.236807 SOL (change 0.533732)
+finished 2026-12-06 14:30:42 UTC (exit 0)
