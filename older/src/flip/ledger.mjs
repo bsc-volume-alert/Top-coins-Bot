@@ -12,7 +12,7 @@
 import { eventsOf } from "./chaincheck.mjs";
 
 export class Ledger {
-  constructor({ WS, atlasUrl, rpcUrl, fetchImpl = globalThis.fetch, log = () => {}, now = () => Date.now(), onEvent = () => {}, onReady = () => {}, capMB = 2000 } = {}) {
+  constructor({ WS, atlasUrl, rpcUrl, fetchImpl = globalThis.fetch, log = () => {}, now = () => Date.now(), onEvent = () => {}, onReady = () => {}, capMB = 15000 } = {}) { // cap 15 GB a day ≈ 300k credits (owner 6 Dec 21:15 UK: "we are gonna use 50m anyway") — a safety stop, not a limit in normal use
     Object.assign(this, { WS, atlasUrl, rpcUrl, fetch: fetchImpl, log, now, onEvent, onReady }); this.capBytes = capMB * 1e6; this.coins = new Map(); this.byId = new Map(); this.bySub = new Map(); this.nid = 100;
     this.st = { up: false, bytes: 0, msgs: 0, events: 0, watched: 0, ready: 0, notReady: 0, prefixTx: 0, rpcCalls: 0, rpcBytes: 0, breaks: 0, readyMs: [], lastErr: null };
   }
