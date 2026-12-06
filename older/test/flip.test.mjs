@@ -90,7 +90,7 @@ test("chain check runs once per coin ~40 s after launch and records the comparis
 });
 
 test("ledger mode: no decision before the chain record is ready; the dev's launch figures come from the chain; not ready by 20 s = NOT_DECIDABLE", async () => {
-  let T = 1_000_000; const watched = []; const ledger = { watch: (x) => watched.push(x), unwatch() {}, coins: new Map(), view: () => ({}) };
+  let T = 1_000_000; const watched = []; const ledger = { watch(x) { watched.push(x); this.coins.set(x.mint, { ready: true, broken: false }); }, unwatch() {}, coins: new Map(), view: () => ({}) };
   const f = new Flip({ timers: false, now: () => T, ledger, fetchImpl: async () => ({ json: async () => ({ twitter: "https://x.com/c" }) }) }); f.apiKey = "k";
   f.onMsg({ txType: "create", mint: "L1", signature: "C1", traderPublicKey: "DEV", solAmount: 2, initialBuy: 6e7, vSolInBondingCurve: 32, vTokensInBondingCurve: 1.0e9, bondingCurveKey: "CV", symbol: "L", uri: "https://ipfs.io/ipfs/abc" });
   await new Promise((r) => setImmediate(r)); assert.equal(watched[0].createSig, "C1"); assert.equal(f.pos.length, 0, "not ready: no decision");
@@ -98,6 +98,11 @@ test("ledger mode: no decision before the chain record is ready; the dev's launc
   f.onLedgerReady("L1", { slot: 51 }); assert.ok(f.pos.some((p) => p.book === "DEV-ONLY"), "decides once ready");
   f.onMsg({ txType: "create", mint: "L2", signature: "C2", traderPublicKey: "DEV", solAmount: 2, initialBuy: 6e7, vSolInBondingCurve: 32, vTokensInBondingCurve: 1.0e9, bondingCurveKey: "CV2", symbol: "M" });
   for (let i = 0; i < 22; i++) { T += 1000; f.tick(); } assert.equal(f.st.notDecidable, 1);
+  // fail closed: a broken ledger blocks a new decision and a pending fill; a break interrupts open positions of that coin
+  f.onMsg({ txType: "create", mint: "L3", signature: "C3", traderPublicKey: "DEV", solAmount: 2, initialBuy: 6e7, vSolInBondingCurve: 32, vTokensInBondingCurve: 1.0e9, bondingCurveKey: "CV3", symbol: "N", uri: "https://ipfs.io/ipfs/abc" });
+  await new Promise((r) => setImmediate(r)); ledger.coins.get("L3").broken = true; const n0 = f.pos.length; f.onLedgerReady("L3", {}); assert.equal(f.pos.length, n0, "broken ledger: no signal");
+  ledger.coins.get("L3").broken = false; f.onLedgerReady("L3", {}); const P = f.pos.filter((p) => p.mint === "L3"); assert.ok(P.length > 0); ledger.coins.delete("L3"); T += 4000; f.runQueue(); assert.ok(P.every((p) => p.state === "missed"), "no ledger at the fill: not filled");
+  const open = f.pos.filter((p) => p.mint === "L1" && p.state === "pending").length; f.onLedgerBreak("L1", "x"); assert.ok(f.pos.filter((p) => p.mint === "L1").every((p) => p.state !== "open" && p.state !== "pending"));
 });
 
 test("flipski label: snapshots at 5/10/20 s, a row at 21 s with whether, when and how much flipski bought", async () => {

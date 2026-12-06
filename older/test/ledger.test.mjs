@@ -32,12 +32,25 @@ test("the launch missing from the index: retries, then not ready", async () => {
   const L = new Ledger({ WS: FakeWS, atlasUrl: "x", rpcUrl: "r", fetchImpl: rpcFetch([]) }); L.start(); await tick(); L.watch({ mint: b58(MINT), curve: b58(CURVE), createSig: "C", t0: Date.now() });
   const c = L.coins.get(b58(MINT)); c.broken = true; FakeWS.last.emit("message", JSON.stringify({ jsonrpc: "2.0", id: FakeWS.last.sent[0].id, result: 5 })); for (let i = 0; i < 10; i++) await tick(); assert.equal(c.ready, false);
 });
-test("launch announced before it is confirmed: the creation is newer than the acknowledged slot → ready without an index lookup; stream events follow", async () => {
-  const evs = [], ready = []; const f = async (u, o) => { const b = JSON.parse(o.body); let result = null; if (b.method === "getSlot") result = 99; if (b.method === "getTransaction") result = TX[b.params[0]]; if (b.method === "getSignaturesForAddress") throw new Error("must not be needed"); return { text: async () => JSON.stringify({ result }) }; };
+test("barrier after the creation even when the launch was announced early; later trades from the stream", async () => {
+  const evs = [], ready = []; const f = async (u, o) => { const b = JSON.parse(o.body); let result = null; if (b.method === "getSlot") result = 100; if (b.method === "getTransaction") result = TX[b.params[0]]; if (b.method === "getSignaturesForAddress") result = [{ signature: "C", slot: 100, err: null }]; return { text: async () => JSON.stringify({ result }) }; };
   const L = new Ledger({ WS: FakeWS, atlasUrl: "x", rpcUrl: "r", fetchImpl: f, onEvent: (m, e) => evs.push(e.sig), onReady: (m, i) => ready.push(i) }); L.start(); await tick();
   L.watch({ mint: b58(MINT), curve: b58(CURVE), createSig: "C", t0: Date.now() }); const ws = FakeWS.last; ws.emit("message", JSON.stringify({ jsonrpc: "2.0", id: ws.sent[0].id, result: 3 }));
-  ws.emit("message", JSON.stringify({ method: "transactionNotification", params: { subscription: 3, result: { signature: "C", slot: 100, transaction: TX.C } } }));
-  for (let i = 0; i < 20 && !ready.length; i++) await tick(); assert.equal(ready.length, 1);
-  ws.emit("message", JSON.stringify({ method: "transactionNotification", params: { subscription: 3, result: { signature: "P1", slot: 101, transaction: TX.P1 } } })); await tick();
+  for (let i = 0; i < 20 && !ready.length; i++) await tick(); assert.equal(ready.length, 1); assert.equal(ready[0].barrier, 100);
+  ws.emit("message", JSON.stringify({ method: "transactionNotification", params: { subscription: 3, result: { signature: "P1", slot: 101, transactionIndex: 9, transaction: TX.P1 } } })); await tick();
   assert.deepEqual(evs, ["C", "P1"]);
+});
+test("same-slot prefix returned newest-first is released in chain order (C, A, B)", async () => {
+  const TA = tx("TA", 100, [trade(A, true, 0.1, 1e6)]), TB = tx("TB", 100, [trade(A, true, 0.2, 2e6)]); const all = { C: TX.C, TA, TB };
+  const evs = [], ready = []; const f = async (u, o) => { const b = JSON.parse(o.body); let result = null; if (b.method === "getSlot") result = 100; if (b.method === "getTransaction") result = all[b.params[0]]; if (b.method === "getSignaturesForAddress") result = ["TB", "TA", "C"].map((s) => ({ signature: s, slot: 100, err: null })); return { text: async () => JSON.stringify({ result }) }; };
+  const L = new Ledger({ WS: FakeWS, atlasUrl: "x", rpcUrl: "r", fetchImpl: f, onEvent: (m, e) => evs.push(e.sig), onReady: () => ready.push(1) }); L.start(); await tick();
+  L.watch({ mint: b58(MINT), curve: b58(CURVE), createSig: "C", t0: Date.now() }); FakeWS.last.emit("message", JSON.stringify({ jsonrpc: "2.0", id: FakeWS.last.sent[0].id, result: 4 }));
+  for (let i = 0; i < 20 && !ready.length; i++) await tick(); assert.deepEqual(evs, ["C", "TA", "TB"]);
+});
+test("a truncated transaction after readiness breaks the coin and tells the books", async () => {
+  const breaks = [], ready = []; const f = async (u, o) => { const b = JSON.parse(o.body); let result = null; if (b.method === "getSlot") result = 100; if (b.method === "getTransaction") result = TX[b.params[0]]; if (b.method === "getSignaturesForAddress") result = [{ signature: "C", slot: 100, err: null }]; return { text: async () => JSON.stringify({ result }) }; };
+  const L = new Ledger({ WS: FakeWS, atlasUrl: "x", rpcUrl: "r", fetchImpl: f, onReady: () => ready.push(1), onBreak: (m, w) => breaks.push(w) }); L.start(); await tick();
+  L.watch({ mint: b58(MINT), curve: b58(CURVE), createSig: "C", t0: Date.now() }); const ws = FakeWS.last; ws.emit("message", JSON.stringify({ jsonrpc: "2.0", id: ws.sent[0].id, result: 6 })); for (let i = 0; i < 20 && !ready.length; i++) await tick();
+  const T = tx("TR", 103, []); T.meta.logMessages.push("Log truncated"); ws.emit("message", JSON.stringify({ method: "transactionNotification", params: { subscription: 6, result: { signature: "TR", slot: 103, transaction: T } } }));
+  assert.equal(breaks.length, 1); assert.equal(L.coins.get(b58(MINT)).broken, true);
 });
