@@ -5995,3 +5995,9 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Kept: website, lookups, live wallet (held coins priced on Jupiter every 2 s, trails, SELL / add-buy buttons). Verified 13:27: feed msgs 0, live "ready".
 - To resume: set OLD_BOT_PAUSED = false in src/spec.mjs.
 - Next: FLIPSKI/DEV books (COPY, FRONT-RUN, OPEN, STRICT, RED-FLAG, DEV-ONLY) with realistic fills; owner to send extra wallets that buy before flipski.
+
+## 6 Dec 2026 14:10 UK — ChatGPT's review of the six-book plan (our checks)
+- Agreed and adopted: live pilot 0.01 SOL, ONE book live (EARLY-FLOW = old FRONT-RUN), one position at a time, no adds, pauses at 0.1 SOL a day and 0.3 SOL in total; the others stay research; COPY-FIRST copies flipski's sell FRACTIONS (not its buy count); each book gets its own first qualifying time and fill.
+- Correct technical point: you cannot simulate SELLING tokens you never bought → paper exits must replay the curve from the trade stream (inventory-aware), checked against real quotes.
+- Our checks: 3% of supply at launch costs ≈0.86 SOL on the pump.fun curve (1 SOL ≈ 3.4%), so adding dev ≥1 SOL to STRICT changes little. Half at 1.5× returns 75% of the stake (true).
+- Missing from the review: a new token account costs ≈0.002 SOL rent (20% of a 0.01 trade) unless it is closed after the sale; priority fees are a big share at 0.01 SOL. COPY buys after flipski's ~5 SOL buy: on a curve with ~41 SOL virtual it lifts price ≈+26% before we land.
