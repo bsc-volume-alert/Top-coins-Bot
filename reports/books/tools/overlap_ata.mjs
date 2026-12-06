@@ -16,9 +16,10 @@ const T = (t) => (t ? new Date(t * 1000).toLocaleString("en-GB", { timeZone: "Eu
 const TOKEN = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", TOKEN22 = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb", ATAP = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL";
 const p32 = (s) => { const b = bs58dec(s); return b.length === 32 ? b : Buffer.concat([Buffer.alloc(32 - b.length), b]); }, ata = (mint, prog) => findProgramAddress([p32(W), p32(prog), p32(mint)], ATAP)[0];
 // 2) ours (read first: they decide which coins to look up)
-const odb = new Database(DBP, { readonly: true }); const paper = new Map(); let sample = null;
-for (const r of odb.prepare("SELECT id, mint, status, decision_t, json FROM entries WHERE decision_t >= ?").all(START - 86400)) { let j = {}; try { j = JSON.parse(r.json); } catch {} if (!sample) sample = Object.keys(j).slice(0, 40).join(","); const p = paper.get(r.mint) || paper.set(r.mint, []).get(r.mint); p.push({ t: r.decision_t, book: j.family || j.book || j.fam || "?", status: r.status, j }); }
-console.log("paper entry fields:", sample);
+const odb = new Database(DBP, { readonly: true }); const paper = new Map();
+{ const one = odb.prepare("SELECT json FROM entries WHERE decision_t >= ? AND done = 1 LIMIT 1").get(START); let k = []; try { k = Object.keys(JSON.parse(one?.json || "{}")); } catch {} console.log("paper entry fields:", k.slice(0, 50).join(",")); }
+// light read (the full JSON of every entry does not fit in memory): book and result fields only
+for (const r of odb.prepare("SELECT mint, status, decision_t t, coalesce(json_extract(json,'$.family'), json_extract(json,'$.book'), json_extract(json,'$.fam'), '?') book, json_extract(json,'$.pnl_sol') pnl, json_extract(json,'$.pnl') pnl2, json_extract(json,'$.x') x FROM entries WHERE decision_t >= ?").iterate(START - 86400)) { const p = paper.get(r.mint) || paper.set(r.mint, []).get(r.mint); p.push({ t: r.t, book: r.book, status: r.status, j: { pnl_sol: r.pnl ?? undefined, pnl: r.pnl2 ?? undefined, x: r.x ?? undefined } }); }
 let live = null; if (existsSync("/root/live-wallet/live.db")) live = new Database("/root/live-wallet/live.db", { readonly: true });
 const orders = new Map(), cards = new Map(); if (live) { for (const o of live.prepare("SELECT mint, side, by, book, state, t, sol_in, sol_out FROM orders WHERE t >= ?").all(START - 86400)) (orders.get(o.mint) || orders.set(o.mint, []).get(o.mint)).push(o);
   for (const c of live.prepare("SELECT mint, sym, book, t, mc, state FROM cards WHERE t >= ?").all(START - 86400)) (cards.get(c.mint) || cards.set(c.mint, []).get(c.mint)).push(c); }
