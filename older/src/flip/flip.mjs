@@ -26,6 +26,9 @@ export const F = {
   stake: 0.01, delays: [1, 2, 3.5], primaryDelay: 2, window_s: 20, devMin: 1, fee: 0.0125 + 0.005 /* pump.fun 1.25% + Jupiter 0.5% (<24 h tokens) */,
   txCost: 0.00006 /* base 5,000 + priority cap 50,000 lamports */, missMove: 1.3 /* fill refused if price ≥1.3× the decision price (slippage) */,
   exitDelay_s: 2, supply: 1e9, keepAll_s: 600, watchAfter_s: 1800,
+  // PumpPortal PAID trade feed OFF (owner + ChatGPT, 6 Dec 20:25 UK): its data missed ~38% of trades; the 0.1 SOL wallet is kept for one timed
+  // comparison with the Helius ledger. Free launch/migration events stay. Open paper positions are marked INTERRUPTED (not sold, not dropped).
+  ppTrades: false,
 };
 const BOOKS = ["EARLY-FLOW", "EF-ANYTIME", "COPY-FIRST", "DEV-ONLY", "OPEN", "STRICT", "RED-FLAG"];
 const POLS = { "COPY-FIRST": ["SRC", "P"], _: ["P", "P0", "R2", "T70"] };
@@ -68,8 +71,8 @@ export class Flip {
     const url = "wss://pumpportal.fun/api/data" + (this.apiKey ? "?api-key=" + encodeURIComponent(this.apiKey) : "");
     const connect = () => { const ws = new this.WS(url); this.ws = ws; let up = false;
       ws.on("open", () => { up = true; this.st.connected = true; this.st.connects++; this.log("[flip] PumpPortal connected");
-        this.send({ method: "subscribeNewToken" }); this.send({ method: "subscribeMigration" }); if (this.apiKey) this.send({ method: "subscribeAccountTrade", keys: [FLIPSKI] });
-        const keys = [...this.subs]; this.subs.clear(); for (const k of keys) this.sub(k); });
+        this.send({ method: "subscribeNewToken" }); this.send({ method: "subscribeMigration" }); if (this.apiKey && F.ppTrades) this.send({ method: "subscribeAccountTrade", keys: [FLIPSKI] });
+        const keys = [...this.subs]; this.subs.clear(); if (F.ppTrades) { for (const k of keys) this.sub(k); } else if (keys.length) { this.send({ method: "unsubscribeTokenTrade", keys }); this.send({ method: "unsubscribeAccountTrade", keys: [FLIPSKI] }); this.interrupt("PumpPortal paid trade feed switched off"); } });
       ws.on("message", (d) => { try { this.onMsg(JSON.parse(d)); } catch (e) { this.st.errors++; this.st.lastErr = String(e.message).slice(0, 120); } });
       const down = (why) => { if (this.ws !== ws) return; this.ws = null; this.st.connected = false; this.log(`[flip] PumpPortal down (${why}) — reconnect in 5 s`); setTimeout(connect, up ? 5000 : 15000); };
       ws.on("close", () => down("closed")); ws.on("error", (e) => { this.st.lastErr = String(e.message).slice(0, 120); try { ws.close(); } catch {} down("error"); }); };
@@ -88,8 +91,10 @@ export class Flip {
       const again = () => { this.st.helius = false; setTimeout(conn, backoff); backoff = Math.min(backoff * 2, 30000); }; ws.on("close", again); ws.on("error", () => { try { ws.close(); } catch {} }); };
     conn();
   }
+  /** paper positions that can no longer be replayed trade by trade: kept as INTERRUPTED (unresolved), never sold or dropped */
+  interrupt(why) { for (const p of this.pos) if (p.state === "open" || p.state === "pending") { p.state = "interrupted"; p.why = why; p.interruptT = this.now(); p.markAt = p.fillT ? +this.mark({ ...p, state: "open" }).toFixed(6) : null; } }
   send(o) { try { if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify(o)); } catch {} }
-  sub(mint) { if (this.subs.has(mint) || !this.apiKey) return; this.subs.add(mint); this.send({ method: "subscribeTokenTrade", keys: [mint] }); }
+  sub(mint) { if (this.subs.has(mint) || !this.apiKey || !F.ppTrades) return; this.subs.add(mint); this.send({ method: "subscribeTokenTrade", keys: [mint] }); }
   unsub(mint) { if (!this.subs.delete(mint)) return; this.send({ method: "unsubscribeTokenTrade", keys: [mint] }); }
   onMsg(m) {
     this.st.lastMsg = this.now();
@@ -269,14 +274,14 @@ export class Flip {
 }
 const slim = (f) => f.devSol == null ? f : ({ dev: +f.devSol.toFixed(2), devPct: +(f.devPct * 100).toFixed(1), buyers: f.buyers, inflow: +f.inflow.toFixed(2), holders: f.holders, top10: +(f.top10 * 100).toFixed(1), px: f.px != null ? +f.px.toFixed(2) : null, devSold: +(f.devSold * 100).toFixed(0), bundle: f.bundle, sniper: f.sniper, fees: +f.fees.toFixed(3), age: +f.age_s.toFixed(1), tw: f.tw });
 function sumOf(L, book, pol, delay, mark) {
-  const filled = L.filter((p) => p.fillT), res = filled.map(mark), closed = filled.filter((p) => p.state === "closed");
+  const filled = L.filter((p) => p.fillT && p.state !== "interrupted"), res = filled.map(mark), closed = filled.filter((p) => p.state === "closed");
   const net = res.reduce((s, x) => s + x, 0), cost = filled.length * (F.stake + F.txCost), rets = res.map((r) => r / (F.stake + F.txCost)).sort((a, b) => a - b);
   const top = [...res].sort((a, b) => b - a), best = top[0] ?? 0, wo3 = net - top.slice(0, 3).reduce((s, x) => s + x, 0);
   let eq = 0, peak = 0, dd = 0; for (const p of [...filled].sort((a, b) => (a.closeT || 9e15) - (b.closeT || 9e15))) { eq += mark(p); if (eq > peak) peak = eq; dd = Math.min(dd, eq - peak); }
   const half = Math.floor(filled.length / 2), h1 = filled.slice(0, half).map(mark).reduce((s, x) => s + x, 0), h2 = filled.slice(half).map(mark).reduce((s, x) => s + x, 0);
-  return { book, pol, delay, signals: L.length, filled: filled.length, missed: L.filter((p) => p.state === "missed").length, open: L.filter((p) => p.state === "open").length, closed: closed.length,
+  return { book, pol, delay, signals: L.length, filled: filled.length, missed: L.filter((p) => p.state === "missed").length, open: L.filter((p) => p.state === "open").length, interrupted: L.filter((p) => p.state === "interrupted").length, closed: closed.length,
     net: +net.toFixed(5), roi: cost ? +(net / cost).toFixed(4) : null, mean: rets.length ? +(rets.reduce((s, x) => s + x, 0) / rets.length).toFixed(4) : null, median: rets.length ? +rets[Math.floor(rets.length / 2)].toFixed(4) : null,
     win: res.length ? +(res.filter((r) => r > 0).length / res.length).toFixed(3) : null, best: +best.toFixed(5), best_share: net > 0 ? +(best / net).toFixed(3) : null, without3: +wo3.toFixed(5), maxdd: +dd.toFixed(5), half1: +h1.toFixed(5), half2: +h2.toFixed(5) };
 }
 /** the live book's limit applied to a research book: one position at a time, the next signal taken only after the last closed */
-function oneAtATime(L, mark) { let freeAt = 0, n = 0, net = 0; for (const p of [...L].filter((p) => p.fillT).sort((a, b) => a.sigT - b.sigT)) { if (p.sigT < freeAt) continue; n++; net += mark(p); freeAt = p.state === "closed" ? p.closeT : 9e15; } return { trades: n, net: +net.toFixed(5) }; }
+function oneAtATime(L, mark) { let freeAt = 0, n = 0, net = 0; for (const p of [...L].filter((p) => p.fillT && p.state !== "interrupted").sort((a, b) => a.sigT - b.sigT)) { if (p.sigT < freeAt) continue; n++; net += mark(p); freeAt = p.state === "closed" ? p.closeT : 9e15; } return { trades: n, net: +net.toFixed(5) }; }
