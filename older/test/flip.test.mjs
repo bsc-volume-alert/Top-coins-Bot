@@ -1,6 +1,7 @@
 import { test } from "node:test"; import assert from "node:assert/strict";
 import { Flip, FLIPSKI, F, buyOut, sellOut } from "../src/flip/flip.mjs";
 
+F.epoch = 0; // the accurate-data epoch is a real date; tests run on a fake clock
 const mk = () => { let T = 1_000_000; const f = new Flip({ timers: false, now: () => T, fetchImpl: async () => ({ json: async () => ({ twitter: "https://x.com/coin" }) }) }); f.apiKey = "k"; return { f, adv: (ms) => { T += ms; f.runQueue(); f.tick(); }, now: () => T }; };
 const create = (f, mint, dev = 2) => { const net = dev * (1 - 0.0125), tok = (1.073e9 * net) / (30 + net); f.onMsg({ txType: "create", mint, traderPublicKey: "DEV", solAmount: dev, initialBuy: tok, vSolInBondingCurve: 30 + net, vTokensInBondingCurve: 1.073e9 - tok, symbol: "TST", uri: "https://ipfs.io/ipfs/abc" }); };
 const trade = (f, mint, who, buy, sol) => { const c = f.coins.get(mint); const net = sol * (1 - 0.0125); let tok, vS, vT;

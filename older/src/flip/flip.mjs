@@ -29,6 +29,7 @@ export const F = {
   // PumpPortal PAID trade feed OFF (owner + ChatGPT, 6 Dec 20:25 UK): its data missed ~38% of trades; the 0.1 SOL wallet is kept for one timed
   // comparison with the Helius ledger. Free launch/migration events stay. Open paper positions are marked INTERRUPTED (not sold, not dropped).
   ppTrades: false,
+  epoch: Date.UTC(2026, 11, 6, 20, 46, 3), // results count from here: decisions on the Helius chain ledger
 };
 const BOOKS = ["EARLY-FLOW", "EF-ANYTIME", "COPY-FIRST", "DEV-ONLY", "OPEN", "STRICT", "RED-FLAG"];
 const POLS = { "COPY-FIRST": ["SRC", "P"], _: ["P", "P0", "R2", "T70"] };
@@ -275,6 +276,13 @@ export class Flip {
     this.log(`[flip] restored ${this.pos.length} positions (${this.pos.filter((p) => p.state === "open").length} open), ${this.coins.size} coins`); } catch (e) { this.log("[flip] restore failed: " + e.message); } }
   // ---------- page ----------
   view() {
+    // ACCURATE-DATA EPOCH (owner 6 Dec 21:22 UK): the main results count only buys decided on the Helius chain ledger (live from 20:46:03 UK,
+    // 100% of trades seen on the chain check); earlier buys (PumpPortal data, ~38% of trades missing) are shown apart as an archive.
+    const EPOCH = F.epoch, all = this.pos, A = all.filter((p) => p.sigT >= EPOCH), Z = all.filter((p) => p.sigT < EPOCH);
+    const archive = BOOKS.map((b) => { const pol = polsOf(b)[0]; return sumOf(Z.filter((p) => p.book === b && p.pol === pol && p.delay === F.primaryDelay && !p.bench), b, pol, F.primaryDelay, (p) => this.mark(p)); });
+    const saved = this.pos; this.pos = A; try { return { ...this.view0(), epoch: EPOCH, archive }; } finally { this.pos = saved; }
+  }
+  view0() {
     const t = this.now(), rows = [];
     for (const b of BOOKS) for (const pol of polsOf(b)) for (const d of F.delays) rows.push(sumOf(this.pos.filter((p) => p.book === b && p.pol === pol && p.delay === d && !p.bench), b, pol, d, (p) => this.mark(p)));
     const bench = sumOf(this.pos.filter((p) => p.bench), "COPY-FIRST", "SRC", 0, (p) => this.mark(p));
