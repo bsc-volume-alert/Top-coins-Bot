@@ -96,7 +96,8 @@ export class Flip {
     if (m.message || m.errors) { this.st.pp = String(m.message || JSON.stringify(m.errors)).slice(0, 160); return; }
     if (m.txType === "create") return this.onCreate(m);
     if (m.txType === "migrate" || (m.mint && m.pool && !m.txType && m.signature)) { this.st.migrations++; const c = this.coins.get(m.mint); if (c) c.migrated = this.now(); return; }
-    if (m.signature && m.mint) { const c0 = this.coins.get(m.mint); if (c0 && this.now() - c0.t0 <= 60000) (c0.raw ||= new Set()).add(m.signature); } // RAW INGRESS: every signature PumpPortal sent for a watched coin, before any filtering (ChatGPT 17:49)
+    if (m.signature && m.mint && m.via !== "helius") { const c0 = this.coins.get(m.mint); if (c0 && this.now() - c0.t0 <= 60000) { if (!(c0.raw instanceof Set)) c0.raw = new Set(Array.isArray(c0.raw) ? c0.raw : []); c0.raw.add(m.signature); } } // RAW INGRESS: every signature PumpPortal sent for a watched coin, before any filtering (ChatGPT 17:49)
+    if ((m.txType === "buy" || m.txType === "sell") && m.via !== "helius") this.st.ppRaw = (this.st.ppRaw || 0) + 1; // every trade message PumpPortal billed, duplicates included
     if (m.txType === "buy" || m.txType === "sell") { if (m.traderPublicKey === FLIPSKI) { const k = m.signature ? m.signature + m.mint : null; (this.flipSeen ||= new Set()); if (!k || !this.flipSeen.has(k)) { if (k) this.flipSeen.add(k); if (this.flipSeen.size > 5000) this.flipSeen.clear(); this.st.flipMsgs++; if (m.via === "helius") this.st.flipHelius = (this.st.flipHelius || 0) + 1; this.onFlip(m); } } if (this.coins.has(m.mint) && m.via !== "helius") { const k = m.signature ? m.signature + "|" + m.traderPublicKey + "|" + m.txType + "|" + m.tokenAmount : null; (this.tradeSeen ||= new Set());
         if (k && this.tradeSeen.has(k)) { this.st.dupes = (this.st.dupes || 0) + 1; return; } if (k) { this.tradeSeen.add(k); if (this.tradeSeen.size > 50000) this.tradeSeen.clear(); } this.st.tradeMsgs++; this.onTrade(m); } } // ChatGPT 6 Dec 16:19: a repeated message was counted twice; a Helius flipski trade (no reserves) wrongly marked the coin migrated
   }
@@ -114,12 +115,12 @@ export class Flip {
     if (!c.uri) return; const h = c.uri.match(/\/ipfs\/([^?#]+)/); const urls = h ? [c.uri, ...["https://dweb.link/ipfs/", "https://gateway.pinata.cloud/ipfs/", "https://cloudflare-ipfs.com/ipfs/", "https://4everland.io/ipfs/"].map((g) => g + h[1])] : [c.uri];
     const ac = new AbortController(), to = setTimeout(() => ac.abort(), 9000);
     urls.push("https://frontend-api-v3.pump.fun/coins/" + c.mint); // pump.fun's own copy of the metadata (twitter field) — another racer
-    const one = (u) => this.fetch(u, { signal: ac.signal }).then((r) => { if (!r.ok && r.ok !== undefined) throw new Error("HTTP " + r.status); return r.json(); }).then((j) => { if (u.includes("pump.fun/coins/") && !j?.twitter && !j?.website) throw new Error("no links there"); return { j, u }; });
+    let readable = 0; const one = (u) => this.fetch(u, { signal: ac.signal }).then((r) => { if (!r.ok && r.ok !== undefined) throw new Error("HTTP " + r.status); return r.json(); }).then((j) => { readable++; const cands = [j?.twitter, j?.x, j?.extensions?.twitter, j?.website].filter((x) => typeof x === "string"); if (!cands.some((x) => TW.test(x.trim()))) throw new Error("no Twitter link here"); return { j, u }; }); // only a source WITH a link wins; "none" only when every source answered without one (ChatGPT 18:45)
     try { const { j, u } = await Promise.any(urls.map(one)); ac.abort(); clearTimeout(to);
       const cands = [j.twitter, j.x, j.extensions?.twitter, j.website].filter((x) => typeof x === "string"); const tw = cands.find((x) => TW.test(x.trim()));
       const g = (u.match(/^https?:\/\/([^/]+)/) || [])[1] || "?"; (this.st.tw_gw ||= {})[g] = (this.st.tw_gw[g] || 0) + 1; c.meta_ms = this.now() - c.t0;
       if (tw) { c.tw = { link: tw.trim(), t: this.now() }; this.st.tw_ok++; c.now = this.now(); this.decide(c); this.twCheck(c); } else this.st.tw_none = (this.st.tw_none || 0) + 1;
-    } catch { clearTimeout(to); this.st.tw_fail++; }
+    } catch { clearTimeout(to); if (readable > 0) this.st.tw_none = (this.st.tw_none || 0) + 1; else this.st.tw_fail++; }
   }
   /** WHO IS BEHIND THE LINK (owner 6 Dec 15:48 UK; his TwitterAPI.io key, src/tweet.mjs): the linked tweet's author and followers, whether it is
    *  an original, a quote, a repost or a reply and of whom (with their followers), or the profile / community linked. RECORDED ONLY — no book uses it yet. */
@@ -145,19 +146,19 @@ export class Flip {
     try { const ct = chainTrades(txs, { mint: c.mint }); const range = { gte: Math.floor(c.t0 / 1000) - 15, lt: Math.floor(c.t0 / 1000) + 25 }; const r = compare(ct, c.pp || [], { creator: c.creator, devTokPP: c.devTok, rawSigs: c.raw || null, range });
       if (!r.complete) { this.valSt.incomplete = (this.valSt.incomplete || 0) + 1; (this.valSt.why ||= {})[r.why] = (this.valSt.why[r.why] || 0) + 1; return; }
       if (c.gap) { this.valSt.incomplete = (this.valSt.incomplete || 0) + 1; (this.valSt.why ||= {})["feed down during the watch"] = (this.valSt.why["feed down during the watch"] || 0) + 1; return; }
-      const row = { mint: c.mint, sym: c.sym, t: c.t0, txs: txs.length, sigs: new Set(ct.trades.map((x) => x.sig)).size, stable: null, ...r }; c.valRow = row;
+      const row = { mint: c.mint, sym: c.sym, t: c.t0, txs: txs.length, sigs: new Set(ct.trades.map((x) => x.sig)).size, fp: ct.trades.map((x) => x.sig + x.pos + (x.buy ? 1 : 0) + Math.round(x.tok * 1e6)).sort().join(","), stable: null, ...r }; c.valRow = row;
       this.val.push(row); if (this.val.length > 400) this.val.shift(); this.valSt.done++;
     } catch (e) { this.valSt.failed++; this.valSt.lastErr = "compare " + String(e.message).slice(0, 100); }
   }
   /** the same read again at +5 min (ChatGPT): does the chain's event set change once indexing has fully caught up? */
-  async chainRecheck(c) { try { const got = await this.chainTxs(c); if (got.truncated) return; const ct = chainTrades(got.txs, { mint: c.mint }); const n = new Set(ct.trades.map((x) => x.sig)).size; c.valRow.stable = n === c.valRow.sigs; if (!c.valRow.stable) c.valRow.sigs_later = n; } catch {} }
+  async chainRecheck(c) { try { const got = await this.chainTxs(c); if (got.truncated) return; const ct = chainTrades(got.txs, { mint: c.mint }); if (!ct.complete) { c.valRow.stable = false; c.valRow.later = "incomplete"; return; } const fp = ct.trades.map((x) => x.sig + x.pos + (x.buy ? 1 : 0) + Math.round(x.tok * 1e6)).sort().join(","); c.valRow.stable = fp === c.valRow.fp; if (!c.valRow.stable) c.valRow.later = new Set(ct.trades.map((x) => x.sig)).size + " sigs"; } catch {} }
   valView() { const V = this.val, n = V.length; if (!n) return { ...this.valSt, n: 0 }; const sum = (f) => V.reduce((s, x) => s + f(x), 0);
     const dist = (k) => { const a = V.map((x) => Math.abs(x.diff?.[k] || 0)).sort((p, q) => p - q); return { median: a[Math.floor(a.length / 2)], p95: a[Math.min(a.length - 1, Math.floor(a.length * 0.95))], max: a[a.length - 1] }; };
     const ce = sum((x) => x.chain_events), seen = sum((x) => x.seen);
     return { ...this.valSt, n, chain_events: ce, seen, by20: ce ? +(sum((x) => x.by.s20) / ce).toFixed(4) : null, by40: ce ? +(sum((x) => x.by.s40) / ce).toFixed(4) : null, by60: ce ? +(sum((x) => x.by.s60) / ce).toFixed(4) : null, coverage: ce ? +(seen / ce).toFixed(4) : null, ambiguous: sum((x) => x.ambiguous), pp_unmatched: sum((x) => x.pp_unmatched),
       missed: ce - seen, missed_when: V.reduce((o, x) => { for (const [k, m] of Object.entries(x.missed_when || {})) o[k] = (o[k] || 0) + m; return o; }, {}), wrong_user: sum((x) => x.wrong_user), missed_raw: sum((x) => x.missed_raw || 0), rechecked: V.filter((x) => x.stable != null).length, changed_later: V.filter((x) => x.stable === false).length, missed_listed: sum((x) => (x.missed_sigs || []).length), dev_tok_mismatch: V.filter((x) => x.launch && x.launch.dev_tok_chain != null && Math.abs(x.launch.dev_tok_pp - x.launch.dev_tok_chain) > 1e-6).length, sol_gap: +sum((x) => x.sol_gap).toFixed(4),
       gaps: { buyers: dist("buyers"), inflow: dist("inflow"), holders: dist("holders"), top10: dist("top10") }, same_slot: V.filter((x) => x.facts.same_slot).length, early_2_slots: V.filter((x) => x.facts.early_2_slots).length, in_create_tx: V.filter((x) => x.facts.in_create_tx > 0).length,
-      calls: this.valSt.calls || 0, mb: +(this.valSt.bytes / 1e6).toFixed(1), recent: V.slice(-25).reverse() }; }
+      calls: this.valSt.calls || 0, mb: +(this.valSt.bytes / 1e6).toFixed(1), recent: V.slice(-25).reverse().map((x) => ({ ...x, fp: undefined })) }; }
   onTrade(m) {
     const c = this.coins.get(m.mint), t = this.now(); c.now = t; c.lastT = t; c.trades++;
     const w = m.traderPublicKey, tok = Number(m.tokenAmount) || 0, sol = Number(m.solAmount) || 0, buy = m.txType === "buy";
@@ -220,7 +221,7 @@ export class Flip {
     if (held >= 86400) return this.trigger(p, 1, "24 h");
     if (p.pol === "SRC") return;
     if (p.pol === "T70") { if (px <= p.high * 0.3) this.trigger(p, 1, "70% trail"); return; }
-    if (!p.half && !p.rec && p.got + V <= 0.8 * p.cost) return this.trigger(p, 1, "floor 0.8×");
+    if (p.got + V - F.txCost <= 0.8 * p.cost) return this.trigger(p, 1, "floor 0.8×"); // realised + what is left (after the next sale's cost) ≤ 0.8 × cost — also after a half sale (ChatGPT 18:45)
     if ((p.pol === "P" || p.pol === "R2") && !p.half && !p.rec && held >= 180 && p.got + V <= 1.1 * p.cost) return this.trigger(p, 1, "180 s, ≤1.10×");
     if (p.pol === "R2") { if (!p.rec && V >= 2 * p.cost) return this.trigger(p, Math.min(1, (p.cost + F.txCost) / V), "stake back at 2×", () => (p.rec = true)); if (p.rec && px <= p.high * 0.7) this.trigger(p, 1, "30% trail"); return; }
     if (!p.half && x >= 1.5) return this.trigger(p, 0.5, "half at 1.5×", () => (p.half = true));
@@ -247,12 +248,12 @@ export class Flip {
   }
   // ---------- record ----------
   save() { if (!this.file) return; try { const keep = this.pos.filter((p) => p.state === "open" || p.state === "pending" || this.now() - (p.closeT || 0) < 7 * 86400e3);
-    const coins = [...this.coins.values()].filter((c) => keep.some((p) => p.mint === c.mint && (p.state === "open" || p.state === "pending"))).map((c) => ({ ...c, bal: [...c.bal], sol: [...c.sol] }));
+    const coins = [...this.coins.values()].filter((c) => keep.some((p) => p.mint === c.mint && (p.state === "open" || p.state === "pending"))).map((c) => ({ ...c, bal: [...c.bal], sol: [...c.sol], raw: c.raw instanceof Set ? [...c.raw] : c.raw || null, valRow: undefined }));
     writeFileSync(this.file + ".tmp", JSON.stringify({ at: this.now(), nid: this.nid, st: this.st, pos: keep, coins })); renameSync(this.file + ".tmp", this.file); } catch (e) { this.st.lastErr = "save " + e.message; } }
   restore() { if (!this.file || !existsSync(this.file)) return; try { const j = JSON.parse(readFileSync(this.file, "utf8")); this.nid = j.nid || 1; Object.assign(this.st, { ...j.st, connected: false, since: j.st?.since ?? this.st.since });
     const RULE_T = Date.UTC(2026, 11, 6, 15, 30); for (const p of j.pos || []) if (p.book === "EARLY-FLOW" && p.sigT < RULE_T) p.book = "EF-ANYTIME"; // 5–20 s rule from 15:30 UK
     this.pos = (j.pos || []).map((p) => (p.state === "pending" ? { ...p, state: "void", why: "restart before the fill (not counted)" } : { ...p, pend: null }));
-    for (const c of j.coins || []) { c.bal = new Map(c.bal); c.sol = new Map(c.sol); this.coins.set(c.mint, c); this.subs.add(c.mint); }
+    for (const c of j.coins || []) { c.bal = new Map(c.bal); c.sol = new Map(c.sol); c.raw = Array.isArray(c.raw) ? new Set(c.raw) : null; c.checked = true; /* a restored coin is not chain-checked: its log is broken by the restart */ this.coins.set(c.mint, c); this.subs.add(c.mint); }
     this.log(`[flip] restored ${this.pos.length} positions (${this.pos.filter((p) => p.state === "open").length} open), ${this.coins.size} coins`); } catch (e) { this.log("[flip] restore failed: " + e.message); } }
   // ---------- page ----------
   view() {
@@ -261,7 +262,7 @@ export class Flip {
     const bench = sumOf(this.pos.filter((p) => p.bench), "COPY-FIRST", "SRC", 0, (p) => this.mark(p));
     const prim = BOOKS.map((b) => { const pol = polsOf(b)[0]; const L = this.pos.filter((p) => p.book === b && p.pol === pol && p.delay === F.primaryDelay); return { ...sumOf(L, b, pol, F.primaryDelay, (p) => this.mark(p)), one: oneAtATime(L, (p) => this.mark(p)) }; });
     const recent = this.pos.filter((p) => p.delay === F.primaryDelay && p.pol === polsOf(p.book)[0]).slice(-60).reverse().map((p) => ({ id: p.id, book: p.book, sym: p.sym, mint: p.mint, t: p.sigT, age_s: p.age_s, state: p.state, why: p.why, fillX: p.fillX, res: p.state === "closed" ? +p.res.toFixed(6) : p.state === "open" ? +this.mark(p).toFixed(6) : null, x: p.entryPx && this.coins.get(p.mint) ? +(this.price(this.coins.get(p.mint)) / p.entryPx).toFixed(3) : null, exits: p.exits, f: p.f, twx: p.twx || null }));
-    const cost = this.st.tradeMsgs / 10000 * 0.01, flipCost = this.st.flipMsgs / 10000 * 0.01;
+    const cost = (this.st.ppRaw ?? this.st.tradeMsgs) / 10000 * 0.01, flipCost = 0; // PumpPortal bills its messages; Helius flipski trades are not on its bill (ChatGPT 18:45)
     return { at: t, val: this.valView(), since: this.st.since, st: { ...this.st, subs: this.subs.size, coins: this.coins.size, positions: this.pos.length }, data_sol: +(cost + flipCost).toFixed(4), stake_filled: +(this.pos.filter((p) => p.fillT).length * F.stake).toFixed(3), prim, rows, bench, recent, F };
   }
   mark(p) { if (p.state === "closed") return p.res; if (p.state !== "open") return 0; const c = this.coins.get(p.mint); return c ? p.got + this.valueOf(c, p.tok) - F.txCost - p.cost : p.got - p.cost; }
