@@ -21,7 +21,9 @@ export async function tweetCheck(mint, link, { search = true } = {}) {
   if (!KEY) return { ok: false, why: "no TwitterAPI key" };
   const accounts = [], add = (a, how) => { if (a?.user) accounts.push({ user: a.user, followers: a.followers ?? null, how }); }, L = parseLink(link); let tweet = null;
   if (L?.kind === "tweet") { const j = await get(`/twitter/tweets?tweet_ids=${L.id}`), tw = j?.tweets?.[0];
-    if (tw) { tweet = { id: tw.id, views: tw.viewCount ?? null, likes: tw.likeCount ?? null, created: tw.createdAt ?? null };
+    if (tw) { tweet = { id: tw.id, views: tw.viewCount ?? null, likes: tw.likeCount ?? null, created: tw.createdAt ?? null, // + what kind of tweet it is (FLIP, owner 6 Dec 15:48 UK)
+        type: tw.retweeted_tweet ? "repost" : tw.quoted_tweet ? "quote" : tw.inReplyToUsername ? "reply" : "original", author: tw.author?.userName ?? null, author_followers: tw.author?.followers ?? null, author_since: tw.author?.createdAt ?? null,
+        of: (tw.retweeted_tweet || tw.quoted_tweet)?.author ? { user: (tw.retweeted_tweet || tw.quoted_tweet).author.userName, followers: (tw.retweeted_tweet || tw.quoted_tweet).author.followers ?? null } : tw.inReplyToUsername ? { user: tw.inReplyToUsername } : null };
       add({ user: tw.author?.userName, followers: tw.author?.followers }, "posted the linked tweet");
       if (tw.quoted_tweet?.author) add({ user: tw.quoted_tweet.author.userName, followers: tw.quoted_tweet.author.followers }, "quoted by the linked tweet");
       if (tw.retweeted_tweet?.author) add({ user: tw.retweeted_tweet.author.userName, followers: tw.retweeted_tweet.author.followers }, "reposted by the linked tweet");

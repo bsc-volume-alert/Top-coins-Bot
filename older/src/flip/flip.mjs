@@ -103,8 +103,17 @@ export class Flip {
     try { const { j, u } = await Promise.any(urls.map(one)); ac.abort(); clearTimeout(to);
       const cands = [j.twitter, j.x, j.extensions?.twitter, j.website].filter((x) => typeof x === "string"); const tw = cands.find((x) => TW.test(x.trim()));
       const g = (u.match(/^https?:\/\/([^/]+)/) || [])[1] || "?"; (this.st.tw_gw ||= {})[g] = (this.st.tw_gw[g] || 0) + 1; c.meta_ms = this.now() - c.t0;
-      if (tw) { c.tw = { link: tw.trim(), t: this.now() }; this.st.tw_ok++; c.now = this.now(); this.decide(c); } else this.st.tw_none = (this.st.tw_none || 0) + 1;
+      if (tw) { c.tw = { link: tw.trim(), t: this.now() }; this.st.tw_ok++; c.now = this.now(); this.decide(c); this.twCheck(c); } else this.st.tw_none = (this.st.tw_none || 0) + 1;
     } catch { clearTimeout(to); this.st.tw_fail++; }
+  }
+  /** WHO IS BEHIND THE LINK (owner 6 Dec 15:48 UK; his TwitterAPI.io key, src/tweet.mjs): the linked tweet's author and followers, whether it is
+   *  an original, a quote, a repost or a reply and of whom (with their followers), or the profile / community linked. RECORDED ONLY — no book uses it yet. */
+  async twCheck(c) {
+    if (!this.tweet) { try { this.tweet = await import("../tweet.mjs"); } catch { this.tweet = false; } } if (!this.tweet || !this.tweet.tweetKeyOk()) return;
+    const t0 = this.now(); let v = null; try { v = await this.tweet.tweetCheck(c.mint, c.tw.link, { search: false }); } catch {}
+    if (!v?.ok) { this.st.twx_fail = (this.st.twx_fail || 0) + 1; return; } this.st.twx_ok = (this.st.twx_ok || 0) + 1;
+    c.twx = { kind: v.kind, ms: this.now() - t0, at_s: +((this.now() - c.t0) / 1000).toFixed(1), best: v.best, accounts: v.accounts.slice(0, 4), tweet: v.tweet };
+    for (const p of this.pos) if (p.mint === c.mint) p.twx = c.twx;
   }
   onTrade(m) {
     const c = this.coins.get(m.mint), t = this.now(); c.now = t; c.lastT = t; c.trades++;
@@ -141,7 +150,7 @@ export class Flip {
     this.st.signals++; const t = this.now(), px = this.price(c);
     for (const d of F.delays) for (const pol of polsOf(book)) {
       const p = { id: this.nid++, book, delay: d, pol, mint: c.mint, sym: c.sym, sigT: t, sigPx: px, age_s: +((t - c.t0) / 1000).toFixed(1), f: d === F.primaryDelay ? slim(f) : undefined,
-        state: "pending", cost: F.stake + F.txCost, tok: 0, tok0: 0, got: 0, high: null, half: false, rec: false, pend: null, exits: [] };
+        state: "pending", cost: F.stake + F.txCost, tok: 0, tok0: 0, got: 0, high: null, half: false, rec: false, pend: null, exits: [], twx: c.twx };
       this.pos.push(p); this.at(d * 1000, () => this.fill(p));
     }
     if (book === "COPY-FIRST") { // the zero-delay benchmark: bought at the curve right after flipski's own buy
@@ -201,7 +210,7 @@ export class Flip {
     for (const b of BOOKS) for (const pol of polsOf(b)) for (const d of F.delays) rows.push(sumOf(this.pos.filter((p) => p.book === b && p.pol === pol && p.delay === d && !p.bench), b, pol, d, (p) => this.mark(p)));
     const bench = sumOf(this.pos.filter((p) => p.bench), "COPY-FIRST", "SRC", 0, (p) => this.mark(p));
     const prim = BOOKS.map((b) => { const pol = polsOf(b)[0]; const L = this.pos.filter((p) => p.book === b && p.pol === pol && p.delay === F.primaryDelay); return { ...sumOf(L, b, pol, F.primaryDelay, (p) => this.mark(p)), one: oneAtATime(L, (p) => this.mark(p)) }; });
-    const recent = this.pos.filter((p) => p.delay === F.primaryDelay && p.pol === polsOf(p.book)[0]).slice(-60).reverse().map((p) => ({ id: p.id, book: p.book, sym: p.sym, mint: p.mint, t: p.sigT, age_s: p.age_s, state: p.state, why: p.why, fillX: p.fillX, res: p.state === "closed" ? +p.res.toFixed(6) : p.state === "open" ? +this.mark(p).toFixed(6) : null, x: p.entryPx && this.coins.get(p.mint) ? +(this.price(this.coins.get(p.mint)) / p.entryPx).toFixed(3) : null, exits: p.exits, f: p.f }));
+    const recent = this.pos.filter((p) => p.delay === F.primaryDelay && p.pol === polsOf(p.book)[0]).slice(-60).reverse().map((p) => ({ id: p.id, book: p.book, sym: p.sym, mint: p.mint, t: p.sigT, age_s: p.age_s, state: p.state, why: p.why, fillX: p.fillX, res: p.state === "closed" ? +p.res.toFixed(6) : p.state === "open" ? +this.mark(p).toFixed(6) : null, x: p.entryPx && this.coins.get(p.mint) ? +(this.price(this.coins.get(p.mint)) / p.entryPx).toFixed(3) : null, exits: p.exits, f: p.f, twx: p.twx || null }));
     const cost = this.st.tradeMsgs / 10000 * 0.01, flipCost = this.st.flipMsgs / 10000 * 0.01;
     return { at: t, since: this.st.since, st: { ...this.st, subs: this.subs.size, coins: this.coins.size, positions: this.pos.length }, data_sol: +(cost + flipCost).toFixed(4), stake_filled: +(this.pos.filter((p) => p.fillT).length * F.stake).toFixed(3), prim, rows, bench, recent, F };
   }
