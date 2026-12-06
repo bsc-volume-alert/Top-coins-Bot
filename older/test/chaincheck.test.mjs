@@ -1,23 +1,26 @@
 import { test } from "node:test"; import assert from "node:assert/strict";
-import { chainTrades, chainFeatures, compare } from "../src/flip/chaincheck.mjs";
-const MINT = "Mint1", CURVE = "Curve1";
-const tb = (owner, ui) => ({ mint: MINT, owner, uiTokenAmount: { uiAmount: ui } });
-const tx = (sig, slot, t, payer, curveLam0, curveLam1, pre, post, idx = 0) => ({ slot, blockTime: t, transactionIndex: idx, transaction: { signatures: [sig], message: { accountKeys: [payer, CURVE] } }, meta: { err: null, preBalances: [0, curveLam0], postBalances: [0, curveLam1], preTokenBalances: pre, postTokenBalances: post } });
-const TXS = [
-  tx("C", 100, 1000, "DEV", 0, 2e9 + 1.5e6, [], [tb(CURVE, 9.3e8), tb("DEV", 7e7)]),                          // create + dev buy 2 SOL
-  tx("B1", 100, 1000, "S1", 2e9 + 1.5e6, 2.5e9 + 1.5e6, [tb(CURVE, 9.3e8)], [tb(CURVE, 9.15e8), tb("S1", 1.5e7)], 3), // same-slot sniper 0.5 SOL
-  tx("B2", 104, 1002, "ROUTER", 2.5e9 + 1.5e6, 3.5e9 + 1.5e6, [tb(CURVE, 9.15e8)], [tb(CURVE, 8.9e8), tb("FLIP", 2.5e7)]), // routed: payer ≠ receiver
-  tx("S1x", 110, 1005, "S1", 3.5e9 + 1.5e6, 3.0e9 + 1.5e6, [tb(CURVE, 8.9e8), tb("S1", 1.5e7)], [tb(CURVE, 9.05e8), tb("S1", 0)]), // sniper sells all
-  tx("late", 200, 1040, "X", 3.0e9 + 1.5e6, 4.0e9 + 1.5e6, [tb(CURVE, 9.05e8)], [tb(CURVE, 8.8e8), tb("X", 2.5e7)]),           // after 20 s
-];
-test("chain trades: curve SOL, owners not payers, same slot, routed", () => {
-  const ct = chainTrades(TXS, { mint: MINT, curve: CURVE }); assert.equal(ct.createSig, "C"); assert.equal(ct.createSlot, 100);
-  const b2 = ct.trades.find((x) => x.sig === "B2"); assert.equal(b2.owner, "FLIP"); assert.equal(b2.payer, "ROUTER"); assert.ok(b2.routed); assert.ok(Math.abs(b2.sol - 1) < 1e-9);
-  const f = chainFeatures(ct, { creator: "DEV" }); assert.equal(f.same_slot, true); assert.equal(f.holders, 2); assert.equal(f.trades, 4); assert.ok(Math.abs(f.inflow - 1) < 1e-9, "S1 in 0.5 out 0.5, FLIP in 1");
+import { chainTrades, compare, eventsOf, ledger } from "../src/flip/chaincheck.mjs";
+import { bs58dec } from "../src/decoder.mjs";
+const K = (n) => { const b = Buffer.alloc(32); b[0] = n; b[31] = 7; return b; }; // a fake public key
+const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz", b58 = (buf) => { let n = BigInt("0x" + buf.toString("hex")), s = ""; while (n > 0n) { s = B58[Number(n % 58n)] + s; n /= 58n; } for (const x of buf) { if (x === 0) s = "1" + s; else break; } return s; };
+const MINT = K(1), CURVE = K(2), DEV = K(3), A = K(4), Bw = K(5), FL = K(6);
+const u64 = (v) => { const b = Buffer.alloc(8); b.writeBigUInt64LE(BigInt(Math.round(v))); return b; }, i64 = (v) => { const b = Buffer.alloc(8); b.writeBigInt64LE(BigInt(v)); return b; };
+const trade = (user, buy, sol, tok, vS = 30, vT = 1.07e9) => "Program data: " + Buffer.concat([Buffer.from([189, 219, 127, 211, 78, 230, 97, 238]), MINT, u64(sol * 1e9), u64(tok * 1e6), Buffer.from([buy ? 1 : 0]), user, i64(1000), u64(vS * 1e9), u64(vT * 1e6), u64(0), u64(0), Buffer.alloc(32), u64(95), u64(0), DEV]).toString("base64");
+const str = (s) => { const b = Buffer.from(s); const l = Buffer.alloc(4); l.writeUInt32LE(b.length); return Buffer.concat([l, b]); };
+const create = () => "Program data: " + Buffer.concat([Buffer.from([27, 114, 169, 77, 222, 235, 99, 118]), str("Name"), str("SYM"), str("uri"), MINT, CURVE, DEV, DEV, i64(1000)]).toString("base64");
+const tx = (sig, slot, t, logs) => ({ slot, blockTime: t, transaction: { signatures: [sig] }, meta: { err: null, logMessages: logs } });
+const TXS = [tx("C", 100, 1000, [create(), trade(DEV, true, 2, 6e7)]), tx("B1", 100, 1000, [trade(A, true, 0.5, 1.4e7)]),
+  tx("MIX", 104, 1002, [trade(Bw, true, 3, 8e7), trade(Bw, false, 2, 5e7)]), // v1 netted this to 1 + 1
+  tx("F", 106, 1003, [trade(FL, true, 0.25, 6e6)]), tx("late", 200, 1040, [trade(A, true, 1, 2e7)])];
+const m = b58(MINT);
+test("pump.fun's own events: every swap separately, creation found, mixed transaction NOT netted", () => {
+  assert.equal(eventsOf(TXS[2]).length, 2); const ct = chainTrades(TXS, { mint: m }); assert.ok(ct.complete); assert.equal(ct.create.sig, "C");
+  const mix = ct.trades.filter((x) => x.sig === "MIX"); assert.equal(mix.length, 2); assert.equal(mix[0].sol, 3); assert.equal(mix[1].sol, 2); assert.equal(mix[1].buy, false);
 });
-test("compare: a trade PumpPortal never sent and a wrong wallet are counted", () => {
-  const ct = chainTrades(TXS, { mint: MINT, curve: CURVE });
-  const pp = [{ sig: "B2", trader: "ROUTER_PDA", buy: true, sol: 1, tok: 2.5e7 }, { sig: "S1x", trader: "S1", buy: false, sol: 0.5, tok: 1.5e7 }];
-  const r = compare(ct, pp, { creator: "DEV", ppFeat: { buyers: 1, inflow: 0.5, holders: 2, top10: 0.095 } });
-  assert.equal(r.missed, 1); assert.equal(r.first_slot_missed, 1); assert.equal(r.wrong_trader, 1); assert.equal(r.chain_trades, 3);
+test("compare: event-by-event matching, two buyers in one transaction are not a wrong wallet, missed/late counted, same ledger function both sides", () => {
+  const ct = chainTrades(TXS, { mint: m });
+  const pp = [{ sig: "MIX", trader: b58(Bw), buy: true, sol: 3, tok: 8e7, at: 3000 }, { sig: "MIX", trader: b58(Bw), buy: false, sol: 2, tok: 5e7, at: 3000 }, { sig: "F", trader: "SOME_PDA", buy: true, sol: 0.25, tok: 6e6, at: 21000 }];
+  const r = compare(ct, pp, { creator: b58(DEV) }); assert.equal(r.chain_events, 4); assert.equal(r.seen, 3); assert.equal(r.missed, 1); assert.equal(r.missed_when.s0_1, 1);
+  assert.equal(r.timely, 2); assert.equal(r.wrong_user, 1); assert.equal(r.facts.same_slot, true); assert.ok(Math.abs(r.chain.inflow - (0.5 + 1 + 0.25)) < 1e-9);
 });
+test("no creation event → incomplete, left out", () => { const ct = chainTrades(TXS.slice(1), { mint: m }); assert.equal(compare(ct, [], { creator: "x" }).complete, false); });

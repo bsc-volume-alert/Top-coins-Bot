@@ -84,6 +84,6 @@ test("ChatGPT's reproductions: a repeated trade counts once; a Helius flipski tr
 test("chain check runs once per coin ~40 s after launch and records the comparison", async () => {
   let T = 1_000_000, calls = 0; const f = new Flip({ timers: false, now: () => T, rpcUrl: "http://rpc", fetchImpl: async (u) => { if (u === "http://rpc") { calls++; return { text: async () => JSON.stringify({ result: { data: [] } }) }; } return { json: async () => ({}) }; } }); f.apiKey = "k";
   f.onMsg({ txType: "create", mint: "MC", traderPublicKey: "DEV", solAmount: 2, initialBuy: 6e7, vSolInBondingCurve: 32, vTokensInBondingCurve: 1.0e9, bondingCurveKey: "CURVE", symbol: "C" });
-  for (let i = 0; i < 45; i++) { T += 1000; f.tick(); } await new Promise((r) => setImmediate(r)); await new Promise((r) => setImmediate(r));
-  assert.equal(calls, 1); assert.equal(f.valSt.done, 1); assert.equal(f.view().val.n, 1);
+  for (let i = 0; i < 125; i++) { T += 1000; f.tick(); } await new Promise((r) => setImmediate(r)); await new Promise((r) => setImmediate(r));
+  assert.equal(calls, 1); assert.equal(f.valSt.incomplete, 1, "no creation in an empty answer: left out"); assert.equal(f.view().val.n, 0);
 });

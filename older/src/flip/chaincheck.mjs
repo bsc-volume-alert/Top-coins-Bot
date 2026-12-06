@@ -1,55 +1,63 @@
-// CHAIN CHECK (owner 6 Dec 2026 16:24 UK: "build the Helius chain next door to see how accurate it is — we do need accurate data").
-// For each coin the FLIP books watch, ~40 s after launch, ONE Helius call (getTransactionsForAddress on the coin's bonding-curve account,
-// full transactions, oldest first, failed excluded) gives every transaction that touched the curve — whatever program sent it (FLASHX,
-// Jupiter, Axiom…) — with its slot and position in the slot. From the balances in each transaction:
-//   SOL in/out of the curve = the curve account's lamport change (exact; fees to other accounts excluded);
-//   who got / gave the tokens = the OWNER of every token account of this mint whose balance changed (the curve's own account excluded);
-//   who paid = the fee payer (kept separately: a router's payer is not always the buyer).
-// The same features the books use are rebuilt from the chain for the first 20 s and compared with what PumpPortal gave us.
-// Labels are facts, not guesses: same_tx (in the creation transaction), same_slot, early_2_slots. Read-only: nothing is sent.
+// CHAIN CHECK v2 (owner 6 Dec 2026 16:24 UK; rebuilt 17:20 after ChatGPT's review of v1).
+// The reference is pump.fun's OWN TradeEvent / CreateEvent records inside each transaction (IDL pump-public-docs, events TradeEvent
+// [189,219,127,211,78,230,97,238] and CreateEvent [27,114,169,77,222,235,99,118]) — one record per swap, in order, with its SOL, tokens,
+// direction, the pump.fun "user", and the curve's reserves after it. Read from "Program data:" logs and from self-CPI inner instructions.
+// No netting, no allocation by token share (v1's lamport-change method turned a 3-SOL buy + 2-SOL sale into 1 + 1).
+// Creation = the CreateEvent of this mint; without one the comparison is INCOMPLETE and left out. Read-only.
+import { bs58dec } from "../decoder.mjs";
 
-export const WIN_S = 20;
-const owners = (tx, mint, curve) => { const m = new Map(), add = (b, sign) => { if (b.mint !== mint || !b.owner || b.owner === curve) return; m.set(b.owner, (m.get(b.owner) || 0) + sign * Number(b.uiTokenAmount?.uiAmount ?? 0)); };
-  for (const b of tx.meta?.preTokenBalances || []) add(b, -1); for (const b of tx.meta?.postTokenBalances || []) add(b, 1); return m; };
-const keysOf = (tx) => (tx.transaction?.message?.accountKeys || []).map((k) => (typeof k === "string" ? k : k.pubkey));
+const TRADE = Buffer.from([189, 219, 127, 211, 78, 230, 97, 238]), CREATE = Buffer.from([27, 114, 169, 77, 222, 235, 99, 118]);
+const EVENT_IX = Buffer.from([0xe4, 0x45, 0xa5, 0x2e, 0x51, 0xcb, 0x9a, 0x1d]); // anchor's self-CPI event tag
+const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+const b58 = (buf) => { let n = BigInt("0x" + (Buffer.from(buf).toString("hex") || "0")), s = ""; while (n > 0n) { s = B58[Number(n % 58n)] + s; n /= 58n; } for (const x of buf) { if (x === 0) s = "1" + s; else break; } return s; };
+const pk = (b, o) => b58(b.subarray(o, o + 32)), u64 = (b, o) => b.readBigUInt64LE(o);
 
-/** chain trades of one coin from Helius transactions (oldest first) */
-export function chainTrades(txs, { mint, curve }) {
-  const out = []; let createSlot = null, createTime = null, createSig = null;
-  for (const tx of txs) { if (tx.meta?.err) continue; const keys = keysOf(tx), ci = keys.indexOf(curve); if (ci < 0) continue;
-    const sig = tx.transaction?.signatures?.[0] ?? tx.signature, solCurve = ((tx.meta.postBalances?.[ci] ?? 0) - (tx.meta.preBalances?.[ci] ?? 0)) / 1e9;
-    const created = (tx.meta.preBalances?.[ci] ?? 0) === 0; if (created && createSlot == null) { createSlot = tx.slot; createTime = tx.blockTime; createSig = sig; }
-    const cur = (tx.meta.postTokenBalances || []).find((b) => b.mint === mint && b.owner === curve); const curveTok = cur ? Number(cur.uiTokenAmount?.uiAmount ?? 0) : null;
-    const om = owners(tx, mint, curve), payer = keys[0];
-    for (const [w, d] of om) { if (Math.abs(d) < 1e-6) continue; const share = [...om.values()].filter((x) => Math.sign(x) === Math.sign(d)).reduce((s, x) => s + Math.abs(x), 0);
-      out.push({ sig, slot: tx.slot, idx: tx.transactionIndex ?? null, t: tx.blockTime, owner: w, payer, buy: d > 0, tok: Math.abs(d), sol: share > 0 ? Math.abs(solCurve) * Math.abs(d) / share : 0, created, curveTok, routed: payer !== w }); } }
-  return { trades: out, createSlot, createTime, createSig };
+/** decode one TradeEvent payload (after its 8-byte discriminator) */
+export function decodeTrade(p) { if (p.length < 32 + 8 + 8 + 1 + 32 + 8 + 8 * 4) return null; let o = 0; const mint = pk(p, o); o += 32; const sol = u64(p, o); o += 8; const tok = u64(p, o); o += 8; const buy = p[o] === 1; o += 1; const user = pk(p, o); o += 32; const ts = Number(p.readBigInt64LE(o)); o += 8;
+  const vS = u64(p, o), vT = u64(p, o + 8); return { mint, sol: Number(sol) / 1e9, tok: Number(tok) / 1e6, buy, user, ts, vS: Number(vS) / 1e9, vT: Number(vT) / 1e6 }; }
+const decodeCreate = (p) => { try { let o = 0; const str = () => { const n = p.readUInt32LE(o); o += 4; const s = p.subarray(o, o + n).toString("utf8"); o += n; return s; }; str(); str(); str(); return { mint: pk(p, o), curve: pk(p, o + 32), user: pk(p, o + 64) }; } catch { return null; } };
+
+/** every pump.fun event in a transaction, in order: logs first ("Program data:"), else self-CPI inner instructions */
+export function eventsOf(tx) {
+  const out = [], push = (buf) => { if (buf.length < 16) return; const d = buf.subarray(0, 8), p = buf.subarray(8); if (d.equals(TRADE)) { const e = decodeTrade(p); if (e) out.push({ kind: "trade", ...e }); } else if (d.equals(CREATE)) { const e = decodeCreate(p); if (e) out.push({ kind: "create", ...e }); } };
+  for (const l of tx.meta?.logMessages || []) if (l.startsWith("Program data: ")) { try { push(Buffer.from(l.slice(14), "base64")); } catch {} }
+  if (!out.length) for (const g of tx.meta?.innerInstructions || []) for (const ix of g.instructions || []) { if (typeof ix.data !== "string") continue; let b; try { b = Buffer.from(bs58dec(ix.data)); } catch { continue; } if (b.length > 16 && b.subarray(0, 8).equals(EVENT_IX)) push(b.subarray(8)); }
+  return out;
 }
 
-/** the books' features rebuilt from chain trades in the first WIN_S seconds (blockTime seconds — 1 s resolution) */
-export function chainFeatures(ct, { creator }) {
-  const W = ct.trades.filter((x) => ct.createTime == null || x.t <= ct.createTime + WIN_S), bal = new Map(), sol = new Map(); let vol = 0;
-  for (const x of W) { bal.set(x.owner, (bal.get(x.owner) || 0) + (x.buy ? x.tok : -x.tok)); if (x.owner !== creator) sol.set(x.owner, (sol.get(x.owner) || 0) + (x.buy ? x.sol : -x.sol)); if (!x.created) vol += x.sol; }
+/** chain events of one coin, from Helius full transactions; { complete:false } when the creation was not found */
+export function chainTrades(txs, { mint }) {
+  const trades = []; let create = null;
+  for (const tx of txs) { if (!tx?.meta || tx.meta.err) continue; const sig = tx.transaction?.signatures?.[0] ?? tx.signature; let pos = 0;
+    for (const e of eventsOf(tx)) { if (e.mint !== mint) continue; if (e.kind === "create" && !create) create = { sig, slot: tx.slot, t: tx.blockTime, user: e.user };
+      if (e.kind === "trade") trades.push({ sig, slot: tx.slot, idx: tx.transactionIndex ?? null, pos: pos++, t: tx.blockTime, user: e.user, buy: e.buy, sol: e.sol, tok: e.tok, vS: e.vS, vT: e.vT, inCreate: false }); } }
+  if (create) for (const x of trades) if (x.sig === create.sig) x.inCreate = true;
+  return { complete: !!create, create, trades };
+}
+
+/** the books' ledger features from a list of trades {w, buy, sol, tok} — the SAME function for both sides, so only the data differs */
+export function ledger(list, { creator, devTok = 0 }) {
+  const bal = new Map(devTok > 0 && creator ? [[creator, devTok]] : []), sol = new Map();
+  for (const x of list) { bal.set(x.w, (bal.get(x.w) || 0) + (x.buy ? x.tok : -x.tok)); if (x.w !== creator) sol.set(x.w, (sol.get(x.w) || 0) + (x.buy ? x.sol : -x.sol)); }
   let buyers = 0, inflow = 0, holders = 0; const bals = [];
   for (const [w, b] of bal) { if (b > 1e-6) { holders++; bals.push(b); } if (w === creator) continue; const s = sol.get(w) || 0; inflow += s; if (s >= 0.05 && b > 1e-6) buyers++; }
-  bals.sort((a, b) => b - a); const nc = W.filter((x) => x.buy && x.owner !== creator);
-  return { trades: W.length, buyers, inflow: +inflow.toFixed(4), holders, top10: +(bals.slice(0, 10).reduce((s, x) => s + x, 0) / 1e9).toFixed(4),
-    same_tx: nc.some((x) => x.created), same_slot: nc.some((x) => x.slot === ct.createSlot), early_2_slots: nc.some((x) => ct.createSlot != null && x.slot - ct.createSlot <= 2),
-    routed: W.filter((x) => x.routed).length, fees: +(vol * 0.0125).toFixed(4) };
+  bals.sort((a, b) => b - a); return { trades: list.length, buyers, inflow: +inflow.toFixed(4), holders, top10: +(bals.slice(0, 10).reduce((s, x) => s + x, 0) / 1e9).toFixed(4) };
 }
 
-/** compare what PumpPortal gave us (pp: [{sig, trader, buy, sol, tok, at_ms}] in the first 20 s) with the chain */
-export function compare(ct, pp, { creator, ppFeat }) {
-  const cf = chainFeatures(ct, { creator }), W = new Set(ct.trades.filter((x) => ct.createTime == null || x.t <= ct.createTime + WIN_S).map((x) => x.sig));
-  const ppSigs = new Set(pp.map((x) => x.sig)), missed = [...W].filter((s) => s !== ct.createSig && !ppSigs.has(s));
-  const firstMissed = ct.trades.filter((x) => missed.includes(x.sig) && (x.created || x.slot === ct.createSlot)).length;
-  const bySig = new Map(ct.trades.map((x) => [x.sig + "|" + (x.buy ? 1 : 0), x])); let wrongTrader = 0;
-  for (const p of pp) { const c = bySig.get(p.sig + "|" + (p.buy ? 1 : 0)); if (c && c.owner !== p.trader) wrongTrader++; }
-  // the trades both saw: does PumpPortal give the same direction and SOL as the chain? (sums per transaction and wallet)
-  let matched = 0, sideWrong = 0, solGap = 0; const ppBy = new Map(); for (const p of pp) { const k = p.sig + "|" + p.trader; const o = ppBy.get(k) || { sol: 0 }; o.sol += p.buy ? p.sol : -p.sol; ppBy.set(k, o); }
-  const chBy = new Map(); for (const x of ct.trades) { const k = x.sig + "|" + x.owner; const o = chBy.get(k) || { sol: 0 }; o.sol += x.buy ? x.sol : -x.sol; chBy.set(k, o); }
-  for (const [k, o] of ppBy) { const c = chBy.get(k); if (!c) continue; matched++; if (Math.sign(o.sol) !== Math.sign(c.sol) && Math.abs(o.sol) > 1e-6) sideWrong++; solGap += Math.abs(o.sol - c.sol); }
-  const late = ct.createTime == null ? null : { s0_1: 0, s1_3: 0, s3_10: 0, s10_20: 0 }; if (late) for (const sg of missed) { const x = ct.trades.find((y) => y.sig === sg); const d = x.t - ct.createTime; late[d <= 1 ? "s0_1" : d <= 3 ? "s1_3" : d <= 10 ? "s3_10" : "s10_20"]++; }
-  return { matched, side_wrong: sideWrong, sol_gap: +solGap.toFixed(4), missed_when: late, chain_trades: W.size - (W.has(ct.createSig) ? 1 : 0), pp_trades: pp.length, missed: missed.length, first_slot_missed: firstMissed, wrong_trader: wrongTrader, chain: cf, pp: ppFeat,
-    diff: ppFeat ? { buyers: ppFeat.buyers - cf.buyers, inflow: +(ppFeat.inflow - cf.inflow).toFixed(4), holders: ppFeat.holders - cf.holders, top10: +(ppFeat.top10 - cf.top10).toFixed(4) } : null };
+/** compare: pp = PumpPortal messages [{sig, trader, buy, sol, tok, at}] (at = ms after our launch message), cutMs = our decision cutoff (20 s) */
+export function compare(ct, pp, { creator, cutMs = 20000 }) {
+  if (!ct.complete) return { complete: false };
+  const W = ct.trades.filter((x) => !x.inCreate && x.t <= ct.create.t + 20); // the chain's first 20 s (block time, 1 s resolution); the dev's own buy left out on both sides
+  const used = new Set(), match = (x) => { let best = -1; for (let i = 0; i < pp.length; i++) { if (used.has(i)) continue; const p = pp[i]; if (p.sig !== x.sig || p.buy !== x.buy) continue; if (Math.abs(p.tok - x.tok) <= Math.max(1e-6 * x.tok, 1e-6)) { best = i; break; } if (best < 0) best = i; } if (best >= 0) used.add(best); return best; };
+  let seen = 0, timely = 0, wrongUser = 0, solGap = 0; const missWhen = { s0_1: 0, s1_3: 0, s3_10: 0, s10_20: 0 }, gaps = [];
+  for (const x of W) { const i = match(x); const d = x.t - ct.create.t;
+    if (i < 0) { missWhen[d <= 1 ? "s0_1" : d <= 3 ? "s1_3" : d <= 10 ? "s3_10" : "s10_20"]++; continue; }
+    const p = pp[i]; seen++; if (p.at <= cutMs) timely++; if (p.trader !== x.user) wrongUser++; const g = Math.abs(p.sol - x.sol); solGap += g; if (g > 1e-6) gaps.push({ sig: x.sig.slice(0, 12), pp: p.sol, chain: x.sol, buy: x.buy }); }
+  const dirWrong = pp.filter((p, i) => !used.has(i) && W.some((x) => x.sig === p.sig && x.buy !== p.buy)).length; // a PumpPortal message whose transaction has only the other direction on chain
+  const devTok = ct.trades.find((x) => x.inCreate && x.buy)?.tok || 0;
+  const chainF = ledger(W.map((x) => ({ w: x.user, buy: x.buy, sol: x.sol, tok: x.tok })), { creator, devTok });
+  const ppF = ledger(pp.filter((p) => p.at <= cutMs).map((p) => ({ w: p.trader, buy: p.buy, sol: p.sol, tok: p.tok })), { creator, devTok });
+  return { complete: true, chain_events: W.length, seen, timely, missed: W.length - seen, missed_when: missWhen, wrong_user: wrongUser, side_wrong: dirWrong, sol_gap: +solGap.toFixed(6), gaps: gaps.sort((a, b) => Math.abs(b.pp - b.chain) - Math.abs(a.pp - a.chain)).slice(0, 5),
+    facts: { same_slot: W.some((x) => x.slot === ct.create.slot), early_2_slots: W.some((x) => x.slot - ct.create.slot <= 2), in_create_tx: Math.max(0, ct.trades.filter((x) => x.inCreate).length - 1) }, chain: chainF, pp: ppF,
+    diff: { buyers: ppF.buyers - chainF.buyers, inflow: +(ppF.inflow - chainF.inflow).toFixed(4), holders: ppF.holders - chainF.holders, top10: +(ppF.top10 - chainF.top10).toFixed(4) } };
 }

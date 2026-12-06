@@ -129,23 +129,28 @@ export class Flip {
     c.twx = { kind: v.kind, ms: this.now() - t0, at_s: +((this.now() - c.t0) / 1000).toFixed(1), best: v.best, accounts: v.accounts.slice(0, 4), tweet: v.tweet };
     for (const p of this.pos) if (p.mint === c.mint) p.twx = c.twx;
   }
-  /** THE CHAIN CHECK (owner 6 Dec 16:24 UK; src/flip/chaincheck.mjs): one Helius call per coin, ~40 s after launch — PumpPortal vs the chain */
+  /** THE CHAIN CHECK v2 (src/flip/chaincheck.mjs; rebuilt 6 Dec 17:20 UK after ChatGPT's review): ~120 s after launch (indexing caught up),
+   *  every transaction on the coin's curve from 15 s before to 25 s after our launch message, page by page while a cursor exists (8 pages
+   *  at most — still more = TRUNCATED, left out); pump.fun's own TradeEvents compared one by one with PumpPortal's messages. Recording only. */
   async chainCheck(c) {
-    this.valSt.asked++; let txs = []; // every transaction from 15 s before to 25 s after the launch message, page by page (a busy coin has more than 100 — the first version stopped at 100 and undercounted, 6 Dec 16:55)
-    try { let tok = null; for (let pg = 0; pg < 8; pg++) { const r = await this.fetch(this.rpcUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getTransactionsForAddress", params: [c.curve, { transactionDetails: "full", limit: 100, sortOrder: "asc", encoding: "jsonParsed", maxSupportedTransactionVersion: 1, filters: { status: "succeeded", blockTime: { gte: Math.floor(c.t0 / 1000) - 15, lt: Math.floor(c.t0 / 1000) + 25 } }, ...(tok ? { paginationToken: tok } : {}) }] }) });
-        const txt = await r.text(); this.valSt.bytes += txt.length; this.valSt.calls = (this.valSt.calls || 0) + 1; const j = JSON.parse(txt); if (j.error) throw new Error(j.error.message || "rpc error"); txs.push(...(j.result?.data || [])); tok = j.result?.paginationToken || null; if (!tok || (j.result?.data || []).length < 100) break; } }
+    this.valSt.asked++; const txs = []; let truncated = false;
+    try { let tok = null; for (let pg = 0; ; pg++) { if (pg >= 8) { truncated = true; break; }
+        const r = await this.fetch(this.rpcUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getTransactionsForAddress", params: [c.curve, { transactionDetails: "full", limit: 100, sortOrder: "asc", encoding: "json", maxSupportedTransactionVersion: 1, filters: { status: "succeeded", blockTime: { gte: Math.floor(c.t0 / 1000) - 15, lt: Math.floor(c.t0 / 1000) + 25 } }, ...(tok ? { paginationToken: tok } : {}) }] }) });
+        const txt = await r.text(); this.valSt.bytes += txt.length; this.valSt.calls = (this.valSt.calls || 0) + 1; const j = JSON.parse(txt); if (j.error) throw new Error(j.error.message || "rpc error"); txs.push(...(j.result?.data || [])); tok = j.result?.paginationToken || null; if (!tok) break; } }
     catch (e) { this.valSt.failed++; this.valSt.lastErr = String(e.message).slice(0, 120); return; }
-    try { const ct = chainTrades(txs, { mint: c.mint, curve: c.curve }); const f = c.feat20; const ppFeat = { buyers: f.buyers, inflow: +f.inflow.toFixed(4), holders: f.holders, top10: +f.top10.toFixed(4), bundle: f.bundle, sniper: f.sniper };
-      const r = compare(ct, c.pp, { creator: c.creator, ppFeat }); const chainF = { ...f, buyers: r.chain.buyers, inflow: r.chain.inflow, holders: r.chain.holders, top10: r.chain.top10, bundle: r.chain.same_slot, sniper: r.chain.early_2_slots, age_s: 20 };
-      const books = {}; for (const b of Object.keys(RULES)) { const a = !!RULES[b]({ ...f, age_s: 20 }), z = !!RULES[b](chainF); if (a !== z) books[b] = a ? "PumpPortal yes, chain no" : "PumpPortal no, chain yes"; }
-      this.val.push({ mint: c.mint, sym: c.sym, t: c.t0, ...r, books, txs: txs.length, full: txs.length >= 800 }); if (this.val.length > 400) this.val.shift(); this.valSt.done++;
+    if (truncated) { this.valSt.truncated = (this.valSt.truncated || 0) + 1; return; }
+    try { const ct = chainTrades(txs, { mint: c.mint }); const r = compare(ct, c.pp || [], { creator: c.creator });
+      if (!r.complete) { this.valSt.incomplete = (this.valSt.incomplete || 0) + 1; return; }
+      this.val.push({ mint: c.mint, sym: c.sym, t: c.t0, txs: txs.length, ...r }); if (this.val.length > 400) this.val.shift(); this.valSt.done++;
     } catch (e) { this.valSt.failed++; this.valSt.lastErr = "compare " + String(e.message).slice(0, 100); }
   }
-  valView() { const V = this.val, n = V.length; if (!n) return { ...this.valSt, n: 0 }; const sum = (f) => V.reduce((s, x) => s + f(x), 0), abs = (k) => +(sum((x) => Math.abs(x.diff?.[k] || 0)) / n).toFixed(3);
-    const ct = sum((x) => x.chain_trades); const bk = {}; for (const x of V) for (const [b, w] of Object.entries(x.books)) { bk[b] ||= { pp_yes_chain_no: 0, pp_no_chain_yes: 0 }; bk[b][w.startsWith("PumpPortal yes") ? "pp_yes_chain_no" : "pp_no_chain_yes"]++; }
-    return { ...this.valSt, n, chain_trades: ct, missed: sum((x) => x.missed), coverage: ct ? +(1 - sum((x) => x.missed) / ct).toFixed(4) : null, first_slot_missed: sum((x) => x.first_slot_missed), matched: sum((x) => x.matched || 0), side_wrong: sum((x) => x.side_wrong || 0), sol_gap: +sum((x) => x.sol_gap || 0).toFixed(3), missed_when: V.reduce((o, x) => { for (const [k, n] of Object.entries(x.missed_when || {})) o[k] = (o[k] || 0) + n; return o; }, {}), wrong_trader: sum((x) => x.wrong_trader), routed: sum((x) => x.chain.routed),
-      mean_abs_diff: { buyers: abs("buyers"), inflow: abs("inflow"), holders: abs("holders"), top10: abs("top10") }, bundle_mismatch: V.filter((x) => !!x.pp?.bundle !== x.chain.same_slot).length, sniper_mismatch: V.filter((x) => !!x.pp?.sniper !== x.chain.early_2_slots).length,
-      books: bk, over100: V.filter((x) => x.full).length, calls: this.valSt.calls || this.valSt.asked, mb: +(this.valSt.bytes / 1e6).toFixed(1), recent: V.slice(-25).reverse() }; }
+  valView() { const V = this.val, n = V.length; if (!n) return { ...this.valSt, n: 0 }; const sum = (f) => V.reduce((s, x) => s + f(x), 0);
+    const dist = (k) => { const a = V.map((x) => Math.abs(x.diff?.[k] || 0)).sort((p, q) => p - q); return { median: a[Math.floor(a.length / 2)], p95: a[Math.min(a.length - 1, Math.floor(a.length * 0.95))], max: a[a.length - 1] }; };
+    const ce = sum((x) => x.chain_events), seen = sum((x) => x.seen);
+    return { ...this.valSt, n, chain_events: ce, seen, timely: sum((x) => x.timely), coverage: ce ? +(seen / ce).toFixed(4) : null, timely_share: ce ? +(sum((x) => x.timely) / ce).toFixed(4) : null,
+      missed: ce - seen, missed_when: V.reduce((o, x) => { for (const [k, m] of Object.entries(x.missed_when || {})) o[k] = (o[k] || 0) + m; return o; }, {}), wrong_user: sum((x) => x.wrong_user), side_wrong: sum((x) => x.side_wrong), sol_gap: +sum((x) => x.sol_gap).toFixed(4),
+      gaps: { buyers: dist("buyers"), inflow: dist("inflow"), holders: dist("holders"), top10: dist("top10") }, same_slot: V.filter((x) => x.facts.same_slot).length, early_2_slots: V.filter((x) => x.facts.early_2_slots).length, in_create_tx: V.filter((x) => x.facts.in_create_tx > 0).length,
+      calls: this.valSt.calls || 0, mb: +(this.valSt.bytes / 1e6).toFixed(1), recent: V.slice(-25).reverse() }; }
   onTrade(m) {
     const c = this.coins.get(m.mint), t = this.now(); c.now = t; c.lastT = t; c.trades++;
     const w = m.traderPublicKey, tok = Number(m.tokenAmount) || 0, sol = Number(m.solAmount) || 0, buy = m.txType === "buy";
@@ -155,7 +160,8 @@ export class Flip {
     if (buy && w !== c.creator) { const dt = t - c.t0; if (dt <= 400) c.bundle = true; if (dt <= 2000) c.sniper = true; }
     const vS = Number(m.vSolInBondingCurve), vT = Number(m.vTokensInBondingCurve);
     if (vS > 0 && vT > 0) { c.vS = vS; c.vT = vT; c.pxTrade = null; c.curveT = t; } else if (tok > 0 && sol > 0 && (c.migrated || (m.pool && m.pool !== "pump"))) { c.pxTrade = sol / tok; if (!c.migrated) c.migrated = t; c.pxApprox = true; } else this.st.noReserves = (this.st.noReserves || 0) + 1; // after migration: last trade's price
-    if (t - c.t0 <= F.window_s * 1000) { this.decide(c); if (c.pp && m.signature) c.pp.push({ sig: m.signature, trader: w, buy, sol, tok }); }
+    if (t - c.t0 <= F.window_s * 1000) { this.decide(c); }
+    if (c.pp && m.signature && t - c.t0 <= 40000) c.pp.push({ sig: m.signature, trader: w, buy, sol, tok, at: t - c.t0 }); // the log the chain check compares (every message, with when it arrived)
     this.manage(c);
   }
   price(c) { return c.pxTrade != null ? c.pxTrade : c.vS / c.vT; }
@@ -224,8 +230,7 @@ export class Flip {
     this.runQueue(); const t = this.now();
     for (const c of this.coins.values()) { c.now = t;
       if (c.devSol >= F.devMin && t - c.t0 <= F.window_s * 1000) this.decide(c);
-      if (!c.feat20 && c.pp && t - c.t0 > F.window_s * 1000) c.feat20 = features(c);
-      if (c.feat20 && !c.checked && c.curve && t - c.t0 > 40000 && this.rpcUrl && this.valSt.asked < this.checkMax) { c.checked = true; this.chainCheck(c); }
+      if (!c.checked && c.pp && c.curve && t - c.t0 > 120000 && this.rpcUrl && this.valSt.asked < this.checkMax) { c.checked = true; this.chainCheck(c); }
       if (this.pos.some((p) => p.mint === c.mint && p.state === "open")) { this.manage(c); continue; }
       const busy = this.pos.some((p) => p.mint === c.mint && p.state === "pending") || (c.flip && c.flip.tok > 0);
       if (!busy && t - c.t0 > F.window_s * 1000 + 5000) { this.unsub(c.mint); if (t - c.lastT > F.watchAfter_s * 1000 || t - c.t0 > 3600e3) this.coins.delete(c.mint); }
