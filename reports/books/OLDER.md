@@ -6001,3 +6001,10 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Correct technical point: you cannot simulate SELLING tokens you never bought → paper exits must replay the curve from the trade stream (inventory-aware), checked against real quotes.
 - Our checks: 3% of supply at launch costs ≈0.86 SOL on the pump.fun curve (1 SOL ≈ 3.4%), so adding dev ≥1 SOL to STRICT changes little. Half at 1.5× returns 75% of the stake (true).
 - Missing from the review: a new token account costs ≈0.002 SOL rent (20% of a 0.01 trade) unless it is closed after the sale; priority fees are a big share at 0.01 SOL. COPY buys after flipski's ~5 SOL buy: on a curve with ~41 SOL virtual it lifts price ≈+26% before we land.
+
+## 6 Dec 2026 14:15 UK — ChatGPT's second answer, checked
+- COPY: I was WRONG to say COPY pays 25%+ more than flipski. +26% is the rise in the marginal price; against flipski's AVERAGE fill price, our copy starts ≈+12% (46.3/41.3), before fees and other buyers. Checked on the constant-product formula.
+- STRICT: 3% of supply = 0.8629 SOL into the curve (≈0.874 gross) — confirmed.
+- Rent ≈0.00204 SOL per token account = locked cash, kept out of the 0.8× stop; charged only if never recovered.
+- Frozen live costs: priority = recent median, cap 50,000 lamports a transaction; round trip ≈4.6% of 0.01 SOL before impact/data. Review gate: median friction >5% or 90th percentile >10%.
+- Data: target ≤2% of filled stake, review at 5%, 0.02 SOL reconnaissance. Our addition: drop a coin's paid trade feed 20 s after launch unless a book bought it (caps events per coin).
