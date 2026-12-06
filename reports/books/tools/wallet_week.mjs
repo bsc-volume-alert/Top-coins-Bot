@@ -16,15 +16,16 @@ let solUsd = 57; try { const r = await fetch("https://lite-api.jup.ag/price/v3?i
 // window: from the start of the UK day DAYS days ago
 const now = Date.now() / 1000, todayStart = Date.parse(new Date(now * 1000).toISOString().slice(0, 10) + "T00:00:00Z") / 1000, start = todayStart - DAYS * 86400;
 let sigs = [], tok = null; for (let p = 0; p < 400; p++) { const r = await rpc("getTransactionsForAddress", [W, { transactionDetails: "signatures", limit: 100, sortOrder: "desc", filters: { status: "succeeded" }, ...(tok ? { paginationToken: tok } : {}) }]); const d = r?.data || []; sigs.push(...d.filter((x) => x.blockTime >= start)); tok = r?.paginationToken; if (!tok || !d.length || d.at(-1).blockTime < start) break; }
-const txs = await pool(sigs, 14, (s) => rpc("getTransaction", [s.signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "confirmed" }]));
-console.log(`${W}: ${sigs.length} successful txs since ${new Date(start * 1000).toISOString().slice(0, 16)} UTC, read ${txs.filter(Boolean).length} · SOL $${solUsd.toFixed(2)}`);
 const coins = new Map(), days = new Map(); const D = (d) => days.get(d) || days.set(d, { in: 0, out: 0, b: 0, s: 0, moveIn: 0, moveOut: 0, txs: 0 }).get(d);
-txs.forEach((tx, i) => { if (!tx?.meta) return; const t = sigs[i].blockTime, dd = D(ukDay(t)); dd.txs++; const keys = tx.transaction.message.accountKeys.map((k) => k.pubkey), wi = keys.indexOf(W); const d = new Map();
+let readOk = 0; // each transaction is read and reduced at once, never kept (a week of full transactions does not fit in memory)
+const handle = (tx, i) => { if (!tx?.meta) return; readOk++; const t = sigs[i].blockTime, dd = D(ukDay(t)); dd.txs++; const keys = tx.transaction.message.accountKeys.map((k) => k.pubkey), wi = keys.indexOf(W); const d = new Map();
   for (const b of tx.meta.preTokenBalances || []) if (b.owner === W) d.set(b.mint, (d.get(b.mint) || 0) - Number(b.uiTokenAmount.uiAmount || 0)); for (const b of tx.meta.postTokenBalances || []) if (b.owner === W) d.set(b.mint, (d.get(b.mint) || 0) + Number(b.uiTokenAmount.uiAmount || 0));
   let sol = wi >= 0 ? (tx.meta.postBalances[wi] - tx.meta.preBalances[wi]) / 1e9 : 0; if (d.has(WSOL)) sol += d.get(WSOL); const mv = [...d].filter(([m, v]) => !SKIP.has(m) && Math.abs(v) > 1e-9);
   if (mv.length === 1) { const [m, v] = mv[0], c = coins.get(m) || coins.set(m, { buys: [], sells: [] }).get(m);
     if (v > 0 && sol < -0.0005) { c.buys.push({ t, sol: -sol, slot: tx.slot }); dd.in += -sol; dd.b++; return; } if (v < 0 && sol > 0.0005) { c.sells.push({ t, sol }); dd.out += sol; dd.s++; return; } }
-  if (sol > 0.01) dd.moveIn += sol; else if (sol < -0.01) dd.moveOut += -sol; });
+  if (sol > 0.01) dd.moveIn += sol; else if (sol < -0.01) dd.moveOut += -sol; };
+await pool(sigs.map((x, i) => i), 14, async (i) => { handle(await rpc("getTransaction", [sigs[i].signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "confirmed" }]), i); });
+console.log(`${W}: ${sigs.length} successful txs since ${new Date(start * 1000).toISOString().slice(0, 16)} UTC, read ${readOk} · SOL $${solUsd.toFixed(2)}`);
 // launch times from our records (NEW-5M looks: created = look time − age)
 let created = new Map(); try { const db = new Database(DBP, { readonly: true }); const st = db.prepare("SELECT t, j FROM nc_checks WHERE mint = ? AND book = 'NEW-5M' LIMIT 1"); for (const m of coins.keys()) { const r = st.get(m); if (r) { try { const j = JSON.parse(r.j); if (j.age_s != null) created.set(m, r.t - j.age_s); } catch {} } } } catch {}
 let lp = new Map(); try { const ms = [...coins.keys()]; for (let i = 0; i < ms.length; i += 50) { const r = await fetch("https://lite-api.jup.ag/tokens/v2/search?query=" + ms.slice(i, i + 50).join(",")); for (const x of await r.json()) lp.set(x.id, x); } } catch {}
