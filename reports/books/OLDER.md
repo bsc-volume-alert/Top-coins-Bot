@@ -6008,3 +6008,9 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Rent ≈0.00204 SOL per token account = locked cash, kept out of the 0.8× stop; charged only if never recovered.
 - Frozen live costs: priority = recent median, cap 50,000 lamports a transaction; round trip ≈4.6% of 0.01 SOL before impact/data. Review gate: median friction >5% or 90th percentile >10%.
 - Data: target ≤2% of filled stake, review at 5%, 0.02 SOL reconnaissance. Our addition: drop a coin's paid trade feed 20 s after launch unless a book bought it (caps events per coin).
+
+## 6 Dec 2026 14:25 UK — ChatGPT's third review, checked (final plan)
+- Owner: no daily/total loss stop; wallet-limited. One live book EARLY-FLOW 0.01 SOL; five paper books. New bot = separate program, new page, new wallet (old site paused, kept).
+- Adopted: buy only if ≥0.02 SOL available after the buy's needs; paper positions keep the trade-stream replay while open (no Jupiter switch — a 30% trail needs it; most close by 180 s so cost stays bounded); COPY subscribes on flipski's own buy even when dev <1 SOL; COPY exits = flipski's sell fractions; a paper book replaces EARLY-FLOW only after it wins on a NEW frozen week; data cost shown whole-system and live-only; "bundle" = same-slot buys, unknown holdings = unknown.
+- Correction to ChatGPT: the dev filter misses ~16% of flipski's coins (dev buy <3% of supply), not 21% (21% was its <5-holders figure).
+- Start: 24 h paper rehearsal of all six + a few supervised 0.01 SOL live trades to test buy, sell, half-sale, account close, restart; then EARLY-FLOW live.
