@@ -6025,3 +6025,10 @@ Published looks 15:20–19:39 UK (892 coins): 10 coins were ≥$20K at the 5/10-
 - Rehearsal: no automatic live buys; only supervised test trades. EARLY-FLOW goes live only when the checklist passes (buy→sell→close; half once; restart with open position; restart during pending order; manual+auto sale collision; failed tx; migration (else "unverified"); feed outage pauses entries) — not because 24 h passed.
 - Fresh baseline 1.236807 SOL at 14:30; the 0.534 SOL is released rent, not profit. Actual rent was 0.00152 SOL per account on average, not 0.00204.
 - Dev filter: re-count the share of flipski's coins with dev buy <1 SOL from actual dev SOL (the 16% is for <3% of supply, ≈<0.874 SOL).
+
+## 6 Dec 2026 14:56 UK — FLIP rehearsal LIVE ON PAPER (commits 2e8f8536, 9301a926, cdee0e95)
+- src/flip/flip.mjs inside the older process: PumpPortal (key /root/pumpportal/key.json; data wallet 9LDtES5Maqt8taMH1kHNGQsFe9xMcVkENgdQexvb9Lk funded by owner 14:48). Six books, fills +1/2/3.5 s on the real curve, fees 1.75% + 0.00006 a tx, missed if price ≥1.3× by the fill, exits replayed per trade (P/P0/R2/T70; COPY: SRC + P), sale executed 2 s after its trigger, one pending sale at a time.
+- Main page "/" = FLIP; old pages at /old and /table. Data for the branch: flip.json every minute.
+- First 20 min: 110 launches, 19 with dev ≥1 SOL, 14 signals; data ≈0.0005 SOL (≈0.05 SOL/day pace). Twitter metadata: ipfs.io timed out on most → now raced across 5 gateways + pump.fun's own record.
+- flipski: 0 trades seen so far (its first buys are never 09:00–15:00 UK). If none by the evening, PumpPortal's account stream may not see its FLASHX trades → switch COPY to the Helius wallet stream (walletwatch.mjs).
+- NEXT: live executor for EARLY-FLOW (0.01 SOL, one at a time, close account after sale, wallet lock), then supervised test trades.
