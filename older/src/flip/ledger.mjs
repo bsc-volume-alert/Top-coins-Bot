@@ -30,7 +30,13 @@ export class Ledger {
   dayBytes(n) { const d = new Date(this.now()).toISOString().slice(0, 10); if (this.st.day !== d) { this.st.day = d; this.st.dayBytes = 0; } this.st.dayBytes += n; }
   overCap() { return (this.st.dayBytes || 0) > this.capBytes; }
   send(o) { try { if (this.ws && this.ws.readyState === 1) { this.ws.send(JSON.stringify(o)); return true; } } catch {} return false; }
-  async rpc(method, params) { this.st.rpcCalls++; const r = await this.fetch(this.rpcUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }); const t = await r.text(); this.st.rpcBytes += t.length; const j = JSON.parse(t); if (j.error) throw new Error(method + ": " + (j.error.message || "error")); return j.result; }
+  // ONE GATE for every read (ChatGPT 7 Dec: the prefix fired all its reads at once → "Too Many Requests", ~20% of coins never ready):
+  // at most 4 in flight; a rate-limit answer is retried after ~1, 2, 4 s; then the read fails and the coin is simply not decidable.
+  gate() { this.inflight ||= 0; this.waiters ||= []; if (this.inflight < 4) { this.inflight++; return null; } return new Promise((r) => this.waiters.push(r)); }
+  ungate() { const w = this.waiters.shift(); if (w) w(); else this.inflight--; }
+  async rpc(method, params) { await this.gate(); try { for (let a = 0; ; a++) { this.st.rpcCalls++; const r = await this.fetch(this.rpcUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }); const t = await r.text(); this.st.rpcBytes += t.length;
+        if (r.status === 429 || /^\s*Too Many/i.test(t)) { this.st.limited = (this.st.limited || 0) + 1; if (a >= 3) throw new Error(method + ": rate limited"); await new Promise((z) => setTimeout(z, (1 << a) * 1000 + Math.random() * 300)); continue; }
+        const j = JSON.parse(t); if (j.error) throw new Error(method + ": " + (j.error.message || "error")); return j.result; } } finally { this.ungate(); } }
   /** start watching a new coin (keep = stay subscribed after the decision window, e.g. while a paper position is open) */
   watch({ mint, curve, createSig, t0 }) {
     if (this.coins.has(mint) || !curve) return; if (this.overCap()) { this.st.capSkips = (this.st.capSkips || 0) + 1; return; } const c = { mint, curve, createSig, t0, buf: [], seen: new Set(), ready: false, broken: false, keep: true, subId: null, subSlot: null, applied: 0 };
