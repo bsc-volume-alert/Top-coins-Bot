@@ -1,4 +1,4 @@
-# EARLY-MIG — frozen test specification (frozen 7 Dec 2026 18:20 UK, before the full 10,000-coin results)
+# EARLY-MIG — frozen test specification (frozen 7 Dec 2026 18:08 UK, before the full 10,000-coin results)
 Commit of this file = the freeze time. Tool: reports/books/tools/early_mig.mjs (v3, commit 470293f or later only for added logging fields). Analysis: scratch analyze3.py → to be published with the results.
 
 ## Honesty note
