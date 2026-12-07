@@ -652,3 +652,76 @@ Test as at R4: band rate at least 1.5x that window's base rate in every window, 
 - Paper-only addition to watch, once looks are back: at the 15-minute look, top 10 16–23% with holders >200 (NEW-15M's holder floor) and volume ≥$10K instead of ≥$100K, no fee floor — top 10 16–23% has been 1.6–2.0x base for four windows, and the $10K–$30K volume band beats the $100K+ band NEW-15M requires. Score it with the real cost model before any money; a $100K finish is not a profit.
 - Keep R4's NEW-10M-B (bundlers 10–20%, no fee floor) on hold until the bundler field is known for most coins again.
 - Twitter: if a paper test is wanted, a 1K–20K-follower linked account as an extra point, not size above 20K — but only if TWEET-20K reads the account before the 15-minute look.
+
+## Report 9 — 7 Dec 07:34 → 19:34 UK
+== $100K RUNNERS — last 12 h (07 Dec, 07:34 → 07 Dec, 19:34 UK) ==
+new coins measured: 0 · reached $100K within 6 h of creation: 0 (0.0%) · of them bought by a NEW book: 0
+(runners recorded in this window, incl. coins not measured by the looks: 0)
+
+already at/over $100K by the 5-minute look: 0 of 0 runners (too fast for any look)
+
+== MEDIANS: runners vs the rest, per look (catchable coins only: MC $8K–$100K, not yet at $100K) ==
+5 min — runners (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+        rest (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+10 min — runners (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+         rest (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+15 min — runners (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+         rest (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+20 min — runners (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+         rest (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+
+== RUNNER RATE BY BAND (catchable coins only; runners/coins in band) ==
+
+-- 5-minute look --
+  mc      
+  holders 
+  vol     
+  fees    
+  top10   
+  bund    
+  snip    
+  ins     
+  phish   
+
+-- 10-minute look --
+  mc      
+  holders 
+  vol     
+  fees    
+  top10   
+  bund    
+  snip    
+  ins     
+  phish   
+
+-- 15-minute look --
+  mc      
+  holders 
+  vol     
+  fees    
+  top10   
+  bund    
+  snip    
+  ins     
+  phish   
+
+-- 20-minute look --
+  mc      
+  holders 
+  vol     
+  fees    
+  top10   
+  bund    
+  snip    
+  ins     
+  phish   
+
+== TWITTER (TWEET-20K's stored reading, biggest linked account; catchable coins only) — runners with a reading: 0 of 0 ==
+  followers 
+
+### Reading
+- EMPTY WINDOW again (second in a row): 0 new coins measured, 0 runners, 0 bought by a NEW book, 0 Twitter readings. The new-coin 5/10/15/20-minute looks have not run since the old CONFIRM bot was paused (~13:00 UK 6 Dec; last look 13:19:45 UK). The site runs the FLIP pages (FLIP live pilot at 0.01 SOL, OLDER.md 7 Dec), which do not write the looks this job reads.
+- No band, "what changed" or Twitter comparison is possible. The last readable window is R7 (6 Dec 07:33–13:20 UK); the standing findings are those in the R1–R7 two-day check above (MC $60K–$100K the only band steady in every window but weakening; top 10 16–23% at 15 min nearly steady; Twitter: a 1K–20K-follower account ~1.8x no account, size above 20K adds nothing).
+- Side note from FLIP's own data (flip_reach, OLDER.md 7 Dec 13:10 UK, different method — dev ≥1 SOL launches, $15K target, not $100K): no Twitter link 0 of 1,143 reached $15K; with a link 12 of 665 (1.8%). Same direction as the runner reports (a linked account matters), not comparable in size.
+- The CSV for this window is header-only (runners100k_2026-12-07_19.csv).
+- Next two-day check (step 4) is due at report 12; it will be empty too unless the looks are restarted or this job is pointed at FLIP's data. The owner decides; nothing was changed.
