@@ -29,11 +29,12 @@ export const F = {
   // PumpPortal PAID trade feed OFF (owner + ChatGPT, 6 Dec 20:25 UK): its data missed ~38% of trades; the 0.1 SOL wallet is kept for one timed
   // comparison with the Helius ledger. Free launch/migration events stay. Open paper positions are marked INTERRUPTED (not sold, not dropped).
   ppTrades: false,
+  late: { watch_s: 1800, rise: 1.3 }, // the two late books: watched 30 min by 15 s curve readings, bought when the price is 1.3× its 21 s price
   streamHold_s: 600, // a PAPER position older than this leaves the full stream and is priced from its curve account every 15 s (7 Dec: a few long-held positions were most of the Helius bill — p95 17 MB, max 67 MB a coin); marked on the position; real-money positions never
   copyBook: false, // COPY-FIRST paper book off (owner 6 Dec 22:24 UK: copy trading is crowded) — flipski is recorded as a LABEL instead
   epoch: Date.UTC(2026, 11, 6, 22, 25, 0), // results count from here: Helius chain ledger + fills no longer refused by the old PumpPortal 'silent feed' check (fixed 22:20 UK)
 };
-const BOOKS = ["EARLY-FLOW", "EF-ANYTIME", ...(F.copyBook ? ["COPY-FIRST"] : []), "DEV-ONLY", "OPEN", "STRICT", "RED-FLAG"];
+const BOOKS = ["EARLY-FLOW", "DEV-KEPT", "EF-AT-20", "QUIET-START", "DEV-OUT-RISE", "EF-ANYTIME", ...(F.copyBook ? ["COPY-FIRST"] : []), "DEV-ONLY", "OPEN", "STRICT", "RED-FLAG"];
 const POLS = { "COPY-FIRST": ["SRC", "P"], _: ["P", "P0", "R2", "T70"] };
 export const polsOf = (b) => POLS[b] || POLS._;
 const TW = /^https?:\/\/(www\.)?(x|twitter)\.com\/./i;
@@ -53,6 +54,12 @@ export const RULES = {
   // EARLY-FLOW, the future live book (owner 6 Dec 15:30 UK): only 5–20 s after launch (flipski's best window: +236 SOL, 67% won) and
   // never a coin whose dev bought over 30% of supply (Clavicular: 69 SOL = 74.8%, relaunched and dumped 4 times in 20 min)
   "EARLY-FLOW": (f) => f.age_s >= 5 && f.devPct <= 0.3 && f.devSol >= 1 && f.tw && f.buyers >= 5 && f.inflow >= 3 && f.px != null && f.px <= 2 && f.top10 <= 0.3 && f.devSold <= 0.5,
+  // PAPER TESTS from the first night on accurate data (owner's yes 7 Dec 07:44 UK; 662 coins: none of the 469 whose dev had sold 90%+ by 20 s
+  // was 2× at 1 h; coins with 5+ buyers at 20 s were at a median 0.56× an hour later; the two biggest runners were quiet at 20 s):
+  // DEV-KEPT  = EARLY-FLOW's rules looked at from 18 s, and the dev has sold at most 10% of its buy. EF-AT-20 = its control (dev sold ≤ half).
+  "DEV-KEPT": (f) => f.age_s >= 18 && f.devSold <= 0.1 && f.devPct <= 0.3 && f.devSol >= 1 && f.tw && f.buyers >= 5 && f.inflow >= 3 && f.px != null && f.px <= 2 && f.top10 <= 0.3,
+  "EF-AT-20": (f) => f.age_s >= 18 && f.devSold <= 0.5 && f.devPct <= 0.3 && f.devSol >= 1 && f.tw && f.buyers >= 5 && f.inflow >= 3 && f.px != null && f.px <= 2 && f.top10 <= 0.3,
+  // QUIET-START and DEV-OUT-RISE are not decided here: lateWatch() picks the coin at 21 s and buys later, on a price rise (see there).
   // EF-ANYTIME (paper, for comparison): EARLY-FLOW as it was until 6 Dec 15:30 — any time in the first 20 s, any dev size
   "EF-ANYTIME": (f) => f.devSol >= 1 && f.tw && f.buyers >= 5 && f.inflow >= 3 && f.px != null && f.px <= 2 && f.top10 <= 0.3 && f.devSold <= 0.5,
   "DEV-ONLY": (f) => f.devSol >= 1 && f.tw,
@@ -177,11 +184,21 @@ export class Flip {
       c.bal.set(c.creator, (c.bal.get(c.creator) || 0) - c.devTok + ev.tok); c.devTok = ev.tok; c.devSol = ev.sol; c.vS0 = ev.vS; c.vT0 = ev.vT; if (!(c.trades > 0)) { c.vS = ev.vS; c.vT = ev.vT; } c.curveT = this.now(); return; }
     this.onTrade({ signature: ev.sig, txType: ev.buy ? "buy" : "sell", mint, traderPublicKey: ev.user, tokenAmount: ev.tok, solAmount: ev.sol, vSolInBondingCurve: ev.vS, vTokensInBondingCurve: ev.vT, slot: ev.slot, idx: ev.idx ?? null, via: "ledger" });
   }
+  /** THE TWO LATE BOOKS (paper): at 21 s a coin with a Twitter link and a dev buy of 1 SOL–30% of supply becomes a candidate —
+   *  QUIET-START: the dev has sold ≤10% and at most 1 other buyer so far; DEV-OUT-RISE: the dev has sold ≥90%. It leaves the stream and its
+   *  curve is read every 15 s for 30 min; the first reading at ≥1.3× its 21 s price is the buy signal (filled at that reading's curve, fees
+   *  in; exits on the 15 s readings — a SAMPLED path, marked ~15s). */
+  lateWatch(c) { if (!this.ledger || !c.curve || !c.tw || c.migrated) return; const f = features(c); if (!(f.devSol >= 1 && f.devPct <= 0.3)) return;
+    const book = f.devSold <= 0.1 && f.buyers <= 1 ? "QUIET-START" : f.devSold >= 0.9 ? "DEV-OUT-RISE" : null; if (!book) return;
+    c.watchBook = book; c.watchP = this.price(c); c.watchUntil = this.now() + F.late.watch_s * 1000; c.sampled = true; this.st.lateWatch = (this.st.lateWatch || 0) + 1; }
   /** paper positions past streamHold_s: their curve accounts read together every 15 s (a SAMPLED price path — a spike between two readings is not seen) */
-  async sampleCurves() { const L = [...this.coins.values()].filter((c) => c.sampled && c.curve && !c.migrated).slice(0, 100); if (!L.length) return;
-    try { const r = await this.fetch(this.rpcUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getMultipleAccounts", params: [L.map((c) => c.curve), { encoding: "base64" }] }) }); const j = await r.json();
-      L.forEach((c, i) => { const raw = j.result?.value?.[i]?.data?.[0], b = raw ? Buffer.from(raw, "base64") : null; if (!b || b.length < 49) return; if (b[48] === 1) { c.migrated = this.now(); this.interrupt("migrated while priced by 15 s readings", c.mint); return; }
-        const vT = Number(b.readBigUInt64LE(8)) / 1e6, vS = Number(b.readBigUInt64LE(16)) / 1e9; if (vT > 0 && vS > 0) { c.vT = vT; c.vS = vS; c.now = this.now(); c.lastT = c.now; this.manage(c); } }); } catch (e) { this.st.lastErr = "curve readings: " + String(e.message).slice(0, 60); } }
+  async sampleCurves() { const all = [...this.coins.values()].filter((c) => c.sampled && c.curve && !c.migrated); this.st.sampling = all.length;
+    for (let k = 0; k < all.length; k += 100) { const L = all.slice(k, k + 100);
+      try { const r = await this.fetch(this.rpcUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getMultipleAccounts", params: [L.map((c) => c.curve), { encoding: "base64" }] }) }); const j = await r.json();
+        L.forEach((c, i) => { const raw = j.result?.value?.[i]?.data?.[0], b = raw ? Buffer.from(raw, "base64") : null; if (!b || b.length < 49) return; if (b[48] === 1) { c.migrated = this.now(); c.sampled = false; this.interrupt("migrated while priced by 15 s readings", c.mint); return; }
+          const vT = Number(b.readBigUInt64LE(8)) / 1e6, vS = Number(b.readBigUInt64LE(16)) / 1e9; if (!(vT > 0 && vS > 0)) return; c.vT = vT; c.vS = vS; c.now = this.now(); c.lastT = c.now; c.curveT = c.now;
+          if (c.watchBook && !c.watchHit && c.now <= c.watchUntil && this.price(c) >= F.late.rise * c.watchP) { c.watchHit = c.now; this.signal(c, c.watchBook, { late: true, rise: +(this.price(c) / c.watchP).toFixed(2), wait_s: Math.round((c.now - c.t0) / 1000), dev: +c.devSol.toFixed(2), devPct: +(c.devTok / F.supply * 100).toFixed(1) }); }
+          this.manage(c); }); } catch (e) { this.st.lastErr = "curve readings: " + String(e.message).slice(0, 60); } } }
   onLedgerBreak(mint, why) { const c = this.coins.get(mint); if (c) c.ready = false; try { this.live?.emergency(mint, why); } catch {} this.st.ledgerBreaks = (this.st.ledgerBreaks || 0) + 1; this.interrupt(why, mint); }
   onLedgerReady(mint, info) { const c = this.coins.get(mint); if (!c) return; c.ready = true; c.readyInfo = info; c.now = this.now(); this.decide(c); }
   logEval(o) { if (!this.evalFile) return; try { appendFileSync(this.evalFile, JSON.stringify(o) + "\n"); } catch (e) { this.st.auditFail = (this.st.auditFail || 0) + 1; this.st.lastErr = "audit log: " + String(e.message).slice(0, 80); } }
@@ -247,7 +264,7 @@ export class Flip {
   signal(c, book, f) {
     this.logEval({ kind: "pass", rule: "flip-v2-ledger", t: this.now(), age_ms: this.now() - c.t0, mint: c.mint, sym: c.sym, book, source: this.ledger ? "helius-ledger" : "pumpportal", watermark: c.readyInfo || null, f });
     this.st.signals++; const t = this.now(), px = this.price(c);
-    if (this.live && this.ledger && c.ready && !c.viaFlip) this.live.onSignal({ mint: c.mint, book, sym: c.sym, minTok: Math.floor(buyOut(c.vS, c.vT, 0.01) * 1e6 * 0.7), evidence: { age_ms: t - c.t0, watermark: c.readyInfo || null, f: slim(f), px } }).then((r) => { if (r.id != null) { c.liveOrder = r.id; this.st.liveBuys = (this.st.liveBuys || 0) + 1; } }).catch((e) => { this.st.lastErr = "live buy: " + String(e.message).slice(0, 80); });
+    if (this.live && this.ledger && c.ready && !c.viaFlip && !c.sampled) this.live.onSignal({ mint: c.mint, book, sym: c.sym, minTok: Math.floor(buyOut(c.vS, c.vT, 0.01) * 1e6 * 0.7), evidence: { age_ms: t - c.t0, watermark: c.readyInfo || null, f: slim(f), px } }).then((r) => { if (r.id != null) { c.liveOrder = r.id; this.st.liveBuys = (this.st.liveBuys || 0) + 1; } }).catch((e) => { this.st.lastErr = "live buy: " + String(e.message).slice(0, 80); });
     for (const d of F.delays) for (const pol of polsOf(book)) {
       const p = { id: this.nid++, book, delay: d, pol, mint: c.mint, sym: c.sym, sigT: t, sigPx: px, sigPx0: !c.viaFlip, age_s: +((t - c.t0) / 1000).toFixed(1), f: d === F.primaryDelay ? slim(f) : undefined,
         state: "pending", cost: F.stake + F.txCost, tok: 0, tok0: 0, got: 0, high: null, half: false, rec: false, pend: null, exits: [], twx: c.twx };
@@ -262,12 +279,12 @@ export class Flip {
   fill(p) {
     const c = this.coins.get(p.mint); if (!c || p.state !== "pending") return;
     const lc = this.ledger ? this.ledger.coins.get(p.mint) : null; // fail closed: in ledger mode the coin's own ledger must be present, ready and unbroken at the fill
-    const down = this.ledger ? (!lc || !lc.ready || lc.broken || (this.ledger.st && !this.ledger.st.up)) : (this.timers && (!this.st.connected || this.now() - (this.st.lastMsg || 0) > 5000));
+    const down = c.sampled ? this.now() - (c.curveT || 0) > 40000 /* a late-book coin: its latest 15 s reading must be fresh */ : this.ledger ? (!lc || !lc.ready || lc.broken || (this.ledger.st && !this.ledger.st.up)) : (this.timers && (!this.st.connected || this.now() - (this.st.lastMsg || 0) > 5000));
     if (down || c.migrated) { p.state = "missed"; p.why = c.migrated ? "migrated before the fill — old curve not used" : "data feed not complete at the fill — not counted as a fill"; p.closeT = this.now(); this.st.feedMiss = (this.st.feedMiss || 0) + 1; return; }
     if (c.viaFlip && !(c.curveT >= p.sigT)) { if (this.now() - p.sigT < 8000) return this.at(500, () => this.fill(p)); p.state = "missed"; p.why = "no curve reading within 8 s of flipski's buy"; p.closeT = this.now(); return; }
     const px = p.sigPx0 ? this.price(c) : (p.sigPx = this.price(c));
     if (px >= p.sigPx * F.missMove) { p.state = "missed"; p.why = `price ${(px / p.sigPx).toFixed(2)}× the decision price by the fill`; p.closeT = this.now(); return; }
-    p.tok = p.tok0 = this.costIn(c, F.stake); p.fillT = this.now(); p.entryPx = px; p.high = px; p.state = "open"; p.fillX = +(px / p.sigPx).toFixed(4);
+    p.tok = p.tok0 = this.costIn(c, F.stake); p.fillT = this.now(); p.entryPx = px; p.high = px; p.state = "open"; if (c.sampled) p.sampled = true; p.fillX = +(px / p.sigPx).toFixed(4);
     if (p.pol === "SRC" && c.flip && c.flip.max > 0 && c.flip.tok < c.flip.max) { const gone = 1 - c.flip.tok / c.flip.max; this.trigger(p, c.flip.tok <= 1e-6 ? 1 : gone, `flipski had sold ${Math.round(gone * 100)}% before our fill`); }
   }
   // ---------- exits ----------
@@ -295,7 +312,7 @@ export class Flip {
     this.runQueue(); const t = this.now(); if (this.enrich) this.enrich.tick(); if (this.rpcUrl && this.ledger && t - (this.lastSample || 0) >= 15000) { this.lastSample = t; this.sampleCurves(); } if (this.live) this.live.tick().catch((e) => { this.st.lastErr = "live tick: " + String(e.message).slice(0, 80); });
     for (const c of this.coins.values()) { c.now = t;
       if (c.devSol >= F.devMin && t - c.t0 <= F.window_s * 1000) this.decide(c);
-      if (c.ready && !c.viaFlip && c.devSol >= F.devMin) { const age = t - c.t0; if (c.s5 === undefined && age >= 5000) c.s5 = age <= 6500 ? this.snap(c) : false; if (c.s10 === undefined && age >= 10000) c.s10 = age <= 11500 ? this.snap(c) : false; /* a snapshot taken late is MISSING, never passed off as the 5 s / 10 s one (ChatGPT 23:14); each carries its actual age */ if (!c.labelled && age >= 21000) { c.labelled = true; this.labelRow(c); } }
+      if (c.ready && !c.viaFlip && c.devSol >= F.devMin) { const age = t - c.t0; if (c.s5 === undefined && age >= 5000) c.s5 = age <= 6500 ? this.snap(c) : false; if (c.s10 === undefined && age >= 10000) c.s10 = age <= 11500 ? this.snap(c) : false; /* a snapshot taken late is MISSING, never passed off as the 5 s / 10 s one (ChatGPT 23:14); each carries its actual age */ if (!c.labelled && age >= 21000) { c.labelled = true; this.labelRow(c); this.lateWatch(c); } }
       if (this.ledger && !c.ready && !c.nd && c.devSol >= F.devMin && !c.viaFlip && t - c.t0 > F.window_s * 1000) { c.nd = true; this.st.notDecidable = (this.st.notDecidable || 0) + 1; this.logEval({ kind: "not_decidable", t, mint: c.mint, sym: c.sym, why: this.ledger.coins.get(c.mint)?.why || "not ready by 20 s" }); }
       if (!this.st.connected && t - c.t0 <= 60000) c.gap = true; // PumpPortal was down during this coin's watch
       if (c.valRow && !c.rechecked && t - c.t0 > 300000) { c.rechecked = true; this.chainRecheck(c); }
@@ -304,6 +321,7 @@ export class Flip {
       if (openP.length) { if (this.ledger && !c.sampled && c.curve && !(c.liveOrder != null && this.live && this.live.holds(c.mint)) && openP.every((p) => !p.pend && t - p.fillT > F.streamHold_s * 1000)) { c.sampled = true; for (const p of openP) p.sampled = true; this.ledger.unwatch(c.mint); this.st.sampled = (this.st.sampled || 0) + 1; }
         if (c.liveOrder != null && this.live && !c.migrated && c.pxTrade == null) this.live.manage(c.mint, (tok) => this.valueOf(c, tok), this.price(c)).catch(() => {}); // the 180 s and 24 h rules on a quiet coin too (ChatGPT 7 Dec)
         this.manage(c); continue; }
+      if (c.watchBook && c.sampled && (t > c.watchUntil || c.watchHit) && !this.pos.some((p) => p.mint === c.mint && p.state === "pending")) c.sampled = false; // the 30-minute watch is over (or it bought and was sold): no more readings
       const busy = this.pos.some((p) => p.mint === c.mint && (p.state === "pending" || p.pend)) || (c.flip && c.flip.tok > 0 && t - c.t0 < 600000) || (c.liveOrder != null && this.live && this.live.holds(c.mint)); /* a coin held with real money stays watched */ // flipski holding keeps a coin watched 10 min at most
       if (!busy && t - c.t0 > (this.rpcUrl && this.valSt.asked < this.checkMax ? 60000 : F.window_s * 1000 + 5000)) { /* a coin in the chain check stays subscribed 60 s: the same observation for every coin (ChatGPT 17:37) */ this.unsub(c.mint); if (this.ledger) this.ledger.unwatch(c.mint); if (t - c.lastT > F.watchAfter_s * 1000 || t - c.t0 > 3600e3) this.coins.delete(c.mint); }
     }

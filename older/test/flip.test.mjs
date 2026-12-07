@@ -62,7 +62,7 @@ test("EARLY-FLOW skips a dev holding over 30% of supply", async () => {
 
 test("view: per-book rows, one-at-a-time and data cost", async () => {
   const { f, adv } = mk(); create(f, "M6"); await tick0(); adv(4000); const v = f.view();
-  assert.equal(v.prim.length, 6); assert.ok(v.prim.find((r) => r.book === "DEV-ONLY").filled >= 1); assert.ok(v.prim[0].one); assert.ok(v.data_sol >= 0);
+  assert.equal(v.prim.length, 10); assert.ok(v.prim.find((r) => r.book === "DEV-ONLY").filled >= 1); assert.ok(v.prim[0].one); assert.ok(v.data_sol >= 0);
 });
 
 test("COPY on a coin first seen through flipski (Helius, no curve in the message) waits for a curve reading; the same trade twice counts once", async () => {
@@ -111,4 +111,15 @@ test("flipski label: snapshots at 5/10/20 s, a row at 21 s with whether, when an
   for (let i = 0; i < 20; i++) adv(1000);
   const v = f.view().labels; assert.equal(v.flip.n, 1); assert.equal(v.rest.n, 0); assert.ok(f.labels[0].s5 && f.labels[0].s10 && f.labels[0].s20); assert.ok(Math.abs(f.labels[0].flip.first_sol - 0.2475) < 0.001);
   create(f, "LC"); await tick0(); for (let i = 0; i < 22; i++) adv(1000); assert.equal(f.view().labels.rest.n, 1);
+});
+
+test("late books: a quiet coin (dev kept, no buyers, Twitter) is watched by curve readings and bought on a 1.3× rise; sold by readings too", async () => {
+  let T = 1_000_000, vS = 32, vT = 1.0e9; const acc = () => { const b = Buffer.alloc(49); b.writeBigUInt64LE(BigInt(Math.round(vT * 1e6)), 8); b.writeBigUInt64LE(BigInt(Math.round(vS * 1e9)), 16); return { data: [b.toString("base64"), "base64"] }; };
+  const ledger = { watch(x) { this.coins.set(x.mint, { ready: true, broken: false }); }, unwatch(m) { this.coins.delete(m); }, coins: new Map(), view: () => ({}) };
+  const f = new Flip({ timers: false, now: () => T, ledger, rpcUrl: "r", checkMax: 0, fetchImpl: async (u) => (u === "r" ? { json: async () => ({ result: { value: [acc()] } }) } : { json: async () => ({ twitter: "https://x.com/c" }) }) }); f.apiKey = "k";
+  f.onMsg({ txType: "create", mint: "Q1", signature: "C", traderPublicKey: "DEV", solAmount: 2, initialBuy: 6e7, vSolInBondingCurve: 32, vTokensInBondingCurve: 1.0e9, bondingCurveKey: "CV", symbol: "Q", uri: "https://ipfs.io/ipfs/abc" });
+  await new Promise((r) => setImmediate(r)); f.onLedgerReady("Q1", {}); const step = async (n) => { for (let i = 0; i < n; i++) { T += 1000; f.runQueue(); f.tick(); await new Promise((r) => setImmediate(r)); } };
+  await step(40); const c = f.coins.get("Q1"); assert.equal(c.watchBook, "QUIET-START"); assert.ok(!f.pos.some((p) => p.book === "QUIET-START"), "flat price: no buy");
+  vS = 37; vT = 32 * 1.0e9 / 37; await step(20); const P = f.pos.filter((p) => p.book === "QUIET-START" && p.delay === 2 && p.pol === "P"); assert.equal(P.length, 1); assert.equal(P[0].state, "open"); assert.ok(P[0].sampled);
+  vS = 31; vT = 32 * 1.0e9 / 31; await step(20); assert.equal(P[0].state, "closed"); assert.equal(P[0].exits[0].why, "floor 0.8×");
 });
