@@ -1,1 +1,1 @@
-em1847s4840 early_mig.mjs DB 7 4840 220 4 3
+tw1850s8000 earlymig_tw.mjs DB 8000 2000 12
