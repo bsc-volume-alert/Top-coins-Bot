@@ -89,8 +89,8 @@ async function study(mint) {
   for (let p = 0; p < 40; p++) { const r = await rpc("getTransactionsForAddress", [mint, { transactionDetails: "full", limit: 100, sortOrder: "asc", encoding: "jsonParsed", maxSupportedTransactionVersion: 1, filters: { status: "succeeded" }, ...(tok ? { paginationToken: tok } : {}) }]);
     if (!r) { capped = "rpc"; break; } const d = r.data || []; for (const x of d) { if (t0 == null) t0 = x.blockTime; if (fs ? x.blockTime > fs + 5 : x.blockTime - t0 > 600) { stop = true; break; } nTx++; lastT = x.blockTime;
       const ev = eventsOf(x), sig = x.transaction?.signatures?.[0]; if (ev.truncated) trunc++; for (const e of ev) { if (e.mint !== mint) continue; if (e.kind === "create" && !create) create = { slot: x.slot, t: x.blockTime, user: e.user, creator: e.creator, sig }; if (e.kind === "trade") T.push({ t: x.blockTime, slot: x.slot, sig, mint: undefined, kind: undefined, user: e.user, buy: e.buy, sol: e.sol, tok: e.tok, vS: e.vS, vT: e.vT }); } }
-    d.length = 0;
-    tok = r.paginationToken; if (stop || !tok || !d.length) break; if (p === 39) capped = "pages"; }
+    const got = d.length; d.length = 0;
+    tok = r.paginationToken; if (stop || !tok || !got) break; if (p === 39) capped = "pages"; }
   if (!nTx) { out(`C,${mint},${uk(look)},,${fs ? 1 : 0},,,,,,0,${capped || "no_tx"}`); return; }
   if (!create) { out(`C,${mint},${uk(look)},${uk(t0)},${fs ? 1 : 0},,,,,,${T.length},no_create_event`); return; }
   const devTx = T.find((e) => e.sig === create.sig && e.buy); const tc = create.t, s0 = create.slot, cre = devTx ? devTx.user : create.creator || create.user, tMig = fs ? fs - tc : null;
