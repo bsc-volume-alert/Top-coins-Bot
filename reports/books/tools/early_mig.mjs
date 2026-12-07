@@ -6,9 +6,9 @@
 // Universe: pump.fun coins first measured by the old bot's looks 26 Nov 00:00 → 6 Dec 12:00 UK; migrated = PumpSwap pool first seen
 // (coins.first_seen). Sample: fixed pseudo-random rank from (seed, mint); list interleaves 1 migrated : 2 not; a job reads [offset, offset+count).
 // Weights: header prints the population counts, so each case can be weighted back (migrants are ~1.6% of launches).
-// Per coin: every transaction from creation to min(migration, 600 s). Per cut (10/20/30/60/90/120/180 s) — trades strictly before t0+cut, only
-// while not yet migrated — features + an EXECUTABLE-ENTRY replay: entry = price of the first trade at or after cut+2 s (latency); if the coin
-// migrates or goes quiet first → missed. Frozen exit (chain prices): take profit at 2× (filled at 2×), stop at −30% (filled at the price of the
+// Per coin: every transaction from creation to the migration (migrated coins) or to 600 s (the rest), up to 4,000. Per cut (10/20/30/60/90/120/180 s) — trades strictly before t0+cut, only
+// while not yet migrated — features + an EXECUTABLE-ENTRY replay: entry = the curve price at cut+2 s (latency; last trade at or before it — the curve
+// can be bought at any time); if the coin migrates first → missed. Frozen exit (chain prices): take profit at 2× (filled at 2×), stop at −30% (filled at the price of the
 // trade that crossed it — the gap counts), else the last price within 30 min of entry. After migration the path continues on 1-minute bars
 // (USD, converted with this coin's SOL/USD at migration; a bar that touches both barriers counts as the stop). No costs here (add in analysis).
 // Wallets: the 12 largest buyers (SOL) in the first 60 s + the creator: first-ever transaction (oldest-first), whether the wallet signed it, and
@@ -70,22 +70,22 @@ const barsQ = db.prepare("SELECT m, o, h, l, c FROM bars WHERE mint = ? AND m >=
 const barsOf = (m, fs) => { let B = barsQ.all(m, Math.floor(fs / 60), Math.floor((fs + 7200) / 60)); if (!B.length) B = barsQ.all(m, fs - 60, fs + 7200).map((b) => ({ ...b, m: Math.floor(b.m / 60) })); return B; };
 const CUTS = [10, 20, 30, 60, 90, 120, 180], LAT = 2, HOR = 1800, TP = 2, SL = 0.7;
 console.log("C,mint,first_look_uk,created_uk,migrated,s_to_mig,mig_mc_sol,sol_usd_at_mig,peak2h_usd,reached100k,trades_read,status,creator,dev_buy_sol,dev_buy_pct,sameslot_w,sameslot_pct,sameslot_sol,snip2_w,snip2_pct,cre_age_h,cre_signed_first,cre_funder,w_n,w_known,fresh1h,fresh24h,fresh_buysol_share,unknown_buysol_share,max_funder_cluster_buysol_share,max_funder_cluster_n,funded_by_creator_n,creator_funder_shared,first_sell_s,first_sell_sol,first_sell_drop,new_buyers_20s_after_first_sell,funders");
-console.log("K,mint,cut_s,mc_sol,vS,buys,sells,buyers,sellers,new_buyers_since_prev_cut,buy_sol,sell_sol,net_sol,net_sol_ex_dom,largest_buyer_share,max_buy_sol,holders,top10_pct,top1_pct,dev_held_pct,dev_sold_share,creator_net_sol,repeat_buyers,last_trade_age,entry,entry_mc_sol,entry_delay_s,exit_x,exit_why,exit_s,peak_x_before_exit,migrated_after_entry_s");
+console.log("K,mint,cut_s,mc_sol,vS,buys,sells,buyers,sellers,new_buyers_since_prev_cut,buy_sol,sell_sol,net_sol,net_sol_ex_dom,largest_buyer_share,max_buy_sol,holders,top10_pct,top1_pct,dev_held_pct,dev_sold_share,creator_net_sol,repeat_buyers,last_trade_age,entry,entry_mc_sol,entry_price_age_s,exit_x,exit_why,exit_s,peak_x_before_exit,migrated_after_entry_s");
 let done = 0;
 async function study(mint) {
   const fs = mig.get(mint) ?? null, look = first.get(mint);
   const txs = []; let tok = null, t0 = null, stop = false, capped = false;
   for (let p = 0; p < 40; p++) { const r = await rpc("getTransactionsForAddress", [mint, { transactionDetails: "full", limit: 100, sortOrder: "asc", encoding: "jsonParsed", maxSupportedTransactionVersion: 1, filters: { status: "succeeded" }, ...(tok ? { paginationToken: tok } : {}) }]);
-    if (!r) { capped = "rpc"; break; } const d = r.data || []; for (const x of d) { if (t0 == null) t0 = x.blockTime; if (x.blockTime - t0 > 600 || (fs && x.blockTime > fs + 5)) { stop = true; break; } txs.push(x); }
+    if (!r) { capped = "rpc"; break; } const d = r.data || []; for (const x of d) { if (t0 == null) t0 = x.blockTime; if (fs ? x.blockTime > fs + 5 : x.blockTime - t0 > 600) { stop = true; break; } txs.push(x); }
     tok = r.paginationToken; if (stop || !tok || !d.length) break; if (p === 39) capped = "pages"; }
   if (!txs.length) { console.log(`C,${mint},${uk(look)},,${fs ? 1 : 0},,,,,,0,${capped || "no_tx"}`); return; }
   const T = []; let create = null, trunc = 0;
-  for (const x of txs) { const ev = eventsOf(x); if (ev.truncated) trunc++; for (const e of ev) { if (e.mint !== mint) continue; if (e.kind === "create" && !create) create = { slot: x.slot, t: x.blockTime, user: e.user, creator: e.creator }; if (e.kind === "trade") T.push({ t: x.blockTime, slot: x.slot, ...e }); } }
+  for (const x of txs) { const ev = eventsOf(x), sig = x.transaction?.signatures?.[0]; if (ev.truncated) trunc++; for (const e of ev) { if (e.mint !== mint) continue; if (e.kind === "create" && !create) create = { slot: x.slot, t: x.blockTime, user: e.user, creator: e.creator, sig }; if (e.kind === "trade") T.push({ t: x.blockTime, slot: x.slot, sig, ...e }); } }
   if (!create) { console.log(`C,${mint},${uk(look)},${uk(t0)},${fs ? 1 : 0},,,,,,${T.length},no_create_event`); return; }
-  const tc = create.t, s0 = create.slot, cre = create.creator || create.user, tMig = fs ? fs - tc : null;
+  const devTx = T.find((e) => e.sig === create.sig && e.buy); const tc = create.t, s0 = create.slot, cre = devTx ? devTx.user : create.creator || create.user, tMig = fs ? fs - tc : null;
   const status = capped ? "capped_" + capped : trunc ? "truncated_" + trunc : "ok";
   const px = (e) => e.vS / e.vT; // SOL per token
-  let devBuySol = 0, devBuyTok = 0; for (const e of T) { if (e.slot !== s0) break; if (e.user === cre && e.buy) { devBuySol += e.sol; devBuyTok += e.tok; } }
+  let devBuySol = 0, devBuyTok = 0; for (const e of T) { if (e.sig === create.sig && e.user === cre && e.buy) { devBuySol += e.sol; devBuyTok += e.tok; } }
   const ss = new Map(), sn = new Map(); for (const e of T) { if (!e.buy || e.user === cre) continue; if (e.slot === s0) { const v = ss.get(e.user) || [0, 0]; ss.set(e.user, [v[0] + e.tok, v[1] + e.sol]); } if (e.slot - s0 <= 2) sn.set(e.user, (sn.get(e.user) || 0) + e.tok); }
   const ssTok = [...ss.values()].reduce((s, v) => s + v[0], 0), ssSol = [...ss.values()].reduce((s, v) => s + v[1], 0), snTok = [...sn.values()].reduce((s, v) => s + v, 0);
   const lastPre = T.filter((e) => !fs || e.t <= fs).at(-1); let solUsd = null, peak = null, B = [];
@@ -114,16 +114,16 @@ async function study(mint) {
     let exDom = 0; for (const [w, v] of nsol) { if (w === cre || ss.has(w) || w === largest) continue; exDom -= v; }
     const hs = [...bal].filter(([, v]) => v > 1).sort((a, b) => b[1] - a[1]); const top10 = hs.slice(0, 10).reduce((s, [, v]) => s + v, 0) / 1e7;
     const last = P.at(-1);
-    const ent = T.find((e) => e.t - tc >= cut + LAT); let entry = "missed_quiet", eMc = "", eDelay = "", exitX = "", why = "", exitS = "", pkx = "", migAfter = "";
-    if (tMig != null && (cut + LAT >= tMig || (ent && ent.t >= fs))) entry = "missed_migrated";
-    else if (!ent && capped) entry = "unknown_capped";
-    else if (ent) { entry = "ok"; const p0 = px(ent); eMc = (p0 * 1e9).toFixed(1); eDelay = ent.t - tc - cut; let mx = 1, fin = false;
-      for (const e of T) { if (e.t < ent.t || e === ent) continue; if (e.t - ent.t > HOR) break; if (fs && e.t > fs) break; const x = px(e) / p0; mx = Math.max(mx, x); if (x >= TP) { exitX = TP; why = "tp"; exitS = e.t - ent.t; fin = true; break; } if (x <= SL) { exitX = x.toFixed(3); why = "sl"; exitS = e.t - ent.t; fin = true; break; } }
-      if (!fin && fs) { migAfter = fs - ent.t;
-        if (solUsd && B.length) { const p0usd = p0 * solUsd; for (const b of B) { const tb = b.m * 60; if (tb - ent.t > HOR) break; const hx = b.h / p0usd, lx = b.l / p0usd; if (lx <= SL) { mx = Math.max(mx, Math.min(hx, 1)); exitX = Math.min(SL, b.c / p0usd).toFixed(3); why = "sl_bar"; exitS = tb - ent.t; fin = true; break; } mx = Math.max(mx, hx); if (hx >= TP) { exitX = TP; why = "tp_bar"; exitS = tb - ent.t; fin = true; break; } }
-          if (!fin) { const lb = B.filter((b) => b.m * 60 - ent.t <= HOR).at(-1); if (lb) { exitX = (lb.c / p0usd).toFixed(3); why = "time_bar"; exitS = lb.m * 60 - ent.t; fin = true; } } }
+    const eT = tc + cut + LAT, ent = T.filter((e) => e.t <= eT).at(-1); let entry = "missed", eMc = "", eDelay = "", exitX = "", why = "", exitS = "", pkx = "", migAfter = "";
+    if (tMig != null && cut + LAT >= tMig) entry = "missed_migrated";
+    else if (capped && lastT < eT) entry = "unknown_capped";
+    else if (ent) { entry = "ok"; const p0 = px(ent); eMc = (p0 * 1e9).toFixed(1); eDelay = eT - ent.t; let mx = 1, fin = false;
+      for (const e of T) { if (e.t <= eT) continue; if (e.t - eT > HOR) break; if (fs && e.t > fs) break; const x = px(e) / p0; mx = Math.max(mx, x); if (x >= TP) { exitX = TP; why = "tp"; exitS = e.t - eT; fin = true; break; } if (x <= SL) { exitX = x.toFixed(3); why = "sl"; exitS = e.t - eT; fin = true; break; } }
+      if (!fin && fs) { migAfter = fs - eT;
+        if (solUsd && B.length) { const p0usd = p0 * solUsd; for (const b of B) { const tb = b.m * 60; if (tb - eT > HOR) break; const hx = b.h / p0usd, lx = b.l / p0usd; if (lx <= SL) { mx = Math.max(mx, Math.min(hx, 1)); exitX = Math.min(SL, b.c / p0usd).toFixed(3); why = "sl_bar"; exitS = tb - eT; fin = true; break; } mx = Math.max(mx, hx); if (hx >= TP) { exitX = TP; why = "tp_bar"; exitS = tb - eT; fin = true; break; } }
+          if (!fin) { const lb = B.filter((b) => b.m * 60 - eT <= HOR).at(-1); if (lb) { exitX = (lb.c / p0usd).toFixed(3); why = "time_bar"; exitS = lb.m * 60 - eT; fin = true; } } }
         if (!fin) why = "migrated_no_bars"; }
-      if (!fin && !fs) { const lt = T.filter((e) => e.t >= ent.t && e.t - ent.t <= HOR).at(-1); if (capped) why = "unknown_capped"; else { exitX = (px(lt) / p0).toFixed(3); why = ent.t - tc + HOR > 600 && stop ? "time_at_600s_read" : "time"; exitS = lt.t - ent.t; } }
+      if (!fin && !fs) { const lt = T.filter((e) => e.t - eT <= HOR).at(-1); if (capped) why = "unknown_capped"; else { exitX = (px(lt) / p0).toFixed(3); why = cut + LAT + HOR > 600 && stop ? "time_at_600s_read" : "time"; exitS = Math.max(0, lt.t - eT); } }
       pkx = mx.toFixed(3); }
     console.log(`K,${mint},${cut},${(px(last) * 1e9).toFixed(1)},${last.vS.toFixed(2)},${buys},${sells},${bsol.size},${sellers.size},${newB},${buySol.toFixed(3)},${sellSol.toFixed(3)},${(buySol - sellSol).toFixed(3)},${exDom.toFixed(3)},${buySol ? (lv / buySol).toFixed(3) : ""},${maxBuy.toFixed(3)},${hs.length},${top10.toFixed(2)},${hs.length ? (hs[0][1] / 1e7).toFixed(2) : "0"},${((bal.get(cre) || 0) / 1e7).toFixed(2)},${devTok > 0 ? (devSold / devTok).toFixed(3) : ""},${creNet.toFixed(3)},${[...bc.values()].filter((n) => n >= 2).length},${last.t - tc},${entry},${eMc},${eDelay},${exitX},${why},${exitS},${pkx},${migAfter}`);
   }
