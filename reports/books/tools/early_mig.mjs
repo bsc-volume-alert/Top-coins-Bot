@@ -1,108 +1,133 @@
 // READ-ONLY (7 Dec 2026, owner: "early coin behaviour in the first 60–180 seconds → the coin migrating… holder count, fresh wallets, every piece
-// of information… use Helius… go full out"). STEP 2 of EARLYMIG.md. No writes anywhere; Helius key read from /root/older/.env, never printed.
-// Universe: pump.fun coins first measured by the old bot's looks 26 Nov 00:00 → 6 Dec 12:00 UK (nc_checks, lp = pump.fun).
-//   migrated = a PumpSwap pool first seen for it (coins.first_seen, pump_origin set); the rest = not migrated (the feed ran until 13:19 UK 6 Dec).
-// Sample: every coin gets a fixed pseudo-random rank from (seed, mint); the work list interleaves 1 migrated : 2 not migrated in rank order.
-//   A job reads items [offset, offset+count) of that list, so successive jobs extend the same sample without overlap.
-// Per coin (Helius getTransactionsForAddress on the mint, oldest first, successful only, full detail) every transaction from creation to 180 s
-//   (or to the migration, whichever is first). Readings at 10/20/30/60/90/120/180 s, ONLY if the cut is before the migration:
-//   market cap (SOL; × SOL price later), buys, sells, buyers, sellers, SOL in/out, largest buy, holders (curve excluded), top-10 / top-1 %,
-//   dev % held, share of the dev's tokens sold, fees paid (base+priority), repeat buyers.
-// Per coin once: dev launch buy (SOL, % supply), creation-slot bundle (wallets, %), snipers ≤2 slots (wallets, %),
-//   the first 15 buyers (in order) — each wallet's FIRST-EVER transaction (age at its buy; fresh <1 h / <24 h) and its funder (the account whose
-//   SOL fell in that first transaction); buyers sharing a funder; buyers funded by the creator or the creator's funder; creator wallet age + funder.
-// Outcome: migrated, seconds to migration (pool first seen), 6-h peak market cap after migration (USD, from bars), reached $100K (nc_runners).
-// Output lines: "C,…" one per coin, "K,…" one per coin × cut (headers printed first). Stops cleanly at MAXMIN minutes.
-// usage: node early_mig.mjs <database> [seed=7] [offset=0] [count=300] [conc=4] [maxmin=13]
+// of information… use Helius… go full out"). STEP 2 of EARLYMIG.md, v2 after ChatGPT's design review (7 Dec ~13:20 UK).
+// No writes; Helius key read from /root/older/.env, never printed.
+// TRADES come from pump.fun's own TradeEvent / CreateEvent records (same decoding as src/flip/chaincheck.mjs, copied here so the tool is
+// self-contained): user, buy/sell, SOL, tokens, curve virtual reserves after each swap (→ price, market cap in SOL, curve progress).
+// Universe: pump.fun coins first measured by the old bot's looks 26 Nov 00:00 → 6 Dec 12:00 UK; migrated = PumpSwap pool first seen
+// (coins.first_seen). Sample: fixed pseudo-random rank from (seed, mint); list interleaves 1 migrated : 2 not; a job reads [offset, offset+count).
+// Weights: header prints the population counts, so each case can be weighted back (migrants are ~1.6% of launches).
+// Per coin: every transaction from creation to min(migration, 600 s). Per cut (10/20/30/60/90/120/180 s) — trades strictly before t0+cut, only
+// while not yet migrated — features + an EXECUTABLE-ENTRY replay: entry = price of the first trade at or after cut+2 s (latency); if the coin
+// migrates or goes quiet first → missed. Frozen exit (chain prices): take profit at 2× (filled at 2×), stop at −30% (filled at the price of the
+// trade that crossed it — the gap counts), else the last price within 30 min of entry. After migration the path continues on 1-minute bars
+// (USD, converted with this coin's SOL/USD at migration; a bar that touches both barriers counts as the stop). No costs here (add in analysis).
+// Wallets: the 12 largest buyers (SOL) in the first 60 s + the creator: first-ever transaction (oldest-first), whether the wallet signed it, and
+// its funder (the account whose SOL fell most in that transaction). Cached within the job.
+// usage: node early_mig.mjs <database> [seed=7] [offset=0] [count=300] [conc=8] [maxmin=13]
 import Database from "better-sqlite3"; import { readFileSync } from "node:fs"; import { createHash } from "node:crypto";
 let key = null; try { const m = readFileSync("/root/older/.env", "utf8").match(/^\s*HELIUS_API_KEY\s*=\s*["']?([^"'\s#]+)/m); if (m) key = m[1]; } catch {}
 if (!key) { console.log("no Helius key found — stop"); process.exit(0); }
 const RPC = "https://mainnet.helius-rpc.com/?api-key=" + key;
-const A = process.argv.slice(2), DBP = A[0], [SEED, OFF, CNT, CONC, MAXMIN] = [A[1] ?? "7", +(A[2] ?? 0), +(A[3] ?? 300), +(A[4] ?? 4), +(A[5] ?? 13)];
-const T0 = Date.now(), deadline = T0 + MAXMIN * 60000, WSOL = "So11111111111111111111111111111111111111112";
+const A = process.argv.slice(2), DBP = A[0], [SEED, OFF, CNT, CONC, MAXMIN] = [A[1] ?? "7", +(A[2] ?? 0), +(A[3] ?? 300), +(A[4] ?? 8), +(A[5] ?? 13)];
+const T0 = Date.now(), deadline = T0 + MAXMIN * 60000;
 const db = new Database(DBP, { readonly: true, fileMustExist: true });
 const sec = (t) => (t == null ? null : t > 1e12 ? t / 1000 : t);
 const uk = (t) => new Date(t * 1000).toLocaleString("en-GB", { timeZone: "Europe/London", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", second: "2-digit" }).replace(",", "");
-const FROM = Date.UTC(2026, 10, 26, 0, 0) / 1000, TO = Date.UTC(2026, 11, 6, 12, 0) / 1000; // UK = UTC in Nov/Dec
-// ---- universe
-const first = new Map();
-for (const r of db.prepare("SELECT t, mint, j FROM nc_checks WHERE t >= ? AND t < ?").iterate(FROM, TO)) {
-  if (first.has(r.mint)) continue; let lp = null; try { lp = JSON.parse(r.j).lp; } catch {} first.set(r.mint, lp === "pump.fun" ? r.t : null);
+// ---------- pump.fun event decoding (from src/flip/chaincheck.mjs v2)
+const PUMP = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P";
+const TRADE = Buffer.from([189, 219, 127, 211, 78, 230, 97, 238]), CREATE = Buffer.from([27, 114, 169, 77, 222, 235, 99, 118]), EVENT_IX = Buffer.from([0xe4, 0x45, 0xa5, 0x2e, 0x51, 0xcb, 0x9a, 0x1d]);
+const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+const b58 = (buf) => { let n = BigInt("0x" + (Buffer.from(buf).toString("hex") || "0")), s = ""; while (n > 0n) { s = B58[Number(n % 58n)] + s; n /= 58n; } for (const x of buf) { if (x === 0) s = "1" + s; else break; } return s; };
+const b58dec = (s) => { let n = 0n; for (const c of s) { const i = B58.indexOf(c); if (i < 0) throw new Error("b58"); n = n * 58n + BigInt(i); } let h = n.toString(16); if (h.length % 2) h = "0" + h; const out = n === 0n ? Buffer.alloc(0) : Buffer.from(h, "hex"); let z = 0; for (const c of s) { if (c === "1") z++; else break; } return Buffer.concat([Buffer.alloc(z), out]); };
+const pk = (b, o) => b58(b.subarray(o, o + 32)), u64 = (b, o) => Number(b.readBigUInt64LE(o));
+function decodeTrade(p) { if (p.length < 32 + 8 + 8 + 1 + 32 + 8 + 16) return null; let o = 0; const mint = pk(p, o); o += 32; const sol = u64(p, o) / 1e9; o += 8; const tok = u64(p, o) / 1e6; o += 8; const buy = p[o] === 1; o += 1; const user = pk(p, o); o += 32; o += 8; return { mint, sol, tok, buy, user, vS: u64(p, o) / 1e9, vT: u64(p, o + 8) / 1e6 }; }
+const decodeCreate = (p) => { try { let o = 0; const str = () => { const n = p.readUInt32LE(o); o += 4; const s = p.subarray(o, o + n).toString("utf8"); o += n; return s; }; str(); str(); str(); return { mint: pk(p, o), user: pk(p, o + 64), creator: pk(p, o + 96) }; } catch { return null; } };
+function eventsOf(tx) {
+  const dec = (buf, out) => { if (buf.length < 16) return; const d = buf.subarray(0, 8), p = buf.subarray(8); if (d.equals(TRADE)) { const e = decodeTrade(p); if (e) out.push({ kind: "trade", ...e }); } else if (d.equals(CREATE)) { const e = decodeCreate(p); if (e) out.push({ kind: "create", ...e }); } };
+  const fromLogs = [], stack = []; let truncated = false;
+  for (const l of tx.meta?.logMessages || []) { const inv = l.match(/^Program (\w+) invoke/); if (inv) { stack.push(inv[1]); continue; } if (/^Program \w+ (success|failed)/.test(l)) { stack.pop(); continue; } if (l === "Log truncated") truncated = true;
+    if (l.startsWith("Program data: ") && stack.at(-1) === PUMP) { try { dec(Buffer.from(l.slice(14), "base64"), fromLogs); } catch {} } }
+  const keys = [...(tx.transaction?.message?.accountKeys || []), ...(tx.meta?.loadedAddresses?.writable || []), ...(tx.meta?.loadedAddresses?.readonly || [])].map((k) => (typeof k === "string" ? k : k.pubkey)), fromCpi = [];
+  for (const g of tx.meta?.innerInstructions || []) for (const ix of g.instructions || []) { const prog = ix.programId ?? keys[ix.programIdIndex]; if (prog !== PUMP || typeof ix.data !== "string") continue; let b; try { b = b58dec(ix.data); } catch { continue; } if (b.length > 16 && b.subarray(0, 8).equals(EVENT_IX)) dec(b.subarray(8), fromCpi); }
+  const out = fromCpi.length > fromLogs.length ? fromCpi : fromLogs; out.truncated = truncated && fromCpi.length <= fromLogs.length; return out;
 }
-const mig = new Map(); for (const r of db.prepare("SELECT mint, create_ts, first_seen FROM coins WHERE pump_origin IS NOT NULL AND first_seen IS NOT NULL").iterate()) mig.set(r.mint, { ct: sec(r.create_ts), fs: sec(r.first_seen) });
-const runners = new Map(); try { for (const r of db.prepare("SELECT mint, peak, t, created FROM nc_runners").iterate()) runners.set(r.mint, r); } catch {}
+// ---------- universe
+const FROM = Date.UTC(2026, 10, 26, 0, 0) / 1000, TO = Date.UTC(2026, 11, 6, 12, 0) / 1000;
+const first = new Map();
+for (const r of db.prepare("SELECT t, mint, j FROM nc_checks WHERE t >= ? AND t < ?").iterate(FROM, TO)) { if (first.has(r.mint)) continue; let lp = null; try { lp = JSON.parse(r.j).lp; } catch {} first.set(r.mint, lp === "pump.fun" ? r.t : null); }
+const mig = new Map(); for (const r of db.prepare("SELECT mint, first_seen FROM coins WHERE pump_origin IS NOT NULL AND first_seen IS NOT NULL").iterate()) mig.set(r.mint, sec(r.first_seen));
+const runners = new Set(); try { for (const r of db.prepare("SELECT mint FROM nc_runners").iterate()) runners.add(r.mint); } catch {}
 const rank = (m) => createHash("sha1").update(SEED + ":" + m).digest().readUInt32BE(0);
 const M = [], N = []; for (const [m, t] of first) if (t != null) (mig.has(m) ? M : N).push(m);
 M.sort((a, b) => rank(a) - rank(b)); N.sort((a, b) => rank(a) - rank(b));
 const LIST = []; for (let i = 0, j = 0; i < M.length || j < N.length;) { if (i < M.length) LIST.push(M[i++]); for (let k = 0; k < 2 && j < N.length; k++) LIST.push(N[j++]); }
 const WORK = LIST.slice(OFF, OFF + CNT);
-console.log(`== EARLY-MIG chain read · universe pump.fun ${M.length + N.length} (migrated ${M.length}, not ${N.length}) · seed ${SEED} · items ${OFF}–${OFF + WORK.length - 1} of ${LIST.length} · conc ${CONC}`);
-// ---- rpc
-let calls = 0, r429 = 0, fails = 0;
+console.log(`== EARLY-MIG v2 · population pump.fun ${M.length + N.length} (migrated ${M.length}, not ${N.length}) · seed ${SEED} · items ${OFF}–${OFF + WORK.length - 1} of ${LIST.length} · conc ${CONC}`);
+// ---------- rpc
+let calls = 0, r429 = 0, fails = 0, taken = 0;
 const rpc = async (method, params) => { for (let i = 0; i < 6; i++) { calls++; try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
-  if (r.status === 429) { r429++; await new Promise((z) => setTimeout(z, 600 * (i + 1))); continue; } const j = await r.json(); if (j.error) { fails++; if (fails <= 4) console.log(`RPCERR,${method},${JSON.stringify(j.error).replace(/https?:\S+/g, "<url>").slice(0, 300)}`); return null; } return j.result; } catch { await new Promise((z) => setTimeout(z, 400)); } } fails++; return null; };
-let taken = 0;
-async function pool(items, n, f) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length && Date.now() < deadline) { const k = i++; taken = i; try { await f(items[k]); } catch (e) { console.log(`ERR,${items[k]},${String(e?.message || e).replace(/https?:\S+/g, "<url>").slice(0, 120)}`); } } })); }
+  if (r.status === 429) { r429++; await new Promise((z) => setTimeout(z, 500 * (i + 1))); continue; } const j = await r.json(); if (j.error) { fails++; if (fails <= 3) console.log(`RPCERR,${method},${JSON.stringify(j.error).replace(/https?:\S+/g, "<url>").slice(0, 200)}`); return null; } return j.result; } catch { await new Promise((z) => setTimeout(z, 400)); } } fails++; return null; };
+async function pool(items, n, f) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length && Date.now() < deadline) { const k = i++; taken = i; try { await f(items[k]); } catch (e) { console.log(`ERR,${items[k]},${String(e?.message || e).replace(/https?:\S+/g, "<url>").slice(0, 160)}`); } } })); }
 const keysOf = (tx) => (tx.transaction?.message?.accountKeys || []).map((k) => (typeof k === "string" ? k : k.pubkey));
-function moves(tx, mint) { const m = tx.meta, keys = keysOf(tx), tok = new Map(), ws = new Map(), out = new Map();
-  for (const b of m.preTokenBalances || []) { const v = Number(b.uiTokenAmount.uiAmount || 0); if (b.mint === mint) tok.set(b.owner, (tok.get(b.owner) || 0) - v); if (b.mint === WSOL) ws.set(b.owner, (ws.get(b.owner) || 0) - v); }
-  for (const b of m.postTokenBalances || []) { const v = Number(b.uiTokenAmount.uiAmount || 0); if (b.mint === mint) tok.set(b.owner, (tok.get(b.owner) || 0) + v); if (b.mint === WSOL) ws.set(b.owner, (ws.get(b.owner) || 0) + v); }
-  for (const [o, d] of tok) { if (Math.abs(d) < 1e-6) continue; const i = keys.indexOf(o); out.set(o, { d, sol: (i >= 0 ? (m.postBalances[i] - m.preBalances[i]) / 1e9 : 0) + (ws.get(o) || 0) }); } return out; }
-// first-ever transaction of a wallet: age + funder (account whose lamports fell most in it, not the wallet itself)
-const walletCache = new Map();
-async function walletFirst(w) { if (walletCache.has(w)) return walletCache.get(w);
-  const r = await rpc("getTransactionsForAddress", [w, { transactionDetails: "full", limit: 1, sortOrder: "asc", encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }]);
+const wcache = new Map();
+async function walletFirst(w) { if (wcache.has(w)) return wcache.get(w);
+  const r = await rpc("getTransactionsForAddress", [w, { transactionDetails: "full", limit: 1, sortOrder: "asc", encoding: "jsonParsed", maxSupportedTransactionVersion: 1 }]);
   const x = r?.data?.[0]; let res = null;
-  if (x) { const keys = keysOf(x), pre = x.meta?.preBalances || [], post = x.meta?.postBalances || []; let fund = null, best = 0; keys.forEach((k, i) => { const d = (pre[i] || 0) - (post[i] || 0); if (k !== w && d > best) { best = d; fund = k; } }); res = { t: x.blockTime, funder: fund }; }
-  walletCache.set(w, res); return res; }
-const CUTS = [10, 20, 30, 60, 90, 120, 180];
-const barsQ = db.prepare("SELECT m, h FROM bars WHERE mint = ? AND m >= ? AND m <= ? AND src != 'backfill-rejected'");
-function peak6h(m, fs) { let B = barsQ.all(m, Math.floor(fs / 60), Math.floor((fs + 21600) / 60)); if (!B.length) B = barsQ.all(m, fs - 60, fs + 21600); let pk = 0; for (const b of B) pk = Math.max(pk, b.h * 1e9); return B.length ? Math.round(pk) : ""; }
-console.log("C,mint,first_look_uk,migrated,s_to_mig,peak6h_usd,reached100k,created_uk,n_tx_read,dev,dev_buy_sol,dev_buy_pct,bundle_w,bundle_pct,snip_w,snip_pct,creator_age_h,first15_n,fresh1h,fresh24h,fresh_median_age_h,shared_funder_max,funded_by_creator,funded_by_creator_funder,creator_funder_is_buyer_funder,status");
-console.log("K,mint,cut_s,mc_sol,buys,sells,buyers,sellers,sol_in,sol_out,max_buy_sol,holders,top10_pct,top1_pct,dev_held_pct,dev_sold_share,fees_sol,repeat_buyers,last_trade_s");
+  if (x) { const ks = keysOf(x), pre = x.meta?.preBalances || [], post = x.meta?.postBalances || []; let fund = null, best = 0; ks.forEach((k, i) => { const d = (pre[i] || 0) - (post[i] || 0); if (k !== w && d > best) { best = d; fund = k; } }); res = { t: x.blockTime, signer: ks[0] === w ? 1 : 0, funder: fund }; }
+  else if (r) res = { t: null, signer: null, funder: null };
+  wcache.set(w, res); return res; }
+const barsQ = db.prepare("SELECT m, o, h, l, c FROM bars WHERE mint = ? AND m >= ? AND m <= ? AND src != 'backfill-rejected' ORDER BY m");
+const barsOf = (m, fs) => { let B = barsQ.all(m, Math.floor(fs / 60), Math.floor((fs + 7200) / 60)); if (!B.length) B = barsQ.all(m, fs - 60, fs + 7200).map((b) => ({ ...b, m: Math.floor(b.m / 60) })); return B; };
+const CUTS = [10, 20, 30, 60, 90, 120, 180], LAT = 2, HOR = 1800, TP = 2, SL = 0.7;
+console.log("C,mint,first_look_uk,created_uk,migrated,s_to_mig,mig_mc_sol,sol_usd_at_mig,peak2h_usd,reached100k,trades_read,status,creator,dev_buy_sol,dev_buy_pct,sameslot_w,sameslot_pct,sameslot_sol,snip2_w,snip2_pct,cre_age_h,cre_signed_first,cre_funder,w_n,w_known,fresh1h,fresh24h,fresh_buysol_share,unknown_buysol_share,max_funder_cluster_buysol_share,max_funder_cluster_n,funded_by_creator_n,creator_funder_shared,first_sell_s,first_sell_sol,first_sell_drop,new_buyers_20s_after_first_sell,funders");
+console.log("K,mint,cut_s,mc_sol,vS,buys,sells,buyers,sellers,new_buyers_since_prev_cut,buy_sol,sell_sol,net_sol,net_sol_ex_dom,largest_buyer_share,max_buy_sol,holders,top10_pct,top1_pct,dev_held_pct,dev_sold_share,creator_net_sol,repeat_buyers,last_trade_age,entry,entry_mc_sol,entry_delay_s,exit_x,exit_why,exit_s,peak_x_before_exit,migrated_after_entry_s");
 let done = 0;
 async function study(mint) {
-  const g = mig.get(mint), run = runners.get(mint);
+  const fs = mig.get(mint) ?? null, look = first.get(mint);
   const txs = []; let tok = null, t0 = null, stop = false, capped = false;
-  for (let p = 0; p < 25 && !stop; p++) { if (p === 24) capped = true;
-    const r = await rpc("getTransactionsForAddress", [mint, { transactionDetails: "full", limit: 100, sortOrder: "asc", encoding: "jsonParsed", maxSupportedTransactionVersion: 1, filters: { status: "succeeded" }, ...(tok ? { paginationToken: tok } : {}) }]);
-    const d = r?.data || []; for (const x of d) { if (t0 == null) t0 = x.blockTime; if (x.blockTime - t0 > 180 || (g && x.blockTime >= g.fs)) { stop = true; break; } txs.push(x); }
-    tok = r?.paginationToken; if (!tok || !d.length) { capped = false; break; } }
-  if (stop) capped = false;
-  const lookT = first.get(mint);
-  if (!txs.length) { console.log(`C,${mint},${uk(lookT)},${g ? 1 : 0},,,,,0,,,,,,,,,,,,,,,,,no_tx`); return; }
-  const s0 = txs[0].slot, tMig = g ? g.fs - t0 : null;
-  // creation: curve = owner with the biggest token gain in tx 0 (gets the supply); dev = signer who bought in tx 0 (or first buyer if none)
-  const mv0 = moves(txs[0], mint); let curve = null, cg = 0; for (const [o, v] of mv0) if (v.d > cg) { cg = v.d; curve = o; }
-  const signer0 = keysOf(txs[0])[0]; let dev = signer0, devBuySol = 0, devBuyTok = 0;
-  const bal = new Map(), buyCount = new Map(), firstBuyT = new Map(), order = [];
-  let bundleTok = 0, bundleW = new Set(), snipTok = 0, snipW = new Set(), devSoldTok = 0, devTok = 0;
-  const S = { buys: 0, sells: 0, buyers: new Set(), sellers: new Set(), solIn: 0, solOut: 0, maxBuy: 0, fees: 0, px: null, lastT: 0 };
-  const cutRows = []; let ci = 0;
-  const snap = (cut) => { const hs = [...bal].filter(([o, v]) => o !== curve && v > 1).sort((p, q) => q[1] - p[1]);
-    const top10 = hs.slice(0, 10).reduce((s, [, v]) => s + v, 0) / 1e7, top1 = hs.length ? hs[0][1] / 1e7 : 0, rep = [...buyCount.values()].filter((n) => n >= 2).length;
-    cutRows.push(`K,${mint},${cut},${S.px != null ? (S.px * 1e9).toFixed(1) : ""},${S.buys},${S.sells},${S.buyers.size},${S.sellers.size},${S.solIn.toFixed(3)},${S.solOut.toFixed(3)},${S.maxBuy.toFixed(3)},${hs.length},${top10.toFixed(2)},${top1.toFixed(2)},${((bal.get(dev) || 0) / 1e7).toFixed(2)},${devTok > 0 ? (devSoldTok / devTok).toFixed(3) : ""},${S.fees.toFixed(4)},${rep},${S.lastT}`); };
-  txs.forEach((x, k) => {
-    const age = x.blockTime - t0; while (ci < CUTS.length && age >= CUTS[ci]) { if (tMig == null || CUTS[ci] < tMig) snap(CUTS[ci]); ci++; }
-    S.fees += (x.meta?.fee || 0) / 1e9;
-    for (const [o, v] of moves(x, mint)) { bal.set(o, (bal.get(o) || 0) + v.d); if (o === curve) continue;
-      if (v.d > 0 && v.sol < -0.0005) { // buy
-        if (k === 0 && o === signer0) { devBuySol += -v.sol; devBuyTok += v.d; devTok += v.d; continue; }
-        if (o === dev) { devTok += v.d; continue; }
-        S.buys++; S.buyers.add(o); S.solIn += -v.sol; S.maxBuy = Math.max(S.maxBuy, -v.sol); S.px = -v.sol / v.d; S.lastT = age; buyCount.set(o, (buyCount.get(o) || 0) + 1);
-        if (!firstBuyT.has(o)) { firstBuyT.set(o, x.blockTime); order.push(o); }
-        if (x.slot === s0) { bundleTok += v.d; bundleW.add(o); } if (x.slot - s0 <= 2) { snipTok += v.d; snipW.add(o); } }
-      else if (v.d < 0) { if (o === dev) devSoldTok += -v.d; else { S.sells++; S.sellers.add(o); } if (v.sol > 0) { S.solOut += v.sol; S.px = v.sol / -v.d; S.lastT = age; } } } });
-  const lastAge = txs.at(-1).blockTime - t0; while (ci < CUTS.length) { if ((tMig == null || CUTS[ci] < tMig) && lastAge < CUTS[ci] && !capped) snap(CUTS[ci]); ci++; }
-  // wallets: first 15 buyers + creator
-  const f15 = order.slice(0, 15); const info = await Promise.all(f15.map((w) => walletFirst(w))); const cre = await walletFirst(dev);
-  const ages = f15.map((w, i) => (info[i] && info[i].t ? (firstBuyT.get(w) - info[i].t) / 3600 : null)).filter((x) => x != null).sort((a, b) => a - b);
-  const funders = new Map(); info.forEach((x) => { if (x?.funder) funders.set(x.funder, (funders.get(x.funder) || 0) + 1); });
-  const byCre = info.filter((x) => x?.funder === dev).length, byCreF = cre?.funder ? info.filter((x) => x?.funder === cre.funder).length : 0;
-  const status = capped ? "capped" : "ok";
-  console.log(`C,${mint},${uk(lookT)},${g ? 1 : 0},${tMig ?? ""},${g ? peak6h(mint, g.fs) : ""},${run ? 1 : 0},${uk(t0)},${txs.length},${dev},${devBuySol.toFixed(3)},${(devBuyTok / 1e7).toFixed(2)},${bundleW.size},${(bundleTok / 1e7).toFixed(2)},${snipW.size},${(snipTok / 1e7).toFixed(2)},${cre?.t ? ((t0 - cre.t) / 3600).toFixed(2) : ""},${f15.length},${ages.filter((a) => a < 1).length},${ages.filter((a) => a < 24).length},${ages.length ? ages[ages.length >> 1].toFixed(2) : ""},${funders.size ? Math.max(...funders.values()) : 0},${byCre},${byCreF},${cre?.funder && funders.has(cre.funder) ? 1 : 0},${status}`);
-  for (const l of cutRows) console.log(l);
+  for (let p = 0; p < 40; p++) { const r = await rpc("getTransactionsForAddress", [mint, { transactionDetails: "full", limit: 100, sortOrder: "asc", encoding: "jsonParsed", maxSupportedTransactionVersion: 1, filters: { status: "succeeded" }, ...(tok ? { paginationToken: tok } : {}) }]);
+    if (!r) { capped = "rpc"; break; } const d = r.data || []; for (const x of d) { if (t0 == null) t0 = x.blockTime; if (x.blockTime - t0 > 600 || (fs && x.blockTime > fs + 5)) { stop = true; break; } txs.push(x); }
+    tok = r.paginationToken; if (stop || !tok || !d.length) break; if (p === 39) capped = "pages"; }
+  if (!txs.length) { console.log(`C,${mint},${uk(look)},,${fs ? 1 : 0},,,,,,0,${capped || "no_tx"}`); return; }
+  const T = []; let create = null, trunc = 0;
+  for (const x of txs) { const ev = eventsOf(x); if (ev.truncated) trunc++; for (const e of ev) { if (e.mint !== mint) continue; if (e.kind === "create" && !create) create = { slot: x.slot, t: x.blockTime, user: e.user, creator: e.creator }; if (e.kind === "trade") T.push({ t: x.blockTime, slot: x.slot, ...e }); } }
+  if (!create) { console.log(`C,${mint},${uk(look)},${uk(t0)},${fs ? 1 : 0},,,,,,${T.length},no_create_event`); return; }
+  const tc = create.t, s0 = create.slot, cre = create.creator || create.user, tMig = fs ? fs - tc : null;
+  const status = capped ? "capped_" + capped : trunc ? "truncated_" + trunc : "ok";
+  const px = (e) => e.vS / e.vT; // SOL per token
+  let devBuySol = 0, devBuyTok = 0; for (const e of T) { if (e.slot !== s0) break; if (e.user === cre && e.buy) { devBuySol += e.sol; devBuyTok += e.tok; } }
+  const ss = new Map(), sn = new Map(); for (const e of T) { if (!e.buy || e.user === cre) continue; if (e.slot === s0) { const v = ss.get(e.user) || [0, 0]; ss.set(e.user, [v[0] + e.tok, v[1] + e.sol]); } if (e.slot - s0 <= 2) sn.set(e.user, (sn.get(e.user) || 0) + e.tok); }
+  const ssTok = [...ss.values()].reduce((s, v) => s + v[0], 0), ssSol = [...ss.values()].reduce((s, v) => s + v[1], 0), snTok = [...sn.values()].reduce((s, v) => s + v, 0);
+  const lastPre = T.filter((e) => !fs || e.t <= fs).at(-1); let solUsd = null, peak = null, B = [];
+  if (fs) { B = barsOf(mint, fs); if (B.length && lastPre) { solUsd = (B[0].o || B[0].c) / px(lastPre); peak = Math.round(Math.max(...B.map((b) => b.h)) * 1e9); } }
+  const lastT = txs.at(-1).blockTime;
+  const fsell = T.find((e) => !e.buy && e.sol >= 0.3 && e.user !== cre); let fsInfo = ",,,";
+  if (fsell) { const before = T.filter((e) => e.t < fsell.t).at(-1), seen = new Set(T.filter((e) => e.t <= fsell.t && e.buy).map((e) => e.user)); const nb = new Set(T.filter((e) => e.t > fsell.t && e.t <= fsell.t + 20 && e.buy && !seen.has(e.user)).map((e) => e.user));
+    fsInfo = `${fsell.t - tc},${fsell.sol.toFixed(3)},${before ? (px(fsell) / px(before)).toFixed(3) : ""},${fsell.t + 20 <= lastT || stop ? nb.size : ""}`; }
+  const b60 = new Map(); for (const e of T) { if (e.t - tc >= 60) break; if (e.buy && e.user !== cre) b60.set(e.user, (b60.get(e.user) || 0) + e.sol); }
+  const top = [...b60].sort((a, b) => b[1] - a[1]).slice(0, 12); const firstBuy = new Map(); for (const e of T) if (e.buy && !firstBuy.has(e.user)) firstBuy.set(e.user, e.t);
+  const info = await Promise.all(top.map(([w]) => walletFirst(w))), ci = await walletFirst(cre);
+  const totSol = top.reduce((s, [, v]) => s + v, 0) || 1; let fresh1 = 0, fresh24 = 0, freshSol = 0, unkSol = 0, known = 0; const fcl = new Map();
+  top.forEach(([w, v], i) => { const x = info[i]; if (!x || x.t == null) { unkSol += v; return; } known++; const age = (firstBuy.get(w) - x.t) / 3600; if (age < 1) fresh1++; if (age < 24) { fresh24++; freshSol += v; } if (x.funder) { const c = fcl.get(x.funder) || [0, 0]; c[0]++; c[1] += v; fcl.set(x.funder, c); } });
+  let maxCl = [0, 0]; for (const c of fcl.values()) if (c[0] >= 2 && c[1] > maxCl[1]) maxCl = c;
+  const byCre = info.filter((x) => x?.funder === cre).length, creShared = ci?.funder && fcl.has(ci.funder) ? 1 : 0;
+  console.log(`C,${mint},${uk(look)},${uk(tc)},${fs ? 1 : 0},${tMig ?? ""},${lastPre && fs ? (px(lastPre) * 1e9).toFixed(1) : ""},${solUsd ? solUsd.toFixed(1) : ""},${peak ?? ""},${runners.has(mint) ? 1 : 0},${T.length},${status},${cre},${devBuySol.toFixed(3)},${(devBuyTok / 1e7).toFixed(2)},${ss.size},${(ssTok / 1e7).toFixed(2)},${ssSol.toFixed(3)},${sn.size},${(snTok / 1e7).toFixed(2)},${ci?.t ? ((tc - ci.t) / 3600).toFixed(2) : ""},${ci?.signer ?? ""},${ci?.funder ?? ""},${top.length},${known},${fresh1},${fresh24},${(freshSol / totSol).toFixed(3)},${(unkSol / totSol).toFixed(3)},${(maxCl[1] / totSol).toFixed(3)},${maxCl[0]},${byCre},${creShared},${fsInfo},${[...fcl.keys()].join(" ")}`);
+  for (const cut of CUTS) {
+    if (tMig != null && cut >= tMig) continue; if (capped && lastT - tc < cut) continue;
+    const P = T.filter((e) => e.t - tc < cut); if (!P.length) continue;
+    const bal = new Map(), bsol = new Map(), nsol = new Map(), bc = new Map(); let buys = 0, sells = 0, buySol = 0, sellSol = 0, maxBuy = 0; const sellers = new Set(); let devSold = 0, devTok = 0, creNet = 0;
+    for (const e of P) { bal.set(e.user, (bal.get(e.user) || 0) + (e.buy ? e.tok : -e.tok)); nsol.set(e.user, (nsol.get(e.user) || 0) + (e.buy ? -e.sol : e.sol));
+      if (e.user === cre) { if (e.buy) devTok += e.tok; else devSold += e.tok; creNet += e.buy ? -e.sol : e.sol; continue; }
+      if (e.buy) { buys++; buySol += e.sol; maxBuy = Math.max(maxBuy, e.sol); bsol.set(e.user, (bsol.get(e.user) || 0) + e.sol); bc.set(e.user, (bc.get(e.user) || 0) + 1); } else { sells++; sellSol += e.sol; sellers.add(e.user); } }
+    const prevCut = CUTS[CUTS.indexOf(cut) - 1] ?? 0; const earlier = new Set(T.filter((e) => e.buy && e.t - tc < prevCut).map((e) => e.user)); const newB = [...bsol.keys()].filter((w) => !earlier.has(w)).length;
+    let largest = null, lv = 0; for (const [w, v] of bsol) if (v > lv) { lv = v; largest = w; }
+    let exDom = 0; for (const [w, v] of nsol) { if (w === cre || ss.has(w) || w === largest) continue; exDom -= v; }
+    const hs = [...bal].filter(([, v]) => v > 1).sort((a, b) => b[1] - a[1]); const top10 = hs.slice(0, 10).reduce((s, [, v]) => s + v, 0) / 1e7;
+    const last = P.at(-1);
+    const ent = T.find((e) => e.t - tc >= cut + LAT); let entry = "missed_quiet", eMc = "", eDelay = "", exitX = "", why = "", exitS = "", pkx = "", migAfter = "";
+    if (tMig != null && (cut + LAT >= tMig || (ent && ent.t >= fs))) entry = "missed_migrated";
+    else if (!ent && capped) entry = "unknown_capped";
+    else if (ent) { entry = "ok"; const p0 = px(ent); eMc = (p0 * 1e9).toFixed(1); eDelay = ent.t - tc - cut; let mx = 1, fin = false;
+      for (const e of T) { if (e.t < ent.t || e === ent) continue; if (e.t - ent.t > HOR) break; if (fs && e.t > fs) break; const x = px(e) / p0; mx = Math.max(mx, x); if (x >= TP) { exitX = TP; why = "tp"; exitS = e.t - ent.t; fin = true; break; } if (x <= SL) { exitX = x.toFixed(3); why = "sl"; exitS = e.t - ent.t; fin = true; break; } }
+      if (!fin && fs) { migAfter = fs - ent.t;
+        if (solUsd && B.length) { const p0usd = p0 * solUsd; for (const b of B) { const tb = b.m * 60; if (tb - ent.t > HOR) break; const hx = b.h / p0usd, lx = b.l / p0usd; if (lx <= SL) { mx = Math.max(mx, Math.min(hx, 1)); exitX = Math.min(SL, b.c / p0usd).toFixed(3); why = "sl_bar"; exitS = tb - ent.t; fin = true; break; } mx = Math.max(mx, hx); if (hx >= TP) { exitX = TP; why = "tp_bar"; exitS = tb - ent.t; fin = true; break; } }
+          if (!fin) { const lb = B.filter((b) => b.m * 60 - ent.t <= HOR).at(-1); if (lb) { exitX = (lb.c / p0usd).toFixed(3); why = "time_bar"; exitS = lb.m * 60 - ent.t; fin = true; } } }
+        if (!fin) why = "migrated_no_bars"; }
+      if (!fin && !fs) { const lt = T.filter((e) => e.t >= ent.t && e.t - ent.t <= HOR).at(-1); if (capped) why = "unknown_capped"; else { exitX = (px(lt) / p0).toFixed(3); why = ent.t - tc + HOR > 600 && stop ? "time_at_600s_read" : "time"; exitS = lt.t - ent.t; } }
+      pkx = mx.toFixed(3); }
+    console.log(`K,${mint},${cut},${(px(last) * 1e9).toFixed(1)},${last.vS.toFixed(2)},${buys},${sells},${bsol.size},${sellers.size},${newB},${buySol.toFixed(3)},${sellSol.toFixed(3)},${(buySol - sellSol).toFixed(3)},${exDom.toFixed(3)},${buySol ? (lv / buySol).toFixed(3) : ""},${maxBuy.toFixed(3)},${hs.length},${top10.toFixed(2)},${hs.length ? (hs[0][1] / 1e7).toFixed(2) : "0"},${((bal.get(cre) || 0) / 1e7).toFixed(2)},${devTok > 0 ? (devSold / devTok).toFixed(3) : ""},${creNet.toFixed(3)},${[...bc.values()].filter((n) => n >= 2).length},${last.t - tc},${entry},${eMc},${eDelay},${exitX},${why},${exitS},${pkx},${migAfter}`);
+  }
   done++;
 }
 await pool(WORK, CONC, study);
-console.log(`== done ${done} of ${WORK.length} coins in ${((Date.now() - T0) / 60000).toFixed(1)} min · rpc calls ${calls} · 429s ${r429} · failed ${fails} · next offset ${OFF + taken}${Date.now() >= deadline ? " · STOPPED at the time limit" : ""}`);
+console.log(`== done ${done} of ${WORK.length} in ${((Date.now() - T0) / 60000).toFixed(1)} min · rpc ${calls} · 429s ${r429} · failed ${fails} · wallets cached ${wcache.size} · next offset ${OFF + taken}${Date.now() >= deadline ? " · STOPPED at the time limit" : ""}`);
