@@ -19,7 +19,7 @@ let key = null; try { const m = readFileSync("/root/older/.env", "utf8").match(/
 if (!key) { console.log("no Helius key found — stop"); process.exit(0); }
 const RPC = "https://mainnet.helius-rpc.com/?api-key=" + key;
 const A = process.argv.slice(2), DBP = A[0], [SEED, OFF, CNT, CONC, MAXMIN] = [A[1] ?? "7", +(A[2] ?? 0), +(A[3] ?? 300), +(A[4] ?? 8), +(A[5] ?? 13)];
-const T0 = Date.now(), deadline = T0 + MAXMIN * 60000;
+const T00 = Date.now(); let T0 = Date.now(), deadline = T0 + MAXMIN * 60000;
 const db = new Database(DBP, { readonly: true, fileMustExist: true });
 const sec = (t) => (t == null ? null : t > 1e12 ? t / 1000 : t);
 const uk = (t) => new Date(t * 1000).toLocaleString("en-GB", { timeZone: "Europe/London", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", second: "2-digit" }).replace(",", "");
@@ -52,6 +52,8 @@ const M = [], N = []; for (const [m, t] of first) if (t != null) (mig.has(m) ? M
 M.sort((a, b) => rank(a) - rank(b)); N.sort((a, b) => rank(a) - rank(b));
 const LIST = []; for (let i = 0, j = 0; i < M.length || j < N.length;) { if (i < M.length) LIST.push(M[i++]); for (let k = 0; k < 2 && j < N.length; k++) LIST.push(N[j++]); }
 const WORK = LIST.slice(OFF, OFF + CNT);
+T0 = Date.now(); deadline = T0 + MAXMIN * 60000; // the clock starts after the universe is built
+console.log(`== universe built in ${((T0 - T00) / 1000).toFixed(0)} s`);
 console.log(`== EARLY-MIG v2 · population pump.fun ${M.length + N.length} (migrated ${M.length}, not ${N.length}) · seed ${SEED} · items ${OFF}–${OFF + WORK.length - 1} of ${LIST.length} · conc ${CONC}`);
 // ---------- rpc
 let calls = 0, r429 = 0, fails = 0, taken = 0;
