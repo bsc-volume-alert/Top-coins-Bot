@@ -1,0 +1,10 @@
+// READ-ONLY: print one or more transactions in full (sender, to, value, calldata words, gas, every log) from the public Elysium RPC.
+// Used to copy the exact call format of real Montra buys and sells. Sends nothing. usage: node montra_txraw.mjs DB <txhash> [txhash…]
+const RPC = process.env.ELYS_RPC || "https://rpc.elysium.kinetiq.xyz"; let rid = 0; const num = (h) => parseInt(h, 16);
+const rpc = async (m, p) => { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++rid, method: m, params: p }), signal: AbortSignal.timeout(15000) }); const j = await r.json(); if (j.error) throw new Error(j.error.message); return j.result; };
+for (const h of process.argv.slice(3)) { try { const tx = await rpc("eth_getTransactionByHash", [h]), rc = await rpc("eth_getTransactionReceipt", [h]);
+    console.log(`\n== ${h}\nfrom ${tx.from} to ${tx.to} value ${Number(BigInt(tx.value)) / 1e18} HYPE (${tx.value}) type ${tx.type} nonce ${num(tx.nonce)} gas ${num(tx.gas)} used ${num(rc.gasUsed)} maxFee ${tx.maxFeePerGas ? num(tx.maxFeePerGas) / 1e9 : "-"} tip ${tx.maxPriorityFeePerGas ? num(tx.maxPriorityFeePerGas) / 1e9 : "-"} paid ${num(rc.effectiveGasPrice) / 1e9} gwei status ${rc.status} block ${num(tx.blockNumber)}`);
+    console.log(tx.input.slice(0, 10)); for (let i = 10, n = 0; i < tx.input.length; i += 64, n++) console.log(`[${String(n).padStart(3)}] ${tx.input.slice(i, i + 64)}`);
+    for (const l of rc.logs) console.log(`log ${num(l.logIndex)} ${l.address} ${l.topics.join(" ")} ${l.data.length > 2 + 64 * 8 ? l.data.slice(0, 2 + 64 * 8) + "…" : l.data}`); } catch (e) { console.log(h, "error", e.message); } }
+for (const a of ["0x1b341fdd55d56f8e08409a2c25ddfad93eb03c1a", "0x000000000022d473030f116ddee9f6b43ac78ba3"]) { try { console.log(`code at ${a}: ${((await rpc("eth_getCode", [a, "latest"])).length - 2) / 2} bytes`); } catch (e) { console.log(a, e.message); } }
+console.log("chainId", num(await rpc("eth_chainId", [])), "block base fee", num((await rpc("eth_getBlockByNumber", ["latest", false])).baseFeePerGas || "0x0") / 1e9, "gwei");
