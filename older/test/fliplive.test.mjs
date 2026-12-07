@@ -37,3 +37,10 @@ test("three failed orders in a row switch live off", async () => {
   const { lc, ex, fl, adv } = await mk(); fl.arm({ auto: true }); for (const m of ["A", "B", "C"]) { ex.next("fail"); await fl.onSignal({ mint: m, book: "EARLY-FLOW" }); adv(61); }
   assert.match((await fl.onSignal({ mint: "D", book: "EARLY-FLOW" })).why, /3 failed/); assert.equal(fl.armed().left, 0); assert.ok(!fl.armed().auto);
 });
+
+test("pilot lock at the controller: an old-path buy or add is refused; a supervised test's own time limit sells all", async () => {
+  let T = 1000; const ex = new MockExecutor({ tokPerSol: 1e12 }); const lc = new LiveController({ executor: ex, limits: { flip_only: true, stake_sol: 0.01, max_positions: 1, max_open_sol: 0.011, daily_loss_sol: null, books: ["*"], modes: ["sleep"], reserve_sol: 0 }, clock: () => T }); await lc.reconcile();
+  assert.match((await lc.buy({ mint: "X", book: "HIT50-NOW", mode: "sleep" })).why, /only the FLIP book/); const fl = new FlipLive({ lc, balNow: () => 1, clock: () => T }); fl.arm({ left: 1, book: "DEV-ONLY", max_hold_s: 15 });
+  assert.ok((await fl.onSignal({ mint: "A", book: "DEV-ONLY", minTok: 1 })).ok); assert.match((await lc.buy({ mint: "A", book: "x", mode: "sleep", add: 0.2 })).why, /only the FLIP book/);
+  await fl.manage("A", (t) => t * 1e-6, 1e-6); assert.equal(lc.orders("A").length, 1); T += 16; await fl.manage("A", (t) => t * 1e-6, 1e-6); assert.equal(lc.orders("A").at(-1).by, "flip-test-time"); assert.equal(lc.inventory("A").tok, 0);
+});

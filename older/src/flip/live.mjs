@@ -14,7 +14,7 @@ const OPEN = "('planned','submitted','unknown')";
 export class FlipLive {
   constructor({ lc, balNow = () => null, mode = "sleep", log = () => {}, clock = () => Date.now() / 1000 } = {}) {
     Object.assign(this, { lc, balNow, mode, log, clock }); this.busy = new Set(); this.refused = {};
-    lc.db.exec("CREATE TABLE IF NOT EXISTS flip_pos (mint TEXT PRIMARY KEY, t REAL, high REAL, emergency TEXT, sym TEXT)");
+    lc.db.exec("CREATE TABLE IF NOT EXISTS flip_pos (mint TEXT PRIMARY KEY, t REAL, high REAL, emergency TEXT, sym TEXT)"); try { lc.db.exec("ALTER TABLE flip_pos ADD COLUMN max_hold REAL"); } catch {} // max_hold: a supervised test's own time limit (sell all after N s)
     for (const p of this.held()) this.emergency(p.mint, "restart while holding — the trade stream is not continuous"); // boot: never sit blind
   }
   armed() { return this.lc._meta("flip_live") || { left: 0 }; }
@@ -31,7 +31,7 @@ export class FlipLive {
     const rec = db.prepare("SELECT state FROM orders WHERE book LIKE 'FLIP:%' ORDER BY id DESC LIMIT ?").all(FL.fail_stop); if (rec.length === FL.fail_stop && rec.every((r) => r.state === "failed" || r.state === "expired")) { this.arm({ left: 0, why: "3 failed orders in a row — switched off" }); return this.no("3 failed orders in a row"); }
     const w = this.balNow(); if (w == null) return this.no("wallet balance not read"); if (w - FL.stake - FL.buy_pad - FL.exit_pad < FL.min_avail) return this.no("wallet too low to buy and still sell");
     if (!a.auto) this.arm({ ...a, left: a.left - 1 }); // counted BEFORE sending: a crash cannot give a free extra buy
-    db.prepare("INSERT OR REPLACE INTO flip_pos (mint, t, high, emergency, sym) VALUES (?,?,NULL,NULL,?)").run(mint, this.clock(), sym);
+    db.prepare("INSERT OR REPLACE INTO flip_pos (mint, t, high, emergency, sym, max_hold) VALUES (?,?,NULL,NULL,?,?)").run(mint, this.clock(), sym, a.max_hold_s > 0 ? a.max_hold_s : null);
     this.lc._meta("flip_ev:" + mint, { t: this.clock(), book, min_tok: minTok, evidence, state: "authorised — before sending" }); // the evidence is on disk BEFORE anything is sent (ChatGPT 7 Dec)
     const r = await this.lc.buy({ mint, book: "FLIP:" + book, mode: this.mode, stake: FL.stake, signal: `flip ${book} ${mint}`, walletSol: w, valueOf: () => null, min_tok: minTok }); // min_tok: at least 70% of the tokens the curve showed at the decision, or the transaction is not signed
     this.lc._meta("flip_ev:" + mint, { t: this.clock(), book, min_tok: minTok, order: r.id ?? null, ok: r.ok, why: r.why ?? null, evidence }); this.log(`[flip live] BUY ${sym || mint.slice(0, 8)} (${book}): ${r.ok ? "confirmed" : r.state || "refused"} ${r.why || ""}`); return r;
@@ -48,7 +48,7 @@ export class FlipLive {
   async manage(mint, valueFn, px) { if (this.busy.has(mint)) return; const f = this.facts(mint); if (!f || f.st?.emergency || this.lc.open(mint) || !this.lc.retryDue(mint) || this.spent(mint)) return; if (!(px > 0)) return;
     const db = this.lc.db; if (!f.st) db.prepare("INSERT OR IGNORE INTO flip_pos (mint, t) VALUES (?,?)").run(mint, this.clock()); const high = Math.max(f.st?.high || 0, px, f.pxE); if (high > (f.st?.high || 0)) db.prepare("UPDATE flip_pos SET high=? WHERE mint=?").run(high, mint);
     const V = valueFn(f.tok), x = px / f.pxE; let frac = 0, by = null;
-    if (f.held_s >= 86400) [frac, by] = [1, "flip-24h"]; else if (f.got + V - FL.sell_cost <= 0.8 * f.cost) [frac, by] = [1, "flip-floor"]; else if (!f.half && f.held_s >= 180 && f.got + V <= 1.1 * f.cost) [frac, by] = [1, "flip-180s"];
+    if (f.st?.max_hold > 0 && f.held_s >= f.st.max_hold) [frac, by] = [1, "flip-test-time"]; else if (f.held_s >= 86400) [frac, by] = [1, "flip-24h"]; else if (f.got + V - FL.sell_cost <= 0.8 * f.cost) [frac, by] = [1, "flip-floor"]; else if (!f.half && f.held_s >= 180 && f.got + V <= 1.1 * f.cost) [frac, by] = [1, "flip-180s"];
     else if (!f.half && x >= 1.5) [frac, by] = [0.5, "flip-half"]; else if (f.half && px <= high * 0.7) [frac, by] = [1, "flip-trail"];
     if (!by) return; this.busy.add(mint); try { const r = await this.lc.sell({ mint, frac, by }); this.log(`[flip live] SELL ${mint.slice(0, 8)} ${by} ${Math.round(frac * 100)}%: ${r.ok ? "confirmed" : r.state || "refused"} ${r.why || ""}`); } finally { this.busy.delete(mint); } }
   /** every second: carry out emergency sell-all intents (after any pending order of that coin is resolved) */
