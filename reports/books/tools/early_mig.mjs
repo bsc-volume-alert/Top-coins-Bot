@@ -55,7 +55,7 @@ const WORK = LIST.slice(OFF, OFF + CNT);
 console.log(`== EARLY-MIG v2 · population pump.fun ${M.length + N.length} (migrated ${M.length}, not ${N.length}) · seed ${SEED} · items ${OFF}–${OFF + WORK.length - 1} of ${LIST.length} · conc ${CONC}`);
 // ---------- rpc
 let calls = 0, r429 = 0, fails = 0, taken = 0;
-const rpc = async (method, params) => { for (let i = 0; i < 6; i++) { calls++; try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+const rpc = async (method, params) => { for (let i = 0; i < 6; i++) { calls++; try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(20000) });
   if (r.status === 429) { r429++; await new Promise((z) => setTimeout(z, 500 * (i + 1))); continue; } const j = await r.json(); if (j.error) { fails++; if (fails <= 3) console.log(`RPCERR,${method},${JSON.stringify(j.error).replace(/https?:\S+/g, "<url>").slice(0, 200)}`); return null; } return j.result; } catch { await new Promise((z) => setTimeout(z, 400)); } } fails++; return null; };
 async function pool(items, n, f) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length && Date.now() < deadline) { const k = i++; taken = i; try { await f(items[k]); } catch (e) { console.log(`ERR,${items[k]},${String(e?.message || e).replace(/https?:\S+/g, "<url>").slice(0, 160)}`); } } })); }
 const keysOf = (tx) => (tx.transaction?.message?.accountKeys || []).map((k) => (typeof k === "string" ? k : k.pubkey));
@@ -129,5 +129,7 @@ async function study(mint) {
   }
   done++;
 }
+const summary = () => `== done ${done} of ${WORK.length} in ${((Date.now() - T0) / 60000).toFixed(1)} min · rpc ${calls} · 429s ${r429} · failed ${fails} · wallets cached ${wcache.size} · next offset ${OFF + taken}`;
+setTimeout(() => { console.log(summary() + " · HARD STOP (coins in flight not printed; next offset skips them)"); process.exit(0); }, (MAXMIN + 1.5) * 60000).unref();
 await pool(WORK, CONC, study);
 console.log(`== done ${done} of ${WORK.length} in ${((Date.now() - T0) / 60000).toFixed(1)} min · rpc ${calls} · 429s ${r429} · failed ${fails} · wallets cached ${wcache.size} · next offset ${OFF + taken}${Date.now() >= deadline ? " · STOPPED at the time limit" : ""}`);
