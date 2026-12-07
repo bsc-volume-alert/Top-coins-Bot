@@ -41,7 +41,8 @@ export class JupiterExecutor {
     if (!(amt > 0n)) throw new Error("nothing to trade");
     // ONLY JUPITER'S OWN ROUTER (Metis, program JUP6…) — owner 1 Dec 10:52 UK: a sale came back through DFlow's program, the signer could not check it
     // and refused; the next try 6 s later went through Jupiter. Excluding the other routers means every order is one the signer can verify.
-    const ask = () => this._json(`/swap/v2/order?inputMint=${inMint}&outputMint=${outMint}&amount=${amt}&taker=${this.w.address}&excludeRouters=jupiterz,dflow,okx`, { method: "GET" }, this._left(deadline, this.tms));
+    const slip = String(o.book).startsWith("FLIP:") ? `&slippageBps=${buy ? 1500 : 2000}` : ""; /* 7 Dec 09:05–09:11 UK: the first 3 real FLIP buys landed in ~1 s and all failed on chain, "6001 Slippage tolerance exceeded" — Jupiter's automatic slippage is too tight for a coin seconds old. A fixed 15% (buy) / 20% (sale) is asked for instead; the buy stays bounded by the token floor the signer checks. */
+    const ask = () => this._json(`/swap/v2/order?inputMint=${inMint}&outputMint=${outMint}&amount=${amt}&taker=${this.w.address}&excludeRouters=jupiterz,dflow,okx${slip}`, { method: "GET" }, this._left(deadline, this.tms));
     // ONE QUOTE RETRY (ChatGPT review 1 Dec 17:21, owner "deploy all the ideas"): asking for a quote is read-only — nothing is signed or sent —
     // so a failed ask ("HTTP 400: Failed to get quotes", a timeout) is asked once more after 250 ms before the signal is given up
     let q, alt = false; try { if (o.dry && o.forceAlt) throw Object.assign(new Error("HTTP 400: dry run, other routers forced"), { http: 400 }); q = await ask(); } catch (x) { if (this._left(deadline) <= this.retryMs) throw x; await nap(this.retryMs);
