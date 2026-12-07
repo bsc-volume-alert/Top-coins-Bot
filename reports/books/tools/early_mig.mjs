@@ -14,7 +14,7 @@
 // Wallets: the 12 largest buyers (SOL) in the first 60 s + the creator: first-ever transaction (oldest-first), whether the wallet signed it, and
 // its funder (the account whose SOL fell most in that transaction). Cached within the job.
 // usage: node early_mig.mjs <database> [seed=7] [offset=0] [count=300] [conc=8] [maxmin=13]   ·   node early_mig.mjs <database> list [n] → prints the sample list (saved as tools/earlymig_sample.csv)
-import Database from "better-sqlite3"; import { readFileSync, existsSync } from "node:fs"; import { createHash } from "node:crypto"; import { gzipSync } from "node:zlib";
+import Database from "better-sqlite3"; import { readFileSync, existsSync } from "node:fs"; import { createHash } from "node:crypto"; import { gzipSync } from "node:zlib"; import { execSync } from "node:child_process";
 let key = null; try { const m = readFileSync("/root/older/.env", "utf8").match(/^\s*HELIUS_API_KEY\s*=\s*["']?([^"'\s#]+)/m); if (m) key = m[1]; } catch {}
 if (!key) { console.log("no Helius key found — stop"); process.exit(0); }
 const RPC = "https://mainnet.helius-rpc.com/?api-key=" + key;
@@ -44,7 +44,8 @@ function eventsOf(tx) {
 // ---------- universe
 const FROM = Date.UTC(2026, 10, 26, 0, 0) / 1000, TO = Date.UTC(2026, 11, 6, 12, 0) / 1000;
 const first = new Map(), mig = new Map(), runners = new Set(); let LIST = [], popM = 0, popN = 0;
-const SAMPLE = new URL("./earlymig_sample.csv", import.meta.url);
+let SAMPLE = new URL("./earlymig_sample.csv", import.meta.url).pathname;
+if (!existsSync(SAMPLE)) { try { SAMPLE = execSync("find /root -maxdepth 7 -name earlymig_sample.csv 2>/dev/null | head -1", { encoding: "utf8" }).trim() || SAMPLE; } catch {} }
 for (const r of db.prepare("SELECT mint, first_seen FROM coins WHERE pump_origin IS NOT NULL AND first_seen IS NOT NULL").iterate()) mig.set(r.mint, sec(r.first_seen));
 try { for (const r of db.prepare("SELECT mint FROM nc_runners").iterate()) runners.add(r.mint); } catch {}
 if (existsSync(SAMPLE) && A[1] !== "list") { // fixed sample list made once by "list" mode (saves ~3 min of database reading per job)
@@ -60,7 +61,7 @@ if (existsSync(SAMPLE) && A[1] !== "list") { // fixed sample list made once by "
 }
 const WORK = LIST.slice(OFF, OFF + CNT);
 T0 = Date.now(); deadline = T0 + MAXMIN * 60000; // the clock starts after the universe is built
-console.log(`== universe built in ${((T0 - T00) / 1000).toFixed(0)} s`);
+console.log(`== sample ${existsSync(SAMPLE) && A[1] !== "list" ? "from list file" : "built from the database"} · universe ready in ${((T0 - T00) / 1000).toFixed(0)} s`);
 console.log(`== EARLY-MIG v2 · population pump.fun ${popM + popN} (migrated ${popM}, not ${popN}) · seed ${SEED} · items ${OFF}–${OFF + WORK.length - 1} of ${LIST.length} · conc ${CONC}`);
 // ---------- rpc
 let calls = 0, r429 = 0, fails = 0, taken = 0;
