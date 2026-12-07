@@ -5,6 +5,17 @@ You are a quantitative analyst giving a blunt second opinion on my Solana memeco
 - On 6 Dec ~13:00 UK the old bot was paused to save Helius (paid RPC) usage. Since then no snapshots are taken, so the last two 12-hour reports were EMPTY (0 coins measured). The new bot (FLIP) records its own data but not these snapshots.
 - Separately, a chain study (EARLY-MIG) read 10,000 pump.fun coins (26 Nov–6 Dec) straight from the blockchain, from creation, using pump.fun's own trade records — migrated coins plus non-migrated controls — and found one candidate rule at 60 seconds.
 
+## How much data has been analysed (to 7 Dec 2026 ~19:50 UK)
+| Data | Analysed | Of | Share |
+|---|---|---|---|
+| Days with snapshots (old bot, 26 Nov 00:00 → 6 Dec 13:19 UK) | 10.6 days | 11.8 days to now | ~89% |
+| Coins put through the 12-hour $100K reports (R1–R7, 3 Dec 08:00 → 6 Dec 13:20 UK) | 144,959 coins (1,646 runners) | 400,075 coins in the snapshot database | ~36% |
+| Coins read from the blockchain from creation (EARLY-MIG) | 10,000 | 398,664 launches 26 Nov–6 Dec | 2.5% (a weighted random sample) |
+| …of which coins with a pool seen ("migrated") | 3,334 | 6,334 | ~53% |
+| Twitter state of the EARLY-MIG sample | 10,000 | 10,000 | 100% |
+| Gap with no data at all (6 Dec 13:19 UK → now) | 0 | ~30 h, ~40–50K launches | ~11% of the period, 0% analysed |
+Not yet analysed: the 26 Nov → 3 Dec snapshots (~255K coins, ~64% of the database) were never run through the $100K report; the ~30 h gap has no snapshots; the 5-20 minute snapshot data and the 0-180 s chain data have never been joined on the same coins.
+
 ## My proposal (judge it)
 "Make it a much simpler system: take every coin that migrates from now on (there are quite a few a day), go back to the very beginning of each one on the chain, see the dev situation and everything else in real time, and analyse it that way" — instead of snapshotting every coin that launches.
 
@@ -15,6 +26,8 @@ Please answer:
 4. Is it better to (a) restart the old bot's snapshots, (b) build the simple migrated-coins-plus-controls chain reader, or (c) both? Consider cost (Helius calls), what is already learned, and what each can and cannot tell me.
 5. Re-check our main findings below against the data. Which are real, which are noise or bias?
 6. Give one concrete plan for the next 7 days, including what to paper-test and what NOT to put money on yet.
+7. Of the data NOT yet analysed (table above), which is worth analysing and in what order? Is backfilling the ~30 h gap from the chain worth the Helius cost?
+8. FINALLY, write a ready-to-paste PROMPT for an AI coding assistant (Claude) that has this repo, a read-only job runner on the server (one line in reports/books/jobs/next.txt runs a Node script against the bot database and Helius, output appears in jobs/<id>.txt on branch older-data; output capped at 200 KB, 512 MB memory) and must NOT change the live bot. The prompt must tell it exactly how to build and run the system you recommend: where to get the list of real graduations from now on, how to pick and size the control group, which readings at which seconds, which outcome, the frozen rule(s) to score forward, how often to report, and what the 12-hour report must contain. Keep it specific enough that it can be followed without asking questions.
 
 ## What we found so far (check it, do not just repeat it)
 - $100K runners (reports 1–7, ~140K coins measured): ~1–2% of new coins reached $100K within 6 h; about half were already at $100K by the 5-minute look, and many of those were not real runs (bad prices, coins launched at a high preset market cap with almost no volume).
