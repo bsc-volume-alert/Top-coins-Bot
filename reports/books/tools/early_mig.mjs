@@ -81,8 +81,8 @@ async function walletFirst(w) { if (wcache.has(w)) return wcache.get(w);
 const barsQ = db.prepare("SELECT m, o, h, l, c FROM bars WHERE mint = ? AND m >= ? AND m <= ? AND src != 'backfill-rejected' ORDER BY m");
 const barsOf = (m, fs) => { let B = barsQ.all(m, Math.floor(fs / 60), Math.floor((fs + 7200) / 60)); if (!B.length) B = barsQ.all(m, fs - 60, fs + 7200).map((b) => ({ ...b, m: Math.floor(b.m / 60) })); return B; };
 const CUTS = [10, 20, 30, 60, 90, 120, 180], LAT = 2, HOR = 1800, TP = 2, SL = 0.7;
-console.log("C,mint,first_look_uk,created_uk,migrated,s_to_mig,mig_mc_sol,sol_usd_at_mig,peak2h_usd,reached100k,trades_read,status,creator,dev_buy_sol,dev_buy_pct,sameslot_w,sameslot_pct,sameslot_sol,snip2_w,snip2_pct,cre_age_h,cre_signed_first,cre_funder,w_n,w_known,fresh1h,fresh24h,fresh_buysol_share,unknown_buysol_share,max_funder_cluster_buysol_share,max_funder_cluster_n,funded_by_creator_n,creator_funder_shared,first_sell_s,first_sell_sol,first_sell_drop,new_buyers_20s_after_first_sell,funders,last_vS,last_t_s,max_mc_sol,max_mc_t_s,mc_300s_sol,mc_600s_sol,t_first_150sol_s,t_first_300sol_s,min_mc_after60_sol");
-console.log("K,mint,cut_s,mc_sol,vS,buys,sells,buyers,sellers,new_buyers_since_prev_cut,buy_sol,sell_sol,net_sol,net_sol_ex_dom,largest_buyer_share,max_buy_sol,holders,top10_pct,top1_pct,dev_held_pct,dev_sold_share,creator_net_sol,repeat_buyers,last_trade_age,entry,entry_mc_sol,entry_price_age_s,exit_x,exit_why,exit_s,peak_x_before_exit,migrated_after_entry_s,x2_before_half,max_x_after_entry");
+console.log("C,mint,first_look_uk,created_uk,migrated,s_to_mig,mig_mc_sol,sol_usd_at_mig,peak2h_usd,reached100k,trades_read,status,creator,dev_buy_sol,dev_buy_pct,sameslot_w,sameslot_pct,sameslot_sol,snip2_w,snip2_pct,cre_age_h,cre_signed_first,cre_funder,w_n,w_known,fresh1h,fresh24h,fresh_buysol_share,unknown_buysol_share,max_funder_cluster_buysol_share,max_funder_cluster_n,funded_by_creator_n,creator_funder_shared,first_sell_s,first_sell_sol,first_sell_drop,new_buyers_20s_after_first_sell,funders,last_vS,last_t_s,max_mc_sol,max_mc_t_s,mc_300s_sol,mc_600s_sol,t_first_150sol_s,t_first_300sol_s,min_mc_after60_sol,w20_n,w20_fresh24_sol_share,w20_unknown_sol_share,w20_cluster_sol_share,sell_shock_vs_prev20s_buys,firsttime_net_sol_next20s,recovery_s,mc_sol_sell_plus22");
+console.log("K,mint,cut_s,mc_sol,vS,buys,sells,buyers,sellers,new_buyers_since_prev_cut,buy_sol,sell_sol,net_sol,net_sol_ex_dom,largest_buyer_share,max_buy_sol,holders,top10_pct,top1_pct,dev_held_pct,dev_sold_share,creator_net_sol,repeat_buyers,last_trade_age,entry,entry_mc_sol,entry_price_age_s,exit_x,exit_why,exits_A0_A10_A20_B0_B10_B20_C0_C10_C20,peak_x_before_exit,migrated_after_entry_s,x2_before_half,max_x_after_entry");
 let done = 0; let BUF = []; // the job printout is capped at ~200 KB: data lines go out gzip+base64 in blocks
 const out = (l) => { BUF.push(l); };
 const flush = () => { if (!BUF.length) return; console.log("Z," + gzipSync(Buffer.from(BUF.join("\n"))).toString("base64")); BUF = []; };
@@ -90,7 +90,7 @@ async function study(mint) {
   const fs = mig.get(mint) ?? null, look = first.get(mint);
   let nTx = 0, lastT = null; const T = []; let create = null, trunc = 0; let tok = null, t0 = null, stop = false, capped = false;
   for (let p = 0; p < 100; p++) { const r = await rpc("getTransactionsForAddress", [mint, { transactionDetails: "full", limit: 100, sortOrder: "asc", encoding: "jsonParsed", maxSupportedTransactionVersion: 1, filters: { status: "succeeded" }, ...(tok ? { paginationToken: tok } : {}) }]);
-    if (!r) { capped = "rpc"; break; } const d = r.data || []; for (const x of d) { if (t0 == null) t0 = x.blockTime; if (fs ? x.blockTime > fs + 5 : x.blockTime - t0 > 600) { stop = true; break; } nTx++; lastT = x.blockTime;
+    if (!r) { capped = "rpc"; break; } const d = r.data || []; for (const x of d) { if (t0 == null) t0 = x.blockTime; if (fs ? x.blockTime > fs + 5 : x.blockTime - t0 > 2000) { stop = true; break; } nTx++; lastT = x.blockTime;
       const ev = eventsOf(x), sig = x.transaction?.signatures?.[0]; if (ev.truncated) trunc++; for (const e of ev) { if (e.mint !== mint) continue; if (e.kind === "create" && !create) create = { slot: x.slot, t: x.blockTime, user: e.user, creator: e.creator, sig }; if (e.kind === "trade") T.push({ t: x.blockTime, slot: x.slot, sig, mint: undefined, kind: undefined, user: e.user, buy: e.buy, sol: e.sol, tok: e.tok, vS: e.vS, vT: e.vT }); } }
     const got = d.length; d.length = 0;
     tok = r.paginationToken; if (stop || !tok || !got) break; if (p === 99) capped = "pages"; }
@@ -99,6 +99,26 @@ async function study(mint) {
   const devTx = T.find((e) => e.sig === create.sig && e.buy); const tc = create.t, s0 = create.slot, cre = devTx ? devTx.user : create.creator || create.user, tMig = fs ? fs - tc : null;
   const status = capped ? "capped_" + capped : trunc ? "truncated_" + trunc : "ok";
   const px = (e) => e.vS / e.vT; // SOL per token
+  const TT = T.map((e) => e.t); const priceAt = (t) => { let lo = 0, hi = TT.length - 1, k = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (TT[m] <= t) { k = m; lo = m + 1; } else hi = m - 1; } return k >= 0 ? px(T[k]) : null; };
+  const readEnd = lastT; // last transaction time read
+  // EXIT SIMULATION (ChatGPT review 7 Dec): barriers from the actual entry fill; a barrier is SEEN on a trade, the sale fills at the curve price LAT s later;
+  // cfg: tp1 (sell frac1 there), tp2 (sell the rest), sl (on what remains); common 30-min cap; after graduation 1-min bars (stop first when a bar touches both; flagged).
+  const sim = (p0, eT, cfg, B, solUsd) => { let pos = 1, got = 0, half = false, amb = 0, why = "";
+    const fill = (t) => { const q = priceAt(t + LAT); return q == null ? null : q / p0; };
+    for (const e of T) { if (e.t <= eT) continue; if (e.t - eT > HOR) break; if (fs && e.t >= fs) break; const x = px(e) / p0;
+      if (x <= cfg.sl) { const f = fs && e.t + LAT >= fs ? x : fill(e.t); got += pos * (f ?? x); pos = 0; why = "sl"; break; }
+      if (!half && cfg.tp1 && x >= cfg.tp1) { const f = fill(e.t) ?? x; got += cfg.frac1 * f; pos -= cfg.frac1; half = true; }
+      if (x >= cfg.tp2) { const f = fill(e.t) ?? x; got += pos * f; pos = 0; why = "tp"; break; } }
+    if (pos > 0 && fs) { if (!(solUsd && B.length)) return { x: null, why: "grad_no_bars" }; const pu = p0 * solUsd;
+      for (const b of B) { const tb = b.m * 60; if (tb - eT > HOR) { break; } const hx = b.h / pu, lx = b.l / pu, cx = b.c / pu;
+        const hitT = (!half && cfg.tp1 && hx >= cfg.tp1) || hx >= cfg.tp2;
+        if (lx <= cfg.sl) { if (hitT) amb++; got += pos * Math.min(cfg.sl, hitT ? lx : cx); pos = 0; why = hitT ? "sl_bar_ambiguous" : "sl_bar"; break; }
+        if (!half && cfg.tp1 && hx >= cfg.tp1) { got += cfg.frac1 * cfg.tp1; pos -= cfg.frac1; half = true; }
+        if (hx >= cfg.tp2) { got += pos * cfg.tp2; pos = 0; why = "tp_bar"; break; } }
+      if (pos > 0) { const lb = B.filter((b) => b.m * 60 - eT <= HOR).at(-1); if (!lb) return { x: null, why: "grad_no_bars" }; got += pos * (lb.c / pu); pos = 0; why = "time_bar"; } }
+    if (pos > 0) { if (capped || readEnd < eT + HOR && stop) return { x: null, why: "unobserved" }; const q = priceAt(eT + HOR) ?? px(T.at(-1)); got += pos * (q / p0); pos = 0; why = why || "time"; }
+    return { x: got, why }; };
+  const EXITS = [["A", { tp2: 2, sl: 0.7 }], ["B", { tp2: 1.5, sl: 0.7 }], ["C", { tp1: 1.5, frac1: 0.5, tp2: 2, sl: 0.7 }]], SLIPS = [0, 0.1, 0.2];
   let devBuySol = 0, devBuyTok = 0; for (const e of T) { if (e.sig === create.sig && e.user === cre && e.buy) { devBuySol += e.sol; devBuyTok += e.tok; } }
   const ss = new Map(), sn = new Map(); for (const e of T) { if (!e.buy || e.user === cre) continue; if (e.slot === s0) { const v = ss.get(e.user) || [0, 0]; ss.set(e.user, [v[0] + e.tok, v[1] + e.sol]); } if (e.slot - s0 <= 2) sn.set(e.user, (sn.get(e.user) || 0) + e.tok); }
   const ssTok = [...ss.values()].reduce((s, v) => s + v[0], 0), ssSol = [...ss.values()].reduce((s, v) => s + v[1], 0), snTok = [...sn.values()].reduce((s, v) => s + v, 0);
@@ -118,7 +138,20 @@ async function study(mint) {
   top.forEach(([w, v], i) => { const x = info[i]; if (!x || x.t == null) { unkSol += v; return; } known++; const age = (firstBuy.get(w) - x.t) / 3600; if (age < 1) fresh1++; if (age < 24) { fresh24++; freshSol += v; } if (x.funder) { const c = fcl.get(x.funder) || [0, 0]; c[0]++; c[1] += v; fcl.set(x.funder, c); } });
   let maxCl = [0, 0]; for (const c of fcl.values()) if (c[0] >= 2 && c[1] > maxCl[1]) maxCl = c;
   const byCre = info.filter((x) => x?.funder === cre).length, creShared = ci?.funder && fcl.has(ci.funder) ? 1 : 0;
-  out(`C,${mint},${uk(look)},${uk(tc)},${fs ? 1 : 0},${tMig ?? ""},${lastPre && fs ? (px(lastPre) * 1e9).toFixed(1) : ""},${solUsd ? solUsd.toFixed(1) : ""},${peak ?? ""},${runners.has(mint) ? 1 : 0},${T.length},${status},${cre},${devBuySol.toFixed(3)},${(devBuyTok / 1e7).toFixed(2)},${ss.size},${(ssTok / 1e7).toFixed(2)},${ssSol.toFixed(3)},${sn.size},${(snTok / 1e7).toFixed(2)},${ci?.t ? ((tc - ci.t) / 3600).toFixed(2) : ""},${ci?.signer ?? ""},${ci?.funder ?? ""},${top.length},${known},${fresh1},${fresh24},${(freshSol / totSol).toFixed(3)},${(unkSol / totSol).toFixed(3)},${(maxCl[1] / totSol).toFixed(3)},${maxCl[0]},${byCre},${creShared},${fsInfo},${[...fcl.keys()].map((k) => k.slice(0, 8)).join(" ")},${lastPre ? lastPre.vS.toFixed(2) : ""},${lastPre ? lastPre.t - tc : ""},${pathInfo}`);
+  const b20 = new Map(); for (const e of T) { if (e.t - tc >= 20) break; if (e.buy && e.user !== cre) b20.set(e.user, (b20.get(e.user) || 0) + e.sol); }
+  const top20 = [...b20].sort((a, b) => b[1] - a[1]).slice(0, 8), inf20 = await Promise.all(top20.map(([w]) => walletFirst(w))); const tot20 = top20.reduce((s, [, v]) => s + v, 0) || 1;
+  let f20 = 0, u20 = 0; const cl20 = new Map(); top20.forEach(([w, v], i) => { const x = inf20[i]; if (!x || x.t == null) { u20 += v; return; } if ((firstBuy.get(w) - x.t) / 3600 < 24) f20 += v; if (x.funder) { const c = cl20.get(x.funder) || [0, 0]; c[0]++; c[1] += v; cl20.set(x.funder, c); } });
+  let mc20 = 0; for (const c of cl20.values()) if (c[0] >= 2) mc20 = Math.max(mc20, c[1]);
+  const w20 = `${top20.length},${(f20 / tot20).toFixed(3)},${(u20 / tot20).toFixed(3)},${(mc20 / tot20).toFixed(3)}`;
+  // post-sell replenishment (ChatGPT): shock size vs buy SOL in the 20 s before; first-time buyers' net SOL in the next 20 s excluding creator, same-slot buyers and
+  // wallets in a 60-s funder cluster; seconds until the price is back to the pre-sell level (≤60 s); market cap 22 s after the sell
+  let rep_ = ",,,,";
+  if (fsell) { const pre = T.filter((e) => e.t >= fsell.t - 20 && e.t < fsell.t && e.buy && e.user !== cre).reduce((s, e) => s + e.sol, 0); const before = T.filter((e) => e.t < fsell.t).at(-1);
+    const clW = new Set(top.filter((_, i) => info[i]?.funder && (fcl.get(info[i].funder)?.[0] || 0) >= 2).map(([w]) => w)); const seen = new Set(T.filter((e) => e.t <= fsell.t && e.buy).map((e) => e.user));
+    let nf = 0; for (const e of T) { if (e.t <= fsell.t || e.t > fsell.t + 20) continue; if (e.user === cre || ss.has(e.user) || clW.has(e.user) || seen.has(e.user)) continue; nf += e.buy ? e.sol : -e.sol; }
+    let rec = ""; if (before) { const pb = px(before); for (const e of T) { if (e.t <= fsell.t) continue; if (e.t > fsell.t + 60) break; if (px(e) >= pb) { rec = e.t - fsell.t; break; } } }
+    const q = priceAt(fsell.t + 22); rep_ = `${pre ? (fsell.sol / pre).toFixed(3) : ""},${fsell.t + 20 <= readEnd ? nf.toFixed(3) : ""},${rec},${q ? (q * 1e9).toFixed(1) : ""}`; }
+  out(`C,${mint},${uk(look)},${uk(tc)},${fs ? 1 : 0},${tMig ?? ""},${lastPre && fs ? (px(lastPre) * 1e9).toFixed(1) : ""},${solUsd ? solUsd.toFixed(1) : ""},${peak ?? ""},${runners.has(mint) ? 1 : 0},${T.length},${status},${cre},${devBuySol.toFixed(3)},${(devBuyTok / 1e7).toFixed(2)},${ss.size},${(ssTok / 1e7).toFixed(2)},${ssSol.toFixed(3)},${sn.size},${(snTok / 1e7).toFixed(2)},${ci?.t ? ((tc - ci.t) / 3600).toFixed(2) : ""},${ci?.signer ?? ""},${ci?.funder ?? ""},${top.length},${known},${fresh1},${fresh24},${(freshSol / totSol).toFixed(3)},${(unkSol / totSol).toFixed(3)},${(maxCl[1] / totSol).toFixed(3)},${maxCl[0]},${byCre},${creShared},${fsInfo},${[...fcl.keys()].map((k) => k.slice(0, 8)).join(" ")},${lastPre ? lastPre.vS.toFixed(2) : ""},${lastPre ? lastPre.t - tc : ""},${pathInfo},${w20},${rep_}`);
   for (const cut of CUTS) {
     if (tMig != null && cut >= tMig) continue; if (capped && lastT - tc < cut) continue;
     const P = T.filter((e) => e.t - tc < cut); if (!P.length) continue;
@@ -135,12 +168,10 @@ async function study(mint) {
     if (tMig != null && cut + LAT >= tMig) entry = "missed_migrated";
     else if (capped && lastT < eT) entry = "unknown_capped";
     else if (ent) { entry = "ok"; const p0 = px(ent); eMc = (p0 * 1e9).toFixed(1); eDelay = eT - ent.t; let mx = 1, fin = false;
-      for (const e of T) { if (e.t <= eT) continue; if (e.t - eT > HOR) break; if (fs && e.t > fs) break; const x = px(e) / p0; mx = Math.max(mx, x); if (x >= TP) { exitX = TP; why = "tp"; exitS = e.t - eT; fin = true; break; } if (x <= SL) { exitX = x.toFixed(3); why = "sl"; exitS = e.t - eT; fin = true; break; } }
-      if (!fin && fs) { migAfter = fs - eT;
-        if (solUsd && B.length) { const p0usd = p0 * solUsd; for (const b of B) { const tb = b.m * 60; if (tb - eT > HOR) break; const hx = b.h / p0usd, lx = b.l / p0usd; if (lx <= SL) { mx = Math.max(mx, Math.min(hx, 1)); exitX = Math.min(SL, b.c / p0usd).toFixed(3); why = "sl_bar"; exitS = tb - eT; fin = true; break; } mx = Math.max(mx, hx); if (hx >= TP) { exitX = TP; why = "tp_bar"; exitS = tb - eT; fin = true; break; } }
-          if (!fin) { const lb = B.filter((b) => b.m * 60 - eT <= HOR).at(-1); if (lb) { exitX = (lb.c / p0usd).toFixed(3); why = "time_bar"; exitS = lb.m * 60 - eT; fin = true; } } }
-        if (!fin) why = "migrated_no_bars"; }
-      if (!fin && !fs) { const lt = T.filter((e) => e.t - eT <= HOR).at(-1); if (capped) why = "unknown_capped"; else { exitX = (px(lt) / p0).toFixed(3); why = cut + LAT + HOR > 600 && stop ? "time_at_600s_read" : "time"; exitS = Math.max(0, lt.t - eT); } }
+      for (const e of T) { if (e.t <= eT) continue; if (e.t - eT > HOR) break; if (fs && e.t >= fs) break; mx = Math.max(mx, px(e) / p0); }
+      if (fs) migAfter = fs - eT;
+      const grid = []; for (const [nm, cfg] of EXITS) for (const sl of SLIPS) { const r = sim(p0 * (1 + sl), eT, cfg, B, solUsd); grid.push(r.x == null ? "" : r.x.toFixed(3)); if (nm === "A" && sl === 0) { exitX = r.x == null ? "" : r.x.toFixed(3); why = r.why; } }
+      exitS = grid.join("|");
       pkx = mx.toFixed(3);
       // second label: 2x before 0.5x (no time limit inside what was read); and the highest multiple after entry (curve trades, then bars after graduation)
       let lab = "", mxa = 1; for (const e of T) { if (e.t <= eT) continue; if (fs && e.t > fs) break; const x = px(e) / p0; mxa = Math.max(mxa, x); if (lab === "") { if (x >= 2) lab = "win"; else if (x <= 0.5) lab = "loss"; } }
