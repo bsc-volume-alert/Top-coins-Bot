@@ -1,1 +1,1 @@
-pads1722 montra_pads.mjs DB 24
+em1720s220 early_mig.mjs DB 7 220 220 4 3
