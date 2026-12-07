@@ -565,3 +565,90 @@ already at/over $100K by the 5-minute look: 82 of 148 runners (too fast for any 
 - Biggest runners with a tweet poster: the high-start met-dbc coins carry the big names — YRRUC $653K MarioNawfal (4.0M followers), NAMURT $596K ABC (18.6M), EDARAP $347K CBSNews (9.9M), NOSAJ $1.22M GameSpot (6.0M), GTA $1.21M XXL (4.8M), WARS $1.21M Gizmodo (2.5M), TIGERS $1.24M pubity (338K) — news tweets attached to coins that started near those prices, not runs. Among catchable runners: クマ $359K Zeeko__Dev (1.4K) posted, Warren $239K Palunians (429; the same poster as R5 and R6's Warren), SCUM $185K elonmusk (239M) posted, IGU $704K EvyyQuant (360) quoting SPYDA000 (3.3K; the same IGU coin as R6, created 07:29). GCC $376K and FOLD $273K had no account.
 - Caveat: "reached $100K" is not profit — from $60K the move to $100K is only +67%, and this says which coins run, not where a buy would have made money.
 - Next two-day check (step 4) is due at report 8 — it will need the looks running again to have a window to compare.
+
+## Report 8 — 6 Dec 19:33 → 7 Dec 07:33 UK
+== $100K RUNNERS — last 12 h (06 Dec, 19:33 → 07 Dec, 07:33 UK) ==
+new coins measured: 0 · reached $100K within 6 h of creation: 0 (0.0%) · of them bought by a NEW book: 0
+(runners recorded in this window, incl. coins not measured by the looks: 0)
+
+already at/over $100K by the 5-minute look: 0 of 0 runners (too fast for any look)
+
+== MEDIANS: runners vs the rest, per look (catchable coins only: MC $8K–$100K, not yet at $100K) ==
+5 min — runners (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+        rest (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+10 min — runners (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+         rest (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+15 min — runners (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+         rest (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+20 min — runners (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+         rest (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+
+== RUNNER RATE BY BAND (catchable coins only; runners/coins in band) ==
+
+-- 5-minute look --
+  mc      
+  holders 
+  vol     
+  fees    
+  top10   
+  bund    
+  snip    
+  ins     
+  phish   
+
+-- 10-minute look --
+  mc      
+  holders 
+  vol     
+  fees    
+  top10   
+  bund    
+  snip    
+  ins     
+  phish   
+
+-- 15-minute look --
+  mc      
+  holders 
+  vol     
+  fees    
+  top10   
+  bund    
+  snip    
+  ins     
+  phish   
+
+-- 20-minute look --
+  mc      
+  holders 
+  vol     
+  fees    
+  top10   
+  bund    
+  snip    
+  ins     
+  phish   
+
+== TWITTER (TWEET-20K's stored reading, biggest linked account; catchable coins only) — runners with a reading: 0 of 0 ==
+  followers 
+
+### Reading
+- EMPTY WINDOW: 0 new coins measured, 0 runners, 0 bought. The new-coin looks have been stopped since the old CONFIRM bot was paused (~13:00 UK 6 Dec; last look 13:19:45 UK — OLDER.md 16:10 UK). The site now runs the FLIP pages, which do not write the looks this job reads. Report 7 already flagged this. No band, Twitter or "what changed" reading is possible for this window.
+- **Every report from here will be empty until the 5/10/15/20-minute looks are restarted** (or the job is pointed at FLIP's own data). The owner decides; nothing was changed.
+
+### Two-day check (reports 1–8; R8 empty, so this uses R1–R7) — which 10/15-minute bands pick runners in EVERY window
+Test as at R4: band rate at least 1.5x that window's base rate in every window, ≥20 coins in the band. Base: 10 min 7.5–9.5%, 15 min 7.3–10.1% (pooled: 10 min 662/7658 = 8.6%; 15 min 575/6098 = 9.4%).
+- **MC $60K–$100K — steady, the only band that passed in all seven windows.** 10 min 3.2–5.2x base (162/458 pooled, 35%); 15 min 2.2–4.7x (171/485, 35%). But it is weakening: R7 was the lowest at both looks (10 min 3.2x, 15 min 2.2x). Inside NEW-10M (MC >$10K); NEW-15M/20M have no MC rule. Only +67% to $100K from here.
+- **Top 10 16–23% at 15 min — nearly steady:** 1.2/1.9/1.4/1.7/2.0/2.0/1.6x (81/521 pooled, 15.5%); ≥1.5x in five of seven and in all of the last four (R4–R7). At 10 min weaker (0.7–1.75x). Only NEW-5M has a top-10 rule (16–30%, at 5 min); NEW-10M/15M/20M have none. Top 10 23–30% (the other half of NEW-5M's window) is at or below base (0.45–1.4x).
+- Above base every time but under 1.5x: holders 400+ at 15 min 1.23–1.6x (311/2315, 13.4%; inside NEW-15M holders >200); holders 100–200 at 15 min 1.26–1.65x (144/1081, 13.3%; inside NEW-10M's >150 only in part, outside NEW-15M's >200); MC $30K–$60K at 15 min 1.22–2.0x (172/1253, 13.7%).
+- Volume: $10K–$30K at 15 min was 1.4–2.1x in five of seven (R5 0.97x), 145/1067 pooled (13.6%) — OUTSIDE NEW-10M (≥$50K) and NEW-15M/20M (≥$100K). Volume $120K+ at 15 min was 1.4–2.1x in R1–R6 (inside NEW-15M) but fell to 0.66x in R7. Volume $60K–$120K at 10 min (R4's 'steady but weakening') was 1.3–2.2x, failing 1.5x in R5.
+- Steady NEGATIVE bands (every window): holders 0–50 at 15 min 0.09–0.22x; top 10 35%+ 0.38–0.54x at 15 min; MC $8K–$15K 0.26–0.58x at both looks. All three are outside or mostly outside the NEW rules already (holders floors, MC >$10K cuts only the bottom of $8K–$15K).
+- Earlier steady signals that did not hold: **bundlers 10–20%** (R4's proposal, 22–27% in R1–R4) cannot be tested since R5 — the bundler field was known for too few coins (R7 4–11 coins in band). **Top 10 10–16%** has stayed at about base since R4 (10 min 0.7–1.3x, 15 min 0.95–1.1x) — drop it from the steady list.
+- Safety fields (snipers 0–0.1%, insiders 0–0.1%, fees 0–1, phishing 1–5%) show 1.5–2.7x in R4–R6, but on 8–88 coins a band; the data gap makes them unreadable.
+- TWITTER, three windows (R5–R7; R8 none). Runner rate, biggest linked account 1K–20K vs no account: R5 13/158 (8.2%) vs 15/275 (5.5%); R6 30/252 (11.9%) vs 19/281 (6.8%); R7 21/127 (16.5%) vs 14/163 (8.6%) — 1.5x, 1.75x, 1.9x, i.e. above 'none' in every window (pooled 64/537 = 11.9% vs 48/719 = 6.7%, 1.8x). 20K+ followers: 6.4/8.9/10.6% — 1.2–1.3x 'none' every time. Under 1K: 6.1/8.4/2.9% — no better than none. So a mid-size account (1K–20K) is the steady part; follower size above 20K does not add, agreeing with OLDER.md 5 Dec; the 'any account ≈3x' figure there has not repeated (1.2–1.4x). Caveat: TWEET-20K's reading is often taken late (R7: 45 of 100 runner readings at $100K+), so this is not yet a reading a buy could use at 10–15 min.
+
+### Proposal (NOT deployed — owner decides)
+- First: restart the new-coin looks (or give this job FLIP's data). Without them there is nothing to test and every 12-hour report is empty.
+- Paper-only addition to watch, once looks are back: at the 15-minute look, top 10 16–23% with holders >200 (NEW-15M's holder floor) and volume ≥$10K instead of ≥$100K, no fee floor — top 10 16–23% has been 1.6–2.0x base for four windows, and the $10K–$30K volume band beats the $100K+ band NEW-15M requires. Score it with the real cost model before any money; a $100K finish is not a profit.
+- Keep R4's NEW-10M-B (bundlers 10–20%, no fee floor) on hold until the bundler field is known for most coins again.
+- Twitter: if a paper test is wanted, a 1K–20K-follower linked account as an extra point, not size above 20K — but only if TWEET-20K reads the account before the 15-minute look.
