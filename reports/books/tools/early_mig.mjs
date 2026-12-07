@@ -103,20 +103,20 @@ async function study(mint) {
   const readEnd = lastT; // last transaction time read
   // EXIT SIMULATION (ChatGPT review 7 Dec): barriers from the actual entry fill; a barrier is SEEN on a trade, the sale fills at the curve price LAT s later;
   // cfg: tp1 (sell frac1 there), tp2 (sell the rest), sl (on what remains); common 30-min cap; after graduation 1-min bars (stop first when a bar touches both; flagged).
-  const sim = (p0, eT, cfg, B, solUsd) => { let pos = 1, got = 0, half = false, amb = 0, why = "";
+  const sim = (p0, eT, cfg, BB, su) => { let pos = 1, got = 0, half = false, amb = 0, why = "";
     const fill = (t) => { const q = priceAt(t + LAT); return q == null ? null : q / p0; };
     for (const e of T) { if (e.t <= eT) continue; if (e.t - eT > HOR) break; if (fs && e.t >= fs) break; const x = px(e) / p0;
       if (x <= cfg.sl) { const f = fs && e.t + LAT >= fs ? x : fill(e.t); got += pos * (f ?? x); pos = 0; why = "sl"; break; }
       if (!half && cfg.tp1 && x >= cfg.tp1) { const f = fill(e.t) ?? x; got += cfg.frac1 * f; pos -= cfg.frac1; half = true; }
       if (x >= cfg.tp2) { const f = fill(e.t) ?? x; got += pos * f; pos = 0; why = "tp"; break; } }
-    if (pos > 0 && fs) { if (!(solUsd && B.length)) return { x: null, why: "grad_no_bars" }; const pu = p0 * solUsd;
-      for (const b of B) { const tb = b.m * 60; if (tb - eT > HOR) { break; } const hx = b.h / pu, lx = b.l / pu, cx = b.c / pu;
+    if (pos > 0 && fs) { if (!(su && BB.length)) return { x: null, why: "grad_no_bars" }; const pu = p0 * su;
+      for (const b of BB) { const tb = b.m * 60; if (tb - eT > HOR) { break; } const hx = b.h / pu, lx = b.l / pu, cx = b.c / pu;
         const hitT = (!half && cfg.tp1 && hx >= cfg.tp1) || hx >= cfg.tp2;
         if (lx <= cfg.sl) { if (hitT) amb++; got += pos * Math.min(cfg.sl, hitT ? lx : cx); pos = 0; why = hitT ? "sl_bar_ambiguous" : "sl_bar"; break; }
         if (!half && cfg.tp1 && hx >= cfg.tp1) { got += cfg.frac1 * cfg.tp1; pos -= cfg.frac1; half = true; }
         if (hx >= cfg.tp2) { got += pos * cfg.tp2; pos = 0; why = "tp_bar"; break; } }
-      if (pos > 0) { const lb = B.filter((b) => b.m * 60 - eT <= HOR).at(-1); if (!lb) return { x: null, why: "grad_no_bars" }; got += pos * (lb.c / pu); pos = 0; why = "time_bar"; } }
-    if (pos > 0) { if (capped || readEnd < eT + HOR && stop) return { x: null, why: "unobserved" }; const q = priceAt(eT + HOR) ?? px(T.at(-1)); got += pos * (q / p0); pos = 0; why = why || "time"; }
+      if (pos > 0) { const lb = BB.filter((b) => b.m * 60 - eT <= HOR).at(-1); if (!lb) return { x: null, why: "grad_no_bars" }; got += pos * (lb.c / pu); pos = 0; why = "time_bar"; } }
+    if (pos > 0) { if (capped) return { x: null, why: "unobserved" }; /* otherwise everything to 2,000 s (≥ entry + 30 min) was read, or the coin went quiet */ const q = priceAt(eT + HOR) ?? px(T.at(-1)); got += pos * (q / p0); pos = 0; why = why || "time"; }
     return { x: got, why }; };
   const EXITS = [["A", { tp2: 2, sl: 0.7 }], ["B", { tp2: 1.5, sl: 0.7 }], ["C", { tp1: 1.5, frac1: 0.5, tp2: 2, sl: 0.7 }]], SLIPS = [0, 0.1, 0.2];
   let devBuySol = 0, devBuyTok = 0; for (const e of T) { if (e.sig === create.sig && e.user === cre && e.buy) { devBuySol += e.sol; devBuyTok += e.tok; } }
