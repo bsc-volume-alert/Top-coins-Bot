@@ -1,7 +1,7 @@
 You are a quantitative analyst giving a blunt second opinion on my Solana memecoin research. Work only from the data and notes below. Say plainly what is solid, what is not, and what I should do next. Plain English, facts and numbers, no hype.
 
 ## The situation
-- For 4 days (3–6 Dec 2026) an old bot took snapshots of EVERY new coin at 5, 10, 15 and 20 minutes old (market cap, holders, volume, fees, top 10 share, bundlers, snipers, insiders, Twitter). Every 12 hours a report listed the coins that reached $100K within 6 hours and compared them with the rest, band by band.
+- From 26 Nov to 6 Dec 2026 an old bot took snapshots of EVERY new coin at 5, 10, 15 and 20 minutes old (market cap, holders, volume, fees, top 10 share, bundlers, snipers, insiders, Twitter). From 3 Dec, every 12 hours a report listed the coins that reached $100K within 6 hours and compared them with the rest, band by band.
 - On 6 Dec ~13:00 UK the old bot was paused to save Helius (paid RPC) usage. Since then no snapshots are taken, so the last two 12-hour reports were EMPTY (0 coins measured). The new bot (FLIP) records its own data but not these snapshots.
 - Separately, a chain study (EARLY-MIG) read 10,000 pump.fun coins (26 Nov–6 Dec) straight from the blockchain, from creation, using pump.fun's own trade records — migrated coins plus non-migrated controls — and found one candidate rule at 60 seconds.
 
