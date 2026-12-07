@@ -74,13 +74,13 @@ console.log("K,mint,cut_s,mc_sol,vS,buys,sells,buyers,sellers,new_buyers_since_p
 let done = 0;
 async function study(mint) {
   const fs = mig.get(mint) ?? null, look = first.get(mint);
-  const txs = []; let tok = null, t0 = null, stop = false, capped = false;
+  let nTx = 0, lastT = null; const T = []; let create = null, trunc = 0; let tok = null, t0 = null, stop = false, capped = false;
   for (let p = 0; p < 40; p++) { const r = await rpc("getTransactionsForAddress", [mint, { transactionDetails: "full", limit: 100, sortOrder: "asc", encoding: "jsonParsed", maxSupportedTransactionVersion: 1, filters: { status: "succeeded" }, ...(tok ? { paginationToken: tok } : {}) }]);
-    if (!r) { capped = "rpc"; break; } const d = r.data || []; for (const x of d) { if (t0 == null) t0 = x.blockTime; if (fs ? x.blockTime > fs + 5 : x.blockTime - t0 > 600) { stop = true; break; } txs.push(x); }
+    if (!r) { capped = "rpc"; break; } const d = r.data || []; for (const x of d) { if (t0 == null) t0 = x.blockTime; if (fs ? x.blockTime > fs + 5 : x.blockTime - t0 > 600) { stop = true; break; } nTx++; lastT = x.blockTime;
+      const ev = eventsOf(x), sig = x.transaction?.signatures?.[0]; if (ev.truncated) trunc++; for (const e of ev) { if (e.mint !== mint) continue; if (e.kind === "create" && !create) create = { slot: x.slot, t: x.blockTime, user: e.user, creator: e.creator, sig }; if (e.kind === "trade") T.push({ t: x.blockTime, slot: x.slot, sig, mint: undefined, kind: undefined, user: e.user, buy: e.buy, sol: e.sol, tok: e.tok, vS: e.vS, vT: e.vT }); } }
+    d.length = 0;
     tok = r.paginationToken; if (stop || !tok || !d.length) break; if (p === 39) capped = "pages"; }
-  if (!txs.length) { console.log(`C,${mint},${uk(look)},,${fs ? 1 : 0},,,,,,0,${capped || "no_tx"}`); return; }
-  const T = []; let create = null, trunc = 0;
-  for (const x of txs) { const ev = eventsOf(x), sig = x.transaction?.signatures?.[0]; if (ev.truncated) trunc++; for (const e of ev) { if (e.mint !== mint) continue; if (e.kind === "create" && !create) create = { slot: x.slot, t: x.blockTime, user: e.user, creator: e.creator, sig }; if (e.kind === "trade") T.push({ t: x.blockTime, slot: x.slot, sig, ...e }); } }
+  if (!nTx) { console.log(`C,${mint},${uk(look)},,${fs ? 1 : 0},,,,,,0,${capped || "no_tx"}`); return; }
   if (!create) { console.log(`C,${mint},${uk(look)},${uk(t0)},${fs ? 1 : 0},,,,,,${T.length},no_create_event`); return; }
   const devTx = T.find((e) => e.sig === create.sig && e.buy); const tc = create.t, s0 = create.slot, cre = devTx ? devTx.user : create.creator || create.user, tMig = fs ? fs - tc : null;
   const status = capped ? "capped_" + capped : trunc ? "truncated_" + trunc : "ok";
@@ -90,8 +90,7 @@ async function study(mint) {
   const ssTok = [...ss.values()].reduce((s, v) => s + v[0], 0), ssSol = [...ss.values()].reduce((s, v) => s + v[1], 0), snTok = [...sn.values()].reduce((s, v) => s + v, 0);
   const lastPre = T.filter((e) => !fs || e.t <= fs).at(-1); let solUsd = null, peak = null, B = [];
   if (fs) { B = barsOf(mint, fs); if (B.length && lastPre) { solUsd = (B[0].o || B[0].c) / px(lastPre); peak = Math.round(Math.max(...B.map((b) => b.h)) * 1e9); } }
-  const lastT = txs.at(-1).blockTime;
-  const fsell = T.find((e) => !e.buy && e.sol >= 0.3 && e.user !== cre); let fsInfo = ",,,";
+    const fsell = T.find((e) => !e.buy && e.sol >= 0.3 && e.user !== cre); let fsInfo = ",,,";
   if (fsell) { const before = T.filter((e) => e.t < fsell.t).at(-1), seen = new Set(T.filter((e) => e.t <= fsell.t && e.buy).map((e) => e.user)); const nb = new Set(T.filter((e) => e.t > fsell.t && e.t <= fsell.t + 20 && e.buy && !seen.has(e.user)).map((e) => e.user));
     fsInfo = `${fsell.t - tc},${fsell.sol.toFixed(3)},${before ? (px(fsell) / px(before)).toFixed(3) : ""},${fsell.t + 20 <= lastT || stop ? nb.size : ""}`; }
   const b60 = new Map(); for (const e of T) { if (e.t - tc >= 60) break; if (e.buy && e.user !== cre) b60.set(e.user, (b60.get(e.user) || 0) + e.sol); }
