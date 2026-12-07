@@ -1,1 +1,1 @@
-tw0x earlymig_tw.mjs DB 0 2000 12
+em1513s240 early_mig.mjs DB 7 240 120 6 3
