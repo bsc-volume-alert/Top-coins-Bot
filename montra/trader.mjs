@@ -1,0 +1,127 @@
+// MONTRA LIVE TRADER (owner 7 Dec 2026 08:44 and 11:46 UK: "start very small, buy and sell, see if it works… Go build everything").
+// A separate small program from the recorder. It watches the chain itself, several times a second, for Montra launches whose creator bought
+// MIN_DEV+ HYPE in the launch transaction, and trades the paper rule: buy STAKE HYPE at once, sell everything at TARGET× the buy price, or after
+// MAX_S seconds, whichever comes first. No stop.
+//
+// SAFETY, in this order:
+//   * It starts in DRY mode: every decision is made and logged, nothing is sent. LIVE trading starts only when the owner presses the button on the
+//     page (that writes trader-switch.json) AND a key file exists that only the owner put there (/root/montra-data/trader.key). The key is read
+//     into memory, never printed, logged, saved elsewhere or sent anywhere.
+//   * It can only send to three kinds of address: the Universal Router (buy / sell), Permit2 (allow the router to take a token we are selling) and
+//     a token we hold (approve Permit2). There is no transfer or withdrawal code in this file at all.
+//   * Hard caps that settings cannot lift: stake ≤ 1 HYPE, open positions ≤ 5. Daily stop: no new buys once the day's result is −DAY_STOP HYPE.
+//   * "off" stops new buys; positions already open are still sold by the rule. "Sell everything" sells all open positions at once.
+import { readFileSync, writeFileSync, renameSync, mkdirSync } from "node:fs";
+import { UR, PERMIT2, HOOK, CHAIN_ID, buyCall, sellCall, approveCall, permit2ApproveCall, quoteBuy, quoteSell } from "./live.mjs";
+import { addressOf, signTx } from "./evm.mjs";
+
+const E = process.env, num = (v, d) => (v == null || v === "" || isNaN(Number(v)) ? d : Number(v));
+const RPC = E.ELYS_RPC || "https://rpc.elysium.kinetiq.xyz", PM = "0xe2e105d3f7209a9da11f83ccf3e7398a753823f1", DIR = E.MONTRA_DIR || "/root/montra-data";
+const STAKE = Math.min(1, num(E.MONTRA_LIVE_STAKE, 0.2)), MIN_DEV = num(E.MONTRA_LIVE_MIN_DEV, 4), MAX_OPEN = Math.min(5, num(E.MONTRA_LIVE_MAX_OPEN, 3)), DAY_STOP = num(E.MONTRA_LIVE_DAY_STOP, 1);
+const TARGET = num(E.MONTRA_LIVE_TARGET, 2), MAX_S = num(E.MONTRA_LIVE_MAX_S, 1800), POLL_MS = num(E.MONTRA_LIVE_POLL_MS, 400);
+const MAX_LATE_BLOCKS = num(E.MONTRA_LIVE_MAX_LATE, 50), MAX_UP = num(E.MONTRA_LIVE_MAX_UP, 1.5); // not bought if seen 5 s+ after launch, or the price is already 1.5× the price right after the creator's buy
+const SLIP_BUY = 0.15, SLIP_SELL = 0.25, RESERVE = 0.05, MAX_FEE = BigInt(Math.round(num(E.MONTRA_LIVE_MAX_FEE_GWEI, 3) * 1e9)), TIP = BigInt(Math.round(num(E.MONTRA_LIVE_TIP_GWEI, 0) * 1e9));
+const T_INIT = "0xdd466e674ea557f56295e2d0218a125ea4b4f0f6f3307b95f85e6110838d6438", T_SWAP = "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f", T_XFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef", ZERO_T = "0x" + "0".repeat(64);
+const nap = (ms) => new Promise((r) => setTimeout(r, ms)), hex = (n) => "0x" + BigInt(n).toString(16), int = (h) => parseInt(h, 16), now = () => Date.now() / 1000;
+const words = (d) => { const o = []; for (let i = 2; i < d.length; i += 64) o.push(d.slice(i, i + 64)); return o; }, sInt = (w) => { const v = BigInt("0x" + w); return v >> 255n ? v - (1n << 256n) : v; };
+const pad = (a) => a.toLowerCase().replace(/^0x/, "").padStart(64, "0"), toWei = (x) => BigInt(Math.round(x * 1e9)) * 10n ** 9n, tokWei = (x) => BigInt(Math.floor(x)) * 10n ** 18n, fromWei = (w) => Number(BigInt(w)) / 1e18;
+const mcOf = (w) => { const p = (Number(BigInt("0x" + w)) / 2 ** 96) ** 2; return p > 0 ? 1e9 / p : null; };
+const ukDay = () => new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+let rid = 0;
+async function raw(m, p, ms = 8000) { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++rid, method: m, params: p }), signal: AbortSignal.timeout(ms) }); return r.json(); }
+async function rpc(m, p, tries = 2) { for (let i = 0; ; i++) { try { const j = await raw(m, p); if (j.error) throw new Error(String(j.error.message).slice(0, 160)); return j.result; } catch (e) { if (i >= tries - 1) throw e; await nap(250); } } }
+
+// ---------- state ----------
+const FILE = `${DIR}/trader.json`, SWITCH = `${DIR}/trader-switch.json`, KEYFILE = `${DIR}/trader.key`;
+let S = { v: 1, pos: [], closed: [], log: [], day: { d: ukDay(), pnl: 0, buys: 0, dryPnl: 0, dryBuys: 0 }, stats: { launches: 0, big: 0, bought: 0, skipped: {}, errs: 0 }, total: { pnl: 0, n: 0, won: 0, dryPnl: 0, dryN: 0, dryWon: 0 } };
+try { const o = JSON.parse(readFileSync(FILE, "utf8")); if (o && o.v === 1) S = { ...S, ...o }; } catch {}
+for (const p of S.pos) { delete p.busy; delete p.nextTry; }
+let KEY = null, ADDR = null, nonce = null, chainOk = false, dirty = true, lastSave = 0, lastBal = 0, sw = { mode: "dry" }, cursor = null, head = 0;
+const say = (msg) => { const line = `${new Date().toISOString().slice(11, 19)} ${msg}`; console.log(line); S.log.push({ t: now(), msg }); if (S.log.length > 120) S.log.splice(0, S.log.length - 120); dirty = true; };
+function save(force) { if (!force && (!dirty || Date.now() - lastSave < 1000)) return; S.t = now(); S.cfg = { stake: STAKE, minDev: MIN_DEV, maxOpen: MAX_OPEN, dayStop: DAY_STOP, target: TARGET, maxS: MAX_S, pollMs: POLL_MS }; S.mode = mode(); S.addr = ADDR; S.hasKey = !!KEY; S.head = head;
+  try { mkdirSync(DIR, { recursive: true }); writeFileSync(FILE + ".tmp", JSON.stringify(S)); renameSync(FILE + ".tmp", FILE); dirty = false; lastSave = Date.now(); } catch (e) { console.log("save failed", e.message); } }
+function loadKey() { if (KEY) return; try { const k = readFileSync(KEYFILE, "utf8").trim(); ADDR = addressOf(k); KEY = k; nonce = null; say(`wallet key loaded · address ${ADDR}`); } catch (e) { if (e.code !== "ENOENT" && !loadKey.told) { loadKey.told = true; say(`the key file could not be used: ${String(e.message).slice(0, 60)}`); } } }
+function readSwitch() { try { const o = JSON.parse(readFileSync(SWITCH, "utf8")); if (o && ["dry", "live", "off"].includes(o.mode)) { if (o.mode !== sw.mode) say(`switch set to ${o.mode.toUpperCase()}`); sw = o; } } catch {} }
+const mode = () => (sw.mode === "live" && (!KEY || !chainOk) ? "dry" : sw.mode); // live needs the key and the right chain; otherwise the trader stays dry
+const skip = (why, c) => { S.stats.skipped[why] = (S.stats.skipped[why] || 0) + 1; say(`not bought ${c.token.slice(0, 10)}… (creator ${c.dev.toFixed(1)} HYPE): ${why}`); };
+const openPos = () => S.pos.filter((p) => p.state !== "closed"), nm = (p) => p.sym || p.token.slice(0, 10) + "…";
+async function symOf(p) { try { const r = await rpc("eth_call", [{ to: p.token, data: "0x95d89b41" }, "latest"], 1), b = Buffer.from(r.slice(2), "hex"); if (b.length >= 96) { p.sym = b.subarray(64, 64 + Number(BigInt("0x" + b.subarray(32, 64).toString("hex")))).toString("utf8").replace(/[^\x20-\x7e]/g, "").slice(0, 20) || undefined; dirty = true; } } catch {} }
+
+// ---------- sending (LIVE only) ----------
+async function send(to, data, value, gas, what) { if (!KEY || !chainOk) throw new Error("no key loaded"); if (what === "buy" && mode() !== "live") throw new Error("not live"); // selling what we hold is allowed in any mode; buying only when live
+  const t = to.toLowerCase(), okTo = t === UR || t === PERMIT2 || (data.startsWith("0x095ea7b3" + pad(PERMIT2)) && S.pos.some((p) => p.token === t && p.state !== "closed" && !p.dry));
+  if (!okTo) throw new Error(`refused: ${what} goes to an address the trader may not use`);
+  for (let i = 0; i < 2; i++) { if (nonce == null) nonce = int(await rpc("eth_getTransactionCount", [ADDR, "pending"]));
+    const tx = signTx({ chainId: CHAIN_ID, nonce, maxPriorityFeePerGas: TIP, maxFeePerGas: MAX_FEE, gas, to: t, value: value || 0n, data }, KEY), j = await raw("eth_sendRawTransaction", [tx.raw]);
+    if (!j.error) { nonce++; return j.result || tx.hash; } const m = String(j.error.message); if (/nonce|already known|replacement/i.test(m) && i === 0) { nonce = null; continue; } throw new Error(`${what} not accepted: ${m.slice(0, 120)}`); } }
+async function receipt(hash, ms = 20000) { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { const r = await rpc("eth_getTransactionReceipt", [hash], 1); if (r) return r; } catch {} await nap(200); } return null; }
+const gasOf = (r) => (int(r.gasUsed) * int(r.effectiveGasPrice || "0x0")) / 1e18;
+async function balance() { if (!ADDR) return null; try { S.bal = fromWei(await rpc("eth_getBalance", [ADDR, "latest"])); lastBal = Date.now(); dirty = true; } catch {} return S.bal; }
+const tokenBal = async (token) => BigInt(await rpc("eth_call", [{ to: token, data: "0x70a08231" + pad(ADDR) }, "latest"]));
+async function approved(token, amount) { const erc = BigInt(await rpc("eth_call", [{ to: token, data: "0xdd62ed3e" + pad(ADDR) + pad(PERMIT2) }, "latest"])), al = words(await rpc("eth_call", [{ to: PERMIT2, data: "0x927da105" + pad(ADDR) + pad(token) + pad(UR) }, "latest"]));
+  return erc >= amount && BigInt("0x" + al[0]) >= amount && int("0x" + al[1]) > now() + 60; }
+async function approve(p) { p.apprT = now(); const a = await send(p.token, approveCall(PERMIT2, (1n << 256n) - 1n), 0n, 120000, "approve"), b = await send(PERMIT2, permit2ApproveCall(p.token, UR, (1n << 160n) - 1n, Math.floor(now()) + 30 * 86400), 0n, 120000, "permit2 approve"); p.appr = [a, b]; dirty = true; }
+
+// ---------- buy ----------
+async function buy(c) { const m = mode(), cur = c.mc || c.e0, late = head - c.block; S.stats.big++;
+  if (m === "off") return skip("trader is switched off", c);
+  if (openPos().length >= MAX_OPEN) return skip(`${MAX_OPEN} positions already open`, c);
+  if (late > MAX_LATE_BLOCKS) return skip(`seen ${(late / 10).toFixed(1)} s after launch — too late`, c);
+  if (!(cur > 0) || !(c.L > 0)) return skip("no price yet", c);
+  if (cur > c.e0 * MAX_UP) return skip(`price already ${(cur / c.e0).toFixed(2)}× the creator's price`, c);
+  if (m === "live") { if (S.day.pnl <= -DAY_STOP) return skip(`daily stop reached (${S.day.pnl.toFixed(2)} HYPE today)`, c); if ((S.bal ?? 0) < STAKE + RESERVE) return skip(`wallet has ${(S.bal ?? 0).toFixed(3)} HYPE — not enough for a ${STAKE} HYPE buy`, c); }
+  const q = quoteBuy(STAKE, cur, c.L), data = buyCall(c.token, tokWei(q * (1 - SLIP_BUY)), Math.floor(now()) + 120);
+  const p = { id: `${c.token}.${Math.floor(now())}`, token: c.token, pool: c.id, dev: c.dev, e0: c.e0, mcIn: cur, mc: cur, L: c.L, tIn: now(), lateBlocks: late, hypeIn: STAKE, gas: 0, state: "open", dry: m !== "live" };
+  if (p.dry) { p.tokens = q; if (ADDR) { try { const j = await raw("eth_call", [{ from: ADDR, to: UR, data, value: hex(toWei(STAKE)) }, "latest"]); p.sim = j.error ? "chain would refuse: " + String(j.error.message).slice(0, 80) : "chain would accept"; } catch (e) { p.sim = "not simulated"; } }
+    S.pos.push(p); S.day.dryBuys++; symOf(p); say(`DRY buy ${c.token.slice(0, 10)}… creator ${c.dev.toFixed(1)} HYPE · ${(late / 10).toFixed(1)} s after launch · price ${(cur / c.e0).toFixed(2)}× creator's${p.sim ? " · " + p.sim : ""}`); return; }
+  let hash; try { hash = await send(UR, data, toWei(STAKE), 600000, "buy"); } catch (e) { S.stats.errs++; return skip("buy could not be sent: " + String(e.message).slice(0, 90), c); }
+  p.buyTx = hash; p.state = "buying"; S.pos.push(p); symOf(p); S.day.buys++; S.stats.bought++; dirty = true; save(true);
+  say(`LIVE buy sent ${c.token.slice(0, 10)}… ${STAKE} HYPE · creator ${c.dev.toFixed(1)} · ${(late / 10).toFixed(1)} s after launch`); await settleBuy(p); }
+async function settleBuy(p) { const r = await receipt(p.buyTx, p.waited ? 600 : 20000); p.waited = true; if (!r) { if (now() - p.tIn > 180) { p.state = "closed"; p.reason = "buy never confirmed"; p.outH = p.hypeIn; p.tOut = now(); nonce = null; say(`buy ${p.token.slice(0, 10)}… never confirmed — dropped`); finish(p); } return; }
+  p.gas += gasOf(r); if (r.status !== "0x1") { p.state = "closed"; p.reason = "buy refused by the chain (price moved)"; p.outH = p.hypeIn; p.tOut = now(); say(`buy ${nm(p)} refused by the chain — only gas spent`); finish(p); return; }
+  let got = 0n; for (const l of r.logs) if (l.address.toLowerCase() === p.token && l.topics[0] === T_XFER && l.topics[2] === "0x" + pad(ADDR)) got += BigInt(l.data); p.tokens = Number(got) / 1e18; p.state = "open"; p.buyBlock = int(r.blockNumber);
+  for (const l of r.logs) if (l.address.toLowerCase() === PM && l.topics[0] === T_SWAP && l.topics[1] === p.pool) { const w = words(l.data), m = mcOf(w[2]); if (m) { p.mc = m; p.L = Number(BigInt("0x" + w[3])) / 1e18; } }
+  say(`LIVE bought ${nm(p)} ${Math.round(p.tokens)} tokens in block ${p.buyBlock}`); try { await approve(p); } catch (e) { say("approvals not sent yet: " + String(e.message).slice(0, 80)); } balance(); dirty = true; }
+
+// ---------- sell ----------
+async function sell(p, reason) { if (p.busy) return; p.busy = true; try {
+  if (p.dry) { p.outH = quoteSell(p.tokens, p.mc, p.L); return close(p, reason); }
+  const amt = await tokenBal(p.token); if (amt === 0n) { p.outH = 0; return close(p, reason + " (no tokens in the wallet)"); }
+  if (!(await approved(p.token, amt))) { if (!p.apprT || now() - p.apprT > 6) { try { await approve(p); } catch (e) { say("approval failed: " + String(e.message).slice(0, 80)); } } return; }
+  const q = quoteSell(Number(amt) / 1e18, p.mc, p.L), fails = p.sellFails || 0, floor = fails >= 2 ? 0 : reason === "2x target" ? q * (1 - SLIP_SELL) : q * 0.5;
+  const before = BigInt(await rpc("eth_getBalance", [ADDR, "latest"])); let hash; try { hash = await send(UR, sellCall(p.token, amt, toWei(floor), Math.floor(now()) + 120), 0n, 600000, "sell"); } catch (e) { S.stats.errs++; p.sellFails = fails + 1; p.nextTry = now() + 3; say("sell could not be sent: " + String(e.message).slice(0, 90)); return; }
+  p.sellTx = hash; const r = await receipt(hash); if (!r) { p.sellFails = fails + 1; p.nextTry = now() + 5; nonce = null; say(`sell ${nm(p)} not confirmed yet`); return; }
+  p.gas += gasOf(r); if (r.status !== "0x1") { p.sellFails = fails + 1; p.nextTry = now() + (fails > 5 ? 60 : 2); say(`sell ${nm(p)} refused by the chain (try ${p.sellFails})`); return; }
+  const after = BigInt(await rpc("eth_getBalance", [ADDR, "latest"])); p.outH = fromWei(after - before) + gasOf(r);
+  for (const h of p.appr || []) { try { const ra = await rpc("eth_getTransactionReceipt", [h], 1); if (ra) p.gas += gasOf(ra); } catch {} } // the two approvals are part of the trade's cost
+  return close(p, reason); } catch (e) { S.stats.errs++; p.nextTry = now() + 3; say("sell problem: " + String(e.message).slice(0, 100)); } finally { p.busy = false; dirty = true; } }
+function close(p, reason) { p.state = "closed"; p.reason = reason; p.tOut = now(); p.mcOut = p.mc; finish(p); balance(); }
+function finish(p) { const pnl = (p.outH ?? 0) - p.hypeIn - (p.gas || 0); p.pnl = pnl; if (S.day.d !== ukDay()) S.day = { d: ukDay(), pnl: 0, buys: 0, dryPnl: 0, dryBuys: 0 };
+  if (p.dry) { S.day.dryPnl += pnl; S.total.dryPnl += pnl; S.total.dryN++; if (pnl > 0) S.total.dryWon++; } else { S.day.pnl += pnl; S.total.pnl += pnl; S.total.n++; if (pnl > 0) S.total.won++; }
+  S.pos = S.pos.filter((x) => x !== p); S.closed.push(p); if (S.closed.length > 300) S.closed.splice(0, S.closed.length - 300);
+  say(`${p.dry ? "DRY" : "LIVE"} sold ${nm(p)} ${p.reason} · ${pnl >= 0 ? "+" : ""}${pnl.toFixed(4)} HYPE (${((pnl / p.hypeIn) * 100).toFixed(0)}%)`); dirty = true; }
+async function manage() { for (const p of [...S.pos]) { if (p.state === "buying") { await settleBuy(p); continue; } if (p.state !== "open" || (p.nextTry && now() < p.nextTry)) continue;
+    const reason = p.mc >= p.mcIn * TARGET ? "2x target" : now() - p.tIn >= MAX_S ? "time limit" : sw.sellAll && sw.sellAll > p.tIn ? "sold by hand" : null; if (reason) await sell(p, p.reasonWant || (p.reasonWant = reason)); } }
+
+// ---------- chain reading ----------
+const cand = new Map();
+async function poll() { head = int(await rpc("eth_blockNumber", [])); if (cursor == null) cursor = head; if (head <= cursor) return;
+  if (head - cursor > 600) { say(`fell ${((head - cursor) / 10).toFixed(0)} s behind the chain — skipping ahead`); cursor = head - 100; }
+  const logs = await rpc("eth_getLogs", [{ address: PM, topics: [[T_INIT, T_SWAP]], fromBlock: hex(cursor + 1), toBlock: hex(head) }]); cursor = head;
+  logs.sort((a, b) => int(a.blockNumber) - int(b.blockNumber) || int(a.logIndex) - int(b.logIndex)); const held = new Map(S.pos.map((p) => [p.pool, p]));
+  for (const l of logs) { const w = words(l.data), id = l.topics[1];
+    if (l.topics[0] === T_INIT) { if ("0x" + w[2].slice(24) === HOOK && l.topics[2] === ZERO_T) { cand.set(id, { id, token: "0x" + l.topics[3].slice(26), block: int(l.blockNumber), tx: l.transactionHash, dev: 0, e0: mcOf(w[3]), mc: null, L: 0 }); S.stats.launches++; } continue; }
+    const mc = mcOf(w[2]), L = Number(BigInt("0x" + w[3])) / 1e18, c = cand.get(id), p = held.get(id);
+    if (c) { if (l.transactionHash === c.tx) { const a0 = fromWei(sInt(w[0])); if (a0 < 0) c.dev += -a0; if (mc) c.e0 = mc; } else if (mc) c.mc = mc; if (L > 0) c.L = L; }
+    if (p && mc) { p.mc = mc; if (L > 0) p.L = L; if (mc > (p.peak || 0)) p.peak = mc; dirty = true; } }
+  for (const c of [...cand.values()]) { cand.delete(c.id); if (c.dev >= MIN_DEV) await buy(c); } }
+
+async function main() { say(`trader started · ${STAKE} HYPE a buy · creator buy ${MIN_DEV}+ HYPE · sell at ${TARGET}× or after ${MAX_S / 60} min · at most ${MAX_OPEN} open · daily stop −${DAY_STOP} HYPE · looks at the chain every ${POLL_MS} ms`);
+  try { chainOk = int(await rpc("eth_chainId", [])) === CHAIN_ID; } catch {} if (!chainOk) say("the RPC did not confirm chain 99901 — live trading stays off until restart");
+  let lastKey = 0; for (;;) { const t0 = Date.now(); try { if (Date.now() - lastKey > 15000) { lastKey = Date.now(); loadKey(); } readSwitch(); if (ADDR && Date.now() - lastBal > 30000) await balance();
+      if (S.day.d !== ukDay()) { S.day = { d: ukDay(), pnl: 0, buys: 0, dryPnl: 0, dryBuys: 0 }; dirty = true; }
+      await poll(); await manage(); } catch (e) { S.stats.errs++; if (!main.lastErr || Date.now() - main.lastErr > 30000) { main.lastErr = Date.now(); say("problem: " + String(e.message).slice(0, 120)); } await nap(500); }
+    save(); if (Date.now() - lastSave > 5000) { dirty = true; save(); } await nap(Math.max(50, POLL_MS - (Date.now() - t0))); } }
+for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => { save(true); process.exit(0); });
+process.on("unhandledRejection", (e) => { console.log("unhandled", String(e && e.message).slice(0, 200)); });
+main();
