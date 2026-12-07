@@ -2,7 +2,7 @@
 //   node flip_arm.mjs DB <n> <book> [max_hold_s]     n = how many real 0.01 SOL buys may be taken (0 = off); book = whose next signal;
 //   max_hold_s = sell everything this many seconds after the buy (a test's own limit). Prints the state; never touches keys.
 import Database from "better-sqlite3";
-const a = process.argv.slice(2).filter((x) => x !== "DB"), n = Number(a[0]), book = a[1] || null, hold = Number(a[2]) || null;
+const a = process.argv.slice(2).filter((x) => x !== "DB" && !/[\/]|\.db$/.test(x)), n = Number(a[0]), book = a[1] || null, hold = Number(a[2]) || null;
 const db = new Database("/root/live-wallet/live.db", { timeout: 5000 }); const get = () => { const r = db.prepare("SELECT v FROM meta WHERE k='flip_live'").get(); return r ? JSON.parse(r.v) : null; };
 console.log("before:", JSON.stringify(get()));
 if (Number.isInteger(n) && n >= 0 && n <= 5 && (n === 0 || ["DEV-ONLY", "EARLY-FLOW"].includes(book))) { db.prepare("INSERT OR REPLACE INTO meta VALUES ('flip_live', ?)").run(JSON.stringify(n === 0 ? { left: 0, t: Date.now() / 1000, why: "switched off by hand" } : { left: n, book, ...(hold ? { max_hold_s: hold } : {}), t: Date.now() / 1000 })); console.log("after:", JSON.stringify(get())); }
