@@ -56,7 +56,7 @@ if (existsSync(SAMPLE) && A[1] !== "list") { // fixed sample list made once by "
   const M = [], N = []; for (const [m, t] of first) if (t != null) (mig.has(m) ? M : N).push(m);
   M.sort((a, b) => rank(a) - rank(b)); N.sort((a, b) => rank(a) - rank(b)); popM = M.length; popN = N.length;
   for (let i = 0, j = 0; i < M.length || j < N.length;) { if (i < M.length) LIST.push(M[i++]); for (let k = 0; k < 2 && j < N.length; k++) LIST.push(N[j++]); }
-  if (A[1] === "list") { const n = +(A[2] ?? 12000); console.log(`LIST population ${popM} ${popN} seed 7`); for (const m of LIST.slice(0, n)) console.log(`${m},${mig.has(m) ? 1 : 0},${first.get(m)}`); process.exit(0); }
+  if (A[1] === "list") { const n = +(A[2] ?? 12000); const out = [`LIST population ${popM} ${popN} seed 7`, ...LIST.slice(0, n).map((m) => `${m},${mig.has(m) ? 1 : 0},${first.get(m)}`), "LIST END"].join("\n") + "\n"; process.stdout.write(out, () => process.exit(0)); await new Promise(() => {}); }
 }
 const WORK = LIST.slice(OFF, OFF + CNT);
 T0 = Date.now(); deadline = T0 + MAXMIN * 60000; // the clock starts after the universe is built
@@ -138,6 +138,6 @@ async function study(mint) {
   done++;
 }
 const summary = () => `== done ${done} of ${WORK.length} in ${((Date.now() - T0) / 60000).toFixed(1)} min · rpc ${calls} · 429s ${r429} · failed ${fails} · wallets cached ${wcache.size} · next offset ${OFF + taken}`;
-setTimeout(() => { console.log(summary() + " · HARD STOP (coins in flight not printed; next offset skips them)"); process.exit(0); }, (MAXMIN + 1.5) * 60000).unref();
+setTimeout(() => { process.stdout.write(summary() + " · HARD STOP (coins in flight not printed; next offset skips them)\n", () => process.exit(0)); }, (MAXMIN + 1.5) * 60000).unref();
 await pool(WORK, CONC, study);
 console.log(`== done ${done} of ${WORK.length} in ${((Date.now() - T0) / 60000).toFixed(1)} min · rpc ${calls} · 429s ${r429} · failed ${fails} · wallets cached ${wcache.size} · next offset ${OFF + taken}${Date.now() >= deadline ? " · STOPPED at the time limit" : ""}`);
