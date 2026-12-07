@@ -1,1 +1,1 @@
-em1524s600 early_mig.mjs DB 7 600 120 6 3
+em1526s720 early_mig.mjs DB 7 720 120 6 3
