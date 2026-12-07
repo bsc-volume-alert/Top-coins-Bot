@@ -1,1 +1,1 @@
-fm1302 flip_mine.mjs DB
+ft1303 flip_trades.mjs DB 808
