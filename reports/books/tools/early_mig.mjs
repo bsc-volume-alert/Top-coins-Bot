@@ -14,7 +14,7 @@
 // Wallets: the 12 largest buyers (SOL) in the first 60 s + the creator: first-ever transaction (oldest-first), whether the wallet signed it, and
 // its funder (the account whose SOL fell most in that transaction). Cached within the job.
 // usage: node early_mig.mjs <database> [seed=7] [offset=0] [count=300] [conc=8] [maxmin=13]   ·   node early_mig.mjs <database> list [n] → prints the sample list (saved as tools/earlymig_sample.csv)
-import Database from "better-sqlite3"; import { readFileSync, existsSync } from "node:fs"; import { createHash } from "node:crypto";
+import Database from "better-sqlite3"; import { readFileSync, existsSync } from "node:fs"; import { createHash } from "node:crypto"; import { gzipSync } from "node:zlib";
 let key = null; try { const m = readFileSync("/root/older/.env", "utf8").match(/^\s*HELIUS_API_KEY\s*=\s*["']?([^"'\s#]+)/m); if (m) key = m[1]; } catch {}
 if (!key) { console.log("no Helius key found — stop"); process.exit(0); }
 const RPC = "https://mainnet.helius-rpc.com/?api-key=" + key;
@@ -56,7 +56,7 @@ if (existsSync(SAMPLE) && A[1] !== "list") { // fixed sample list made once by "
   const M = [], N = []; for (const [m, t] of first) if (t != null) (mig.has(m) ? M : N).push(m);
   M.sort((a, b) => rank(a) - rank(b)); N.sort((a, b) => rank(a) - rank(b)); popM = M.length; popN = N.length;
   for (let i = 0, j = 0; i < M.length || j < N.length;) { if (i < M.length) LIST.push(M[i++]); for (let k = 0; k < 2 && j < N.length; k++) LIST.push(N[j++]); }
-  if (A[1] === "list") { const n = +(A[2] ?? 12000); const out = [`LIST population ${popM} ${popN} seed 7`, ...LIST.slice(0, n).map((m) => `${m},${mig.has(m) ? 1 : 0},${first.get(m)}`), "LIST END"].join("\n") + "\n"; process.stdout.write(out, () => process.exit(0)); await new Promise(() => {}); }
+  if (A[1] === "list") { const st0 = +(A[2] ?? 0), n = +(A[3] ?? 3000); const out = [`LIST population ${popM} ${popN} seed 7 start ${st0}`, ...LIST.slice(st0, st0 + n).map((m) => `${m},${mig.has(m) ? 1 : 0},${first.get(m)}`), "LIST END"].join("\n") + "\n"; process.stdout.write(out, () => process.exit(0)); await new Promise(() => {}); }
 }
 const WORK = LIST.slice(OFF, OFF + CNT);
 T0 = Date.now(); deadline = T0 + MAXMIN * 60000; // the clock starts after the universe is built
@@ -80,7 +80,9 @@ const barsOf = (m, fs) => { let B = barsQ.all(m, Math.floor(fs / 60), Math.floor
 const CUTS = [10, 20, 30, 60, 90, 120, 180], LAT = 2, HOR = 1800, TP = 2, SL = 0.7;
 console.log("C,mint,first_look_uk,created_uk,migrated,s_to_mig,mig_mc_sol,sol_usd_at_mig,peak2h_usd,reached100k,trades_read,status,creator,dev_buy_sol,dev_buy_pct,sameslot_w,sameslot_pct,sameslot_sol,snip2_w,snip2_pct,cre_age_h,cre_signed_first,cre_funder,w_n,w_known,fresh1h,fresh24h,fresh_buysol_share,unknown_buysol_share,max_funder_cluster_buysol_share,max_funder_cluster_n,funded_by_creator_n,creator_funder_shared,first_sell_s,first_sell_sol,first_sell_drop,new_buyers_20s_after_first_sell,funders,last_vS,last_t_s");
 console.log("K,mint,cut_s,mc_sol,vS,buys,sells,buyers,sellers,new_buyers_since_prev_cut,buy_sol,sell_sol,net_sol,net_sol_ex_dom,largest_buyer_share,max_buy_sol,holders,top10_pct,top1_pct,dev_held_pct,dev_sold_share,creator_net_sol,repeat_buyers,last_trade_age,entry,entry_mc_sol,entry_price_age_s,exit_x,exit_why,exit_s,peak_x_before_exit,migrated_after_entry_s");
-let done = 0;
+let done = 0; let BUF = []; // the job printout is capped at ~200 KB: data lines go out gzip+base64 in blocks
+const out = (l) => { BUF.push(l); };
+const flush = () => { if (!BUF.length) return; console.log("Z," + gzipSync(Buffer.from(BUF.join("\n"))).toString("base64")); BUF = []; };
 async function study(mint) {
   const fs = mig.get(mint) ?? null, look = first.get(mint);
   let nTx = 0, lastT = null; const T = []; let create = null, trunc = 0; let tok = null, t0 = null, stop = false, capped = false;
@@ -89,8 +91,8 @@ async function study(mint) {
       const ev = eventsOf(x), sig = x.transaction?.signatures?.[0]; if (ev.truncated) trunc++; for (const e of ev) { if (e.mint !== mint) continue; if (e.kind === "create" && !create) create = { slot: x.slot, t: x.blockTime, user: e.user, creator: e.creator, sig }; if (e.kind === "trade") T.push({ t: x.blockTime, slot: x.slot, sig, mint: undefined, kind: undefined, user: e.user, buy: e.buy, sol: e.sol, tok: e.tok, vS: e.vS, vT: e.vT }); } }
     d.length = 0;
     tok = r.paginationToken; if (stop || !tok || !d.length) break; if (p === 39) capped = "pages"; }
-  if (!nTx) { console.log(`C,${mint},${uk(look)},,${fs ? 1 : 0},,,,,,0,${capped || "no_tx"}`); return; }
-  if (!create) { console.log(`C,${mint},${uk(look)},${uk(t0)},${fs ? 1 : 0},,,,,,${T.length},no_create_event`); return; }
+  if (!nTx) { out(`C,${mint},${uk(look)},,${fs ? 1 : 0},,,,,,0,${capped || "no_tx"}`); return; }
+  if (!create) { out(`C,${mint},${uk(look)},${uk(t0)},${fs ? 1 : 0},,,,,,${T.length},no_create_event`); return; }
   const devTx = T.find((e) => e.sig === create.sig && e.buy); const tc = create.t, s0 = create.slot, cre = devTx ? devTx.user : create.creator || create.user, tMig = fs ? fs - tc : null;
   const status = capped ? "capped_" + capped : trunc ? "truncated_" + trunc : "ok";
   const px = (e) => e.vS / e.vT; // SOL per token
@@ -109,7 +111,7 @@ async function study(mint) {
   top.forEach(([w, v], i) => { const x = info[i]; if (!x || x.t == null) { unkSol += v; return; } known++; const age = (firstBuy.get(w) - x.t) / 3600; if (age < 1) fresh1++; if (age < 24) { fresh24++; freshSol += v; } if (x.funder) { const c = fcl.get(x.funder) || [0, 0]; c[0]++; c[1] += v; fcl.set(x.funder, c); } });
   let maxCl = [0, 0]; for (const c of fcl.values()) if (c[0] >= 2 && c[1] > maxCl[1]) maxCl = c;
   const byCre = info.filter((x) => x?.funder === cre).length, creShared = ci?.funder && fcl.has(ci.funder) ? 1 : 0;
-  console.log(`C,${mint},${uk(look)},${uk(tc)},${fs ? 1 : 0},${tMig ?? ""},${lastPre && fs ? (px(lastPre) * 1e9).toFixed(1) : ""},${solUsd ? solUsd.toFixed(1) : ""},${peak ?? ""},${runners.has(mint) ? 1 : 0},${T.length},${status},${cre},${devBuySol.toFixed(3)},${(devBuyTok / 1e7).toFixed(2)},${ss.size},${(ssTok / 1e7).toFixed(2)},${ssSol.toFixed(3)},${sn.size},${(snTok / 1e7).toFixed(2)},${ci?.t ? ((tc - ci.t) / 3600).toFixed(2) : ""},${ci?.signer ?? ""},${ci?.funder ?? ""},${top.length},${known},${fresh1},${fresh24},${(freshSol / totSol).toFixed(3)},${(unkSol / totSol).toFixed(3)},${(maxCl[1] / totSol).toFixed(3)},${maxCl[0]},${byCre},${creShared},${fsInfo},${[...fcl.keys()].join(" ")},${lastPre ? lastPre.vS.toFixed(2) : ""},${lastPre ? lastPre.t - tc : ""}`);
+  out(`C,${mint},${uk(look)},${uk(tc)},${fs ? 1 : 0},${tMig ?? ""},${lastPre && fs ? (px(lastPre) * 1e9).toFixed(1) : ""},${solUsd ? solUsd.toFixed(1) : ""},${peak ?? ""},${runners.has(mint) ? 1 : 0},${T.length},${status},${cre},${devBuySol.toFixed(3)},${(devBuyTok / 1e7).toFixed(2)},${ss.size},${(ssTok / 1e7).toFixed(2)},${ssSol.toFixed(3)},${sn.size},${(snTok / 1e7).toFixed(2)},${ci?.t ? ((tc - ci.t) / 3600).toFixed(2) : ""},${ci?.signer ?? ""},${ci?.funder ?? ""},${top.length},${known},${fresh1},${fresh24},${(freshSol / totSol).toFixed(3)},${(unkSol / totSol).toFixed(3)},${(maxCl[1] / totSol).toFixed(3)},${maxCl[0]},${byCre},${creShared},${fsInfo},${[...fcl.keys()].join(" ")},${lastPre ? lastPre.vS.toFixed(2) : ""},${lastPre ? lastPre.t - tc : ""}`);
   for (const cut of CUTS) {
     if (tMig != null && cut >= tMig) continue; if (capped && lastT - tc < cut) continue;
     const P = T.filter((e) => e.t - tc < cut); if (!P.length) continue;
@@ -133,11 +135,11 @@ async function study(mint) {
         if (!fin) why = "migrated_no_bars"; }
       if (!fin && !fs) { const lt = T.filter((e) => e.t - eT <= HOR).at(-1); if (capped) why = "unknown_capped"; else { exitX = (px(lt) / p0).toFixed(3); why = cut + LAT + HOR > 600 && stop ? "time_at_600s_read" : "time"; exitS = Math.max(0, lt.t - eT); } }
       pkx = mx.toFixed(3); }
-    console.log(`K,${mint},${cut},${(px(last) * 1e9).toFixed(1)},${last.vS.toFixed(2)},${buys},${sells},${bsol.size},${sellers.size},${newB},${buySol.toFixed(3)},${sellSol.toFixed(3)},${(buySol - sellSol).toFixed(3)},${exDom.toFixed(3)},${buySol ? (lv / buySol).toFixed(3) : ""},${maxBuy.toFixed(3)},${hs.length},${top10.toFixed(2)},${hs.length ? (hs[0][1] / 1e7).toFixed(2) : "0"},${((bal.get(cre) || 0) / 1e7).toFixed(2)},${devTok > 0 ? (devSold / devTok).toFixed(3) : ""},${creNet.toFixed(3)},${[...bc.values()].filter((n) => n >= 2).length},${last.t - tc},${entry},${eMc},${eDelay},${exitX},${why},${exitS},${pkx},${migAfter}`);
+    out(`K,${mint},${cut},${(px(last) * 1e9).toFixed(1)},${last.vS.toFixed(2)},${buys},${sells},${bsol.size},${sellers.size},${newB},${buySol.toFixed(3)},${sellSol.toFixed(3)},${(buySol - sellSol).toFixed(3)},${exDom.toFixed(3)},${buySol ? (lv / buySol).toFixed(3) : ""},${maxBuy.toFixed(3)},${hs.length},${top10.toFixed(2)},${hs.length ? (hs[0][1] / 1e7).toFixed(2) : "0"},${((bal.get(cre) || 0) / 1e7).toFixed(2)},${devTok > 0 ? (devSold / devTok).toFixed(3) : ""},${creNet.toFixed(3)},${[...bc.values()].filter((n) => n >= 2).length},${last.t - tc},${entry},${eMc},${eDelay},${exitX},${why},${exitS},${pkx},${migAfter}`);
   }
-  done++;
+  done++; if (done % 25 === 0) flush();
 }
 const summary = () => `== done ${done} of ${WORK.length} in ${((Date.now() - T0) / 60000).toFixed(1)} min · rpc ${calls} · 429s ${r429} · failed ${fails} · wallets cached ${wcache.size} · next offset ${OFF + taken}`;
-setTimeout(() => { process.stdout.write(summary() + " · HARD STOP (coins in flight not printed; next offset skips them)\n", () => process.exit(0)); }, (MAXMIN + 1.5) * 60000).unref();
-await pool(WORK, CONC, study);
+setTimeout(() => { flush(); process.stdout.write(summary() + " · HARD STOP (coins in flight not printed; next offset skips them)\n", () => process.exit(0)); }, (MAXMIN + 1.5) * 60000).unref();
+await pool(WORK, CONC, study); flush();
 console.log(`== done ${done} of ${WORK.length} in ${((Date.now() - T0) / 60000).toFixed(1)} min · rpc ${calls} · 429s ${r429} · failed ${fails} · wallets cached ${wcache.size} · next offset ${OFF + taken}${Date.now() >= deadline ? " · STOPPED at the time limit" : ""}`);
