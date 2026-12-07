@@ -40,7 +40,7 @@ console.log(`== EARLY-MIG chain read · universe pump.fun ${M.length + N.length}
 // ---- rpc
 let calls = 0, r429 = 0, fails = 0;
 const rpc = async (method, params) => { for (let i = 0; i < 6; i++) { calls++; try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
-  if (r.status === 429) { r429++; await new Promise((z) => setTimeout(z, 600 * (i + 1))); continue; } const j = await r.json(); if (j.error) { fails++; return null; } return j.result; } catch { await new Promise((z) => setTimeout(z, 400)); } } fails++; return null; };
+  if (r.status === 429) { r429++; await new Promise((z) => setTimeout(z, 600 * (i + 1))); continue; } const j = await r.json(); if (j.error) { fails++; if (fails <= 4) console.log(`RPCERR,${method},${JSON.stringify(j.error).replace(/https?:\S+/g, "<url>").slice(0, 300)}`); return null; } return j.result; } catch { await new Promise((z) => setTimeout(z, 400)); } } fails++; return null; };
 let taken = 0;
 async function pool(items, n, f) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length && Date.now() < deadline) { const k = i++; taken = i; try { await f(items[k]); } catch (e) { console.log(`ERR,${items[k]},${String(e?.message || e).replace(/https?:\S+/g, "<url>").slice(0, 120)}`); } } })); }
 const keysOf = (tx) => (tx.transaction?.message?.accountKeys || []).map((k) => (typeof k === "string" ? k : k.pubkey));
@@ -65,7 +65,7 @@ async function study(mint) {
   const g = mig.get(mint), run = runners.get(mint);
   const txs = []; let tok = null, t0 = null, stop = false, capped = false;
   for (let p = 0; p < 25 && !stop; p++) { if (p === 24) capped = true;
-    const r = await rpc("getTransactionsForAddress", [mint, { transactionDetails: "full", limit: 100, sortOrder: "asc", encoding: "jsonParsed", maxSupportedTransactionVersion: 0, filters: { status: "succeeded" }, ...(tok ? { paginationToken: tok } : {}) }]);
+    const r = await rpc("getTransactionsForAddress", [mint, { transactionDetails: "full", limit: 100, sortOrder: "asc", encoding: "jsonParsed", maxSupportedTransactionVersion: 1, filters: { status: "succeeded" }, ...(tok ? { paginationToken: tok } : {}) }]);
     const d = r?.data || []; for (const x of d) { if (t0 == null) t0 = x.blockTime; if (x.blockTime - t0 > 180 || (g && x.blockTime >= g.fs)) { stop = true; break; } txs.push(x); }
     tok = r?.paginationToken; if (!tok || !d.length) { capped = false; break; } }
   if (stop) capped = false;
