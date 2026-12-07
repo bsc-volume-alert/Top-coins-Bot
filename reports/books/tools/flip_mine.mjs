@@ -1,0 +1,22 @@
+// READ-ONLY (7 Dec 2026, owner: "find the coins that can beat the 7%"): every labelled launch (features at ~5/10/20 s, dev history, early buyers, Twitter)
+// against its outcome multiple at 5 / 15 / 60 min (price vs the ~21 s price). For each feature, coins are split into buckets and each bucket's
+// count, mean and median multiple, share ≥1.08× (beats a 7% round trip) and share ≥2× are printed. No keys, nothing written.
+import { readFileSync } from "node:fs";
+const F = "/mnt/volume_1794164707392/older/flip-labels.jsonl", by = new Map();
+for (const l of readFileSync(F, "utf8").split("\n")) { if (!l) continue; let r; try { r = JSON.parse(l); } catch { continue; }
+  if (r.kind === "enrich") { const c = by.get(r.mint); if (c) { c.dev = r.dev; c.early = r.early; } } else if (r.kind === "outcome") { const c = by.get(r.mint); if (c) (c.out ||= {})["m" + r.min] = r; } else if (r.mint) by.set(r.mint, r); }
+const rows = [...by.values()], flat = (o, p, out) => { for (const [k, v] of Object.entries(o || {})) { if (v != null && typeof v === "object" && !Array.isArray(v)) flat(v, p + k + ".", out); else if (typeof v === "number" || typeof v === "boolean" || (typeof v === "string" && v.length < 24)) out[p + k] = v; } return out; };
+const feat = rows.map((r) => { const f = {}; flat(r.s20, "s20.", f); flat(r.s5, "s5.", f); flat(r.dev, "dev.", f); flat(r.early, "early.", f); flat(r.twx, "twx.", f); f.has_tw = !!r.tw; f.seen_before = r.seen_before ?? null; f.flipski = !!r.flip; if (r.early?.n) f["early.fresh_share"] = r.early.fresh / r.early.n; return f; });
+const X = (r, m) => { const o = r.out?.["m" + m]; return o && typeof o.x === "number" ? o.x : null; };
+console.log("coins", rows.length, "| with outcome 5m", rows.filter((r) => X(r, 5) != null).length, "15m", rows.filter((r) => X(r, 15) != null).length, "60m", rows.filter((r) => X(r, 60) != null).length, "| outcome row without a price: 5m", rows.filter((r) => r.out?.m5 && X(r, 5) == null).length, "60m", rows.filter((r) => r.out?.m60 && X(r, 60) == null).length);
+const st = (idx, m) => { const v = idx.map((i) => X(rows[i], m)).filter((x) => x != null).sort((a, b) => a - b); if (!v.length) return null; const cap = v.map((x) => Math.min(x, 10)); return { n: v.length, mean: cap.reduce((a, b) => a + b, 0) / v.length, med: v[v.length >> 1], w: v.filter((x) => x >= 1.08).length / v.length, d: v.filter((x) => x >= 2).length / v.length }; };
+const fmt = (s) => s ? `n=${String(s.n).padStart(4)} mean ${s.mean.toFixed(2)} med ${s.med.toFixed(2)} ≥1.08 ${(s.w * 100).toFixed(0).padStart(3)}% ≥2x ${(s.d * 100).toFixed(0).padStart(3)}%` : "—";
+const all = rows.map((_, i) => i); console.log("ALL          5m:", fmt(st(all, 5)), "| 15m:", fmt(st(all, 15)), "| 60m:", fmt(st(all, 60)), " (means cap each coin at 10×)");
+const keys = [...new Set(feat.flatMap((f) => Object.keys(f)))].sort(), found = [];
+for (const k of keys) { const vals = all.map((i) => feat[i][k]).filter((v) => v != null); if (vals.length < 100) continue; let groups = new Map();
+  if (vals.every((v) => typeof v === "number") && new Set(vals).size > 6) { const s = [...vals].sort((a, b) => a - b), q = [0.2, 0.4, 0.6, 0.8].map((p) => s[Math.floor(p * s.length)]), cuts = [...new Set(q)];
+    for (const i of all) { const v = feat[i][k]; if (v == null) continue; let b = 0; while (b < cuts.length && v >= cuts[b]) b++; const name = b === 0 ? `<${cuts[0]}` : b === cuts.length ? `≥${cuts[b - 1]}` : `${cuts[b - 1]}–<${cuts[b]}`; (groups.get(name) || groups.set(name, []).get(name)).push(i); } }
+  else { for (const i of all) { const v = feat[i][k]; if (v == null) continue; const name = String(v); (groups.get(name) || groups.set(name, []).get(name)).push(i); } if (groups.size > 8) continue; }
+  console.log("\n" + k); for (const [name, idx] of groups) { if (idx.length < 15) continue; const a = st(idx, 5), b = st(idx, 15), c = st(idx, 60); console.log("  " + name.padEnd(22), "5m:", fmt(a), "| 60m:", fmt(c)); for (const [m, s] of [[5, a], [15, b], [60, c]]) if (s && s.n >= 20) found.push({ k, name, m, ...s }); } }
+console.log("\nBEST BUCKETS by mean multiple (n ≥ 20; mean ≥ 1.08 needed to beat a 7% round trip):"); for (const f of found.sort((a, b) => b.mean - a.mean).slice(0, 25)) console.log(`  ${(f.k + " " + f.name).padEnd(44)} ${f.m}m ${fmt(f)}`);
+console.log("\nBEST BUCKETS by share ≥1.08× (n ≥ 20):"); for (const f of found.sort((a, b) => b.w - a.w).slice(0, 15)) console.log(`  ${(f.k + " " + f.name).padEnd(44)} ${f.m}m ${fmt(f)}`);
