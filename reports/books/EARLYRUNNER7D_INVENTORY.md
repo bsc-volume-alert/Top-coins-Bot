@@ -1,0 +1,32 @@
+# EARLY RUNNERS 7-day build — inventory (step 3)
+_Job er202612072337inv (tools/earlyrunner_inventory.mjs v1, read-only, no network), 7 Dec 2026 23:37 UTC. Raw output: review/earlyrunner7d/inventory_er202612072337inv.txt. Only names, counts, field names and time ranges were printed._
+
+## What the job runner can read
+- DB = older-valid11.db (3.05 GB, still being written: modified 22:56 UTC 7 Dec).
+- Folder /mnt/volume_1794164707392/older (FLIP's data folder): readable. jobs/, pub/, review-dump/ sub-folders exist (not opened). Older databases older-shakedown.db (to 25 Nov) and older-validation.db (to 20 Nov) also there.
+
+## Sources, one by one
+| Source | Time covered (UTC) | Rows / coins | All launches? | Completion / migration | Signatures |
+|---|---|---|---|---|---|
+| DB coins (create_ts, pump_origin, first_seen, pool) | first_seen to 6 Dec 13:19:46 | 65,278 coins | No — coins the old bot followed | first_seen = POOL-SEEN time only (the defective field) | none |
+| DB nc_checks (5/10/15/20-min looks) | to 6 Dec 13:19:47 | ≈2.53M rows | old bot's measured new coins (≈400K pump.fun) | — | none |
+| DB nc_runners | created to 6 Dec 13:14 | ≈4,492 | runners only | — | none |
+| DB pools | — | ≈1.20M pools (mint, quote, creator) | — | pool existence only, no time column | none |
+| DB bars (1-min OHLCV) | — | ≈3.21M | pools the old bot watched | — | — |
+| flip-census.jsonl | 7 Dec 14:57 → 23:36 | 1,462 coins (early 1,462, final 1,362) | **No — creator buy ≥1 SOL only** (census.mjs) | field `migrated` set on 51 coins (PumpPortal migration event or curve-complete flag), no tx | none |
+| flip-census-events.jsonl | 7 Dec 14:57 → 23:36 | 1,462 coins, first-185-s curve events (`cols`/`ev`) | same ≥1-SOL frame | — | event arrays carry sig per event (in `ev`, not a top-level field) |
+| flip-labels.jsonl | 6 Dec 22:17 → 7 Dec 23:36 | 2,488 coins (5/10/20-s snapshots, enrich, outcomes) | ≥1-SOL watched coins | none | none |
+| flip-evals.jsonl | 6 Dec 20:30 → 7 Dec 23:38 | 3,700 coins (pass / not_decidable) | FLIP book evaluations | none | none |
+| newcoins-valid11.log.jsonl | 25 Nov 22:55 → 6 Dec 13:19 | 37,033 coins, 125K rows | old bot's look log (books) | none | none |
+| flip-state.json (33.5 MB) | — | not opened (.json; may hold FLIP's in-memory coin map) | ? | ? | ? |
+
+## Answers to the spec's questions
+- **No persisted list of ALL launches exists after 6 Dec 13:19 UTC.** FLIP receives every launch and every migration from PumpPortal's free feed (subscribeNewToken / subscribeMigration) but writes rows only for coins whose creator bought ≥1 SOL; the rest are counted in memory.
+- **No persisted list of ALL migrations exists after 6 Dec 13:19.** The census marks `migrated` only for its own ≥1-SOL coins (51 of 1,462 so far); no migration signature, pool or completion evidence is stored.
+- Census times: t0 is FLIP's discovery (receipt) time; create_slot is the chain slot; snapshots carry late_ms, ready, stream and tw / tw_ms — so census rows are evidence class **V** for the ≥1-SOL panel (A). Unlinked coins can leave the stream early (stream_end_s / stream_end_why recorded).
+- Panel B (creator buy >0 and <1 SOL) and "All" **cannot be tested from stored data** after 6 Dec 13:19. Only a backward chain read (class R) or an approved recording change can supply them.
+- Dev-buy field: census `dev_first` (structure not decoded by this job — to check gross vs net in the next step).
+
+## Consequence (per spec §4)
+- Preferred source (persisted all-launch + migration records) is **not available**. Next: either (a) the bounded Helius discovery pilot on the pump.fun program history (≤100 RPC attempts, 150 s), or (b) NEEDS OWNER APPROVAL — the minimum logging change: FLIP appends every launch header (mint, creator, creator buy SOL, slot, receipt time, signature) and every migration message (mint, pool, signature, time) to a file BEFORE its ≥1-SOL filter. Free feed, no extra Helius. Recording early events for a 3.5% hash sample of <1-SOL launches is a separate approval.
+- Offline work that needs neither: backlog job 1 (chain sample × nc_checks join) and job 2 ($100K report 26 Nov–3 Dec on fixed cohorts) — the DB holds everything they need.
