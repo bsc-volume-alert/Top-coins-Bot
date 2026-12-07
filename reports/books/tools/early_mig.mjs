@@ -65,7 +65,9 @@ console.log(`== sample ${existsSync(SAMPLE) && A[1] !== "list" ? "from list file
 console.log(`== EARLY-MIG v2 · population pump.fun ${popM + popN} (migrated ${popM}, not ${popN}) · seed ${SEED} · items ${OFF}–${OFF + WORK.length - 1} of ${LIST.length} · conc ${CONC}`);
 // ---------- rpc
 let calls = 0, r429 = 0, fails = 0, taken = 0;
-const rpc = async (method, params) => { for (let i = 0; i < 6; i++) { calls++; try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(20000) });
+const MAXF = +(process.env.EM_MAXF || 4); let inF = 0; const waitQ = []; const acquire = () => (inF < MAXF ? (inF++, Promise.resolve()) : new Promise((z) => waitQ.push(z))); const release = () => { const z = waitQ.shift(); if (z) z(); else inF--; };
+const rpc = async (method, params) => { await acquire(); try { return await rpc0(method, params); } finally { release(); } };
+const rpc0 = async (method, params) => { for (let i = 0; i < 6; i++) { calls++; try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(20000) });
   if (r.status === 429) { r429++; await new Promise((z) => setTimeout(z, 500 * (i + 1))); continue; } const j = await r.json(); if (j.error) { fails++; if (fails <= 3) console.log(`RPCERR,${method},${JSON.stringify(j.error).replace(/https?:\S+/g, "<url>").slice(0, 200)}`); return null; } return j.result; } catch { await new Promise((z) => setTimeout(z, 400)); } } fails++; return null; };
 async function pool(items, n, f) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length && Date.now() < deadline) { const k = i++; taken = i; try { await f(items[k]); } catch (e) { console.log(`ERR,${items[k]},${String(e?.message || e).replace(/https?:\S+/g, "<url>").slice(0, 160)}`); } } })); }
 const keysOf = (tx) => (tx.transaction?.message?.accountKeys || []).map((k) => (typeof k === "string" ? k : k.pubkey));
@@ -80,7 +82,7 @@ const barsQ = db.prepare("SELECT m, o, h, l, c FROM bars WHERE mint = ? AND m >=
 const barsOf = (m, fs) => { let B = barsQ.all(m, Math.floor(fs / 60), Math.floor((fs + 7200) / 60)); if (!B.length) B = barsQ.all(m, fs - 60, fs + 7200).map((b) => ({ ...b, m: Math.floor(b.m / 60) })); return B; };
 const CUTS = [10, 20, 30, 60, 90, 120, 180], LAT = 2, HOR = 1800, TP = 2, SL = 0.7;
 console.log("C,mint,first_look_uk,created_uk,migrated,s_to_mig,mig_mc_sol,sol_usd_at_mig,peak2h_usd,reached100k,trades_read,status,creator,dev_buy_sol,dev_buy_pct,sameslot_w,sameslot_pct,sameslot_sol,snip2_w,snip2_pct,cre_age_h,cre_signed_first,cre_funder,w_n,w_known,fresh1h,fresh24h,fresh_buysol_share,unknown_buysol_share,max_funder_cluster_buysol_share,max_funder_cluster_n,funded_by_creator_n,creator_funder_shared,first_sell_s,first_sell_sol,first_sell_drop,new_buyers_20s_after_first_sell,funders,last_vS,last_t_s,max_mc_sol,max_mc_t_s,mc_300s_sol,mc_600s_sol,t_first_150sol_s,t_first_300sol_s,min_mc_after60_sol");
-console.log("K,mint,cut_s,mc_sol,vS,buys,sells,buyers,sellers,new_buyers_since_prev_cut,buy_sol,sell_sol,net_sol,net_sol_ex_dom,largest_buyer_share,max_buy_sol,holders,top10_pct,top1_pct,dev_held_pct,dev_sold_share,creator_net_sol,repeat_buyers,last_trade_age,entry,entry_mc_sol,entry_price_age_s,exit_x,exit_why,exit_s,peak_x_before_exit,migrated_after_entry_s");
+console.log("K,mint,cut_s,mc_sol,vS,buys,sells,buyers,sellers,new_buyers_since_prev_cut,buy_sol,sell_sol,net_sol,net_sol_ex_dom,largest_buyer_share,max_buy_sol,holders,top10_pct,top1_pct,dev_held_pct,dev_sold_share,creator_net_sol,repeat_buyers,last_trade_age,entry,entry_mc_sol,entry_price_age_s,exit_x,exit_why,exit_s,peak_x_before_exit,migrated_after_entry_s,x2_before_half,max_x_after_entry");
 let done = 0; let BUF = []; // the job printout is capped at ~200 KB: data lines go out gzip+base64 in blocks
 const out = (l) => { BUF.push(l); };
 const flush = () => { if (!BUF.length) return; console.log("Z," + gzipSync(Buffer.from(BUF.join("\n"))).toString("base64")); BUF = []; };
@@ -129,7 +131,7 @@ async function study(mint) {
     let exDom = 0; for (const [w, v] of nsol) { if (w === cre || ss.has(w) || w === largest) continue; exDom -= v; }
     const hs = [...bal].filter(([, v]) => v > 1).sort((a, b) => b[1] - a[1]); const top10 = hs.slice(0, 10).reduce((s, [, v]) => s + v, 0) / 1e7;
     const last = P.at(-1);
-    const eT = tc + cut + LAT, ent = T.filter((e) => e.t <= eT).at(-1); let entry = "missed", eMc = "", eDelay = "", exitX = "", why = "", exitS = "", pkx = "", migAfter = "";
+    const eT = tc + cut + LAT, ent = T.filter((e) => e.t <= eT).at(-1); let entry = "missed", eMc = "", eDelay = "", exitX = "", why = "", exitS = "", pkx = "", migAfter = "", x2h = "", mxAfter = "";
     if (tMig != null && cut + LAT >= tMig) entry = "missed_migrated";
     else if (capped && lastT < eT) entry = "unknown_capped";
     else if (ent) { entry = "ok"; const p0 = px(ent); eMc = (p0 * 1e9).toFixed(1); eDelay = eT - ent.t; let mx = 1, fin = false;
@@ -139,8 +141,12 @@ async function study(mint) {
           if (!fin) { const lb = B.filter((b) => b.m * 60 - eT <= HOR).at(-1); if (lb) { exitX = (lb.c / p0usd).toFixed(3); why = "time_bar"; exitS = lb.m * 60 - eT; fin = true; } } }
         if (!fin) why = "migrated_no_bars"; }
       if (!fin && !fs) { const lt = T.filter((e) => e.t - eT <= HOR).at(-1); if (capped) why = "unknown_capped"; else { exitX = (px(lt) / p0).toFixed(3); why = cut + LAT + HOR > 600 && stop ? "time_at_600s_read" : "time"; exitS = Math.max(0, lt.t - eT); } }
-      pkx = mx.toFixed(3); }
-    out(`K,${mint},${cut},${(px(last) * 1e9).toFixed(1)},${last.vS.toFixed(2)},${buys},${sells},${bsol.size},${sellers.size},${newB},${buySol.toFixed(3)},${sellSol.toFixed(3)},${(buySol - sellSol).toFixed(3)},${exDom.toFixed(3)},${buySol ? (lv / buySol).toFixed(3) : ""},${maxBuy.toFixed(3)},${hs.length},${top10.toFixed(2)},${hs.length ? (hs[0][1] / 1e7).toFixed(2) : "0"},${((bal.get(cre) || 0) / 1e7).toFixed(2)},${devTok > 0 ? (devSold / devTok).toFixed(3) : ""},${creNet.toFixed(3)},${[...bc.values()].filter((n) => n >= 2).length},${last.t - tc},${entry},${eMc},${eDelay},${exitX},${why},${exitS},${pkx},${migAfter}`);
+      pkx = mx.toFixed(3);
+      // second label: 2x before 0.5x (no time limit inside what was read); and the highest multiple after entry (curve trades, then bars after graduation)
+      let lab = "", mxa = 1; for (const e of T) { if (e.t <= eT) continue; if (fs && e.t > fs) break; const x = px(e) / p0; mxa = Math.max(mxa, x); if (lab === "") { if (x >= 2) lab = "win"; else if (x <= 0.5) lab = "loss"; } }
+      if (fs && solUsd && B.length) { const p0usd = p0 * solUsd; for (const b of B) { const hx = b.h / p0usd, lx = b.l / p0usd; if (lab === "") { if (lx <= 0.5) lab = "loss"; else if (hx >= 2) lab = "win"; } mxa = Math.max(mxa, hx); } }
+      x2h = lab || (capped ? "unknown" : "neither"); mxAfter = mxa.toFixed(3); }
+    out(`K,${mint},${cut},${(px(last) * 1e9).toFixed(1)},${last.vS.toFixed(2)},${buys},${sells},${bsol.size},${sellers.size},${newB},${buySol.toFixed(3)},${sellSol.toFixed(3)},${(buySol - sellSol).toFixed(3)},${exDom.toFixed(3)},${buySol ? (lv / buySol).toFixed(3) : ""},${maxBuy.toFixed(3)},${hs.length},${top10.toFixed(2)},${hs.length ? (hs[0][1] / 1e7).toFixed(2) : "0"},${((bal.get(cre) || 0) / 1e7).toFixed(2)},${devTok > 0 ? (devSold / devTok).toFixed(3) : ""},${creNet.toFixed(3)},${[...bc.values()].filter((n) => n >= 2).length},${last.t - tc},${entry},${eMc},${eDelay},${exitX},${why},${exitS},${pkx},${migAfter},${x2h},${mxAfter}`);
   }
   done++; if (done % 25 === 0) flush();
 }
