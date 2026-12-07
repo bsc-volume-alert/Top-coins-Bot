@@ -2,7 +2,7 @@
 // against the public RPC, "from" a real address that already holds HYPE or the token, so the chain tells us whether our buy and sell calls would
 // be accepted and exactly how much they would return. usage: node montra_livecheck.mjs DB
 import { readFileSync } from "node:fs";
-import { UR, PERMIT2, buyCall, sellCall, quoteBuy, quoteSell } from "../../../montra/live.mjs";
+const { UR, PERMIT2, buyCall, sellCall, quoteBuy, quoteSell } = await import("/root/montra-src/montra/live.mjs"); // the recorder's own checkout (kept current by its 5-minute updater)
 const RPC = process.env.ELYS_RPC || "https://rpc.elysium.kinetiq.xyz", PM = "0xe2e105d3f7209a9da11f83ccf3e7398a753823f1", T_SWAP = "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f";
 const nap = (ms) => new Promise((r) => setTimeout(r, ms)), hex = (n) => "0x" + BigInt(n).toString(16), num = (h) => parseInt(h, 16), t0 = Date.now(); let rid = 0;
 async function raw(m, p) { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++rid, method: m, params: p }), signal: AbortSignal.timeout(15000) }); return r.json(); }
