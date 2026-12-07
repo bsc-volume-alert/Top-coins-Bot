@@ -1,1 +1,1 @@
-fa1236 flip_arm.mjs DB 5 DEV-ONLY 300
+ft1237 flip_trades.mjs DB 789
