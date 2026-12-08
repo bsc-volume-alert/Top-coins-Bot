@@ -49,7 +49,7 @@ console.log(`\nWATCHED ACCOUNTS (${watchers.length}) — does each one follow a 
 
 console.log(`\nPER COIN`); for (const c of coins) { const k = low(c.h), hs = c.h ? hits.filter((x) => want.get(k)?.includes(c.sym) && low(x.coin).includes(low(c.sym))) : []; const isM = c.h && groupOf.get(k) && groupOf.get(k) !== "Hyperliquid core";
   console.log(`  ${String(c.sym).padEnd(12)} ${mcs(c.mc).padStart(9)} · ${!c.h ? "no X account listed — cannot be matched" : `@${c.h} · followed by ${hs.length} watched account${hs.length === 1 ? "" : "s"}${hs.length ? ": " + hs.map((x) => "@" + x.w + " (" + x.g + ")").join(", ") : ""}${isM ? " · this account is itself " + groupOf.get(k) : ""}`}`); }
-const withAcc = coins.filter((c) => c.h), followed = withAcc.filter((c) => hits.some((x) => want.get(low(c.h))?.includes(c.sym)));
+const withAcc = coins.filter((c) => c.h), followed = withAcc.filter((c) => hits.some((x) => x.coin.split("/").includes(c.sym)));
 if (failed) console.log(`\nWARNING: ${failed} of ${watchers.length} follow lists could NOT be read — the totals below are incomplete, not a real zero.`);
 console.log(`\nTOTAL: ${followed.length} of the ${withAcc.length} coins that have an X account are followed by at least one watched account; ${coins.length - withAcc.length} coins have no X account listed.`);
 console.log(`X calls ${calls} · credits used about ${spent.toLocaleString("en-GB")} (about $${(spent / 100000).toFixed(2)}) · took ${Math.round((Date.now() - T0) / 1000)} s`);
