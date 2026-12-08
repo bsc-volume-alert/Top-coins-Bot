@@ -1,9 +1,10 @@
 # FLIP live — 2-hourly checkup
-Last check 8 Dec 20:18 UK: last order id 854, wallet 1.168 SOL, armed DEMAND-60 27 left
-Reference counts at this check: ledger breaks 2, enrich fail 9, census gaps 148, sampleFails 4. flip.json published 20:17 UK.
+Last check 8 Dec 22:18 UK: last order id 857, wallet 1.152 SOL, armed DEMAND-60 25 left
+Reference counts at this check: ledger breaks 3, enrich fail 10, census gaps 173, sampleFails 7. flip.json published 22:08 UK. Open: CAPY (3VPhdL, bought 22:03:18).
 
 | time UK | buys | sells | net SOL (ex-deposit) | wallet | buys left | problems |
 |---|---|---|---|---|---|---|
+| 8 Dec 22:18 | 2 | 1 | −0.0032 (Quant Kid −32.2% stop70; CAPY open) | 1.152 | 25 | Buys resumed (20:58, 22:03) — 6h no-buy alert cleared; LEDGER NEW BREAK 2→3 (up, lastErr "getTransaction: rate limited"); 429 Too Many Requests continuing: enrich fails 9→10, sampleFails 4→7; census gaps 148→173; wallet −0.0163 matches trades; bot ready, not paused, data fresh; page trades+status refreshed |
 | 8 Dec 20:18 | 0 | 0 | 0 | 1.168 | 27 | NO BUYS FOR 9h52m while armed (last buy 10:26); REPEATED 429 Too Many Requests: enrich fails 4→9, census sampleFails 1→4, ledger lastErr "getTransaction: rate limited" (ledger up, breaks still 2); census gaps 132→148; bot ready, not paused, data fresh; page status refreshed |
 | 8 Dec 18:18 | 0 | 0 | 0 | 1.168 | 27 | NO BUYS FOR 7h52m while armed (last buy 10:26); bot ready, not paused, data fresh; enrich fails 4 and sampleFails 1 unchanged; census gaps 101→132; ledger up, breaks still 2 |
 | 8 Dec 16:19 | 0 | 0 | 0 | 1.168 | 27 | none (last buy 10:26, 5h52m ago — will pass the 6-hour mark before next check if nothing buys; enrich fails 4 and sampleFails 1 unchanged; census gaps 86→101; ledger up, breaks still 2) |
