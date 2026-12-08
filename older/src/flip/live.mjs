@@ -9,7 +9,7 @@
 //   resolved first, then everything confirmed is sold through Jupiter, retried with the controller's back-off. Never dropped.
 // Exits (the frozen protected exit): sell all when realised + value − next sale's cost ≤ 0.8 × cost (rent deposit left out — it comes
 // back); at +180 s sell all if no half sale and ≤ 1.10 ×; half once at 1.5 ×; then trail 30 % from the high; 24 h close.
-export const FL = { stake: 0.01, throttle_s: 60, fail_stop: 3, min_avail: 0.02, buy_pad: 0.0075, exit_pad: 0.004 /* reserve kept in the wallet for sale fees */, sell_tries: 8, sell_cost: 0.0001 /* a sale's expected fee, in the floor rule */, rent: 0.00203928 };
+export const FL = { stake: 0.01, throttle_s: 60, fail_stop: 3, min_avail: 0.02, buy_pad: 0.0075, exit_pad: 0.004 /* reserve kept in the wallet for sale fees */, sell_tries: 8, sell_cost: 0.0001 /* a sale's expected fee, in the floor rule */, rent: 0.00203928, d60_hold_s: 1800 };
 const OPEN = "('planned','submitted','unknown')";
 export class FlipLive {
   constructor({ lc, balNow = () => null, mode = "sleep", log = () => {}, clock = () => Date.now() / 1000 } = {}) {
@@ -48,7 +48,9 @@ export class FlipLive {
   async manage(mint, valueFn, px) { if (this.busy.has(mint)) return; const f = this.facts(mint); if (!f || f.st?.emergency || this.lc.open(mint) || !this.lc.retryDue(mint) || this.spent(mint)) return; if (!(px > 0)) return;
     const db = this.lc.db; if (!f.st) db.prepare("INSERT OR IGNORE INTO flip_pos (mint, t) VALUES (?,?)").run(mint, this.clock()); const high = Math.max(f.st?.high || 0, px, f.pxE); if (high > (f.st?.high || 0)) db.prepare("UPDATE flip_pos SET high=? WHERE mint=?").run(high, mint);
     const V = valueFn(f.tok), x = px / f.pxE; let frac = 0, by = null;
-    if (f.st?.max_hold > 0 && f.held_s >= f.st.max_hold) [frac, by] = [1, "flip-test-time"]; else if (f.held_s >= 86400) [frac, by] = [1, "flip-24h"]; else if (f.got + V - FL.sell_cost <= 0.8 * f.cost) [frac, by] = [1, "flip-floor"]; else if (!f.half && f.held_s >= 180 && f.got + V <= 1.1 * f.cost) [frac, by] = [1, "flip-180s"];
+    if (f.inv.book === "FLIP:DEMAND-60") { // exit A (owner 8 Dec): all at 2×, all at 0.70× (stop), all 30 min after the buy — prices against the real entry cost per token
+      if (f.held_s >= FL.d60_hold_s) [frac, by] = [1, "flip-30m"]; else if (x >= 2) [frac, by] = [1, "flip-tp2"]; else if (x <= 0.7) [frac, by] = [1, "flip-stop70"]; }
+    else if (f.st?.max_hold > 0 && f.held_s >= f.st.max_hold) [frac, by] = [1, "flip-test-time"]; else if (f.held_s >= 86400) [frac, by] = [1, "flip-24h"]; else if (f.got + V - FL.sell_cost <= 0.8 * f.cost) [frac, by] = [1, "flip-floor"]; else if (!f.half && f.held_s >= 180 && f.got + V <= 1.1 * f.cost) [frac, by] = [1, "flip-180s"];
     else if (!f.half && x >= 1.5) [frac, by] = [0.5, "flip-half"]; else if (f.half && px <= high * 0.7) [frac, by] = [1, "flip-trail"];
     if (!by) return; this.busy.add(mint); try { const r = await this.lc.sell({ mint, frac, by }); this.log(`[flip live] SELL ${mint.slice(0, 8)} ${by} ${Math.round(frac * 100)}%: ${r.ok ? "confirmed" : r.state || "refused"} ${r.why || ""}`); } finally { this.busy.delete(mint); } }
   /** every second: carry out emergency sell-all intents (after any pending order of that coin is resolved) */

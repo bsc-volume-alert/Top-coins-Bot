@@ -1,5 +1,6 @@
 import { test } from "node:test"; import assert from "node:assert/strict";
 import { Flip, FLIPSKI, F, buyOut, sellOut } from "../src/flip/flip.mjs";
+import { ALL_BOOKS, F as FF } from "../src/flip/flip.mjs"; FF.books = ALL_BOOKS.filter((b) => b !== "DEMAND-60"); // these tests check the old books (off on the live page since 8 Dec)
 
 F.epoch = 0; F.copyBook = true; // the accurate-data epoch is a real date; tests run on a fake clock
 const mk = () => { let T = 1_000_000; const f = new Flip({ timers: false, now: () => T, fetchImpl: async () => ({ json: async () => ({ twitter: "https://x.com/coin" }) }) }); f.apiKey = "k"; return { f, adv: (ms) => { T += ms; f.runQueue(); f.tick(); }, now: () => T }; };
