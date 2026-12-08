@@ -18,3 +18,10 @@ export const permit2ApproveCall = (token, spender, amountWei, expiration) => "0x
 // pool arithmetic (same as the recorder's paper fills): fee is the Montra hook's cut of the HYPE side
 export const quoteBuy = (hype, mcH, L, fee = 0.03) => { const sp = Math.sqrt(1e9 / mcH), dx = hype * (1 - fee); return L > 0 ? L * (sp - (L * sp) / (L + dx * sp)) : dx * sp * sp; };
 export const quoteSell = (tok, mcH, L, fee = 0.03) => { const sp = Math.sqrt(1e9 / mcH); return (L > 0 ? L * (1 / sp - 1 / (sp + tok / L)) : tok / (sp * sp)) * (1 - fee); };
+// ---- SECOND LAUNCHPAD (PoolManager 0x5c54a729…): calls copied word for word from real transactions 0x78ceaa1b… (buy) and 0x9bf79f98… (sell), verified 8 Dec 2026 (reports/books/ELYSIUM.md).
+// Router 0x787344f1…: buy 0xc727282f(poolManager, currency0, currency1, fee, tickSpacing, hooks, minTokensOut, recipient, deadline) with HYPE as the value;
+// sell 0xa7fee01b(poolManager, currency0, currency1, fee, tickSpacing, hooks, tokensIn, minHypeOut, recipient, deadline) after a plain token.approve(router). Fee field 0, tick spacing 200.
+export const PM2 = "0x5c54a7293d96b11a29a0256ee8dfdbc3059637da", VAULT2 = "0x8680965555dcea2a4c0ed3a29e59a8aa424e6acc", ROUTER2 = "0x787344f1ac74d78772b5d9314551b3b727ee914b";
+const key2 = (token) => a(PM2) + w(0) + a(token) + w(0) + w(200) + a(VAULT2);
+export const buyCall2 = (token, minTokensWei, recipient, deadline) => "0xc727282f" + key2(token) + w(minTokensWei) + a(recipient) + w(deadline);
+export const sellCall2 = (token, tokensWei, minHypeWei, recipient, deadline) => "0xa7fee01b" + key2(token) + w(tokensWei) + w(minHypeWei) + a(recipient) + w(deadline);
