@@ -3,8 +3,9 @@
 // usage: <id> montra_xfollow.mjs DB [topN, default 10] [credit budget in thousands, default 200]
 import { readFileSync } from "node:fs"; import { randomUUID } from "node:crypto";
 const DIR = process.env.MONTRA_DIR || "/root/montra-data", N = Math.min(50, +process.argv[3] || 10), BUDGET = (+process.argv[4] || 200) * 1000, T0 = Date.now();
-let xk = ""; try { xk = readFileSync(`${DIR}/x.key`, "utf8").trim(); } catch {}
-console.log(`x.key: ${xk.length} characters · ${/^[\x21-\x7e]+$/.test(xk) ? "plain characters only" : "contains spaces, line breaks or odd characters"}`);
+let xk = ""; try { xk = readFileSync(`${DIR}/x.key`, "utf8"); } catch {}
+const rawLen = xk.length; xk = xk.replace(/\x1b\[[0-9;]*[~A-Za-z]/g, "").replace(/[^\x21-\x7e]/g, ""); // the iPad paste wraps the key in invisible paste markers — strip them
+console.log(`x.key: ${rawLen} characters in the file, ${xk.length} after removing invisible paste markers`);
 try { const r = await fetch("https://api.twitterapi.io/", { signal: AbortSignal.timeout(10000) }); console.log("reach api.twitterapi.io: http " + r.status); } catch (e) { console.log("reach api.twitterapi.io: FAILED " + e.message + " / " + (e.cause?.code || "") + " " + (e.cause?.message || "")); }
 if (!xk) { console.log("NO X KEY ON THE SERVER: the file x.key is not in the data folder yet, so nothing was checked and no credits were spent."); process.exit(0); }
 const ENV = {}; try { for (const l of readFileSync("/root/older/.env", "utf8").split("\n")) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/); if (m) ENV[m[1]] = m[2].replace(/^["']|["']$/g, ""); } } catch {}
