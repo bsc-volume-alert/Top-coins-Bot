@@ -1,0 +1,9 @@
+job cr121042 · montra_creators.mjs DB · started 2026-12-08 12:11:28 UTC
+PNYX       0xa8fac287fdda09a8f4639261570ae32075a6f1df · bought 08 Dec, 09:47 · creator buy 24.9 HYPE · closed -0.1076 (time limit) · creator wallet 0x4416a90bc094d0531b6d0c6dbc4ab84d7742c073
+?          0x0c9fb74e684348d167142b9302739e0894632589 · bought 08 Dec, 10:17 · creator buy 20.3 HYPE · closed -0.0941 (time limit) · creator wallet 0x6016b39f645a99c3a7fa2671af065d27b6207fc1
+PORTED     0x54a28eec6c858d7c242d4bfaa01c452fde0fe8e1 · bought 08 Dec, 11:42 · creator buy 29.7 HYPE · open -65% · creator wallet 0x143620127525aaf79dce4ce9a2ebe72a0f25edfc
+PORTED     0x12fe44385f189dfa04747a3789669311f6a2bbf0 · bought 08 Dec, 11:45 · creator buy 29.7 HYPE · open -65% · creator wallet 0xb332f7607677ebd1f4d2f7afae1bce81cdb15982
+PORTED     0x34c4ec4c4b5e796e0478471034f01082e721ed88 · bought 08 Dec, 11:47 · creator buy 29.7 HYPE · open -65% · creator wallet 0x8afaea188eee3b0444c16e571b67947b04eeec14
+
+5 real rule trades · 5 different creator wallets · no wallet appears twice
+finished 2026-12-08 12:11:30 UTC (exit 0)
