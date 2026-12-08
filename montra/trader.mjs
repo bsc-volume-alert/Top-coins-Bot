@@ -59,16 +59,20 @@ async function symOf(p) { try { const r = await rpc("eth_call", [{ to: p.token, 
 async function send(to, data, value, gas, what) { if (!KEY || !chainOk) throw new Error("no key loaded"); if (what === "buy" && mode() !== "live" && !testOn()) throw new Error("not live"); // selling what we hold is allowed in any mode; buying only when live
   const t = to.toLowerCase(), okTo = t === UR || t === PERMIT2 || (data.startsWith("0x095ea7b3" + pad(PERMIT2)) && S.pos.some((p) => p.token === t && p.state !== "closed" && !p.dry));
   if (!okTo) throw new Error(`refused: ${what} goes to an address the trader may not use`);
-  for (let i = 0; i < 2; i++) { if (nonce == null) nonce = int(await rpc("eth_getTransactionCount", [ADDR, "pending"]));
+  for (let i = 0; i < 4; i++) { if (nonce == null) nonce = int(await rpc("eth_getTransactionCount", [ADDR, "pending"]));
     const tx = signTx({ chainId: CHAIN_ID, nonce, maxPriorityFeePerGas: TIP, maxFeePerGas: MAX_FEE, gas, to: t, value: value || 0n, data }, KEY), j = await raw("eth_sendRawTransaction", [tx.raw]);
-    if (!j.error) { nonce++; return j.result || tx.hash; } const m = String(j.error.message); if (/nonce|already known|replacement/i.test(m) && i === 0) { nonce = null; continue; } throw new Error(`${what} not accepted: ${m.slice(0, 120)}`); } }
+    if (!j.error) { nonce++; return j.result || tx.hash; } const m = String(j.error.message); if (/nonce|already known|replacement/i.test(m) && i === 0) { nonce = null; continue; } if (/rate limit|too many/i.test(m) && i < 3) { await nap(350 * (i + 1)); continue; } throw new Error(`${what} not accepted: ${m.slice(0, 120)}`); } }
 async function receipt(hash, ms = 20000) { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { const r = await rpc("eth_getTransactionReceipt", [hash], 1); if (r) return r; } catch {} await nap(200); } return null; }
 const gasOf = (r) => (int(r.gasUsed) * int(r.effectiveGasPrice || "0x0")) / 1e18;
 async function balance() { if (!ADDR) return null; try { S.bal = fromWei(await rpc("eth_getBalance", [ADDR, "latest"])); lastBal = Date.now(); dirty = true; } catch {} return S.bal; }
 const tokenBal = async (token) => BigInt(await rpc("eth_call", [{ to: token, data: "0x70a08231" + pad(ADDR) }, "latest"]));
 async function approved(token, amount) { const erc = BigInt(await rpc("eth_call", [{ to: token, data: "0xdd62ed3e" + pad(ADDR) + pad(PERMIT2) }, "latest"])), al = words(await rpc("eth_call", [{ to: PERMIT2, data: "0x927da105" + pad(ADDR) + pad(token) + pad(UR) }, "latest"]));
   return erc >= amount && BigInt("0x" + al[0]) >= amount && int("0x" + al[1]) > now() + 60; }
-async function approve(p) { p.apprT = now(); if (p.ms && !p.ms.apprStart) p.ms.apprStart = Date.now(); const a = await send(p.token, approveCall(PERMIT2, (1n << 256n) - 1n), 0n, 120000, "approve"), b = await send(PERMIT2, permit2ApproveCall(p.token, UR, (1n << 160n) - 1n, Math.floor(now()) + 30 * 86400), 0n, 120000, "permit2 approve"); p.appr = [a, b]; if (p.ms) p.ms.apprSent = Date.now(); dirty = true; }
+// 8 Dec 09:47 UK (PNYX): the public RPC refused the second approval with "Rate Limit Exceeded" and nothing retried it until sell time. Now each approval is sent only if it is missing, rate-limited sends are retried, and manage() keeps checking until both are in place.
+async function approve(p) { p.apprT = now(); if (p.ms && !p.ms.apprStart) p.ms.apprStart = Date.now(); const need = tokWei(p.tokens || 0) + 10n ** 18n; p.appr = p.appr || [];
+  const erc = BigInt(await rpc("eth_call", [{ to: p.token, data: "0xdd62ed3e" + pad(ADDR) + pad(PERMIT2) }, "latest"])); if (erc < need) p.appr.push(await send(p.token, approveCall(PERMIT2, (1n << 256n) - 1n), 0n, 120000, "approve"));
+  const al = words(await rpc("eth_call", [{ to: PERMIT2, data: "0x927da105" + pad(ADDR) + pad(p.token) + pad(UR) }, "latest"])); if (!(BigInt("0x" + al[0]) >= need && int("0x" + al[1]) > now() + 60)) p.appr.push(await send(PERMIT2, permit2ApproveCall(p.token, UR, (1n << 160n) - 1n, Math.floor(now()) + 30 * 86400), 0n, 120000, "permit2 approve")); else if (erc >= need) p.apprOk = true;
+  if (p.ms && !p.ms.apprSent) p.ms.apprSent = Date.now(); dirty = true; }
 
 // ---------- buy ----------
 async function buy(c) { const tst = testOn() && !testOpen(), cur = c.mc || c.e0, late = head - c.block; if (!tst && c.dev < MIN_DEV) return; // below the rule's minimum: only bought as a test, and only one test position at a time
@@ -112,6 +116,7 @@ function finish(p) { const pnl = (p.outH ?? 0) - p.hypeIn - (p.gas || 0); p.pnl 
   say(`${p.dry ? "DRY" : "LIVE"} sold ${nm(p)} ${p.reason} · ${pnl >= 0 ? "+" : ""}${pnl.toFixed(4)} HYPE (${((pnl / p.hypeIn) * 100).toFixed(0)}%)${!p.dry && p.ms?.sellOk && p.ms.sellSig ? ` · sell signal→confirmed ${((p.ms.sellOk - p.ms.sellSig) / 1000).toFixed(1)} s${p.sellFill != null ? ` · got ${(p.sellFill * 100).toFixed(1)}% of the quote at the signal` : ""}${p.sellFails ? ` · ${p.sellFails} failed tries` : ""}` : ""}`); dirty = true;
   if (tt && (tt.done >= tt.want || tt.tries >= tt.want + 3)) endTest(tt.done >= tt.want ? "finished" : "ended: too many buys failed"); }
 async function manage() { for (const p of [...S.pos]) { if (p.state === "buying") { await settleBuy(p); continue; } if (p.state !== "open" || (p.nextTry && now() < p.nextTry)) continue;
+    if (!p.dry && !p.apprOk && KEY && now() - (p.apprT || 0) > 3) { try { await approve(p); } catch (e) { p.apprT = now(); if (!p.apprWarn) { p.apprWarn = true; say(`approvals for ${nm(p)} still not in place, retrying: ${String(e.message).slice(0, 70)}`); } } }
     const reason = p.mc >= p.mcIn * TARGET ? TGT : now() - p.tIn >= (p.maxS || MAX_S) ? "time limit" : sw.sellAll && sw.sellAll > p.tIn ? "sold by hand" : null; if (reason) { if (p.ms && !p.ms.sellSig) p.ms.sellSig = Date.now(); await sell(p, p.reasonWant || (p.reasonWant = reason)); } } }
 
 // ---------- chain reading ----------
