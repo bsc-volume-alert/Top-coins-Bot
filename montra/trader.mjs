@@ -60,7 +60,7 @@ async function balance() { if (!ADDR) return null; try { S.bal = fromWei(await r
 const tokenBal = async (token) => BigInt(await rpc("eth_call", [{ to: token, data: "0x70a08231" + pad(ADDR) }, "latest"]));
 async function approved(token, amount) { const erc = BigInt(await rpc("eth_call", [{ to: token, data: "0xdd62ed3e" + pad(ADDR) + pad(PERMIT2) }, "latest"])), al = words(await rpc("eth_call", [{ to: PERMIT2, data: "0x927da105" + pad(ADDR) + pad(token) + pad(UR) }, "latest"]));
   return erc >= amount && BigInt("0x" + al[0]) >= amount && int("0x" + al[1]) > now() + 60; }
-async function approve(p) { p.apprT = now(); const a = await send(p.token, approveCall(PERMIT2, (1n << 256n) - 1n), 0n, 120000, "approve"), b = await send(PERMIT2, permit2ApproveCall(p.token, UR, (1n << 160n) - 1n, Math.floor(now()) + 30 * 86400), 0n, 120000, "permit2 approve"); p.appr = [a, b]; dirty = true; }
+async function approve(p) { p.apprT = now(); if (p.ms && !p.ms.apprStart) p.ms.apprStart = Date.now(); const a = await send(p.token, approveCall(PERMIT2, (1n << 256n) - 1n), 0n, 120000, "approve"), b = await send(PERMIT2, permit2ApproveCall(p.token, UR, (1n << 160n) - 1n, Math.floor(now()) + 30 * 86400), 0n, 120000, "permit2 approve"); p.appr = [a, b]; if (p.ms) p.ms.apprSent = Date.now(); dirty = true; }
 
 // ---------- buy ----------
 async function buy(c) { const m = mode(), cur = c.mc || c.e0, late = head - c.block; S.stats.big++;
@@ -71,37 +71,37 @@ async function buy(c) { const m = mode(), cur = c.mc || c.e0, late = head - c.bl
   if (cur > c.e0 * MAX_UP) return skip(`price already ${(cur / c.e0).toFixed(2)}× the creator's price`, c);
   if (m === "live") { if (S.day.pnl <= -DAY_STOP) return skip(`daily stop reached (${S.day.pnl.toFixed(2)} HYPE today)`, c); if ((S.bal ?? 0) < STAKE + RESERVE) return skip(`wallet has ${(S.bal ?? 0).toFixed(3)} HYPE — not enough for a ${STAKE} HYPE buy`, c); }
   const q = quoteBuy(STAKE, cur, c.L), data = buyCall(c.token, tokWei(q * (1 - SLIP_BUY)), Math.floor(now()) + 120);
-  const p = { id: `${c.token}.${Math.floor(now())}`, token: c.token, pool: c.id, dev: c.dev, e0: c.e0, mcIn: cur, mc: cur, L: c.L, tIn: now(), lateBlocks: late, hypeIn: STAKE, gas: 0, state: "open", dry: m !== "live" };
+  const p = { id: `${c.token}.${Math.floor(now())}`, token: c.token, pool: c.id, dev: c.dev, e0: c.e0, mcIn: cur, mc: cur, L: c.L, tIn: now(), lateBlocks: late, hypeIn: STAKE, gas: 0, state: "open", dry: m !== "live", launchBlock: c.block, qTok: q, ms: { sig: Date.now() } }; // ms / qTok / launchBlock: speed and fill measurements only (owner 8 Dec 00:14 UK: "see how quickly we can come in and how quickly we can come out") — they do not change when anything is bought or sold
   if (p.dry) { p.tokens = q; if (ADDR) { try { const j = await raw("eth_call", [{ from: ADDR, to: UR, data, value: hex(toWei(STAKE)) }, "latest"]); p.sim = j.error ? "chain would refuse: " + String(j.error.message).slice(0, 80) : "chain would accept"; } catch (e) { p.sim = "not simulated"; } }
     S.pos.push(p); S.day.dryBuys++; symOf(p); say(`DRY buy ${c.token.slice(0, 10)}… creator ${c.dev.toFixed(1)} HYPE · ${(late / 10).toFixed(1)} s after launch · price ${(cur / c.e0).toFixed(2)}× creator's${p.sim ? " · " + p.sim : ""}`); return; }
   let hash; try { hash = await send(UR, data, toWei(STAKE), 600000, "buy"); } catch (e) { S.stats.errs++; return skip("buy could not be sent: " + String(e.message).slice(0, 90), c); }
-  p.buyTx = hash; p.state = "buying"; S.pos.push(p); symOf(p); S.day.buys++; S.stats.bought++; dirty = true; save(true);
+  p.buyTx = hash; p.ms.sent = Date.now(); p.state = "buying"; S.pos.push(p); symOf(p); S.day.buys++; S.stats.bought++; dirty = true; save(true);
   say(`LIVE buy sent ${c.token.slice(0, 10)}… ${STAKE} HYPE · creator ${c.dev.toFixed(1)} · ${(late / 10).toFixed(1)} s after launch`); await settleBuy(p); }
 async function settleBuy(p) { const r = await receipt(p.buyTx, p.waited ? 600 : 20000); p.waited = true; if (!r) { if (now() - p.tIn > 180) { p.state = "closed"; p.reason = "buy never confirmed"; p.outH = p.hypeIn; p.tOut = now(); nonce = null; say(`buy ${p.token.slice(0, 10)}… never confirmed — dropped`); finish(p); } return; }
   p.gas += gasOf(r); if (r.status !== "0x1") { p.state = "closed"; p.reason = "buy refused by the chain (price moved)"; p.outH = p.hypeIn; p.tOut = now(); say(`buy ${nm(p)} refused by the chain — only gas spent`); finish(p); return; }
-  let got = 0n; for (const l of r.logs) if (l.address.toLowerCase() === p.token && l.topics[0] === T_XFER && l.topics[2] === "0x" + pad(ADDR)) got += BigInt(l.data); p.tokens = Number(got) / 1e18; p.state = "open"; p.buyBlock = int(r.blockNumber);
+  let got = 0n; for (const l of r.logs) if (l.address.toLowerCase() === p.token && l.topics[0] === T_XFER && l.topics[2] === "0x" + pad(ADDR)) got += BigInt(l.data); p.tokens = Number(got) / 1e18; p.state = "open"; p.buyBlock = int(r.blockNumber); if (p.ms) { p.ms.buyOk = Date.now(); p.buyLagBlocks = p.launchBlock != null ? p.buyBlock - p.launchBlock : null; p.fill = p.qTok > 0 ? p.tokens / p.qTok : null; }
   for (const l of r.logs) if (l.address.toLowerCase() === PM && l.topics[0] === T_SWAP && l.topics[1] === p.pool) { const w = words(l.data), m = mcOf(w[2]); if (m) { p.mc = m; p.L = Number(BigInt("0x" + w[3])) / 1e18; } }
-  say(`LIVE bought ${nm(p)} ${Math.round(p.tokens)} tokens in block ${p.buyBlock}`); try { await approve(p); } catch (e) { say("approvals not sent yet: " + String(e.message).slice(0, 80)); } balance(); dirty = true; }
+  say(`LIVE bought ${nm(p)} ${Math.round(p.tokens)} tokens in block ${p.buyBlock}${p.buyLagBlocks != null ? ` · landed ${p.buyLagBlocks} blocks (~${(p.buyLagBlocks / 10).toFixed(1)} s) after launch` : ""}${p.ms?.sent ? ` · signal→sent ${p.ms.sent - p.ms.sig} ms · sent→confirmed ${p.ms.buyOk - p.ms.sent} ms` : ""}${p.fill != null ? ` · got ${(p.fill * 100).toFixed(1)}% of the paper quote` : ""}`); try { await approve(p); } catch (e) { say("approvals not sent yet: " + String(e.message).slice(0, 80)); } balance(); dirty = true; }
 
 // ---------- sell ----------
 async function sell(p, reason) { if (p.busy) return; p.busy = true; try {
   if (p.dry) { p.outH = quoteSell(p.tokens, p.mc, p.L); return close(p, reason); }
   const amt = await tokenBal(p.token); if (amt === 0n) { p.outH = 0; return close(p, reason + " (no tokens in the wallet)"); }
   if (!(await approved(p.token, amt))) { if (!p.apprT || now() - p.apprT > 6) { try { await approve(p); } catch (e) { say("approval failed: " + String(e.message).slice(0, 80)); } } return; }
-  const q = quoteSell(Number(amt) / 1e18, p.mc, p.L), fails = p.sellFails || 0, floor = fails >= 2 ? 0 : reason === "2x target" ? q * (1 - SLIP_SELL) : q * 0.5;
+  const q = quoteSell(Number(amt) / 1e18, p.mc, p.L), fails = p.sellFails || 0; if (p.ms && !p.ms.sellQ) { p.ms.sellQ = Date.now(); p.qOut = q; p.mcSig = p.mc; } const floor = fails >= 2 ? 0 : reason === "2x target" ? q * (1 - SLIP_SELL) : q * 0.5;
   const before = BigInt(await rpc("eth_getBalance", [ADDR, "latest"])); let hash; try { hash = await send(UR, sellCall(p.token, amt, toWei(floor), Math.floor(now()) + 120), 0n, 600000, "sell"); } catch (e) { S.stats.errs++; p.sellFails = fails + 1; p.nextTry = now() + 3; say("sell could not be sent: " + String(e.message).slice(0, 90)); return; }
-  p.sellTx = hash; const r = await receipt(hash); if (!r) { p.sellFails = fails + 1; p.nextTry = now() + 5; nonce = null; say(`sell ${nm(p)} not confirmed yet`); return; }
+  p.sellTx = hash; if (p.ms && !p.ms.sellSent) p.ms.sellSent = Date.now(); const r = await receipt(hash); if (!r) { p.sellFails = fails + 1; p.nextTry = now() + 5; nonce = null; say(`sell ${nm(p)} not confirmed yet`); return; }
   p.gas += gasOf(r); if (r.status !== "0x1") { p.sellFails = fails + 1; p.nextTry = now() + (fails > 5 ? 60 : 2); say(`sell ${nm(p)} refused by the chain (try ${p.sellFails})`); return; }
-  const after = BigInt(await rpc("eth_getBalance", [ADDR, "latest"])); p.outH = fromWei(after - before) + gasOf(r);
+  const after = BigInt(await rpc("eth_getBalance", [ADDR, "latest"])); p.outH = fromWei(after - before) + gasOf(r); if (p.ms) { p.ms.sellOk = Date.now(); p.sellBlock = int(r.blockNumber); p.sellFill = p.qOut > 0 ? p.outH / p.qOut : null; }
   for (const h of p.appr || []) { try { const ra = await rpc("eth_getTransactionReceipt", [h], 1); if (ra) p.gas += gasOf(ra); } catch {} } // the two approvals are part of the trade's cost
   return close(p, reason); } catch (e) { S.stats.errs++; p.nextTry = now() + 3; say("sell problem: " + String(e.message).slice(0, 100)); } finally { p.busy = false; dirty = true; } }
 function close(p, reason) { p.state = "closed"; p.reason = reason; p.tOut = now(); p.mcOut = p.mc; finish(p); balance(); }
 function finish(p) { const pnl = (p.outH ?? 0) - p.hypeIn - (p.gas || 0); p.pnl = pnl; if (S.day.d !== ukDay()) S.day = { d: ukDay(), pnl: 0, buys: 0, dryPnl: 0, dryBuys: 0 };
   if (p.dry) { S.day.dryPnl += pnl; S.total.dryPnl += pnl; S.total.dryN++; if (pnl > 0) S.total.dryWon++; if (S.rule && p.tIn >= S.rule.t) { S.rule.pnl += pnl; S.rule.n++; if (pnl > 0) S.rule.won++; } } else { S.day.pnl += pnl; S.total.pnl += pnl; S.total.n++; if (pnl > 0) S.total.won++; }
   S.pos = S.pos.filter((x) => x !== p); S.closed.push(p); if (S.closed.length > 300) S.closed.splice(0, S.closed.length - 300);
-  say(`${p.dry ? "DRY" : "LIVE"} sold ${nm(p)} ${p.reason} · ${pnl >= 0 ? "+" : ""}${pnl.toFixed(4)} HYPE (${((pnl / p.hypeIn) * 100).toFixed(0)}%)`); dirty = true; }
+  say(`${p.dry ? "DRY" : "LIVE"} sold ${nm(p)} ${p.reason} · ${pnl >= 0 ? "+" : ""}${pnl.toFixed(4)} HYPE (${((pnl / p.hypeIn) * 100).toFixed(0)}%)${!p.dry && p.ms?.sellOk && p.ms.sellSig ? ` · sell signal→confirmed ${((p.ms.sellOk - p.ms.sellSig) / 1000).toFixed(1)} s${p.sellFill != null ? ` · got ${(p.sellFill * 100).toFixed(1)}% of the quote at the signal` : ""}${p.sellFails ? ` · ${p.sellFails} failed tries` : ""}` : ""}`); dirty = true; }
 async function manage() { for (const p of [...S.pos]) { if (p.state === "buying") { await settleBuy(p); continue; } if (p.state !== "open" || (p.nextTry && now() < p.nextTry)) continue;
-    const reason = p.mc >= p.mcIn * TARGET ? "2x target" : now() - p.tIn >= MAX_S ? "time limit" : sw.sellAll && sw.sellAll > p.tIn ? "sold by hand" : null; if (reason) await sell(p, p.reasonWant || (p.reasonWant = reason)); } }
+    const reason = p.mc >= p.mcIn * TARGET ? "2x target" : now() - p.tIn >= MAX_S ? "time limit" : sw.sellAll && sw.sellAll > p.tIn ? "sold by hand" : null; if (reason) { if (p.ms && !p.ms.sellSig) p.ms.sellSig = Date.now(); await sell(p, p.reasonWant || (p.reasonWant = reason)); } } }
 
 // ---------- chain reading ----------
 const cand = new Map();
