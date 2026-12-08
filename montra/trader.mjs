@@ -31,7 +31,14 @@ const pad = (a) => a.toLowerCase().replace(/^0x/, "").padStart(64, "0"), toWei =
 const mcOf = (w) => { const p = (Number(BigInt("0x" + w)) / 2 ** 96) ** 2; return p > 0 ? 1e9 / p : null; };
 const ukDay = () => new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
 let rid = 0;
-async function raw(m, p, ms = 8000) { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++rid, method: m, params: p }), signal: AbortSignal.timeout(ms) }); return r.json(); }
+// Two lines to the chain (owner 8 Dec 11:16 UK "Yeah, I think it's good"): the free public RPC, and — if the owner has put one in rpc.url — a private RPC address with his own key.
+// The private line carries what must not be refused: buys, approvals, sells and the reads around them. Watching for launches (block number + logs, 5 requests a second) stays on the public line so
+// the private allowance is not used up. Whichever line refuses or fails, the request is tried once on the other. The private address is never logged, saved or sent anywhere else.
+let PRIV = null; const LIMITED = /rate limit|too many|quota|exceeded|unauthori[sz]ed|forbidden|api key/i, lineStat = { priv: 0, pub: 0, swap: 0 };
+function loadRpc() { try { const v = readFileSync(`${DIR}/rpc.url`, "utf8").trim(); const u = /^(https:\/\/|http:\/\/127\.0\.0\.1)\S+$/.test(v) ? v : /^[A-Za-z0-9_-]{8,}$/.test(v) ? RPC.replace(/\/+$/, "") + "/" + v : null; if (u !== PRIV) { PRIV = u; say(u ? "private RPC line loaded — used for buys, approvals and sells" : "rpc.url is not a web address or a key — staying on the public line"); } } catch (e) { if (PRIV) { PRIV = null; say("private RPC line removed — back on the public line"); } } }
+async function ask(url, m, p, ms) { const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++rid, method: m, params: p }), signal: AbortSignal.timeout(ms) }); return r.json(); }
+async function raw(m, p, ms = 8000) { if (!PRIV) { lineStat.pub++; return ask(RPC, m, p, ms); } const watch = m === "eth_blockNumber" || m === "eth_getLogs", a = watch ? RPC : PRIV, b = watch ? PRIV : RPC; lineStat[watch ? "pub" : "priv"]++;
+  try { const j = await ask(a, m, p, ms); if (!j.error || !LIMITED.test(String(j.error.message))) return j; } catch {} lineStat.swap++; return ask(b, m, p, ms); }
 async function rpc(m, p, tries = 2) { for (let i = 0; ; i++) { try { const j = await raw(m, p); if (j.error) throw new Error(String(j.error.message).slice(0, 160)); return j.result; } catch (e) { if (i >= tries - 1) throw e; await nap(250); } } }
 
 // ---------- state ----------
@@ -41,7 +48,7 @@ try { const o = JSON.parse(readFileSync(FILE, "utf8")); if (o && o.v === 1) S = 
 for (const p of S.pos) { delete p.busy; delete p.nextTry; }
 let KEY = null, ADDR = null, nonce = null, chainOk = false, dirty = true, lastSave = 0, lastBal = 0, sw = { mode: "dry" }, cursor = null, head = 0;
 const say = (msg) => { const line = `${new Date().toISOString().slice(11, 19)} ${msg}`; console.log(line); S.log.push({ t: now(), msg }); if (S.log.length > 120) S.log.splice(0, S.log.length - 120); dirty = true; };
-function save(force) { if (!force && (!dirty || Date.now() - lastSave < 1000)) return; S.t = now(); S.cfg = { stake: STAKE, minDev: MIN_DEV, maxOpen: MAX_OPEN, dayStop: DAY_STOP, target: TARGET, maxS: MAX_S, pollMs: POLL_MS, testMinDev: TEST_MIN_DEV, testS: TEST_S }; S.testOn = testOn(); S.mode = mode(); S.addr = ADDR; S.hasKey = !!KEY; S.head = head;
+function save(force) { if (!force && (!dirty || Date.now() - lastSave < 1000)) return; S.t = now(); S.cfg = { stake: STAKE, minDev: MIN_DEV, maxOpen: MAX_OPEN, dayStop: DAY_STOP, target: TARGET, maxS: MAX_S, pollMs: POLL_MS, testMinDev: TEST_MIN_DEV, testS: TEST_S }; S.testOn = testOn(); S.line = { priv: !!PRIV, ...lineStat }; S.mode = mode(); S.addr = ADDR; S.hasKey = !!KEY; S.head = head;
   try { mkdirSync(DIR, { recursive: true }); writeFileSync(FILE + ".tmp", JSON.stringify(S)); renameSync(FILE + ".tmp", FILE); dirty = false; lastSave = Date.now(); } catch (e) { console.log("save failed", e.message); } }
 function loadKey() { if (KEY) return; try { const k = readFileSync(KEYFILE, "utf8").trim(); ADDR = addressOf(k); KEY = k; nonce = null; say(`wallet key loaded · address ${ADDR}`); } catch (e) { if (e.code !== "ENOENT" && !loadKey.told) { loadKey.told = true; say(`the key file could not be used: ${String(e.message).slice(0, 60)}`); } } }
 function readSwitch() { try { const o = JSON.parse(readFileSync(SWITCH, "utf8")); if (o && ["dry", "live", "off"].includes(o.mode)) { if (o.mode !== sw.mode) say(`switch set to ${o.mode.toUpperCase()}`); sw = o; } } catch {}
@@ -135,7 +142,7 @@ async function poll() { head = int(await rpc("eth_blockNumber", [])); if (cursor
 async function main() { if (S.rule?.minDev !== MIN_DEV || (S.rule.stake ?? 0.2) !== STAKE || (S.rule.target ?? 2) !== TARGET) { S.rule = { minDev: MIN_DEV, stake: STAKE, target: TARGET, t: now(), pnl: 0, n: 0, won: 0 }; dirty = true; } // owner 8 Dec 01:47 UK: "$50 maximum… room for 10–15 coins" → 0.05 HYPE a buy, day stop 0.3 HYPE // dry-run tally of the current rule only, restarted whenever the creator-buy minimum changes
   say(`trader started · ${STAKE} HYPE a buy · creator buy ${MIN_DEV}+ HYPE · sell at ${TARGET}× or after ${MAX_S / 60} min · at most ${MAX_OPEN} open · ${DAY_STOP > 0 ? `daily stop −${DAY_STOP} HYPE` : "no daily stop"} · looks at the chain every ${POLL_MS} ms`);
   try { chainOk = int(await rpc("eth_chainId", [])) === CHAIN_ID; } catch {} if (!chainOk) say("the RPC did not confirm chain 99901 — live trading stays off until restart");
-  let lastKey = 0; for (;;) { const t0 = Date.now(); try { if (Date.now() - lastKey > 15000) { lastKey = Date.now(); loadKey(); } readSwitch(); if (ADDR && Date.now() - lastBal > 30000) await balance();
+  let lastKey = 0; for (;;) { const t0 = Date.now(); try { if (Date.now() - lastKey > 15000) { lastKey = Date.now(); loadKey(); loadRpc(); } readSwitch(); if (ADDR && Date.now() - lastBal > 30000) await balance();
       if (S.day.d !== ukDay()) { S.day = { d: ukDay(), pnl: 0, buys: 0, dryPnl: 0, dryBuys: 0 }; dirty = true; }
       await poll(); await manage(); } catch (e) { S.stats.errs++; if (!main.lastErr || Date.now() - main.lastErr > 30000) { main.lastErr = Date.now(); say("problem: " + String(e.message).slice(0, 120)); } await nap(500); }
     save(); if (Date.now() - lastSave > 5000) { dirty = true; save(); } await nap(Math.max(50, POLL_MS - (Date.now() - t0))); } }
