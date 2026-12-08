@@ -1,1 +1,1 @@
-gqpt0020 wallet_pattern.mjs DB GQ1ujeFQnVmvbnEZ89tT8qwzjc3HmcyEjn9Rv417zopJ 100
+rn001802 montra_runners.mjs DB 24
