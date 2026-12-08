@@ -17,7 +17,7 @@ import { addressOf, signTx } from "./evm.mjs";
 
 const E = process.env, num = (v, d) => (v == null || v === "" || isNaN(Number(v)) ? d : Number(v));
 const RPC = E.ELYS_RPC || "https://rpc.elysium.kinetiq.xyz", PM = "0xe2e105d3f7209a9da11f83ccf3e7398a753823f1", DIR = E.MONTRA_DIR || "/root/montra-data";
-const STAKE = Math.min(1, num(E.MONTRA_LIVE_STAKE, 0.17)), MIN_DEV = num(E.MONTRA_LIVE_MIN_DEV, 20), MAX_OPEN = Math.min(5, num(E.MONTRA_LIVE_MAX_OPEN, 3)), DAY_STOP = num(E.MONTRA_LIVE_DAY_STOP, 0.5); // owner 8 Dec 04:24 UK, after 4 of 4 real test round trips worked: "let's do $10 a trade then, for now" + "20 plus with 1.5x sells" → 0.17 HYPE a buy, sell at 1.5×, day stop 0.5 HYPE
+const STAKE = Math.min(1, num(E.MONTRA_LIVE_STAKE, 0.17)), MIN_DEV = num(E.MONTRA_LIVE_MIN_DEV, 20), MAX_OPEN = Math.min(5, num(E.MONTRA_LIVE_MAX_OPEN, 3)), DAY_STOP = num(E.MONTRA_LIVE_DAY_STOP, 0); // 0 = no daily stop (owner 8 Dec 04:35 UK: "Don't have any stop loss, let's just see what happens" — the wallet balance is the only limit) · before that: // owner 8 Dec 04:24 UK, after 4 of 4 real test round trips worked: "let's do $10 a trade then, for now" + "20 plus with 1.5x sells" → 0.17 HYPE a buy, sell at 1.5×, day stop 0.5 HYPE
 const TARGET = num(E.MONTRA_LIVE_TARGET, 1.5), MAX_S = num(E.MONTRA_LIVE_MAX_S, 1800), POLL_MS = num(E.MONTRA_LIVE_POLL_MS, 400);
 const MAX_LATE_BLOCKS = num(E.MONTRA_LIVE_MAX_LATE, 50), MAX_UP = num(E.MONTRA_LIVE_MAX_UP, 1.5); // not bought if seen 5 s+ after launch, or the price is already 1.5× the price right after the creator's buy
 const TEST_MIN_DEV = num(E.MONTRA_TEST_MIN_DEV, 0.5), TEST_S = num(E.MONTRA_TEST_S, 30); // 8 Dec 03:29 UK owner go: 0.5+ HYPE and 30 s (was 4+ and 60 s) so the round trips come in minutes — "get the buy and sells going the quickest possible way"
@@ -78,7 +78,7 @@ async function buy(c) { const tst = testOn() && !testOpen(), cur = c.mc || c.e0,
   if (late > MAX_LATE_BLOCKS) return skip(`seen ${(late / 10).toFixed(1)} s after launch — too late`, c);
   if (!(cur > 0) || !(c.L > 0)) return skip("no price yet", c);
   if (cur > c.e0 * MAX_UP) return skip(`price already ${(cur / c.e0).toFixed(2)}× the creator's price`, c);
-  if (m === "live") { if (S.day.pnl <= -DAY_STOP) return skip(`daily stop reached (${S.day.pnl.toFixed(2)} HYPE today)`, c); if ((S.bal ?? 0) < STAKE + RESERVE) return skip(`wallet has ${(S.bal ?? 0).toFixed(3)} HYPE — not enough for a ${STAKE} HYPE buy`, c); }
+  if (m === "live") { if (DAY_STOP > 0 && S.day.pnl <= -DAY_STOP) return skip(`daily stop reached (${S.day.pnl.toFixed(2)} HYPE today)`, c); if ((S.bal ?? 0) < STAKE + RESERVE) return skip(`wallet has ${(S.bal ?? 0).toFixed(3)} HYPE — not enough for a ${STAKE} HYPE buy`, c); }
   const q = quoteBuy(STAKE, cur, c.L), data = buyCall(c.token, tokWei(q * (1 - SLIP_BUY)), Math.floor(now()) + 120);
   const p = { id: `${c.token}.${Math.floor(now())}`, token: c.token, pool: c.id, dev: c.dev, e0: c.e0, mcIn: cur, mc: cur, L: c.L, tIn: now(), lateBlocks: late, hypeIn: STAKE, gas: 0, state: "open", dry: m !== "live", launchBlock: c.block, qTok: q, ms: { sig: Date.now() } }; if (tst) { p.test = true; p.maxS = TEST_S; S.test.tries++; } // ms / qTok / launchBlock: speed and fill measurements only (owner 8 Dec 00:14 UK: "see how quickly we can come in and how quickly we can come out") — they do not change when anything is bought or sold
   if (p.dry) { p.tokens = q; if (ADDR) { try { const j = await raw("eth_call", [{ from: ADDR, to: UR, data, value: hex(toWei(STAKE)) }, "latest"]); p.sim = j.error ? "chain would refuse: " + String(j.error.message).slice(0, 80) : "chain would accept"; } catch (e) { p.sim = "not simulated"; } }
@@ -128,7 +128,7 @@ async function poll() { head = int(await rpc("eth_blockNumber", [])); if (cursor
   for (const c of [...cand.values()]) { cand.delete(c.id); if (c.dev >= MIN_DEV || (c.dev >= TEST_MIN_DEV && testOn())) await buy(c); } }
 
 async function main() { if (S.rule?.minDev !== MIN_DEV || (S.rule.stake ?? 0.2) !== STAKE || (S.rule.target ?? 2) !== TARGET) { S.rule = { minDev: MIN_DEV, stake: STAKE, target: TARGET, t: now(), pnl: 0, n: 0, won: 0 }; dirty = true; } // owner 8 Dec 01:47 UK: "$50 maximum… room for 10–15 coins" → 0.05 HYPE a buy, day stop 0.3 HYPE // dry-run tally of the current rule only, restarted whenever the creator-buy minimum changes
-  say(`trader started · ${STAKE} HYPE a buy · creator buy ${MIN_DEV}+ HYPE · sell at ${TARGET}× or after ${MAX_S / 60} min · at most ${MAX_OPEN} open · daily stop −${DAY_STOP} HYPE · looks at the chain every ${POLL_MS} ms`);
+  say(`trader started · ${STAKE} HYPE a buy · creator buy ${MIN_DEV}+ HYPE · sell at ${TARGET}× or after ${MAX_S / 60} min · at most ${MAX_OPEN} open · ${DAY_STOP > 0 ? `daily stop −${DAY_STOP} HYPE` : "no daily stop"} · looks at the chain every ${POLL_MS} ms`);
   try { chainOk = int(await rpc("eth_chainId", [])) === CHAIN_ID; } catch {} if (!chainOk) say("the RPC did not confirm chain 99901 — live trading stays off until restart");
   let lastKey = 0; for (;;) { const t0 = Date.now(); try { if (Date.now() - lastKey > 15000) { lastKey = Date.now(); loadKey(); } readSwitch(); if (ADDR && Date.now() - lastBal > 30000) await balance();
       if (S.day.d !== ukDay()) { S.day = { d: ukDay(), pnl: 0, buys: 0, dryPnl: 0, dryBuys: 0 }; dirty = true; }
