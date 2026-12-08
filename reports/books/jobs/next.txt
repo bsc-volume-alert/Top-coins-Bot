@@ -1,1 +1,1 @@
-tl180508 montra_tlog.mjs DB 30
+xf180621 montra_xfollow.mjs DB 10 200
