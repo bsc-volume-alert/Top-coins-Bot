@@ -1,0 +1,19 @@
+// READ-ONLY: find the Universal Router call inside a transaction (direct or wrapped by another contract) and print it decoded: the commands, each input, and for a
+// v4 swap the actions and each action's parameter words. Used to copy the exact format real traders use for a launchpad's pool. Uses the private line when present. Sends nothing.
+// usage: <id> montra_urdecode.mjs DB <txhash> [txhash…]
+import { readFileSync } from "node:fs";
+const DIR = process.env.MONTRA_DIR || "/root/montra-data"; let PRIVK = ""; try { PRIVK = readFileSync(`${DIR}/rpc.url`, "utf8").trim(); } catch {}
+const RPC = PRIVK ? (/^https:\/\//.test(PRIVK) ? PRIVK : "https://rpc.elysium.kinetiq.xyz/" + PRIVK) : "https://rpc.elysium.kinetiq.xyz"; let rid = 0;
+const rpc = async (m, p) => { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++rid, method: m, params: p }), signal: AbortSignal.timeout(15000) }); const j = await r.json(); if (j.error) throw new Error(String(j.error.message).split(PRIVK || "\u0000").join("<hidden>").slice(0, 100)); return j.result; };
+const N = (h) => Number(BigInt("0x" + h)), W = (hex, i) => hex.slice(i * 64, i * 64 + 64);
+const show = (x) => { const v = BigInt("0x" + x); return /^0{24}[0-9a-f]{40}$/.test(x) && v > 1n << 96n ? "0x" + x.slice(24) : v < 10n ** 30n ? (v > 10n ** 14n ? (Number(v) / 1e18).toFixed(6) + "e18" : v.toString()) : "0x" + x.slice(0, 20) + "…"; };
+const bytesAt = (hex, off) => { const len = N(hex.slice(off * 2, off * 2 + 64)); return hex.slice(off * 2 + 64, off * 2 + 64 + len * 2); };
+const arrAt = (hex, off) => { const n = N(hex.slice(off * 2, off * 2 + 64)), base = off + 32, out = []; for (let i = 0; i < n; i++) out.push(bytesAt(hex, base + N(hex.slice((base + i * 32) * 2, (base + i * 32) * 2 + 64)))); return out; };
+const CMD = { "00": "V3_SWAP_EXACT_IN", "01": "V3_SWAP_EXACT_OUT", "02": "PERMIT2_TRANSFER_FROM", "04": "SWEEP", "05": "TRANSFER", "06": "PAY_PORTION", "08": "V2_SWAP_EXACT_IN", "0a": "PERMIT2_PERMIT", "0b": "WRAP_ETH", "0c": "UNWRAP_WETH", "10": "V4_SWAP" };
+const ACT = { "06": "SWAP_EXACT_IN_SINGLE", "07": "SWAP_EXACT_IN", "08": "SWAP_EXACT_OUT_SINGLE", "09": "SWAP_EXACT_OUT", "0b": "SETTLE", "0c": "SETTLE_ALL", "0d": "SETTLE_PAIR", "0e": "TAKE", "0f": "TAKE_ALL", "10": "TAKE_PORTION", "11": "TAKE_PAIR", "12": "CLOSE_CURRENCY", "14": "SWEEP" };
+for (const h of process.argv.slice(3).filter((x) => /^0x[0-9a-fA-F]{64}$/.test(x)).slice(0, 4)) { try { const tx = await rpc("eth_getTransactionByHash", [h]); const inp = tx.input.slice(2); console.log(`\n== tx ${h} · from ${tx.from} → ${tx.to} · value ${(Number(BigInt(tx.value)) / 1e18).toFixed(6)} HYPE · outer method 0x${inp.slice(0, 8)}`);
+    let i = inp.indexOf("3593564c"), n = 0; if (i < 0) { console.log("   no Universal Router execute() call inside"); continue; }
+    while (i >= 0 && n < 3) { n++; const body = inp.slice(i + 8); try { const cmds = bytesAt(body, N(W(body, 0))), ins = arrAt(body, N(W(body, 1))); console.log(`   execute #${n}: commands ${cmds.match(/../g).map((c) => (CMD[c] || "0x" + c)).join(" → ")} · deadline ${N(W(body, 2))}`);
+        cmds.match(/../g).forEach((c, k) => { const d = ins[k] || ""; if (c !== "10") { console.log(`     ${CMD[c] || c}: ${(d.match(/.{64}/g) || []).slice(0, 8).map(show).join(" | ")}`); return; }
+          const acts = bytesAt(d, N(W(d, 0))), ps = arrAt(d, N(W(d, 1))); console.log(`     V4_SWAP actions: ${acts.match(/../g).map((a) => ACT[a] || "0x" + a).join(" → ")}`); acts.match(/../g).forEach((a, q) => console.log(`       ${ACT[a] || a}: ${(ps[q].match(/.{64}/g) || []).slice(0, 16).map(show).join(" | ")}${ps[q].length > 64 * 16 ? " | … (" + ps[q].length / 64 + " words)" : ""}`)); }); } catch (e) { console.log("   could not decode this execute(): " + e.message.slice(0, 80)); }
+      i = inp.indexOf("3593564c", i + 8); } } catch (e) { console.log(`tx ${h}: ${e.message}`); } }
