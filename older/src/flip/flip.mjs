@@ -69,11 +69,11 @@ export const RULES = {
 };
 
 export class Flip {
-  constructor({ log = () => {}, file = null, apiKey = null, WebSocket = null, fetchImpl = globalThis.fetch, now = () => Date.now(), timers = true, rpcUrl = null, checkMax = 300, ledger = null, evalFile = null, labelFile = null, enrich = null, census = null } = {}) {
-    Object.assign(this, { log, file, apiKey, WS: WebSocket, fetch: fetchImpl, now, timers, rpcUrl, checkMax, ledger, evalFile, labelFile, enrich, census }); this.val = []; this.valSt = { asked: 0, done: 0, failed: 0, bytes: 0 };
+  constructor({ log = () => {}, file = null, apiKey = null, WebSocket = null, fetchImpl = globalThis.fetch, now = () => Date.now(), timers = true, rpcUrl = null, checkMax = 300, ledger = null, evalFile = null, labelFile = null, launchlog = null, enrich = null, census = null } = {}) {
+    Object.assign(this, { log, file, apiKey, WS: WebSocket, fetch: fetchImpl, now, timers, rpcUrl, checkMax, ledger, evalFile, labelFile, launchlog, enrich, census }); this.val = []; this.valSt = { asked: 0, done: 0, failed: 0, bytes: 0 };
     this.coins = new Map(); this.recent = new Map(); this.pos = []; this.nid = 1; this.subs = new Set(); this.ws = null;
     this.st = { since: now(), creates: 0, dev1: 0, tradeMsgs: 0, flipMsgs: 0, migrations: 0, connects: 0, connected: false, lastMsg: null, errors: 0, lastErr: null, pp: null, tw_ok: 0, tw_fail: 0, signals: 0 };
-    this.restore();
+    this.restore(); if (this.launchlog) this.st.launchlog = this.launchlog.st; // the launch log's counters (recording only)
   }
   // ---------- feed ----------
   start() {
@@ -81,11 +81,11 @@ export class Flip {
     if (!this.WS) { this.log("[flip] no WebSocket — not started"); return; }
     const url = "wss://pumpportal.fun/api/data" + (this.apiKey ? "?api-key=" + encodeURIComponent(this.apiKey) : "");
     const connect = () => { const ws = new this.WS(url); this.ws = ws; let up = false;
-      ws.on("open", () => { up = true; this.st.connected = true; this.st.connects++; this.log("[flip] PumpPortal connected");
+      ws.on("open", () => { up = true; this.st.connected = true; this.st.connects++; this.log("[flip] PumpPortal connected"); this.launchlog?.marker("connect");
         this.send({ method: "subscribeNewToken" }); this.send({ method: "subscribeMigration" }); if (this.apiKey && F.ppTrades) this.send({ method: "subscribeAccountTrade", keys: [FLIPSKI] });
         const keys = [...this.subs]; this.subs.clear(); if (F.ppTrades) { for (const k of keys) this.sub(k); } else if (keys.length) { this.send({ method: "unsubscribeTokenTrade", keys }); this.send({ method: "unsubscribeAccountTrade", keys: [FLIPSKI] }); this.interrupt("PumpPortal paid trade feed switched off"); } });
       ws.on("message", (d) => { try { this.onMsg(JSON.parse(d)); } catch (e) { this.st.errors++; this.st.lastErr = String(e.message).slice(0, 120); } });
-      const down = (why) => { if (this.ws !== ws) return; this.ws = null; this.st.connected = false; this.log(`[flip] PumpPortal down (${why}) — reconnect in 5 s`); setTimeout(connect, up ? 5000 : 15000); };
+      const down = (why) => { if (this.ws !== ws) return; this.ws = null; this.st.connected = false; this.launchlog?.marker("disconnect", why); this.log(`[flip] PumpPortal down (${why}) — reconnect in 5 s`); setTimeout(connect, up ? 5000 : 15000); };
       ws.on("close", () => down("closed")); ws.on("error", (e) => { this.st.lastErr = String(e.message).slice(0, 120); try { ws.close(); } catch {} down("error"); }); };
     connect();
     if (this.timers) { setInterval(() => { try { this.tick(); } catch (e) { this.st.errors++; this.st.lastErr = "tick " + e.message; } }, 1000).unref?.(); setInterval(() => this.save(), 30000).unref?.(); }
@@ -110,8 +110,8 @@ export class Flip {
   onMsg(m) {
     this.st.lastMsg = this.now();
     if (m.message || m.errors) { this.st.pp = String(m.message || JSON.stringify(m.errors)).slice(0, 160); return; }
-    if (m.txType === "create") return this.onCreate(m);
-    if (m.txType === "migrate" || (m.mint && m.pool && !m.txType && m.signature)) { this.st.migrations++; const c = this.coins.get(m.mint); if (c) c.migrated = this.now(); this.census?.migrated(m.mint, this.now(), "event"); try { this.live?.emergency(m.mint, "migrated — sold through Jupiter, the old curve is not used"); } catch {} return; }
+    if (m.txType === "create") { try { this.launchlog?.launch(m); } catch {} return this.onCreate(m); } // LAUNCH LOG: every launch, before the 1-SOL filter (recording only)
+    if (m.txType === "migrate" || (m.mint && m.pool && !m.txType && m.signature)) { try { this.launchlog?.migration(m); } catch {} this.st.migrations++; const c = this.coins.get(m.mint); if (c) c.migrated = this.now(); this.census?.migrated(m.mint, this.now(), "event"); try { this.live?.emergency(m.mint, "migrated — sold through Jupiter, the old curve is not used"); } catch {} return; }
     if (m.signature && m.mint && m.via !== "helius") { const c0 = this.coins.get(m.mint); if (c0 && this.now() - c0.t0 <= 60000) { if (!(c0.raw instanceof Set)) c0.raw = new Set(Array.isArray(c0.raw) ? c0.raw : []); c0.raw.add(m.signature); } } // RAW INGRESS: every signature PumpPortal sent for a watched coin, before any filtering (ChatGPT 17:49)
     if ((m.txType === "buy" || m.txType === "sell") && m.via !== "helius") this.st.ppRaw = (this.st.ppRaw || 0) + 1; // every trade message PumpPortal billed, duplicates included
     if (m.txType === "buy" || m.txType === "sell") { if (m.traderPublicKey === FLIPSKI) { const k = m.signature ? m.signature + m.mint : null; (this.flipSeen ||= new Set()); if (!k || !this.flipSeen.has(k)) { if (k) this.flipSeen.add(k); if (this.flipSeen.size > 5000) this.flipSeen.clear(); this.st.flipMsgs++; if (m.via === "helius") this.st.flipHelius = (this.st.flipHelius || 0) + 1; this.onFlip(m); } } if (this.coins.has(m.mint) && m.via !== "helius") { const k = m.signature ? m.signature + "|" + m.traderPublicKey + "|" + m.txType + "|" + m.tokenAmount : null; (this.tradeSeen ||= new Set());
