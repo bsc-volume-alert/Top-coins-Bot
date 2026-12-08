@@ -17,7 +17,7 @@ import { addressOf, signTx } from "./evm.mjs";
 
 const E = process.env, num = (v, d) => (v == null || v === "" || isNaN(Number(v)) ? d : Number(v));
 const RPC = E.ELYS_RPC || "https://rpc.elysium.kinetiq.xyz", PM = "0xe2e105d3f7209a9da11f83ccf3e7398a753823f1", DIR = E.MONTRA_DIR || "/root/montra-data";
-const STAKE = Math.min(1, num(E.MONTRA_LIVE_STAKE, 0.2)), MIN_DEV = num(E.MONTRA_LIVE_MIN_DEV, 20), MAX_OPEN = Math.min(5, num(E.MONTRA_LIVE_MAX_OPEN, 3)), DAY_STOP = num(E.MONTRA_LIVE_DAY_STOP, 1);
+const STAKE = Math.min(1, num(E.MONTRA_LIVE_STAKE, 0.05)), MIN_DEV = num(E.MONTRA_LIVE_MIN_DEV, 20), MAX_OPEN = Math.min(5, num(E.MONTRA_LIVE_MAX_OPEN, 3)), DAY_STOP = num(E.MONTRA_LIVE_DAY_STOP, 0.3);
 const TARGET = num(E.MONTRA_LIVE_TARGET, 2), MAX_S = num(E.MONTRA_LIVE_MAX_S, 1800), POLL_MS = num(E.MONTRA_LIVE_POLL_MS, 400);
 const MAX_LATE_BLOCKS = num(E.MONTRA_LIVE_MAX_LATE, 50), MAX_UP = num(E.MONTRA_LIVE_MAX_UP, 1.5); // not bought if seen 5 s+ after launch, or the price is already 1.5× the price right after the creator's buy
 const SLIP_BUY = 0.15, SLIP_SELL = 0.25, RESERVE = 0.05, MAX_FEE = BigInt(Math.round(num(E.MONTRA_LIVE_MAX_FEE_GWEI, 3) * 1e9)), TIP = BigInt(Math.round(num(E.MONTRA_LIVE_TIP_GWEI, 0) * 1e9));
@@ -116,7 +116,7 @@ async function poll() { head = int(await rpc("eth_blockNumber", [])); if (cursor
     if (p && mc) { p.mc = mc; if (L > 0) p.L = L; if (mc > (p.peak || 0)) p.peak = mc; dirty = true; } }
   for (const c of [...cand.values()]) { cand.delete(c.id); if (c.dev >= MIN_DEV) await buy(c); } }
 
-async function main() { if (S.rule?.minDev !== MIN_DEV) { S.rule = { minDev: MIN_DEV, t: now(), pnl: 0, n: 0, won: 0 }; dirty = true; } // dry-run tally of the current rule only, restarted whenever the creator-buy minimum changes
+async function main() { if (S.rule?.minDev !== MIN_DEV || (S.rule.stake ?? 0.2) !== STAKE) { S.rule = { minDev: MIN_DEV, stake: STAKE, t: now(), pnl: 0, n: 0, won: 0 }; dirty = true; } // owner 8 Dec 01:47 UK: "$50 maximum… room for 10–15 coins" → 0.05 HYPE a buy, day stop 0.3 HYPE // dry-run tally of the current rule only, restarted whenever the creator-buy minimum changes
   say(`trader started · ${STAKE} HYPE a buy · creator buy ${MIN_DEV}+ HYPE · sell at ${TARGET}× or after ${MAX_S / 60} min · at most ${MAX_OPEN} open · daily stop −${DAY_STOP} HYPE · looks at the chain every ${POLL_MS} ms`);
   try { chainOk = int(await rpc("eth_chainId", [])) === CHAIN_ID; } catch {} if (!chainOk) say("the RPC did not confirm chain 99901 — live trading stays off until restart");
   let lastKey = 0; for (;;) { const t0 = Date.now(); try { if (Date.now() - lastKey > 15000) { lastKey = Date.now(); loadKey(); } readSwitch(); if (ADDR && Date.now() - lastBal > 30000) await balance();
