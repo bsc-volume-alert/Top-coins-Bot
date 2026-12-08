@@ -17,11 +17,12 @@ import { addressOf, signTx } from "./evm.mjs";
 
 const E = process.env, num = (v, d) => (v == null || v === "" || isNaN(Number(v)) ? d : Number(v));
 const RPC = E.ELYS_RPC || "https://rpc.elysium.kinetiq.xyz", PM = "0xe2e105d3f7209a9da11f83ccf3e7398a753823f1", DIR = E.MONTRA_DIR || "/root/montra-data";
-const STAKE = Math.min(1, num(E.MONTRA_LIVE_STAKE, 0.05)), MIN_DEV = num(E.MONTRA_LIVE_MIN_DEV, 20), MAX_OPEN = Math.min(5, num(E.MONTRA_LIVE_MAX_OPEN, 3)), DAY_STOP = num(E.MONTRA_LIVE_DAY_STOP, 0.3);
-const TARGET = num(E.MONTRA_LIVE_TARGET, 2), MAX_S = num(E.MONTRA_LIVE_MAX_S, 1800), POLL_MS = num(E.MONTRA_LIVE_POLL_MS, 400);
+const STAKE = Math.min(1, num(E.MONTRA_LIVE_STAKE, 0.17)), MIN_DEV = num(E.MONTRA_LIVE_MIN_DEV, 20), MAX_OPEN = Math.min(5, num(E.MONTRA_LIVE_MAX_OPEN, 3)), DAY_STOP = num(E.MONTRA_LIVE_DAY_STOP, 0.5); // owner 8 Dec 04:24 UK, after 4 of 4 real test round trips worked: "let's do $10 a trade then, for now" + "20 plus with 1.5x sells" → 0.17 HYPE a buy, sell at 1.5×, day stop 0.5 HYPE
+const TARGET = num(E.MONTRA_LIVE_TARGET, 1.5), MAX_S = num(E.MONTRA_LIVE_MAX_S, 1800), POLL_MS = num(E.MONTRA_LIVE_POLL_MS, 400);
 const MAX_LATE_BLOCKS = num(E.MONTRA_LIVE_MAX_LATE, 50), MAX_UP = num(E.MONTRA_LIVE_MAX_UP, 1.5); // not bought if seen 5 s+ after launch, or the price is already 1.5× the price right after the creator's buy
 const TEST_MIN_DEV = num(E.MONTRA_TEST_MIN_DEV, 0.5), TEST_S = num(E.MONTRA_TEST_S, 30); // 8 Dec 03:29 UK owner go: 0.5+ HYPE and 30 s (was 4+ and 60 s) so the round trips come in minutes — "get the buy and sells going the quickest possible way"
 // original note: // owner 8 Dec 02:55 UK: "let's do test 4… make sure the buys are working and the sells are working" — a few real 0.05 HYPE round trips on the busiest signal (creator bought 4+ HYPE), one at a time, sold at the target or after 60 s; started only by his button, ends by itself
+const TGT = `${TARGET}x target`;
 const SLIP_BUY = 0.15, SLIP_SELL = 0.25, RESERVE = 0.05, MAX_FEE = BigInt(Math.round(num(E.MONTRA_LIVE_MAX_FEE_GWEI, 3) * 1e9)), TIP = BigInt(Math.round(num(E.MONTRA_LIVE_TIP_GWEI, 0) * 1e9));
 const T_INIT = "0xdd466e674ea557f56295e2d0218a125ea4b4f0f6f3307b95f85e6110838d6438", T_SWAP = "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f", T_XFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef", ZERO_T = "0x" + "0".repeat(64);
 const nap = (ms) => new Promise((r) => setTimeout(r, ms)), hex = (n) => "0x" + BigInt(n).toString(16), int = (h) => parseInt(h, 16), now = () => Date.now() / 1000;
@@ -96,7 +97,7 @@ async function sell(p, reason) { if (p.busy) return; p.busy = true; try {
   if (p.dry) { p.outH = quoteSell(p.tokens, p.mc, p.L); return close(p, reason); }
   const amt = await tokenBal(p.token); if (amt === 0n) { p.outH = 0; return close(p, reason + " (no tokens in the wallet)"); }
   if (!(await approved(p.token, amt))) { if (!p.apprT || now() - p.apprT > 6) { try { await approve(p); } catch (e) { say("approval failed: " + String(e.message).slice(0, 80)); } } return; }
-  const q = quoteSell(Number(amt) / 1e18, p.mc, p.L), fails = p.sellFails || 0; if (p.ms && !p.ms.sellQ) { p.ms.sellQ = Date.now(); p.qOut = q; p.mcSig = p.mc; } const floor = fails >= 2 ? 0 : reason === "2x target" ? q * (1 - SLIP_SELL) : q * 0.5;
+  const q = quoteSell(Number(amt) / 1e18, p.mc, p.L), fails = p.sellFails || 0; if (p.ms && !p.ms.sellQ) { p.ms.sellQ = Date.now(); p.qOut = q; p.mcSig = p.mc; } const floor = fails >= 2 ? 0 : reason === TGT ? q * (1 - SLIP_SELL) : q * 0.5;
   const before = BigInt(await rpc("eth_getBalance", [ADDR, "latest"])); let hash; try { hash = await send(UR, sellCall(p.token, amt, toWei(floor), Math.floor(now()) + 120), 0n, 600000, "sell"); } catch (e) { S.stats.errs++; p.sellFails = fails + 1; p.nextTry = now() + 3; say("sell could not be sent: " + String(e.message).slice(0, 90)); return; }
   p.sellTx = hash; if (p.ms && !p.ms.sellSent) p.ms.sellSent = Date.now(); const r = await receipt(hash); if (!r) { p.sellFails = fails + 1; p.nextTry = now() + 5; nonce = null; say(`sell ${nm(p)} not confirmed yet`); return; }
   p.gas += gasOf(r); if (r.status !== "0x1") { p.sellFails = fails + 1; p.nextTry = now() + (fails > 5 ? 60 : 2); say(`sell ${nm(p)} refused by the chain (try ${p.sellFails})`); return; }
@@ -111,7 +112,7 @@ function finish(p) { const pnl = (p.outH ?? 0) - p.hypeIn - (p.gas || 0); p.pnl 
   say(`${p.dry ? "DRY" : "LIVE"} sold ${nm(p)} ${p.reason} · ${pnl >= 0 ? "+" : ""}${pnl.toFixed(4)} HYPE (${((pnl / p.hypeIn) * 100).toFixed(0)}%)${!p.dry && p.ms?.sellOk && p.ms.sellSig ? ` · sell signal→confirmed ${((p.ms.sellOk - p.ms.sellSig) / 1000).toFixed(1)} s${p.sellFill != null ? ` · got ${(p.sellFill * 100).toFixed(1)}% of the quote at the signal` : ""}${p.sellFails ? ` · ${p.sellFails} failed tries` : ""}` : ""}`); dirty = true;
   if (tt && (tt.done >= tt.want || tt.tries >= tt.want + 3)) endTest(tt.done >= tt.want ? "finished" : "ended: too many buys failed"); }
 async function manage() { for (const p of [...S.pos]) { if (p.state === "buying") { await settleBuy(p); continue; } if (p.state !== "open" || (p.nextTry && now() < p.nextTry)) continue;
-    const reason = p.mc >= p.mcIn * TARGET ? "2x target" : now() - p.tIn >= (p.maxS || MAX_S) ? "time limit" : sw.sellAll && sw.sellAll > p.tIn ? "sold by hand" : null; if (reason) { if (p.ms && !p.ms.sellSig) p.ms.sellSig = Date.now(); await sell(p, p.reasonWant || (p.reasonWant = reason)); } } }
+    const reason = p.mc >= p.mcIn * TARGET ? TGT : now() - p.tIn >= (p.maxS || MAX_S) ? "time limit" : sw.sellAll && sw.sellAll > p.tIn ? "sold by hand" : null; if (reason) { if (p.ms && !p.ms.sellSig) p.ms.sellSig = Date.now(); await sell(p, p.reasonWant || (p.reasonWant = reason)); } } }
 
 // ---------- chain reading ----------
 const cand = new Map();
@@ -126,7 +127,7 @@ async function poll() { head = int(await rpc("eth_blockNumber", [])); if (cursor
     if (p && mc) { p.mc = mc; if (L > 0) p.L = L; if (mc > (p.peak || 0)) p.peak = mc; dirty = true; } }
   for (const c of [...cand.values()]) { cand.delete(c.id); if (c.dev >= MIN_DEV || (c.dev >= TEST_MIN_DEV && testOn())) await buy(c); } }
 
-async function main() { if (S.rule?.minDev !== MIN_DEV || (S.rule.stake ?? 0.2) !== STAKE) { S.rule = { minDev: MIN_DEV, stake: STAKE, t: now(), pnl: 0, n: 0, won: 0 }; dirty = true; } // owner 8 Dec 01:47 UK: "$50 maximum… room for 10–15 coins" → 0.05 HYPE a buy, day stop 0.3 HYPE // dry-run tally of the current rule only, restarted whenever the creator-buy minimum changes
+async function main() { if (S.rule?.minDev !== MIN_DEV || (S.rule.stake ?? 0.2) !== STAKE || (S.rule.target ?? 2) !== TARGET) { S.rule = { minDev: MIN_DEV, stake: STAKE, target: TARGET, t: now(), pnl: 0, n: 0, won: 0 }; dirty = true; } // owner 8 Dec 01:47 UK: "$50 maximum… room for 10–15 coins" → 0.05 HYPE a buy, day stop 0.3 HYPE // dry-run tally of the current rule only, restarted whenever the creator-buy minimum changes
   say(`trader started · ${STAKE} HYPE a buy · creator buy ${MIN_DEV}+ HYPE · sell at ${TARGET}× or after ${MAX_S / 60} min · at most ${MAX_OPEN} open · daily stop −${DAY_STOP} HYPE · looks at the chain every ${POLL_MS} ms`);
   try { chainOk = int(await rpc("eth_chainId", [])) === CHAIN_ID; } catch {} if (!chainOk) say("the RPC did not confirm chain 99901 — live trading stays off until restart");
   let lastKey = 0; for (;;) { const t0 = Date.now(); try { if (Date.now() - lastKey > 15000) { lastKey = Date.now(); loadKey(); } readSwitch(); if (ADDR && Date.now() - lastBal > 30000) await balance();
