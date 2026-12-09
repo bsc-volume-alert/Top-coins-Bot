@@ -869,3 +869,80 @@ already at/over $100K by the 5-minute look: 0 of 0 runners (too fast for any loo
 - No band, "what changed" or Twitter comparison is possible. Standing findings are still those of the R1–R7 two-day check (under Report 8): MC $60K–$100K the only band steady in every window (weakening in R7); top 10 16–23% at 15 min nearly steady; Twitter: a 1K–20K-follower linked account ~1.8x the rate of no account, size above 20K adds nothing (in line with OLDER.md 5 Dec 14:20 UK).
 - The CSV for this window is header-only (runners100k_2026-12-08_19.csv).
 - Next two-day check (step 4) is due at report 12 (8 Dec ~19:30 → 9 Dec ~07:30 UK). It will have no new data unless the looks are restarted or this job is pointed at FLIP's data. The owner decides; nothing was changed.
+
+## Report 12 — 8 Dec 19:33 → 9 Dec 07:33 UK
+== $100K RUNNERS — last 12 h (08 Dec, 19:33 → 09 Dec, 07:33 UK) ==
+new coins measured: 0 · reached $100K within 6 h of creation: 0 (0.0%) · of them bought by a NEW book: 0
+(runners recorded in this window, incl. coins not measured by the looks: 0)
+
+already at/over $100K by the 5-minute look: 0 of 0 runners (too fast for any look)
+
+== MEDIANS: runners vs the rest, per look (catchable coins only: MC $8K–$100K, not yet at $100K) ==
+5 min — runners (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+        rest (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+10 min — runners (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+         rest (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+15 min — runners (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+         rest (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+20 min — runners (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+         rest (0): MC - · holders - · vol - · fees - · top 10 - · bund - · snip* - · ins -
+
+== RUNNER RATE BY BAND (catchable coins only; runners/coins in band) ==
+
+-- 5-minute look --
+  mc      
+  holders 
+  vol     
+  fees    
+  top10   
+  bund    
+  snip    
+  ins     
+  phish   
+
+-- 10-minute look --
+  mc      
+  holders 
+  vol     
+  fees    
+  top10   
+  bund    
+  snip    
+  ins     
+  phish   
+
+-- 15-minute look --
+  mc      
+  holders 
+  vol     
+  fees    
+  top10   
+  bund    
+  snip    
+  ins     
+  phish   
+
+-- 20-minute look --
+  mc      
+  holders 
+  vol     
+  fees    
+  top10   
+  bund    
+  snip    
+  ins     
+  phish   
+
+== TWITTER (TWEET-20K's stored reading, biggest linked account; catchable coins only) — runners with a reading: 0 of 0 ==
+  followers 
+
+### Reading
+- EMPTY WINDOW, fifth in a row (R8–R12 — 60 hours): 0 new coins measured, 0 runners, 0 bought by a NEW book, 0 Twitter readings. The job ran normally (started 07:33:11 UTC, finished 07:35:39 UTC, exit 0); the 5/10/15/20-minute looks it reads have not been written since the old CONFIRM bot was paused (~13:00 UK 6 Dec; last look 13:19:45 UK).
+- No band, "what changed" or Twitter comparison is possible. The CSV for this window is header-only (runners100k_2026-12-09_07.csv).
+
+### Two-day check (step 4, due at report 12) — no new windows since R7
+- The saved CSVs from R8–R12 are all header-only, so the all-windows comparison is unchanged from the R1–R7 check under Report 8. Nothing new is steady or dropped.
+- Standing result (R1–R7): MC $60K–$100K is the only band that picked runners above base in every window at both 10 and 15 min (10 min 3.2–5.2x, 15 min 2.2–4.7x; ~35% pooled), weakening in R7. It is INSIDE NEW-10M's MC floor (>$10K); NEW-15M/20M have no MC rule. Top 10 16–23% at 15 min is nearly steady (≥1.5x in five of seven, ~15.5% pooled); no NEW-10M/15M/20M rule uses top 10, and NEW-5M's 16–30% window is at 5 min. Volume $10K–$30K at 15 min (1.4–2.1x in five of seven) is OUTSIDE NEW-10M/15M/20M volume floors.
+- Twitter (two-plus reports carried it: R5–R7): a linked account with 1K–20K followers ran ~1.8x the rate of no account in every window (pooled 11.9% vs 6.7%); 20K+ followers 1.2–1.3x; under 1K no better than none. Agrees with OLDER.md 5 Dec 14:20 UK that size above 20K does not add; the "any account ≈3x" figure has not repeated.
+- Proposal (not deployed; the owner decides): none new. The R8 proposals stand. The practical blocker is data: this report cannot run on FLIP's pages until either the 5/10/15/20-minute looks are restarted or the job is pointed at FLIP's data. Nothing was changed.
+- Next two-day check is due at report 16 (10 Dec ~19:30 → 11 Dec ~07:30 UK).
