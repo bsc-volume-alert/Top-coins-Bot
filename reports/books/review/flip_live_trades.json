@@ -160,13 +160,13 @@
   "mint": "3VPhdLgffDAjYsbso7VGDhgTPDbZKNHFPgdFH1eCpump",
   "stake_sol": 0.01,
   "spent_sol": 0.011526,
-  "back_sol": 0,
-  "exit": "",
+  "back_sol": 0.012882,
+  "exit": "emergency",
   "failed_sells": 0,
-  "hold_s": null,
-  "result_pct": null,
-  "net_sol": null,
-  "net_incl_deposit_sol": null,
-  "status": "open"
+  "hold_s": 436,
+  "result_pct": 28.8,
+  "net_sol": 0.002882,
+  "net_incl_deposit_sol": 0.001356,
+  "status": "closed"
  }
 ]
