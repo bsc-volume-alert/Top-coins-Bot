@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 let KEY = process.env.TWITTERAPI_KEY || null; if (!KEY) for (const p of ["/root/older/.env", "/root/keys-backup/launcher_.env", "/root/launcher/.env", "/root/tracker/.env"]) { try { if (!existsSync(p)) continue; const m = readFileSync(p, "utf8").match(/^\s*(?:export\s+)?TWITTERAPI_KEY\s*=\s*["']?([^"'\s#]+)/m); if (m) { KEY = m[1]; break; } } catch {} }
 if (!KEY) { console.log("no TwitterAPI key on the server — stop"); process.exit(0); }
-const a = process.argv.slice(2).filter((x) => !/[\\/]|\.db$/.test(x) && x !== "DB"), USER = (a[0] || "").replace(/^@/, ""), EXTRA = (a[1] || "").split(",").map((x) => x.replace(/^@/, "").trim()).filter(Boolean);
+const a = process.argv.slice(2).filter((x) => !/[\\/]|\.db$/.test(x) && x !== "DB"), USER = (a[0] || "").replace(/^@/, ""), EXTRA = a.slice(1).join(",").split(",").map((x) => x.replace(/^@/, "").trim()).filter(Boolean);
 if (!/^[A-Za-z0-9_]{1,20}$/.test(USER)) { console.log("usage: <username> [extra handles]"); process.exit(0); }
 const get = async (path) => { for (let i = 0; i < 4; i++) { try { const r = await fetch("https://api.twitterapi.io" + path, { headers: { "x-api-key": KEY }, signal: AbortSignal.timeout(20000) }); if (r.status === 429) { await new Promise((z) => setTimeout(z, 3000 * (i + 1))); continue; } if (!r.ok) return { err: "http " + r.status }; return await r.json(); } catch (e) { if (i === 3) return { err: String(e.name) }; } } return { err: "rate limited" }; };
 const info = {}; let cursor = "", pages = 0, err = null;
