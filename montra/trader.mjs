@@ -109,7 +109,8 @@ function banHit(creator, sym, dev) { S.ban = S.ban.filter((e) => now() - e.t < B
 async function buy(c) { const v2 = c.v === 2, tst = testOn() && v2 === test2() && testRoom(v2) && c.dev >= (v2 ? TEST2_MIN_DEV : TEST_MIN_DEV), cur = c.mc || c.e0, late = head - c.block, STK = tst ? (v2 ? TEST2_STAKE : TEST_STAKE) : STAKE, fee = v2 ? 0 : 0.03; if (!tst && (v2 || c.dev < MIN_DEV)) return; // below the rule's minimum: only bought as a test, and only one test position at a time
   const m = tst ? "live" : mode(); if (!v2 && c.dev >= MIN_DEV) S.stats.big++;
   if (m === "off") return skip("trader is switched off", c);
-  if (!tst && openPos().length >= MAX_OPEN) return skip(`${MAX_OPEN} positions already open`, c);
+  // 9 Dec 15:35 UK fix: test positions no longer use up the rule's slots (at 15:10 the three launchpad-2 test coins made the trader skip AECO, a 30-HYPE Montra launch)
+  if (!tst && openPos().filter((x) => !x.test).length >= MAX_OPEN) return skip(`${MAX_OPEN} positions already open`, c);
   if (late > MAX_LATE_BLOCKS) return skip(`seen ${(late / 10).toFixed(1)} s after launch — too late`, c);
   if (!(cur > 0) || !(c.L > 0)) return skip("no price yet", c);
   if (cur > c.e0 * MAX_UP) return skip(`price already ${(cur / c.e0).toFixed(2)}× the creator's price`, c);
