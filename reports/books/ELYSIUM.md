@@ -472,3 +472,6 @@ Wallet after the test 0.878 HYPE. Real totals 8 Dec: Montra tests −0.0198 (4) 
 
 
 **9 Dec 05:02 website:** owner 04:57 — every heading of the top-50 table now sorts: market cap, created (newest), 1 h, 6 h, 12 h, 24 h, followed by (count of watched followers); tapping the same heading again flips it (least / oldest / biggest fall); empty values go last. Buttons "Newest first" and "Most followed" added. Recorder only.
+
+
+**9 Dec 05:12 website:** owner 05:08 — tapping a follower name in the top-50 table now shows only the top-50 coins that person follows (coin account or its team), each with its market-cap rank; the line above the table has "open @name on X" and "show all coins"; sorting still works inside that view. Recorder only.
