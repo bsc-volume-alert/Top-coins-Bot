@@ -1,1 +1,1 @@
-xa194156 montra_xabout.mjs DB 50
+jw194426 jd_window.mjs DB 30 10
