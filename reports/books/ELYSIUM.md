@@ -460,3 +460,6 @@ Wallet after the test 0.878 HYPE. Real totals 8 Dec: Montra tests −0.0198 (4) 
 
 
 **9 Dec 03:18 hourly:** no real trade since ASCEND at 23:45 (no error lines); real 20+ record 23 closed, +0.1771; all real incl. tests −0.024 (32 trades, 13 won); wallet 1.426, nothing open. Paper DEV20 unchanged 2x 65/32/+5.90, 1.5x 58/41/+9.07; 4+ 420 (2 open)/98/−36.24. Runners ≥$20K this hour: 0. PAPR fell back to $78.4K (was $106.8K at 02:10, peak $139.1K); HERON $75.1K. GMGN 03:10. X follow watch 56 accounts, last check 03:12, no new coin follow, 80,114 credits today. Launchpad-2 forward paper book after 4 h 52 min: 636 launches (191 in the last hour, against about 105 an hour before), 633 qualifying, 91 being followed at the read; 2x 545 closed, 258 hit (47.3%), net +8.157 HYPE at 0.2 a buy, average +7.5%, typical −84.1%, 89 open; 3x 543 closed, 224 hit (41.3%), net +40.623, average +37.4%, typical −84.1%, 91 open.
+
+
+**9 Dec 04:20 website:** top-50 table — follower names are now links to X, a small "X" button opens the coin own account, table tightened to fit an iPad page without side scroll, sort buttons renamed "Biggest rise · 1/6/12/24 hours" (the sort itself already put the biggest rise first). Display only; trader untouched.
