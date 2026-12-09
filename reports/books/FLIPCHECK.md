@@ -1,9 +1,10 @@
 # FLIP live — 2-hourly checkup
-Last check 9 Dec 14:18 UK: last order id 858, wallet 1.1646 SOL, armed DEMAND-60 0 left (DISARMED by hand 8 Dec 23:09 UK — job fa230903off, owner ~23:00 "pause everything")
-Reference counts at this check (counters restarted ~06:50 UK): ledger breaks 2, enrich fail 1, census gaps 60, sampleFails 0, census launches 553. flip.json published 14:15 UK. Open: none. Last buy 8 Dec 22:03 UK. DEMAND-60 since armed 01:52: 5 trades, +0.00125 SOL ex-deposit / −0.0064 incl deposits (2 up, 3 down).
+Last check 9 Dec 16:18 UK: last order id 858, wallet 1.1646 SOL, armed DEMAND-60 0 left (DISARMED by hand 8 Dec 23:09 UK — job fa230903off, owner ~23:00 "pause everything")
+Reference counts at this check (counters restarted ~06:50 UK): ledger breaks 3, enrich fail 1, census gaps 95, sampleFails 0, census launches 735. flip.json published 16:12 UK. Open: none. Last buy 8 Dec 22:03 UK. DEMAND-60 since armed 01:52: 5 trades, +0.00125 SOL ex-deposit / −0.0064 incl deposits (2 up, 3 down).
 
 | time UK | buys | sells | net SOL (ex-deposit) | wallet | buys left | problems |
 |---|---|---|---|---|---|---|
+| 9 Dec 16:18 | 0 | 0 | 0 | 1.1646 | 0 (disarmed) | Still DISARMED by hand (intended, no buys until re-armed); LEDGER NEW BREAK 2→3 (up, no error recorded); enrich fails still 1 (that single 429, not repeated); sampleFails 0; census gaps 60→95; wallet unchanged; no failed orders; bot ready, not paused, data fresh (16:12); page status refreshed (trades unchanged) |
 | 9 Dec 14:18 | 0 | 0 | 0 | 1.1646 | 0 (disarmed) | Still DISARMED by hand (intended, no buys until re-armed); enrich fails 0→1 (single 429 Too Many Requests, not repeated); ledger up, breaks still 2 (no error); sampleFails 0; census gaps 40→60; wallet unchanged; no failed orders; bot ready, not paused, data fresh (14:15); page status refreshed (trades unchanged) |
 | 9 Dec 12:18 | 0 | 0 | 0 | 1.1646 | 0 (disarmed) | Still DISARMED by hand (intended, no buys until re-armed); LEDGER NEW BREAK 1→2 (up, no error recorded); enrich fails 0, sampleFails 0 (no 429s); census gaps 28→40; wallet unchanged; no failed orders; bot ready, not paused, data fresh (12:09); page status refreshed (trades unchanged) |
 | 9 Dec 10:21 | 0 | 0 | 0 | 1.1646 | 0 (disarmed) | Still DISARMED by hand (intended, no buys until re-armed); LEDGER NEW BREAK 0→1 (up, no error recorded); enrich fails 0, sampleFails 0 (no 429s since restart); census gaps 6→28; wallet unchanged; no failed orders; bot ready, not paused, data fresh (10:09); page status refreshed (trades unchanged) |
