@@ -14,6 +14,8 @@ async function get(path) { stats.calls++; const ac = new AbortController(), tm =
   try { const r = await fetch(REST + path, { headers: { "x-api-key": KEY }, signal: ac.signal }); if (!r.ok) throw new Error("http " + r.status); return await r.json(); }
   catch (e) { stats.errors++; stats.last_error = String(e.message).slice(0, 80); return null; } finally { clearTimeout(tm); } }
 const userInfo = async (u) => { const j = await get(`/twitter/user/info?userName=${encodeURIComponent(u)}`); const d = j?.data; return d ? { user: d.userName, followers: d.followers ?? null } : null; };
+/** the linked tweet as TwitterAPI.io returns it (STORY, owner 9 Dec 2026): text, author, counts, media, what it quotes / reposts / replies to */
+export async function tweetRaw(id) { if (!KEY || !/^\d{6,25}$/.test(String(id))) return null; const j = await get(`/twitter/tweets?tweet_ids=${id}`); return j?.tweets?.[0] || null; }
 export function parseLink(link) { if (!link) return null; const s = String(link); const t = s.match(/(?:x|twitter)\.com\/([A-Za-z0-9_]{1,20})\/status(?:es)?\/(\d{6,25})/i); if (t) return { kind: "tweet", user: t[1], id: t[2] };
   const c = s.match(/(?:x|twitter)\.com\/i\/communities\/(\d+)/i); if (c) return { kind: "community", id: c[1] }; const p = s.match(/(?:x|twitter)\.com\/([A-Za-z0-9_]{1,20})\/?(?:\?|$)/i); return p && !/^(i|home|search|intent)$/i.test(p[1]) ? { kind: "profile", user: p[1] } : null; }
 /** @returns {Promise<{ ok, link, accounts: [{user, followers, how}], best, tweet }>} */

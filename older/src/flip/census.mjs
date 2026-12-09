@@ -10,7 +10,7 @@
 //     says which, per result. A gap stays unknown; nothing missing is written as zero.
 // WHAT IT CANNOT SEE: token transfers (only curve trades are in the stream — a creator moving tokens to another wallet is not seen: "disposed"
 // means SOLD on the curve); wallets are not people; prices after migration (the coin leaves the curve: later results are "unknown").
-const SUPPLY = 1e9, DEADLINES = [20, 30, 60, 120, 180], REFS = [20, 60], STREAM_S = 185, END_S = 3600, LATE_OK_MS = 1500, MIG = { vS: 115.005359056, vT: 279900000 };
+const SUPPLY = 1e9, DEADLINES = [20, 30, 60] /* owner 9 Dec 19:38 UK: the 120 s and 180 s readings dropped — the stream ends at 65 s to save Helius credits */, REFS = [20, 60], STREAM_S = 65, END_S = 3600, LATE_OK_MS = 1500, MIG = { vS: 115.005359056, vT: 279900000 };
 export const CENSUS_V = 1;
 
 export class Census {
