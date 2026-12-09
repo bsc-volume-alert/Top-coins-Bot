@@ -1,5 +1,5 @@
 {
- "checked": "9 Dec 2026, 20:43 UK",
+ "checked": "9 Dec 2026, 21:43 UK",
  "note": "Research list kept by hand: what each new coin claims to do, read from its X account and website only. No app was used and no audit was seen. Not advice.",
  "coins": [
   {
@@ -166,6 +166,17 @@
    "country": "",
    "nch": null,
    "site": ""
+  },
+  {
+   "sym": "GRYD",
+   "token": "0x88149f57463945e4354b8cfa48e5e523c5effd2f",
+   "v": "no",
+   "what": "Coin using the name of an Indian Web3 community (GRYD, a Polkadot-funded builders group)",
+   "why": "Its X link is that community's 2023 account, which says nothing about Elysium or Hyperliquid — a borrowed identity; based in India",
+   "risk": "",
+   "country": "India (from its own bio)",
+   "nch": null,
+   "site": "https://www.gryd.wtf/"
   }
  ]
 }
