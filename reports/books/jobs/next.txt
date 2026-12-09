@@ -1,1 +1,1 @@
-jp193823 jd_probe.mjs DB BAr5csYtpWoNpwhUjixX7ZPHXkUciFZzjBp9uNxZXJPh 5
+jd194020 jd_coins.mjs DB BAr5csYtpWoNpwhUjixX7ZPHXkUciFZzjBp9uNxZXJPh 10
