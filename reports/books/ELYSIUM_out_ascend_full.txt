@@ -1,0 +1,86 @@
+job ac185042 · montra_ascend.mjs DB · started 2026-12-09 18:50:51 UTC
+head block 21065255 · HYPE $63.0425 · KNTQ $0.191429 (today's prices used for every reading) · pool creations paired with wrapped HYPE or KNTQ: 10589 · through the Ascend hook: 5822 · first 04 Nov, 15:08 · newest 09 Dec, 18:26 · RPC calls 96
+trades read for the newest 5822 of 5822 launches · 746580 trades · RPC calls 379 · 399 s
+
+== A. ALL ASCEND LAUNCHES READ, BY AGE ("buy all" = equal stake at each coin's first traded price, before the launchpad's ~2% fee each way)
+  everything read        launches  5822 · never traded 1129 · 20+ trades 1132 · peaked $20K+ 157 · $100K+  38 · $1M+  6 · NOW $20K+  11 · $100K+  6 · buy all & hold: average 1.28x, typical 0.97x · ever 2x 11.4% · 5x 4.3% · 10x 2.1%
+  last 24 hours          launches    23 · never traded    2 · 20+ trades    1 · peaked $20K+   1 · $100K+   1 · $1M+  0 · NOW $20K+   1 · $100K+  1 · buy all & hold: average 2.44x, typical 0.95x · ever 2x 4.8% · 5x 4.8% · 10x 4.8%
+  last 7 days            launches   473 · never traded   66 · 20+ trades   90 · peaked $20K+  15 · $100K+   5 · $1M+  0 · NOW $20K+   2 · $100K+  1 · buy all & hold: average 1.07x, typical 0.96x · ever 2x 11.8% · 5x 3.7% · 10x 2.2%
+  7 to 14 days ago       launches   562 · never traded  107 · 20+ trades  126 · peaked $20K+  25 · $100K+   6 · $1M+  1 · NOW $20K+   3 · $100K+  1 · buy all & hold: average 2.72x, typical 0.97x · ever 2x 10.5% · 5x 4.8% · 10x 3.3%
+  14 to 30 days ago      launches  1323 · never traded  361 · 20+ trades  227 · peaked $20K+  31 · $100K+   8 · $1M+  2 · NOW $20K+   4 · $100K+  2 · buy all & hold: average 1.45x, typical 0.96x · ever 2x 10.1% · 5x 3.6% · 10x 1.7%
+  older than 30 days     launches  3464 · never traded  595 · 20+ trades  689 · peaked $20K+  86 · $100K+  19 · $1M+  3 · NOW $20K+   2 · $100K+  2 · buy all & hold: average 1.02x, typical 0.98x · ever 2x 12.0% · 5x 4.5% · 10x 2.0%
+
+== B. LAUNCHES PER DAY, LAST 14 DAYS (UK days)
+  09 Dec · launches   15 · with 20+ trades   0 · peaked $20K+  0 · $100K+  0 · worth $20K+ now  0
+  08 Dec · launches   34 · with 20+ trades   9 · peaked $20K+  1 · $100K+  1 · worth $20K+ now  1
+  07 Dec · launches   49 · with 20+ trades  13 · peaked $20K+  3 · $100K+  1 · worth $20K+ now  0
+  06 Dec · launches   44 · with 20+ trades   8 · peaked $20K+  2 · $100K+  1 · worth $20K+ now  0
+  05 Dec · launches   14 · with 20+ trades   4 · peaked $20K+  1 · $100K+  1 · worth $20K+ now  0
+  04 Dec · launches   55 · with 20+ trades   7 · peaked $20K+  0 · $100K+  0 · worth $20K+ now  0
+  03 Dec · launches   93 · with 20+ trades  18 · peaked $20K+  2 · $100K+  0 · worth $20K+ now  0
+  02 Dec · launches  310 · with 20+ trades  63 · peaked $20K+ 10 · $100K+  2 · worth $20K+ now  2
+  01 Dec · launches  102 · with 20+ trades  19 · peaked $20K+  4 · $100K+  2 · worth $20K+ now  0
+  30 Nov · launches  129 · with 20+ trades  16 · peaked $20K+  6 · $100K+  0 · worth $20K+ now  0
+  29 Nov · launches  125 · with 20+ trades  42 · peaked $20K+  8 · $100K+  1 · worth $20K+ now  0
+  28 Nov · launches   37 · with 20+ trades   9 · peaked $20K+  2 · $100K+  1 · worth $20K+ now  1
+  27 Nov · launches   23 · with 20+ trades   7 · peaked $20K+  0 · $100K+  0 · worth $20K+ now  0
+  26 Nov · launches    3 · with 20+ trades   1 · peaked $20K+  1 · $100K+  1 · worth $20K+ now  1
+  25 Nov · launches    2 · with 20+ trades   0 · peaked $20K+  0 · $100K+  0 · worth $20K+ now  0
+
+== C. EXIT RULES on every traded launch (equal stake at the first traded price; fees not taken off)
+  last 7 days (386 coins a day or more old):
+    sell after 1 h      average 1.41x, typical 0.96x, winners 8.3%
+    sell after 6 h      average 1.37x, typical 0.96x, winners 4.9%
+    sell after 24 h     average 1.15x, typical 0.96x, winners 2.6%
+    sell at  2x, else after 24 h   average 1.08x, typical 0.96x, winners 12.2% · reached 2x in 24 h: 12.2%
+    sell at  5x, else after 24 h   average 1.10x, typical 0.96x, winners 3.9% · reached 5x in 24 h: 3.6%
+    sell at 10x, else after 24 h   average 1.15x, typical 0.96x, winners 2.8% · reached 10x in 24 h: 2.1%
+    hold to now         average 1.00x, typical 0.96x, winners 2.3%
+  7 to 30 days ago (1417 coins a day or more old):
+    sell after 1 h      average 1.75x, typical 0.97x, winners 4.7%
+    sell after 6 h      average 1.83x, typical 0.97x, winners 3.8%
+    sell after 24 h     average 1.89x, typical 0.97x, winners 3.1%
+    sell at  2x, else after 24 h   average 1.05x, typical 0.98x, winners 10.9% · reached 2x in 24 h: 10.2%
+    sell at  5x, else after 24 h   average 1.11x, typical 0.97x, winners 5.4% · reached 5x in 24 h: 4.0%
+    sell at 10x, else after 24 h   average 1.15x, typical 0.97x, winners 3.7% · reached 10x in 24 h: 2.2%
+    hold to now         average 1.86x, typical 0.97x, winners 1.6%
+  older than 30 days (2863 coins a day or more old):
+    sell after 1 h      average 1.33x, typical 0.99x, winners 8.7%
+    sell after 6 h      average 1.46x, typical 0.98x, winners 7.4%
+    sell after 24 h     average 1.48x, typical 0.98x, winners 6.3%
+    sell at  2x, else after 24 h   average 1.08x, typical 0.99x, winners 12.7% · reached 2x in 24 h: 11.2%
+    sell at  5x, else after 24 h   average 1.13x, typical 0.98x, winners 7.7% · reached 5x in 24 h: 3.9%
+    sell at 10x, else after 24 h   average 1.14x, typical 0.98x, winners 6.6% · reached 10x in 24 h: 1.7%
+    hold to now         average 1.02x, typical 0.98x, winners 2.0%
+
+== D. ASCEND COINS WORTH $20K+ NOW, OR THAT PEAKED AT $300K+ (21) — biggest now first
+   coin         launched (UK)   pair  trades 1st min   start      1 h     24 h     peak peak after      now now÷start  last trade
+   ICE          28 Nov, 20:07   KNTQ   51376      96   $4.6K   $1.19M   $1.75M   $7.01M      5.2 d   $3.52M    772.7x  09 Dec, 18:48 · 0x49c08c6bb912f512a467a2973fb93cb2c91436de
+   POCKET       10 Nov, 20:05   HYPE   23860     109   $9.9K  $851.7K   $1.67M   $3.95M     22.0 d   $1.83M    184.2x  09 Dec, 18:42 · 0xf0394d1e25be152c9746791f5da3b287743f0e52
+   HI           10 Nov, 10:48   HYPE   91738      17   $3.7K   $1.74M   $1.85M   $2.50M     10.0 h   $1.01M    271.0x  09 Dec, 18:49 · 0xc75f783646739542c1e3680fd64424a0c4088d69
+   e/acc        04 Nov, 16:39   HYPE   41026      14   $3.5K   $68.0K   $1.30M   $9.51M      3.8 d  $415.5K    117.7x  09 Dec, 18:48 · 0x8df4f39d592de2aaee15838b265c2392d19a4128
+   SOTTO        08 Dec, 20:44   HYPE    4114     341   $4.4K   $53.1K        –  $179.9K      1.8 h  $140.6K     32.0x  09 Dec, 18:50 · 0x4af512645a5468aa89652e993ee4c9ba62739012
+   MAXIMUS      05 Nov, 02:29   HYPE    6863      15   $3.1K    $3.2K    $8.0K  $641.0K      8.1 d  $122.7K     39.2x  09 Dec, 17:42 · 0xeb8bcc0fde0e76d26f1fbcb38bf476c837b92927
+   SMOOR        17 Nov, 11:57   HYPE    9134       5   $3.7K   $60.4K   $69.0K  $326.2K      9.9 d   $80.7K     21.8x  09 Dec, 12:08 · 0x0c4cb3d13067bd5d86a857f3344a47ecc7160c02
+   PERP         19 Nov, 23:04   HYPE    7774      54   $3.7K   $49.5K   $74.8K  $392.4K      7.0 d   $69.8K     18.7x  09 Dec, 16:39 · 0x231e303fc99f8ff35fb089c707981e3767d4e6b7
+   INDEX        02 Dec, 21:19   HYPE    7715      27   $3.8K   $40.2K  $126.8K  $283.3K      2.9 h   $44.0K     11.7x  09 Dec, 18:49 · 0xbdf7119c6fa191ea0576792910c8db8ca3f0e801
+   Prp          26 Nov, 21:41   KNTQ   15159      42   $1.6K   $13.4K   $19.8K  $344.4K      2.9 d   $30.7K     18.7x  09 Dec, 18:48 · 0x4ca45116bd1c26a803fbeae6101ab8aaa331375c
+   TREMOR       02 Dec, 03:05   HYPE    9180      52   $3.7K   $84.4K  $372.4K  $411.1K     17.4 h   $25.9K      7.1x  09 Dec, 14:47 · 0x5b601a07748ce9868dd46012ebc7f7ecfb640871
+   AEGIS        05 Dec, 22:34   HYPE   17560     147   $4.6K  $221.8K   $72.2K  $442.0K      3.3 h   $12.7K      2.8x  09 Dec, 17:14 · 0x0b2b4f680f75a9893a0b0796fe43073b5a1ea377
+   !            06 Nov, 04:00   HYPE   11827       3   $3.0K   $19.6K   $23.9K  $319.3K      3.6 d   $12.4K      4.1x  09 Dec, 17:45 · 0xe3085dc15d4697d418d1391ca9090b2576354f0d
+   AETHER       08 Nov, 20:05   HYPE   24281       4   $3.0K  $318.4K  $882.8K   $1.39M     22.8 h   $11.5K      3.8x  09 Dec, 18:36 · 0xf31bced2ea8f160052d54c8a3fd03381fedd8e0d
+   NMEOWS       05 Nov, 06:54   HYPE   11594       2   $3.1K    $3.1K  $153.4K  $786.9K      3.2 d   $11.2K      3.6x  09 Dec, 12:38 · 0xc6088be9c99787463a5fc655091e589cb0da0c3a
+   MOTION       07 Dec, 22:17   HYPE   11130     559   $4.3K  $271.7K   $46.5K  $363.8K      2.0 h    $8.3K      1.9x  09 Dec, 18:41 · 0xde38f0e5f6597075ba94401137d279a1037898a7
+   PRINT        09 Nov, 06:19   HYPE    6907     194   $3.7K  $263.7K  $136.4K  $341.4K      3.2 h    $6.0K      1.6x  09 Dec, 03:52 · 0xcfe3596d492f3ec75a95fb22d5caa92415c8b13d
+   Melyon       29 Nov, 19:51   KNTQ    8259     177   $3.9K  $140.0K   $74.9K  $388.5K     12 min    $4.6K      1.2x  09 Dec, 15:37 · 0x2449631e56494cfd6b54486cfaeefb2e6473cf05
+   A/ACC        08 Nov, 14:38   HYPE   31413      47   $3.3K   $1.40M   $1.24M   $2.61M      2.3 h    $3.3K      1.0x  09 Dec, 10:44 · 0xaacc5bc6ea24cb753e5c2d48c88f7e361a50aacc
+   PINDAR       12 Nov, 17:18   HYPE    3259     755   $3.7K    $4.0K    $3.3K  $350.4K      0 min    $3.3K      0.9x  29 Nov, 12:43 · 0x9fb6b2c2f6891dd521205fc5bae9a6a66b3f0d0c
+   MTRL         10 Nov, 20:13   KNTQ   12319     255   $1.6K   $53.4K   $18.9K  $336.4K      3.0 h    $2.5K      1.6x  08 Dec, 17:50 · 0x5c5a1106a4e2a9ca5fadab22d6a7dbed89a11bda
+
+== E. WHAT THE WINNERS LOOKED LIKE EARLY · coins worth $100K+ now: 6 · first-minute trades typical 96 (others with 5+ trades: 6) · market cap after 1 h typical $851.7K (others $3.0K) · pair: HYPE 5, KNTQ 1 (all launches: HYPE 5287, KNTQ 535)
+  FILTER "worth $10.0K+ one hour after launch" (78 coins a day or more old) → buy then: hold to now average 0.39x, typical 0.17x, up 9.0% · sell 23 h later average 1.11x, typical 0.39x
+  FILTER "worth $20.0K+ one hour after launch" (48 coins a day or more old) → buy then: hold to now average 0.43x, typical 0.12x, up 12.5% · sell 23 h later average 1.28x, typical 0.53x
+  FILTER "worth $50.0K+ one hour after launch" (22 coins a day or more old) → buy then: hold to now average 0.65x, typical 0.06x, up 18.2% · sell 23 h later average 1.78x, typical 0.53x
+
+RPC calls 400 · 403 s
+finished 2026-12-09 18:57:34 UTC (exit 0)
