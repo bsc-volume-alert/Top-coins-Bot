@@ -469,3 +469,6 @@ Wallet after the test 0.878 HYPE. Real totals 8 Dec: Montra tests −0.0198 (4) 
 
 
 **9 Dec 04:25 website:** owner 04:21 "change it to every 1 minute" — top-50 GMGN refresh 5 min → 1 min (2 calls a minute; GMGN skill docs: rank route weight 1, limiter rate 20 / capacity 20). One price per 5 min kept for the 12 h column; on a rate refusal nothing is sent for 5 min. Recorder only; trader untouched.
+
+
+**9 Dec 05:02 website:** owner 04:57 — every heading of the top-50 table now sorts: market cap, created (newest), 1 h, 6 h, 12 h, 24 h, followed by (count of watched followers); tapping the same heading again flips it (least / oldest / biggest fall); empty values go last. Buttons "Newest first" and "Most followed" added. Recorder only.
