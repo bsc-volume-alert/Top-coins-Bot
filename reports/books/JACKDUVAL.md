@@ -101,3 +101,22 @@ Owner dropped the copy-the-bundle idea ("no point, we want profit") and asked to
 - Chain as it stands: DHr6 creates + 5 launch-block wallets → ~5.6 s later the bundle of 7 → ~20 s after that Jack's public wallet → 100–600 followers → dump. One operation is the simplest reading; no money link checked between DHr6 and the 7 yet.
 - Nobody "copy-trades into" the bundle: the only consistent wallets ahead of it are the launcher's own. The upstream signal is "DHr6UA created a coin".
 - Proposed test (waiting for the owner): every DHr6 launch in the last 5 days, buy 2–5 slots after launch, exits at bundle / Jack's buy +5 s / 2x, split by whether the bundle came.
+
+## 10 Dec 2026 05:07–05:45 UK — launch-sniping test on the launcher DHr6UA… (owner's go 05:07; tool jd_launch.mjs; final job jl053805)
+- First run (jl050859) was cut off at 05:12 by a bot redeploy from another chat (pm2 log: older / older-pub exited via SIGINT at 04:06, 04:52, 05:12, 05:27 — deliberate restarts, exit 0; no out-of-memory lines; 2.3 GB free). Not caused by the job. LESSON: a redeploy kills the running research job and leaves a .txt.tmp; just repost.
+- Second run's averages were distorted by a few bad price prints (2–6x swings between entry delays); third run uses trades ≥0.1 SOL, the middle price of the entry slot +2, and shows averages capped at 5x. Figures below are from the third run.
+- 181 confirmed DHr6 launches in 5 days (17–60 a UK day). Bundle of 7 came on 93 (51%), median 6.8 s after launch (within 16 s on 70). Jack bought on 89 (49%), median 29.6 s after launch. Launch block: median 3.0 SOL bought; the launcher or its 5 launch wallets start SELLING a median 2.0 s after launch. Buyers in 10 min: 226 with the bundle, 56 without.
+- Price from entry (1.2–2 s after launch): reached 2x on 33%, 2x without first falling 30% on 23%; median high 1.43–1.48x, median low ~0.5x.
+- Exits (181 trades, 7% round trip, capped avg):
+  | exit | 0.4 s | 1.2 s | 2 s | 3.2 s |
+  |---|---|---|---|---|
+  | 2x or −30% stop | −20.0% | −12.7% | −13.2% | −17.3% |
+  | 1.3x or −25% stop | −21.4% | −15.9% | −15.9% | −19.0% |
+  | ~1 s after the bundle buys (30 s if none) | +0.7% | +5.2% | +5.9% | +0.9% |
+  | 5 s after Jack's buy (60 s if none) | −1.9% | +2.4% | +3.2% | −1.2% |
+  | hold 30 s | −4.0% | −0.8% | −0.6% | −3.8% |
+  | watch rule (bundle within 16 s → sell 5 s after Jack; none → sell at 16 s) | +0.2% | +5.0% | +5.6% | +0.8% |
+- "Sell ~1 s after the bundle" at 1.2–2 s entry: avg 1.12–1.13x, median 1.09–1.16x, win 51–52%. Bundle came: 1.60x, 96% win. Didn't: 0.62–0.63x.
+- Watch rule by UK day at 0.1 SOL (1.2 s entry): 5 Dec −0.01, 6 Dec +0.12, 7 Dec −0.30, 8 Dec +0.76, 9 Dec +0.19, 10 Dec +0.71 = +1.47 SOL on 181 trades.
+- VERDICT: the first test in this study that is positive on paper, but thin (+5% a trade) and only in a 1.2–2 s entry window; outside it ≈ 0. Everything rides on the bundle arriving (a coin flip, unknown at entry). Not in the figures: real landing delay and slippage in the first seconds (7% is probably too low there), our own price impact, failed transactions. Fixed 2x targets lose.
+- Proposed (waiting for the owner): a live PAPER book on the bot — buy when DHr6 creates, sell ~1 s after the 3rd bundle wallet buys, else at 16 s — recording real landing delay; no real money until the paper fills match.
