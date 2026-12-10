@@ -1,0 +1,56 @@
+job hd000245 · montra_hold.mjs DB · started 2026-12-09 00:02:50 UTC
+recorder has 171 Montra coins that reached $20K · HYPE $59.2205 (today's price used for every reading) · 0.1142 s a block · head 20447267
+read 171 coins · RPC calls 1041 · 254 s
+
+== A. HOW MANY HOLD after first reaching $20K (coins old enough for each check)
+  1 h later: 105 coins · still $20K+ 23 (22%) · $50K+ 5 · $100K+ 4 · under $5K 48 (46%) · typical $7.6K
+  6 h later: 110 coins · still $20K+ 20 (18%) · $50K+ 3 · $100K+ 3 · under $5K 62 (56%) · typical $3.9K
+  24 h later: 110 coins · still $20K+ 10 (9%) · $50K+ 4 · $100K+ 3 · under $5K 82 (75%) · typical $2.7K
+
+== B. WHAT THE HOLDERS DID NEXT — a coin passes the filter if its market cap at the check is inside the band; "later" = its market cap now (or at 24 h where shown)
+  filter | coins passing | later ≥2× the check price | later up at all | later lost half or more | typical later ÷ check | best
+  held $20.0K+ at 1 h → at 6 h |  22 | 0 (0%) | 6 (27%) | 4 (18%) | 0.84× | 1.7×
+  held $20.0K–$100.0K at 1 h → at 6 h |  19 | 0 (0%) | 4 (21%) | 4 (21%) | 0.80× | 1.5×
+  held $50.0K+ at 1 h → at 6 h |   4 | 0 (0%) | 2 (50%) | 1 (25%) | 1.37× | 1.7×
+  held $100.0K+ at 1 h → at 6 h |   3 | 0 (0%) | 2 (67%) | 0 (0%) | 1.37× | 1.7×
+  held $20.0K+ at 1 h → now |  21 | 1 (5%) | 3 (14%) | 13 (62%) | 0.28× | 2.5×
+  held $20.0K–$100.0K at 1 h → now |  18 | 1 (6%) | 3 (17%) | 11 (61%) | 0.38× | 2.5×
+  held $50.0K+ at 1 h → now |   4 | 0 (0%) | 0 (0%) | 2 (50%) | 0.54× | 0.6×
+  held $100.0K+ at 1 h → now |   3 | 0 (0%) | 0 (0%) | 2 (67%) | 0.11× | 0.6×
+  held $20.0K+ at 6 h → at 24 h |  19 | 1 (5%) | 4 (21%) | 9 (47%) | 0.55× | 2.2×
+  held $20.0K–$100.0K at 6 h → at 24 h |  16 | 1 (6%) | 3 (19%) | 8 (50%) | 0.55× | 2.2×
+  held $50.0K+ at 6 h → at 24 h |   3 | 0 (0%) | 1 (33%) | 1 (33%) | 0.55× | 1.1×
+  held $100.0K+ at 6 h → at 24 h |   3 | 0 (0%) | 1 (33%) | 1 (33%) | 0.55× | 1.1×
+  held $20.0K+ at 6 h → now |  19 | 1 (5%) | 4 (21%) | 13 (68%) | 0.24× | 3.0×
+  held $20.0K–$100.0K at 6 h → now |  16 | 1 (6%) | 4 (25%) | 11 (69%) | 0.39× | 3.0×
+  held $50.0K+ at 6 h → now |   3 | 0 (0%) | 0 (0%) | 2 (67%) | 0.06× | 0.7×
+  held $100.0K+ at 6 h → now |   3 | 0 (0%) | 0 (0%) | 2 (67%) | 0.06× | 0.7×
+  held $20.0K+ at 24 h → now |   8 | 1 (13%) | 2 (25%) | 5 (63%) | 0.49× | 2.0×
+  held $20.0K–$100.0K at 24 h → now |   6 | 1 (17%) | 2 (33%) | 3 (50%) | 0.97× | 2.0×
+  held $50.0K+ at 24 h → now |   3 | 0 (0%) | 1 (33%) | 2 (67%) | 0.24× | 1.3×
+  held $100.0K+ at 24 h → now |   2 | 0 (0%) | 0 (0%) | 2 (100%) | 0.24× | 0.2×
+
+== C. EVERY COIN STILL $20K+ SIX HOURS AFTER REACHING $20K (oldest first) — creator buy · time from launch to $20K · market cap at 1 h / 6 h / 24 h / now · peak
+  OFR            12-02 16:07 · creator   1.0 · to $20K in 11 s · $31.4K / $21.7K / $11.9K / $3.2K · peak $51.0K
+  HELIOS         12-02 16:43 · creator  35.0 · to $20K in 3 min · $140.7K / $192.9K / $106.8K / $6.2K · peak $321.7K
+  KLEND          12-02 19:06 · creator   1.0 · to $20K in 41 min · $12.4K / $20.1K / $8.5K / $2.5K · peak $25.8K
+  KURVO          12-02 20:12 · creator  17.3 · to $20K in 4 min · $54.7K / $24.1K / $30.6K / $29.6K · peak $187.9K
+  ELIZE          12-03 03:24 · creator   0.2 · to $20K in 7.3 h · $19.4K / $20.5K / $8.7K / $5.0K · peak $29.1K
+  QLC            12-03 15:04 · creator  24.8 · to $20K in 23 min · $36.6K / $25.4K / $2.5K / $2.5K · peak $56.5K
+  LETHE          12-03 19:53 · creator  24.9 · to $20K in 2 min · $21.9K / $26.0K / $20.8K / $42.7K · peak $62.5K
+  TRBN           12-03 22:22 · creator  21.3 · to $20K in 4 s · $28.8K / $31.1K / $24.2K / $3.2K · peak $47.9K
+  TFG            12-06 01:04 · creator   0.0 · to $20K in 8 min · $30.7K / $25.8K / $2.5K / $2.5K · peak $47.7K
+  MANT3L         12-06 11:29 · creator   1.0 · to $20K in 87 min · $15.4K / $30.3K / $28.6K / $12.5K · peak $60.5K
+  HERMES         12-06 19:25 · creator   0.9 · to $20K in 2 min · $299.3K / $518.3K / $136.1K / $32.6K · peak $593.5K
+  MKRV           12-07 01:57 · creator   0.9 · to $20K in 13.4 h · $15.7K / $21.1K / $4.4K / $3.7K · peak $24.1K
+  ECHO           12-07 05:26 · creator  21.9 · to $20K in 36 min · $22.9K / $22.2K / $3.8K / $2.9K · peak $56.1K
+  ABLION         12-07 10:57 · creator   1.3 · to $20K in 12.1 h · $45.2K / $37.2K / $83.2K / $112.1K · peak $158.2K
+  PALANTIS       12-07 11:27 · creator   0.5 · to $20K in 56 min · $9.0K / $26.7K / $29.3K / $14.4K · peak $99.2K
+  PAPR           12-07 13:17 · creator   0.4 · to $20K in 5 min · $26.2K / $27.3K / $22.5K / $47.1K · peak $76.8K
+  SOLVE          12-07 15:51 · creator  34.6 · to $20K in 3 s · $328.1K / $280.6K / $298.5K / $187.9K · peak $444.8K
+  MONARA         12-07 20:57 · creator  22.8 · to $20K in 25 min · $28.1K / $27.1K / $12.2K / $10.7K · peak $35.1K
+  Diogenes       12-07 23:58 · creator   0.5 · to $20K in 6.8 h · $23.9K / $35.6K / $16.1K / $16.0K · peak $43.6K
+  LXM            12-08 17:14 · creator  13.3 · to $20K in 4 min · $30.5K / $24.2K /    –   / $23.2K · peak $57.2K
+
+== D. COINS THAT DID NOT HOLD AT 6 H: 90 · of these now back above $20K: ARCA
+finished 2026-12-09 00:07:05 UTC (exit 0)

@@ -1,0 +1,14 @@
+// READ-ONLY (6 Dec 2026): find Flap's launch contract on BSC and print its event shapes so they can be decoded. Free public RPC only; no key, no database.
+// usage: node flap_find.mjs DB [candidate portal address]
+const RPC = "https://bsc-rpc.publicnode.com"; let id = 0; const nap = (ms) => new Promise((r) => setTimeout(r, ms));
+async function rpc(method, params) { for (let i = 0; i < 3; i++) { try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++id, method, params }), signal: AbortSignal.timeout(25000) }); const j = await r.json(); if (j.error) throw new Error(j.error.message); return j.result; } catch (e) { if (i === 2) throw e; await nap(800); } } }
+const hex = (n) => "0x" + n.toString(16), num = (h) => parseInt(h, 16), latest = num(await rpc("eth_blockNumber", []));
+const TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef", ZERO_T = "0x" + "0".repeat(64);
+const cands = new Set([(process.argv[3] || "0xe2ce6ab80874fa9fa2aae65d277dd6b8e65c9de0").toLowerCase()]);
+// a Flap coin seen on 5 Dec (Artex, ~42 min old at block 137601672): its mint transaction names the launcher
+try { const a = 137601672 - 9000, l = await rpc("eth_getLogs", [{ address: "0x1c9c0d2fb9bd9e33729c2784dae2586eb1a27777", topics: [TRANSFER, ZERO_T], fromBlock: hex(a), toBlock: hex(a + 9000) }]);
+  if (l[0]) { const tx = await rpc("eth_getTransactionByHash", [l[0].transactionHash]), rc = await rpc("eth_getTransactionReceipt", [l[0].transactionHash]); console.log(`Artex mint tx → to ${tx.to} · selector ${tx.input.slice(0, 10)} · logs from: ${[...new Set(rc.logs.map((x) => x.address))].join(", ")}`); cands.add(tx.to.toLowerCase()); for (const x of rc.logs) cands.add(x.address.toLowerCase()); } else console.log("Artex mint not found in the range"); } catch (e) { console.log("Artex lookup:", e.message); }
+cands.delete("0x1c9c0d2fb9bd9e33729c2784dae2586eb1a27777");
+for (const c of cands) { try { const logs = await rpc("eth_getLogs", [{ address: c, fromBlock: hex(latest - 2000), toBlock: hex(latest) }]); const by = new Map(); for (const l of logs) { if (!by.has(l.topics[0])) by.set(l.topics[0], []); by.get(l.topics[0]).push(l); }
+    console.log(`\n== ${c}: ${logs.length} logs in 2000 blocks (15 min) → ${(logs.length * 96).toLocaleString()} a day · ${logs.reduce((s, l) => s + JSON.stringify(l).length + 90, 0) * 96 / 1e6 | 0} MB a day ==`);
+    for (const [t, a] of [...by.entries()].sort((x, y) => y[1].length - x[1].length).slice(0, 12)) { const l = a[0], w = []; for (let i = 0; i < Math.min(12, (l.data.length - 2) / 64); i++) w.push(l.data.slice(2 + 64 * i, 66 + 64 * i).replace(/^0+(?=.)/, "")); console.log(`  ${t.slice(0, 18)} × ${a.length} · indexed topics ${l.topics.length - 1} · data words ${(l.data.length - 2) / 64}: ${w.join(" | ")}`); } } catch (e) { console.log(`${c}: ${e.message}`); } }

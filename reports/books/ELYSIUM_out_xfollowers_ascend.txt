@@ -1,0 +1,143 @@
+job xr003935 · montra_xfollowers.mjs DB ICE POCKET HI VS MOTION AEGIS INDEX MONETA · started 2026-12-09 00:40:35 UTC
+STRONG ICE        $2.93M · ascend · @Icebergdotcash · 5458 followers read
+STRONG POCKET     $1.72M · ascend · @pocketcoded · 973 followers read
+STRONG HI          $942K · ascend · @HyperFlow_fun · 1586 followers read
+weak   MOTION       $36K · ascend · @motiondotxyz · 321 followers read
+weak   MONETA       $26K · ascend · @monetastrade · 207 followers read
+
+== 1. WATCHED ACCOUNTS among the followers (position = how recent: 1 is the newest follower)
+  ICE      @0xOmnia (#475 of 5458), @analyzationz (#2883 of 5458), @CryptoTomYT (#5292 of 5458)
+  POCKET   @analyzationz (#529 of 973), @fiatpsychopomp (#532 of 973), @CaramelCoffee (#554 of 973), @chiefkeith1000 (#555 of 973), @CryptoTomYT (#867 of 973)
+  HI       @analyzationz (#178 of 1586), @CryptoTomYT (#334 of 1586)
+  MOTION   @0xoryx (#135 of 321), @CryptoTomYT (#255 of 321)
+  MONETA   none
+
+== 2. THE 25 BIGGEST ACCOUNTS following each strong coin (their own follower count)
+  ICE:
+    @TeoMercer         1932700 · also follows: HI, MOTION · "Crypto creator and marketing strategist. Content, KOL campaigns and project grow"
+    @tripleK31         1252961 · also follows: MONETA · "Web3 Marketing Expert 🚀 | Crypto Influencer| Bitcoin Advocate ₿ |🎯 Precision •"
+    @ShibaInuHodler     484190 · also follows: – · "#SHIB OG. Not investment advice. https://t.co/j2SK0Jw9rS"
+    @pump_okLaly        383875 · also follows: – · "Crypto Queen #memecoin lover 💖| $SOL #Web3 #CTO $BTC | 🇸🇪🌐| My routine? Sky "
+    @Dylan_HODL         342218 · also follows: MOTION · "Helping crypto projects get seen. Since 2019. Tg: Rossi_Dylan"
+    @WAGMIShills        335711 · also follows: – · "Your memecoin’s favorite hype machine. 💣 Spotlighting crypto bots, sniper tools"
+    @btcoinmag          271264 · also follows: – · "Exploring crypto, $ZEC $HYPE . Early trends. Deep research. Sharing opportunitie"
+    @sanyi_eth_         268471 · also follows: – · "allin @HyperliquidX 努力做一个alpha博主，所有的推文都不构成投资建议 带🍚的推文是恰饭，不带的是正常的推文 #版本弃子 #链上电子乞丐"
+    @cryptoomonarch     263300 · also follows: POCKET, HI, MONETA · "Born in the trenches. Built for the millions. | Memecoin OG. DMs open for Busine"
+    @Yourpop8           250770 · also follows: – · "Love discussing crypto and current events! Everything tweeted is NOT financial a"
+    @altcoinbear1       248516 · also follows: POCKET, MOTION, MONETA · "All-time Crypto Promoter | 🖼️ NFT Specialist | Web3 gaming growth| Turn dreams "
+    @MaisonGhost        241995 · also follows: – · "professional degen // @polymarket @flapdotsh // dm for business"
+    @0xKevlar           218912 · also follows: HI · "Politics, viral news, and whatever’s happening | Investor & Financial Analyst | "
+    @ThePepeARMY        213809 · also follows: – · "Official Page🏧Crypto Investor & Web3 Explorer DM FOR 🚀📨 armypepe181@gmail.com"
+    @Defi_Baron14       209062 · also follows: HI · "Elite Crypto Marketer ⚡ | Premium Reach 💎 | Baron Behind Viral Launches | DM 📩"
+    @_Niss0             208837 · also follows: MONETA · "💎 Bitcoin Lover || Passionate about Crypto & Web3 ||⚡Marketing that delivers re"
+    @JanaCryptoQueen    194221 · also follows: POCKET, HI · "Self improvement, Crypto and AI | @BCGame Baddie Boss Ex mining engineer from Br"
+    @CryptoGorilla      192489 · also follows: – · "Your #1 source for crypto, memecoin and NFT news Livestream Mon/Wed/Fri @ 11am E"
+    @BangBorscs         188327 · also follows: MONETA · "🚀 Crypto & Web3 Growth Strategist 📈 Community • Marketing • Partnerships 🎙 AM"
+    @CryptoPicsou       180592 · also follows: – · "Trading crypto 24/7. Building @IntelTrade."
+    @gem_insider        165529 · also follows: – · "Crypto Investor since 2017. Post wins every day. Find 10X even on a bear market "
+    @0o20_              153593 · also follows: MOTION · "Riding the Bitcoin wave 🌊 | Crypto exposure 🚀 | Web3 • Growth | Serious collab"
+    @moha_web3          152385 · also follows: – · "𝕎𝕖𝕓𝟛 𝕄𝕒𝕣𝕜𝕖𝕥𝕚𝕟𝕘 & ℂ𝕠𝕞𝕞𝕦𝕟𝕚𝕥𝕪 𝔹𝕦𝕚𝕝𝕕𝕖𝕣 & 𝕂𝕆𝕃 / 𝔻𝕄 �"
+    @AureliaNayza       147297 · also follows: MOTION, MONETA · "Crypto Marketing Expert 📈 | Always DYOR | Investor & Trader | Finding 50-100X G"
+    @iRileyCrypto       145512 · also follows: – · "Web3 Growth Strategist | KOL Campaigns 📈 | X Spaces Host | DM for Partnerships "
+  POCKET:
+    @TheCryptoDog       840628 · also follows: – · "STEM PhD dropout / $crypto-trading dog🐕 Started mining #bitcoin in 2011. Invest"
+    @cryptoomonarch     263300 · also follows: ICE, HI, MONETA · "Born in the trenches. Built for the millions. | Memecoin OG. DMs open for Busine"
+    @altcoinbear1       248516 · also follows: ICE, MOTION, MONETA · "All-time Crypto Promoter | 🖼️ NFT Specialist | Web3 gaming growth| Turn dreams "
+    @0ii05i             237849 · also follows: MOTION · "💎 Crypto Marketing Beast 👑 | Strong Community ⚔️ • Massive Reach 🌐 • Guarante"
+    @JanaCryptoQueen    194221 · also follows: ICE, HI · "Self improvement, Crypto and AI | @BCGame Baddie Boss Ex mining engineer from Br"
+    @phamduydong179     187403 · also follows: – · "“Kiến thức là sức mạnh” Cypto - Web3"
+    @142C_              139903 · also follows: MOTION, MONETA · "🚀 Crypto Enthusiast | Web3 Marketing 🎙 AMA Host | Community Growth 🤝 Collabs "
+    @mody_basma         136166 · also follows: ICE, HI, MOTION, MONETA · "Crypto Enthusiast | Web3 Marketing Expert Hunting the next 100X gems | DYOR | DM"
+    @00Q__              133682 · also follows: MOTION · "🚀 Web3 Growth | Early Gem Finder 📈 $SOL $ETH $BSC | Memes & Altcoins | 🌐 100K"
+    @Crypt0_Pioneer     132334 · also follows: HI · "💎 Inspired by crypto pioneer | Shaping the future of crypto 🚀 Promo Expert | �"
+    @OGDfarmer          128461 · also follows: ICE, HI · "D.gen. Clanker whisperer. JPG addict. Running 6529. Read my pinned post before y"
+    @Hydraze420         125145 · also follows: ICE · "Founder: @OCBalpha"
+    @OscarDefii         122445 · also follows: HI · "Visionary crypto host 🚀 Driving DeFi, NFT & Web3 projects with global impact an"
+    @Monerocrypto_      121453 · also follows: MONETA · "👑 Crypto & Web3 Influencer ₿ BTC | Ξ ETH | ◎ SOL | Binancec💎 DeFi • Memecoins "
+    @realmarc9          113295 · also follows: – · "Crypto Marketing Expert & Investor | Searching for 10 - 100x Gems | NFA | DM for"
+    @partynitee         110106 · also follows: – · "₿ BTC | ETH | SOL | Robinhood 📊 Crypto & Sports Markets🤝 Partnerships & Promot"
+    @Zen0x90            101325 · also follows: MONETA · "Tensorian #1285 🧬 Analyst | Degen | Collab Director | AMA hoster | 1.3 Mil+ Net"
+    @MrrBitcoinBull      99817 · also follows: ICE · "₿itcoin believer | Built for the bull run🐂 Early gems, Strong narratives. NFA -"
+    @Cryptorise_1        99137 · also follows: ICE, MONETA · "🚀 Crypto Influencer | KOL 📢 Premium Project Promotions 🌐 99K+ Community 🤝 DM"
+    @Xcryptoberlin       97626 · also follows: MONETA · "Crypto Berlin | Social Media Influencer Crypto & Web3 | Project Promotion Open f"
+    @jarsandey           91913 · also follows: MOTION · "Living onchain | Hunting what’s next 🐋 Alpha | Memes | DeFi | Web3 Collabs | Pa"
+    @daharleycrypto      91740 · also follows: – · "#Bullrun believer. Hunting for 1000X opportunities before they trend. Investor i"
+    @TonyChopper68       90026 · also follows: – · "Bác sỹ crypto 🚀🚀🚀🚀"
+    @m97HR               89275 · also follows: HI, MOTION, MONETA · "Crypto Influencer & Marketing Expert | Hunting the next 100X gems | Always DYOR "
+    @FlippingProfits     87010 · also follows: – · "God is Great l @HoldingLosses"
+  HI:
+    @TeoMercer         1932699 · also follows: ICE, MOTION · "Crypto creator and marketing strategist. Content, KOL campaigns and project grow"
+    @kimcookalts        455739 · also follows: – · "Crypto Marketing and Growth ✨ Helping Web3 projects get attention + users. #Meme"
+    @raynft_            393415 · also follows: – · "Pudgy Penguin • Alpha Caller & CM • Degen Crypto enjoyer #NFT 🐧 #Crypto • Sprea"
+    @UlisesMcarl        388881 · also follows: – · "Crypto Promoter / Crypto Enthusiast / NFT Promoter | DYOR #NFT #BTC #CRYPTO #SOL"
+    @EvanLuthra         380336 · also follows: – · "3x Forbes 30 U 30 🚀 GP @KOLCapital💰 800+ Investments 🤝 Adventure Capitalist �"
+    @Joshuwa            271789 · also follows: – · "Founder of @ChainLeak & @JaxonMarketing. Host of the ChainLeak Crypto News Podca"
+    @zealy_io           269883 · also follows: – · "Driving fast on & off-chain growth through incentive campaigns. 1M active users "
+    @cryptoomonarch     263300 · also follows: ICE, POCKET, MONETA · "Born in the trenches. Built for the millions. | Memecoin OG. DMs open for Busine"
+    @0xKevlar           218912 · also follows: ICE · "Politics, viral news, and whatever’s happening | Investor & Financial Analyst | "
+    @Defi_Baron14       209062 · also follows: ICE · "Elite Crypto Marketer ⚡ | Premium Reach 💎 | Baron Behind Viral Launches | DM 📩"
+    @ryandcrypto        204111 · also follows: – · "crypto class of 2016. free discord https://t.co/IcDy5lA6xR @tradekinetic traders"
+    @JanaCryptoQueen    194221 · also follows: ICE, POCKET · "Self improvement, Crypto and AI | @BCGame Baddie Boss Ex mining engineer from Br"
+    @ChainLinkGod       187351 · also follows: – · "Strategic Initiatives @Chainlink | Digital commodity enjoyer | Opinions are my o"
+    @Crypto_Vertex1     172943 · also follows: – · "Crypto Promoter / Crypto Enthusiast / NFT Promoter | DYOR #NFT #BTC #CRYPTO #SOL"
+    @RNR_0              158122 · also follows: – · "Equities, Options/Vol. Crypto/Digital Assets Blog/Discord: https://t.co/bQOgyIBc"
+    @noahmiller         144703 · also follows: – · "marketing @outflueagcy + 🏇🏻 | follows ≠ endorsements, nfa |"
+    @mody_basma         136166 · also follows: ICE, POCKET, MOTION, MONETA · "Crypto Enthusiast | Web3 Marketing Expert Hunting the next 100X gems | DYOR | DM"
+    @Crypt0_Pioneer     132334 · also follows: POCKET · "💎 Inspired by crypto pioneer | Shaping the future of crypto 🚀 Promo Expert | �"
+    @OGDfarmer          128461 · also follows: ICE, POCKET · "D.gen. Clanker whisperer. JPG addict. Running 6529. Read my pinned post before y"
+    @OscarDefii         122445 · also follows: POCKET · "Visionary crypto host 🚀 Driving DeFi, NFT & Web3 projects with global impact an"
+    @WhalesEcosystem     96640 · also follows: – · "Whales Coin is a multi-sector Web3 ecosystem powering campaigns, growth, and dis"
+    @m97HR               89275 · also follows: POCKET, MOTION, MONETA · "Crypto Influencer & Marketing Expert | Hunting the next 100X gems | Always DYOR "
+    @6az___              85066 · also follows: – · "🐂 CryptoBull⚡️ Bullish on Crypto & Robinhood 📈 Hunting the next big move.🌱 Ea"
+    @Degen_Hardy         75561 · also follows: ICE, POCKET, MONETA · "Trenching 24/7 https://t.co/raGaJuhXmH"
+    @web3righteous       72182 · also follows: POCKET · "ai…web3…lifestyle."
+
+== 3. ACCOUNTS FOLLOWING 2+ OF THE STRONG COINS: 545 · following all 3: 63
+  of those 545: also follow none of the weak coins 488 · one 48 · two or more 9
+  the 40 biggest of them (strong followed / weak followed):
+    @TeoMercer         1932700 followers · strong 2/3 (ICE,HI) · weak 1/2 (MOTION) · "Crypto creator and marketing strategist. Content, KOL campaigns and pr"
+    @cryptoomonarch     263300 followers · strong 3/3 (ICE,POCKET,HI) · weak 1/2 (MONETA) · "Born in the trenches. Built for the millions. | Memecoin OG. DMs open "
+    @altcoinbear1       248516 followers · strong 2/3 (ICE,POCKET) · weak 2/2 (MOTION,MONETA) · "All-time Crypto Promoter | 🖼️ NFT Specialist | Web3 gaming growth| Tu"
+    @0xKevlar           218912 followers · strong 2/3 (ICE,HI) · weak 0/2 · "Politics, viral news, and whatever’s happening | Investor & Financial "
+    @Defi_Baron14       209062 followers · strong 2/3 (ICE,HI) · weak 0/2 · "Elite Crypto Marketer ⚡ | Premium Reach 💎 | Baron Behind Viral Launch"
+    @JanaCryptoQueen    194221 followers · strong 3/3 (ICE,POCKET,HI) · weak 0/2 · "Self improvement, Crypto and AI | @BCGame Baddie Boss Ex mining engine"
+    @mody_basma         136166 followers · strong 3/3 (ICE,POCKET,HI) · weak 2/2 (MOTION,MONETA) · "Crypto Enthusiast | Web3 Marketing Expert Hunting the next 100X gems |"
+    @Crypt0_Pioneer     132334 followers · strong 2/3 (POCKET,HI) · weak 0/2 · "💎 Inspired by crypto pioneer | Shaping the future of crypto 🚀 Promo "
+    @OGDfarmer          128461 followers · strong 3/3 (ICE,POCKET,HI) · weak 0/2 · "D.gen. Clanker whisperer. JPG addict. Running 6529. Read my pinned pos"
+    @Hydraze420         125145 followers · strong 2/3 (ICE,POCKET) · weak 0/2 · "Founder: @OCBalpha"
+    @OscarDefii         122445 followers · strong 2/3 (POCKET,HI) · weak 0/2 · "Visionary crypto host 🚀 Driving DeFi, NFT & Web3 projects with global"
+    @MrrBitcoinBull      99817 followers · strong 2/3 (ICE,POCKET) · weak 0/2 · "₿itcoin believer | Built for the bull run🐂 Early gems, Strong narrati"
+    @Cryptorise_1        99137 followers · strong 2/3 (ICE,POCKET) · weak 1/2 (MONETA) · "🚀 Crypto Influencer | KOL 📢 Premium Project Promotions 🌐 99K+ Commu"
+    @m97HR               89275 followers · strong 2/3 (POCKET,HI) · weak 2/2 (MOTION,MONETA) · "Crypto Influencer & Marketing Expert | Hunting the next 100X gems | Al"
+    @Degen_Hardy         75561 followers · strong 3/3 (ICE,POCKET,HI) · weak 1/2 (MONETA) · "Trenching 24/7 https://t.co/raGaJuhXmH"
+    @web3righteous       72182 followers · strong 2/3 (POCKET,HI) · weak 0/2 · "ai…web3…lifestyle."
+    @Mexy0x33            62814 followers · strong 2/3 (ICE,POCKET) · weak 0/2 · "Collab Manager | Alpha Caller (35+ DAOs) 🧬 Pro Shill Team | NFT & Mem"
+    @AlphaSeeker21       60423 followers · strong 3/3 (ICE,POCKET,HI) · weak 2/2 (MOTION,MONETA) · "Angel investor & advisor | Investing since 2017 | First-principles res"
+    @0xBoobavelli        57693 followers · strong 2/3 (ICE,POCKET) · weak 0/2 · "prev founder @OmniX_NFT. i grew allergic to rebasing ponzis"
+    @EinsteinYipie       57376 followers · strong 3/3 (ICE,POCKET,HI) · weak 1/2 (MONETA) · "Just a crypto degen foraging for my next meal in a way that feels righ"
+    @BitmanTW            55157 followers · strong 2/3 (ICE,POCKET) · weak 0/2 · "Founder of @BITMEN_ Private TG channel: https://t.co/t02Fpw4Iy4"
+    @btcfx295            54932 followers · strong 2/3 (ICE,HI) · weak 0/2 · "仮想通貨大好き。 #BTC $HYPE $UNIT ■Hyperliquid: - https://t.co/PSV2yYBulN"
+    @Hikkimori           54670 followers · strong 2/3 (ICE,HI) · weak 0/2 · "i build cool things on the internet with my friends | Hyperliquid @Ste"
+    @404flipped          49136 followers · strong 2/3 (ICE,POCKET) · weak 0/2 · "professional gambler"
+    @crypticwhale0       47879 followers · strong 2/3 (ICE,POCKET) · weak 2/2 (MOTION,MONETA) · "Hunting Gems Before They Pump 💎 BTC | ETH | SOL | BNB Daily Alpha • E"
+    @Ten1sion            46639 followers · strong 3/3 (ICE,POCKET,HI) · weak 1/2 (MONETA) · "mod/Ambassador @fslweb3 NFT都是騙人的 Collab open TG 👉 @nimabiqaz"
+    @villainmonkey       45971 followers · strong 2/3 (ICE,POCKET) · weak 0/2 · "documenting at https://t.co/YYStNk59Im"
+    @CyrusAbrahimX       43631 followers · strong 3/3 (ICE,POCKET,HI) · weak 0/2 · "Deployer of narratives. HyperFomo. Valhalla FNF. @veilboundgg @santaha"
+    @CryptoTomYT         32271 followers · strong 3/3 (ICE,POCKET,HI) · weak 1/2 (MOTION) · WATCHED · "Co-founder @AscendLaunch"
+    @rhnzvrgr            31982 followers · strong 2/3 (ICE,POCKET) · weak 0/2 · "head of BD @apcollective"
+    @0xSleepinRain       31094 followers · strong 2/3 (ICE,POCKET) · weak 0/2 · "tg channel https://t.co/BtMtMROMkO"
+    @BasedShillBH        29540 followers · strong 2/3 (ICE,POCKET) · weak 0/2 · "Shitcoins / Not Financial Advice"
+    @FundamentalWolf     26843 followers · strong 2/3 (ICE,POCKET) · weak 0/2 · "Independent crypto research since 2015. Live Research Index, project r"
+    @valeria_crypto1     25395 followers · strong 2/3 (ICE,POCKET) · weak 0/2 · "Crypto Influencer. Looking for new gems.NFA. DM for Collab!🤝"
+    @MBxxvv              24652 followers · strong 2/3 (ICE,HI) · weak 0/2 · "Visual Architect • Market Strategist • Agentic Connoisseur trading @hy"
+    @HYPEconomist        22154 followers · strong 2/3 (ICE,HI) · weak 0/2 · "hyperliquid fundamentalist"
+    @Sychype             21489 followers · strong 2/3 (ICE,HI) · weak 0/2 · "Head of growing 🌱 @HybraFinance, @Monetrix_xyz | Advisor @ensembleio "
+    @reisnertobias       19625 followers · strong 2/3 (ICE,HI) · weak 0/2 · "Researching the House of All Finance"
+    @Loong998            19276 followers · strong 3/3 (ICE,POCKET,HI) · weak 0/2 · "meme战神｜00后江浙沪帅哥 ｜ 链上交易，首选 #Binance 钱包 👉 https://t.co/v01lT89tBe Okx钱包"
+    @onchaincrusade      17063 followers · strong 2/3 (ICE,POCKET) · weak 0/2 · "quantum retardation @tmtchat"
+
+== 4. SIZE OF AUDIENCE: followers with 10,000+ followers of their own — ICE 264 · POCKET 100 · HI 98 · MOTION 45 · MONETA 46
+   followers with 50,000+: ICE 76 · POCKET 35 · HI 30 · MOTION 24 · MONETA 30
+
+credits used about 9155 ($0.092)
+finished 2026-12-09 00:41:35 UTC (exit 0)

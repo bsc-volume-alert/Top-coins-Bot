@@ -1,0 +1,398 @@
+# EARLY-MIG v3 — 10000 coins read (sample of 398664 pump.fun launches, 26 Nov–6 Dec 2026)
+status: {'ok': 5730, 'truncated': 4134, 'capped': 133, 'rpc': 3}
+graduation evidence: {'proxy': 3303, 'event': 6697} · completion events at small size (MC < 300 SOL, not counted as graduation): 964
+pool-seen sampled 3334, real curve completions 1404 (42%) → real graduation ≈ 0.67% of launches · Twitter states {'link': 3403, 'unread': 1771, 'none': 4826}
+SOL/USD (median at completion): {'01 Dec': 75, '02 Dec': 74, '02 May': 76, '03 Dec': 70, '04 Dec': 68, '05 Dec': 58, '06 Dec': 60, '26 Nov': 71, '27 Nov': 73, '28 Nov': 73, '29 Nov': 73, '30 Nov': 74} overall 72.6
+
+## 1. Buy every coin at $5–15K (exit A = 2x / −30% / 30 min; 7% round-trip cost unless stated)
+   10s  all: n 1445 (1383 scored) · ~1965/day · graduated 8.3% · reach $15K 26.9% · $40K 8.2% · 2x-before-0.5x 24.2% · gross -7.4% · net@7% -14.1% · wins 23.6%
+   20s  all: n 1403 (1317 scored) · ~2125/day · graduated 6.8% · reach $15K 25.8% · $40K 6.8% · 2x-before-0.5x 20.2% · gross -10.0% · net@7% -16.6% · wins 19.2%
+        early: n  931 (871 scored) · ~1427/day · graduated 6.8% · reach $15K 24.9% · $40K 6.2% · 2x-before-0.5x 19.7% · gross -12.0% · net@7% -18.6% · wins 16.9%
+        late: n  472 (446 scored) · ~698/day · graduated 6.7% · reach $15K 27.4% · $40K 7.9% · 2x-before-0.5x 21.1% · gross -5.9% · net@7% -12.7% · wins 24.0%
+   30s  all: n 1317 (1219 scored) · ~2131/day · graduated 6.0% · reach $15K 24.0% · $40K 6.5% · 2x-before-0.5x 19.0% · gross -4.2% · net@7% -11.1% · wins 19.1%
+   60s  all: n 1133 (1020 scored) · ~1935/day · graduated 5.1% · reach $15K 19.0% · $40K 4.6% · 2x-before-0.5x 16.3% · gross -1.9% · net@7% -8.8% · wins 16.1%
+        early: n  718 (650 scored) · ~1329/day · graduated 4.4% · reach $15K 17.7% · $40K 3.4% · 2x-before-0.5x 16.4% · gross -3.9% · net@7% -10.8% · wins 14.8%
+        late: n  415 (370 scored) · ~607/day · graduated 6.4% · reach $15K 21.9% · $40K 7.4% · 2x-before-0.5x 16.1% · gross +2.7% · net@7% -4.4% · wins 18.9%
+   90s  all: n 1043 (931 scored) · ~1865/day · graduated 4.6% · reach $15K 16.9% · $40K 4.6% · 2x-before-0.5x 14.0% · gross -0.3% · net@7% -7.3% · wins 14.6%
+  120s  all: n  931 (806 scored) · ~1682/day · graduated 4.3% · reach $15K 16.2% · $40K 3.4% · 2x-before-0.5x 10.9% · gross -2.3% · net@7% -9.3% · wins 11.5%
+        early: n  588 (515 scored) · ~1164/day · graduated 3.7% · reach $15K 17.2% · $40K 3.2% · 2x-before-0.5x 11.8% · gross -2.4% · net@7% -9.3% · wins 12.2%
+        late: n  343 (291 scored) · ~518/day · graduated 5.8% · reach $15K 14.0% · $40K 3.8% · 2x-before-0.5x 9.1% · gross -2.3% · net@7% -9.2% · wins 10.0%
+  180s  all: n  846 (690 scored) · ~1563/day · graduated 3.9% · reach $15K 11.9% · $40K 2.8% · 2x-before-0.5x 8.5% · gross -2.1% · net@7% -9.1% · wins 9.1%
+
+## 2. Exit and cost comparison at 20/60/120 s, $5–15K (net per trade)
+  20s: A0@0% -10.0 · A0@3% -12.8 · A0@7% -16.6 · A10@0% -18.9 · A10@3% -21.6 · A10@7% -25.2 · A20@0% -24.6 · A20@3% -27.2 · A20@7% -30.7 · B0@0% -6.0 · B0@3% -9.0 · B0@7% -12.8 · B10@0% -16.1 · B10@3% -18.9 · B10@7% -22.6 · B20@0% -23.4 · B20@3% -26.0 · B20@7% -29.6 · C0@0% -8.1 · C0@3% -11.0 · C0@7% -14.8 · C10@0% -17.7 · C10@3% -20.4 · C10@7% -24.0 · C20@0% -24.1 · C20@3% -26.8 · C20@7% -30.3
+  60s: A0@0% -1.9 · A0@3% -4.8 · A0@7% -8.8 · A10@0% -10.8 · A10@3% -13.6 · A10@7% -17.4 · A20@0% -17.3 · A20@3% -20.1 · A20@7% -23.7 · B0@0% -4.4 · B0@3% -7.4 · B0@7% -11.3 · B10@0% -11.7 · B10@3% -14.5 · B10@7% -18.3 · B20@0% -17.6 · B20@3% -20.3 · B20@7% -23.9 · C0@0% -3.3 · C0@3% -6.2 · C0@7% -10.2 · C10@0% -11.4 · C10@3% -14.2 · C10@7% -18.0 · C20@0% -17.6 · C20@3% -20.3 · C20@7% -24.0
+  120s: A0@0% -2.3 · A0@3% -5.3 · A0@7% -9.3 · A10@0% -11.2 · A10@3% -14.0 · A10@7% -17.8 · A20@0% -17.8 · A20@3% -20.5 · A20@7% -24.2 · B0@0% -0.8 · B0@3% -3.8 · B0@7% -7.8 · B10@0% -10.3 · B10@3% -13.1 · B10@7% -16.9 · B20@0% -16.6 · B20@3% -19.3 · B20@7% -23.0 · C0@0% -1.7 · C0@3% -4.7 · C0@7% -8.7 · C10@0% -10.9 · C10@3% -13.7 · C10@7% -17.5 · C20@0% -17.3 · C20@3% -20.0 · C20@7% -23.7
+
+## 3. Splits
+
+### Twitter link — cut 20s, entry $5–15K
+  link                   n  848 (788 scored) · ~897/day · graduated 12.1% · reach $15K 29.2% · $40K 7.3% · 2x-before-0.5x 25.1% · gross -13.2% · net@7% -19.7% · wins 22.5%
+  none                   n  265 (253 scored) · ~954/day · graduated 0.8% · reach $15K 22.6% · $40K 6.4% · 2x-before-0.5x 14.6% · gross -8.1% · net@7% -14.8% · wins 16.1%
+  unread                 n  290 (276 scored) · ~275/day · graduated 10.4% · reach $15K 25.6% · $40K 6.4% · 2x-before-0.5x 23.6% · gross -6.0% · net@7% -12.8% · wins 19.9%
+
+### Twitter link type — cut 20s, entry $5–15K
+  tweet                  n  545 (515 scored) · ~565/day · graduated 11.7% · reach $15K 32.4% · $40K 6.9% · 2x-before-0.5x 26.9% · gross -8.4% · net@7% -15.1% · wins 24.8%
+  profile                n  300 (270 scored) · ~325/day · graduated 12.8% · reach $15K 24.1% · $40K 8.1% · 2x-before-0.5x 22.3% · gross -21.0% · net@7% -27.3% · wins 18.8%
+  community              n    2 (2 scored) · ~6/day · graduated 3.1% · reach $15K 3.1% · $40K 0.0% · 2x-before-0.5x 3.1% · gross -54.2% · net@7% -59.3% · wins 3.1%
+  search                 n    1 (1 scored) · ~0/day · graduated 100.0% · reach $15K 100.0% · $40K 100.0% · 2x-before-0.5x 100.0% · gross +100.0% · net@7% +89.5% · wins 100.0%
+  none                   n  265 (253 scored) · ~954/day · graduated 0.8% · reach $15K 22.6% · $40K 6.4% · 2x-before-0.5x 14.6% · gross -8.1% · net@7% -14.8% · wins 16.1%
+  unread                 n  290 (276 scored) · ~275/day · graduated 10.4% · reach $15K 25.6% · $40K 6.4% · 2x-before-0.5x 23.6% · gross -6.0% · net@7% -12.8% · wins 19.9%
+
+### Dev buy in create tx (SOL) — cut 20s, entry $5–15K
+  none                   n   24 (19 scored) · ~26/day · graduated 11.8% · reach $15K 13.9% · $40K 6.3% · 2x-before-0.5x 13.2% · gross -22.9% · net@7% -29.1% · wins 8.6%
+  <1                     n  588 (566 scored) · ~1278/day · graduated 4.6% · reach $15K 27.7% · $40K 7.1% · 2x-before-0.5x 19.4% · gross -8.6% · net@7% -15.3% · wins 19.0%
+  1-2                    n   73 (71 scored) · ~89/day · graduated 8.5% · reach $15K 10.6% · $40K 5.1% · 2x-before-0.5x 9.5% · gross -9.8% · net@7% -16.5% · wins 14.7%
+  2-3                    n   76 (71 scored) · ~101/day · graduated 6.5% · reach $15K 21.2% · $40K 3.6% · 2x-before-0.5x 20.0% · gross -15.4% · net@7% -21.9% · wins 18.2%
+  3-5                    n  433 (398 scored) · ~431/day · graduated 12.7% · reach $15K 22.8% · $40K 7.9% · 2x-before-0.5x 22.7% · gross -13.4% · net@7% -19.9% · wins 21.1%
+  5-20                   n  181 (168 scored) · ~174/day · graduated 6.9% · reach $15K 26.2% · $40K 4.5% · 2x-before-0.5x 28.0% · gross -2.4% · net@7% -9.3% · wins 22.7%
+  >20                    n   28 (24 scored) · ~27/day · graduated 8.1% · reach $15K 57.4% · $40K 5.4% · 2x-before-0.5x 10.8% · gross -40.1% · net@7% -45.7% · wins 8.3%
+
+### Dev share of supply — cut 20s, entry $5–15K
+  <15%                   n 1171 (1102 scored) · ~1883/day · graduated 6.8% · reach $15K 25.7% · $40K 7.1% · 2x-before-0.5x 19.6% · gross -9.9% · net@7% -16.5% · wins 19.4%
+  15-30%                 n  151 (144 scored) · ~163/day · graduated 6.3% · reach $15K 18.9% · $40K 4.1% · 2x-before-0.5x 24.9% · gross -10.5% · net@7% -17.1% · wins 15.9%
+  >30%                   n   81 (71 scored) · ~80/day · graduated 6.8% · reach $15K 41.3% · $40K 4.1% · 2x-before-0.5x 24.3% · gross -11.4% · net@7% -18.0% · wins 22.3%
+
+### Dev sold by 20 s — cut 20s, entry $5–15K
+  sold nothing           n  579 (532 scored) · ~832/day · graduated 9.0% · reach $15K 27.5% · $40K 8.0% · 2x-before-0.5x 19.1% · gross -17.6% · net@7% -24.0% · wins 18.0%
+  sold <half             n   78 (74 scored) · ~68/day · graduated 15.1% · reach $15K 25.9% · $40K 11.6% · 2x-before-0.5x 33.3% · gross +12.4% · net@7% +5.0% · wins 39.8%
+  sold half+             n  112 (107 scored) · ~188/day · graduated 4.8% · reach $15K 27.6% · $40K 5.9% · 2x-before-0.5x 29.7% · gross +8.9% · net@7% +1.6% · wins 29.1%
+  sold all               n  621 (595 scored) · ~1029/day · graduated 4.7% · reach $15K 24.0% · $40K 5.5% · 2x-before-0.5x 18.4% · gross -8.8% · net@7% -15.5% · wins 17.1%
+  no dev buy             n   13 (9 scored) · ~8/day · graduated 23.3% · reach $15K 27.9% · $40K 11.6% · 2x-before-0.5x 27.9% · gross -7.6% · net@7% -14.3% · wins 15.4%
+
+### Twitter × dev sold by 20 s — cut 20s, entry $5–15K
+  link / no dev buy      n    5 (5 scored) · ~1/day · graduated 80.0% · reach $15K 100.0% · $40K 40.0% · 2x-before-0.5x 100.0% · gross +54.1% · net@7% +45.2% · wins 60.0%
+  link / sold <half      n   62 (60 scored) · ~65/day · graduated 12.4% · reach $15K 22.9% · $40K 10.0% · 2x-before-0.5x 30.7% · gross +9.5% · net@7% +2.2% · wins 38.1%
+  link / sold all        n  282 (268 scored) · ~301/day · graduated 9.0% · reach $15K 29.2% · $40K 5.4% · 2x-before-0.5x 25.0% · gross -14.0% · net@7% -20.5% · wins 22.1%
+  link / sold half+      n   66 (63 scored) · ~82/day · graduated 7.7% · reach $15K 30.9% · $40K 4.8% · 2x-before-0.5x 23.3% · gross -5.1% · net@7% -11.9% · wins 15.9%
+  link / sold nothing    n  433 (392 scored) · ~447/day · graduated 14.8% · reach $15K 29.6% · $40K 8.6% · 2x-before-0.5x 24.5% · gross -17.7% · net@7% -24.1% · wins 21.6%
+  none / no dev buy      n    7 (3 scored) · ~7/day · graduated 16.2% · reach $15K 16.2% · $40K 8.1% · 2x-before-0.5x 16.2% · gross -22.4% · net@7% -28.6% · wins 6.1%
+  none / sold <half      n    6 (4 scored) · ~1/day · graduated 50.0% · reach $15K 83.3% · $40K 0.0% · 2x-before-0.5x 83.3% · gross +64.1% · net@7% +54.9% · wins 75.0%
+  none / sold all        n  107 (107 scored) · ~502/day · graduated 0.1% · reach $15K 19.4% · $40K 5.6% · 2x-before-0.5x 12.5% · gross -6.6% · net@7% -13.4% · wins 13.5%
+  none / sold half+      n   24 (23 scored) · ~86/day · graduated 0.0% · reach $15K 27.0% · $40K 6.8% · 2x-before-0.5x 33.1% · gross +22.5% · net@7% +14.7% · wins 39.5%
+  none / sold nothing    n  121 (116 scored) · ~358/day · graduated 1.5% · reach $15K 25.9% · $40K 7.3% · 2x-before-0.5x 12.9% · gross -17.4% · net@7% -23.8% · wins 14.1%
+  unread / no dev buy    n    1 (1 scored) · ~0/day · graduated 0.0% · reach $15K 100.0% · $40K 0.0% · 2x-before-0.5x 100.0% · gross +172.2% · net@7% +159.2% · wins 100.0%
+  unread / sold <half    n   10 (10 scored) · ~2/day · graduated 90.0% · reach $15K 100.0% · $40K 80.0% · 2x-before-0.5x 100.0% · gross +96.3% · net@7% +85.9% · wins 90.0%
+  unread / sold all      n  232 (220 scored) · ~226/day · graduated 9.4% · reach $15K 27.1% · $40K 5.6% · 2x-before-0.5x 22.7% · gross -6.8% · net@7% -13.6% · wins 18.5%
+  unread / sold half+    n   22 (21 scored) · ~20/day · graduated 13.4% · reach $15K 17.0% · $40K 6.3% · 2x-before-0.5x 41.1% · gross +8.3% · net@7% +1.0% · wins 38.7%
+  unread / sold nothing  n   25 (24 scored) · ~26/day · graduated 11.7% · reach $15K 13.8% · $40K 8.3% · 2x-before-0.5x 12.4% · gross -18.4% · net@7% -24.8% · wins 11.8%
+
+### Twitter link — cut 60s, entry $5–15K
+  link                   n  652 (576 scored) · ~688/day · graduated 11.0% · reach $15K 27.1% · $40K 6.9% · 2x-before-0.5x 29.1% · gross -0.1% · net@7% -7.1% · wins 27.2%
+  none                   n  251 (239 scored) · ~1016/day · graduated 0.6% · reach $15K 13.0% · $40K 3.1% · 2x-before-0.5x 8.0% · gross -1.8% · net@7% -8.7% · wins 9.4%
+  unread                 n  230 (205 scored) · ~231/day · graduated 7.1% · reach $15K 20.9% · $40K 4.6% · 2x-before-0.5x 15.2% · gross -7.4% · net@7% -14.1% · wins 13.2%
+
+### Twitter link type — cut 60s, entry $5–15K
+  tweet                  n  424 (383 scored) · ~402/day · graduated 11.6% · reach $15K 31.4% · $40K 7.4% · 2x-before-0.5x 34.4% · gross +8.0% · net@7% +0.7% · wins 32.3%
+  profile                n  225 (190 scored) · ~274/day · graduated 10.5% · reach $15K 22.0% · $40K 6.5% · 2x-before-0.5x 22.7% · gross -12.0% · net@7% -18.6% · wins 20.7%
+  search                 n    3 (3 scored) · ~11/day · graduated 1.6% · reach $15K 1.6% · $40K 1.6% · 2x-before-0.5x 1.6% · gross +1.6% · net@7% -5.5% · wins 1.6%
+  none                   n  251 (239 scored) · ~1016/day · graduated 0.6% · reach $15K 13.0% · $40K 3.1% · 2x-before-0.5x 8.0% · gross -1.8% · net@7% -8.7% · wins 9.4%
+  unread                 n  230 (205 scored) · ~231/day · graduated 7.1% · reach $15K 20.9% · $40K 4.6% · 2x-before-0.5x 15.2% · gross -7.4% · net@7% -14.1% · wins 13.2%
+
+### Dev buy in create tx (SOL) — cut 60s, entry $5–15K
+  none                   n   21 (18 scored) · ~25/day · graduated 9.9% · reach $15K 12.1% · $40K 4.3% · 2x-before-0.5x 12.1% · gross -25.6% · net@7% -31.7% · wins 8.7%
+  <1                     n  415 (387 scored) · ~1214/day · graduated 2.5% · reach $15K 14.2% · $40K 3.8% · 2x-before-0.5x 10.7% · gross +1.0% · net@7% -6.0% · wins 12.2%
+  1-2                    n   73 (70 scored) · ~111/day · graduated 6.7% · reach $15K 13.2% · $40K 4.2% · 2x-before-0.5x 11.9% · gross -5.6% · net@7% -12.4% · wins 11.0%
+  2-3                    n   61 (58 scored) · ~76/day · graduated 5.7% · reach $15K 18.5% · $40K 3.8% · 2x-before-0.5x 25.1% · gross -6.5% · net@7% -13.3% · wins 14.8%
+  3-5                    n  370 (325 scored) · ~333/day · graduated 13.1% · reach $15K 26.6% · $40K 8.0% · 2x-before-0.5x 26.4% · gross -10.0% · net@7% -16.7% · wins 25.6%
+  5-20                   n  173 (145 scored) · ~156/day · graduated 5.9% · reach $15K 42.5% · $40K 4.5% · 2x-before-0.5x 35.3% · gross +7.4% · net@7% +0.1% · wins 33.9%
+  >20                    n   20 (17 scored) · ~20/day · graduated 6.4% · reach $15K 42.7% · $40K 4.5% · 2x-before-0.5x 37.3% · gross -46.3% · net@7% -51.6% · wins 5.6%
+
+### Dev share of supply — cut 60s, entry $5–15K
+  <15%                   n  914 (834 scored) · ~1722/day · graduated 5.0% · reach $15K 16.5% · $40K 4.7% · 2x-before-0.5x 14.2% · gross -2.1% · net@7% -9.0% · wins 14.5%
+  15-30%                 n  144 (119 scored) · ~135/day · graduated 6.1% · reach $15K 38.8% · $40K 4.6% · 2x-before-0.5x 31.2% · gross +2.7% · net@7% -4.4% · wins 29.8%
+  >30%                   n   75 (67 scored) · ~79/day · graduated 5.1% · reach $15K 40.2% · $40K 3.7% · 2x-before-0.5x 37.2% · gross -4.4% · net@7% -11.2% · wins 27.9%
+
+### Dev sold by 20 s — cut 60s, entry $5–15K
+  sold nothing           n  511 (452 scored) · ~895/day · graduated 6.7% · reach $15K 21.4% · $40K 5.7% · 2x-before-0.5x 20.1% · gross -2.2% · net@7% -9.1% · wins 19.0%
+  sold <half             n   59 (55 scored) · ~43/day · graduated 18.0% · reach $15K 34.7% · $40K 15.5% · 2x-before-0.5x 46.5% · gross +43.8% · net@7% +35.3% · wins 56.6%
+  sold half+             n   71 (65 scored) · ~127/day · graduated 3.4% · reach $15K 19.1% · $40K 2.0% · 2x-before-0.5x 13.4% · gross +1.8% · net@7% -5.2% · wins 21.9%
+  sold all               n  481 (440 scored) · ~863/day · graduated 2.9% · reach $15K 15.7% · $40K 3.4% · 2x-before-0.5x 11.2% · gross -4.2% · net@7% -11.1% · wins 10.2%
+  no dev buy             n   11 (8 scored) · ~7/day · graduated 19.5% · reach $15K 24.4% · $40K 7.3% · 2x-before-0.5x 24.4% · gross -12.9% · net@7% -19.5% · wins 13.2%
+
+### Twitter × dev sold by 20 s — cut 60s, entry $5–15K
+  link / no dev buy      n    3 (3 scored) · ~1/day · graduated 66.7% · reach $15K 100.0% · $40K 33.3% · 2x-before-0.5x 100.0% · gross +63.6% · net@7% +54.4% · wins 66.7%
+  link / sold <half      n   49 (46 scored) · ~36/day · graduated 18.1% · reach $15K 37.7% · $40K 16.1% · 2x-before-0.5x 51.8% · gross +48.6% · net@7% +39.9% · wins 64.8%
+  link / sold all        n  208 (189 scored) · ~222/day · graduated 6.1% · reach $15K 21.9% · $40K 4.9% · 2x-before-0.5x 25.6% · gross -6.9% · net@7% -13.6% · wins 21.0%
+  link / sold half+      n   41 (37 scored) · ~45/day · graduated 6.8% · reach $15K 23.1% · $40K 4.0% · 2x-before-0.5x 21.5% · gross +8.2% · net@7% +0.9% · wins 20.2%
+  link / sold nothing    n  351 (301 scored) · ~384/day · graduated 13.5% · reach $15K 29.6% · $40K 7.5% · 2x-before-0.5x 29.8% · gross -1.8% · net@7% -8.7% · wins 28.0%
+  none / no dev buy      n    6 (3 scored) · ~7/day · graduated 13.9% · reach $15K 13.9% · $40K 5.6% · 2x-before-0.5x 13.9% · gross -22.7% · net@7% -28.9% · wins 6.1%
+  none / sold <half      n    3 (2 scored) · ~6/day · graduated 3.0% · reach $15K 3.0% · $40K 0.0% · 2x-before-0.5x 3.0% · gross -0.8% · net@7% -7.8% · wins 0.0%
+  none / sold all        n   90 (90 scored) · ~456/day · graduated 0.0% · reach $15K 11.2% · $40K 2.5% · 2x-before-0.5x 3.8% · gross -0.1% · net@7% -7.1% · wins 5.0%
+  none / sold half+      n   16 (15 scored) · ~63/day · graduated 0.0% · reach $15K 9.8% · $40K 0.3% · 2x-before-0.5x 0.6% · gross -5.4% · net@7% -12.2% · wins 18.6%
+  none / sold nothing    n  136 (129 scored) · ~486/day · graduated 1.0% · reach $15K 15.3% · $40K 4.0% · 2x-before-0.5x 12.8% · gross -2.6% · net@7% -9.5% · wins 12.5%
+  unread / no dev buy    n    2 (2 scored) · ~0/day · graduated 50.0% · reach $15K 100.0% · $40K 0.0% · 2x-before-0.5x 100.0% · gross +33.6% · net@7% +25.4% · wins 50.0%
+  unread / sold <half    n    7 (7 scored) · ~1/day · graduated 85.7% · reach $15K 100.0% · $40K 71.4% · 2x-before-0.5x 100.0% · gross +112.2% · net@7% +101.2% · wins 85.7%
+  unread / sold all      n  183 (161 scored) · ~185/day · graduated 6.0% · reach $15K 19.3% · $40K 3.8% · 2x-before-0.5x 12.6% · gross -11.3% · net@7% -17.9% · wins 10.4%
+  unread / sold half+    n   14 (13 scored) · ~19/day · graduated 6.7% · reach $15K 40.4% · $40K 2.9% · 2x-before-0.5x 36.5% · gross +10.8% · net@7% +3.4% · wins 36.9%
+  unread / sold nothing  n   24 (22 scored) · ~26/day · graduated 11.1% · reach $15K 13.2% · $40K 8.3% · 2x-before-0.5x 12.5% · gross +0.8% · net@7% -6.2% · wins 12.0%
+
+### FLIP-chat check: dev bought ≥1 SOL in the create tx — share reaching $15K after a 20 s entry (any entry price), by Twitter
+  link    n 1341 (1231 scored) · ~3193/day · graduated 3.5% · reach $15K 7.2% · $40K 2.2% · 2x-before-0.5x 10.2% · gross -5.9% · net@7% -12.7% · wins 10.1%
+  none    n  387 (374 scored) · ~1605/day · graduated 0.7% · reach $15K 2.5% · $40K 0.3% · 2x-before-0.5x 10.5% · gross -1.8% · net@7% -8.8% · wins 12.9%
+  unread  n  883 (852 scored) · ~3431/day · graduated 0.8% · reach $15K 2.0% · $40K 0.5% · 2x-before-0.5x 4.9% · gross -5.9% · net@7% -12.7% · wins 5.0%
+
+## 4. Single readings in quartiles (thresholds from the early half; cell = early → late: graduated% · net@7%)
+
+### cut 20s
+  buyers: [-inf,19) 227/125: 1→1% · -15→-15% | [19,47) 237/117: 12→16% · -20→-4% | [47,88) 232/103: 13→14% · -30→-7% | [88,inf) 235/127: 14→13% · -16→-19%
+  new_buyers_since_prev: [-inf,2) 209/107: 3→3% · -10→-13% | [2,15) 249/135: 5→7% · -23→-11% | [15,34) 228/94: 11→14% · -26→-16% | [34,inf) 245/136: 16→14% · -23→-11%
+  buy_sol: [-inf,18.549) 232/123: 2→1% · -16→-14% | [18.549,38.57) 233/113: 10→23% · -17→+6% | [38.57,54.496) 233/90: 17→16% · -31→-10% | [54.496,inf) 233/146: 12→11% · -19→-25%
+  net_sol: [-inf,17.999) 232/118: 1→0% · -15→-14% | [17.999,23.632) 233/97: 10→15% · -16→-16% | [23.632,38.045) 233/126: 12→20% · -28→+13% | [38.045,inf) 233/131: 20→16% · -28→-28%
+  net_sol_ex_dom: [-inf,0.468) 232/113: 2→1% · -13→-14% | [0.468,9.649) 233/120: 14→16% · -30→-7% | [9.649,26.382) 233/100: 12→13% · -20→+2% | [26.382,inf) 233/139: 11→11% · -24→-26%
+  largest_buyer_share: [-inf,0.073) 229/90: 17→27% · -19→+25% | [0.073,0.14) 233/147: 11→17% · -27→-21% | [0.14,0.235) 234/88: 10→12% · -20→-3% | [0.235,inf) 233/147: 2→1% · -15→-17%
+  sell_sol_share: [-inf,0.0465045) 232/109: 12→22% · -21→-8% | [0.0465045,0.273112) 232/91: 11→7% · -17→-20% | [0.273112,0.537185) 232/128: 5→5% · -15→-23% | [0.537185,inf) 233/144: 2→2% · -22→-5%
+  holders: [-inf,18) 232/125: 1→1% · -16→-14% | [18,36) 232/118: 12→17% · -13→-8% | [36,67) 229/105: 11→14% · -32→-26% | [67,inf) 238/124: 16→14% · -20→+0%
+  top10_pct: [-inf,24.01) 232/154: 1→1% · -14→-13% | [24.01,33.63) 233/100: 10→14% · -19→-20% | [33.63,44.14) 211/108: 16→17% · -24→+9% | [44.14,inf) 255/110: 15→14% · -29→-27%
+  top1_pct: [-inf,3.82) 232/151: 2→2% · -14→-12% | [3.82,6.07) 233/97: 12→21% · -23→+9% | [6.07,11.09) 224/105: 8→9% · -22→-15% | [11.09,inf) 242/119: 13→9% · -23→-23%
+  dev_held_pct: [0,0.26) 465/238: 5→5% · -17→-9% | [0.26,10.8) 226/148: 7→8% · -19→-15% | [10.8,inf) 240/86: 14→11% · -23→-26%
+  dev_sold_share: [0,0.684) 461/239: 9→10% · -24→-13% | [0.684,1) 44/25: 3→3% · +10→-9% | [1,inf) 418/203: 5→4% · -17→-13%
+  repeat_buyers: [0,2) 421/216: 6→7% · -19→-8% | [2,7) 270/115: 7→5% · -22→-16% | [7,inf) 240/141: 9→9% · -9→-25%
+  sameslot_w: [-inf,2) 212/147: 1→1% · -13→-14% | [2,9) 252/151: 7→9% · -25→-28% | [9,10) 118/51: 14→18% · -37→-2% | [10,inf) 349/123: 20→28% · -18→+14%
+  sameslot_pct: [-inf,8.54) 232/164: 1→1% · -14→-16% | [8.54,33.25) 233/121: 8→10% · -23→-21% | [33.25,39.37) 233/71: 15→24% · -21→-14% | [39.37,inf) 233/116: 19→31% · -26→+21%
+  snip2_w: [-inf,4) 227/134: 1→1% · -14→-17% | [4,11) 225/128: 9→9% · -23→-10% | [11,15) 236/87: 17→15% · -38→-22% | [15,inf) 243/123: 15→26% · -14→+13%
+  cre_age_h: [0,0.24) 465/188: 17→18% · -32→-4% | [0.24,1987.99) 233/139: 3→4% · -15→-18% | [1987.99,inf) 233/145: 2→2% · -11→-11%
+  fresh24_sol_share: [0,inf) 931/472: 7→7% · -19→-13%
+  cluster_sol_share: [0,0.251) 698/375: 6→6% · -18→-10% | [0.251,inf) 233/97: 13→11% · -21→-26%
+
+### cut 60s
+  buyers: [-inf,18) 179/96: 0→0% · -11→-4% | [18,79) 178/86: 9→25% · -3→+20% | [79,148) 181/101: 13→18% · -11→-11% | [148,inf) 180/132: 10→13% · -27→-26%
+  new_buyers_since_prev: [-inf,1) 124/78: 1→1% · -12→-4% | [1,25) 231/104: 4→8% · -11→+7% | [25,54) 183/106: 11→18% · -4→-12% | [54,inf) 180/127: 12→16% · -12→-33%
+  buy_sol: [-inf,18.648) 179/96: 1→0% · -14→-5% | [18.648,55.529) 180/85: 8→25% · +7→+16% | [55.529,93.613) 179/119: 14→20% · -14→-22% | [93.613,inf) 180/115: 10→12% · -29→-11%
+  net_sol: [-inf,16.393) 179/98: 0→0% · -11→-4% | [16.393,25.334) 180/63: 7→17% · -8→-21% | [25.334,39.595) 179/102: 9→22% · -10→+20% | [39.595,inf) 180/152: 26→29% · -23→-20%
+  net_sol_ex_dom: [-inf,0.373) 179/99: 0→1% · -9→-4% | [0.373,20.741) 180/87: 10→20% · -17→+9% | [20.741,33.461) 179/83: 10→18% · -3→-19% | [33.461,inf) 180/146: 12→15% · -24→-15%
+  largest_buyer_share: [-inf,0.06) 178/130: 11→24% · -8→+13% | [0.06,0.13) 178/106: 7→15% · -7→-13% | [0.13,0.376) 182/58: 12→13% · -18→-37% | [0.376,inf) 180/121: 1→1% · -10→-1%
+  sell_sol_share: [-inf,0.314149) 179/109: 9→20% · -10→-2% | [0.314149,0.569361) 180/90: 8→7% · -2→-7% | [0.569361,0.71704) 179/124: 4→5% · -15→-13% | [0.71704,inf) 180/92: 1→1% · -13→+0%
+  holders: [-inf,15) 179/95: 0→0% · -11→-4% | [15,55) 176/82: 8→23% · -8→+21% | [55,97) 183/116: 12→15% · -8→-10% | [97,inf) 180/122: 14→19% · -24→-33%
+  top10_pct: [-inf,18.29) 179/110: 0→1% · -10→-0% | [18.29,26.22) 178/113: 6→7% · -3→-18% | [26.22,41.85) 181/97: 13→41% · -8→+36% | [41.85,inf) 180/95: 14→15% · -23→-24%
+  top1_pct: [-inf,3.12) 177/106: 1→2% · -7→-0% | [3.12,4.97) 180/115: 5→12% · -20→+5% | [4.97,11.09) 172/96: 5→11% · -7→-1% | [11.09,inf) 189/98: 11→8% · -16→-22%
+  dev_held_pct: [-0,10) 535/340: 3→6% · -8→-1% | [10,inf) 182/75: 14→12% · -26→-24%
+  dev_sold_share: [0,1) 308/189: 8→12% · -17→+16% | [1,inf) 402/223: 2→3% · -7→-16%
+  repeat_buyers: [-inf,2) 165/98: 3→6% · -12→+11% | [2,9) 183/108: 2→4% · -7→-15% | [9,27) 190/100: 10→17% · -10→-5% | [27,inf) 180/109: 10→9% · -28→-31%
+  sameslot_w: [-inf,1) 173/113: 0→0% · -10→-5% | [1,4) 145/87: 6→8% · +1→-27% | [4,9) 157/83: 5→13% · -17→+17% | [9,inf) 243/132: 16→39% · -19→+7%
+  sameslot_pct: [-inf,0.59) 179/124: 0→0% · -10→-5% | [0.59,18.89) 179/99: 4→7% · +0→-16% | [18.89,34.14) 175/70: 11→33% · -14→-6% | [34.14,inf) 185/122: 16→36% · -30→+18%
+  snip2_w: [-inf,2) 170/92: 0→0% · -8→-9% | [2,7) 170/96: 6→6% · -6→+13% | [7,13) 182/103: 13→21% · -20→-7% | [13,inf) 196/124: 13→30% · -19→-5%
+  cre_age_h: [-inf,0.01) 146/100: 15→33% · -20→-13% | [0.01,168.07) 213/105: 7→5% · -10→+5% | [168.07,5715.15) 179/101: 1→4% · -12→-14% | [5715.15,inf) 180/109: 2→3% · -7→+6%
+  fresh24_sol_share: [0,0.024) 537/287: 5→7% · -12→-6% | [0.024,inf) 181/128: 3→6% · -6→-0%
+  cluster_sol_share: [0,0.261) 538/341: 3→5% · -11→-3% | [0.261,inf) 180/74: 15→21% · -11→-24%
+  funded_by_creator_n: [0,inf) 718/415: 4→6% · -11→-4%
+
+### cut 120s
+  buyers: [-inf,16) 147/70: 0→0% · -8→-6% | [16,107) 147/94: 9→16% · -12→-24% | [107,193) 147/73: 12→37% · -9→+17% | [193,inf) 147/106: 8→14% · -19→-11%
+  new_buyers_since_prev: [0,12) 290/160: 2→3% · -9→-10% | [12,28) 151/70: 12→15% · -3→-13% | [28,inf) 147/113: 10→40% · -19→+34%
+  buy_sol: [-inf,18.449) 147/78: 0→0% · -7→-10% | [18.449,70.979) 147/88: 7→20% · -12→-10% | [70.979,126.888) 147/70: 13→18% · -19→-12% | [126.888,inf) 147/107: 9→20% · -7→+5%
+  net_sol: [-inf,8.212) 147/81: 0→0% · -7→-10% | [8.212,25.743) 147/58: 7→10% · -10→-35% | [25.743,40.763) 147/87: 11→27% · -22→+25% | [40.763,inf) 147/117: 20→51% · -13→+35%
+  net_sol_ex_dom: [-inf,0.261) 147/77: 0→0% · -7→-5% | [0.261,23.67) 147/78: 8→16% · -15→-26% | [23.67,39.443) 147/85: 11→17% · -10→-17% | [39.443,inf) 147/103: 17→26% · -14→+8%
+  largest_buyer_share: [-inf,0.05) 143/101: 8→35% · -8→+39% | [0.05,0.103) 150/88: 8→11% · -19→-29% | [0.103,0.442) 148/70: 11→13% · -11→-25% | [0.442,inf) 147/84: 0→1% · -7→-7%
+  sell_sol_share: [-inf,0.416417) 147/79: 6→14% · -11→-6% | [0.416417,0.673721) 147/96: 8→5% · -12→-23% | [0.673721,0.779292) 147/88: 4→6% · -3→-9% | [0.779292,inf) 147/80: 1→1% · -10→-2%
+  holders: [-inf,8) 146/77: 0→0% · -7→-6% | [8,62) 146/78: 9→18% · -12→-17% | [62,110) 149/85: 10→16% · -14→-29% | [110,inf) 147/103: 14→35% · -11→+27%
+  top10_pct: [-inf,17.04) 147/90: 0→1% · -7→-7% | [17.04,24.89) 147/98: 5→9% · -10→-5% | [24.89,33.57) 147/67: 9→16% · -21→-1% | [33.57,inf) 147/88: 17→23% · -11→-24%
+  top1_pct: [-inf,3.12) 146/81: 1→1% · -6→-2% | [3.12,4.56) 148/87: 4→14% · -21→+2% | [4.56,10.8) 145/99: 5→7% · +0→-10% | [10.8,inf) 149/76: 11→7% · -17→-27%
+  dev_held_pct: [-0,4.09) 440/282: 2→5% · -9→-4% | [4.09,inf) 147/61: 19→12% · -9→-46%
+  dev_sold_share: [0,1) 232/145: 9→17% · -10→-9% | [1,inf) 349/196: 2→2% · -9→-9%
+  repeat_buyers: [-inf,2) 122/65: 2→5% · -5→+6% | [2,19) 172/102: 2→3% · -10→-22% | [19,48) 146/88: 9→18% · -11→-13% | [48,inf) 148/88: 13→19% · -20→+2%
+  sameslot_w: [0,3) 236/152: 1→1% · -7→-12% | [3,9) 202/108: 6→13% · -20→-10% | [9,inf) 150/83: 17→38% · -7→+15%
+  sameslot_pct: [0,13.49) 294/185: 1→2% · -8→-13% | [13.49,33.34) 145/76: 11→26% · -18→+2% | [33.34,inf) 149/82: 15→40% · -11→+25%
+  snip2_w: [-inf,1) 118/62: 0→0% · -5→-4% | [1,6) 175/96: 4→4% · -14→-19% | [6,11) 121/75: 8→11% · -18→-32% | [11,inf) 174/110: 13→33% · -9→+6%
+  cre_age_h: [-inf,0.14) 147/86: 14→18% · -22→-41% | [0.14,531.2) 147/76: 3→3% · -1→-1% | [531.2,6764.96) 147/91: 2→4% · -10→-2% | [6764.96,inf) 147/90: 2→4% · -11→-18%
+  fresh24_sol_share: [0,0.052) 439/242: 4→6% · -11→-9% | [0.052,inf) 149/101: 3→5% · -4→-9%
+  cluster_sol_share: [0,0.242) 441/281: 2→4% · -9→-8% | [0.242,inf) 147/62: 15→22% · -12→-20%
+  funded_by_creator_n: [0,inf) 588/343: 4→6% · -9→-9%
+  sell_shock: [-inf,0.055) 91/64: 20→50% · -26→+51% | [0.055,0.15) 92/50: 4→8% · -19→-27% | [0.15,0.365) 92/69: 2→3% · -10→-7% | [0.365,inf) 92/47: 3→2% · -10→-19% | [?,?) 221/113: 3→3% · -4→-9%
+  firsttime_net_after_sell: [-inf,1.642) 115/71: 2→5% · -14→+0% | [1.642,12.297) 115/74: 6→12% · -21→-37% | [12.297,25.3) 115/64: 18→16% · +13→-7% | [25.3,inf) 116/77: 9→19% · -26→-4% | [?,?) 127/57: 2→2% · -1→-11%
+  recovered_already: [0,1) 122/74: 5→13% · -19→+9% | [1,inf) 343/214: 5→7% · -13→-10% | [?,?) 123/55: 2→2% · -1→-11%
+
+## 5. Named rules — thresholds frozen on the early half (26 Nov–1 Dec), tested on the late half (2–6 Dec); entry $5–15K; exit A; 7% cost
+
+### cut 20s · frozen thresholds: buyers hi≥36 lo≤5, net_sol hi≥19.6 lo≤0.832, largest_buyer_share hi≥0.737 lo≤0.155, new_buyers_since_prev hi≥10 lo≤1, sell_sol_share hi≥0.538 lo≤0.17, net_sol_ex_dom hi≥5.06 lo≤0.041, cluster_sol_share hi≥0 lo≤0 · 20–60 s new buyers ≥7, net SOL ≥0.35
+  H1 broad demand
+     early n  445 (420 scored) · ~406/day · graduated 12.4% · reach $15K 33.0% · $40K 6.8% · 2x-before-0.5x 26.2% · gross -18.2% · net@7% -24.6% · wins 19.1%
+     late  n  225 (214 scored) · ~149/day · graduated 14.1% · reach $15K 32.9% · $40K 11.0% · 2x-before-0.5x 30.7% · gross -0.3% · net@7% -7.3% · wins 28.6%
+     late by day: 02 Dec n59 +2% · 03 Dec n55 -2% · 04 Dec n51 -19% · 05 Dec n41 -28% · 06 Dec n19 +14%
+     late, other exits/slippage @7%: A0 -7% A10 -21% A20 -32% B0 -6% B10 -16% B20 -25% C0 -7% C10 -19% C20 -29%
+  H2 demand persists
+     early n  150 (139 scored) · ~141/day · graduated 16.3% · reach $15K 48.3% · $40K 8.1% · 2x-before-0.5x 28.1% · gross -32.6% · net@7% -38.5% · wins 23.0%
+     late  n   56 (54 scored) · ~48/day · graduated 17.7% · reach $15K 65.0% · $40K 13.5% · 2x-before-0.5x 52.3% · gross +17.1% · net@7% +9.5% · wins 51.1%
+     late by day: 02 Dec n24 +79% · 03 Dec n19 -13% · 04 Dec n10 -45% · 06 Dec n3 +189%
+     late, other exits/slippage @7%: A0 +9% A10 -9% A20 -3% B0 -8% B10 -13% B20 -7% C0 +1% C10 -11% C20 -5%
+  H3 survives creator selling
+     early n  363 (341 scored) · ~315/day · graduated 12.1% · reach $15K 36.7% · $40K 6.4% · 2x-before-0.5x 29.7% · gross -12.1% · net@7% -18.6% · wins 23.0%
+     late  n  168 (160 scored) · ~128/day · graduated 11.0% · reach $15K 30.7% · $40K 8.1% · 2x-before-0.5x 29.2% · gross -1.6% · net@7% -8.6% · wins 26.7%
+     late by day: 02 Dec n42 +11% · 03 Dec n40 -1% · 04 Dec n41 -28% · 05 Dec n31 -36% · 06 Dec n14 +0%
+     late, other exits/slippage @7%: A0 -9% A10 -22% A20 -33% B0 -5% B10 -14% B20 -22% C0 -7% C10 -18% C20 -28%
+  H4 buyer independence
+     early n  399 (377 scored) · ~343/day · graduated 13.3% · reach $15K 35.4% · $40K 7.4% · 2x-before-0.5x 26.0% · gross -17.3% · net@7% -23.7% · wins 21.2%
+     late  n  192 (182 scored) · ~127/day · graduated 14.4% · reach $15K 35.2% · $40K 11.3% · 2x-before-0.5x 33.5% · gross +0.7% · net@7% -6.4% · wins 31.5%
+     late by day: 02 Dec n56 +11% · 03 Dec n46 -5% · 04 Dec n42 -22% · 05 Dec n34 -30% · 06 Dec n14 +62%
+     late, other exits/slippage @7%: A0 -6% A10 -21% A20 -33% B0 -5% B10 -15% B20 -24% C0 -6% C10 -18% C20 -29%
+  R1 link
+     early n  565 (522 scored) · ~628/day · graduated 11.4% · reach $15K 27.3% · $40K 6.4% · 2x-before-0.5x 21.6% · gross -19.9% · net@7% -26.2% · wins 18.6%
+     late  n  283 (266 scored) · ~268/day · graduated 13.6% · reach $15K 33.5% · $40K 9.4% · 2x-before-0.5x 33.1% · gross +2.5% · net@7% -4.5% · wins 31.5%
+     late by day: 02 Dec n80 +20% · 03 Dec n66 -27% · 04 Dec n62 -5% · 05 Dec n46 -20% · 06 Dec n29 -4%
+     late, other exits/slippage @7%: A0 -5% A10 -22% A20 -29% B0 -4% B10 -17% B20 -24% C0 -4% C10 -19% C20 -26%
+  R2 link AND dev sold nothing by 20 s
+     early n  295 (267 scored) · ~308/day · graduated 14.0% · reach $15K 29.1% · $40K 8.0% · 2x-before-0.5x 22.0% · gross -23.9% · net@7% -30.0% · wins 18.4%
+     late  n  138 (125 scored) · ~139/day · graduated 16.5% · reach $15K 30.6% · $40K 9.9% · 2x-before-0.5x 30.1% · gross -4.1% · net@7% -10.9% · wins 28.5%
+     late by day: 02 Dec n37 +26% · 03 Dec n42 -46% · 04 Dec n28 -34% · 05 Dec n17 -9% · 06 Dec n14 +115%
+     late, other exits/slippage @7%: A0 -11% A10 -30% A20 -32% B0 -12% B10 -30% B20 -32% C0 -12% C10 -30% C20 -32%
+  R4 R2 + H4
+     early n   55 (53 scored) · ~75/day · graduated 9.4% · reach $15K 17.8% · $40K 5.3% · 2x-before-0.5x 17.4% · gross -40.8% · net@7% -46.3% · wins 8.7%
+     late  n   27 (25 scored) · ~16/day · graduated 13.8% · reach $15K 26.4% · $40K 17.2% · 2x-before-0.5x 24.1% · gross -17.7% · net@7% -24.1% · wins 22.4%
+     late by day: 02 Dec n7 +53% · 03 Dec n8 -50% · 04 Dec n5 +62% · 05 Dec n5 +100% · 06 Dec n2 +103%
+     late, other exits/slippage @7%: A0 -24% A10 -34% A20 -44% B0 -33% B10 -40% B20 -49% C0 -29% C10 -38% C20 -46%
+  R5 quiet start (FLIP)
+     early n 0
+     late  n 0
+  R6 no link
+     early n  170 (163 scored) · ~622/day · graduated 0.9% · reach $15K 20.3% · $40K 5.9% · 2x-before-0.5x 14.7% · gross -7.1% · net@7% -13.9% · wins 12.6%
+     late  n   95 (90 scored) · ~332/day · graduated 0.6% · reach $15K 26.8% · $40K 7.3% · 2x-before-0.5x 14.4% · gross -9.9% · net@7% -16.6% · wins 22.6%
+     late by day: 02 Dec n30 -17% · 03 Dec n23 -21% · 04 Dec n26 -16% · 05 Dec n8 -2% · 06 Dec n8 -19%
+     late, other exits/slippage @7%: A0 -17% A10 -25% A20 -33% B0 -12% B10 -24% B20 -32% C0 -14% C10 -25% C20 -33%
+
+### cut 60s · frozen thresholds: buyers hi≥29 lo≤5, net_sol hi≥18.5 lo≤0.421, largest_buyer_share hi≥0.751 lo≤0.16, new_buyers_since_prev hi≥5 lo≤0, sell_sol_share hi≥0.798 lo≤0.488, net_sol_ex_dom hi≥0.86 lo≤-0.043, cluster_sol_share hi≥0.006 lo≤0 · 20–60 s new buyers ≥7, net SOL ≥0.35
+  H1 broad demand
+     early n  384 (353 scored) · ~373/day · graduated 8.9% · reach $15K 29.8% · $40K 5.5% · 2x-before-0.5x 34.0% · gross +2.0% · net@7% -5.1% · wins 28.2%
+     late  n  243 (210 scored) · ~136/day · graduated 19.1% · reach $15K 37.6% · $40K 13.6% · 2x-before-0.5x 33.3% · gross +5.0% · net@7% -2.1% · wins 30.8%
+     late by day: 02 Dec n61 +16% · 03 Dec n55 -15% · 04 Dec n54 +2% · 05 Dec n51 -28% · 06 Dec n22 +40%
+     late, other exits/slippage @7%: A0 -2% A10 -13% A20 -18% B0 -4% B10 -9% B20 -14% C0 -4% C10 -12% C20 -16%
+  H2 demand persists
+     early n  163 (131 scored) · ~143/day · graduated 16.4% · reach $15K 41.4% · $40K 8.3% · 2x-before-0.5x 44.5% · gross +13.4% · net@7% +6.0% · wins 41.7%
+     late  n  111 (108 scored) · ~69/day · graduated 32.8% · reach $15K 50.7% · $40K 18.1% · 2x-before-0.5x 40.7% · gross +11.0% · net@7% +3.6% · wins 39.7%
+     late by day: 02 Dec n35 +20% · 03 Dec n30 +5% · 04 Dec n24 -26% · 05 Dec n12 -39% · 06 Dec n10 +114%
+     late, other exits/slippage @7%: A0 +4% A10 -13% A20 -20% B0 -8% B10 -11% B20 -19% C0 -2% C10 -12% C20 -19%
+  H3 survives creator selling
+     early n  300 (273 scored) · ~271/day · graduated 8.3% · reach $15K 34.4% · $40K 5.1% · 2x-before-0.5x 36.1% · gross +5.9% · net@7% -1.3% · wins 30.9%
+     late  n  184 (160 scored) · ~98/day · graduated 14.5% · reach $15K 31.3% · $40K 13.2% · 2x-before-0.5x 20.6% · gross -16.8% · net@7% -23.2% · wins 18.1%
+     late by day: 02 Dec n45 -31% · 03 Dec n40 -28% · 04 Dec n44 -4% · 05 Dec n37 -10% · 06 Dec n18 -6%
+     late, other exits/slippage @7%: A0 -23% A10 -27% A20 -31% B0 -19% B10 -26% B20 -29% C0 -22% C10 -27% C20 -31%
+  H4 buyer independence
+     early n  219 (195 scored) · ~186/day · graduated 10.1% · reach $15K 32.3% · $40K 6.1% · 2x-before-0.5x 26.8% · gross -6.2% · net@7% -13.0% · wins 23.4%
+     late  n  160 (137 scored) · ~89/day · graduated 23.3% · reach $15K 51.2% · $40K 14.5% · 2x-before-0.5x 41.4% · gross +22.3% · net@7% +14.5% · wins 40.0%
+     late by day: 02 Dec n45 +11% · 03 Dec n32 +24% · 04 Dec n40 -3% · 05 Dec n29 +39% · 06 Dec n14 +39%
+     late, other exits/slippage @7%: A0 +14% A10 -6% A20 -12% B0 +14% B10 +3% B20 -3% C0 +14% C10 -2% C20 -8%
+  R1 link
+     early n  408 (356 scored) · ~508/day · graduated 8.8% · reach $15K 24.4% · $40K 5.2% · 2x-before-0.5x 27.7% · gross -3.2% · net@7% -10.1% · wins 24.7%
+     late  n  244 (220 scored) · ~180/day · graduated 17.2% · reach $15K 35.0% · $40K 11.9% · 2x-before-0.5x 33.1% · gross +8.8% · net@7% +1.5% · wins 34.0%
+     late by day: 02 Dec n62 +18% · 03 Dec n51 +5% · 04 Dec n52 -21% · 05 Dec n50 -27% · 06 Dec n29 -18%
+     late, other exits/slippage @7%: A0 +1% A10 -15% A20 -20% B0 -5% B10 -13% B20 -19% C0 -2% C10 -14% C20 -20%
+  R2 link AND dev sold nothing by 20 s
+     early n  226 (193 scored) · ~280/day · graduated 10.8% · reach $15K 25.7% · $40K 6.0% · 2x-before-0.5x 24.6% · gross -12.3% · net@7% -18.9% · wins 20.8%
+     late  n  125 (108 scored) · ~104/day · graduated 20.9% · reach $15K 39.8% · $40K 11.7% · 2x-before-0.5x 43.8% · gross +26.7% · net@7% +18.8% · wins 47.3%
+     late by day: 02 Dec n29 +58% · 03 Dec n38 +3% · 04 Dec n25 -11% · 05 Dec n23 -41% · 06 Dec n10 +133%
+     late, other exits/slippage @7%: A0 +19% A10 -2% A20 -8% B0 +8% B10 +4% B20 -3% C0 +13% C10 +1% C20 -5%
+  R3 R2 + 20–60 s demand (top third new buyers AND net SOL)
+     early n   98 (83 scored) · ~67/day · graduated 20.7% · reach $15K 41.0% · $40K 12.0% · 2x-before-0.5x 39.1% · gross +10.8% · net@7% +3.4% · wins 35.7%
+     late  n   73 (67 scored) · ~51/day · graduated 28.3% · reach $15K 55.1% · $40K 12.4% · 2x-before-0.5x 64.7% · gross +51.9% · net@7% +43.1% · wins 62.5%
+     late by day: 02 Dec n11 +119% · 03 Dec n22 +1% · 04 Dec n19 -23% · 05 Dec n16 +32% · 06 Dec n5 +83%
+     late, other exits/slippage @7%: A0 +43% A10 +6% A20 +1% B0 +28% B10 +27% B20 +19% C0 +35% C10 +17% C20 +10%
+  R4 R2 + H4
+     early n   39 (36 scored) · ~34/day · graduated 14.8% · reach $15K 18.0% · $40K 8.5% · 2x-before-0.5x 16.4% · gross -30.7% · net@7% -36.6% · wins 14.0%
+     late  n   29 (26 scored) · ~22/day · graduated 39.5% · reach $15K 98.3% · $40K 11.8% · 2x-before-0.5x 95.8% · gross +126.6% · net@7% +115.2% · wins 94.0%
+     late by day: 02 Dec n7 +136% · 03 Dec n6 +106% · 04 Dec n10 +61% · 05 Dec n4 -50% · 06 Dec n2 +67%
+     late, other exits/slippage @7%: A0 +115% A10 +65% A20 +50% B0 +95% B10 +91% B20 +75% C0 +105% C10 +78% C20 +62%
+  R5 quiet start (FLIP)
+     early n    1 (1 scored) · ~0/day · graduated 0.0% · reach $15K 0.0% · $40K 0.0% · 2x-before-0.5x 0.0% · gross -31.5% · net@7% -37.4% · wins 0.0%
+     late  n 0
+  R6 no link
+     early n  165 (158 scored) · ~670/day · graduated 0.7% · reach $15K 11.0% · $40K 1.9% · 2x-before-0.5x 7.6% · gross -4.9% · net@7% -11.7% · wins 7.3%
+     late  n   86 (81 scored) · ~346/day · graduated 0.5% · reach $15K 17.0% · $40K 5.3% · 2x-before-0.5x 8.7% · gross +4.1% · net@7% -3.0% · wins 13.3%
+     late by day: 02 Dec n22 -9% · 03 Dec n23 +3% · 04 Dec n14 -21% · 05 Dec n13 +1% · 06 Dec n14 +13%
+     late, other exits/slippage @7%: A0 -3% A10 -15% A20 -22% B0 -13% B10 -21% B20 -26% C0 -8% C10 -18% C20 -24%
+
+### cut 120s · frozen thresholds: buyers hi≥18 lo≤4, net_sol hi≥16.7 lo≤0.243, largest_buyer_share hi≥0.77 lo≤0.185, new_buyers_since_prev hi≥1 lo≤0, sell_sol_share hi≥0.84 lo≤0.532, net_sol_ex_dom hi≥0.544 lo≤-0.13, cluster_sol_share hi≥0 lo≤0 · 20–60 s new buyers ≥7, net SOL ≥0.35
+  H1 broad demand
+     early n  376 (325 scored) · ~366/day · graduated 8.8% · reach $15K 33.0% · $40K 5.2% · 2x-before-0.5x 25.3% · gross -6.1% · net@7% -12.9% · wins 24.8%
+     late  n  226 (179 scored) · ~117/day · graduated 20.3% · reach $15K 31.6% · $40K 13.0% · 2x-before-0.5x 24.5% · gross -0.9% · net@7% -7.9% · wins 21.2%
+     late by day: 02 Dec n54 +21% · 03 Dec n49 -26% · 04 Dec n53 -21% · 05 Dec n51 -22% · 06 Dec n19 +17%
+     late, other exits/slippage @7%: A0 -8% A10 -14% A20 -19% B0 -8% B10 -14% B20 -18% C0 -9% C10 -15% C20 -19%
+  H2 demand persists
+     early n  107 (83 scored) · ~139/day · graduated 10.3% · reach $15K 39.4% · $40K 5.1% · 2x-before-0.5x 26.5% · gross -4.5% · net@7% -11.3% · wins 28.3%
+     late  n   66 (60 scored) · ~66/day · graduated 23.2% · reach $15K 40.4% · $40K 10.7% · 2x-before-0.5x 22.7% · gross -15.6% · net@7% -22.1% · wins 20.8%
+     late by day: 02 Dec n15 -18% · 03 Dec n16 -25% · 04 Dec n18 -40% · 05 Dec n11 +81% · 06 Dec n6 +59%
+     late, other exits/slippage @7%: A0 -22% A10 -28% A20 -30% B0 -15% B10 -20% B20 -22% C0 -19% C10 -24% C20 -26%
+  H3 survives creator selling
+     early n  247 (212 scored) · ~213/day · graduated 7.3% · reach $15K 39.9% · $40K 4.4% · 2x-before-0.5x 27.3% · gross -2.4% · net@7% -9.3% · wins 27.9%
+     late  n  150 (119 scored) · ~60/day · graduated 16.7% · reach $15K 32.7% · $40K 12.4% · 2x-before-0.5x 23.1% · gross -3.2% · net@7% -10.1% · wins 19.4%
+     late by day: 02 Dec n29 -11% · 03 Dec n28 -28% · 04 Dec n40 -8% · 05 Dec n36 +8% · 06 Dec n17 +27%
+     late, other exits/slippage @7%: A0 -10% A10 -18% A20 -23% B0 -8% B10 -16% B20 -19% C0 -11% C10 -18% C20 -22%
+  H4 buyer independence
+     early n  184 (158 scored) · ~163/day · graduated 8.1% · reach $15K 39.8% · $40K 5.3% · 2x-before-0.5x 25.1% · gross -8.0% · net@7% -14.7% · wins 23.2%
+     late  n  135 (106 scored) · ~73/day · graduated 23.0% · reach $15K 40.3% · $40K 11.6% · 2x-before-0.5x 25.3% · gross +10.1% · net@7% +2.8% · wins 22.3%
+     late by day: 02 Dec n31 +41% · 03 Dec n24 -32% · 04 Dec n36 +29% · 05 Dec n28 -14% · 06 Dec n16 +2%
+     late, other exits/slippage @7%: A0 +3% A10 -6% A20 -12% B0 +5% B10 -4% B20 -9% C0 +3% C10 -6% C20 -11%
+  R1 link
+     early n  320 (266 scored) · ~400/day · graduated 8.1% · reach $15K 26.3% · $40K 4.7% · 2x-before-0.5x 21.8% · gross -5.3% · net@7% -12.1% · wins 19.9%
+     late  n  202 (169 scored) · ~150/day · graduated 16.2% · reach $15K 29.6% · $40K 10.2% · 2x-before-0.5x 19.0% · gross -10.2% · net@7% -16.8% · wins 16.4%
+     late by day: 02 Dec n46 -12% · 03 Dec n41 -22% · 04 Dec n42 -33% · 05 Dec n50 -19% · 06 Dec n23 +37%
+     late, other exits/slippage @7%: A0 -17% A10 -24% A20 -28% B0 -15% B10 -21% B20 -25% C0 -16% C10 -23% C20 -27%
+  R2 link AND dev sold nothing by 20 s
+     early n  177 (147 scored) · ~211/day · graduated 10.7% · reach $15K 28.2% · $40K 5.8% · 2x-before-0.5x 21.6% · gross -9.7% · net@7% -16.4% · wins 19.1%
+     late  n  105 (88 scored) · ~90/day · graduated 20.8% · reach $15K 36.6% · $40K 11.3% · 2x-before-0.5x 21.6% · gross -11.9% · net@7% -18.5% · wins 18.6%
+     late by day: 02 Dec n25 -13% · 03 Dec n30 -28% · 04 Dec n21 -28% · 05 Dec n22 -23% · 06 Dec n7 +68%
+     late, other exits/slippage @7%: A0 -19% A10 -24% A20 -28% B0 -13% B10 -18% B20 -22% C0 -16% C10 -21% C20 -25%
+  R3 R2 + 20–60 s demand (top third new buyers AND net SOL)
+     early n   79 (65 scored) · ~58/day · graduated 17.3% · reach $15K 51.4% · $40K 9.1% · 2x-before-0.5x 29.5% · gross -7.8% · net@7% -14.5% · wins 25.3%
+     late  n   56 (49 scored) · ~37/day · graduated 32.5% · reach $15K 53.9% · $40K 12.1% · 2x-before-0.5x 34.0% · gross +10.0% · net@7% +2.6% · wins 31.7%
+     late by day: 02 Dec n9 +34% · 03 Dec n15 -30% · 04 Dec n13 -46% · 05 Dec n14 +16% · 06 Dec n5 +28%
+     late, other exits/slippage @7%: A0 +3% A10 -5% A20 -9% B0 -1% B10 -7% B20 -13% C0 +0% C10 -7% C20 -11%
+  R4 R2 + H4
+     early n   37 (36 scored) · ~34/day · graduated 13.4% · reach $15K 17.1% · $40K 7.5% · 2x-before-0.5x 15.0% · gross -30.0% · net@7% -35.9% · wins 12.4%
+     late  n   38 (30 scored) · ~18/day · graduated 58.2% · reach $15K 98.0% · $40K 21.4% · 2x-before-0.5x 60.2% · gross +74.0% · net@7% +64.4% · wins 55.6%
+     late by day: 02 Dec n10 +70% · 03 Dec n10 +86% · 04 Dec n11 +47% · 05 Dec n4 -35% · 06 Dec n3 +48%
+     late, other exits/slippage @7%: A0 +64% A10 +48% A20 +36% B0 +57% B10 +43% B20 +31% C0 +61% C10 +46% C20 +33%
+  R5 quiet start (FLIP)
+     early n    2 (2 scored) · ~11/day · graduated 0.0% · reach $15K 50.0% · $40K 0.0% · 2x-before-0.5x 50.0% · gross +54.8% · net@7% +45.8% · wins 50.0%
+     late  n 0
+  R6 no link
+     early n  145 (137 scored) · ~634/day · graduated 0.6% · reach $15K 9.6% · $40K 2.1% · 2x-before-0.5x 5.1% · gross -0.2% · net@7% -7.2% · wins 6.7%
+     late  n   75 (70 scored) · ~301/day · graduated 0.5% · reach $15K 6.6% · $40K 0.5% · 2x-before-0.5x 4.6% · gross +3.4% · net@7% -3.7% · wins 8.0%
+     late by day: 02 Dec n24 -3% · 03 Dec n21 +8% · 04 Dec n14 -21% · 05 Dec n10 -16% · 06 Dec n6 -7%
+     late, other exits/slippage @7%: A0 -4% A10 -13% A20 -20% B0 -5% B10 -14% B20 -20% C0 -4% C10 -13% C20 -20%
+
+## 6. Share of runners caught (late half, entry $5–15K at that cut): rule hits among coins that later graduated / reached $40K
+  20s H1 broad demand: catches 45% of graduations that were buyable at $5–15K then
+  20s H2 demand persists: catches 18% of graduations that were buyable at $5–15K then
+  20s H3 survives creator selling: catches 30% of graduations that were buyable at $5–15K then
+  20s H4 buyer independence: catches 39% of graduations that were buyable at $5–15K then
+  20s R1 link: catches 78% of graduations that were buyable at $5–15K then
+  20s R2 link AND dev sold nothing by 20 s: catches 49% of graduations that were buyable at $5–15K then
+  20s R4 R2 + H4: catches 5% of graduations that were buyable at $5–15K then
+  20s R5 quiet start (FLIP): catches 0% of graduations that were buyable at $5–15K then
+  20s R6 no link: catches 4% of graduations that were buyable at $5–15K then
+  60s H1 broad demand: catches 67% of graduations that were buyable at $5–15K then
+  60s H2 demand persists: catches 58% of graduations that were buyable at $5–15K then
+  60s H3 survives creator selling: catches 37% of graduations that were buyable at $5–15K then
+  60s H4 buyer independence: catches 53% of graduations that were buyable at $5–15K then
+  60s R1 link: catches 79% of graduations that were buyable at $5–15K then
+  60s R2 link AND dev sold nothing by 20 s: catches 56% of graduations that were buyable at $5–15K then
+  60s R3 R2 + 20–60 s demand (top third new buyers AND net SOL): catches 37% of graduations that were buyable at $5–15K then
+  60s R4 R2 + H4: catches 22% of graduations that were buyable at $5–15K then
+  60s R5 quiet start (FLIP): catches 0% of graduations that were buyable at $5–15K then
+  60s R6 no link: catches 4% of graduations that were buyable at $5–15K then
+  120s H1 broad demand: catches 79% of graduations that were buyable at $5–15K then
+  120s H2 demand persists: catches 51% of graduations that were buyable at $5–15K then
+  120s H3 survives creator selling: catches 33% of graduations that were buyable at $5–15K then
+  120s H4 buyer independence: catches 56% of graduations that were buyable at $5–15K then
+  120s R1 link: catches 81% of graduations that were buyable at $5–15K then
+  120s R2 link AND dev sold nothing by 20 s: catches 62% of graduations that were buyable at $5–15K then
+  120s R3 R2 + 20–60 s demand (top third new buyers AND net SOL): catches 40% of graduations that were buyable at $5–15K then
+  120s R4 R2 + H4: catches 34% of graduations that were buyable at $5–15K then
+  120s R5 quiet start (FLIP): catches 0% of graduations that were buyable at $5–15K then
+  120s R6 no link: catches 5% of graduations that were buyable at $5–15K then
+
+## 0. PRIMARY (frozen spec): 60 s, entry $5–15K, exit A, 7% — benchmark → filter (link AND creator sold nothing by 20 s) → trigger (filter + 20–60 s demand)
+  frozen T1 (new buyers 20–60 s) ≥ 7.0, T2 (non-creator net SOL 20–60 s) ≥ 0.35
+  benchmark early n  718 (650 scored) · ~1329/day · graduated 4.4% · reach $15K 17.7% · $40K 3.4% · 2x-before-0.5x 16.4% · gross -3.9% · net@7% -10.8% · wins 14.8%
+  benchmark late  n  415 (370 scored) · ~607/day · graduated 6.4% · reach $15K 21.9% · $40K 7.4% · 2x-before-0.5x 16.1% · gross +2.7% · net@7% -4.4% · wins 18.9%
+  benchmark all   n 1133 (1020 scored) · ~1935/day · graduated 5.1% · reach $15K 19.0% · $40K 4.6% · 2x-before-0.5x 16.3% · gross -1.9% · net@7% -8.8% · wins 16.1%
+  filter    early n  226 (193 scored) · ~280/day · graduated 10.8% · reach $15K 25.7% · $40K 6.0% · 2x-before-0.5x 24.6% · gross -12.3% · net@7% -18.9% · wins 20.8%
+  filter    late  n  125 (108 scored) · ~104/day · graduated 20.9% · reach $15K 39.8% · $40K 11.7% · 2x-before-0.5x 43.8% · gross +26.7% · net@7% +18.8% · wins 47.3%
+  filter    all   n  351 (301 scored) · ~384/day · graduated 13.5% · reach $15K 29.6% · $40K 7.5% · 2x-before-0.5x 29.8% · gross -1.8% · net@7% -8.7% · wins 28.0%
+  trigger   early n   98 (83 scored) · ~67/day · graduated 20.7% · reach $15K 41.0% · $40K 12.0% · 2x-before-0.5x 39.1% · gross +10.8% · net@7% +3.4% · wins 35.7%
+  trigger   late  n   73 (67 scored) · ~51/day · graduated 28.3% · reach $15K 55.1% · $40K 12.4% · 2x-before-0.5x 64.7% · gross +51.9% · net@7% +43.1% · wins 62.5%
+  trigger   all   n  171 (150 scored) · ~118/day · graduated 24.0% · reach $15K 47.2% · $40K 12.1% · 2x-before-0.5x 50.2% · gross +28.9% · net@7% +20.9% · wins 47.5%
+     curve-only exits: n  115 (115 scored) · ~108/day · graduated 17.7% · reach $15K 42.4% · $40K 8.7% · 2x-before-0.5x 46.4% · gross +25.3% · net@7% +17.4% · wins 44.7%
+     bar-resolved/other: n   56 (35 scored) · ~10/day · graduated 91.1% · reach $15K 98.2% · $40K 48.2% · 2x-before-0.5x 91.1% · gross +89.5% · net@7% +79.4% · wins 94.3%
+     largest creator: 3 of 171 triggers · without it: n  168 (147 scored) · ~112/day · graduated 24.9% · reach $15K 49.4% · $40K 12.5% · 2x-before-0.5x 52.6% · gross +34.3% · net@7% +26.1% · wins 49.8%
+     unweighted: 03 Dec 03:31 grad=1 A0=2.055, 30 Nov 10:10 grad=0 A0=2.232, 27 Nov 12:44 grad=0 A0=0.512, 26 Nov 13:49 grad=1 A0=None, 03 Dec 13:21 grad=1 A0=2.753, 03 Dec 20:19 grad=0 A0=0.313, 02 Dec 14:26 grad=1 A0=1.859, 28 Nov 01:32 grad=1 A0=2.063, 04 Dec 15:10 grad=1 A0=2.069, 28 Nov 02:24 grad=1 A0=2.378, 29 Nov 00:15 grad=1 A0=2.196, 30 Nov 14:26 grad=1 A0=2.169, 01 Dec 01:02 grad=1 A0=2.457, 27 Nov 16:15 grad=1 A0=None, 29 Nov 02:30 grad=0 A0=0.844, 26 Nov 14:24 grad=0 A0=2.236, 03 Dec 04:51 grad=0 A0=2.181, 27 Nov 21:33 grad=1 A0=2.093, 04 Dec 09:07 grad=1 A0=2.071, 28 Nov 02:23 grad=1 A0=2.008, 28 Nov 18:04 grad=1 A0=2.136, 27 Nov 23:56 grad=0 A0=0.526, 28 Nov 08:47 grad=1 A0=2.0, 27 Nov 15:15 grad=1 A0=None, 03 Dec 23:00 grad=1 A0=None, 27 Nov 12:36 grad=0 A0=0.694, 27 Nov 13:59 grad=1 A0=2.545, 28 Nov 12:02 grad=1 A0=2.959, 27 Nov 20:26 grad=1 A0=2.427, 04 Dec 16:03 grad=1 A0=2.454, 03 Dec 13:34 grad=0 A0=0.184, 05 Dec 02:34 grad=1 A0=None, 04 Dec 11:48 grad=0 A0=0.302, 04 Dec 02:55 grad=1 A0=2.0, 02 Dec 06:21 grad=1 A0=2.076, 02 Dec 17:41 grad=0 A0=1.836, 28 Nov 14:39 grad=0 A0=2.0, 29 Nov 23:59 grad=1 A0=2.0, 26 Nov 14:29 grad=0 A0=0.599, 03 Dec 16:10 grad=1 A0=1.903
+written /tmp/claude-0/-home-claude-top-coins-bot/7d6efeef-e41f-56bc-b888-3a54a0d338c9/scratchpad/emout3

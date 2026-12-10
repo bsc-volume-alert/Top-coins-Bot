@@ -1,0 +1,105 @@
+job xn005338 · montra_xpattern.mjs DB ascend · started 2026-12-09 00:54:30 UTC
+launchpad "ascend": 5 coins on the top list with an X account and a launch date
+  ICE        $2.95M · launched 11-28 20:13 · @Icebergdotcash · posts by others — before launch 75 (42 authors) · first hour 37 (28) · 1–6 h 21 (20) · 6–24 h 20 (18) · days 1–7 59 (50)
+  HI          $943K · launched 11-10 11:30 · @HyperFlow_fun · posts by others — before launch 74 (64 authors) · first hour 1 (1) · 1–6 h 6 (5) · 6–24 h 0 (0) · days 1–7 0 (0)
+  SOTTO       $114K · launched 12-08 20:43 · @Sotto_Privacy · posts by others — before launch 2 (2 authors) · first hour 9 (9) · 1–6 h 25 (15) · 6–24 h 0 (0) · days 1–7 0 (0)
+  MOTION       $36K · launched 12-07 22:14 · @motiondotxyz · posts by others — before launch 15 (8 authors) · first hour 22 (16) · 1–6 h 30 (19) · 6–24 h 71 (49) · days 1–7 10 (9)
+  MONETA       $26K · launched 12-06 22:22 · @monetastrade · posts by others — before launch 2 (2 authors) · first hour 17 (14) · 1–6 h 26 (19) · 6–24 h 70 (37) · days 1–7 12 (8)
+
+top five by market cap: ICE, HI, SOTTO, MOTION, MONETA · the rest: none · 355 different authors in all
+
+== 1. AUTHORS WHO POSTED ABOUT 2 OR MORE OF THESE COINS: 29 (time shown = their FIRST post about that coin, measured from its launch; − means before launch)
+  @tripleK31         1252958 followers · 4 coins (top five 4, rest 0) · ICE +34m · SOTTO +50m · MOTION +12.0h · MONETA +14.0h · "Web3 Marketing Expert 🚀 | Crypto Influencer| Bitcoin Advoca"
+  @MaxelRowan         127341 followers · 4 coins (top five 4, rest 0) · ICE +25m · SOTTO +2.7h · MOTION +8m · MONETA +58m · "Crypto Expert & Gem Hunter | Market momentum | Low caps | DM"
+  @iSolCryptoo       1531747 followers · 3 coins (top five 3, rest 0) · ICE +52m · SOTTO +73m · MONETA +14.6h · "📈 Crypto Trader |🧠Web3 Growth Hacker | ₿ BTC Maximalist | "
+  @TheLadyCrypt0      267145 followers · 3 coins (top five 3, rest 0) · SOTTO +58m · MOTION +33m · MONETA +14.6h · "🪐 Web3 Marketing Wizard | ₿ Bitcoin Forever | 🌐 DeFi Growt"
+  @0ii05i             237850 followers · 3 coins (top five 3, rest 0) · ICE +26m · SOTTO +78m · MOTION +11.5h · "💎 Crypto Marketing Beast 👑 | Strong Community ⚔️ • Massive"
+  @iRileyCrypto       145513 followers · 3 coins (top five 3, rest 0) · SOTTO +43m · MOTION +13.6h · MONETA −0d · "Web3 Growth Strategist | KOL Campaigns 📈 | X Spaces Host | "
+  @142C_              139903 followers · 3 coins (top five 3, rest 0) · SOTTO +66m · MOTION +11.5h · MONETA +15.7h · "🚀 Crypto Enthusiast | Web3 Marketing 🎙 AMA Host | Communit"
+  @Realwhales_        116976 followers · 3 coins (top five 3, rest 0) · ICE +7.4h · SOTTO +2.6h · MONETA +16.9h · "Crypto Influencer & Investor | Finding 100x - 1000x Gems | D"
+  @Larpcheckbot         9873 followers · 3 coins (top five 3, rest 0) · SOTTO +66m · MOTION +45m · MONETA +1.6h · "Use @larpcheckbot2 if I don't respond. See @0xgalt for regul"
+  @dex_kolwatcher       9608 followers · 3 coins (top five 3, rest 0) · SOTTO +17m · MOTION +12m · MONETA +12m · "signals: https://t.co/cQOHT4XfGg https://t.co/PHGofe8R8b htt"
+  @ElysiumDaily         6177 followers · 3 coins (top five 3, rest 0) · WATCHED · HI −1d · MOTION +15.8h · MONETA +21.6h · "Daily news, updates, insights & memes on Elysium from day 1 "
+  @DefiSparco         606526 followers · 2 coins (top five 2, rest 0) · MOTION +10.7h · MONETA +11.1h · "🚀 DeFi influencer & project promoter | Sparco DeFi | 🌐 Web"
+  @altcoinbear1       248517 followers · 2 coins (top five 2, rest 0) · MOTION +12.3h · MONETA +12.0h · "All-time Crypto Promoter | 🖼️ NFT Specialist | Web3 gaming "
+  @TheW3Space         188465 followers · 2 coins (top five 2, rest 0) · MOTION +5.5h · MONETA +6.0h · "Incubating and empowering innovative projects from concept t"
+  @0o20_              153593 followers · 2 coins (top five 2, rest 0) · MOTION +64m · MONETA +13.9h · "Riding the Bitcoin wave 🌊 | Crypto exposure 🚀 | Web3 • Gro"
+  @AureliaNayza       147302 followers · 2 coins (top five 2, rest 0) · MOTION +13.9h · MONETA +19.5h · "Crypto Marketing Expert 📈 | Always DYOR | Investor & Trader"
+  @mody_basma         136166 followers · 2 coins (top five 2, rest 0) · MOTION +14.3h · MONETA +20.8h · "Crypto Enthusiast | Web3 Marketing Expert Hunting the next 1"
+  @00Q__              133682 followers · 2 coins (top five 2, rest 0) · MOTION +13.0h · MONETA +23.1h · "🚀 Web3 Growth | Early Gem Finder 📈 $SOL $ETH $BSC | Memes "
+  @ZaraAlmeira        128542 followers · 2 coins (top five 2, rest 0) · ICE +7.7h · MONETA +14.6h · "Crypto Marketing Expert & Investor | NFA - DYOR | DM for Bus"
+  @perezricart         44841 followers · 2 coins (top five 2, rest 0) · SOTTO −4d · MOTION −3d · "Profesor-Investigador en @CIDE_MX; antes en @UniofOxford y @"
+  @CryptoTomYT         32271 followers · 2 coins (top five 2, rest 0) · WATCHED · ICE +5m · HI −5d · "Co-founder @AscendLaunch"
+  @0xOmnia             28508 followers · 2 coins (top five 2, rest 0) · WATCHED · ICE +2.3h · HI −5d · "@Kinetiq_xyz | @Markets_xyz | @Enter_Elysium"
+  @AscendLaunch        13041 followers · 2 coins (top five 2, rest 0) · WATCHED · ICE +63m · HI −2d · "Hold your HYPE. Ascend anyway. The launchpad for @Enter_Elys"
+  @Bound2Ground         1148 followers · 2 coins (top five 2, rest 0) · MOTION +13.3h · MONETA +1.0d · "Solana Exit Liquidity | LP Farming | Robinhood Liquidity Fee"
+  @NothingnessEye       1011 followers · 2 coins (top five 2, rest 0) · ICE +7.0d · MOTION +17.0h · "Learning everyday how to trade."
+  @IzzyBlckWell          901 followers · 2 coins (top five 2, rest 0) · MOTION +23m · MONETA +11.2h · "Not financial advice, Positive thinking, Airdrop Hunters, Cr"
+  @ElysiumHubHB          294 followers · 2 coins (top five 2, rest 0) · MOTION +11.6h · MONETA +6.6h · "Memes, vibes, updates & alphas on Elysium Not affiliated or "
+  @prafreddevil           36 followers · 2 coins (top five 2, rest 0) · MOTION +18.8h · MONETA +27m · ""
+  @peteypablosol          29 followers · 2 coins (top five 2, rest 0) · ICE +6.8d · MOTION +16.0h · "Crypto"
+
+== 2. WITHIN 24 HOURS OF LAUNCH on 2+ coins (the repeat early talkers), biggest first
+  @tripleK31         1252958 · early on 4 coins · ICE +34m · SOTTO +50m · MOTION +12.0h · MONETA +14.0h
+  @MaxelRowan         127341 · early on 4 coins · ICE +25m · SOTTO +2.7h · MOTION +8m · MONETA +58m
+  @iSolCryptoo       1531747 · early on 3 coins · ICE +52m · SOTTO +73m · MONETA +14.6h
+  @TheLadyCrypt0      267145 · early on 3 coins · SOTTO +58m · MOTION +33m · MONETA +14.6h
+  @0ii05i             237850 · early on 3 coins · ICE +26m · SOTTO +78m · MOTION +11.5h
+  @142C_              139903 · early on 3 coins · SOTTO +66m · MOTION +11.5h · MONETA +15.7h
+  @Realwhales_        116976 · early on 3 coins · ICE +7.4h · SOTTO +2.6h · MONETA +16.9h
+  @Larpcheckbot         9873 · early on 3 coins · SOTTO +66m · MOTION +45m · MONETA +1.6h
+  @dex_kolwatcher       9608 · early on 3 coins · SOTTO +17m · MOTION +12m · MONETA +12m
+  @DefiSparco         606526 · early on 2 coins · MOTION +10.7h · MONETA +11.1h
+  @altcoinbear1       248517 · early on 2 coins · MOTION +12.3h · MONETA +12.0h
+  @TheW3Space         188465 · early on 2 coins · MOTION +5.5h · MONETA +6.0h
+  @0o20_              153593 · early on 2 coins · MOTION +64m · MONETA +13.9h
+  @AureliaNayza       147302 · early on 2 coins · MOTION +13.9h · MONETA +19.5h
+  @iRileyCrypto       145513 · early on 2 coins · SOTTO +43m · MOTION +13.6h
+  @mody_basma         136166 · early on 2 coins · MOTION +14.3h · MONETA +20.8h
+  @00Q__              133682 · early on 2 coins · MOTION +13.0h · MONETA +23.1h
+  @ZaraAlmeira        128542 · early on 2 coins · ICE +7.7h · MONETA +14.6h
+  @ElysiumDaily         6177 · early on 2 coins · WATCHED · MOTION +15.8h · MONETA +21.6h
+  @IzzyBlckWell          901 · early on 2 coins · MOTION +23m · MONETA +11.2h
+  @ElysiumHubHB          294 · early on 2 coins · MOTION +11.6h · MONETA +6.6h
+  @prafreddevil           36 · early on 2 coins · MOTION +18.8h · MONETA +27m
+
+== 3. ON THE TOP FIVE ONLY (2+ of them, none of the rest), biggest first
+  @iSolCryptoo       1531747 · ICE +52m · SOTTO +73m · MONETA +14.6h · "📈 Crypto Trader |🧠Web3 Growth Hacker | ₿ BTC Maximalist | "
+  @tripleK31         1252958 · ICE +34m · SOTTO +50m · MOTION +12.0h · MONETA +14.0h · "Web3 Marketing Expert 🚀 | Crypto Influencer| Bitcoin Advoca"
+  @DefiSparco         606526 · MOTION +10.7h · MONETA +11.1h · "🚀 DeFi influencer & project promoter | Sparco DeFi | 🌐 Web"
+  @TheLadyCrypt0      267145 · SOTTO +58m · MOTION +33m · MONETA +14.6h · "🪐 Web3 Marketing Wizard | ₿ Bitcoin Forever | 🌐 DeFi Growt"
+  @altcoinbear1       248517 · MOTION +12.3h · MONETA +12.0h · "All-time Crypto Promoter | 🖼️ NFT Specialist | Web3 gaming "
+  @0ii05i             237850 · ICE +26m · SOTTO +78m · MOTION +11.5h · "💎 Crypto Marketing Beast 👑 | Strong Community ⚔️ • Massive"
+  @TheW3Space         188465 · MOTION +5.5h · MONETA +6.0h · "Incubating and empowering innovative projects from concept t"
+  @0o20_              153593 · MOTION +64m · MONETA +13.9h · "Riding the Bitcoin wave 🌊 | Crypto exposure 🚀 | Web3 • Gro"
+  @AureliaNayza       147302 · MOTION +13.9h · MONETA +19.5h · "Crypto Marketing Expert 📈 | Always DYOR | Investor & Trader"
+  @iRileyCrypto       145513 · SOTTO +43m · MOTION +13.6h · MONETA −0d · "Web3 Growth Strategist | KOL Campaigns 📈 | X Spaces Host | "
+  @142C_              139903 · SOTTO +66m · MOTION +11.5h · MONETA +15.7h · "🚀 Crypto Enthusiast | Web3 Marketing 🎙 AMA Host | Communit"
+  @mody_basma         136166 · MOTION +14.3h · MONETA +20.8h · "Crypto Enthusiast | Web3 Marketing Expert Hunting the next 1"
+  @00Q__              133682 · MOTION +13.0h · MONETA +23.1h · "🚀 Web3 Growth | Early Gem Finder 📈 $SOL $ETH $BSC | Memes "
+  @ZaraAlmeira        128542 · ICE +7.7h · MONETA +14.6h · "Crypto Marketing Expert & Investor | NFA - DYOR | DM for Bus"
+  @MaxelRowan         127341 · ICE +25m · SOTTO +2.7h · MOTION +8m · MONETA +58m · "Crypto Expert & Gem Hunter | Market momentum | Low caps | DM"
+  @Realwhales_        116976 · ICE +7.4h · SOTTO +2.6h · MONETA +16.9h · "Crypto Influencer & Investor | Finding 100x - 1000x Gems | D"
+  @perezricart         44841 · SOTTO −4d · MOTION −3d · "Profesor-Investigador en @CIDE_MX; antes en @UniofOxford y @"
+  @CryptoTomYT         32271 · WATCHED · ICE +5m · HI −5d · "Co-founder @AscendLaunch"
+  @0xOmnia             28508 · WATCHED · ICE +2.3h · HI −5d · "@Kinetiq_xyz | @Markets_xyz | @Enter_Elysium"
+  @AscendLaunch        13041 · WATCHED · ICE +63m · HI −2d · "Hold your HYPE. Ascend anyway. The launchpad for @Enter_Elys"
+
+== 4. WATCHED ACCOUNTS — first post about each coin
+  @analyzationz     ICE +25m
+  @CryptoTomYT      ICE +5m · HI −5d
+  @0xOmnia          ICE +2.3h · HI −5d
+  @AscendLaunch     ICE +63m · HI −2d
+  @ElysiumDaily     HI −1d · MOTION +15.8h · MONETA +21.6h
+  @Kinetiq_xyz      HI −4d
+  @Tunaswiminsea    HI −5d
+
+== 5. BEFORE-LAUNCH TALK per coin (authors with a post before launch)
+  ICE      42 authors: @funding_arb (−24d, 172), @anapneo (−24d, 1111), @NadTrades_ (−24d, 1606), @hufhaus9 (−24d, 26770), @Shiva__pandit_ (−23d, 932), @Propxnora (−23d, 108), @x_exma (−23d, 139), @raghavsharmafx (−23d, 3037), @0xAlok_ (−23d, 1712), @alhajiabdul__fx (−23d, 10108)
+  HI       64 authors: @Legend451Crypto (−12d, 6390), @charonswap (−12d, 353), @orihimexweb3 (−11d, 4222), @WilcosX (−10d, 9114), @sikeyvikey (−10d, 6000), @naodai87 (−10d, 1743), @fttrenches_ (−10d, 808), @Tom_Degen68 (−9d, 4590), @dreykon_xyz (−9d, 463), @Cryptoplayboii (−9d, 3398)
+  SOTTO    2 authors: @perezricart (−4d, 44841), @MoonBsc (−1d, 62)
+  MOTION   8 authors: @3plxch (−6d, 1787), @eleetmowiz (−3d, 6656), @Jacq57325710 (−3d, 73), @perezricart (−3d, 44841), @VoidScoutWeb3 (−3d, 121), @danw325 (−1d, 1078), @Tyler22252227 (−1d, 100), @NHarambe13 (−0d, 93)
+  MONETA   2 authors: @Fakehub_ (−0d, 107716), @iRileyCrypto (−0d, 145513)
+
+credits used about 11265 ($0.11) · 152 s
+finished 2026-12-09 00:57:02 UTC (exit 0)

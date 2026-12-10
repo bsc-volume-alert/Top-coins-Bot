@@ -1,0 +1,176 @@
+# JACK DUVAL — side-wallet research (started 9 Dec 2026)
+
+Owner's aim: find the wallets that buy before Jack Duval's public buy (his "side wallets") so their buys can be followed.
+Public wallet (owner confirmed 9 Dec 18:25 UK): BAr5csYtpWoNpwhUjixX7ZPHXkUciFZzjBp9uNxZXJPh
+Tools (all read-only, reports/books/tools/): jd_probe.mjs, jd_coins.mjs, jd_window.mjs, jd_reverse.mjs. Job outputs in older-data jobs/.
+
+## 9 Dec 2026 19:30–19:55 UK — pilot (owner's go 18:50)
+Plan agreed with ChatGPT's two reviews: overlap only ranks candidates; reverse check; before AND after his buy; money link needed before calling a wallet his.
+
+### Step 1 — his own trades, 10 days (job jd194020)
+- The address gets ~14,000 txs a day that only reference it (read-only, program DhpyNW…); it signs ~150 a day itself. 3,088 token accounts. Balance 26.6 SOL.
+- 247 coins with a SOL buy 29 Nov → 9 Dec (9 Dec: 44). First buy median 2.0 SOL at a market cap of ~120 SOL ≈ $7.2K (SOL $61); only 10 first buys ≥ $20K. NOT the $20–60K entry the owner expected.
+- Pattern: first buy, 3–8 more buys within 1–2 min, one sell of everything, often 30–150 s after the first buy.
+- Result on the 158 coins fully sold: 752.8 SOL in → 509.3 out = −243.5 SOL, 4 winners. 89 coins not fully sold (415 SOL in). Not hand-checked on a single transaction, but consistent with the price path below.
+- Plain transfers: received 1,000.9 SOL from 2UPzAimP…Mt4s (a high-volume service wallet: 114,000 SOL through it in 5 days — not informative); sent 535 SOL to 2U718GKJ…3mq7 (7 Dec 04:06–05:20; that wallet now empty, no plain transfers out) and 100.5 SOL to 7uTT8Xi5…i8pZ (very busy address).
+- Earlier listing of "SOL sent to 109 addresses" was mostly bonding-curve payments inside buys — ignore.
+
+### Step 2 — buyers before / after his first buy, 24 coins 5–9 Dec, window −30 min / +10 min (job jw194426)
+- Coin age at his first buy: median 25 s (20 of 24 under 60 s). ~125 distinct buyers ahead of him. Price 10 min later: median 0.51× his entry; +60 s 0.95×.
+- GROUP A (bought before him on 21/24, ~2.5 SOL each, median lead 13 s, still holding at his buy on 19–21, SELL IN THE SAME SECOND HE SELLS):
+  HSeCG7T2KCTuVAARGXZuxBNZg6pas1EdJdjn7Xyy1ENB · 6QGRJVuAGg9AGLLSf5HvFd7KCYV1Hfb43xkGjo8eHcYx · ENGkTtUanFtqD5avHk5jJARwZNz5DX1AZ8TGQqASw8CT · 5m1GCXJqvYv9wC5qf8njetG39pBwCSTb11XwY3sQkW7a
+- GROUP B (20/24, same size and lead, SELL 4–14 s AFTER HIS BUY — into the followers):
+  HUVgCACkyBREwS2NcCWKvPHiMEX6ifV4SQ27QGjK1qV4 · ENmPKafBRwEkXoApr3zDoZMbr3LQmo1DigxX8ib9ynHS · BUNCsjq3mTPho1cnBqsz8F3tZNRewhJft5oD38m1rsEP
+- Each holds ~2–3% of supply at his buy (7 wallets ≈ 15–20%).
+- Not his: haqq6qnV…qqqq and G9PvVCC9… (snipers, already out at his buy); D7ViDF8o… (see step 3).
+- Launch wallets 55zWLAZp…, gP9rFwXW…, DHr6UAXD…, 8KqruPiE… are among the first 5 buyers on 14/24 coins → most of these coins come from one launcher.
+- 100–600 new buyers arrive after his buy.
+- Pricing: 136,112 full rows.
+
+### Step 3 — reverse check and money links, 5 days (job jr194913)
+| wallet | its coins | also Jack's | share of ITS coins | share of JACK's 115 | before him | result on Jack's coins |
+|---|---|---|---|---|---|---|
+| HSeCG7 (A) | 133 | 111 | 83% | 97% | 111 | +20.6 SOL |
+| 6QGRJV (A) | 133 | 112 | 84% | 97% | 112 | +7.9 |
+| ENGkTt (A, read back to 7 Dec only) | 63 | 55 | 87% | 48% | 54 | +20.2 |
+| 5m1GCX (A) | 116 | 95 | 82% | 83% | 95 | +78.0 |
+| HUVgCA (B) | 112 | 92 | 82% | 80% | 91 | +128.8 |
+| ENmPKa (B) | 110 | 90 | 82% | 78% | 89 | +84.0 |
+| BUNCsj (B) | 110 | 90 | 82% | 78% | 89 | +117.9 |
+| D7ViDF | 1137 | 37 | 3% | 32% | 37 | −0.7 → a mass sniper, dropped |
+- The 7 together: about +457 SOL on Jack's coins in 5 days; roughly flat on their other coins. Median lead 11–12 s. Balances 45–170 SOL each.
+- Money: no direct transfer between any of the 7 and the public wallet in 5 days, no shared funder or collector found. Each sent profits once to a different address. TIMING: on 7 Dec 04:06 UK the public wallet started sending 535 SOL out, 5m1GCX sent 72.5 SOL and HUVgCA sent 89.7 SOL in the same minute; ENmPKa sent 36 SOL at 05:24 (public wallet's second leg 05:19–05:20).
+- Pricing: 576,150 full rows (two very busy addresses hit the time cut).
+
+### Conclusion so far
+- The 7 wallets are one operator (same size, same second, same coins) and they trade around the public wallet: in ~11 s before it, group B out into its followers, group A out with it. The public wallet itself loses.
+- Same-operator-as-Jack is supported by the sell timing and the 7 Dec cash-out minute, NOT yet by a money link. Alternative not excluded: a separate bot team that front-runs a signal Jack also follows and copy-sells on his sell.
+- LESSON: the owner's picture of the target (entry $20–60K, waits) was wrong for this wallet — check the wallet's own trades before designing windows.
+
+### Next (proposed, waiting for the owner)
+1. Second hop on the cash-out addresses (9G2tnUoa…, 5JgBBtaY…, HpTFooG7…, EfyDuvE7…, 4gRbPLB2…, Eb3VmVb1…, F2bNq1ex…, 6iTzxKjq…, CdwN5Rju…, 2U718GKJ…) — do they meet?
+2. Who funded the 7 originally (their first transactions).
+3. Paper test of following them: buy when 3+ of the 7 buy the same new coin; exits at Jack's buy +5 s / with group B; realistic fills.
+
+## 10 Dec 2026 04:16–04:25 UK — "even if they're not Jack's: how profitable are they, how often do they buy, can we copy them and sell at 2x?" (job jc041809, tool jd_copy.mjs)
+Owner's point: ownership doesn't matter; they buy before Jack almost every time and look very profitable.
+5 days (5 Dec 04:18 → 10 Dec 04:18 UK), own-signed trades:
+| wallet | coins | /day | won / lost | win % | SOL in → out | result | median return | median hold |
+|---|---|---|---|---|---|---|---|---|
+| A1 HSeC | 142 | 28 | 44 / 82 | 35% | 396.5 → 377.5 | −19.0 (one coin −39.1) | 0.76x | 86 s |
+| A2 6QGR | 142 | 28 | 48 / 79 | 38% | 367.2 → 385.5 | +18.4 | 0.83x | 80 s |
+| A3 ENGk | 140 | 28 | 47 / 82 | 36% | 371.7 → 407.3 | +35.6 | 0.80x | 80 s |
+| A4 5m1G | 125 | 25 | 55 / 67 | 45% | 342.3 → 415.2 | +72.9 | 0.93x | 71 s |
+| B1 HUVg | 120 | 24 | 75 / 45 | 63% | 382.2 → 518.2 | +136.1 | 1.16x | 27 s |
+| B2 ENmP | 118 | 24 | 68 / 50 | 58% | 389.1 → 480.4 | +91.3 | 1.08x | 24 s |
+| B3 BUNC | 118 | 24 | 65 / 53 | 55% | 366.3 → 487.7 | +121.4 | 1.08x | 24 s |
+- Total +456.7 SOL on ~2,615 SOL turned over (+17%). Group B (sell ~25 s in, into Jack's followers) makes 76% of it; group A (holds to Jack's sell) wins only 35–45% of coins.
+- Signals (3+ of the 7 in the same coin): 138 in 5 days (12–47 a UK day), all 7 on 116. They buy IN THE SAME SLOT (median spread 0 slots) = one bundled block. Active 00:00–15:00 UK, nothing 16:00–24:00. Jack bought 115 of the 138 (83%), median 20 s after the signal.
+- COPY TEST (buy at the first market trade ~1 / 2 / 4 s after the signal; path = others' trades ≥0.05 SOL for 10 min; 7% round trip):
+  - Our entry price vs theirs: 1.34x / 1.28x / 1.22x (the price sags after their block, so later is cheaper).
+  - Reached 2x: 27–30% of coins; 2x without first falling 30%: 15–19%. Median high 1.44–1.54x, median low 0.33–0.36x.
+  - 2x or −30% stop: win 16–20%, avg 0.84–0.89x, net −18% to −23% a trade. 1.5x/−30%: net −14% to −20%. 1.3x/−25%: net −15% to −18%. Hold 10 min: avg 0.75x.
+  - Best rule: sell 5 s after Jack's buy — avg 1.00–1.03x gross, net −4% to −7%. On the 114 coins Jack bought 1.11–1.14x; on the 23 he didn't 0.47x (cannot be known at entry).
+- CONCLUSION: copying them after the fact loses on every exit tested. Their profit is the same-block entry (22–34% cheaper than a copier) sold into Jack's followers; a 2x target is reached too rarely.
+- Caveats: target fills assumed at the target price; one dust-price glitch (flatters); 20 coins hit the page cap before 10 min; no hand-check against an explorer; 5 days only.
+- Untested idea from the data: since price sags after their block and Jack buys ~20 s after the signal, a later entry (8–15 s) sold 5 s after Jack's buy may be better than 1–4 s. Proposed next test, waiting for the owner.
+
+## 10 Dec 2026 04:35–04:50 UK — "are they fresh wallets or a long history with Jack?" (job jh044628, tool jd_history.mjs)
+- AGE: group A created 27 Jul (A2) and 4 Aug 2026 (A1, A3, A4) = 128–136 days. Group B: B1 and B3 16 Oct, B2 26 Oct = 45–54 days. Jack's public wallet: 15 Feb 2025 (663 days), first trade 22 Apr 2025.
+- FIRST FUNDER: 6 of the 7 were first funded by the SAME wallet 5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9 (18.6–28.7 SOL each) and traded within minutes. B2 was first funded from 2UPzAimP… (the high-volume service wallet that also sent Jack's public wallet 1,000 SOL — weak link, it serves thousands). → the 7 are one operator, now with a money link between themselves. Still no direct money link to Jack's public wallet.
+- OVERLAP WITH JACK, sample 12-hour windows (02:00–14:00 UK); group A coins / also Jack's / before him:
+  - 12 Aug: 1–2 / 0–1 / 0 (Jack bought 14) — NOT on his coins yet.
+  - 11 Sep: 24–28 / 12–15 / 11–14 (Jack 26) — about half.
+  - 11 Oct: 12 / 8 / 8 (read cut short).
+  - 26 Oct: nobody traded.
+  - 10 Nov: 4 / 4 / 4. 19 Nov: 10–11 / 10 / 8–9. 24 Nov: 19–22 / 19–22 / 7–10 (all his coins, before him on about half). 28 Nov: 19–21 / 16–18 / 14–15. 2 Dec: 3 / 3 / 2–3.
+  - Group B joined mid/late Oct; first seen on his coins 10 Nov (B2), all three by 28 Nov.
+- So: not fresh. They have traded Jack's coins since at least early/mid September (~3 months), not in the wallets' first weeks, and near 100% of their coins from November.
+- Caveat: single 12-hour samples, not full history; two windows cut short. Next: look at 5tzFki… (who funded it, what else it funds).
+
+## 10 Dec 2026 05:00–05:06 UK — "who buys before the bundle of 7? anyone over 70%?" (job jb050234, tool jd_prior.mjs)
+Owner dropped the copy-the-bundle idea ("no point, we want profit") and asked to go one step back.
+118 bundle coins in 5 days (3+ of A1, A4, B1, B2, B3). The bundle buys a median 21 slots (8.4 s) after launch (quarter points 11 / 78 slots); a median 27 buyers and 22.7 SOL are already in.
+- 7 wallets are ahead of the bundle on ≥70% of its coins:
+  - haqq6qnV…qqqq 89% — mass sniper (2,234+ coins in 24 h, 0% of them bundle coins). Noise.
+  - DHr6UAXDTjY7rwdqWZy6c6mPWzeHs94btnbbNQ3v1qRr 72% (85 coins) — THE CREATOR of 84 of the 116 coins whose launch was seen; first buyer every time, ~0.01 SOL.
+  - 8KqruPiE…Y4wW, 55zWLAZp…s6Af, EVNLe3KY…3qWy, gP9rFwXW…6PwH, E2tQsWbC…Rsce — 72% each, all in the LAUNCH BLOCK of DHr6's coins (84 of 85) = the creator's own launch bundle.
+- So 72% of the bundle's coins come from ONE launcher (DHr6UA). 29 creators in all; 26 of them made one coin only.
+- Reverse, last 24 h: DHr6 launched ~26–30 coins; the bundle of 7 bought about half of them (10–14). Bundle coins in those 24 h: 39.
+- Others: HWZKUBLB 39% (23% reverse), GuSv8Fpu 32% (11%), 76VnVYPU 31% (6%), G9PvVCC9 31%, GAZ57VGo 30% (1%) — snipers, not followers of the bundle's picks.
+- Chain as it stands: DHr6 creates + 5 launch-block wallets → ~5.6 s later the bundle of 7 → ~20 s after that Jack's public wallet → 100–600 followers → dump. One operation is the simplest reading; no money link checked between DHr6 and the 7 yet.
+- Nobody "copy-trades into" the bundle: the only consistent wallets ahead of it are the launcher's own. The upstream signal is "DHr6UA created a coin".
+- Proposed test (waiting for the owner): every DHr6 launch in the last 5 days, buy 2–5 slots after launch, exits at bundle / Jack's buy +5 s / 2x, split by whether the bundle came.
+
+## 10 Dec 2026 05:07–05:45 UK — launch-sniping test on the launcher DHr6UA… (owner's go 05:07; tool jd_launch.mjs; final job jl053805)
+- First run (jl050859) was cut off at 05:12 by a bot redeploy from another chat (pm2 log: older / older-pub exited via SIGINT at 04:06, 04:52, 05:12, 05:27 — deliberate restarts, exit 0; no out-of-memory lines; 2.3 GB free). Not caused by the job. LESSON: a redeploy kills the running research job and leaves a .txt.tmp; just repost.
+- Second run's averages were distorted by a few bad price prints (2–6x swings between entry delays); third run uses trades ≥0.1 SOL, the middle price of the entry slot +2, and shows averages capped at 5x. Figures below are from the third run.
+- 181 confirmed DHr6 launches in 5 days (17–60 a UK day). Bundle of 7 came on 93 (51%), median 6.8 s after launch (within 16 s on 70). Jack bought on 89 (49%), median 29.6 s after launch. Launch block: median 3.0 SOL bought; the launcher or its 5 launch wallets start SELLING a median 2.0 s after launch. Buyers in 10 min: 226 with the bundle, 56 without.
+- Price from entry (1.2–2 s after launch): reached 2x on 33%, 2x without first falling 30% on 23%; median high 1.43–1.48x, median low ~0.5x.
+- Exits (181 trades, 7% round trip, capped avg):
+  | exit | 0.4 s | 1.2 s | 2 s | 3.2 s |
+  |---|---|---|---|---|
+  | 2x or −30% stop | −20.0% | −12.7% | −13.2% | −17.3% |
+  | 1.3x or −25% stop | −21.4% | −15.9% | −15.9% | −19.0% |
+  | ~1 s after the bundle buys (30 s if none) | +0.7% | +5.2% | +5.9% | +0.9% |
+  | 5 s after Jack's buy (60 s if none) | −1.9% | +2.4% | +3.2% | −1.2% |
+  | hold 30 s | −4.0% | −0.8% | −0.6% | −3.8% |
+  | watch rule (bundle within 16 s → sell 5 s after Jack; none → sell at 16 s) | +0.2% | +5.0% | +5.6% | +0.8% |
+- "Sell ~1 s after the bundle" at 1.2–2 s entry: avg 1.12–1.13x, median 1.09–1.16x, win 51–52%. Bundle came: 1.60x, 96% win. Didn't: 0.62–0.63x.
+- Watch rule by UK day at 0.1 SOL (1.2 s entry): 5 Dec −0.01, 6 Dec +0.12, 7 Dec −0.30, 8 Dec +0.76, 9 Dec +0.19, 10 Dec +0.71 = +1.47 SOL on 181 trades.
+- VERDICT: the first test in this study that is positive on paper, but thin (+5% a trade) and only in a 1.2–2 s entry window; outside it ≈ 0. Everything rides on the bundle arriving (a coin flip, unknown at entry). Not in the figures: real landing delay and slippage in the first seconds (7% is probably too low there), our own price impact, failed transactions. Fixed 2x targets lose.
+- Proposed (waiting for the owner): a live PAPER book on the bot — buy when DHr6 creates, sell ~1 s after the 3rd bundle wallet buys, else at 16 s — recording real landing delay; no real money until the paper fills match.
+
+## 10 Dec 2026 14:22–14:30 UK — ChatGPT's review of the whole study, and the corrected replay (tool jd_launch2.mjs, job jm142406)
+ChatGPT's verdict: paper-test; the replay had faults. Checked against the code — it was RIGHT on:
+- entry price used the entry slot plus the next two (look-ahead);
+- the "sell after the bundle" exit used a bundle arriving any time in 10 min, even after the 30 s timeout (hindsight);
+- trade prints are not our quote; jd_copy removed the 7 and Jack from the price path;
+- the daily watch-rule total (+1.47 SOL = +8.1% a trade) was uncapped while the table (+5.0%) was capped — same trades, two bases. My inconsistency.
+Corrected replay: fills on the bonding-curve state (curve token balance + 73M virtual, k = 30 × 1.073e9) at the END of a named slot; exit = first thing seen (3rd bundle wallet, or timeout), sell lands 1/2/4 slots later; fee 1.25% a leg + 0.001 SOL a leg; uncapped, capped and without-best-3 from the same trades.
+- Curve model check on 13,482 real buys: SOL paid ÷ model = median 1.03 (10–90%: 1.014–1.905) → fits for most; real cost of a buy ≈ 3%, a tail fits badly (multi-leg transactions).
+- 162 launches priced. Bundle seen within ~18 s of launch on 66 (41%) — not the 51% of the hindsight version. Jack bought on 78.
+- RULE "bundle seen or 16 s timeout", net at 0.1 SOL:
+  | buy lands | per trade | total 162 trades | without best 3 | win |
+  |---|---|---|---|---|
+  | 1.2 s | −0.2% | −0.05 SOL | −0.48 | 43% |
+  | 2.0 s | +5.7% | +0.92 SOL | +0.51 | 48% |
+  | 2.4 s | +6.2% | +1.01 SOL | +0.57 | 47% |
+  | 2.8 s | +6.5% | +1.05 SOL | +0.64 | 46% |
+  Sell landing 1, 2 or 4 slots after the decision makes almost no difference. Bundle seen in time: +55% a trade, ~100% wins. Not seen: −29% a trade.
+- 30 s timeout: about the same (+5.6% to +6.9% at 2–2.8 s).
+- "Hold to Jack's buy" rule: +42% a trade uncapped but about −0.1 SOL without its best 3 trades → three outliers, not a rule.
+- Base case by UK day (2.0 s buy): 6 Dec −0.03, 7 Dec +0.16, 8 Dec −0.03, 9 Dec +0.21, 10 Dec +0.61 SOL.
+- READING: the edge survives the corrections at about +6% a trade, but only from a 2.0 s entry (1.2 s ≈ 0), on 5 days, with two-thirds of the profit on one day. Break-even bundle arrival ≈ 35%; observed 41%. In money: about +0.006 SOL a trade ≈ 0.2 SOL a day at 0.1 SOL. Size cannot grow much: the curve holds ~33 virtual SOL at entry, so 1 SOL moves the price ~3% each way.
+- Still not modelled: whether our transactions land at all, failed sells, the real delay in seeing the bundle.
+- Next (ChatGPT and I agree): a live shadow/paper book with frozen rules, 200+ launches over 10+ days; then the same bundle at its other launchers. Funder trace deferred. Waiting for the owner's go (bot code change).
+
+## 10 Dec 2026 16:35–16:45 UK — has the launcher stayed the same? can the bundle's arrival be predicted? (tool jd_predict.mjs, job jq163636)
+Owner: predicting the bundle is "a great idea"; wants Jack's wallet tracked continuously because the launcher may change.
+A. THE LAUNCHER IS NEW. DHr6UA… first seen 1 Dec 2026 00:56 UK (10 days old), first funded 18.68 SOL from 2UPzAimP… (the busy service wallet), first coin two minutes later.
+- Who created the coins bundle wallet A1 bought (12-hour samples): 8 Dec 12 of 16 by DHr6 (75%); 5 Dec 13 of 24 (54%); 2 Dec 2 of 3. Before 1 Dec: 0%.
+- Before DHr6: 28 Nov 21 coins from 15 creators (Bjr89zvd…BHJr ×7); 24 Nov 21 coins / 18 creators; 19 Nov 10 / 9 (Bjr89z ×2); 11 Oct 18 / 17; 26 Sep 12 / 11; 11 Sep 21 / 19. Mostly one-coin creators, with a repeat launcher now and then (Bjr89z in late Nov).
+- So the launcher is NOT fixed for months: the current one is 10 days old and the previous repeat one lasted about 10 days. LESSON: the launch-sniping test (5 days) covers half this launcher's whole life. Any rule tied to one launcher wallet has a short shelf life; the durable handle is "whoever creates the coins the 7 buy".
+B. PREDICTING THE BUNDLE (166 launches; base rule = buy lands 5 slots after launch, sell 2 slots after the bundle is seen or at 16 s; all launches: bundle 40%, +5.4% a trade, +0.90 SOL; FIRST HALF +1.1%, SECOND HALF +9.7% — the edge is nearly all 9–10 Dec).
+- Holds in BOTH halves: 3+ outside buyers in slots 1–4 → 100 launches, bundle 45%, +11.0% a trade (+8.0% / +13.8%), +1.10 SOL; under 3 → 66 launches, −3.0% (−8.8% / +3.1%). 7+ buyers in the launch block → +7.6% (+3.9% / +11.3%); 6 or fewer → +0.3%.
+- Hours: 06:00–09:00 UK +16% in both halves (28 launches); 09:00–12:00 about −2% in both (55 launches); 12:00–16:00 about 0.
+- Gap 10–60 min since its previous launch: negative in both halves (36 launches, −3.5%).
+- Flip between halves (not usable): previous-launch bundle, launch-block SOL, launch wallet already sold, curve level, gap under 2 min.
+- READING: no strong predictor. "3+ outsiders buying in the first 1.6 s" is the only filter that helps in both halves, lifting arrival from 40% to 45% and the result from +5% to +11% — found in-sample on 166 launches, so unproven. Filters were not combined (over-fitting).
+- Proposed, waiting for the owner: a daily check (after their trading hours) of Jack's wallet, the 7 and the current launcher, flagging any change; and the paper book only once a launcher has been stable for a few days.
+
+## 10 Dec 2026 16:41–16:50 UK — "what are the other launchers?" + daily tracker (tool jd_daily.mjs, first run job jt164333)
+Owner: move on with the tracked wallets; asked what creates the coins the known launcher doesn't; wants Jack and the wallets ahead of him tracked continuously, because the wallets and the launcher may change.
+- The other creators (5 days, 116 bundle coins — job jb050234): DHr6 ×84 (72%); 29yFzeBZgxf5zqrAkKXwgZtQehRf4pL8WbV2nRJikbw8 ×3; F5XvCe…wagQ ×3; 26 creators with ONE coin each. No second big launcher.
+- 29yFze… is an old wallet (first seen 5 Apr 2026) FIRST FUNDED BY 5tzFkiKs…UvuAi9 — the same wallet that funded 6 of the 7 bundle wallets. So it is the same team's occasional launcher (also seen 10 Nov and 5 Dec).
+- Last 24 h (9 Dec 16:43 → 10 Dec 16:43 UK): Jack first-bought 16 coins, 53.7 SOL in → 37.7 out. Bundle (3+ of the 7) ahead of him on 14 of 16 (88%); coin age at his buy 13 s. Creators of his coins: DHr6 ×14, AgmL…zN51 ×1, 29yF…kbw8 ×1.
+- Bundle wallet B1: 14 coins, 51.6 SOL in → 57.0 out, Jack also bought 13; 12 of 14 (86%) made by DHr6; the other two by C99rS3Zx… (created today) and 29yFze….
+- NEW wallets ahead of Jack on half or more of his coins: Gdfyi9hH, 95cS1UrM, Efpip1em, 6Nn8eqym, 6Z91Dgiz — all buy 200–970 coins a day with 0–7% of them Jack's → snipers. TO WATCH: 2kjhcf7dNpF292zB3NisW2GR3CQymFXKmXFqDXjKVGGr (ahead on 9, in the bundle's block on 5, 0.36 SOL) and Fhbh1DTUDKt6qu9zVg8Q5VgnZa1WWWbxBxG6pCoJoggA (ahead on 8, in the bundle's block on 6, 0.04 SOL) — small sizes, not confirmed as part of the chain.
+- Scheduled task "Jack Duval daily tracker" created: every day 15:08 UK, runs jd_daily.mjs for the last 24 h, appends here, reports changes.
+
+## 10 Dec 2026 16:48–16:55 UK — the two "to watch" wallets (tool jd_follow.mjs, job jf164928, 10 days)
+Owner asked whether 2kjh… and Fhbh… are doing what we want to do: P&L, and how long they have followed.
+- 2kjhcf7dNpF292zB3NisW2GR3CQymFXKmXFqDXjKVGGr: first seen 25 Nov 2026 (15 days), funded 0.5 SOL by 12345xpD…; balance 2.83 SOL. 988 coins in 10 days, 0.05 SOL a buy, 10 s median hold. Bundle coins are 6% of its coins (57; it bought 27% of the bundle's 208). Same block as B1 on 32, 1–5 slots after on 18, before on 7. On bundle coins: won 9 / lost 18, −0.47 SOL; other coins −0.48 SOL; ALL TRADES −1.02 SOL in 10 days. Bundle coins per day: 0–2 until 6 Dec, then 19 / 11 / 15 / 9 (7–10 Dec). → a broad launch sniper that overlaps the bundle by timing, not a follower; it loses.
+- Fhbh1DTUDKt6qu9zVg8Q5VgnZa1WWWbxBxG6pCoJoggA: first seen 13 Aug 2026 (119 days), funded 15 SOL by FBvxneTq…; balance 35 SOL. 19,976 trade transactions in 10 days, 80% of them two coins at once, 2,960 coins, median buy 1.5 SOL, 5 s hold. Bundle coins are 2% of its coins (64). Same block as B1 on 40. P&L NOT RELIABLE: wallet-level net −538.9 SOL (−464.7 of it on 30 Nov alone, likely a non-trade movement) while its clean single-coin trades show +51.5 SOL. → a large high-frequency bot; not following the bundle.
+- Neither is doing the trade we tested (buy before the bundle, sell into it): both buy in or just after the bundle's block, i.e. at the already-raised price. Dropped from the watch list as followers; the daily tracker will still list them.
+- LESSON: "same block as the bundle" alone flags broad launch snipers too; a real addition to the chain should also have most of ITS OWN coins be the bundle's.
