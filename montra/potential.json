@@ -1,5 +1,5 @@
 {
- "checked": "10 Dec 2026, 00:46 UK",
+ "checked": "10 Dec 2026, 01:48 UK",
  "note": "Research list kept by hand: what each new coin claims to do, read from its X account and website only. No app was used and no audit was seen. Not advice.",
  "coins": [
   {
@@ -210,6 +210,17 @@
    "country": "",
    "nch": null,
    "site": ""
+  },
+  {
+   "sym": "ELYPX",
+   "token": "0x4c88f684ea3f5345927c5cad9be7cda3505f6f41",
+   "v": "no",
+   "what": "Uses the X link of Elypx402, an AI-agent payments project",
+   "why": "WARNING: the contract shown on that project's website (0xE8c5…8e41) is NOT the coin on the list (0x4c88…6f41) — looks like an imitation of the real project",
+   "risk": "",
+   "country": "",
+   "nch": null,
+   "site": "https://elypx402.com/"
   }
  ]
 }
