@@ -1,5 +1,5 @@
 {
- "checked": "10 Dec 2026, 07:08 UK",
+ "checked": "10 Dec 2026, 08:05 UK",
  "note": "Research list kept by hand: what each new coin claims to do, read from its X account and website only. No app was used and no audit was seen. Not advice.",
  "coins": [
   {
@@ -267,11 +267,11 @@
    "site": "https://chameleonhl.com/"
   },
   {
-   "sym": "AGI",
+   "sym": "AGI #2",
    "token": "0x120a24a9fd281403eddd6f4f9d6c28bd3182bf80",
    "v": "no",
-   "what": "A second coin called AGI, using the X link of Agorian (one API key for several AI models)",
-   "why": "WARNING: an older AGI coin (launched 13 Nov) is already on the list; this one appeared on 10 Dec at +2,810% in its first hour. Not confirmed which contract the project's own site names — treat as an imitation until it is",
+   "what": "A second coin called AGI (the real one launched 13 Nov), using the X link of Agorian",
+   "why": "Imitation: appeared 10 Dec 06:52 at +2,810% in its first hour, reached about $337K and was off the list within the hour",
    "risk": "",
    "country": "",
    "nch": null,
