@@ -1,5 +1,5 @@
 {
- "checked": "10 Dec 2026, 07:00 UK",
+ "checked": "10 Dec 2026, 07:08 UK",
  "note": "Research list kept by hand: what each new coin claims to do, read from its X account and website only. No app was used and no audit was seen. Not advice.",
  "coins": [
   {
@@ -265,6 +265,28 @@
    "country": "",
    "nch": null,
    "site": "https://chameleonhl.com/"
+  },
+  {
+   "sym": "AGI",
+   "token": "0x120a24a9fd281403eddd6f4f9d6c28bd3182bf80",
+   "v": "no",
+   "what": "A second coin called AGI, using the X link of Agorian (one API key for several AI models)",
+   "why": "WARNING: an older AGI coin (launched 13 Nov) is already on the list; this one appeared on 10 Dec at +2,810% in its first hour. Not confirmed which contract the project's own site names — treat as an imitation until it is",
+   "risk": "",
+   "country": "",
+   "nch": null,
+   "site": "https://www.agorian.ai/"
+  },
+  {
+   "sym": "GAC",
+   "token": "0xc251efa12d8c6c3d1453609197d61037e7ac3ba6",
+   "v": "no",
+   "what": "Coin using the X link of GA Crypto, a crypto promotion account",
+   "why": "No product — the X link is a 2020 promoter account with about 49,600 followers and a link page; nothing ties it to this coin; first-hour spike",
+   "risk": "",
+   "country": "",
+   "nch": null,
+   "site": ""
   }
  ]
 }
