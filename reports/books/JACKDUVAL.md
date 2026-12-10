@@ -158,3 +158,12 @@ B. PREDICTING THE BUNDLE (166 launches; base rule = buy lands 5 slots after laun
 - Flip between halves (not usable): previous-launch bundle, launch-block SOL, launch wallet already sold, curve level, gap under 2 min.
 - READING: no strong predictor. "3+ outsiders buying in the first 1.6 s" is the only filter that helps in both halves, lifting arrival from 40% to 45% and the result from +5% to +11% — found in-sample on 166 launches, so unproven. Filters were not combined (over-fitting).
 - Proposed, waiting for the owner: a daily check (after their trading hours) of Jack's wallet, the 7 and the current launcher, flagging any change; and the paper book only once a launcher has been stable for a few days.
+
+## 10 Dec 2026 16:41–16:50 UK — "what are the other launchers?" + daily tracker (tool jd_daily.mjs, first run job jt164333)
+Owner: move on with the tracked wallets; asked what creates the coins the known launcher doesn't; wants Jack and the wallets ahead of him tracked continuously, because the wallets and the launcher may change.
+- The other creators (5 days, 116 bundle coins — job jb050234): DHr6 ×84 (72%); 29yFzeBZgxf5zqrAkKXwgZtQehRf4pL8WbV2nRJikbw8 ×3; F5XvCe…wagQ ×3; 26 creators with ONE coin each. No second big launcher.
+- 29yFze… is an old wallet (first seen 5 Apr 2026) FIRST FUNDED BY 5tzFkiKs…UvuAi9 — the same wallet that funded 6 of the 7 bundle wallets. So it is the same team's occasional launcher (also seen 10 Nov and 5 Dec).
+- Last 24 h (9 Dec 16:43 → 10 Dec 16:43 UK): Jack first-bought 16 coins, 53.7 SOL in → 37.7 out. Bundle (3+ of the 7) ahead of him on 14 of 16 (88%); coin age at his buy 13 s. Creators of his coins: DHr6 ×14, AgmL…zN51 ×1, 29yF…kbw8 ×1.
+- Bundle wallet B1: 14 coins, 51.6 SOL in → 57.0 out, Jack also bought 13; 12 of 14 (86%) made by DHr6; the other two by C99rS3Zx… (created today) and 29yFze….
+- NEW wallets ahead of Jack on half or more of his coins: Gdfyi9hH, 95cS1UrM, Efpip1em, 6Nn8eqym, 6Z91Dgiz — all buy 200–970 coins a day with 0–7% of them Jack's → snipers. TO WATCH: 2kjhcf7dNpF292zB3NisW2GR3CQymFXKmXFqDXjKVGGr (ahead on 9, in the bundle's block on 5, 0.36 SOL) and Fhbh1DTUDKt6qu9zVg8Q5VgnZa1WWWbxBxG6pCoJoggA (ahead on 8, in the bundle's block on 6, 0.04 SOL) — small sizes, not confirmed as part of the chain.
+- Scheduled task "Jack Duval daily tracker" created: every day 15:08 UK, runs jd_daily.mjs for the last 24 h, appends here, reports changes.
