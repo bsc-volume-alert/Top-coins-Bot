@@ -580,3 +580,6 @@ Wallet after the test 0.878 HYPE. Real totals 8 Dec: Montra tests −0.0198 (4) 
 
 
 **10 Dec 05:20 — NEW FOLLOWS as a table (owner 05:10: "should have a link to the coin immediately… similar to our format… the time of the follow with the FOMO link, the 1 hour, the 6 hour, all the X follows"):** recorder.mjs xBar — the purple alert lines are replaced by a "New follows" table: followed at (time, date) | by (links to X) | coin (Axiom link, fomo link, star) and its X account | market cap now and at the follow | change since the follow | best since | 1 h | 6 h | 24 h | what it does (research note, else its X bio) | followed by. Coins not on GMGN list still get the Axiom and fomo links from the contract in the bio; with no price at the follow the "since" cell says so.
+
+
+**10 Dec 05:25 — page keeps its place (owner 05:12: "when I press the 1 hour, the 6 hour… it goes right back to the top… can it stay there?"):** recorder.mjs page script — the scroll position is saved in the browser (sessionStorage, 15-minute life) on every scroll and tap and put back after any reload: sort buttons, 1 h / 6 h buttons, stars and the 30-second refresh.
