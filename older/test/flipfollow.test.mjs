@@ -1,0 +1,14 @@
+import test from "node:test"; import assert from "node:assert/strict";
+import { Follow, FOLLOW } from "../src/flip/follow.mjs";
+const acc = (vS, done = 0) => { const vT = FOLLOW.k / vS, b = Buffer.alloc(49); b.writeBigUInt64LE(BigInt(Math.round(vT * 1e6)), 8); b.writeBigUInt64LE(BigInt(Math.round(vS * 1e9)), 16); b[48] = done; return { data: [b.toString("base64"), "base64"] }; };
+test("follow: a graded coin is followed 4 hours from the curve, then from Jupiter after graduation; a level counts only when held on two readings; the row is written at 4 hours", async () => {
+  let t = 1_000_000_000; const rows = [], state = { A: { vS: 30, done: 0 }, B: { vS: 30, done: 0 } }, jup = { MB: 0 }; let rpc = 0, jupCalls = 0;
+  const F = new Follow({ now: () => t, rpcUrl: "http://rpc", solUsd: () => 60, write: (o) => rows.push(o), prices: async (m) => { jupCalls++; return { prices: new Map(m.filter((x) => jup[x] > 0).map((x) => [x, { px: jup[x] }])) }; },
+    fetchImpl: async (u, o) => { rpc++; const keys = JSON.parse(o.body).params[0]; return { json: async () => ({ result: { value: keys.map((k) => acc(state[k].vS, state[k].done)) } }) }; } });
+  assert.equal(F.add({ mint: "MA", curve: "A", sym: "AAA", t0: t - 3000, E: { grade: "strong", cat: "animal", src: "independent" } }), true); assert.equal(F.add({ mint: "MA", curve: "A" }), false); F.add({ mint: "MB", curve: "B", sym: "BBB", t0: t - 3000, E: { grade: "weak", cat: "other", src: "amplifier" } });
+  const step = async (ms) => { t += ms; await F.tick(); }; await step(1000); const A = F.coins.get("MA"), B = F.coins.get("MB"); assert.ok(Math.abs(A.ref - 27.96) < 0.01); assert.equal(rpc, 1, "one call reads both curves");
+  state.A.vS = 30 * Math.sqrt(6); await step(15000); assert.equal(A.peak, 6); assert.equal(A.peak2, 1, "one reading at 6× is not yet a run"); state.A.vS = 30 * Math.sqrt(3); await step(15000); assert.equal(A.peak2, 3, "held 3× on two readings in a row"); assert.equal(A.peak, 6);
+  await step(1000); assert.equal(A.n, 3, "not read again before its interval"); state.B.done = 1; await step(15000); assert.ok(B.grad_t, "graduation seen on the curve account"); jup.MB = (27.96 * 12 * 60) / 1e9; await step(15000); assert.equal(B.peak, 12); assert.ok(jupCalls >= 1); await step(15000); assert.equal(B.peak2, 12);
+  const v = F.view(0); assert.deepEqual(v.byGrade.map((g) => [g.k, g.n, g.x2, g.x5, g.x10, g.grad]).sort(), [["strong", 1, 1, 0, 0, 0], ["weak", 1, 1, 1, 1, 1]]); assert.equal(v.top[0].sym, "BBB"); assert.equal(F.view(30).counted, 0, "coins younger than 30 minutes are not counted yet");
+  t += 4 * 3600e3; await F.tick(); assert.equal(F.coins.size, 0); assert.equal(rows.length, 2); const ra = rows.find((r) => r.mint === "MA"); assert.equal(ra.peak2, 3); assert.equal(ra.E.grade, "strong"); assert.equal(ra.graduated, false); assert.equal(rows.find((r) => r.mint === "MB").graduated, true); assert.equal(F.view(30).counted, 2);
+});
