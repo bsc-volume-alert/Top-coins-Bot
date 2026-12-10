@@ -273,3 +273,9 @@ PROPOSAL (waiting for the owner's go — this is new code on the server): a sepa
 - Three wallets buy in the create's own block on 13 launches each with 1.27 SOL — `G2EdofNRMvqx5CumsajtSexU7LEtEYEjHBXXcRfp8MBW`, `DXrQ7DuiybfS5bSNCUaKfV9Kygkn8hzGos6XaLc49QDc`, `7s4fd9xJ3V6dtzrjzVUZmth4kHERCJ3kRjcwsncMtKDG` — its own bundle; inside 120 s they made −0.1, −1.7, −3.6 SOL. Snipers on its launches: GpNYcY… 27 of 43 (16.2 → 16.2), 76VnVY… 16 (2.4 → 2.3), EmAvjuW… 10 (+1.0). Nobody profits.
 - Money: 428.7 SOL received from `F7p3dFrjRTbtRp8FRF6qHLomXbKRBzpvBLjtQcfcgmNe` (17 transfers); 429.9 SOL sent to `7uTT8Xi5RWXzy7h9XL244GRgEycDYDhLjr3ZyNdXi8pZ` (26) — the same start/end as the address Jack sent 100.5 SOL to (7uTT8Xi5…i8pZ); not identified (could be a shared service such as an exchange deposit). 43.5 SOL from Axiom in 193 payments (rebates/fees back).
 - Verdict: no trade in its launches.
+
+## 10 Dec 2026 23:33 UK — fourth wallet from the owner: ACTbvbNm5qTLuofNRPxFPMtHAAtdH1CtzhCZatYHy831 (jobs ja232936, jv233144)
+- Trader with some followers (signs 294 of its last 500 mentions; 188 are others referencing it). Holds 40.7 SOL, 1,402 coin accounts. 3 days: 75 coins, median coin age 18 s at its buy, 379.1 SOL in → 272.8 out (unsold included). 5 days: 89 coins, 379.1 → 279.7 (−99.3). Creates no coins.
+- A trio moves with it: `GHwtcZXPgnDyAMM15ezWNcvYAM8p5nSQybpX9G1hruoe`, `28rvjuf5WAVa5LcP3ASQBQAxRytdAwZZK2Leq7mqBLAB`, `FcHTqktzms5qiPnRoGei9v54csVbMxGVAAffGjiSePwd` — each ahead on 17 of its 75 coins by a median 16.0 s with ~1.3 SOL, and 85% of what each buys (28–29 of 33–34 coins) are this wallet's coins. Their results: 55.3 → 47.0, 54.1 → 45.3, 51.8 → 44.6 — all three lose.
+- Repeat creators of its coins: bwam…fSXa ×14 (also 13 of 86AEJE's and 3 of FM1YCK's coins; itself buys ~15 SOL at a time, 816+ coins in 3 days, 8,298 → 7,916 SOL), Ce8x…VaTM ×7.
+- Everyone else ahead of it is a market-wide bot (0–2% share). Jack's bundle ahead on 1.
