@@ -261,3 +261,8 @@ PROPOSAL (waiting for the owner's go — this is new code on the server): a sepa
 - **FM1YCK… (hands-on trader):** 231 coins, 1,453.3 SOL in → 1,477.9 out. No side wallet: every wallet ahead on 15%+ of its coins is a broad bot (0–4% share). But its coins' creators repeat: `EJCKi9Kg…1Eqd` created 20 of them (the wallet it swaps SOL with), FM1YCK itself created 14, launcher DHr6 created 6. Reading: it is a launch team's own trading wallet — it buys coins that it or its partner wallet creates (34 of 184 with the launch seen), plus others.
 - The same 14 broad bots are ahead of both wallets (haqq6q 53–55%, GAZ57V, nnnFV4, E2x1ew, 3qvuM3, nnnLxE…) — market-wide snipers, each roughly break-even on thousands of coins (e.g. E2x1ew 3,686 → 3,954 SOL, nnnLxE 6,047 → 6,276).
 - In/out figures include coins not yet sold. Reverse checks marked "+" were cut at 12,000 transactions.
+
+## 10 Dec 2026 23:18 UK — third wallet from the owner: 86AEJExyjeNNgcp7GrAvCXTDicf5aGWgoERbXFiG1EdD (jobs jb2316…, ja231642; 3 days)
+- Hands-on trader through Axiom (signed 1,187 transactions; few others reference it). 274 coins, median coin age 25 s at its buy; 1,560.5 SOL in → 1,330.4 out (−230 SOL, unsold coins included); wallet now holds 0.20 SOL.
+- It created 45 of its own coins itself (launch seen on 229). Other repeat creators: bwam…fSXa ×13, 29yFze…kbw8 ×5 (the Jack group's second launcher), DHr6 ×4.
+- No side wallet: every wallet ahead on 15%+ of its coins is a market-wide bot (target's coins 0–8% of what each buys). Same bots as for the other two wallets (haqq6q 57%, nnnFV4, E2x1ew, GAZ57V, HK3J9z, nnnLxE, 13bEQb…).
