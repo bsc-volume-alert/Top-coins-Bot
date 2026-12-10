@@ -42,7 +42,7 @@ export class Engine {
   walletFeed() { return [MAP.A[0], MAP.A[1], MAP.A[3], ...MAP.B, ...this.launchers.keys()]; } // A3 left out: it is referenced by thousands of other transactions; its buys are seen on the coin feed
   eligible(c) { const l = this.launchers.get(c); if (!l) return null; const r = l.recent || []; if (r.length >= CFG.coldN && !r.slice(-CFG.coldN).some(Boolean)) return "cold"; return "ok"; }
   coin(mint) { let c = this.coins.get(mint); if (!c) { c = { mint, t0: null, slot0: null, creator: null, curve: null, T: null, sigs: new Set(), seven: new Map(), outs: new Set(), cluster: null, jack: null, bSell: null, lwSell: null, book: {}, first: this.now(), n: 0 }; this.coins.set(mint, c); this.later(() => this.retire(mint), CFG.watchMs + CFG.dMax + 5000); } return c; }
-  retire(mint) { const c = this.coins.get(mint); if (!c) return; if (Object.values(c.book).some((b) => b.open) || c.dWatch || (c.cluster && !c.book.D && this.now() - c.cluster.t < CFG.dTo + 1000)) { this.later(() => this.retire(mint), 5000); return; } this.unsubMint(mint); this.coins.delete(mint); }
+  retire(mint) { const c = this.coins.get(mint); if (!c) return; if (Object.values(c.book).some((b) => b.open) || c.dWatch || (c.cluster && !c.book.D && this.now() - c.cluster.t < CFG.dTo + 1000)) { this.later(() => this.retire(mint), 5000); return; } this.unsubMint(mint); this.coins.delete(mint); (this.gone ||= new Map()).set(mint, this.now()); if (this.gone.size > 3000) for (const [k, v] of this.gone) { if (this.now() - v > 3600e3) this.gone.delete(k); } } // a coin is followed once: its later trades never start it again
   /** one received transaction (jsonParsed message + meta), from the wallet feed or a coin feed */
   onTx({ signature, slot, message, meta }) {
     if (!meta || meta.err) return; this.st.txs++; const ks = message.accountKeys || [], keys = ks.map((k) => (typeof k === "string" ? k : k.pubkey)), signer = new Set(ks.filter((k) => k.signer).map((k) => k.pubkey)), t = this.now();
@@ -50,6 +50,7 @@ export class Engine {
     for (const b of meta.preTokenBalances || []) { if (b.mint === WSOL) { ws.set(b.owner, (ws.get(b.owner) || 0) - Number(b.uiTokenAmount.uiAmount || 0)); continue; } mints.add(b.mint); pre.set(b.mint + b.owner, Number(b.uiTokenAmount.uiAmount || 0)); }
     for (const b of meta.postTokenBalances || []) { if (b.mint === WSOL) { ws.set(b.owner, (ws.get(b.owner) || 0) + Number(b.uiTokenAmount.uiAmount || 0)); continue; } mints.add(b.mint); post.set(b.mint + b.owner, Number(b.uiTokenAmount.uiAmount || 0)); }
     for (const mint of mints) {
+      if (this.gone?.has(mint)) continue;
       const known = this.coins.get(mint), owners = new Set(); let top = null, topBal = 0, hadPre = false;
       for (const b of meta.postTokenBalances || []) if (b.mint === mint) { owners.add(b.owner); const v = Number(b.uiTokenAmount.uiAmount || 0); if (!signer.has(b.owner) && v > topBal) { topBal = v; top = b.owner; } }
       for (const b of meta.preTokenBalances || []) if (b.mint === mint) { owners.add(b.owner); hadPre = true; }
