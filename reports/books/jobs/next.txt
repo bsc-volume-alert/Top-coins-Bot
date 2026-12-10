@@ -1,1 +1,1 @@
-jh043646 jd_history.mjs DB 8,12,16,21,30,45,60,90,120
+jh044628 jd_history.mjs DB
