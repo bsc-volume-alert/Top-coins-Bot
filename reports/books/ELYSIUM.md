@@ -619,3 +619,6 @@ Wallet after the test 0.878 HYPE. Real totals 8 Dec: Montra tests −0.0198 (4) 
 
 
 **10 Dec 14:32 — FASTEST MOVERS, 6 to 24 hours old (owner 14:26: "do a fastest mover between 6 hours and 24 hours… all the same features… maybe we catch a runner"):** recorder.mjs — a second movers box (amber) above the over-24-hours one: coins on GMGN list aged 6–24 h and $10K+, biggest rise first, top 10, buttons last 1 hour / last 6 hours (mv2), same eight columns, star, X links. Each box keeps its own 1 h / 6 h choice.
+
+
+**10 Dec 15:00 hourly:** No new real trade; record 34 closed, −0.4239; wallet 0.297. Paper DEV20 unchanged; 4+ 504/118/−44.74. GMGN 14:55, 0 refusals. X credits 259,731; no new coin follow since 10:30. LEASH back on GMGN list: $282.4K (+18.3% since follow); LiquidV $992.7K (−1.0%). ISOB still not listed (since 12:58); SOLVE not listed at 14:55 (was $196.4K at 14:00). BOX: SOTTO $111.5K, ARGO $36.7K, TRADION $23.2K (−8.5%), FORN $17.1K; TANGENT $80.3K, BALLAST $58.5K (−6.8%). Watch list: PRECUM $40.0K (+36.7% 1 h, fastest over 24 h), HERMES $256.0K (+17.6%), SOTTO $111.5K. EVERMOR +35.8% ($255.0K). 6–24 h movers box: FORN, ARGO, TRADION only. First-hour coins: TFG and QWANTA gone (28 of 28); new unlabelled HYPER $68.5K.
