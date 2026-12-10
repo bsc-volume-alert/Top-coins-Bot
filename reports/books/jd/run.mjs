@@ -1,9 +1,9 @@
 // JACK DUVAL PAPER BOOKS — the runner: Helius socket in, engine, files out, one read-only page. PAPER ONLY (no wallet, no signing).
-// Reads the Helius key from /root/older/.env and the page key from /root/jd/.key; neither is ever printed or written to the page.
+// Reads its own settings only: the Helius key from /root/jd/.env and the page key from /root/jd/.key (nothing shared with any other project); neither is ever printed or written to the page.
 import { readFileSync, appendFileSync, writeFileSync, existsSync, mkdirSync, renameSync } from "node:fs"; import http from "node:http";
 import { Engine, MAP, CFG } from "./engine.mjs";
 const DIR = process.env.JD_DIR || "/root/jd/data", PORT = Number(process.env.JD_PORT || 8793), CAP_MB = Number(process.env.JD_CAP_MB || 3000); mkdirSync(DIR, { recursive: true });
-const env = (n) => { try { const m = readFileSync("/root/older/.env", "utf8").match(new RegExp("^\\s*" + n + "\\s*=\\s*[\"']?([^\"'\\s#]+)", "m")); return m ? m[1] : null; } catch { return null; } };
+const env = (n) => { try { const m = readFileSync("/root/jd/.env", "utf8").match(new RegExp("^\\s*" + n + "\\s*=\\s*[\"']?([^\"'\\s#]+)", "m")); return m ? m[1] : null; } catch { return null; } };
 const HK = process.env.HELIUS_API_KEY || env("HELIUS_API_KEY"); let KEY = ""; try { KEY = readFileSync("/root/jd/.key", "utf8").trim(); } catch {}
 if (!HK) { console.log("no Helius key — stopping"); process.exit(1); }
 const ATLAS = "wss://atlas-mainnet.helius-rpc.com/?api-key=" + HK, RPC = "https://mainnet.helius-rpc.com/?api-key=" + HK;
