@@ -174,3 +174,29 @@ Owner asked whether 2kjh… and Fhbh… are doing what we want to do: P&L, and h
 - Fhbh1DTUDKt6qu9zVg8Q5VgnZa1WWWbxBxG6pCoJoggA: first seen 13 Aug 2026 (119 days), funded 15 SOL by FBvxneTq…; balance 35 SOL. 19,976 trade transactions in 10 days, 80% of them two coins at once, 2,960 coins, median buy 1.5 SOL, 5 s hold. Bundle coins are 2% of its coins (64). Same block as B1 on 40. P&L NOT RELIABLE: wallet-level net −538.9 SOL (−464.7 of it on 30 Nov alone, likely a non-trade movement) while its clean single-coin trades show +51.5 SOL. → a large high-frequency bot; not following the bundle.
 - Neither is doing the trade we tested (buy before the bundle, sell into it): both buy in or just after the bundle's block, i.e. at the already-raised price. Dropped from the watch list as followers; the daily tracker will still list them.
 - LESSON: "same block as the bundle" alone flags broad launch snipers too; a real addition to the chain should also have most of ITS OWN coins be the bundle's.
+
+## 10 Dec 2026 16:53–17:05 UK — deep dive: the wallets ahead of the bundle, 20 days (tool jd_deep.mjs job jg165655; profiles jd_follow.mjs job jf165946)
+Owner: are any snipers ahead of the bundle consistent? fresh? linked to the launcher? Two separate calculations: snipers vs launcher, snipers vs cluster.
+Universe 20 Nov → 10 Dec: 266 bundle coins (B1 bought): 130 made by DHr6, 136 by other creators, 68 before 1 Dec. 273 DHr6 launches: bundle bought 130 (48%), skipped 143. Median 32 buyers ahead of the bundle; 6,890 distinct outside wallets seen ahead.
+The launcher's team: DHr6 born 1 Dec, funded by the busy service wallet 2UPz…; its 5 launch wallets born 8 Oct – 26 Nov, each first funded 0.06–0.13 SOL by a DIFFERENT wallet (whag…, ADBr…, EMMR…, HVEe…, DTCa…) → prepared in advance, no common funder at first hop.
+CALCULATION 1 — snipers vs THE LAUNCHER (273 launches):
+- haqq6qnV… 77% of launches (mass sniper, 0% of its own buying) — noise.
+- HWZKUBLBhdanhqxKkrSCmWcYMoY9t4rnbTS5RJrbdJ93: early on 147 launches (54%), IN THE LAUNCH BLOCK on 90, 0.32 SOL; 49% of its own buying in the last 48 h is DHr6's coins; on DHr6 coins from 1 Dec (the launcher's first day), 0–1% on other creators' or pre-Dec bundle coins. 56 days old, funded 0.2 SOL by HeUP…. → a sniper DEDICATED to this launcher. No funding link to the team found; being on it from day one and in the launch block is either very good tooling or inside knowledge — not settled.
+- Cq3SNgtE… 25% (launch block 37, 4 SOL median, only DHr6 coins, active 1–6 Dec then stopped). GuSv8Fpu… 37% (10% of its buying). 76VnVYPU… 34% (14%). 9gxVB1g5… 19% (2.5 SOL buys, born 1 Dec). 6AHvixSi… 19%.
+- BBQ6…/BtHn…/E8B7…/DNio…/CWry… = one 5-wallet sniper set (identical figures; CWry funded by BBQ6), 18%, 5% of its buying.
+- Everyone buys launches the bundle later takes and launches it skips at about the same rate (e.g. HWZK 59% vs 49%) → none of them knows in advance which the bundle will buy.
+CALCULATION 2 — snipers vs THE CLUSTER (266 bundle coins):
+- On OTHER creators' coins / coins BEFORE 1 Dec, the only wallets repeatedly ahead of the bundle are mass snipers: haqq 55% / 50%, nnnLxEzV 26% / 38%, 3qvuM3U5 27% / 31%, nnnFV4D5 23% / 28%, G9PvVCC9 26% / 26%, A75rmp59 15% / 22% — each buys 1,000–2,500 coins per 48 h with 0–2% of them the bundle's.
+- The launcher-focused ones vanish there: HWZK 1% / 0%, GuSv8 0% / 0%, 76VnV 2% / 1%, Cq3S 0% / 0%.
+- → no outside wallet is tied to the CLUSTER across launchers. Consistency ahead of the bundle comes from the LAUNCHER, not from the 7.
+Funding: none of the 26 candidates was first funded by the launcher's team, the bundle, their funders or Jack. Shared funders only inside sniper groups (iGdF… → Efpip + GAZ57; Fpfs… → A75r + EmAv).
+REAL-MONEY RESULTS of the launcher-focused snipers, 10 days:
+| wallet | size | all trades | on bundle coins | on its other coins |
+|---|---|---|---|---|
+| HWZKUBLB | 0.32 SOL | +3.27 SOL | 84 coins, won 46 / lost 38, +12.00 SOL | 179 coins, won 47 / lost 132, −9.47 SOL |
+| Cq3SNgtE | 2–2.5 SOL | +0.74 SOL | 36 coins, won 32 / lost 4, +50.12 SOL | 106 coins, won 29 / lost 77, −49.38 SOL (stopped after losing 5–6 Dec) |
+| GuSv8Fpu | 0.30 SOL | +36.61 SOL | 56 coins, won 37 / lost 19, +6.74 SOL | 986 coins, +28.83 SOL (broad sniper) |
+| 76VnVYPU | 0.15 SOL | +5.95 SOL | few clean trades | broad sniper |
+| 9gxVB1g5 | 2.5 SOL | +10.53 SOL | 13 clean, +1.01 SOL | same-second flips, broad |
+- HWZK and Cq3S are doing the trade we tested, with real money: they win when the bundle comes and give most of it back when it doesn't. HWZK nets about +0.33 SOL a day at 0.32 SOL a buy; Cq3S at 2+ SOL broke even and quit → matches the paper finding (thin edge, does not scale).
+- Next (not done): HWZK's entry timing in detail and whether its launch-block buys are bundled with the create transaction (would show inside access).
