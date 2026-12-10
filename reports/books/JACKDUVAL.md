@@ -51,3 +51,26 @@ Plan agreed with ChatGPT's two reviews: overlap only ranks candidates; reverse c
 1. Second hop on the cash-out addresses (9G2tnUoa…, 5JgBBtaY…, HpTFooG7…, EfyDuvE7…, 4gRbPLB2…, Eb3VmVb1…, F2bNq1ex…, 6iTzxKjq…, CdwN5Rju…, 2U718GKJ…) — do they meet?
 2. Who funded the 7 originally (their first transactions).
 3. Paper test of following them: buy when 3+ of the 7 buy the same new coin; exits at Jack's buy +5 s / with group B; realistic fills.
+
+## 10 Dec 2026 04:16–04:25 UK — "even if they're not Jack's: how profitable are they, how often do they buy, can we copy them and sell at 2x?" (job jc041809, tool jd_copy.mjs)
+Owner's point: ownership doesn't matter; they buy before Jack almost every time and look very profitable.
+5 days (5 Dec 04:18 → 10 Dec 04:18 UK), own-signed trades:
+| wallet | coins | /day | won / lost | win % | SOL in → out | result | median return | median hold |
+|---|---|---|---|---|---|---|---|---|
+| A1 HSeC | 142 | 28 | 44 / 82 | 35% | 396.5 → 377.5 | −19.0 (one coin −39.1) | 0.76x | 86 s |
+| A2 6QGR | 142 | 28 | 48 / 79 | 38% | 367.2 → 385.5 | +18.4 | 0.83x | 80 s |
+| A3 ENGk | 140 | 28 | 47 / 82 | 36% | 371.7 → 407.3 | +35.6 | 0.80x | 80 s |
+| A4 5m1G | 125 | 25 | 55 / 67 | 45% | 342.3 → 415.2 | +72.9 | 0.93x | 71 s |
+| B1 HUVg | 120 | 24 | 75 / 45 | 63% | 382.2 → 518.2 | +136.1 | 1.16x | 27 s |
+| B2 ENmP | 118 | 24 | 68 / 50 | 58% | 389.1 → 480.4 | +91.3 | 1.08x | 24 s |
+| B3 BUNC | 118 | 24 | 65 / 53 | 55% | 366.3 → 487.7 | +121.4 | 1.08x | 24 s |
+- Total +456.7 SOL on ~2,615 SOL turned over (+17%). Group B (sell ~25 s in, into Jack's followers) makes 76% of it; group A (holds to Jack's sell) wins only 35–45% of coins.
+- Signals (3+ of the 7 in the same coin): 138 in 5 days (12–47 a UK day), all 7 on 116. They buy IN THE SAME SLOT (median spread 0 slots) = one bundled block. Active 00:00–15:00 UK, nothing 16:00–24:00. Jack bought 115 of the 138 (83%), median 20 s after the signal.
+- COPY TEST (buy at the first market trade ~1 / 2 / 4 s after the signal; path = others' trades ≥0.05 SOL for 10 min; 7% round trip):
+  - Our entry price vs theirs: 1.34x / 1.28x / 1.22x (the price sags after their block, so later is cheaper).
+  - Reached 2x: 27–30% of coins; 2x without first falling 30%: 15–19%. Median high 1.44–1.54x, median low 0.33–0.36x.
+  - 2x or −30% stop: win 16–20%, avg 0.84–0.89x, net −18% to −23% a trade. 1.5x/−30%: net −14% to −20%. 1.3x/−25%: net −15% to −18%. Hold 10 min: avg 0.75x.
+  - Best rule: sell 5 s after Jack's buy — avg 1.00–1.03x gross, net −4% to −7%. On the 114 coins Jack bought 1.11–1.14x; on the 23 he didn't 0.47x (cannot be known at entry).
+- CONCLUSION: copying them after the fact loses on every exit tested. Their profit is the same-block entry (22–34% cheaper than a copier) sold into Jack's followers; a 2x target is reached too rarely.
+- Caveats: target fills assumed at the target price; one dust-price glitch (flatters); 20 coins hit the page cap before 10 min; no hand-check against an explorer; 5 days only.
+- Untested idea from the data: since price sags after their block and Jack buys ~20 s after the signal, a later entry (8–15 s) sold 5 s after Jack's buy may be better than 1–4 s. Proposed next test, waiting for the owner.
