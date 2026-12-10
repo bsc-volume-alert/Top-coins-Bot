@@ -1,14 +1,14 @@
 // READ-ONLY: which coins have a public GitHub? For the top N coins of GMGN's list (by market cap) plus every coin in montra/potential.json:
 // X profile (one cheap profile read each) → website → every github.com link in the page, in up to 4 of its script bundles and in up to 3 of its docs pages.
 // Prints links only; the code itself is read elsewhere. Reads the twitterapi.io key from x.key and never prints it.
-// usage: <id> montra_ghfind.mjs DB [N=30]
+// usage: <id> montra_ghfind.mjs DB [N=30] [TICKER site.domain | TICKER x.Handle]…   (extra coins: a ticker followed by its website domain or by x.<X handle>)
 // owner 10 Dec 04:33 UK: "check for all the GitHubs… and also look at the top 20, 30 coins. Do they have GitHubs?"
 import { readFileSync } from "node:fs";
 const hide = (s) => String(s).replace(/[A-Za-z0-9_\-]{24,}/g, "[hidden]").slice(0, 120);
 process.on("uncaughtException", (e) => { console.log("stopped: " + hide(e?.message || e)); process.exit(0); }); process.on("unhandledRejection", (e) => { console.log("stopped: " + hide(e?.message || e)); process.exit(0); });
 const DIR = process.env.MONTRA_DIR || "/root/montra-data", J = (f) => { try { return JSON.parse(readFileSync(f, "utf8")); } catch { return null; } }, low = (s) => String(s || "").toLowerCase(), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let xk = ""; try { xk = readFileSync(`${DIR}/x.key`, "utf8"); } catch {} xk = xk.replace(/\x1b\[[0-9;]*[~A-Za-z]/g, "").replace(/[^\x21-\x7e]/g, "");
-const TOP = J(`${DIR}/top.json`) || {}, POT = J(new URL("../../../montra/potential.json", import.meta.url)) || {}, N = Math.min(50, Math.max(5, Number(process.argv[3]) || 30));
+const TOP = J(`${DIR}/top.json`) || {}, POT = J(new URL("../../../montra/potential.json", import.meta.url)) || {}, N = Math.min(50, Math.max(0, Number(process.argv[3] ?? 30)));
 const handle = (s) => { let t = String(s || "").trim(); if (!t) return ""; t = t.replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//i, "").replace(/^@/, ""); const seg = t.split(/[/?#]/); if (/^(i|search|hashtag|home|intent)$/i.test(seg[0])) return ""; return /^[A-Za-z0-9_]{1,15}$/.test(seg[0]) ? seg[0] : ""; };
 const k$ = (x) => (x == null ? "–" : x >= 1e6 ? "$" + (x / 1e6).toFixed(2) + "M" : x >= 1000 ? "$" + (x / 1000).toFixed(1) + "K" : "$" + Math.round(x));
 let calls = 0;
@@ -20,6 +20,7 @@ const LIB = /github\.com\/(facebook|vercel|vuejs|sveltejs|nuxt|zloirock|reduxjs|
 const NPOT = new Map((POT.coins || []).map((c) => [low(c.token || c.sym), c]));
 const list = [...(TOP.list || [])].sort((a, b) => b.mc - a.mc).slice(0, N).map((x, i) => ({ rk: i + 1, sym: x.sym, token: x.token, mc: x.mc, tw: x.tw, born: x.born }));
 for (const c of POT.coins || []) { if (c.v === "no") continue; const t = low(c.token); if (t && list.some((x) => x.token === t)) continue; const g = (TOP.list || []).find((x) => x.token === t || low(x.sym) === low(c.sym)); list.push({ rk: null, sym: c.sym, token: t || g?.token || "", mc: g?.mc ?? null, tw: g?.tw || "", born: g?.born, site: c.site || "", pot: c.v }); }
+{ const a = process.argv.slice(4); for (let i = 0; i < a.length; i++) { if (a[i].includes(".")) continue; const nx = a[i + 1] || "", g = (TOP.list || []).find((x) => low(x.sym) === low(a[i])), e = list.find((x) => low(x.sym) === low(a[i])) || (list.push({ rk: null, sym: a[i], token: g?.token || "", mc: g?.mc ?? null, tw: g?.tw || "", born: g?.born, site: "" }), list[list.length - 1]); if (/^x\./i.test(nx)) e.tw = nx.slice(2); else if (nx.includes(".")) e.site = nx; } }
 console.log(`GMGN list read ${TOP.t ? new Date(TOP.t * 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC" : "?"} · top ${N} by market cap + ${list.filter((x) => x.rk == null).length} research-list coins not in that top ${N}${xk ? "" : " · NO X KEY — websites only where already known"}`);
 let stop = "";
 for (const c of list) { const h = handle(c.tw), p = (POT.coins || []).find((e) => low(e.token) === c.token || low(e.sym) === low(c.sym)); let site = c.site || p?.site || "", bio = "", d = null;
