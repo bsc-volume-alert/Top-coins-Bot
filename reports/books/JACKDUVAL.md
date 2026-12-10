@@ -74,3 +74,16 @@ Owner's point: ownership doesn't matter; they buy before Jack almost every time 
 - CONCLUSION: copying them after the fact loses on every exit tested. Their profit is the same-block entry (22–34% cheaper than a copier) sold into Jack's followers; a 2x target is reached too rarely.
 - Caveats: target fills assumed at the target price; one dust-price glitch (flatters); 20 coins hit the page cap before 10 min; no hand-check against an explorer; 5 days only.
 - Untested idea from the data: since price sags after their block and Jack buys ~20 s after the signal, a later entry (8–15 s) sold 5 s after Jack's buy may be better than 1–4 s. Proposed next test, waiting for the owner.
+
+## 10 Dec 2026 04:35–04:50 UK — "are they fresh wallets or a long history with Jack?" (job jh044628, tool jd_history.mjs)
+- AGE: group A created 27 Jul (A2) and 4 Aug 2026 (A1, A3, A4) = 128–136 days. Group B: B1 and B3 16 Oct, B2 26 Oct = 45–54 days. Jack's public wallet: 15 Feb 2025 (663 days), first trade 22 Apr 2025.
+- FIRST FUNDER: 6 of the 7 were first funded by the SAME wallet 5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9 (18.6–28.7 SOL each) and traded within minutes. B2 was first funded from 2UPzAimP… (the high-volume service wallet that also sent Jack's public wallet 1,000 SOL — weak link, it serves thousands). → the 7 are one operator, now with a money link between themselves. Still no direct money link to Jack's public wallet.
+- OVERLAP WITH JACK, sample 12-hour windows (02:00–14:00 UK); group A coins / also Jack's / before him:
+  - 12 Aug: 1–2 / 0–1 / 0 (Jack bought 14) — NOT on his coins yet.
+  - 11 Sep: 24–28 / 12–15 / 11–14 (Jack 26) — about half.
+  - 11 Oct: 12 / 8 / 8 (read cut short).
+  - 26 Oct: nobody traded.
+  - 10 Nov: 4 / 4 / 4. 19 Nov: 10–11 / 10 / 8–9. 24 Nov: 19–22 / 19–22 / 7–10 (all his coins, before him on about half). 28 Nov: 19–21 / 16–18 / 14–15. 2 Dec: 3 / 3 / 2–3.
+  - Group B joined mid/late Oct; first seen on his coins 10 Nov (B2), all three by 28 Nov.
+- So: not fresh. They have traded Jack's coins since at least early/mid September (~3 months), not in the wallets' first weeks, and near 100% of their coins from November.
+- Caveat: single 12-hour samples, not full history; two windows cut short. Next: look at 5tzFki… (who funded it, what else it funds).
