@@ -568,3 +568,6 @@ Wallet after the test 0.878 HYPE. Real totals 8 Dec: Montra tests −0.0198 (4) 
 
 
 **10 Dec 04:00 — WATCH LIST (owner 03:55: "just a star… it goes in another box… exactly the same format… stays on your top page"):** recorder.mjs — a ☆ beside every coin in the Potential-buys box; tapping it puts the coin in a new "★ Watch list" box above (same eight columns), tapping ★ takes it off. Saved on the server in watch.json (token → ticker, at most 60), so it is the same on every device. Display only; nothing buys or sells. Tested locally: add, remove, bad address ignored, no key = 401.
+
+
+**10 Dec 04:16 — FASTEST MOVERS box (owner 04:11: "the fastest moving coin, after 24 hours old, with the same format… 1 hour… and the 6 hour as well"):** recorder.mjs — a box between the Watch list and Potential buys: coins on GMGN list that are more than 24 h old and $10K+, biggest rise first, top 10, same eight columns, buttons "last 1 hour" / "last 6 hours" (mv=1h|6h; the 1 h column becomes 6 h). Each row has the star. Display only.
