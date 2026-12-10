@@ -1,1 +1,1 @@
-jq163636 jd_predict.mjs DB 5
+jt164333 jd_daily.mjs DB 24
