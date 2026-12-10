@@ -87,3 +87,17 @@ Owner's point: ownership doesn't matter; they buy before Jack almost every time 
   - Group B joined mid/late Oct; first seen on his coins 10 Nov (B2), all three by 28 Nov.
 - So: not fresh. They have traded Jack's coins since at least early/mid September (~3 months), not in the wallets' first weeks, and near 100% of their coins from November.
 - Caveat: single 12-hour samples, not full history; two windows cut short. Next: look at 5tzFki… (who funded it, what else it funds).
+
+## 10 Dec 2026 05:00–05:06 UK — "who buys before the bundle of 7? anyone over 70%?" (job jb050234, tool jd_prior.mjs)
+Owner dropped the copy-the-bundle idea ("no point, we want profit") and asked to go one step back.
+118 bundle coins in 5 days (3+ of A1, A4, B1, B2, B3). The bundle buys a median 21 slots (8.4 s) after launch (quarter points 11 / 78 slots); a median 27 buyers and 22.7 SOL are already in.
+- 7 wallets are ahead of the bundle on ≥70% of its coins:
+  - haqq6qnV…qqqq 89% — mass sniper (2,234+ coins in 24 h, 0% of them bundle coins). Noise.
+  - DHr6UAXDTjY7rwdqWZy6c6mPWzeHs94btnbbNQ3v1qRr 72% (85 coins) — THE CREATOR of 84 of the 116 coins whose launch was seen; first buyer every time, ~0.01 SOL.
+  - 8KqruPiE…Y4wW, 55zWLAZp…s6Af, EVNLe3KY…3qWy, gP9rFwXW…6PwH, E2tQsWbC…Rsce — 72% each, all in the LAUNCH BLOCK of DHr6's coins (84 of 85) = the creator's own launch bundle.
+- So 72% of the bundle's coins come from ONE launcher (DHr6UA). 29 creators in all; 26 of them made one coin only.
+- Reverse, last 24 h: DHr6 launched ~26–30 coins; the bundle of 7 bought about half of them (10–14). Bundle coins in those 24 h: 39.
+- Others: HWZKUBLB 39% (23% reverse), GuSv8Fpu 32% (11%), 76VnVYPU 31% (6%), G9PvVCC9 31%, GAZ57VGo 30% (1%) — snipers, not followers of the bundle's picks.
+- Chain as it stands: DHr6 creates + 5 launch-block wallets → ~5.6 s later the bundle of 7 → ~20 s after that Jack's public wallet → 100–600 followers → dump. One operation is the simplest reading; no money link checked between DHr6 and the 7 yet.
+- Nobody "copy-trades into" the bundle: the only consistent wallets ahead of it are the launcher's own. The upstream signal is "DHr6UA created a coin".
+- Proposed test (waiting for the owner): every DHr6 launch in the last 5 days, buy 2–5 slots after launch, exits at bundle / Jack's buy +5 s / 2x, split by whether the bundle came.
