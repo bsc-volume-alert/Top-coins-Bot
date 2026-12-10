@@ -120,3 +120,27 @@ Owner dropped the copy-the-bundle idea ("no point, we want profit") and asked to
 - Watch rule by UK day at 0.1 SOL (1.2 s entry): 5 Dec −0.01, 6 Dec +0.12, 7 Dec −0.30, 8 Dec +0.76, 9 Dec +0.19, 10 Dec +0.71 = +1.47 SOL on 181 trades.
 - VERDICT: the first test in this study that is positive on paper, but thin (+5% a trade) and only in a 1.2–2 s entry window; outside it ≈ 0. Everything rides on the bundle arriving (a coin flip, unknown at entry). Not in the figures: real landing delay and slippage in the first seconds (7% is probably too low there), our own price impact, failed transactions. Fixed 2x targets lose.
 - Proposed (waiting for the owner): a live PAPER book on the bot — buy when DHr6 creates, sell ~1 s after the 3rd bundle wallet buys, else at 16 s — recording real landing delay; no real money until the paper fills match.
+
+## 10 Dec 2026 14:22–14:30 UK — ChatGPT's review of the whole study, and the corrected replay (tool jd_launch2.mjs, job jm142406)
+ChatGPT's verdict: paper-test; the replay had faults. Checked against the code — it was RIGHT on:
+- entry price used the entry slot plus the next two (look-ahead);
+- the "sell after the bundle" exit used a bundle arriving any time in 10 min, even after the 30 s timeout (hindsight);
+- trade prints are not our quote; jd_copy removed the 7 and Jack from the price path;
+- the daily watch-rule total (+1.47 SOL = +8.1% a trade) was uncapped while the table (+5.0%) was capped — same trades, two bases. My inconsistency.
+Corrected replay: fills on the bonding-curve state (curve token balance + 73M virtual, k = 30 × 1.073e9) at the END of a named slot; exit = first thing seen (3rd bundle wallet, or timeout), sell lands 1/2/4 slots later; fee 1.25% a leg + 0.001 SOL a leg; uncapped, capped and without-best-3 from the same trades.
+- Curve model check on 13,482 real buys: SOL paid ÷ model = median 1.03 (10–90%: 1.014–1.905) → fits for most; real cost of a buy ≈ 3%, a tail fits badly (multi-leg transactions).
+- 162 launches priced. Bundle seen within ~18 s of launch on 66 (41%) — not the 51% of the hindsight version. Jack bought on 78.
+- RULE "bundle seen or 16 s timeout", net at 0.1 SOL:
+  | buy lands | per trade | total 162 trades | without best 3 | win |
+  |---|---|---|---|---|
+  | 1.2 s | −0.2% | −0.05 SOL | −0.48 | 43% |
+  | 2.0 s | +5.7% | +0.92 SOL | +0.51 | 48% |
+  | 2.4 s | +6.2% | +1.01 SOL | +0.57 | 47% |
+  | 2.8 s | +6.5% | +1.05 SOL | +0.64 | 46% |
+  Sell landing 1, 2 or 4 slots after the decision makes almost no difference. Bundle seen in time: +55% a trade, ~100% wins. Not seen: −29% a trade.
+- 30 s timeout: about the same (+5.6% to +6.9% at 2–2.8 s).
+- "Hold to Jack's buy" rule: +42% a trade uncapped but about −0.1 SOL without its best 3 trades → three outliers, not a rule.
+- Base case by UK day (2.0 s buy): 6 Dec −0.03, 7 Dec +0.16, 8 Dec −0.03, 9 Dec +0.21, 10 Dec +0.61 SOL.
+- READING: the edge survives the corrections at about +6% a trade, but only from a 2.0 s entry (1.2 s ≈ 0), on 5 days, with two-thirds of the profit on one day. Break-even bundle arrival ≈ 35%; observed 41%. In money: about +0.006 SOL a trade ≈ 0.2 SOL a day at 0.1 SOL. Size cannot grow much: the curve holds ~33 virtual SOL at entry, so 1 SOL moves the price ~3% each way.
+- Still not modelled: whether our transactions land at all, failed sells, the real delay in seeing the bundle.
+- Next (ChatGPT and I agree): a live shadow/paper book with frozen rules, 200+ launches over 10+ days; then the same bundle at its other launchers. Funder trace deferred. Waiting for the owner's go (bot code change).
