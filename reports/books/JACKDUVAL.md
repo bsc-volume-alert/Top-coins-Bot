@@ -244,3 +244,9 @@ PROPOSAL (waiting for the owner's go — this is new code on the server): a sepa
 - Wallets marked NEW ahead of Jack on half or more of his coins: Gdfy…55Qr (221 coins a day, 7% Jack's), Efpi…V1nk (1,036, 2%), 95cS…f8f3 (187, 3%), 6Nn8…ha1V (592, 3%), 6Z91…tVAb (584, 1%) — the same five as at 16:43, none in the bundle's block on any coin → snipers, not new. 2kjh…VGGr and Fhbh…oggA are no longer on half of his coins.
 - Observation, not a map change: Jack's and the bundle's counts each rose by 4 coins since the 16:43 run (16 → 20; B1 14 → 18; DHr6 14 → 18 of Jack's) although the window only moved by two hours, and Jack was active to 18:10 UK — some trading inside their usual quiet hours (16:00–24:00) today.
 - Run notes: first line (jt183736, 18:37) was overwritten by another chat's job 12 s later and never ran; requeued as jt184839, ran in 14 s. Real trading on the JD books was switched on at 18:41 by the other chat (section above); this run found nothing against the map it relies on.
+
+## 10 Dec 2026 22:37 UK — new wallet from the owner: DYAn4XpAkN5mhiXkRB7dGq4Jadnx6XYgu8L5b3WGhbrt (first look, jobs jb223447, jc223549)
+- Jack-type public wallet, not a FLIP-type bot: 145,953 transactions referenced it in 3 days (~48,600 a day) but it signed only 244; copy-trade programs (BevFQ2…, 50 different fee payers) reference it constantly. Holds 220 SOL and 3,524 coin accounts.
+- Own trades, 3 days: 63 coins bought; first buy median 3.4 SOL at ~140 SOL market cap (~$8K); 23 coins under 100 SOL cap, 30 at 100–400, 10 over 400; median 181 s from first buy to first sale. 60 fully sold: 300.2 SOL in → 284.2 out (−16.0 SOL), 19 winners of 60. Best DonateGG +18.0, Washington +10.8, TAXLESS +5.1; worst SEAL −6.8.
+- Sent 438.1 SOL to CAL6Hd4ugc6NNihXpSfr9iANFGwkKssVKSnpwhufiuck on 10 Dec 10:59 (two transfers); most other "sent" lines are payments inside buys.
+- Not checked yet: who buys ahead of it (the Jack-style side-wallet test).
