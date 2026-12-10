@@ -6131,3 +6131,13 @@ Tool `story_now.mjs` (jobs sn1412 all, sn1420 pump only): every STORY-NOW paper 
   - no difference: AI strong vs plausible vs weak (13% / 13% / 10%); owner follows the author (14% vs 12%); copy number.
 - Against the working thesis: big accounts, named people and seconds-old tweets did WORSE than mid-size accounts with a photo/video story already at 100–10K views. Not separated yet: seconds-old tweets posted by the coin's own creator vs by a third party.
 - **To fix:** story books must not signal on non-pump curves (and TOP-5 already skips them); identify the other launchpad (PumpPortal `pool` field?). All earlier STORY-NOW figures in this file (+152%, +137%) are void.
+
+## 10 Dec 2026 (16:55 UK) — four story books, clean start (d47a798a)
+After ChatGPT's review (14:24; agreed: STORY-NOW loses, 100–10K views group rests on 3 trades, thesis not cleanly tested, paper cost already ≈4.7% round trip so do not add 7%) and the owner's go (16:46). Counting restarts at 16:55 UK; all earlier story figures are void.
+- **Fixes:** story/TOP books act only on standard pump.fun SOL curves (feed pool = pump when given, and vS×vT within 3% of 30×1.073e9); curve readings off that product are rejected (30 in the first 4 min); STORY-NOW decides once a coin and has a 3-coins-a-story budget (per book); the AI verdict, tweet views/age, author and copy number are saved with the trade at entry; the AI also labels the source (independent / creator_promo / amplifier / unknown — recorded, not a filter).
+- **Book 1 STORY-NOW (baseline):** standard curve + tweet link; not "unseen" (author <1,000 followers AND tweet <1,000 views AND not replying to/quoting a 10K+ account); AI strong/plausible and name matches; decided ≤60 s; max 3 a story; 0.01 SOL paper, 2 s fill; exit 2× / 0.70× / 30 min.
+- **Book 2 STORY-VIEWS (frozen test):** Book 1 + tweet views at launch 100–9,999; own 3-a-story budget.
+- **Book 3 STORY-RUN:** Book 1's buys; stop 0.70× before any sale, half at 2×, rest trails 30% below its high, 30 min.
+- **Book 4 TOP-5 (= TOP-5-OPEN):** every 5 min the 5 highest market caps among standard-curve coins launched in the last 5 min; creator not sold, top 10 holders 15–40%, ≤1,500 holders; story check; exit as Book 1. Fee rule (1.5 SOL) recorded only.
+- Decision rule (ChatGPT): first look at ~100 independent stories; target 400 over ≥14 days; Book 2 must be positive after costs AND beat Book 1; report halves and without the best three. Rules frozen until then.
+- Still open: what the non-standard curves are; why getTransactionsForAddress returns thousands of rows on tiny coins; the "source" label is untested (first buy BGAMES, a MrBeast post, came back creator_promo).
