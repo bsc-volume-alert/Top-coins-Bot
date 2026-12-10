@@ -1,5 +1,5 @@
 {
- "checked": "10 Dec 2026, 01:48 UK",
+ "checked": "10 Dec 2026, 02:48 UK",
  "note": "Research list kept by hand: what each new coin claims to do, read from its X account and website only. No app was used and no audit was seen. Not advice.",
  "coins": [
   {
@@ -56,6 +56,17 @@
    "country": "Europe",
    "nch": 0,
    "site": "https://fornacia.com/"
+  },
+  {
+   "sym": "LXM",
+   "token": "0x7ccd782231878d6c4b80f89d2a5e49324975387a",
+   "v": "potential",
+   "what": "Data service for AI agents: live prices, liquidity, launches and yields on Elysium, each answer signed",
+   "why": "Followed by @MBxxvv at 02:38 on 10 Dec (he followed ISOB five hours before it rose); no data service like it in the top 20",
+   "risk": "Only about $14K — under the $20K line; down from a $57K peak; its website has not been read yet",
+   "country": "",
+   "nch": null,
+   "site": ""
   },
   {
    "sym": "ISOB",
@@ -221,6 +232,17 @@
    "country": "",
    "nch": null,
    "site": "https://elypx402.com/"
+  },
+  {
+   "sym": "epacc",
+   "token": "0xec32e67c4aec460fc88f21fc7296a1df4945bf5b",
+   "v": "no",
+   "what": "Pepe meme playing on the e/acc coin",
+   "why": "Meme; X account has 13 followers and 2 posts; WARNING: the contract on its own website (0x5247…8202) is NOT the coin on the list (0xec32…bf5b)",
+   "risk": "",
+   "country": "",
+   "nch": null,
+   "site": ""
   }
  ]
 }
