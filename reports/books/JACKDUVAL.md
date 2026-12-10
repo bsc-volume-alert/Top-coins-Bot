@@ -144,3 +144,17 @@ Corrected replay: fills on the bonding-curve state (curve token balance + 73M vi
 - READING: the edge survives the corrections at about +6% a trade, but only from a 2.0 s entry (1.2 s ≈ 0), on 5 days, with two-thirds of the profit on one day. Break-even bundle arrival ≈ 35%; observed 41%. In money: about +0.006 SOL a trade ≈ 0.2 SOL a day at 0.1 SOL. Size cannot grow much: the curve holds ~33 virtual SOL at entry, so 1 SOL moves the price ~3% each way.
 - Still not modelled: whether our transactions land at all, failed sells, the real delay in seeing the bundle.
 - Next (ChatGPT and I agree): a live shadow/paper book with frozen rules, 200+ launches over 10+ days; then the same bundle at its other launchers. Funder trace deferred. Waiting for the owner's go (bot code change).
+
+## 10 Dec 2026 16:35–16:45 UK — has the launcher stayed the same? can the bundle's arrival be predicted? (tool jd_predict.mjs, job jq163636)
+Owner: predicting the bundle is "a great idea"; wants Jack's wallet tracked continuously because the launcher may change.
+A. THE LAUNCHER IS NEW. DHr6UA… first seen 1 Dec 2026 00:56 UK (10 days old), first funded 18.68 SOL from 2UPzAimP… (the busy service wallet), first coin two minutes later.
+- Who created the coins bundle wallet A1 bought (12-hour samples): 8 Dec 12 of 16 by DHr6 (75%); 5 Dec 13 of 24 (54%); 2 Dec 2 of 3. Before 1 Dec: 0%.
+- Before DHr6: 28 Nov 21 coins from 15 creators (Bjr89zvd…BHJr ×7); 24 Nov 21 coins / 18 creators; 19 Nov 10 / 9 (Bjr89z ×2); 11 Oct 18 / 17; 26 Sep 12 / 11; 11 Sep 21 / 19. Mostly one-coin creators, with a repeat launcher now and then (Bjr89z in late Nov).
+- So the launcher is NOT fixed for months: the current one is 10 days old and the previous repeat one lasted about 10 days. LESSON: the launch-sniping test (5 days) covers half this launcher's whole life. Any rule tied to one launcher wallet has a short shelf life; the durable handle is "whoever creates the coins the 7 buy".
+B. PREDICTING THE BUNDLE (166 launches; base rule = buy lands 5 slots after launch, sell 2 slots after the bundle is seen or at 16 s; all launches: bundle 40%, +5.4% a trade, +0.90 SOL; FIRST HALF +1.1%, SECOND HALF +9.7% — the edge is nearly all 9–10 Dec).
+- Holds in BOTH halves: 3+ outside buyers in slots 1–4 → 100 launches, bundle 45%, +11.0% a trade (+8.0% / +13.8%), +1.10 SOL; under 3 → 66 launches, −3.0% (−8.8% / +3.1%). 7+ buyers in the launch block → +7.6% (+3.9% / +11.3%); 6 or fewer → +0.3%.
+- Hours: 06:00–09:00 UK +16% in both halves (28 launches); 09:00–12:00 about −2% in both (55 launches); 12:00–16:00 about 0.
+- Gap 10–60 min since its previous launch: negative in both halves (36 launches, −3.5%).
+- Flip between halves (not usable): previous-launch bundle, launch-block SOL, launch wallet already sold, curve level, gap under 2 min.
+- READING: no strong predictor. "3+ outsiders buying in the first 1.6 s" is the only filter that helps in both halves, lifting arrival from 40% to 45% and the result from +5% to +11% — found in-sample on 166 launches, so unproven. Filters were not combined (over-fitting).
+- Proposed, waiting for the owner: a daily check (after their trading hours) of Jack's wallet, the 7 and the current launcher, flagging any change; and the paper book only once a launcher has been stable for a few days.
