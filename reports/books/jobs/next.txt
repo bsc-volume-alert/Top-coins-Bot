@@ -1,1 +1,1 @@
-jp175655 jd_deploy.mjs DB 9da62397070c847b07a8c38c6941591b0b035d42
+js180106 jd_status.mjs DB
