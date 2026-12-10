@@ -43,7 +43,7 @@ function own(tx) { const m = tx.meta; if (!m || m.err) return; nTx++; const ks =
 const chunks = []; for (let t = FROM; t < NOW; t += 43200) chunks.push([t, Math.min(NOW, t + 43200)]);
 await pool(chunks, 10, async ([c0, c1]) => { let tok = null, p = 0, cut = false;
   for (; p < 400; p++) { if (el() > 6) { cut = true; break; }
-    const r = await rpc("getTransactionsForAddress", [W, { transactionDetails: "full", limit: 100, sortOrder: "desc", filters: { status: "succeeded", blockTime: { gte: c0, lt: c1 } }, maxSupportedTransactionVersion: 0, encoding: "jsonParsed", ...(tok ? { paginationToken: tok } : {}) }]);
+    const r = await rpc("getTransactionsForAddress", [W, { transactionDetails: "full", limit: 100, sortOrder: "desc", filters: { status: "succeeded", blockTime: { gte: c0, lt: c1 } }, maxSupportedTransactionVersion: 1, encoding: "jsonParsed", ...(tok ? { paginationToken: tok } : {}) }]);
     const d = r?.data || []; rows += d.length; for (const tx of d) own(tx); tok = r?.paginationToken; if (!tok || !d.length) break; }
   chunkInfo.push({ c0, pages: p + 1, cut: cut || p >= 400 }); });
 const cutChunks = chunkInfo.filter((c) => c.cut);
@@ -67,7 +67,7 @@ function trades(tx, mint) { const m = tx.meta, ks = keysOf(tx), keys = ks.map((k
   const out = []; for (const [o, d] of tk) { if (Math.abs(d) < 1e-9) continue; const i = keys.indexOf(o); const sol = (i >= 0 ? (m.postBalances[i] - m.preBalances[i]) / 1e9 : 0) + (ws.get(o) || 0); out.push({ o, d, sol, signer: sig.has(o) }); } return out; }
 const order = list.map((_, i) => i).sort((x, y) => ((x * 7919) % 1009) - ((y * 7919) % 1009)); let done = 0, incomplete = 0, noTx = 0, timeCut = 0;
 await pool(order, 12, async (i) => { const c = list[i]; if (el() > 11.5) { timeCut++; return; } let tok = null, reached = false, firstTx = null; c.pre = new Map(); c.preSold = new Set();
-  for (let p = 0; p < 4 && !reached; p++) { const r = await rpc("getTransactionsForAddress", [c.mint, { transactionDetails: "full", limit: 100, sortOrder: "asc", filters: { status: "succeeded" }, maxSupportedTransactionVersion: 0, encoding: "jsonParsed", ...(tok ? { paginationToken: tok } : {}) }]);
+  for (let p = 0; p < 4 && !reached; p++) { const r = await rpc("getTransactionsForAddress", [c.mint, { transactionDetails: "full", limit: 100, sortOrder: "asc", filters: { status: "succeeded" }, maxSupportedTransactionVersion: 1, encoding: "jsonParsed", ...(tok ? { paginationToken: tok } : {}) }]);
     const d = r?.data || []; rows += d.length; if (!d.length) break;
     for (const tx of d) { if (!firstTx) { firstTx = tx; const k0 = keysOf(tx)[0]?.pubkey; c.creator = k0; c.createT = tx.blockTime; c.createSlot = tx.slot; const dv = trades(tx, c.mint).find((x) => x.o === k0); c.devSol = dv && dv.sol < 0 ? -dv.sol : 0; }
       const ix = tx.transactionIndex ?? null; if (tx.slot > c.first.slot || (tx.slot === c.first.slot && (tx.transaction?.signatures?.[0] === c.first.sig || (ix != null && c.first.ix != null && ix >= c.first.ix)))) { reached = true; break; }
@@ -115,7 +115,7 @@ console.log(`HIS PLAIN SOL TRANSFERS — sent (${sent.size} addresses):\n  ${tl(
 console.log(`\n=== 5. REVERSE CHECK (top pre-buyers: of the coins THEY bought in the last 24 h, how many were his) ===`); const hisMints = new Set(list.map((c) => c.mint)), FROM24 = NOW - 86400;
 const rv = top.filter(([w]) => !KNOWN[w]).slice(0, 8);
 await pool(rv, 4, async ([w, x]) => { if (el() > 13.5) { console.log(`${w} skipped (time)`); return; } const bought = new Set(); let tok = null, p = 0, cut = false;
-  for (; p < 15; p++) { if (el() > 14) { cut = true; break; } const r = await rpc("getTransactionsForAddress", [w, { transactionDetails: "full", limit: 100, sortOrder: "desc", filters: { status: "succeeded", blockTime: { gte: FROM24 } }, maxSupportedTransactionVersion: 0, encoding: "jsonParsed", ...(tok ? { paginationToken: tok } : {}) }]);
+  for (; p < 15; p++) { if (el() > 14) { cut = true; break; } const r = await rpc("getTransactionsForAddress", [w, { transactionDetails: "full", limit: 100, sortOrder: "desc", filters: { status: "succeeded", blockTime: { gte: FROM24 } }, maxSupportedTransactionVersion: 1, encoding: "jsonParsed", ...(tok ? { paginationToken: tok } : {}) }]);
     const d = r?.data || []; for (const tx of d) { const ks = keysOf(tx), wi = ks.findIndex((k) => k.pubkey === w); if (wi < 0 || !ks[wi].signer || !tx.meta || tx.meta.err) continue; const dd = new Map(); for (const b of tx.meta.preTokenBalances || []) if (b.owner === w) dd.set(b.mint, (dd.get(b.mint) || 0) - Number(b.uiTokenAmount.uiAmount || 0)); for (const b of tx.meta.postTokenBalances || []) if (b.owner === w) dd.set(b.mint, (dd.get(b.mint) || 0) + Number(b.uiTokenAmount.uiAmount || 0)); for (const [m, v] of dd) if (m !== WSOL && !STABLE.has(m) && v > 0) bought.add(m); }
     tok = r?.paginationToken; if (!tok || !d.length) break; if (p === 14) cut = true; }
   const his = [...bought].filter((m) => hisMints.has(m)).length, his24 = list.filter((c) => c.first.t >= FROM24).length;
