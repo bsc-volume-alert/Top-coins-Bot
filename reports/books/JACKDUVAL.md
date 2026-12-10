@@ -250,3 +250,8 @@ PROPOSAL (waiting for the owner's go — this is new code on the server): a sepa
 - Own trades, 3 days: 63 coins bought; first buy median 3.4 SOL at ~140 SOL market cap (~$8K); 23 coins under 100 SOL cap, 30 at 100–400, 10 over 400; median 181 s from first buy to first sale. 60 fully sold: 300.2 SOL in → 284.2 out (−16.0 SOL), 19 winners of 60. Best DonateGG +18.0, Washington +10.8, TAXLESS +5.1; worst SEAL −6.8.
 - Sent 438.1 SOL to CAL6Hd4ugc6NNihXpSfr9iANFGwkKssVKSnpwhufiuck on 10 Dec 10:59 (two transfers); most other "sent" lines are payments inside buys.
 - Not checked yet: who buys ahead of it (the Jack-style side-wallet test).
+
+## 10 Dec 2026 22:42 UK — second wallet from the owner: FM1YCKED2KaqB8Uat8aB1nsffR1vezr7s6FAEieXJgke (first look, jobs jb223933, jc224…)
+- A hands-on fast trader, not a copied public wallet: it signed 1,800 of the 2,281 transactions that mention it in 3 days. Holds 52 SOL, only 31 coin accounts (it closes them).
+- Own trades, 3 days: 230 coins (118 on 8 Dec, 32 on 9 Dec, 79 on 10 Dec); first buy median 2.0 SOL at ~86 SOL market cap (~$5K), 136 of 230 under 100 SOL cap; median 78 s to first sale. 227 fully sold: 1,370.2 SOL in → 1,393.6 out (+23.5 SOL, +1.7% of turnover), 76 winners of 227 (33%). Best Retail +27.3, ballhog +24.3, Quanticular +17.2; worst NEURABOOK −23.7.
+- Money: 318.0 SOL in / 257.7 out with EJCKi9Kg…1Eqd (27 each way — a paired wallet); 263.1 SOL received from 2UPzAimP… (the busy service wallet that also paid Jack and first funded launcher DHr6 — weak link on its own); 168.9 SOL in 77 payments to 462A8WLi…px7h (not identified).
