@@ -266,3 +266,10 @@ PROPOSAL (waiting for the owner's go — this is new code on the server): a sepa
 - Hands-on trader through Axiom (signed 1,187 transactions; few others reference it). 274 coins, median coin age 25 s at its buy; 1,560.5 SOL in → 1,330.4 out (−230 SOL, unsold coins included); wallet now holds 0.20 SOL.
 - It created 45 of its own coins itself (launch seen on 229). Other repeat creators: bwam…fSXa ×13, 29yFze…kbw8 ×5 (the Jack group's second launcher), DHr6 ×4.
 - No side wallet: every wallet ahead on 15%+ of its coins is a market-wide bot (target's coins 0–8% of what each buys). Same bots as for the other two wallets (haqq6q 57%, nnnFV4, E2x1ew, GAZ57V, HK3J9z, nnnLxE, 13bEQb…).
+
+## 10 Dec 2026 23:23 UK — 86AEJE…'s own launches (tool jd_dev.mjs, 5 days; job jv232253)
+- 43 coins created, all on 9 Dec (19) and 10 Dec (24), often several a minute (7 between 04:47 and 04:49 on 10 Dec). Typical launch: it buys 1.02 SOL in the create and sells 1–2 s later for 0.96. Own result on its launches 58.5 SOL in → 63.2 out (+4.7); on other people's coins 280 coins, 1,638.1 → 1,398.1 (−240.0).
+- The coins go nowhere: curve peak in the first 120 s median 35 SOL market cap (start 28); only 1 of 43 passed 60 SOL (78 at 48 s), none 100; median 5 buyers in 120 s.
+- Three wallets buy in the create's own block on 13 launches each with 1.27 SOL — `G2EdofNRMvqx5CumsajtSexU7LEtEYEjHBXXcRfp8MBW`, `DXrQ7DuiybfS5bSNCUaKfV9Kygkn8hzGos6XaLc49QDc`, `7s4fd9xJ3V6dtzrjzVUZmth4kHERCJ3kRjcwsncMtKDG` — its own bundle; inside 120 s they made −0.1, −1.7, −3.6 SOL. Snipers on its launches: GpNYcY… 27 of 43 (16.2 → 16.2), 76VnVY… 16 (2.4 → 2.3), EmAvjuW… 10 (+1.0). Nobody profits.
+- Money: 428.7 SOL received from `F7p3dFrjRTbtRp8FRF6qHLomXbKRBzpvBLjtQcfcgmNe` (17 transfers); 429.9 SOL sent to `7uTT8Xi5RWXzy7h9XL244GRgEycDYDhLjr3ZyNdXi8pZ` (26) — the same start/end as the address Jack sent 100.5 SOL to (7uTT8Xi5…i8pZ); not identified (could be a shared service such as an exchange deposit). 43.5 SOL from Axiom in 193 payments (rebates/fees back).
+- Verdict: no trade in its launches.
