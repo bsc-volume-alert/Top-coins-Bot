@@ -14,7 +14,6 @@ a{color:#58a6ff;text-decoration:none}.live{background:#3a2a00;color:#ffb020}.pap
 <div class="links"><a id="lo" href="/old">old books page</a><a id="lt" href="/table">old table</a></div>
 <h1>Story books <span class="pill paper">PAPER ONLY · 0.01 SOL pretend buys</span> <span class="pill live">decision data: Helius chain ledger (confirmed) since 6 Dec 21:00</span></h1>
 <div class="mut small">Retired comparison book — DEMAND-60 decides once at 60 s after a pump.fun launch (creator ≥1 SOL): MC $5–15K, Twitter link, creator sold nothing before 20 s, ≥7 new buyers and ≥0.35 SOL net buying in 20–60 s. 0.01 SOL, filled 1 / 2 / 3.5 s later on the real curve, fees in. Sells all at 2×, at 0.70× or after 30 min. Recording (census, labels, launch log) continues.</div>
-<div id="b4"></div>
 <div id="st" class="card">loading…</div>
 <div class="card"><b>TOP-5 every 5 minutes</b> <span class="mut small">· since 10 Dec: of all coins launched in the last 5 minutes, the 5 with the highest market cap · rug check (creator not sold, top 10 holders 15–40%, at most 1,500 holders, fees 1.5 SOL+) · then the story check · PAPER ONLY</span><div id="top5" class="small"></div></div>
 <div class="card"><b>Story candidates</b> <span class="mut small">· since 9 Dec: every new coin that links to a tweet — the tweet is read at once, an AI grades the story, copies of one story are numbered · RECORDING AND PAPER ONLY, nothing here buys</span><div id="story" class="small"></div></div>
@@ -39,7 +38,7 @@ function TWX(x){if(!x)return '<span class="mut">–</span>';var t=x.tweet;if(t){
 function draw(v){var s=v.st;
  document.getElementById('live').innerHTML=LIVE(v.live);
  document.getElementById('story').innerHTML=STO(v.story);
- document.getElementById('b4').innerHTML=B4(v.books4);
+
  document.getElementById('top5').innerHTML=TOP5(v.top5);
  document.getElementById('val').innerHTML=VAL(v.val);
  document.getElementById('lab').innerHTML=LAB(v.labels,v.st);
