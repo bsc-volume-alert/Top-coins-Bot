@@ -4,7 +4,10 @@ import { readFileSync, existsSync } from "node:fs";
 const D = "/mnt/volume_1794164707392/older/", a = process.argv.slice(2).filter((x) => !/[\\/]|\.db$/.test(x) && x !== "DB"), BOOK = a[0] || "STORY-NOW";
 const rd = (f) => (existsSync(D + f) ? readFileSync(D + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean) : []);
 const S = JSON.parse(readFileSync(D + "flip-state.json", "utf8")), story = new Map(); for (const r of rd("flip-story.jsonl")) story.set(r.mint, r);
-const all = S.pos.filter((p) => p.book === BOOK && p.pol === "A"), uk = (t) => new Date(t).toLocaleTimeString("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" });
+const ONLY = a[1] || "all", every = S.pos.filter((p) => p.book === BOOK && p.pol === "A"), isPump = (p) => /pump$/.test(p.mint);
+for (const [lab, fn] of [["mint ends in 'pump' (pump.fun)", isPump], ["other mints (another launchpad / curve)", (p) => !isPump(p)]]) { const C = every.filter((p) => fn(p) && p.delay === 2 && p.state === "closed"); console.log(`${lab}: closed ${C.length} · net ${C.reduce((s, p) => s + p.res, 0).toFixed(3)} SOL · winners ${C.filter((p) => p.res > 0).length} · exits ${JSON.stringify(C.reduce((o, p) => { const w = p.exits?.at(-1)?.why || "?"; o[w] = (o[w] || 0) + 1; return o; }, {}))} · price never moved above entry ${C.filter((p) => !(p.high > p.entryPx * 1.001)).length} · peak over 10× ${C.filter((p) => p.high > p.entryPx * 10).length}`); }
+console.log("FILTER: " + ONLY);
+const all = every.filter((p) => (ONLY === "pump" ? isPump(p) : ONLY === "other" ? !isPump(p) : true)), uk = (t) => new Date(t).toLocaleTimeString("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" });
 const med = (v) => { const s = [...v].sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; }, pc = (x) => (x == null ? "–" : (x * 100).toFixed(0) + "%"), f4 = (x) => (x >= 0 ? "+" : "") + x.toFixed(3);
 console.log(`${BOOK}: positions ${all.length} · states ${JSON.stringify(all.reduce((o, p) => ((o[p.state] = (o[p.state] || 0) + 1), o), {}))}`);
 console.log("\n== BY ENTRY DELAY (the same signals bought 1 s, 2 s and 3.5 s later — how much the result depends on being fast) ==");
