@@ -1,5 +1,5 @@
 {
- "checked": "10 Dec 2026, 06:02 UK",
+ "checked": "10 Dec 2026, 07:00 UK",
  "note": "Research list kept by hand: what each new coin claims to do, read from its X account and website only. No app was used and no audit was seen. Not advice.",
  "coins": [
   {
@@ -137,10 +137,10 @@
   {
    "sym": "WORM",
    "token": "0xed89eb3f9f13430048c2375844773c2e305a2ac1",
-   "v": "potential",
+   "v": "no",
    "what": "Agent Wormhole: security layer for AI agents that spend money (checks a payment before it is signed, scans for hidden instructions, caps what an agent can trade)",
-   "why": "An existing project that launched its coin on Elysium on 10 Dec 05:07; X account from July with about 4,560 followers and 423 posts, contract in its bio matches the coin; nothing like it in the top 20 · CODE: public GitHub read — 237 commits from July to November by 3 authors, about 53,800 lines, published packages; the strongest code history found so far",
-   "risk": "The code says nothing about Elysium or this coin; the creator bought 78.8 HYPE at launch; fell from a $94K peak to about $23K in its first hour",
+   "why": "DUMPED: $94.4K peak to about $3K within two hours of launch. The real Agent Wormhole project is genuine (237 code uploads since July), but its own code says its $WORM coin is on Robinhood Chain — nothing in the code or documents names an Elysium coin. The only link to this coin was the contract shown in the X bio at 05:57",
+   "risk": "Creator bought 78.8 HYPE at launch; who sold has not been checked",
    "country": "",
    "nch": null,
    "site": "https://www.agentwormhole.com/"
