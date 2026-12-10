@@ -1,9 +1,10 @@
 # FLIP live — 2-hourly checkup
-Last check 10 Dec 10:18 UK: last order id 858, wallet 1.1646 SOL, armed DEMAND-60 0 left (DISARMED by hand 8 Dec 23:09 UK — job fa230903off, owner ~23:00 "pause everything")
-Reference counts at this check: ledger breaks 2, enrich fail 0, census gaps 40, sampleFails 0, census launches 570. flip.json published 10:09 UK. Open: none. Last buy 8 Dec 22:03 UK. DEMAND-60 since armed 01:52: 5 trades, +0.00125 SOL ex-deposit / −0.0064 incl deposits (2 up, 3 down).
+Last check 10 Dec 12:18 UK: last order id 858, wallet 1.1646 SOL, armed DEMAND-60 0 left (DISARMED by hand 8 Dec 23:09 UK — job fa230903off, owner ~23:00 "pause everything")
+Reference counts at this check: ledger breaks 2, enrich fail 0, census gaps 60, sampleFails 0, census launches 974. flip.json published 12:12 UK. Open: none. Last buy 8 Dec 22:03 UK. DEMAND-60 since armed 01:52: 5 trades, +0.00125 SOL ex-deposit / −0.0064 incl deposits (2 up, 3 down).
 
 | time UK | buys | sells | net SOL (ex-deposit) | wallet | buys left | problems |
 |---|---|---|---|---|---|---|
+| 10 Dec 12:18 | 0 | 0 | 0 | 1.1646 | 0 (disarmed) | Still DISARMED by hand (intended, no buys until re-armed); bot ready, not paused, wallet unchanged; ledger up, breaks still 2 (no error); enrich fails 0, sampleFails 0 (no 429s); census gaps 40→60 (launches 570→974); no failed orders; data fresh (12:12); page status refreshed (trades unchanged) |
 | 10 Dec 10:18 | 0 | 0 | 0 | 1.1646 | 0 (disarmed) | Still DISARMED by hand (intended, no buys until re-armed); LEDGER NEW BREAKS 0→2 (up, no error recorded; no restart — launches 293→570); enrich fails 0, sampleFails 0 (no 429s); census gaps 15→40; wallet unchanged; no failed orders; bot ready, not paused, data fresh (10:09); page status refreshed (trades unchanged) |
 | 10 Dec 08:18 | 0 | 0 | 0 | 1.1646 | 0 (disarmed) | Still DISARMED by hand (intended, no buys until re-armed); bot ready, not paused, wallet unchanged; ledger up, breaks 0; enrich fails 0, sampleFails 0 (no 429s); census gaps 5→15 (launches 68→293); no failed orders; data fresh (08:08); page status refreshed (trades unchanged) |
 | 10 Dec 06:18 | 0 | 0 | 0 | 1.1646 | 0 (disarmed) | Still DISARMED by hand (intended, no buys until re-armed); bot ready, not paused, wallet unchanged; ledger up, breaks 0; enrich fails 0, sampleFails 0 (no 429s); census gaps 0→5 (launches 68); no failed orders; data fresh (06:16); page status refreshed (trades unchanged) |
