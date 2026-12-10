@@ -200,3 +200,20 @@ REAL-MONEY RESULTS of the launcher-focused snipers, 10 days:
 | 9gxVB1g5 | 2.5 SOL | +10.53 SOL | 13 clean, +1.01 SOL | same-second flips, broad |
 - HWZK and Cq3S are doing the trade we tested, with real money: they win when the bundle comes and give most of it back when it doesn't. HWZK nets about +0.33 SOL a day at 0.32 SOL a buy; Cq3S at 2+ SOL broke even and quit → matches the paper finding (thin edge, does not scale).
 - Next (not done): HWZK's entry timing in detail and whether its launch-block buys are bundled with the create transaction (would show inside access).
+
+## 10 Dec 2026 17:15–17:35 UK — ChatGPT's 2nd review (three-layer brief) and the benchmark replay of books A, B, D (tool jd_launch3.mjs, job jn172702)
+Owner asked for a full second opinion and "a few paper strategies, not one", knowing the launcher rotates.
+ChatGPT: paper-test A (launch baseline), B (outside buying), D (post-cluster pullback); E (launcher discovery) as the rule that feeds A/B; drop C (time band) as a book; F (HWZK) as an alert only. Its code findings, checked — all four correct:
+1. "16 s" ran from our entry (slot +45 from launch) and a buy after the cluster was allowed → fixed here: one clock from the launch block, skip if the cluster is already seen.
+2. Cluster definition differed between scripts (3 wallets across slots vs B1 as proxy) → here: 3 distinct bundle wallets in ONE slot.
+3. HWZK's 59% vs 49% used unequal windows, and jd_follow calls a coin "sold" after any sale → NOT fixed yet; treat HWZK's per-coin figures as approximate (its wallet-level +3.27 SOL stands).
+4. Curve inferred from the largest holder, fixed formula, wallet-level SOL in the model check → NOT fixed; still the main fill uncertainty.
+BENCHMARK (10 days = the launcher's whole life, 272 launches, 0.1 SOL, fee 1.25% a leg + 0.001 SOL a leg, sell lands 2 slots after the decision):
+- Same-slot cluster within 40 slots of launch: 106 (39%), median 18 slots, never before slot 5. 3+ outside buyers by slot +4: 161 launches (59%).
+- BOOK A: buy lands +5 → +8.8% a launch, TOTAL +2.39 SOL (without best 3: +1.86), win 47%, median fill −4.6%. +6 → +10.4% (+2.82). +7 → +11.2% (+3.02). Sell delay 1/2/4 slots: 2.28 / 2.39 / 2.40 SOL.
+  - 1–5 Dec (never used in earlier tuning): 105 launches, +14.8%, +1.56 SOL. 6–10 Dec: 167 launches, +5.0%, +0.84 SOL. Positive on 8 of 10 days (worst −0.05 SOL).
+- BOOK B: filled 161, skipped 111 → +12.0% a fill, +7.1% a launch, TOTAL +1.93 SOL (without best 3: +1.52), win 52%, median fill +0.9%; positive on all 10 days. 1–5 Dec +15.0% a fill; 6–10 Dec +10.2%.
+  - A on the launches B skipped: +4.6% a trade, +0.51 SOL, but 0.00 without the best 3 and median −12.2% → B drops the weak half; it earns less in total than A because it trades less.
+- BOOK D (all creators, 207 cluster signals): filled 107 → +2.4% a fill, TOTAL +0.26 SOL, +0.05 without the best 3. Not filled: group B sold first 50, price never 10% better 37, Jack first 10. Exits on Jack +5 s: +0.83 SOL (74); on group B's sell: −0.43 (21); 30 s: −0.13 (12). Only 8 fills on other creators' coins. → about zero; weakest of the three.
+- READING: A and B hold over the whole 10 days including the 5 days no rule was tuned on; about +0.2 to +0.3 SOL a day at 0.1 SOL. Still replay on curve states: landing, failures and the curve model are unproven. D does not earn a place on this evidence but costs nothing to log.
+PROPOSAL (waiting for the owner's go — this is new code on the server): a separate paper-only process with books A, B, D on one feed, launcher list supplied by rule E, live alerts for a new launcher or a changed bundle wallet; frozen rules as written in jd_launch3.mjs.
