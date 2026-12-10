@@ -1,5 +1,5 @@
 {
- "checked": "10 Dec 2026, 08:05 UK",
+ "checked": "10 Dec 2026, 17:58 UK",
  "note": "Research list kept by hand: what each new coin claims to do, read from its X account and website only. No app was used and no audit was seen. Not advice.",
  "coins": [
   {
@@ -288,6 +288,18 @@
    "country": "",
    "nch": null,
    "site": ""
+  },
+  {
+   "sym": "KMEOW",
+   "token": "0xde8f7aa28c459fd8812748013c164eb4d5a8ceeb",
+   "v": "no",
+   "what": "Cat meme coin",
+   "why": "No product: no website; its X account was made on 7 Dec, has about 50 followers and 18 posts, and its bio is only the contract address; no watched account follows it. Rose 182% in one hour on 10 Dec",
+   "risk": "",
+   "country": "",
+   "nch": null,
+   "site": "",
+   "x": "KmeowEly"
   }
  ]
 }
