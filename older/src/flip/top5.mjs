@@ -7,7 +7,7 @@
 //     fees ≥ 1.5 SOL (fees = 1.25% × traded SOL, the books' own definition) — TOP-5 applies it, TOP-5-OPEN does not (so its effect is measured)
 import { chainTrades, ledger } from "./chaincheck.mjs";
 
-export const TOP = { every_s: 300, age_s: 300, n: 5, pages: 40, top10Min: 0.15, top10Max: 0.4, holdersMax: 1500, feesMin: 1.5, feeRate: 0.0125, storyWait_ms: 25000 };
+export const TOP = { every_s: 300, age_s: 300, n: 5, pages: 40, vSMax: 116, top10Min: 0.15, top10Max: 0.4, holdersMax: 1500, feesMin: 1.5, feeRate: 0.0125, storyWait_ms: 25000 };
 export const TOP_BOOKS = ["TOP-5", "TOP-5-OPEN"];
 
 /** what the chain says about one coin: holders, top 10, creator's selling, volume, fees, buys in the creation slot */
@@ -26,14 +26,14 @@ export function rugCheck(s) {
 /** one round; flip = the Flip instance (its launch list, curve reader, story and paper books) */
 export async function topRound(flip) {
   const t = flip.now(), u = Number(flip.solUsd?.()) || null, st = (flip.st.top5 ||= { rounds: 0, ranked: 0, picked: 0, rugPass: 0, noLink: 0, storyOk: 0, buys: 0, buysOpen: 0, partial: 0, errors: 0, calls: 0 }); st.rounds++;
-  const L = [...flip.recent.values()].filter((x) => t - x.t <= TOP.age_s * 1000 && x.m?.bondingCurveKey && x.m.mint); const read = [];
+  const L = [...flip.recent.values()].filter((x) => t - x.t <= TOP.age_s * 1000 && x.m?.bondingCurveKey && x.m.mint); const read = [], skip = { graduated: 0, otherCurve: 0 }; // 10 Dec 05:00 UK: the first rounds ranked coins whose curve is not the standard SOL one (readings of 240–640 "SOL" where a SOL curve ends at 115) — their trades cannot be read as SOL; they and graduated coins are counted, not ranked
   for (let k = 0; k < L.length; k += 100) { const B = L.slice(k, k + 100); const r = await flip.fetch(flip.rpcUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getMultipleAccounts", params: [B.map((x) => x.m.bondingCurveKey), { encoding: "base64" }] }) }); const j = await r.json(); st.calls++;
-    B.forEach((x, i) => { const raw = j.result?.value?.[i]?.data?.[0], b = raw ? Buffer.from(raw, "base64") : null; if (!b || b.length < 49) return; const vT = Number(b.readBigUInt64LE(8)) / 1e6, vS = Number(b.readBigUInt64LE(16)) / 1e9; if (b[48] === 1 || !(vT > 0 && vS > 0)) { if (b[48] === 1) read.push({ ...x, grad: true, vS: 115, vT: 1 }); return; } read.push({ ...x, vS, vT }); }); }
-  st.ranked += read.length; const at = flip.now(), top = read.sort((a, b) => (b.grad ? 1e9 : b.vS) - (a.grad ? 1e9 : a.vS)).slice(0, TOP.n), row = { kind: "top5", v: 1, t, launches: L.length, read: read.length, picks: [] };
-  for (const x of top) { const m = x.m, mc = u && !x.grad ? Math.round((x.vS / x.vT) * 1e9 * u) : null, pk = { mint: m.mint, sym: m.symbol || "?", name: m.name || "", age_s: Math.round((at - x.t) / 1000), mc, sol_in: +(x.vS - 30).toFixed(2), rug: null, why: [], story: null, bought: [] }; row.picks.push(pk); st.picked++;
+    B.forEach((x, i) => { const raw = j.result?.value?.[i]?.data?.[0], b = raw ? Buffer.from(raw, "base64") : null; if (!b || b.length < 49) return; const vT = Number(b.readBigUInt64LE(8)) / 1e6, vS = Number(b.readBigUInt64LE(16)) / 1e9; if (b[48] === 1) { skip.graduated++; return; } if (!(vT > 0 && vS > 0)) return; if (vS > TOP.vSMax || vS < 29.9) { skip.otherCurve++; return; } read.push({ ...x, vS, vT }); }); }
+  st.ranked += read.length; const at = flip.now(), top = read.sort((a, b) => b.vS - a.vS).slice(0, TOP.n), row = { kind: "top5", v: 2, t, launches: L.length, read: read.length, skip, picks: [] };
+  for (const x of top) { const m = x.m, mc = u ? Math.round((x.vS / x.vT) * 1e9 * u) : null, pk = { mint: m.mint, sym: m.symbol || "?", name: m.name || "", age_s: Math.round((at - x.t) / 1000), mc, sol_in: +(x.vS - 30).toFixed(2), rug: null, why: [], story: null, bought: [] }; row.picks.push(pk); st.picked++;
     try {
-      if (x.grad) { pk.why.push("already graduated — no curve to buy on"); continue; }
-      const got = await topTxs(flip, x, st), ct = chainTrades(got.txs, { mint: m.mint }); if (got.truncated) { st.partial++; pk.why.push("more than " + TOP.pages * 100 + " transactions — not fully read"); continue; } if (!ct.create) { pk.why.push("creation not found on chain"); continue; }
+      const got = await topTxs(flip, x, st), ct = chainTrades(got.txs, { mint: m.mint }); if (got.truncated) { st.partial++; pk.rug = { ...rugStats(ct), partial: true }; pk.why.push("more than " + TOP.pages * 100 + " transactions in under 5 minutes — not fully read"); continue; } if (!ct.create) { pk.why.push("creation not found on chain"); continue; } if (!ct.complete) { pk.why.push("chain record not complete: " + ct.why); continue; }
+      const last = ct.trades.at(-1); if (last && Math.abs(last.vS - x.vS) > Math.max(3, 0.25 * (x.vS - 30))) { pk.rug = { ...rugStats(ct), mismatch: +last.vS.toFixed(2) }; pk.why.push("trades read do not add up to the curve — not trusted"); continue; }
       const s = rugStats(ct), rc = rugCheck(s); pk.rug = { ...s, feesOk: rc.feesOk }; if (rc.why.length) { pk.why.push(...rc.why); continue; } st.rugPass++;
       let c = flip.coins.get(m.mint); const link = c?.tw?.link || (flip.story.has(m.mint) ? null : await flip.story.readMeta(m.uri || "").catch(() => null));
       if (!flip.story.has(m.mint) && !link) { st.noLink++; pk.why.push("no tweet link"); continue; }
@@ -50,7 +50,7 @@ export async function topRound(flip) {
   }
   (flip.topRows ||= []).unshift(row); if (flip.topRows.length > 12) flip.topRows.pop(); try { flip.topWrite?.(row); } catch {} return row;
 }
-async function topTxs(flip, x, st) { const txs = []; let tok = null;
+async function topTxs(flip, x, st) { const txs = [], seen = new Set(); let tok = null;
   for (let pg = 0; ; pg++) { if (pg >= TOP.pages) return { txs, truncated: true };
     const r = await flip.fetch(flip.rpcUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getTransactionsForAddress", params: [x.m.bondingCurveKey, { transactionDetails: "full", limit: 100, sortOrder: "asc", encoding: "json", maxSupportedTransactionVersion: 1, filters: { status: "succeeded", blockTime: { gte: Math.floor(x.t / 1000) - 20 } }, ...(tok ? { paginationToken: tok } : {}) }] }) });
-    const j = await r.json(); st.calls++; if (j.error) throw new Error(j.error.message || "rpc error"); txs.push(...(j.result?.data || [])); tok = j.result?.paginationToken || null; if (!tok) return { txs, truncated: false }; } }
+    const j = await r.json(); st.calls++; if (j.error) throw new Error(j.error.message || "rpc error"); let fresh = 0; for (const d of j.result?.data || []) { const sg = d.transaction?.signatures?.[0] ?? d.signature; if (sg && seen.has(sg)) continue; if (sg) seen.add(sg); txs.push(d); fresh++; } tok = j.result?.paginationToken || null; if (!tok || !fresh) return { txs, truncated: false }; } }

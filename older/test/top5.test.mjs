@@ -6,7 +6,7 @@ const K = (n) => { const b = Buffer.alloc(32); b[0] = n; b[31] = 7; return b; };
 const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz", b58 = (buf) => { let n = BigInt("0x" + buf.toString("hex")), s = ""; while (n > 0n) { s = B58[Number(n % 58n)] + s; n /= 58n; } for (const x of buf) { if (x === 0) s = "1" + s; else break; } return s; };
 const MINT = K(1), CURVE = K(2), DEV = K(3);
 const u64 = (v) => { const b = Buffer.alloc(8); b.writeBigUInt64LE(BigInt(Math.round(v))); return b; }, i64 = (v) => { const b = Buffer.alloc(8); b.writeBigInt64LE(BigInt(v)); return b; };
-const trade = (user, buy, sol, tok) => "Program data: " + Buffer.concat([Buffer.from([189, 219, 127, 211, 78, 230, 97, 238]), MINT, u64(sol * 1e9), u64(tok * 1e6), Buffer.from([buy ? 1 : 0]), user, i64(1000), u64(40e9), u64(8e14), u64(0), u64(0), Buffer.alloc(32), u64(95), u64(0), DEV]).toString("base64");
+const trade = (user, buy, sol, tok) => "Program data: " + Buffer.concat([Buffer.from([189, 219, 127, 211, 78, 230, 97, 238]), MINT, u64(sol * 1e9), u64(tok * 1e6), Buffer.from([buy ? 1 : 0]), user, i64(1000), u64(70e9), u64(4.6e8 * 1e6), u64(0), u64(0), Buffer.alloc(32), u64(95), u64(0), DEV]).toString("base64");
 const str = (s) => { const b = Buffer.from(s); const l = Buffer.alloc(4); l.writeUInt32LE(b.length); return Buffer.concat([l, b]); };
 const create = () => "Program data: " + Buffer.concat([Buffer.from([27, 114, 169, 77, 222, 235, 99, 118]), str("Name"), str("SYM"), str("uri"), MINT, CURVE, DEV, DEV, i64(1000)]).toString("base64");
 const PUMP = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P";
@@ -27,15 +27,15 @@ const curveAcc = (vS, vT, done = 0) => { const b = Buffer.alloc(49); b.writeBigU
 const setup = ({ txs, verdict, link = "https://x.com/a/status/123456789" }) => { let t = Date.UTC(2026, 11, 10, 5, 0, 0); const live = [], asked = [];
   const story = { recs: new Map(), has: (m) => story.recs.has(m), onLaunch: () => {}, candidate: () => ({}), qualified: () => null, basket: () => true, decision: () => {}, tick: () => {}, view: () => ({}), readMeta: async () => link, judge: async (c) => { asked.push(c.mint); story.recs.set(c.mint, { ai: { grade: "strong", subject: "a koala" }, tweet: { author: "zoo", followers: 50000 }, counts: { 0: { views: 9000 } } }); return verdict; } };
   const ledger = { coins: new Map(), watch: () => {}, unwatch: () => {}, view: () => ({}) };
-  const fetchImpl = async (u, o) => { const b = JSON.parse(o.body); return { ok: true, json: async () => (b.method === "getMultipleAccounts" ? { result: { value: b.params[0].map((k) => ({ data: k === "CURBIG" ? curveAcc(70, 4.6e8) : k === "CURGRAD" ? curveAcc(1, 1, 1) : curveAcc(30.5, 1.055e9) })) } } : { result: { data: txs } }) }; };
+  const fetchImpl = async (u, o) => { const b = JSON.parse(o.body); return { ok: true, json: async () => (b.method === "getMultipleAccounts" ? { result: { value: b.params[0].map((k) => ({ data: k === "CURBIG" ? curveAcc(70, 4.6e8) : k === "CURGRAD" ? curveAcc(1, 1, 1) : k === "CURODD" ? curveAcc(640, 4e8) : curveAcc(30.5, 1.055e9) })) } } : { result: { data: txs } }) }; };
   const F = new Flip({ now: () => t, timers: false, ledger, story, solUsd: () => 60, rpcUrl: "http://rpc", fetchImpl }); F.live = { onSignal: async (o) => { live.push(o.book); return {}; }, tick: async () => {}, holds: () => false, manage: async () => {}, view: () => ({}) };
   const mk = (mint, curve) => ({ txType: "create", mint, symbol: mint, name: mint, traderPublicKey: "DEV", solAmount: 0.2, initialBuy: 7e6, vSolInBondingCurve: 30.2, vTokensInBondingCurve: 1.066e9, uri: "https://ipfs.io/ipfs/x", bondingCurveKey: curve, signature: "sig" });
   return { F, live, asked, mk, adv: (ms) => { t += ms; }, now: () => t }; };
 
 test("top5 round: the highest market caps of the last 5 minutes are ranked; a coin that passes the rug check and the story check is bought on PAPER by both books; nothing reaches the live wallet", async () => {
   const { F, live, asked, mk, adv } = setup({ txs: coin(30, 1.5e7, 5).map((x) => x), verdict: { ok: true, how: "AI strong", why: null } });
-  for (let i = 0; i < 7; i++) F.onMsg(mk("SMALL" + i, "CUR" + i)); F.onMsg(mk(b58(MINT), "CURBIG")); F.onMsg(mk("GRAD", "CURGRAD")); adv(400000); F.onMsg(mk("OLDNOT", "CURx")); F.recent.get("OLDNOT").t -= 301000; adv(-400000); adv(120000);
-  const row = await topRound(F); assert.equal(row.picks.length, 5); assert.equal(row.picks[0].sym, "GRAD"); assert.match(row.picks[0].why[0], /graduated/); const p = row.picks[1]; assert.equal(p.mint, b58(MINT)); assert.equal(p.mc, Math.round((70 / 4.6e8) * 1e9 * 60));
+  for (let i = 0; i < 7; i++) F.onMsg(mk("SMALL" + i, "CUR" + i)); F.onMsg(mk(b58(MINT), "CURBIG")); F.onMsg(mk("GRAD", "CURGRAD")); F.onMsg(mk("USD", "CURODD")); adv(400000); F.onMsg(mk("OLDNOT", "CURx")); F.recent.get("OLDNOT").t -= 301000; adv(-400000); adv(120000);
+  const row = await topRound(F); assert.equal(row.picks.length, 5); assert.deepEqual(row.skip, { graduated: 1, otherCurve: 1 }); const p = row.picks[0]; assert.equal(p.mint, b58(MINT)); assert.equal(p.mc, Math.round((70 / 4.6e8) * 1e9 * 60));
   assert.equal(p.rug.holders, 32); assert.ok(p.rug.top10 >= 0.15 && p.rug.top10 <= 0.4, String(p.rug.top10)); assert.equal(p.rug.feesOk, true); assert.deepEqual(p.bought, TOP_BOOKS); assert.equal(p.story.grade, "strong"); assert.deepEqual(asked.slice(0, 1), [b58(MINT)]);
   const c = F.coins.get(b58(MINT)); assert.ok(c.topOnly && c.sampled); assert.equal(c.vS, 70); assert.equal(F.pos.filter((x) => x.book === "TOP-5").length, FF.delays.length); assert.equal(F.pos.filter((x) => x.book === "TOP-5-OPEN").length, FF.delays.length);
   adv(2500); F.tick(); assert.ok(F.pos.some((x) => x.book === "TOP-5" && x.state === "open"), "filled from the curve reading"); assert.equal(live.length, 0, "TOP-5 never calls the live wallet");
@@ -46,4 +46,8 @@ test("top5 round: low fees → bought by TOP-5-OPEN only; a weak story or no twe
   let s = setup({ txs: coin(30, 1.5e7, 0.5), verdict: { ok: true, how: "AI plausible", why: null } }); s.F.onMsg(s.mk(b58(MINT), "CURBIG")); s.adv(60000); let row = await topRound(s.F); assert.deepEqual(row.picks[0].bought, ["TOP-5-OPEN"]); assert.match(row.picks[0].why.join(), /fees under 1.5 SOL/);
   s = setup({ txs: coin(30, 1.5e7, 5), verdict: { ok: false, how: null, why: "weak story" } }); s.F.onMsg(s.mk(b58(MINT), "CURBIG")); s.adv(60000); row = await topRound(s.F); assert.deepEqual(row.picks[0].bought, []); assert.deepEqual(row.picks[0].why, ["story: weak story"]); assert.equal(s.F.pos.length, 0);
   s = setup({ txs: coin(30, 1.5e7, 5), verdict: null, link: null }); s.F.onMsg(s.mk(b58(MINT), "CURBIG")); s.adv(60000); row = await topRound(s.F); assert.deepEqual(row.picks[0].why, ["no tweet link"]); assert.equal(s.asked.length, 0);
+});
+
+test("top5 round: trades that do not add up to the curve reading are not trusted (no buy)", async () => {
+  const s = setup({ txs: coin(30, 1.5e7, 5), verdict: { ok: true, how: "AI strong", why: null } }); s.F.onMsg(s.mk(b58(MINT), "CUR0")); s.adv(60000); const row = await topRound(s.F); assert.match(row.picks[0].why[0], /do not add up/); assert.equal(row.picks[0].rug.mismatch, 70); assert.equal(s.F.pos.length, 0);
 });
