@@ -1,5 +1,5 @@
 {
- "checked": "9 Dec 2026, 22:46 UK",
+ "checked": "10 Dec 2026, 00:46 UK",
  "note": "Research list kept by hand: what each new coin claims to do, read from its X account and website only. No app was used and no audit was seen. Not advice.",
  "coins": [
   {
@@ -45,6 +45,17 @@
    "country": "United States",
    "nch": 0,
    "site": "https://www.tradion.fun/"
+  },
+  {
+   "sym": "FORN",
+   "token": "0xd50e0fa0fbb08545a929f6f967fb292a04860dbb",
+   "v": "potential",
+   "what": "Pay-per-use AI compute (image, video, 3D, voice) on Elysium; AI agents pay per request",
+   "why": "No AI compute in the top 20; site shows an app with 5 models, documents and a GitHub",
+   "risk": "X account made on launch day; creator bought only 0.7 HYPE; nearer to AI than to Hyperliquid trading",
+   "country": "Europe",
+   "nch": 0,
+   "site": "https://fornacia.com/"
   },
   {
    "sym": "ISOB",
@@ -188,6 +199,17 @@
    "country": "",
    "nch": null,
    "site": "https://www.crashcattoken.xyz/"
+  },
+  {
+   "sym": "ELYSION",
+   "token": "0x124b2548f173694922b9c9ef579c5272a42aac07",
+   "v": "no",
+   "what": "Token launchpad (another one, after Montra, Ascend, Evermor and Latch)",
+   "why": "WARNING: the contract in its X bio (0x55a1…cbfc) is NOT the coin on the list (0x124b…ac07) — this may be an imitation using the real project's X link; website could not be read",
+   "risk": "",
+   "country": "",
+   "nch": null,
+   "site": ""
   }
  ]
 }
