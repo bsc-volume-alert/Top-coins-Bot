@@ -12,3 +12,17 @@ test("follow: a graded coin is followed 4 hours from the curve, then from Jupite
   const v = F.view(0); assert.deepEqual(v.byGrade.map((g) => [g.k, g.n, g.x2, g.x5, g.x10, g.grad]).sort(), [["strong", 1, 1, 0, 0, 0], ["weak", 1, 1, 1, 1, 1]]); assert.equal(v.top[0].sym, "BBB"); assert.equal(F.view(30).counted, 0, "coins younger than 30 minutes are not counted yet");
   t += 4 * 3600e3; await F.tick(); assert.equal(F.coins.size, 0); assert.equal(rows.length, 2); const ra = rows.find((r) => r.mint === "MA"); assert.equal(ra.peak2, 3); assert.equal(ra.E.grade, "strong"); assert.equal(ra.graduated, false); assert.equal(rows.find((r) => r.mint === "MB").graduated, true); assert.equal(F.view(30).counted, 2);
 });
+
+test("follow tables: the headline counts finished coins once per story (first coin whose name matches); holders are read at 5, 30 and 60 minutes; entries near the launch price are shown apart", async () => {
+  let t = 2_000_000_000; const rows = [], vS = { A: 30, B: 30, C: 40, U: 30 }, holderCalls = [];
+  const F = new Follow({ now: () => t, rpcUrl: "http://rpc", solUsd: () => 60, write: (o) => rows.push(o), prices: async () => ({ prices: new Map() }),
+    fetchImpl: async (u, o) => { const b = JSON.parse(o.body); if (b.method === "getTokenAccounts") { holderCalls.push(b.params.mint); return { json: async () => ({ result: { token_accounts: [{ owner: "A", amount: 8e14 }, { owner: "DEV", amount: 1e13 }, ...Array.from({ length: 40 }, (_, i) => ({ owner: "H" + i, amount: 2e12 }))] } }) }; }
+      return { json: async () => ({ result: { value: b.params[0].map((k) => acc(vS[k])) } }) }; } });
+  const E = (grade, topic, match) => ({ grade, cat: "animal", src: "independent", topic, match });
+  F.add({ mint: "MA", curve: "A", sym: "A1", t0: t, E: E("strong", "T1", "strong"), creator: "DEV", dev_tok: 1e7 }); F.add({ mint: "MB", curve: "B", sym: "A2", t0: t + 1000, E: E("strong", "T1", "strong") }); F.add({ mint: "MC", curve: "C", sym: "C1", t0: t, E: E("weak", "T2", "partial") }); F.add({ mint: "MU", curve: "U", sym: "U1", t0: t, E: { grade: "unseen (not graded)" } });
+  const step = async (ms) => { t += ms; await F.tick(); }; await step(2000); vS.B = 30 * Math.sqrt(7); await step(15000); await step(15000); assert.equal(F.coins.get("MB").peak2, 7);
+  t += 5 * 60000; await F.tick(); assert.deepEqual([...new Set(holderCalls)].sort(), ["MA", "MB", "MC", "MU"]); const hA = F.coins.get("MA").h[5]; assert.equal(hA.n, 41, "the curve's own account is not a holder"); assert.ok(hA.top10 > 0); await F.tick(); assert.equal(holderCalls.length, 4, "one holder read a coin a snapshot");
+  let v = F.view(0); assert.equal(v.finished, 0); assert.deepEqual(v.headline, []); assert.deepEqual(v.byGrade.map((g) => g.k), ["strong", "weak", "unseen (not graded)"]); assert.equal(v.storiesSoFar.find((g) => g.k === "strong").n, 1, "two copies of one story count once"); assert.equal(v.storiesSoFar.find((g) => g.k === "strong").x5, 0, "the story's FIRST coin did not run — the copy that ran does not count for it");
+  assert.equal(v.nearLaunch.reduce((a, g) => a + g.n, 0), 3); assert.equal(v.aboveLaunch.reduce((a, g) => a + g.n, 0), 1, "C1 was graded 78% above the launch price");
+  t += 4 * 3600e3; await F.tick(); v = F.view(30); assert.equal(v.finished, 4); assert.equal(v.headlineStories, 3); assert.equal(v.headlineCopies, 4); assert.equal(v.headlineAnyCopy5, 1); assert.equal(v.headline.find((g) => g.k === "strong").n, 1); assert.equal(rows.find((r) => r.mint === "MA").holders[5].n, 41);
+});
