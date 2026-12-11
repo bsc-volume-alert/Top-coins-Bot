@@ -1,5 +1,5 @@
 {
- "checked": "10 Dec 2026, 17:58 UK",
+ "checked": "11 Dec 2026, 01:35 UK",
  "note": "Research list kept by hand: what each new coin claims to do, read from its X account and website only. No app was used and no audit was seen. Not advice.",
  "coins": [
   {
@@ -101,6 +101,18 @@
    "country": "United States (doubtful)",
    "nch": 1,
    "site": "https://ballast.finance/"
+  },
+  {
+   "sym": "PROP",
+   "token": "0x1303418485dd9d4b794c34083c3bcce38469cddd",
+   "v": "older",
+   "what": "PropAMM vault: one pool that quotes HYPE / USDC swaps at the Hyperliquid price plus a hedge cost",
+   "why": "Same idea as TANGENT, but the only one of the three (TANGENT, CoreAMM, PROP) with public code; its own website shows this coin contract · CODE: public GitHub read — 27 commits 3–10 Dec, one vault contract (498 lines) and a router, about 620 lines of tests; says the vault went live on Elysium on 7 Dec; no owner function that takes deposits out was found (the owner can pause, change fees within caps and change the price signer)",
+   "risk": "The code does not mention the PROP coin at all — nothing ties the coin to the vault earnings; unaudited by its own word; hedging not live yet; one anonymous author; X account from 3 Dec with 117 followers; no watched account follows it",
+   "country": "",
+   "nch": 0,
+   "site": "https://propium.app/",
+   "x": "usepropium"
   },
   {
    "sym": "HERMES",
