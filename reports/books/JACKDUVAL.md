@@ -377,3 +377,8 @@ All 260 launches of 1–10 Dec read through slot +46 (median 671 rows, max 2,000
 - The five snipers of the earlier runs (Gdfy, Efpi, 6Nn8, 95cS, 6Z91) are not on half of his coins in this window.
 - NOT KNOWN from this job: whether launcher DHr6 has created coins since 18:10 (the free create logger on the server would show it). If it is launching while the bundle stays away, the live book B is buying no-wave launches (about −25% a fill in the replay).
 - Run notes: queue was free (box062401 finished); queued 06:37:02, ran in 2 s.
+
+## 11 Dec 2026 07:21 UK — early discovery scan at the owner's request (jd_disc.mjs, cap 4,000; job jx072005; 2,440 credits)
+- Logger 02:07–07:21 UK: 912 launches from 436 creators, 38 creators with 4+ launches, 2 logger gaps. About 175 launches an hour overnight.
+- 12 candidates read (8 busiest repeat creators, 3 opening-amount patterns, 1 more creator): **none has a repeating buying group after launch; nothing to paper-test.** The busiest creators (F4cc…2cZc 52 launches, EToa…4qjv 50, AHds…fXXT 44, Cep1…TqLy 35) are launch spam with no buyers at all (a blind trade only loses its fees, −5 to −11%). 4DsT…NfAJ sells its own buy by slot +12 on every launch; 9s53…HvKt on 73% (blind −16.8%).
+- The "rotating team" amounts it flagged (0.988, 2.963, 4.938, 3.951 SOL) are just 1, 3, 5 and 4 SOL typed into a launch form less the fee — not a fingerprint. Filter corrected so round amounts net of the fee are ignored.

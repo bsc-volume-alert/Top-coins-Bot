@@ -24,7 +24,8 @@ let gaps = 0; try { for (const l of readFileSync(DIR + "/creates-gaps.jsonl", "u
 const byCr = new Map(); for (const c of C) (byCr.get(c.cr) || byCr.set(c.cr, []).get(c.cr)).push(c); const rep = [...byCr].filter(([, v]) => v.length >= 4).sort((a, b) => b[1].length - a[1].length);
 console.log(`DISCOVERY SCAN — logger's last ${HOURS} h (${UK(FROM)} → ${UK(NOW)} UK): ${C.length} launches${C.length ? ", first logged " + UK(Math.min(...C.map((c) => c.t))) : ""} · ${byCr.size} creators · with 4+ launches: ${rep.length} · logger gaps in the period: ${gaps} · credit cap ${CAP}`);
 const amt = new Map(); for (const [cr, v] of byCr) { if (v.length >= 4) continue; for (const c of v) { if (!(c.sol >= 0.5)) continue; const k = c.sol.toFixed(3), e = amt.get(k) || amt.set(k, { n: 0, crs: new Set(), coins: [] }).get(k); e.n++; e.crs.add(cr); e.coins.push(c); } }
-const rot = [...amt].filter(([k, e]) => e.n >= 6 && e.crs.size >= 4 && !/\.\d00$/.test(k) && !/\.\d50$/.test(k)).sort((a, b) => b[1].n - a[1].n); // round amounts (1.000, 2.500…) are common by chance and are left out
+const roundish = (x) => [1, 0.99, 0.9877, 0.9875, 0.985].some((m) => { const g = x / m; return Math.abs(g * 4 - Math.round(g * 4)) < 0.012; }); /* 0.988, 2.963, 4.938… are just 1, 3, 5 SOL typed into a launch form, less the fee — common by chance (found 11 Dec 07:21) */
+const rot = [...amt].filter(([k, e]) => e.n >= 6 && e.crs.size >= 4 && !roundish(Number(k))).sort((a, b) => b[1].n - a[1].n); // round amounts (1.000, 2.500…) are common by chance and are left out
 console.log(`repeat creators (top 15 by launches): ${rep.slice(0, 15).map(([cr, v]) => `${sh(cr)}×${v.length}${KNOWN.has(cr) ? " [" + KNOWN.get(cr) + "]" : ""}`).join(" · ") || "none"}`);
 console.log(`possible rotating teams (same unusual opening buy from 4+ creator wallets): ${rot.slice(0, 8).map(([k, e]) => `${k} SOL ×${e.n} from ${e.crs.size} creators`).join(" · ") || "none"}`);
 // 2. paid reads
