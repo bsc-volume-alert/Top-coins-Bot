@@ -289,3 +289,13 @@ PROPOSAL (waiting for the owner's go — this is new code on the server): a sepa
   - `7gRgFE531zymDuzmK72zimTHz5yJ6sVyKMxEX29ok9Rj` — 12 launches 10:03–16:25; 3 wallets at block +12 with ~1.1 SOL on 6 of 12.
   - `AtZ424xr2EskdYUN7y6zCb6ZMD3STkc8CPBYyaG6NvCq` — 8 launches 04:52–23:57; 4 wallets at block +10 with ~1.2–1.3 SOL on 5 of 8.
 - Not done: profit of these groups, whether a public wallet follows them, and a replay of "buy after the launch, sell into the second wave" on each.
+
+## 11 Dec 2026 00:36–01:02 UK — 6-hourly tracker (job jt005825, jd_daily.mjs, last 24 h = 10 Dec 00:59 → 11 Dec 00:59 UK)
+- NO CHANGE lines. Map unchanged against the 18:49 run (jt184839).
+- Jack (BAr5…ZXPh): first-bought 19 coins, 77.4 SOL in → 42.6 out; 119 signed transactions. Last first-buy still 10 Dec 18:10 UK — nothing new since the 18:49 run, which is his usual quiet stretch (16:00–24:00). The lower counts (20 → 19 coins) are only the window rolling forward. Coin age at his buy: median 12 s.
+- Bundle (3+ of the 7) ahead of him on 15 of 19 coins (79%; 80% at 18:49). All 7 ahead on 14–16 coins each, in one block on 14–15. Threshold for "bundle may have changed" is under 30%.
+- Creators of Jack's 19 coins: known launcher DHr6…1qRr ×17, AgmL…zN51 ×1, 29yF…kbw8 ×1 — the same three as before. The launcher and its 5 launch wallets were in 17 of his 19 coins.
+- Bundle's own coins (B1 HUVg…1qV4): 17 coins, 56.3 SOL in → 69.4 out, Jack also bought 16 (94%). Made by DHr6: 15 of 17 (88%; 89% at 18:49), B1 +13.3 SOL on them. Others: C99r…XJGo ×1 and 29yF…kbw8 ×1 — the same two as in both earlier runs. No other creator with 3 or more coins; no shared funder.
+- Wallets marked NEW ahead of Jack on half or more of his coins: Gdfy…55Qr (211 coins a day, 6% Jack's), Efpi…V1nk (1,212, 1%), 6Nn8…ha1V (699, 2%), 95cS…f8f3 (105, 5%), 6Z91…tVAb (612, 0%) — the same five as in both earlier runs, none in the bundle's block on any coin → snipers, not new.
+- To see at the 06:36 run, not a change now: by 00:59 UK on 11 Dec neither Jack nor B1 had bought a coin today (on 10 Dec Jack's first buy was at 00:09). Under an hour into their normal hours, so too early to read anything into it.
+- Run notes: the queue was held by another chat's job (ja003417, jd_ahead.mjs, queued 00:34) which sat as "still running" until that chat replaced it at 00:56; the server published nothing 00:34–00:45. This job was queued at 00:58 and ran in 10 s.
