@@ -1,5 +1,5 @@
 {
- "checked": "11 Dec 2026, 09:28 UK",
+ "checked": "11 Dec 2026, 20:22 UK",
  "note": "Research list kept by hand: what each new coin claims to do, read from its X account and website only. No app was used and no audit was seen. Not advice.",
  "coins": [
   {
@@ -186,12 +186,13 @@
    "sym": "ABLION",
    "token": "0x0755e4de42c3302d29b92929439017972f41a4f5",
    "v": "no",
-   "what": "Uncensored AI chat",
-   "why": "Nothing to do with the Hyperliquid ecosystem; follows nobody",
-   "risk": "",
+   "what": "Uncensored AI chat (a working chat product on its own site)",
+   "why": "Nothing to do with the Hyperliquid ecosystem; follows nobody and no watched account follows it · its site has a live chat, documents and a BUYBACKS page (not read) · PRICE: $72K at 12:22 on 11 Dec, $226K at 20:17 — the best mover of the day while filed here",
+   "risk": "279 followers; creator bought 1.3 HYPE; no public code seen",
    "country": "Europe (doubtful)",
    "nch": 2,
-   "site": "https://www.ablion.ai/"
+   "site": "https://www.ablion.ai/",
+   "x": "abliondotai"
   },
   {
    "sym": "CoreAMM",
