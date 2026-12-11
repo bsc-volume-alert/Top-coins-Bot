@@ -1,1 +1,1 @@
-jt082706 jd_daily.mjs DB 4
+jx084958 jd_disc.mjs DB 24 10000
