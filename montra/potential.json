@@ -1,5 +1,5 @@
 {
- "checked": "11 Dec 2026, 04:28 UK",
+ "checked": "11 Dec 2026, 05:27 UK",
  "note": "Research list kept by hand: what each new coin claims to do, read from its X account and website only. No app was used and no audit was seen. Not advice.",
  "coins": [
   {
@@ -191,6 +191,18 @@
    "country": "Europe",
    "nch": 0,
    "site": ""
+  },
+  {
+   "sym": "STRKALOS",
+   "token": "0x4f21ffd418066dfb01e064fe7988df4ddf8229df",
+   "v": "no",
+   "what": "Coin on the Evermor launchpad using the X link of Kalos (a launchpad and sniper for Elysium, still a testnet preview)",
+   "why": "WARNING: the contract in Kalos’s own X bio is a different coin, $KALOS (0xe792…4384), NOT this one (0x4f21…29df) — nothing from the project names STRKALOS; it may be related (a staking or strategy coin) but that is not shown anywhere we read. Kalos itself is real: 8,600 followers, account from Sep 2026, followed by 12 of your watched accounts",
+   "risk": "Not proven to be the project’s coin; Kalos site says testnet, no real value yet",
+   "country": "",
+   "nch": 0,
+   "site": "https://www.kalos.fun/launch",
+   "x": "kalosfun"
   },
   {
    "sym": "NYX",
