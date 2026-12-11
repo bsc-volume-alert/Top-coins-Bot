@@ -1,5 +1,5 @@
 {
- "checked": "11 Dec 2026, 01:26 UK",
+ "checked": "11 Dec 2026, 04:28 UK",
  "note": "Research list kept by hand: what each new coin claims to do, read from its X account and website only. No app was used and no audit was seen. Not advice.",
  "coins": [
   {
@@ -68,6 +68,18 @@
    "nch": null,
    "site": "",
    "x": "LexiumElysium"
+  },
+  {
+   "sym": "RETAIN",
+   "token": "0x95b1a956c528cad84ae1781896f9a798c38e2dc8",
+   "v": "potential",
+   "what": "Fixed-term HYPE loans (3, 7 or 14 days) against any Elysium coin, with no price feed and no liquidation",
+   "why": "Second lending project after ISOB but a different design (nothing reads the coin price); the project code names this contract as its only official coin and uses it as the deposit a borrower posts to reserve a loan extension · CODE: public GitHub read — 5 uploads 7–9 Dec, 3 contracts (about 890 lines) and about 2,600 lines of tests; loan contract was published the day before the coin launched; says its first loan ran start to finish on Elysium",
+   "risk": "The loan contract takes no fee, so the coin earns nothing — it is only a deposit; no audit mentioned; one anonymous author; X account from 6 Dec with 170 followers; no watched account follows it; creator bought only 0.8 HYPE; on-chain claims not checked by us",
+   "country": "",
+   "nch": 0,
+   "site": "https://retaincount.xyz/",
+   "x": "retaincountxyz"
   },
   {
    "sym": "ISOB",
