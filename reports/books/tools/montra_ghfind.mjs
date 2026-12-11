@@ -33,11 +33,12 @@ for (const c of list) { const h = handle(c.tw), p = (POT.coins || []).find((e) =
   if (/github\.com/i.test(site)) add(ghOf(site), "X profile link");
   if (!site || /^(https?:\/\/)?(www\.)?(x\.com|twitter\.com|t\.me|linktr\.ee|github\.com)/i.test(site)) { console.log(`  website: ${site ? site.slice(0, 80) + " (not a project site)" : "none found"}`); }
   else { const r = await get(/^https?:/i.test(site) ? site : "https://" + site); console.log(`  website: ${r.url.slice(0, 90)} · http ${r.st}${r.err ? " · " + r.err : ""} · ${r.body.length} bytes`);
-    if (r.body) { add(ghOf(r.body), "website page"); const base = r.url, abs = (u) => { try { return new URL(u, base).href; } catch { return ""; } };
+    if (r.body) { add(ghOf(r.body), "website page"); const ca = [], hasCa = (t, where) => { if (c.token && low(t).includes(low(c.token))) ca.push(where); }; hasCa(r.body, "website page"); const base = r.url, abs = (u) => { try { return new URL(u, base).href; } catch { return ""; } };
       const scripts = [...new Set([...r.body.matchAll(/<script[^>]+src=["']([^"']+\.js[^"']*)["']/gi)].map((m) => abs(m[1])).filter(Boolean))].filter((u) => { try { return new URL(u).host === new URL(base).host || /assets|static|_next|chunk/i.test(u); } catch { return false; } }).slice(0, 4);
-      for (const s of scripts) { const b = await get(s); if (b.body) add(ghOf(b.body), "website script"); }
+      for (const s of scripts) { const b = await get(s); if (b.body) { add(ghOf(b.body), "website script"); hasCa(b.body, "website script"); } }
       const docs = [...new Set([...r.body.matchAll(/href=["']([^"'#]{4,200})["']/gi)].map((m) => abs(m[1])).filter((u) => /docs|gitbook|whitepaper|litepaper|developers?\b/i.test(u) && !/\.pdf(\?|$)/i.test(u)))].slice(0, 3);
-      for (const u of docs) { const b = await get(u); if (b.body) add(ghOf(b.body), "docs page " + u.slice(0, 60)); }
+      for (const u of docs) { const b = await get(u); if (b.body) { add(ghOf(b.body), "docs page " + u.slice(0, 60)); hasCa(b.body, "docs page " + u.slice(0, 60)); } }
+      console.log(`  CONTRACT ON ITS OWN SITE: ${ca.length ? "yes — " + [...new Set(ca)].join(" · ") : "not found in the page, " + scripts.length + " scripts or " + docs.length + " docs pages read"}`);
       const other = [...new Set([...r.body.matchAll(/href=["']([^"'#]{4,200})["']/gi)].map((m) => m[1]).filter((u) => /docs|gitbook|whitepaper|litepaper|audit|app\./i.test(u)))].slice(0, 6); console.log(`  docs / app / audit links on the page: ${other.join(" , ") || "none in the page source"} · scripts read ${scripts.length} · docs pages read ${docs.length}`); } }
   const own = [...found.values()].filter((x) => !LIB.test(x.g)), lib = found.size - own.length;
   console.log(own.length ? `  GITHUB: ${own.slice(0, 8).map((x) => `${x.g} (${x.where})`).join(" · ")}${lib ? ` · plus ${lib} links to common libraries (ignored)` : ""}` : `  GITHUB: none found${lib ? ` (only ${lib} links to common libraries)` : ""}`); }
