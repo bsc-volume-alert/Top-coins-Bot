@@ -421,3 +421,15 @@ Found while profiling unrelated wallets (reports/books/WATCHLIST.md): 5tzFkiKscX
 - Scheduled task "Create logger hourly check" (every hour at :12, first 12:12 UK): runs jd_logger, texts the owner each time, and on LOGGER PROBLEM restarts `jd-creates` once and reports. The scheduler's shortest interval is one hour, not the half hour asked for.
 - Logger data lost today: 04:35–10:22 UK. Tomorrow's 08:47 scan will have about 22.5 hours (10:22 onward) plus 02:07–04:35.
 - Rate seen: about 370 launches an hour 02:07–04:35, about 230 an hour 10:22–11:23.
+
+## 11 Dec 2026 12:36–12:42 UK — 6-hourly tracker (job jt123652, jd_daily.mjs, last 24 h = 10 Dec 12:37 → 11 Dec 12:37 UK)
+- **ALERT CONTINUES — JACK AND THE BUNDLE STILL SILENT.** Jack's last first-buy is still 10 Dec 18:10 UK. No buy on 11 Dec by 12:37: about 18.5 hours of silence, 12.5 of them inside the usual 00:00–15:00 trading hours — nearly the whole of today's normal session. Bundle wallet B1 (HUVg…1qV4) the same: its 5 coins are all from 16:06–18:10 on 10 Dec. The figures are identical to the 06:37 run (jt063702) because nothing has traded since.
+- The tool printed no CHANGE line (the 6 coins of 10 Dec 16:06–18:10 are still inside the 24 h window, so its "bought nothing" test does not fire; they leave the window from 16:06 today). The silence is read from the times.
+- No new wallet in the chain and no new launcher seen — but no trading to see one in. The map is UNCONFIRMED for today, not shown wrong. If they have moved to new wallets or a new launcher, this job cannot see it: it only follows the known addresses.
+- Jack (BAr5…ZXPh): first-bought 6 coins, 36.5 SOL in → 14.7 out; 65 signed transactions; active 16:06–18:10 UK on 10 Dec only. Coin age at his buy: median 13 s.
+- Bundle (3+ of the 7) ahead of him on 3 of 6 coins (50%; same as 06:37). Above the 30% line, on 6 coins only.
+- Creators of Jack's 6 coins: known launcher DHr6…1qRr ×6 (100%); the launcher and its 5 launch wallets in all 6.
+- Bundle's own coins (B1): 5 coins, 22.6 SOL in → 31.7 out, Jack also bought 5 (100%). Made by DHr6: 5 of 5 (100%), B1 +9.1 SOL. No other creator.
+- Wallet marked NEW: Dy19…8h81 again (first listed 06:37) — ahead of Jack on 5 of 6, never in the bundle's block, 0.05 SOL a buy; 21 coins in 24 h, 5 of them Jack's (24%; 23 coins / 22% at 06:37). The tool itself now labels it "looks like a sniper". Not a chain candidate by the rule; still to watch. Nothing else new; the five earlier snipers are not on half of his coins.
+- NOT KNOWN from this job: whether launcher DHr6 has created coins since 18:10 on 10 Dec (at 08:51 the live engine had seen none since 18:38).
+- Run notes: queue was free (jn122432 finished); queued 12:36:52, ran in 2 s, first try.
