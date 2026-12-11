@@ -1,1 +1,1 @@
-jc224751 jd_disc.mjs DB 2 0
+jt224856 jd_daily.mjs DB 6
