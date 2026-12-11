@@ -1,1 +1,1 @@
-js071635 jd_status.mjs DB
+jx072005 jd_disc.mjs DB 24 4000
