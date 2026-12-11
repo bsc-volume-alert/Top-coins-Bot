@@ -149,3 +149,17 @@ Five wallets, last ~600–900 transactions each (7–11 days), 12 most recent co
 3. Fair points accepted: "burst-triggered" is plausible for the eight, not shown for Ds7wf13a (already a holder since 9 Dec; nothing traded in the prior 30 s on 3 of its 12 coins); a GMGN route does not prove a manual trader; the whole sample was picked from one exceptional winner and Punch is most of the two bots' profit.
 4. Still standing (not dependent on the replay): 9ncm3Mfx creates its own coins and sells within 1–5 s; 6D5PcAuc/J69oeraN receive tokens at creation from the launcher that funded them.
 Proposed design from ChatGPT (two paper books with the same exit on a frozen watchlist of mature coins: official-post entry vs on-chain burst entry of 10+ buyers, +15 SOL net, +10% within 10 s; exit 30 s after entry or at −12%; 100 signals / 50 fills / 10 sessions before 0.05 SOL). Practical limits noted: twitterapi.io allows one stream connection per key and that stream belongs to the owner's separate launcher project; qualifying official-post events are rare; a watchlist of coin ↔ subject ↔ official account has to be built.
+
+## 11 Dec 2026 18:20 UK — copy test rebuilt (jd_copy.mjs job jc181250, about 16,090 credits — double my estimate)
+Fixes: missing price = "no data"; price = first print at or after the target time; coin read until covered (4,000 rows); our entry = first print two blocks after the wallet's buy; prints under 0.05 SOL ignored; results after 3.5% fees; stake 0.05 SOL. Six wallets × 12 most recent coins = 72 coins.
+| Wallet | Sell 30 s after: in profit / priced, typical, total SOL | Sell 120 s after | Sell when it first sells | Our entry vs its price |
+|---|---|---|---|---|
+| Ds7wf13a | 3 / 11, −5%, −0.028 | 1 / 11, −8%, −0.059 | 0 / 5, −22% | +11% |
+| 6PsuSv6P (the eight) | 3 / 10, −30%, −0.158 | 1 / 10, −30%, −0.209 | 1 / 10, −13% | +8% |
+| 7tV91ibD | 3 / 6, +3%, +0.038 | 3 / 4, +22%, +0.023 | 1 / 3, −7% | +1% |
+| 9kXTVj6x | 7 / 11, +12%, +0.042 | 2 / 9, −48%, +0.035 | 0 / 6, −34% | +19% |
+| FzVQSzj8 | 7 / 11, +10%, +0.040 | 2 / 8, −48%, +0.050 | 0 / 5, −39% | +23% |
+| G2nZaVMQ | 3 / 10, −2%, +0.127 | 2 / 9, −6%, +0.036 | 1 / 8, −4% | +3% |
+**All 72 coins:** sell at +30 s: 26 of 59 in profit, typical −2%, total +0.061 SOL (one coin at +281% is more than the whole total); sell at +120 s: 11 of 51, typical −15%, total −0.123 SOL. New launches (43): +30 s total −0.074, +120 s −0.137. Older coins (29): +30 s 8 of 22, total +0.134 (the +281% coin); +120 s 4 of 19, total +0.014.
+**Verdict: copying these fast wallets trade-for-trade does not make money** — about break-even at 30 seconds and a loss at 2 minutes, on a small sample, with our entry 1–23% worse than theirs. 13 of 72 coins could not be priced at +30 s (no print or read cut). Still prints, not executable quotes.
+Punch itself for a late buyer (cap in SOL): 12,589 at 08:13:29 → about 25,900 by 08:13:39 → 34,700 at 08:13:59 → 33,300 at 08:14:59 → 38,000 at 08:15:59 → 58,200 at 08:16:59 → 65,500 at 08:18:59 → over 111,000 by 09:42. A buy 20 s after the post (about 26,000–30,000) was up roughly 2× within 3 minutes and 4× within 90 minutes.
