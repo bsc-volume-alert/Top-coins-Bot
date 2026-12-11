@@ -279,3 +279,13 @@ PROPOSAL (waiting for the owner's go — this is new code on the server): a sepa
 - A trio moves with it: `GHwtcZXPgnDyAMM15ezWNcvYAM8p5nSQybpX9G1hruoe`, `28rvjuf5WAVa5LcP3ASQBQAxRytdAwZZK2Leq7mqBLAB`, `FcHTqktzms5qiPnRoGei9v54csVbMxGVAAffGjiSePwd` — each ahead on 17 of its 75 coins by a median 16.0 s with ~1.3 SOL, and 85% of what each buys (28–29 of 33–34 coins) are this wallet's coins. Their results: 55.3 → 47.0, 54.1 → 45.3, 51.8 → 44.6 — all three lose.
 - Repeat creators of its coins: bwam…fSXa ×14 (also 13 of 86AEJE's and 3 of FM1YCK's coins; itself buys ~15 SOL at a time, 816+ coins in 3 days, 8,298 → 7,916 SOL), Ce8x…VaTM ×7.
 - Everyone else ahead of it is a market-wide bot (0–2% share). Jack's bundle ahead on 1.
+
+## 11 Dec 2026 00:20 UK — MARKET SCAN for launch teams like Jack's (tool jd_scan.mjs, 24 h; job jq001021; 2.70M rows, 563 s)
+- Method: coins bought in 24 h by five market-wide snipers (5,221 coins) → 2,766 launches read (first 40 blocks) → 1,363 creators, 127 with 4+ launches, **94 with a repeating group** (3+ wallets each on half or more of that creator's launches). Only the top 25 were printed. First run (jq233811) was killed by another chat's redeploy.
+- The pattern is common. Most teams bundle in the create's own block (block +0) — nothing to get ahead of. Jack's launcher DHr6 is found by the scan (8 launches seen, its 5 launch wallets at block +0), which checks the method.
+- Teams with a SECOND wave a few blocks later (the part that resembles the Jack trade — predictable buying after the launch):
+  - `8ZN71XTdVo8yRovnGLmNgW3Tgniw6A4J3JGLvPD686FP` — 25 launches 10 Dec 17:23–23:50; 4 wallets at block +0 (2.5–3.7 SOL each, dev 8.1); then EV84hB…, DYdFxB…, E7jS3q…, 3dizKd… at block +7 with ~1.5 SOL each on 17 of 25.
+  - `DqeVuNmymZEqzNQmFUvMGAL6xaB49TN7yCmx3h3FpYaK` — 13 launches 12:11–17:46; 3 wallets at +0; then 4acNmF…, Da5Hb4…, 3ZKzut… at block +4 with ~1.3–1.5 SOL on 9 of 13.
+  - `7gRgFE531zymDuzmK72zimTHz5yJ6sVyKMxEX29ok9Rj` — 12 launches 10:03–16:25; 3 wallets at block +12 with ~1.1 SOL on 6 of 12.
+  - `AtZ424xr2EskdYUN7y6zCb6ZMD3STkc8CPBYyaG6NvCq` — 8 launches 04:52–23:57; 4 wallets at block +10 with ~1.2–1.3 SOL on 5 of 8.
+- Not done: profit of these groups, whether a public wallet follows them, and a replay of "buy after the launch, sell into the second wave" on each.
