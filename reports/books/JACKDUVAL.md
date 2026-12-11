@@ -382,3 +382,25 @@ All 260 launches of 1–10 Dec read through slot +46 (median 671 rows, max 2,000
 - Logger 02:07–07:21 UK: 912 launches from 436 creators, 38 creators with 4+ launches, 2 logger gaps. About 175 launches an hour overnight.
 - 12 candidates read (8 busiest repeat creators, 3 opening-amount patterns, 1 more creator): **none has a repeating buying group after launch; nothing to paper-test.** The busiest creators (F4cc…2cZc 52 launches, EToa…4qjv 50, AHds…fXXT 44, Cep1…TqLy 35) are launch spam with no buyers at all (a blind trade only loses its fees, −5 to −11%). 4DsT…NfAJ sells its own buy by slot +12 on every launch; 9s53…HvKt on 73% (blind −16.8%).
 - The "rotating team" amounts it flagged (0.988, 2.963, 4.938, 3.951 SOL) are just 1, 3, 5 and 4 SOL typed into a launch form less the fee — not a fingerprint. Filter corrected so round amounts net of the fee are ignored.
+
+## 11 Dec 2026 08:50–08:57 UK — DAILY DISCOVERY SCAN, first scheduled run (jd_disc.mjs DB 24 10000; job jx084958; status job jx085038)
+- **LOGGER PROBLEM FIRST: the free create logger (pm2 `jd-creates`) has written nothing since some time between 03:24 and 05:24 UK.** The scan saw 912 launches from 436 creators, first logged 02:07 — exactly the same 912 as the 07:21 run. Three small probe runs of the same tool bound it: last 5.5 h (from 03:23) = 433 launches; last 3.5 h (from 05:24) = 0; last 2 h = 0 (jobs jx085308, jx085420, jx085210). pm2 still shows `jd-creates` online, 80 MB, 0 restarts, and the gaps file has only 2 entries, both between 03:23 and 05:24 and none after — so it is a silent stall (process up, no lines, and its own 90-second silence check is not firing or not writing). Cause not known from here; not restarted (this task is read-only). **Needs a fix/restart of `jd-creates` before tomorrow's scan, otherwise that scan will be empty.**
+- Correction to the 07:21 entry: "about 175 launches an hour overnight" is wrong — the logger had already stopped. 479 launches were logged 02:07–03:23 (about 380 an hour), 433 after 03:23.
+- So today's scan covers roughly 1.3 to 3.3 hours of launches (02:07 → the stall), not 24, and it is the SAME data the 07:21 scan read. Nothing new was scanned.
+- Launches seen: 912 · creators 436 · with 4+ launches 38 · gaps counted 2 · rotating-team amounts: none (round-amount filter from 07:21 working).
+- Candidates read (9, up to 12 launches each; 0.05 SOL, 1.75% + 0.001 SOL a leg):
+  | creator | launches | scored | blind +5→+42 | creator sells by +12 | repeat group | wave came | book-B form per eligible launch | flag |
+  |---|---|---|---|---|---|---|---|---|
+  | F4cc…2cZc | 52 | 12 of 12 | −5.1% | 0% | 0 | 0% | no fills | no repeating group |
+  | EToa…4qjv | 50 | 12 of 12 | −5.0% | 0% | 0 | 0% | no fills | no repeating group |
+  | AHds…fXXT | 44 | 12 of 12 | −7.8% | 0% | 0 | 0% | no fills | no repeating group |
+  | Cep1…TqLy | 35 | 12 of 12 | −10.7% | 0% | 0 | 0% | no fills | no repeating group |
+  | HhLB…NoQW | 19 | 12 of 12 | −6.5% | 0% | 0 | 0% | no fills | no repeating group |
+  | 14on…vYuC | 19 | 12 of 12 | −7.5% | 17% | 0 | 0% | no fills | no repeating group |
+  | 3ekX…gUNn | 18 | 12 of 12 | −0.3% | 0% | 0 | 0% | no fills | no repeating group |
+  | 4DsT…NfAJ | 17 | 12 of 12 | −7.8% | 100% | 0 | 0% | no fills | no repeating group |
+  | 9s53…HvKt | 15 | 11 of 11 | −16.8% | 73% | 0 | 0% | −9.8% (9 fills at −11.9%, all no-wave; −9.5% with one more slot of delay) | no repeating group |
+- **Worth a paper test: NONE.** No candidate has a group of wallets that buys together after launch on repeat launches, so there is no wave to sell into: the first seven are launch spam with no buyers (a blind trade just loses its fees), 4DsT sells its own buy by slot +12 on every launch, 9s53 on 73% and loses 10% a launch in book-B form. Same verdict as 07:21, as expected on the same data.
+- Credits: about 1,800 for the scan (108 calls, 10,380 rows; cap 10,000) + about 70 for the probes = about 1,870.
+- Live Jack book (jd_status 08:51 UK): real trading ON, not paused, **0 real trades**, no open position, wallet 1.1646 SOL, day result 0, no errors. Paper books A, B, D: 0 trades. Feed up (4 socket breaks since 10 Dec 18:38, all reconnected within 2 s; last message 6 s before the check). Engine has seen **0 creates from the launcher since the process started 10 Dec 18:38 UK** — the launcher has been silent about 14 hours, in line with the 06:37 alert on Jack and the bundle. Rule in force: a week of silence → pause the live book, keep the logger.
+- Nothing added to the paper or live books; no code changed; nothing restarted.
