@@ -9,10 +9,13 @@ const day = () => new Date().toISOString().slice(0, 10), gap = (o) => { try { ap
 const connect = () => { const w = new WebSocket("wss://pumpportal.fun/api/data"); ws = w;
   w.addEventListener("open", () => { log(`[creates] connected${downAt ? " after " + Math.round((Date.now() - downAt) / 1000) + " s down" : ""}`); gap({ event: "connected", at: Date.now(), downFrom: downAt || null }); downAt = 0; lastMsg = Date.now(); w.send(JSON.stringify({ method: "subscribeNewToken" })); });
   w.addEventListener("message", (ev) => { lastMsg = Date.now(); let j; try { j = JSON.parse(typeof ev.data === "string" ? ev.data : ""); } catch { return; } if (!j?.mint || j.txType !== "create") return; if (seen.has(j.mint)) { dup++; return; } seen.add(j.mint); if (seen.size > 200000) seen.clear();
-    try { appendFileSync(`${DIR}/creates-${day()}.jsonl`, JSON.stringify({ t: lastMsg, mint: j.mint, cr: j.traderPublicKey || null, sol: j.solAmount ?? null, tok: j.initialBuy ?? null, sig: j.signature || null, slot: j.slot ?? null, sym: typeof j.symbol === "string" ? j.symbol.slice(0, 24) : null, pool: j.pool || null }) + "\n"); n++; } catch {} });
+    try { appendFileSync(`${DIR}/creates-${day()}.jsonl`, JSON.stringify({ t: lastMsg, mint: j.mint, cr: j.traderPublicKey || null, sol: j.solAmount ?? null, tok: j.initialBuy ?? null, sig: j.signature || null, slot: j.slot ?? null, sym: typeof j.symbol === "string" ? j.symbol.slice(0, 24) : null, pool: j.pool || null }) + "\n"); n++; lastWrite = lastMsg; } catch {} });
   const down = () => { if (ws !== w) return; ws = null; if (!downAt) { downAt = Date.now(); gap({ event: "disconnected", at: downAt }); } log("[creates] connection lost — reconnecting"); setTimeout(connect, 3000); };
   w.addEventListener("close", down); w.addEventListener("error", () => { try { w.close(); } catch {} down(); }); };
 connect();
 setInterval(() => { if (ws && lastMsg && Date.now() - lastMsg > 90000) { log("[creates] silent 90 s — reconnecting"); gap({ event: "silent", from: lastMsg, at: Date.now() }); if (!downAt) downAt = lastMsg; try { ws.close(); } catch {} } }, 30000);
+// WATCHDOG (added 11 Dec 2026 10:20 UK after a silent stall from about 03:30): launches never stop for minutes on pump.fun, so if no coin has been
+// written for 3 minutes the connection is dead in a way the socket did not report — record it and exit; pm2 starts a fresh process at once.
+let lastWrite = Date.now(); setInterval(() => { if (Date.now() - lastWrite > 180000) { gap({ event: "stalled-restart", from: lastWrite, at: Date.now() }); log("[creates] no coin written for 3 minutes — restarting"); process.exit(1); } }, 20000);
 setInterval(() => log(`[creates] ${n} coins logged since start · ${dup} repeats ignored · ${ws ? "connected" : "DOWN"}`), 600000);
 process.on("uncaughtException", (e) => log("[error] " + String(e?.message).slice(0, 160))); process.on("unhandledRejection", (e) => log("[error] " + String(e?.message || e).slice(0, 160)));
