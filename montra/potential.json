@@ -1,5 +1,5 @@
 {
- "checked": "11 Dec 2026, 05:27 UK",
+ "checked": "11 Dec 2026, 09:28 UK",
  "note": "Research list kept by hand: what each new coin claims to do, read from its X account and website only. No app was used and no audit was seen. Not advice.",
  "coins": [
   {
@@ -125,6 +125,18 @@
    "nch": 0,
    "site": "https://propium.app/",
    "x": "usepropium"
+  },
+  {
+   "sym": "OMBR",
+   "token": "0x6e50368e79439d13decc03206736feb89f4436c9",
+   "v": "older",
+   "what": "Dark pool for large private trades on Elysium: ask for a price, get sealed quotes, both sides swap in one step",
+   "why": "No dark pool / OTC desk in the top 20; the project code names this contract as its platform coin and gives it a job — lower fees for holders, and fees are used to buy the coin and burn it · CODE: public GitHub read — 37 uploads 2–7 Dec, 4 contracts with about 1,900 lines of tests, plus server and website (about 69,000 lines in all); lists its live contract addresses on Elysium",
+   "risk": "Fell from a $124.4K peak; no audit mentioned; one anonymous author and no upload since 7 Dec; X account from 2 Dec with 231 followers; no watched account follows it; creator bought only 0.6 HYPE; the privacy part is another project code reused; on-chain claims not checked by us",
+   "country": "",
+   "nch": 0,
+   "site": "https://ombriq.com/",
+   "x": "ombriqtrade"
   },
   {
    "sym": "HERMES",
