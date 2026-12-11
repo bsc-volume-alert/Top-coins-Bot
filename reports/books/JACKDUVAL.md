@@ -433,3 +433,5 @@ Found while profiling unrelated wallets (reports/books/WATCHLIST.md): 5tzFkiKscX
 - Wallet marked NEW: Dy19…8h81 again (first listed 06:37) — ahead of Jack on 5 of 6, never in the bundle's block, 0.05 SOL a buy; 21 coins in 24 h, 5 of them Jack's (24%; 23 coins / 22% at 06:37). The tool itself now labels it "looks like a sniper". Not a chain candidate by the rule; still to watch. Nothing else new; the five earlier snipers are not on half of his coins.
 - NOT KNOWN from this job: whether launcher DHr6 has created coins since 18:10 on 10 Dec (at 08:51 the live engine had seen none since 18:38).
 - Run notes: queue was free (jn122432 finished); queued 12:36:52, ran in 2 s, first try.
+
+- 11 Dec 13:27 UK live check: jd up, real trading ON, not paused, 0 paper / 0 real trades, wallet 1.164552803 SOL, feed up (6 short reconnects since start). Jack and B1 signed nothing 07:27–13:27 — silent since 18:10 on 10 Dec (19 h). Create logger alive after the 10:22 watchdog fix: 351 launches in the last hour, 1 gap event.
