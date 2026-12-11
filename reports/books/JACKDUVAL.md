@@ -334,3 +334,17 @@ Rules frozen before the run: roster built chronologically (wallet joins after bu
 - Later entry is better (+7 > +5 > +3): the launch wallets sell before the wave on 85 of 92 wave launches, so the price is lower a second or two later.
 - Against the old replay (jn172702: +8.8% a launch at +5 on 272 launches, 1.25% fee): same sign, smaller size, on half the launches. The gap is not yet explained: missing busy launches, the looser roster, and wave-slot rules all differ. Live fee costs about 1 point.
 - Cost 8,790 credits. Not done: a full-coverage rerun (larger read) to score the 127 missing launches.
+
+## 11 Dec 2026 01:55 UK — FULL-COHORT audit of Jack's launcher (jd_audit.mjs "full"; job ju0154…; 19,490 credits; per-launch records saved at /root/jd/data/audit-DHr6UAXD.json)
+All 260 launches of 1–10 Dec read through slot +46 (median 671 rows, max 2,000); 257 scored (first 3 = discovery), 0 unresolved; 127 of them are the launches the capped read had dropped. 0.05 SOL, live fee 1.75% + 0.001 SOL a leg, sale 2 slots after the wave else slot +42. Net per ELIGIBLE launch (skips count as zero):
+| rule for the wave | book | ALL | 1–5 Dec (88) | 6–10 Dec (169) | previously capped (127) | previously scored (130) | fills | total SOL | without best 3 |
+|---|---|---|---|---|---|---|---|---|---|
+| audit's own roster (frozen; 302 wallets, loose) | B | +6.4% | +14.1% | +2.3% | +7.0% | +5.8% | 121 (+13.5% a fill) | +0.816 | +0.607 |
+| same | A, entry +5 | +5.7% | +15.4% | +0.6% | +10.0% | +1.4% | 227 | +0.728 | +0.489 |
+| 3 of the 7 known bundle wallets in one slot (what the LIVE book uses) | B | **+11.3%** | +16.8% | **+8.4%** | +10.5% | +12.0% | 156 (+18.5% a fill) | +1.447 | +1.231 |
+| same | A, entry +5 | +11.3% | +19.7% | +6.9% | +15.6% | +7.1% | 256 | +1.453 | +1.193 |
+| same (exploratory, picked after the fact) | entry +7 | +13.9% | +25.0% | +8.2% | | | 253 | +1.791 | +1.536 |
+- The missing half did NOT erase the result: the previously capped launches score about the same as the others or better.
+- Book B stays positive in the second half under both wave rules (6–10 Dec: +0.195 SOL / +0.709 SOL; without best 3 +0.067 / +0.530), but the edge roughly halves from the first half to the second.
+- Why the live rule scores higher: the loose roster treats sniper clusters as "the wave" and sells early (wave fills +22.7%); waiting for the real 7-wallet cluster sells into a bigger move (wave fills +56.3%) but the wave then comes on only 50% of launches and no-wave fills lose 28%.
+- Caveats: the 7 wallets were identified from data through 10 Dec (hindsight for the early days, though they have traded Jack's coins since about September); end-of-slot fills; no real fill yet. At 1.25% fees book B (live rule) is +12.0% a launch — the earlier replay (jn172702, different tool) gave +7.1%.
