@@ -57,3 +57,18 @@ Tier A = a real record over many coins; B = profitable but on few coins or one w
 
 ## CORRECTION (also for JACKDUVAL.md): the "bundle funder" 5tzFki… is an exchange wallet
 5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9 first funded four of these 20 unrelated wallets (C52iWc, G1pRtS, 27YuVN, ERNQLA). Probed 11 Dec 10:42: it owns 4,350 token accounts, moved 155,030 SOL in one transaction, is touched by 310 different fee payers — an exchange hot wallet. "First funded by 5tzFki" means "withdrew from that exchange", nothing more. The earlier reading that it ties Jack's seven bundle wallets and the second launcher 29yFze together as one team is WITHDRAWN; that they act as one group rests only on their same-block buying. The planned funding test on 5tzFki is pointless and is dropped.
+
+## 11 Dec 2026 11:12 UK — how they bought Punch (NV2RYH…), automated or manual, and 3-day winners/losers (jd_detail.mjs; about 1,060 credits)
+Coin ticker: **Punch**. Market cap in SOL = price × 1bn coins.
+| wallet | buys of Punch (UTC = UK) | cap paid (SOL) | sold | result on Punch | how it trades | 3-day result WITHOUT Punch |
+|---|---|---|---|---|---|---|
+| EQ5Ktmd6… | 7 buys in 3 s, 07:43:37–40, 11.5 SOL | 9,940–10,475 | all by 07:51, cap ~9,800 | +28.2 | script: 7 randomised buys (1.3–2.0 SOL) in 3 seconds, same program as the two below; active 7 hours of the day | +189.8 (38 coins) — but +140 of it is today's Punch look-alikes: Punch copy +70.6 (bought 08:13:59 at cap 149), パンチ +34.8, maggie +23.6, Sakura +11.1; Patchup +38.6 on 9 Dec |
+| 6Sx7pb17… / AJmbna9f… | same 3 seconds, 11.3 and 12.3 SOL | 9,883–10,452 | not sold by 11:12 | open | same script, same coins, same seconds as EQ5Ktm (maggie 07:52:49, QSC, Justin, Boba, GEM, Tangyuan…) — one operator, three wallets | +15.5 and +10.6 |
+| AuoFhRNU… | 11 buys 07:43:38–07:53:28, 23.0 SOL (4 × 3.00 in one second) | 10,080–11,390 | 152 small sells 08:14–08:24 at caps 34,900–69,700 | +99.6 | fully automated: trades in all 24 hours, 1,370 trades in 3 days | **−80.7** (172 coins, won 38) |
+| GJA1HEbx… | 3 × 10.01 at 07:46:22–25, sold by 07:48 at a small loss; then 9 × 10.01 at 08:15:22–08:16:27 AFTER the pump began | 11,901, then ~40,000–50,300 | to 08:30 at cap 74,200 | +67.0 | by hand through a trading terminal (fixed 10 SOL clicks a second apart), 13 hours of the day | +38.8 (MERKLE +57.7 from cap 73; worst $MOOTS −17.3) |
+| Ec16Hg4Z… | 12 buys over two days: first 9 Dec 08:50 (3.35 SOL), … 11 Dec 07:51 (5+5), 08:22 (5+5), 08:51 (10); 61.4 SOL | 4,515 → 85,153 | 9 sells 9 Dec 10:34 → 11 Dec 10:00 (cap 87,552) | +18.3 | by hand through Jupiter, minutes to hours between buys; holds for hours or days | +48.5 (Clavicular +34.2 from cap 95, LIANG +9.9; won 5 of 6) |
+| B4hH9CYZ… | 3, 10, 5, 2 SOL at 07:44:48–07:48:47; then 10 at 08:37 and 10 at 08:50 | 10,964, then to 70,980 | 08:13:41 → 09:42 (cap 111,548) | +21.8 | by hand (48–108 s between buys) | +2.9 (29 coins of 0.5–2 SOL) |
+| G1pRtSyK… | 20.2, 10.1, 2.02 × 3 at 08:11:06–08:12:09, 36.4 SOL | 11,708–12,474 | 4 part-sales 10:08–10:13 at caps 85,900–100,800 (40.9 SOL out; most still held) | open, large | by hand through GMGN | −8.6 on 3 closed coins |
+| C52iWcVh… | 13.07, 13.07, 14.19, 5.76 at 07:53:31–07:54:22, 46.1 SOL | 11,513–11,717 | none | open, large | by hand through GMGN; trades in 2 hours of the day; its only other trades are five coins of 0.3–0.8 SOL in seven minutes on 8 Dec | −0.7 |
+- Punch ran from about 10,000 SOL cap at 07:43 to over 111,000 by 09:42.
+- **Tiers revised:** AuoFhR and B4hH9C move from A to C — without Punch one loses 80.7 SOL in 3 days and the other is flat. To follow: EQ5Ktm (with its two sibling wallets as one trader), GJA1HE, Ec16Hg.
