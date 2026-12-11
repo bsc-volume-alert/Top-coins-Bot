@@ -1,0 +1,14 @@
+// DEPLOY the free create logger (reports/books/jd/creates.mjs) as its own pm2 app "jd-creates" (memory cap 150 MB) — owner's go
+// 11 Dec 2026 02:06 UK. It holds no key or wallet and does not touch the paper/live books (pm2 app "jd" is NOT restarted).
+// usage: node jd_deploy_creates.mjs <database (unused)> <commit>
+import { execSync } from "node:child_process"; import { mkdirSync, writeFileSync, renameSync } from "node:fs";
+const sha = process.argv[3]; if (!/^[0-9a-f]{7,40}$/.test(sha || "")) { console.log("need a commit id"); process.exit(1); }
+const sh = (c, t = 30000) => { try { return execSync(c, { encoding: "utf8", timeout: t, stdio: ["ignore", "pipe", "pipe"] }); } catch (e) { return "ERR " + String(e.stderr || e.message).slice(0, 300); } };
+const up = () => { try { const p = JSON.parse(sh("pm2 jlist")).find((x) => x.name === "jd"); return `${p?.pm2_env?.status}, restarts ${p?.pm2_env?.restart_time}, up since ${new Date(p?.pm2_env?.pm_uptime).toISOString()}`; } catch { return "?"; } };
+mkdirSync("/root/jd/data", { recursive: true }); console.log("time " + new Date().toISOString() + " · commit " + sha); console.log("live books before: " + up());
+const r = await fetch(`https://raw.githubusercontent.com/bsc-volume-alert/Top-coins-Bot/${sha}/reports/books/jd/creates.mjs`); if (!r.ok) { console.log("download failed: " + r.status); process.exit(1); } const t = await r.text(); writeFileSync("/root/jd/new.creates.mjs", t); const chk = sh("node --check /root/jd/new.creates.mjs"); if (chk.startsWith("ERR")) { console.log("does not parse: " + chk); process.exit(1); } renameSync("/root/jd/new.creates.mjs", "/root/jd/creates.mjs"); console.log(`creates.mjs: ${t.length} bytes ok`);
+const has = sh("pm2 jlist").includes('"name":"jd-creates"'); console.log((has ? "restart: " : "start: ") + (sh(has ? "pm2 restart jd-creates" : "cd /root/jd && pm2 start creates.mjs --name jd-creates --max-memory-restart 150M --time").startsWith("ERR") ? "FAILED" : "ok")); console.log("save: " + (sh("pm2 save").startsWith("ERR") ? "FAILED" : "ok"));
+await new Promise((z) => setTimeout(z, 40000)); const day = new Date().toISOString().slice(0, 10);
+console.log("coins logged in the first 40 s: " + sh(`wc -l < /root/jd/data/creates-${day}.jsonl`).trim()); console.log("last line: " + sh(`tail -1 /root/jd/data/creates-${day}.jsonl`).slice(0, 320)); console.log("connection log: " + sh("tail -3 /root/jd/data/creates-gaps.jsonl").split("\n").join(" "));
+try { console.log("pm2: " + JSON.parse(sh("pm2 jlist")).map((p) => `${p.name}=${p.pm2_env?.status}(${Math.round((p.monit?.memory || 0) / 1e6)}MB)`).join(" · ")); } catch {}
+console.log("errors: " + sh("tail -3 /root/.pm2/logs/jd-creates-error.log").slice(0, 300)); console.log("live books after: " + up()); console.log("live book health: " + sh("curl -s -m 5 localhost:8792/health").slice(0, 260));

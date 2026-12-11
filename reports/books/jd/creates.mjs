@@ -1,0 +1,18 @@
+// FREE CREATE LOGGER (owner's go 11 Dec 2026 02:06 UK) — a separate read-only process: it holds no key, no wallet, and never touches
+// the paper or live books. Listens to PumpPortal's free new-token stream on its own connection and appends one line per created coin to
+// /root/jd/data/creates-YYYY-MM-DD.jsonl: local receive time, mint, creator, creator's opening buy (SOL), signature, ticker.
+// Disconnects, reconnects and silent spells are written to creates-gaps.jsonl so a quiet spell is never mistaken for missing data.
+import { appendFileSync, mkdirSync } from "node:fs";
+const DIR = process.env.JD_DIR || "/root/jd/data"; mkdirSync(DIR, { recursive: true }); const log = (s) => console.log(new Date().toISOString() + " " + s);
+let n = 0, dup = 0, lastMsg = 0, downAt = Date.now(), ws = null; const seen = new Set();
+const day = () => new Date().toISOString().slice(0, 10), gap = (o) => { try { appendFileSync(DIR + "/creates-gaps.jsonl", JSON.stringify(o) + "\n"); } catch {} };
+const connect = () => { const w = new WebSocket("wss://pumpportal.fun/api/data"); ws = w;
+  w.addEventListener("open", () => { log(`[creates] connected${downAt ? " after " + Math.round((Date.now() - downAt) / 1000) + " s down" : ""}`); gap({ event: "connected", at: Date.now(), downFrom: downAt || null }); downAt = 0; lastMsg = Date.now(); w.send(JSON.stringify({ method: "subscribeNewToken" })); });
+  w.addEventListener("message", (ev) => { lastMsg = Date.now(); let j; try { j = JSON.parse(typeof ev.data === "string" ? ev.data : ""); } catch { return; } if (!j?.mint || j.txType !== "create") return; if (seen.has(j.mint)) { dup++; return; } seen.add(j.mint); if (seen.size > 200000) seen.clear();
+    try { appendFileSync(`${DIR}/creates-${day()}.jsonl`, JSON.stringify({ t: lastMsg, mint: j.mint, cr: j.traderPublicKey || null, sol: j.solAmount ?? null, tok: j.initialBuy ?? null, sig: j.signature || null, slot: j.slot ?? null, sym: typeof j.symbol === "string" ? j.symbol.slice(0, 24) : null, pool: j.pool || null }) + "\n"); n++; } catch {} });
+  const down = () => { if (ws !== w) return; ws = null; if (!downAt) { downAt = Date.now(); gap({ event: "disconnected", at: downAt }); } log("[creates] connection lost — reconnecting"); setTimeout(connect, 3000); };
+  w.addEventListener("close", down); w.addEventListener("error", () => { try { w.close(); } catch {} down(); }); };
+connect();
+setInterval(() => { if (ws && lastMsg && Date.now() - lastMsg > 90000) { log("[creates] silent 90 s — reconnecting"); gap({ event: "silent", from: lastMsg, at: Date.now() }); if (!downAt) downAt = lastMsg; try { ws.close(); } catch {} } }, 30000);
+setInterval(() => log(`[creates] ${n} coins logged since start · ${dup} repeats ignored · ${ws ? "connected" : "DOWN"}`), 600000);
+process.on("uncaughtException", (e) => log("[error] " + String(e?.message).slice(0, 160))); process.on("unhandledRejection", (e) => log("[error] " + String(e?.message || e).slice(0, 160)));
