@@ -1,1 +1,1 @@
-js082607 jd_status.mjs DB
+jt082706 jd_daily.mjs DB 4
