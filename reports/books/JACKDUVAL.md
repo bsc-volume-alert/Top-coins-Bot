@@ -317,4 +317,4 @@ Rules frozen before the run: roster built chronologically (wallet joins after bu
 - Selling into the wave beats the fixed hold on every candidate, so seeing the wave does help; the problem is the launches without one.
 - Limits: 12–43% of launches unknown (the busiest coins hit the read cap — they are excluded, which may hide the better launches); the roster rule let in 112 wallets on 8ZN71X and 29 on AtZ424 (snipers landing together), so "wave" is over-counted there; no predictor of the wave was tested (for Jack's team the predictor was 3+ outside buyers in the first 1.6 s).
 - Lesson for the next scan: a team is tradeable only if the wave arrives on a large share of launches OR something visible before entry predicts it, and the creator does not dump early on the others. Jack's launcher differs on exactly that.
-- Cost: about 4,900 credits for the four.
+- Cost: about 16,400 credits for the four (2,910 + 1,860 + 6,550 + 5,050).
