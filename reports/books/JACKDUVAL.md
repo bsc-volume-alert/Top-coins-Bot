@@ -318,3 +318,19 @@ Rules frozen before the run: roster built chronologically (wallet joins after bu
 - Limits: 12–43% of launches unknown (the busiest coins hit the read cap — they are excluded, which may hide the better launches); the roster rule let in 112 wallets on 8ZN71X and 29 on AtZ424 (snipers landing together), so "wave" is over-counted there; no predictor of the wave was tested (for Jack's team the predictor was 3+ outside buyers in the first 1.6 s).
 - Lesson for the next scan: a team is tradeable only if the wave arrives on a large share of launches OR something visible before entry predicts it, and the creator does not dump early on the others. Jack's launcher differs on exactly that.
 - Cost: about 16,400 credits for the four (2,910 + 1,860 + 6,550 + 5,050).
+
+## 11 Dec 2026 01:46 UK — SAME-RULES AUDIT OF JACK'S OWN LAUNCHER (jd_audit.mjs on DHr6, 10 days; job ju0145…; asked for by ChatGPT's final review)
+- 260 launches found (1–10 Dec); **only 130 scored — 127 hit the 400-row read cap before slot +44** (Jack's coins are busy), so this is the quieter half. Automatic roster let in 189 wallets (too loose); the 7 known bundle wallets joined on 1 Dec 06:02. Wave on 71% of scored launches, median slot +13, 4.5 SOL, lift +20% at the wave slot, +26% two slots later.
+- Per ELIGIBLE launch, 0.05 SOL, sell 2 slots after the wave else slot +42:
+  | entry | fee 1.25% (old) | fee 1.75% (live) | on wave launches / no-wave (live fee) |
+  |---|---|---|---|
+  | +3 | −5.0% | −6.0% | +7.7% / −39.1% |
+  | +5 (book A) | +2.8% | +1.8% (without best 3: −0.037 SOL) | +16.9% / −31.9% |
+  | +7 | +6.7% | +5.7% (without best 3: +0.220 SOL) | +24.3% / −31.0% |
+  | book-B form (3 outside buyers in slots +1…+4) | +6.7% (+14.3% a fill, 61 fills) | +6.1% (+13.1% a fill) | +27.6% / −27.7% |
+  | fixed 22-slot hold, entry +5 | −6.3% | −7.3% | |
+- **"Jack's no-wave launches cost little" is FALSE**: they lose about 30% a fill, like the other teams. Jack's team passes where the four failed because the wave comes more often (71% vs 33–62%) and the outside-buyer filter removes many no-wave launches (16 of 61 fills).
+- By day at entry +5, live fee (SOL): 1 Dec +0.121, 2 +0.057, 3 +0.041, 4 +0.077, 5 +0.028, 6 −0.061, 7 −0.032, 8 −0.033, 9 −0.182, 10 +0.098 → +0.324 over 1–5 Dec, −0.210 over 6–10 Dec. The edge is weaker in the second half.
+- Later entry is better (+7 > +5 > +3): the launch wallets sell before the wave on 85 of 92 wave launches, so the price is lower a second or two later.
+- Against the old replay (jn172702: +8.8% a launch at +5 on 272 launches, 1.25% fee): same sign, smaller size, on half the launches. The gap is not yet explained: missing busy launches, the looser roster, and wave-slot rules all differ. Live fee costs about 1 point.
+- Cost 8,790 credits. Not done: a full-coverage rerun (larger read) to score the 127 missing launches.
