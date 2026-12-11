@@ -1,8 +1,8 @@
 // READ-ONLY (9 Dec 2026, side-wallet pilot): WHAT IS THIS ADDRESS? account type, balance, and a profile of its latest transactions:
 // how many it SIGNED itself, the time they cover, who pays the fees, which programs run, which tokens move for it and for others.
-// Key from /root/older/.env — never printed. usage: node jd_probe.mjs <database (unused)> <address> [pages of 100 = 5]
+// Key from /root/jd/.env — never printed. usage: node jd_probe.mjs <database (unused)> <address> [pages of 100 = 5]
 import { readFileSync } from "node:fs";
-let key = null; try { const m = readFileSync("/root/older/.env", "utf8").match(/^\s*HELIUS_API_KEY\s*=\s*["']?([^"'\s#]+)/m); if (m) key = m[1]; } catch {}
+let key = null; try { const m = readFileSync("/root/jd/.env", "utf8").match(/^\s*HELIUS_API_KEY\s*=\s*["']?([^"'\s#]+)/m); if (m) key = m[1]; } catch {}
 const RPC = "https://mainnet.helius-rpc.com/?api-key=" + key, a = process.argv.slice(2), W = a.find((x) => x.length > 30 && !/\//.test(x)), PAGES = Number(a.find((x) => /^\d+$/.test(x)) || 5);
 const rpc = async (method, params) => { for (let i = 0; i < 5; i++) { try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }); if (r.status === 429) { await new Promise((z) => setTimeout(z, 1000)); continue; } const j = await r.json(); if (j.error) { console.log("rpc error", method, JSON.stringify(j.error).slice(0, 200)); return null; } return j.result; } catch {} } return null; };
 const UK = (t) => new Date(t * 1000).toLocaleString("en-GB", { timeZone: "Europe/London", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
