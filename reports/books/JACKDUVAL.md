@@ -404,3 +404,9 @@ All 260 launches of 1–10 Dec read through slot +46 (median 671 rows, max 2,000
 - Credits: about 1,800 for the scan (108 calls, 10,380 rows; cap 10,000) + about 70 for the probes = about 1,870.
 - Live Jack book (jd_status 08:51 UK): real trading ON, not paused, **0 real trades**, no open position, wallet 1.1646 SOL, day result 0, no errors. Paper books A, B, D: 0 trades. Feed up (4 socket breaks since 10 Dec 18:38, all reconnected within 2 s; last message 6 s before the check). Engine has seen **0 creates from the launcher since the process started 10 Dec 18:38 UK** — the launcher has been silent about 14 hours, in line with the 06:37 alert on Jack and the bundle. Rule in force: a week of silence → pause the live book, keep the logger.
 - Nothing added to the paper or live books; no code changed; nothing restarted.
+
+## 11 Dec 2026 10:22 UK — create logger stall diagnosed and fixed
+- Cause seen in its log: the PumpPortal connection dropped at 04:35:01 UK (after one silent spell and reconnect at 04:32–04:34) and the logger never reconnected — it reported "DOWN" every 10 minutes from then on with the process still running. 912 coins were logged 02:07–04:35 (about 370 an hour); nothing 04:35–10:22.
+- Fix: watchdog in creates.mjs — if no coin has been written for 3 minutes the process records "stalled-restart" in the gaps file and exits, and pm2 starts a fresh one. Redeployed 10:22 (pm2 `jd-creates` restarted; live books `jd` not touched): 5 coins in the first 40 s.
+- Same weakness to check in the live runner (run.mjs reconnects the Helius socket the same way; it has reconnected 4 times without trouble, and its page/health show DOWN if it ever fails) — a similar watchdog is proposed, not yet made.
+- 10:19 status: live book ON, 0 trades; Jack and B1 signed nothing in the last 6 h (jd_daily DB 6) — 16 hours of silence.
