@@ -72,3 +72,19 @@ Coin ticker: **Punch**. Market cap in SOL = price × 1bn coins.
 | C52iWcVh… | 13.07, 13.07, 14.19, 5.76 at 07:53:31–07:54:22, 46.1 SOL | 11,513–11,717 | none | open, large | by hand through GMGN; trades in 2 hours of the day; its only other trades are five coins of 0.3–0.8 SOL in seven minutes on 8 Dec | −0.7 |
 - Punch ran from about 10,000 SOL cap at 07:43 to over 111,000 by 09:42.
 - **Tiers revised:** AuoFhR and B4hH9C move from A to C — without Punch one loses 80.7 SOL in 3 days and the other is flat. To follow: EQ5Ktm (with its two sibling wallets as one trader), GJA1HE, Ec16Hg.
+
+## 11 Dec 2026 12:30 UK — who drove the Punch pump, and the trace of C52iWc and G1pRtS (jd_pump.mjs job jm122227, about 4,630 credits; jd_probe on two funders)
+**CORRECTION: "ten wallets of 50 SOL = one operator started the pump with about 500 SOL" was wrong.** Those ten (6PsuSv, 9C4CAH, HhCb5B, DenZLN, Hedt6a, 5kidNv, H6S1b7, 2AwjJT + Ds7wf1, FskgHQ) bought about 50 SOL each but sold about 39 back inside 2.5 minutes (8 buys / 17 sells each): an in-and-out trading program, not the cause and not holders.
+- Window read 08:13:20 → 08:15:56 (page limit reached). 617 wallets traded, **519 wallets bought**, 4,601 SOL bought, 3,403 sold.
+- First move 08:13:29–30: small automated buys of 2–10 SOL (3hsMex, 9fEGLU, 4CTnnn, DECKLe, 68AESP…), cap 12,589 → 15,500 before the ten 50-SOL wallets arrived at 08:13:33.
+- **95 different wallets bought in the first 10 seconds** (08:13:30–39), 1,030 SOL, cap 12,589 → 25,931. 107 more in 08:13:50–59. Cap 42,443 by 08:15:29.
+- Round-trippers (bought and sold 70%+ back): 57 wallets, 1,189 SOL in / 1,232 out.
+- Net buyers who kept it: **411 wallets, 3,197 SOL net** — 210 put in 1+, 97 put in 5+, 66 put in 10+, 32 put in 25+, 15 put in 50+, 8 put in 100+. Biggest wallet 7% of the net buying, biggest 10 = 37%, biggest 50 = 76%.
+- Biggest net buyers: FECsgFvy 210 (08:14:35, cap 36,392), 3bzaJd5y 150, CyaE1Vxv 150, ARKtgyP7 114 + 2mHw5m1H 109 + DAN1PFyV 107 (all 08:14:22, 11 buys each — one operator, about 330 SOL), G3gZWqrY 111 (08:13:34, cap 23,967), G46RzHEf 100, FzVQSzj8 83, GJA1HEbx 60.
+- Reading: a crowd reacting to a public trigger within one second (automated first, then large manual buyers a minute later). Not one group.
+
+**Trace (30 days of SOL transfers of 0.2+):**
+- C52iWc: 46.06 SOL arrived 07:53:19 from F7p3dFrj…, first Punch buy 07:53:31 (12 s later). Over 30 days: 1,080.6 SOL in from F7p3dFrj (56 transfers), 135.1 from 8DfHuYFv (12); out 1,692.7 to EB64MfaX (276 transfers, same times as its trades — not identified, probably its trading app's account) and 849.6 to 7uTT8Xi5 (48). So it is NOT a 0.6-SOL wallet that suddenly bet 75×: it moves about 1,000 SOL a month and brings money in per trade. The 7-day profile misled.
+- G1pRtS: 82.25 SOL from 8DfHuYFv on 10 Dec 05:59, 38.16 from F7p3dFrj on 11 Dec 03:23 (five hours before its 08:11 buy); out 180 to HGEFVYTo (20 transfers, not identified).
+- F7p3dFrj… = a service: 32,357 token accounts, 4,944 SOL, 200 transactions in 6.6 minutes, a memo on every transfer, pays out SOL/USDC/USDT — a cross-chain bridge/swap service (name not verified). 8DfHuYFv… = an exchange withdrawal wallet: 556,634 SOL, 200 transactions in 12.5 minutes. **Shared funders are services — no link between the two wallets, same lesson as 5tzFki.**
+- No transfer between either wallet and any wallet that traded Punch in the pump window. No insider link found. G1pRtS buying 2 minutes before the trigger stays unexplained; both remain unproven (no closed record), not suspicious.
