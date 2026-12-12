@@ -603,3 +603,12 @@ Found while profiling unrelated wallets (reports/books/WATCHLIST.md): 5tzFkiKscX
 ## 12 Dec 14:58 UK — live check
 
 - No new real trades since 09:43; team quiet since the 10:18 Pizza launch (refused, not priced in SOL). Wallet unchanged at 1.255974 SOL = +0.0914; 45 round trips, 29 up. Not paused, feed up, no errors. Wallet reconciliation and logger scan not run (job queue in use by another chat; balance and trade count identical to 11:55).
+
+## 12 Dec 15:35 UK — CORRECTION to the 13:35 exit-rule replay: blocks are 200 ms, not 400 ms
+
+- Solana's slot time has been 200 ms since 9 Oct 2026 (solana.com/upgrades/reduced-slot-times). Our own rows agree: real buys land 3 blocks after launch in about 600 ms; book D 48 blocks in 10.5 s. jd_path.mjs converted seconds to blocks at 0.4 s, so every "S seconds" in the 13:35 entry is really S/2.
+- Relabelled (same run, real seconds), rule "from S s, no wave, down 25%+ → sell": 1 s +0.016 · 1.5 s +0.004 · 2 s +0.004 · 2.5 s +0.117 · 3 s +0.047 · 4 s +0.042 · 5 s −0.006 · **6 s −0.064** (cuts 13 losers saving only 0.022, cuts 2 winners giving up 0.085). ChatGPT's pilot rule as written (6 s) would have LOST against the actual exit. What I reported as "+0.047 for 6 s" was the 3 s version.
+- Clock-only: 2.5 s +0.039 · 3 s −0.045 · 4 s −0.019 · 5 s +0.003 · 6 s −0.074 · 7 s −0.086. −50% stop: about +0.02 from any start up to 4 s, −0.003 at 6 s.
+- Sale value by real second: winners and losers the same for the first 1.5–2 s (about −14%); timeouts −29% at 3 s, −37% at 4 s, −47% at 7 s, about −60% at the 16 s sale. The table did not cover 7–16 s.
+- Verdict: no exit rule is supported by these 38 trades. The "frozen 6 s / −25% candidate" is withdrawn. If retested, fix the tool to 0.2 s blocks and cover the full 16 s first.
+- Other places the 0.4 s assumption was used: the Punch burst replay (jd_burst.mjs: "25 blocks = 10 s" was a 5 s window; "entry 3 blocks later" was 0.6 s, not 1.2 s) — see WATCHLIST.md.
