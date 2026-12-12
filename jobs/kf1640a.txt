@@ -1,0 +1,9 @@
+job kf1640a · jd_simbuy.mjs DB NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump · started 2026-12-12 16:37:31 UTC
+time 2026-12-12T16:37:31.644Z · balance 1.2560 SOL
+
+== NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump
+  mint owner program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb · extensions ["metadataPointer","tokenMetadata"]
+  pool pump: PumpPortal HTTP 400: Bad Request
+  pool auto: built in 111 ms · programs AToken(6), 111111(2), Tokenk(1), AToken(6), pAMMBa(26), Tokenk(3), 111111(2), Comput(0), Comput(0) · our check: unexpected program pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+    simulation: OK · wallet after 1.20377 SOL
+finished 2026-12-12 16:37:32 UTC (exit 0)

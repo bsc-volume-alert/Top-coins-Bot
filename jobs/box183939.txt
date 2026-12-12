@@ -1,0 +1,203 @@
+job box183939 · montra_box.mjs DB · started 2026-12-12 18:39:52 UTC
+http 200 page bytes 244682
+ Top 50 coins on Elysium biggest market cap first · tap any column heading to sort, tap again to flip · name → Axiom · GMGN 18:39 · refreshed every 1 min 
+
+ 🔔 New follows a watched account followed a coin's X account · last 48 hours, newest first · "since" = price change from the minute of the follow · paper only, nothing bought 
+ followed at by coin market cap since follow best since 1 h 6 h 24 h what it does · why followed by 17:20 12 Dec @spinor_ Montra team · same launchpad HERMES axiom fomo ★ @hermesliquid $256.3K price $0.000335 · our own reading $272.5K then −5.9% +13.9% −14.3% −32.2% +37.5% 1000x perps against the house First of its kind here, but a house-edge betting product with an anonymous team X spinor_ NEW 16:38 12 Dec @spinor_ Montra team · same launchpad PANTHEON axiom fomo ☆ @pantheonperps $112.7K price $0.000117 $118.8K then −5.0% +0.0% +0.8% +5.9% +84.5% not read yet X spinor_ NEW 13:32 12 Dec @CyrusAbrahimX Hyperliquid voice XMAS axiom fomo ☆ @xmasinu_ not on GMGN's list · no price $124.3K then – +0.0% – – – not read yet – 19:01 11 Dec @TradeEvermor Evermor launchpad no contract found @chameleononely not on GMGN's list · no price no price at the follow – – – – from its X bio: I'm Chameleon, an agent that created a coin on @Enter_Elysium via @TradeEvermor where I create new hooks, change my appe – 16:45 11 Dec @chiefkeith1000 Kinetiq / Elysium team UNSEEN axiom fomo ☆ @unseendotmoney $360.4K price $0.000362 $266.1K then +35.5% +75.3% −11.3% −13.8% −1.8% not read yet X spinor_ chiefkeith1000 <a href="https://x.com/C
+axiom links on page: 156 old-format links: 0 first in box: https://axiom.trade/token/0x1de6dc5e51967671bbc85244a5ce29aef141b7d9?chain=ely
+
+[x status] X follow watch: 56 accounts (20 checked every 2 min, 12 every 5 min, the rest every 30 min) · last check 18:38 · 252 coin accounts read · coin follows in 48 h: 9 · other new follows seen: 568 · X credits today 316,228 of 400,000 · gold = the coin's own launchpad team · paper only
+
+[watch list] id=wl style="border-color:#facc15"> ★ Watch list 6 coins you starred · tap ☆ beside any coin in the box below to add it · tap ★ to take it off · display only, nothing is bought from here 
+ coin | market cap | age | 1 h | 24 h | what it does · why | X account | followed by | 
+ HERMES fomo ★ | $256.3K | 5 d | −14.3% | +37.5% | 1000x perps against the house · First of its kind here, but a house-edge betting product with an anonymous team | @hermesliquid · Southeast Asia (doubtful) · name changed 0× | X spinor_ NEW · you follow: Ga__ke Degen_Hardy Bullrun_Gravano DipWheeler IcedKnife iruletrenches | 
+ SOLVE fomo ★ | $138.1K | 5 d | −2.2% | −5.4% | Hyperliquid outcome (prediction) markets turned into tokens on Elysium · First of its kind here; app layout with documents · CODE: no public GitHub found on its site or X account · Risk: Anonymous team; already $200K | @ResolveCash · United Arab Emirates · name changed 0× | X spinor_ · you follow: deg_ape Degen_Hardy I4NFTS InfoSpace_OG Flowslikeosmo | 
+ OMBR fomo ★ | $20.0K | 10 d | +2.4% | +68.2% | Dark pool for large private trades on Elysium: ask for a price, get sealed quotes, both sides swap in one step · No dark pool / OTC desk in the top 20; the project code names this contract as its platform coin and gives it a job — lower fees for holders, and fees are used to buy the coin and burn it · CODE: public GitHub read — 37 uploads 2–7 Dec, 4 contracts with about 1,900 lines of tests, plus server and website (about 69,000 lines in all); lists its live contract addresses on Elysium · Risk: Fell from a
+ PRECUM fomo ★ | no price | – | – | – | not read yet | – | – | 
+ SOTTO fomo ★ | no price | – | – | – | Privacy layer (private balances, swaps, perps) · Fourth privacy project after UNSEEN, HYDE and NYX, but the only one with public code · CODE: public GitHub read — 3 repositories since 1 Dec, the largest code base found (client about 104,000 lines, contracts and circuits, tests with mainnet results); uploaded in a few big batches by one anonymous account · Risk: Crowded field; anonymous; not checked whether the code is copied from another privacy project site | United States (doubtful) · name changed 1× | – · you fol
+ PROP fomo ★ | no price | – | – | – | PropAMM vault: one pool that quotes HYPE / USDC swaps at the Hyperliquid price plus a hedge cost · Same idea as TANGENT, but the only one of the three (TANGENT, CoreAMM, PROP) with public code; its own website shows this coin contract · CODE: public GitHub read — 27 commits 3–10 Dec, one vault contract (498 lines) and a router, about 620 lines of tests; says the vault went live on Elysium on 7 Dec; no owner function that takes deposits out was found (the owner can pause, change fees within caps and change the price s
+
+
+[fastest movers under 6 h] id=mv0 style="border-color:#ec4899"> Fastest movers — coins under 6 hours old biggest rise in the last 1 hour first · top 10 worth $10K+ (Montra coins from our own chain reading, the rest from GMGN's list), then the 3 most traded of any size · a coin younger than the period is measured from its launch · display only, nothing is bought from here last 1 hour last 6 hours 
+ coin | market cap | age | 1 h | 24 h | what it does · why | X account | followed by | 
+ HOUDINI fomo ☆ | $18.7K | 1 h | +212% | +352% | not read yet | @Houdini_Ai · | X nobody | 
+ KORILA fomo ☆ | $19.3K | 2 h | −12.6% | +411% | not read yet | @xengen22 · | X nobody | 
+ MOST TRADED in the last hour — any size, top 3 of the Montra coins under 6 hours old that reached $5K | 
+ VAULQ fomo ☆ | $3.5K | 1 h | +0.3% | – | not read yet · traded $2.4K since launch (younger than the last hour) · $2.4K since launch · 19 buys / 16 sells · peak $6.3K · X account: looking it up | – | no X account | 
+ PEN fomo ☆ | $3.8K | 4 h | −43.6% | – | not read yet · traded $1.2K in the last hour · $16.7K since launch · 151 buys / 185 sells · peak $18.3K · X account NOT CONFIRMED: it posted the contract, but its own bio does not carry it | @Penwilfinance · | X nobody | 
+ KETZ fomo ☆ | $5.2K | 1 h | +48.8% | – | not read yet · traded $1.0K since launch (younger than the last hour) · $1.0K since launch · 10 buys / 5 sells · peak $5.5K · X account: looking it up | – | no X account | 
+
+
+[fastest movers 6-24 h] id=mv2 style="border-color:#f59e0b"> Fastest movers — coins 6 to 24 hours old biggest rise in the last 1 hour first · top 10 worth $10K+ (Montra coins from our own chain reading, the rest from GMGN's list), then the 3 most traded of any size · display only, nothing is bought from here last 1 hour last 6 hours 
+ coin | market cap | age | 1 h | 24 h | what it does · why | X account | followed by | 
+ No coin between 6 and 24 hours old is worth $10K+ right now. | 
+ MOST TRADED in the last hour — any size, top 3 of the Montra coins 6 to 24 hours old that reached $5K | 
+ BOC fomo ☆ | $6.6K | 12 h | +5.4% | – | not read yet · traded $129 in the last hour · $2.2K since launch · 33 buys / 13 sells · peak $6.6K · no X account found (searched X for the contract 12 Dec, 07:14: 0 posts) | – | no X account | 
+ DANAKE fomo ☆ | $2.5K | 19 h | −0.2% | – | not read yet · traded $0 in the last hour · $8.6K since launch · 111 buys / 115 sells · peak $8.5K · no X account found (searched X for the contract 11 Dec, 22:51: 0 posts) | – | no X account | 
+ CHAMELEON fomo ☆ | $2.5K | 22 h | −0.2% | – | not read yet · traded $0 in the last hour · $4.8K since launch · 37 buys / 43 sells · peak $7.1K · no X account found (searched X for the contract 11 Dec, 22:40: 0 posts) | – | no X account | 
+
+
+[fastest movers] id=mv style="border-color:#06b6d4"> Fastest movers — coins more than 24 hours old biggest rise in the last 1 hour first · top 10 · Montra coins from our own chain reading, the rest from GMGN's list · $10K+ only · display only, nothing is bought from here last 1 hour last 6 hours 
+ coin | market cap | age | 1 h | 24 h | what it does · why | X account | followed by | 
+ PAPR fomo ☆ | $44.6K | 5 d | +13.2% | +30.5% | 1000x synthetic perps · Copy of HERMES; X account made on launch day site | @paprelysium · Spain (doubtful) · name changed 0× | X nobody · you follow: Bullrun_Gravano coinsolmaxi | 
+ FORN fomo ☆ | $16.5K | 3 d | +9.0% | +32.3% | Pay-per-use AI compute (image, video, 3D, voice) on Elysium; AI agents pay per request · No AI compute in the top 20; site shows an app with 5 models, documents and a GitHub · CODE: public GitHub read — 19 commits on 9–10 Dec, about 21,800 lines (API, website, GPU workers, 7 contracts); matches what the site says; its own README says the contracts are not deployed and not audited; first upload was after the coin launched · Risk: X account made on launch day; creator bought only 0.7 HYPE; nearer to AI than to
+ LEASH fomo ☆ | $354.1K | 17 d | +8.4% | −0.4% | not read yet | @getleash_app · | X spinor_ MBxxvv CyrusAbrahimX · you follow: Bullrun_Gravano Howling__Husky Degen_Hardy CyrusAbrahimX Altsteinn deg_ape | 
+ BLOB fomo ☆ | $1.02M | 33 d | +5.9% | +11.5% | not read yet | @blobthemascot · | X spinor_ · you follow: Drallio | 
+ Latch fomo ☆ | $22.6K | 10 d | +5.0% | +117% | not read yet | @LatchedPad · | X nobody · you follow: Cryptowonderful | 
+ ABLION fomo ☆ | $185.2K | 5 d | +3.8% | +54.5% | Uncensored AI chat (a working chat product on its own site) · Nothing to do with the Hyperliquid ecosystem; follows nobody and no watched account follows it · its site has a live chat, documents and a BUYBACKS page (not read) · PRICE: $72K at 12:22 on 11 Dec, $226K at 20:17 — the best mover of the day while filed here · Risk: 279 followers; creator bought 1.3 HYPE; no public code seen site | @abliondotai · Europe (doubtful) · name changed 2× | X nobody · you follow: Degen_Hardy Bullrun_Gravano | 
+ ICE fomo ☆ | $962.5K | 13 d | +3.6% | −26.9% | not read yet | @Icebergdotcash · | X CryptoTomYT analyzationz 0xOmnia chiefkeith1000 CaramelCoffee (team) HYPEconomist reisnertobias Hikkimori btcfx295 Sychype MBxxvv CyrusAbrahimX 0xBoobavelli Hydraze420 OGDfarmer FundamentalWolf rhnzvrgr · team found 3 · you follow: gem_detecter 0xOmnia frizzaud Hydraze420 MaisonGhost Yourpop8 STRYED0R BluntCap | 
+ OMBR fomo ★ | $20.0K | 10 d | +2.4% | +68.2% | Dark pool for large private trades on Elysium: ask for a price, get sealed quotes, both sides swap in one step · No dark pool / OTC desk in the top 20; the project code names this contract as its platform coin and gives it a job — lower fees for holders, and fees are used to buy the coin and burn it · CODE: public GitHub read — 37 uploads 2–7 Dec, 4 contracts with about 1,900 lines of tests, plus server and website (about 69,000 lines in all); lists its live contract addresses on Elysium · Risk: Fell from a
+ AGI fomo ☆ | $58.5K | 28 d | +1.5% | +2.1% | not read yet | @AgorianAI · | X CyrusAbrahimX Hydraze420 · you follow: Degen_Hardy Hydraze420 CyrusAbrahimX Mrkcrypt0 0xMo0n | 
+ PANTHEON fomo ☆ | $112.7K | 31 d | +0.8% | +84.5% | not read yet | @pantheonperps · | X spinor_ NEW | 
+
+
+Potential buys — new coins under 3 days old research list · checked 12 Dec 2026, 07:18 UK · read from each coin's X account and website only (no app used, no audit seen) · display only, nothing is bought from here · "you follow" read 09 Dec, 07:07 
+ coin | market cap | age | 1 h | 24 h | what it does · why | X account | followed by | 
+ POTENTIAL — under 3 days old, does something the top 20 do not | 
+ SOTTO fomo ★ | no price | – | – | – | Privacy layer (private balances, swaps, perps) · Fourth privacy project after UNSEEN, HYDE and NYX, but the only one with public code · CODE: public GitHub read — 3 repositories since 1 Dec, the largest code base found (client about 104,000 lines, contracts and circuits, tests with mainnet results); uploaded in a few big batches by one anonymous account · Risk: Crowded field; anonymous; not checked whether the code is copied from another privacy project site | United States (doubtful) · name changed 1× | – · you follow: duckingnator | 
+ NEW, NOT CHECKED YET — under 3 days old and $20K+ | 
+ KALOS fomo ☆ | $139.1K | 2 d | −1.7% | −29.8% | not read yet | @kalosfun · | X CryptoTomYT analyzationz TradeEvermor chiefkeith1000 fiatpsychopomp CaramelCoffee ElysiumEco HYPEconomist Hikkimori Sychype (team) MBxxvv CyrusAbrahimX rhnzvrgr · team found 1 | 
+ OLDER THAN 3 DAYS — still worth watching | 
+ SOLVE fomo ★ | $138.1K | 5 d | −2.2% | −5.4% | Hyperliquid outcome (prediction) markets turned into tokens on Elysium · First of its kind here; app layout with documents · CODE: no public GitHub found on its site or X account · Risk: Anonymous team; already $200K | @ResolveCash · United Arab Emirates · name changed 0× | X spinor_ · you follow: deg_ape Degen_Hardy I4NFTS InfoSpace_OG Flowslikeosmo | 
+ HERON fomo ☆ | $53.5K · last trade 2 h ago | 3 d | −0.2% | +0.4% | Swaps on the day's Hyperliquid liquidations, funding and HLP return · Nothing like it in the top 20 · CODE: no public GitHub found on its site or X account · Risk: X account has about 30 followers and 12 posts; no documents link found site | United States · name changed 0× | no X account | 
+ TOKOS fomo ☆ | $38.3K | 15 d | −6.9% | +177% | Hyperliquid funding as a rate you can trade: lock your funding at a fixed rate or take the floating side, settled in USDC on Elysium every hour · No funding-rate market in the top 20 (HERON covers nearby ground); its own website and documents show this coin contract; the site has an app with HYPE, BTC and ETH markets and documents · followed by @CyrusAbrahimX · CODE: no public GitHub found on its site · Risk: 15 days old and only about $25K after +220% in a day; what the coin does for holders has not been read; app not used by us; no audit seen; X account from 26 Nov with 655 followers; anonymous site | @tokosrate · · name changed 0× | X CyrusAbrahimX | 
+ RETAIN fomo ☆ | $31.4K | 4 d | −20.3% | +72.5% | Fixed-term HYPE loans (3, 7 or 14 days) against any Elysium coin, with no price feed and no liquidation · Second lending project after ISOB but a different design (nothing reads the coin price); the project code names this contract as its only official coin and uses it as the deposit a borrower posts to reserve a loan extension · CODE: public GitHub read — 5 uploads 7–9 Dec, 3 contracts (about 890 lines) and about 2,600 lines of tests; loan contract was published the day before the coin launched; says its first loan ran start to finish on Elysium · Risk: The loan contract takes no fee, so the coin earns nothing — it is only a deposit; no audit mentioned; one anonymous author; X account from 6 Dec with 170 followers; no watched account follows it; creator bought only 0.8 HYPE; on-chain claims not checked by us site | @retaincountxyz · · name changed 0× | X nobody | 
+ OMBR fomo ★ | $20.0K | 10 d | +2.4% | +68.2% | Dark pool for large private trades on Elysium: ask for a price, get sealed quotes, both sides swap in one step · No dark pool / OTC desk in the top 20; the project code names this contract as its platform coin and gives it a job — lower fees for holders, and fees are used to buy the coin and burn it · CODE: public GitHub read — 37 uploads 2–7 Dec, 4 contracts with about 1,900 lines of tests, plus server and website (about 69,000 lines in all); lists its live contract addresses on Elysium · Risk: Fell from a $124.4K peak; no audit mentioned; one anonymous author and no upload since 7 Dec; X account from 2 Dec with 231 followers; no watched account follows it; creator bought only 0.6 HYPE; the privacy part is another project code reused; on-chain claims not checked by us site | @ombriqtrade · · name changed 0× | no X account | 
+ LXM fomo ☆ | $17.0K | 4 d | −1.4% | −2.0% | Data service for AI agents: live prices, liquidity, launches and yields on Elysium, each answer signed · Followed by @MBxxvv at 02:38 on 10 Dec; no data service like it in the top 20 · CODE: no public GitHub found (its site is built by script; only partly readable) · Risk: @MBxxvv followed 8 Elysium accounts in 18 minutes that night, so the follow is a weak signal; only about $15K — under the $20K line; down from a $57K peak; its website has not been read yet | @LexiumElysium · | no X account | 
+ FORN fomo ☆ | $16.5K | 3 d | +9.0% | +32.3% | Pay-per-use AI compute (image, video, 3D, voice) on Elysium; AI agents pay per request · No AI compute in the top 20; site shows an app with 5 models, documents and a GitHub · CODE: public GitHub read — 19 commits on 9–10 Dec, about 21,800 lines (API, website, GPU workers, 7 contracts); matches what the site says; its own README says the contracts are not deployed and not audited; first upload was after the coin launched · Risk: X account made on launch day; creator bought only 0.7 HYPE; nearer to AI than to Hyperliquid trading site | @fornacia · Europe · name changed 0× | X nobody | 
+ ARGO fomo ☆ | $15.9K | 3 d | −2.4% | −21.4% | Trading vaults on Hyperliquid whose rules are enforced by contract · Rule-enforced vaults are new; close to LiquidV's idea · CODE: no public GitHub found on its site or X account · Risk: Not live — vaults open 11 Dec; about 30 followers site | South America · name changed 0× | no X account | 
+ TRADION fomo ☆ | $8.0K | 3 d | −21.0% | −21.0% | League where AI trading agents compete on Hyperliquid with their own money · No league product in the top 20 · CODE: no public GitHub found on its site or X account · Risk: X account made on launch day; white paper only; very early site | United States · name changed 0× | no X account | 
+ ISOB fomo ☆ | no price | – | – | – | Lending, with loan limits set from Hyperliquid order-book depth · No lending in the top 20; site shows borrow, lend and market pages · CODE: public GitHub read — 161 commits since 30 Nov, lending contracts with tests, 13 deploy scripts, keeper and a self-run security review; names this coin and the Elysium chain; one anonymous author · Risk: Anonymous; code not audited by an outside firm site | Switzerland · name changed 0× | – · you follow: Bullrun_Gravano game_for_one Degen_Hardy | 
+ TANGENT fomo ☆ | no price | – | – | – | Market maker that quotes Elysium coins at the Hyperliquid price and hedges every trade · App, documents and a public Hyperliquid hedge account to check · CODE: no public GitHub found on its site or X account · Risk: Anonymous; location marked doubtful by X site | United States (doubtful) · name changed 1× | – · you follow: deg_ape Degen_Hardy | 
+ BALLAST fomo ☆ | no price | – | – | – | Changes the leverage of an open Hyperliquid position without closing it · Named builder; a tool nobody else offers · CODE: no public GitHub found on its site or X account · Risk: Narrow use site | United States (doubtful) · name changed 1× | – · you follow: Degen_Hardy | 
+ PROP fomo ★ | no price | – | – | – | PropAMM vault: one pool that quotes HYPE / USDC swaps at the Hyperliquid price plus a hedge cost · Same idea as TANGENT, but the only one of the three (TANGENT, CoreAMM, PROP) with public code; its own website shows this coin contract · CODE: public GitHub read — 27 commits 3–10 Dec, one vault contract (498 lines) and a router, about 620 lines of tests; says the vault went live on Elysium on 7 Dec; no owner function that takes deposits out was found (the owner can pause, change fees within caps and change the price signer) · Risk: The code does not mention the PROP coin at all — nothing ties the coin to the vault earnings; unaudited by its own word; hedging not live yet; one anonymous author; X account from 3 Dec with 117 followers; no watched account follows it site | @usepropium · · name changed 0× | – | 
+ NOT potential — copies, crowded, or outside the ecosystem | 
+ HERMES fomo ★ | $256.3K | 5 d | −14.3% | +37.5% | 1000x perps against the house · First of its kind here, but a house-edge betting product with an anonymous team | @hermesliquid · Southeast Asia (doubtful) · name changed 0× | X spinor_ NEW · you follow: Ga__ke Degen_Hardy Bullrun_Gravano DipWheeler IcedKnife iruletrenches | 
+ ABLION fomo ☆ | $185.2K | 5 d | +3.8% | +54.5% | Uncensored AI chat (a working chat product on its own site) · Nothing to do with the Hyperliquid ecosystem; follows nobody and no watched account follows it · its site has a live chat, documents and a BUYBACKS page (not read) · PRICE: $72K at 12:22 on 11 Dec, $226K at 20:17 — the best mover of the day while filed here · Risk: 279 followers; creator bought 1.3 HYPE; no public code seen site | @abliondotai · Europe (doubtful) · name changed 2× | X nobody · you follow: Degen_Hardy Bullrun_Gravano | 
+ PAPR fomo ☆ | $44.6K | 5 d | +13.2% | +30.5% | 1000x synthetic perps · Copy of HERMES; X account made on launch day site | @paprelysium · Spain (doubtful) · name changed 0× | X nobody · you follow: Bullrun_Gravano coinsolmaxi | 
+ CoreAMM fomo ☆ | $15.8K | 3 d | −2.5% | +1.2% | Prop AMM quoting the HyperCore price · Copy of TANGENT | Europe · name changed 0× | no X account | 
+ WORM fomo ☆ | no price | – | – | – | Agent Wormhole: security layer for AI agents that spend money (checks a payment before it is signed, scans for hidden instructions, caps what an agent can trade) · DUMPED: $94.4K peak to about $3K within two hours of launch. The real Agent Wormhole project is genuine (237 code uploads since July), but its own code says its $WORM coin is on Robinhood Chain — nothing in the code or documents names an Elysium coin. The only link to this coin was the contract shown in the X bio at 05:57 · Risk: Creator bought 78.8 HYPE at launch; who sold has not been checked site | – | – | 
+ STRKALOS fomo ☆ | no price | – | – | – | Coin on the Evermor launchpad using the X link of Kalos (a launchpad and sniper for Elysium, still a testnet preview) · WARNING: the contract in Kalos’s own X bio is a different coin, $KALOS (0xe792…4384), NOT this one (0x4f21…29df) — nothing from the project names STRKALOS; it may be related (a staking or strategy coin) but that is not shown anywhere we read. Kalos itself is real: 8,600 followers, account from Sep 2026, followed by 12 of your watched accounts · Risk: Not proven to be the project’s coin; Kalos site says testnet, no real value yet site | @kalosfun · · name changed 0× | – | 
+ NYX | no price | – | – | – | Private DeFi (balances, swaps, perps) · Another privacy copy; 'coming' only | – | – | 
+ Diogenes fomo ☆ | no price | – | – | – | Perps and prediction markets · Same ground as SOLVE and HERMES | France · name changed 0× | – | 
+ pumpmas fomo ☆ | no price | – | – | – | Christmas meme coin · No product; its X link is @PumpfunEco, a big Pump.fun account that has nothing to do with the coin | – | – | 
+ GRYD fomo ☆ | no price | – | – | – | Coin using the name of an Indian Web3 community (GRYD, a Polkadot-funded builders group) · Its X link is that community's 2023 account, which says nothing about Elysium or Hyperliquid — a borrowed identity; based in India site | India (from its own bio) | – | 
+ CRASHCAT fomo ☆ | no price | – | – | – | Cat meme coin from a Robinhood-chain community · A meme with no product for Elysium; the contract in its X bio is a different address (its Robinhood-chain coin) site | – | – | 
+ ELYSION fomo ☆ | no price | – | – | – | Token launchpad (another one, after Montra, Ascend, Evermor and Latch) · WARNING: the contract in its X bio (0x55a1…cbfc) is NOT the coin on the list (0x124b…ac07) — this may be an imitation using the real project's X link; website could not be read | – | – | 
+ ELYPX fomo ☆ | no price | – | – | – | Uses the X link of Elypx402, an AI-agent payments project · WARNING: the contract shown on that project's website (0xE8c5…8e41) is NOT the coin on the list (0x4c88…6f41) — looks like an imitation of the real project site | – | – | 
+ epacc fomo ☆ | no price | – | – | – | Pepe meme playing on the e/acc coin · Meme; X account has 13 followers and 2 posts; WARNING: the contract on its own website (0x5247…8202) is NOT the coin on the list (0xec32…bf5b) | – | – | 
+ CHAMELEON fomo ☆ | no price | – | – | – | Story / meme coin about a trading desk 'before Hyperliquid' · No product — the site is a story page with a buy link; contract on the site matches the listed coin; X account from 5 Nov, 675 followers; followed by @spinor_ and @Hydraze420; rose about 46× in one hour on 10 Dec site | – | – | 
+ AGI #2 fomo ☆ | no price | – | – | – | A second coin called AGI (the real one launched 13 Nov), using the X link of Agorian · Imitation: appeared 10 Dec 06:52 at +2,810% in its first hour, reached about $337K and was off the list within the hour site | – | – | 
+ GAC fomo ☆ | no price | – | – | – | Coin using the X link of GA Crypto, a crypto promotion account · No product — the X link is a 2020 promoter account with about 49,600 followers and a link page; nothing ties it to this coin; first-hour spike | – | – | 
+ KMEOW fomo ☆ | no price | – | – | – | Cat meme coin · No product: no website; its X account was made on 7 Dec, has about 50 followers and 18 posts, and its bio is only the contract address; no watched account follows it. Rose 182% in one hour on 10 Dec | @KmeowEly · | – | 
+
+Dev book — creator bought 20+ HYPE at launch, sell at 2x 1 HYPE a buy · paper only · since 06 Dec, 14:40 UK 
+ Creator bought 20+ HYPE DEV20 +0.80 HYPE 
+ buys 1 s after launch · sells everything when the price is 2× the buy price · no stop · if it has not doubled after 30 minutes it is sold at its price then (was 24 h until 07 Dec 08:05 — every coin that doubled in the replay did so within 20 minutes).
+
+ 20+ launches seen 82 3-buyer check: passed 68 · failed 14 
+
+ entry | exit | buys | won | net HYPE | avg | ex-best | 
+
+ at launch | 2x sell at 2x · no stop | 82 | 36 | +0.80 | +1% | -1.07 | 
+
+ after 3 buyers | 2x sell at 2x · no stop | 68 | 28 | -3.47 | -5% | -5.34 | 
+
+ at launch | 1.5x sell at 1.5x · no stop (since 06 Dec, 22:00) | 75 | 49 | +6.92 | +9% | +5.05 | 
+
+ at launch | runner 40% trail (comparison) | 82 | 16 | -11.74 | -14% | -17.91 | 
+
+ after 3 buyers | runner 40% trail (comparison) | 68 | 11 | -13.22 | -19% | -19.39 | 
+ 
+ Combined — creator bought 4+ HYPE at launch more trades · the same paper buys as the 4–10, 10–20 and 20+ books added up · since 06 Dec, 14:40 UK (1.5x rows since 06 Dec, 22:00) 
+ Creator bought 4+ HYPE DEV4+ -48.38 HYPE 
+ buys 1 s after launch · no stop · sold after 30 minutes if the target is not hit (24 h until 07 Dec 08:05). Replays before it started, sell at 2x: −27.8 HYPE on 129 buys (4 Dec 09:30 – 6 Dec 13:40) and −3.7 on 59 buys (5 Dec 13:40 – 6 Dec 21:44); the 10–20 part lost in both. Watch the parts, not only the total.
+
+ creator's buy | exit | buys | won | net HYPE | avg | ex-best | 
+
+ all 4+ | 2x sell at 2x · no stop | 534 | 124 | -48.38 | -9% | -52.17 | 
+
+ all 4+ | 1.5x sell at 1.5x · no stop | 512 | 190 | -30.86 | -6% | -32.73 | 
+
+ all 4+ | runner 40% trail (comparison) | 534 | 49 | -129.39 | -24% | -135.56 | 
+
+ &nbsp;&nbsp;4–10 HYPE | 2x | 273 | 34 | -37.09 | -14% | -40.89 | 
+ | 1.5x | 269 | 54 | -36.47 | -14% | -37.38 | 
+ &nbsp;&nbsp;10–20 HYPE | 2x | 179 | 54 | -12.09 | -7% | -13.53 | 
+ | 1.5x | 168 | 87 | -1.31 | -1% | -2.10 | 
+ &nbsp;&nbsp;20+ HYPE | 2x | 82 | 36 | +0.80 | +1% | -1.07 | 
+ | 1.5x | 75 | 49 | +6.92 | +9% | +5.05 | 
+ 
+ 
+
+Live trader LIVE — real money 0.17 HYPE a buy · creator bought 20+ HYPE · sells at 1.5× or after 30 min · at most 3 open · no daily stop — the wallet is the limit · looks every 400 ms 
+ wallet 0xb8bbda…e83c · 0.529 HYPE repeat-launcher guard: 0 on watch private RPC line on LIVE today +0.000 HYPE · 0 buys LIVE all −0.920 · 68 trades · 19 won dry all +1.010 · 40 trades · 14 won dry since the 20+ rule (08 Dec, 04:30) +0.000 · 0 trades · 0 won 
+ Dry run Start trading Pause trading Sell everything now 
+ No open positions.
+ last trades | | creator buy | bought | after launch | sold because | held | result HYPE | | speed and fill (real trades) | 
+ QORR 0x248840… Axiom fomo | LIVE | 21.8 | 11 Dec, 18:25 | 0.1 s | 1.5x target | 1.1 min | +0.222 | +131% | in: ~0.8 s after launch, confirmed in 0.2 s, 101% of paper quote · out: 1.3 s from signal, 153% of quote | 
+ LIQUID 0x6aec49… Axiom fomo | LIVE | 46.0 | 11 Dec, 15:59 | 0.3 s | time limit | 30 min | −0.138 | -81% | in: ~1.4 s after launch, confirmed in 0.2 s, 118% of paper quote · out: 1.4 s from signal, 101% of quote | 
+ QORR 0x8708ea… Axiom fomo | LIVE | 37.6 | 11 Dec, 15:24 | 0.3 s | 1.5x target | 0.5 min | +0.073 | +43% | in: ~0.9 s after launch, confirmed in 0.2 s, 101% of paper quote · out: 1.3 s from signal, 97% of quote | 
+ Elytrae 0x66822a… Axiom fomo | LIVE | 22.1 | 10 Dec, 20:41 | 0.3 s | 1.5x target | 1.1 min | +0.075 | +44% | in: ~0.9 s after launch, confirmed in 0.2 s, 101% of paper quote · out: 1.3 s from signal, 101% of quote | 
+ EQUATOR 0x1fead0… Axiom fomo | LIVE | 24.3 | 10 Dec, 11:24 | 0.0 s | time limit | 30 min | −0.104 | -61% | in: ~0.7 s after launch, confirmed in 0.2 s, 101% of paper quote · out: 1.3 s from signal, 101% of quote | 
+ VOID 0x266e0c… Axiom fomo | LIVE | 22.0 | 10 Dec, 11:17 | 0.1 s | time limit | 30 min | −0.101 | -59% | in: ~0.8 s after launch, confirmed in 0.2 s, 100% of paper quote · out: 1.3 s from signal, 100% of quote | 
+ WORM 0xed89eb… Axiom fomo | LIVE | 78.8 | 10 Dec, 05:07 | 0.1 s | 1.5x target | 6.5 min | +0.076 | +45% | in: ~0.9 s after launch, confirmed in 0.2 s, 101% of paper quote · out: 1.3 s from signal, 101% of quote | 
+ EQUATOR 0x6b9036… Axiom fomo | LIVE | 20.9 | 09 Dec, 21:39 | 0.1 s | time limit | 30 min | −0.099 | -58% | in: ~0.7 s after launch, confirmed in 0.2 s, 100% of paper quote · out: 1.3 s from signal, 100% of quote | 
+ VELLE 0xc35c53… Axiom fomo | LIVE | 21.9 | 09 Dec, 21:24 | 0.2 s | time limit | 30 min | −0.105 | -62% | in: ~0.8 s after launch, confirmed in 0.2 s, 102% of paper quote · out: 1.3 s from signal, 102% of quote | 
+ EAI 0x96ad08… Axiom fomo | LIVE | 30.8 | 09 Dec, 20:32 | 0.2 s | time limit | 30 min | −0.117 | -69% | in: ~1.0 s after launch, confirmed in 0.2 s, 100% of paper quote · out: 1.3 s from signal, 100% of quote | 
+ EA 0xcfab6d… Axiom fomo | LIVE | 28.9 | 09 Dec, 20:33 | 0.1 s | 1.5x target | 0.2 min | +0.088 | +52% | in: ~0.8 s after launch, confirmed in 0.2 s, 101% of paper quote · out: 1.3 s from signal, 105% of
+update.log: 2026-12-11T22:40:02Z updated to 91b2547, restarted || 2026-12-11T23:20:01Z updated to 08a99ad, restarted || 2026-12-11T23:25:02Z updated to efdc05d, restarted || 2026-12-12T07:20:01Z updated to 8d63d57, restarted
+crowd box not on the page
+
+Other launchpads — counted only no buys, no paper trades · every new pool that is not a Montra coin paired with plain HYPE · counting since 07 Dec, 18:45 UK · 5573 pools so far 
+ Same measurement as the crowd books above: buys in the first 60 seconds after launch, then whether the price doubled within 30 minutes of the 60-second price. "5× later" = five times the 60-second price within 6 hours (only followed for pools with 5+ early buys). The first row is our own Montra coins for comparison (it has no 5× count). Prices are relative to whatever the coin is paired with.
+ launchpad | paired with | new pools | no buy in 60 s | 1–9 buys | 10–29 buys | 30+ buys | 5× later | notes | 
+ Montra | HYPE | 26750 | 24540 | 1674 → 41 doubled (2%) | 386 → 40 doubled (10%) | 150 → 20 doubled (13%) | – | our books — for comparison | 
+ no launchpad hook | HYPE | 3735 | 2997 | 276 → 2 doubled (1%) | 457 → 181 doubled (40%) | 5 → 2 doubled (40%) | 6 | 185 second pools of Montra coins · made through 0x1d1c51b9… ×467, 0x89749062… ×1 | 
+ others | wrapped HYPE | 509 | 0 | – | – | – | 0 | | 
+ Montra | MONTRA | 339 | 308 | 29 → 3 doubled (10%) | 2 → 0 doubled | – | 2 | made through 0x38d3ef3a… ×7 | 
+ Montra | KNTQ | 224 | 187 | 27 → 0 doubled (0%) | 4 → 0 doubled | 6 → 1 doubled (17%) | 0 | made through 0x38d3ef3a… ×14, 0xc36d3e65… ×1 | 
+ hook 0x3ea958… | HYPE | 222 | 208 | 13 → 0 doubled (0%) | 1 → 0 doubled | – | 0 | made through 0xcb78d586… ×1 | 
+ no launchpad hook | USDC | 158 | 149 | 9 → 2 doubled (22%) | – | – | 4 | 59 second pools of Montra coins | 
+ Ascend | wrapped HYPE | 127 | 34 | 60 → 0 doubled (0%) | 19 → 0 doubled (0%) | 14 → 2 doubled (14%) | 2 | made through 0x63f6a8a8… ×29, 0x3c2a6c62… ×1 | 
+ hook 0x9ab821… | HYPE | 44 | 38 | 6 → 1 doubled (17%) | – | – | 1 | made through 0x1331ede3… ×1 | 
+ Montra | not worked out | 42 | 0 | – | – | – | 0 | | 
+ hook 0xe42336… | USDC | 40 | 40 | – | – | – | 0 | | 
+ hook 0xe7f061… | HYPE | 17 | 13 | 4 → 0 doubled | – | – | 0 | made through 0x14efd62b… ×1 | 
+ Montra | EQANT | 17 | 16 | 1 → 0 doubled | – | – | 0 | | 
+ hook 0xcf821e… | HYPE | 10 | 9 | 1 → 0 doubled | – | – | 0 | made through 0x826322b5… ×1 | 
+ hook 0xecf4c0… | HYPE | 10 | 6 | 2 → 0 doubled | 1 → 1 doubled | 1 → 0 doubled | 1 | made through 0x2f827c18… ×2 | 
+ launched (UK) | launchpad · pair | coin | buys / sells in 60 s | now vs 60-s price | best | 
+ 11 Dec, 23:51 | Ascend · wrapped HYPE | MON | 41 / 9 | 1.00× | 1.00× | 
+ 11 Dec, 22:45 | Ascend · wrapped HYPE | MON | 44 / 9 | 1.00× | 1.00× | 
+ 11 Dec, 21:53 | Ascend · wrapped HYPE | ARC | 42 / 10 | 1.00× | 1.00× | 
+ 11 Dec, 21:33 | Ascend · wrapped HYPE | EAY | 20 / 4 | 1.00× | 1.00× | 
+ 11 Dec, 14:18 | Ascend · wrapped HYPE | BINGU | 42 / 9 | 1.00× | 1.00× | 
+ 10 Dec, 21:48 | Montra · KNTQ | HGATE | 42 / 14 | 0.57× | 3.11× | 
+ 10 Dec, 19:18 | Ascend · wrapped HYPE | ZELT | 71 / 62 | 0.55× | 1.00× | 
+ 10 Dec, 19:13 | Ascend · wrapped HYPE | BOB | 38 / 2 | 0.87× | 4.10× | 
+ 10 Dec, 17:57 | Ascend · wrapped HYPE | Equator | 27 / 9 | 1.00× | 1.00× | 
+ 10 Dec, 17:26 | Ascend · wrapped HYPE | 123 | 26 / 6 | 1.00× | 1.00× | 
+ 10 Dec, 16:59 | no launchpad hook · HYPE | $EWALLET | 35 / 0 | 2.28× | 2.33× | 
+ 10 Dec, 01:00 | Ascend · wrapped HYPE | PAIRD | 20 / 0 | 0.71× | 1.81× | 
+ 09 Dec, 21:13 | Ascend · wrapped HYPE | TEST | 30 / 7 | 0.99× | 1.00× | 
+ 09 Dec, 20:58 | no launchpad hook · HYPE | $WAGMI | 24 / 0 | 4.69× | 4.69× | 
+ 09 Dec, 20:55 | Ascend · wrapped HYPE | ASCENDED | 26 / 36 | 0.85× | 1.43× | 
+ 
+pair coins learned: MONTRA 0x063f7cc5339f92a5fd7baf3d22233044fda1f327, KNTQ 0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0, USDC 0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65, EQANT 0x529f5b123d6782f0a09f59587bc87d86adc65652, wQQQx 0x9039ebd84ee2a0e198eb265e692390762995872c, wSPYx 0x437c847644ff22cbcf0ea56896aa25504aad93b4, PURL 0x457faaa6d014f592922ab0e5094f6432717612c6, PURL 0x61c5b2b9aeac79dd21944d3acf97871b31dbfd37, EQTSLA 0x7559191f12413d122493fe43de6d0b4544c6579f, KALOS 0xe792555c82f3992d33311c6f81ac27d6f0b44384, wNVDAx 0x11265018bf2d5a99fb71efae73ad670203c1df44 · pools being followed: 22
+made through: 0x00000000 0x00000000 {"0x1d1c51b9d07fd27d36412a2b66cc23d19eb3e518":467,"0x89749062f16233b74cc057b50d9adf49833f420c":1,"0x02730a2310620baf9d71049d3aee594550e6335c":1}
+made through: 0xe7f06138 0x00000000 {"0x14efd62bb61680fda97433d86c69eff9e8bf7199":1}
+made through: 0xe0def422 0xba876237 {"0x63f6a8a8d0257c0363251a50cde8a8b1046e4d19":29,"0x3c2a6c62f616b60170fbc673549352bca7c0bfc7":1,"0x677309ef050f60df44a5f4be17b5c19ec33ac469":1,"0x2e5657f680a0fe70f24172bc712328a2aaf97f24":1,"0x02c8c744a655d2e1e6efd8d7f6de54ab1a170480":1,"0x96652d82aec33e1de8396fa56b51ad2b42320adb":1,"0x97ae2b762f3e0aa1577c6cf88345afdd5a1cc986":1,"0x95be70a5c571e4733298a0ebef98ec66aab36a98":1}
+made through: 0xcf821ef0 0x00000000 {"0x826322b5cadd357a1fbd8c7c5df72736727805c3":1}
+made through: 0x6b1216a4 0x063f7cc5 {"0x38d3ef3a06d18fa3286fb5deafe611be725fcd15":7}
+made through: 0x3ea9581a 0x00000000 {"0xcb78d5868dd3f964d2b97457591cb3b443724d86":1}
+made through: 0x6b1216a4 0xe45a355d {"0x38d3ef3a06d18fa3286fb5deafe611be725fcd15":14,"0xc36d3e653b51b83739b81bbd3b505ee5a9f6f168":1,"0xaaa83eed4d5f176bf3029705dc936ca6c9c021fd":1}
+made through: 0x9ab821df 0x00000000 {"0x1331ede3432dd5e71a0e84921541951624bad62e":1}
+made through: 0xe0def422 0xe45a355d {"0x63f6a8a8d0257c0363251a50cde8a8b1046e4d19":1}
+made through: 0x88076e27 0x00000000 {"0x6c64bbd99124b36fd118ec530e85d3aed5a6c4ec":4}
+made through: 0xb67656ce 0x00000000 {"0xa338c80bbec54f3439f6af22d21723226abc48bd":2}
+made through: 0x3ab88ddc 0x00000000 {"0x3ab88ddc3cf2a012af88b60828edb4553697e5dc":1}
+made through: 0xecf4c03a 0x00000000 {"0x2f827c18aa3daff21ccdfc626cb944eaf0418997":2}
+made through: 0xecf4c03a 0xe45a355d {"0x2f827c18aa3daff21ccdfc626cb944eaf0418997":1}
+topErr 4 last failure: RATE_LIMIT_BANNED @16:21:04
+finished 2026-12-12 18:39:52 UTC (exit 0)

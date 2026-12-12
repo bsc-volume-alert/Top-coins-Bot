@@ -1,0 +1,14 @@
+job xw174319 · montra_xwho.mjs DB KINETRA · started 2026-12-12 17:44:01 UTC
+watch list on the server: 56 accounts with a saved follow list
+
+===== KINETRA · 0xa0124a382a284b2c81e8ee379dbf2fe263484936 · from our pool list: launched 2026-12-12 13:09 · creator bought 0.6 HYPE · 495 buys / 143 sells
+  X account @Kinetratrade (from GMGN's listing) · 61 followers · follows 12 · account created 2026-12-08T09:50:41.000000Z · posts 41 · "Kinetra is the tokenized AI inference and agent-economy protocol on Elysium. Powered by @VeniceAI"
+  followed directly by watched accounts: NONE of the 56
+  it follows 12 accounts · watched accounts among them: @chiefkeith1000, @0xOmnia, @Kinetiq_xyz, @Enter_Elysium
+  team: no account it follows names @Kinetratrade in its bio
+    website https://kinetra.trade/ · http 200 · 2319 bytes · title "Kinetra · The inference layer for the agentic economy on Elysium" · description "Tokenized AI inference with $FUEL and an autonomous agent launchpad on Elysium Chain. Agents that fund their own intelligence."
+    visible text (64 chars): "Kinetra · The inference layer for the agentic economy on Elysium"
+    links to docs / code / app / audit / chat: none found in the page source  ← very little text: the page is probably built by script in the browser, so this read cannot see the content
+
+credits used about 54 ($0.001)
+finished 2026-12-12 17:44:02 UTC (exit 0)

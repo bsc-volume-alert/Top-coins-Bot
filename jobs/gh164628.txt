@@ -1,0 +1,12 @@
+job gh164628 · montra_ghfind.mjs DB 0 PANTHEON pantheonperps.com · started 2026-12-12 16:47:15 UTC
+GMGN list read 2026-12-12 16:47 UTC · top 0 by market cap + 1 research-list coins not in that top 0
+
+===== list PANTHEON · 0x892723bf41f2e1af70adb1ff19036810888473a3 · $110.9K · 31 d old
+  X: @pantheonperps · 645 followers · "Every market under one dome. Perps on Elysium coins, from fresh launches to memecoins. Plus crypto & stocks. 0x892723bf41f2e1af70adb1ff19036"
+  website: https://pantheonperps.com/ · http 200 · 5250 bytes
+  CONTRACT ON ITS OWN SITE: not found in the page, 1 scripts or 0 docs pages read
+  docs / app / audit links on the page: none in the page source · scripts read 1 · docs pages read 0
+  GITHUB: none found
+
+X profile reads: 1
+finished 2026-12-12 16:47:15 UTC (exit 0)

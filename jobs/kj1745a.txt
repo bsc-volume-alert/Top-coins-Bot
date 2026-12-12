@@ -1,0 +1,30 @@
+job kj1745a · burst_replay.mjs DB 5e9706183d NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump 081230 081412 20261211 600 57.2 · started 2026-12-12 17:34:22 UTC
+ENGINE REPLAY on NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump — 2026-12-11 081230 → 081412 UK · 1166 swaps · engine 5e9706183d · rule 10 buyers / +15 SOL / +10% in 10 s · hold 30 s · stop 12% · landing 600 ms · times are block-derived (200 ms a block)
+
+1. LIVE (as it happened): swaps 1166 · duplicates dropped 0 · late 0 · stale events 0 · signals 1
+  SIGNAL 08:13:27.000 at $857K — 10 buyers, 46.5 SOL net, +19% · 8.6 s after the first buy of its window
+  BUY fills 08:13:27.600 at $859K (+0% vs signal price)
+  SELL decided 08:13:59.000 — 30 s · lands 08:13:59.600 at $2102K = +136% after fees
+  prints from the fill to the sell decision (time | buy/sell | SOL | price | vs entry):
+    08:13:28.600 | buy | 0.03 | $24K | -97%
+    08:13:28.600 | buy | 0.03 | $22K | -97%
+    08:13:28.600 | buy | 0.03 | $16K | -98%
+    08:13:28.600 | buy | 0.03 | $27K | -97%
+    08:13:28.600 | buy | 0.03 | $14K | -98%
+    08:13:28.800 | buy | 0.03 | $15K | -98%
+    08:13:28.800 | buy | 0.03 | $16K | -98%
+  single prints 12%+ under entry in the 30 s after the fill: 11 of 1022 — e.g. buy 0.03 SOL at $24K, buy 0.03 SOL at $22K, buy 0.03 SOL at $16K, buy 0.03 SOL at $27K
+
+2. FEED STALLS for 3 s starting 1 s before the signal (swaps arrive in a lump afterwards): swaps 1166 · duplicates dropped 0 · late 24 · stale events 1 (longest 3200 ms) · signals 1
+  signal at 08:13:27.000 ($857K) NOT traded: feed just recovered
+
+3. WHOLE TAPE delivered 5 s late (catch-up / replay): swaps 1166 · duplicates dropped 0 · late 1166 · stale events 0 · signals 1
+  signal at 08:13:27.000 ($857K) NOT traded: late data (replay)
+
+4. EVERY SWAP delivered twice: swaps 1166 · duplicates dropped 1166 · late 0 · stale events 0 · signals 1
+  SIGNAL 08:13:27.000 at $857K — 10 buyers, 46.5 SOL net, +19% · 8.6 s after the first buy of its window
+  BUY fills 08:13:27.600 at $859K (+0% vs signal price)
+  SELL decided 08:13:59.000 — 30 s · lands 08:13:59.600 at $2102K = +136% after fees
+
+rows 11648 · about 1170 credits · 6s
+finished 2026-12-12 17:34:28 UTC (exit 0)

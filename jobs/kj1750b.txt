@@ -1,0 +1,26 @@
+job kj1750b · burst_replay.mjs DB 1f02cd8e72 NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump 081230 081412 20261211 600 57.2 · started 2026-12-12 17:36:37 UTC
+BOT-CODE REPLAY on NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump — 2026-12-11 081230 → 081412 UK · 11648 transactions → 1137 swaps on this coin (157 transactions not counted as swaps: paid in another token or coin-for-coin; 33 swaps on other coins) · of them under 0.05 SOL: 64 · code 1f02cd8e72 · rule 10 buyers / +15 SOL / +10% in 10 s · hold 30 s · stop 12% · landing 600 ms · times shown as minutes:seconds counted in blocks from the start of the window
+
+1. LIVE (as it happened): swaps 1137 · duplicates dropped 0 · late 0 · stale events 0 · signals 1
+  SIGNAL 13:25.000 at $856K — 10 buyers, 46.5 SOL net, +19%
+  BUY fills 13:25.600 at $859K (+0% vs signal price)
+  SELL decided 13:57.000 — 30 s · lands 13:57.600 at $2089K = +135% after fees
+
+2. FEED STALLS for 3 s starting 1 s before the signal (swaps arrive in a lump afterwards): swaps 1137 · duplicates dropped 0 · late 14 · stale events 1 (longest 3200 ms) · signals 1
+  signal at 13:25.000 ($856K) NOT traded: feed just recovered
+
+3. WHOLE TAPE delivered 5 s late (catch-up / replay): swaps 1137 · duplicates dropped 0 · late 1137 · stale events 0 · signals 1
+  signal at 13:25.000 ($856K) NOT traded: late data (replay)
+
+4. EVERY SWAP delivered twice: swaps 1137 · duplicates dropped 1137 · late 0 · stale events 0 · signals 1
+  SIGNAL 13:25.000 at $856K — 10 buyers, 46.5 SOL net, +19%
+  BUY fills 13:25.600 at $859K (+0% vs signal price)
+  SELL decided 13:57.000 — 30 s · lands 13:57.600 at $2089K = +135% after fees
+
+5. THE −12% STOP ON THE REAL TAPE (position forced open at a high print; prints of 0.05+ SOL count)
+  entry $2207K at 13:45.800: first single print 12%+ under → 13:47.800 (2.0 s, print 124, $1855K = -16%) · the bot's stop → stop 12% at 13:47.800 (2.0 s, print 126), middle of last five $1869K = -15% → 0.0 s and 0.7 points after the single print
+  entry $2193K at 13:55.200: first single print 12%+ under → 13:59.600 (4.4 s, print 46, $1861K = -15%) · the bot's stop → stop 12% at 13:59.600 (4.4 s, print 48), middle of last five $1895K = -14% → 0.0 s and 1.6 points after the single print
+  entry $2000K at 13:49.800: first single print 12%+ under → none in the data · the bot's stop → not reached in the data
+
+rows 11648 · about 1170 credits · 6s
+finished 2026-12-12 17:36:44 UTC (exit 0)

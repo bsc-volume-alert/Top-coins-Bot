@@ -1,0 +1,59 @@
+job jt183659 · jd_daily.mjs DB 24 · started 2026-12-12 18:37:27 UTC
+DAILY TRACKER — last 24 h (11 Dec, 18:37 → 12 Dec, 18:37 UK)
+1. JACK'S PUBLIC WALLET: signed 404 transactions · first-bought 50 coins · 220.7 SOL in → 108.3 out · active 21:25–09:48
+2. WHO BUYS BEFORE HIM: the known bundle (3+ of the 7) was ahead of him on 47 of 50 coins (94%) · coin age at his buy: median 16 s (launch seen on 50)
+   wallets ahead of him on half or more of his coins: wallet | what it is | coins ahead (share) | median slots ahead | median SOL | bought in the SAME BLOCK as 3+ bundle wallets
+   6QGRJVuAGg9AGLLSf5HvFd7KCYV1Hfb43xkGjo8eHcYx | bundle A2 | 48 (96%) | 63 | 2.38 | 46
+   ENGkTtUanFtqD5avHk5jJARwZNz5DX1AZ8TGQqASw8CT | bundle A3 | 48 (96%) | 60 | 2.45 | 47
+   BUNCsjq3mTPho1cnBqsz8F3tZNRewhJft5oD38m1rsEP | bundle B3 | 47 (94%) | 63 | 2.36 | 46
+   ENmPKafBRwEkXoApr3zDoZMbr3LQmo1DigxX8ib9ynHS | bundle B2 | 47 (94%) | 62 | 2.50 | 47
+   HSeCG7T2KCTuVAARGXZuxBNZg6pas1EdJdjn7Xyy1ENB | bundle A1 | 47 (94%) | 60 | 2.39 | 46
+   5m1GCXJqvYv9wC5qf8njetG39pBwCSTb11XwY3sQkW7a | bundle A4 | 47 (94%) | 62 | 2.47 | 47
+   HUVgCACkyBREwS2NcCWKvPHiMEX6ifV4SQ27QGjK1qV4 | bundle B1 | 47 (94%) | 60 | 2.48 | 47
+   DHr6UAXDTjY7rwdqWZy6c6mPWzeHs94btnbbNQ3v1qRr | launcher | 46 (92%) | 74 | 6.14 | 0
+   55zWLAZpsDUxGHRv1DifTUz6yBb4ZBWzJnoZRLMys6Af | launch wallet | 46 (92%) | 74 | 1.84 | 0
+   8KqruPiEAxr8prTSVkP14XG95WAVwpgey1nndpZEY4wW | launch wallet | 46 (92%) | 74 | 1.88 | 0
+   EVNLe3KYV55MAm4DCnrYk5dxr873fmoPosrGxSsp3qWy | launch wallet | 46 (92%) | 74 | 1.52 | 0
+   gP9rFwXWk6imyzeCQ3HGFjSUam1H7aMrmrUBJU46PwH | launch wallet | 46 (92%) | 74 | 1.36 | 0
+   E2tQsWbCmCDcZi8VKYxodb4Dimq1snkd13hnPVASRsce | launch wallet | 46 (92%) | 74 | 1.27 | 0
+   haqq6qnVBCZt97amh9VUFZRFCkD6NJxoYifacCuqqqq | sniper | 46 (92%) | 73 | 0.25 | 0
+   Dy199LkgDbGLh9qED8pNVNdnnjf3WWwZf5RZtESk8h81 | NEW | 38 (76%) | 75 | 0.05 | 0
+   EmAvjuW9Va1q3Ez75rW1smhaBsnh6nQfo3S8dxKDrPBy | NEW | 31 (62%) | 70 | 0.58 | 0
+   5oyKtoSiGVX6VjYQ1fffnvjH5JvqxYKmZ2MdJY6LP31h | NEW | 31 (62%) | 63 | 0.05 | 0
+   D1P9dPB1VLnPBMXe52hpJXgScaKjexZ3jx3KctwqHfAS | NEW | 31 (62%) | 67 | 0.01 | 0
+   Cq3SNgtEudS3zK2h8D91UdiJNxr6ozN9nDP1P9JuY1kQ | NEW | 30 (60%) | 74 | 0.51 | 0
+   6666x6RBxngne9iWjd1J1pHwhyCgab4k6FLxbLnBKsfj | NEW | 30 (60%) | 62 | 0.10 | 7
+   HK3J9zTFz3qBTNtcja3v9cZmSRfGEM3upXwK6GBuKHrT | NEW | 30 (60%) | 56 | 0.26 | 0
+   GAZ57VGoUAzMGrWcqtJXL8c3ppqpAwpcL79PBZfqsaLC | sniper | 29 (58%) | 63 | 0.49 | 0
+   A75rmp59VumYWPp3MPdBtVpiBFomkFZqjZyjUppNWgaz | NEW | 28 (56%) | 67 | 0.64 | 0
+   Gdfyi9hHz7s1aDKbexkGeudLZ4pVjpLpsxECTEmV55Qr | NEW | 28 (56%) | 63 | 0.20 | 0
+   2fqTBPyXstDZ37dQGivcDRZRSuCRjc2NzbbcnQGnkdpW | NEW | 27 (54%) | 62 | 0.30 | 0
+   4ZBCgcD3JjujDtMdeeEynb2VGm7Ma9qqJYkLASjBfh1F | NEW | 27 (54%) | 53 | 0.60 | 0
+   ESGfmjQckyYuuvEYKpya2P7wSS7J9ruybd6HBwEsXvvj | NEW | 26 (52%) | 66 | 0.30 | 0
+   E5Tpm4adrxA6bYdNPyrSU8FLKrCa4QGaCbjSniNHVMrq | NEW | 26 (52%) | 61 | 0.50 | 5
+   3iCDHk4RMPw6iEP5dp7KtYVkYWuXfi3geDzZAU3Wgkox | NEW | 25 (50%) | 76 | 4.04 | 0
+   DxhRL7JCRvaHRajYwbAPr2Ga3qErYW8CMa1iFnioCVdE | NEW | 25 (50%) | 60 | 0.45 | 6
+   Fsws2wtVFnbWVACt3uKXE5C8g7mwmHqL2J9zmkDMA43t | NEW | 25 (50%) | 60 | 0.10 | 5
+CHANGE: NEW WALLET IN THE CHAIN? Dy199LkgDbGLh9qED8pNVNdnnjf3WWwZf5RZtESk8h81 — ahead of Jack on 38, same block as the bundle on 0, bought 64 coins in 24 h, 37 of them Jack's (58%)
+   new but looks like a sniper: EmAvjuW9Va1q3Ez75rW1smhaBsnh6nQfo3S8dxKDrPBy — ahead of Jack on 31, same block as the bundle on 0, bought 1040 coins in 24 h, 31 of them Jack's (3%)
+CHANGE: NEW WALLET IN THE CHAIN? 5oyKtoSiGVX6VjYQ1fffnvjH5JvqxYKmZ2MdJY6LP31h — ahead of Jack on 31, same block as the bundle on 0, bought 45 coins in 24 h, 31 of them Jack's (69%)
+   new but looks like a sniper: D1P9dPB1VLnPBMXe52hpJXgScaKjexZ3jx3KctwqHfAS — ahead of Jack on 31, same block as the bundle on 0, bought 142 coins in 24 h, 31 of them Jack's (22%)
+CHANGE: NEW WALLET IN THE CHAIN? Cq3SNgtEudS3zK2h8D91UdiJNxr6ozN9nDP1P9JuY1kQ — ahead of Jack on 30, same block as the bundle on 0, bought 57 coins in 24 h, 30 of them Jack's (53%)
+   new but looks like a sniper: 6666x6RBxngne9iWjd1J1pHwhyCgab4k6FLxbLnBKsfj — ahead of Jack on 30, same block as the bundle on 7, bought 435 coins in 24 h, 30 of them Jack's (7%)
+   CREATORS of Jack's coins (launch seen on 50): 5 different · KNOWN LAUNCHER DHr6…1qRr ×46 · 97K6…zqK4 ×1 · 3At9…US5e ×1 · BKXx…EWhk ×1 · BoEV…gUwQ ×1 · one-coin creators 4
+3. THE BUNDLE'S OWN COINS (wallet B1): 58 coins bought · 184.4 SOL in → 148.8 out · Jack also bought 48 (83%) · median coin age when B1 bought 3 s
+   created by the known launcher: 51 (88%) · by others: 7 coins from 7 creators
+   creators (coins | Jack also bought | B1's result SOL | creator first seen | first funded by):
+   DHr6UAXDTjY7rwdqWZy6c6mPWzeHs94btnbbNQ3v1qRr KNOWN LAUNCHER | 51 | 44 | -32.6 | 01 Dec, 00:56 | 2UPzAimP45QrxJbp5GvxtGYSgdQ1yxYemL6oZrTgMt4s (busy service wallet)
+   3At9KLrEE8bFBfD7fxRQnM6fBdqs8wYQuu5tjHJJUS5e | 1 | 1 | -2.2 | 03 Apr, 13:20 | G2YxRa6wt1qePMwfJzdXZG62ej4qaTC7YURzuh2Lwd3t
+   23B4txajckiYysr9ZGSj6ZFZhG1Pf4NNunVsGWsJ7qdQ | 1 | 0 | -0.3 | 11 Dec, 12:17 | DYCGXx4zK9ybhCtqj2uWnML7GYBPxk6Zkyp9Ek56qE9b
+   BoEVpctnMRtB7XhaJ99gNRGhP88HojtPvJ76BwX1gUwQ | 1 | 1 | +1.3 | 18 Feb, 21:52 | 5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9
+   BKXx8UP8r964KmCpoi5rHETejPkR2SNZGYgJE9CsEWhk | 1 | 1 | +0.0 | 24 Oct, 00:58 | —
+   97K6nsFhBWDKwQf6heDDhDtsCRC4779LPHSFZkc2zqK4 | 1 | 1 | -0.9 | 12 May, 03:32 | 36VGuaqor9wwfEQrh6gbgmFasC6XSKHHrXe5PskdkahR
+   BPr1koSLHsmoS8QviS5tAn1ENGiLHvXvi1yFWrR6CAGP | 1 | 0 | +0.2 | 10 Dec, 10:54 | iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu
+   bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa | 1 | 0 | -1.1 | 15 Jul, 04:19 | BigrT9DAnXnzVNFQPg3VF4WvyGyifFtFMVALPVsLnvTu
+   KNOWN LAUNCHER's coins: 51, Jack bought 44, B1 result -32.6 SOL · OTHER creators' coins: 7, Jack bought 4 (57%), B1 result -3.0 SOL · other creators made today (under 24 h old): 0 of 7
+   FUNDERS shared by 2+ of the other creators: none
+
+rpc calls 218 · full rows 65222 · 15s
+finished 2026-12-12 18:37:42 UTC (exit 0)

@@ -1,0 +1,34 @@
+[1m[90m[TAILING] Tailing last 30 lines for [older] process (change the value with --lines option)[39m[22m
+[90m/root/.pm2/logs/older-error.log last 30 lines:[39m
+[90m/root/.pm2/logs/older-out.log last 30 lines:[39m
+[32m29|older   | [39m2026-12-12T18:12:00: 2026-12-12T18:12:00.679Z [pub] status dump: state_build held the program 3580 ms — entries_read 555, note_counts 91, book_rows 740, overlap 2654, status 35, disk 70, state_build 3580, state_write 26, entries_compact 779, entries_write 1090, runners_view 1916, runners_write 6, newcoins_write 27
+[32m29|older   | [39m2026-12-12T18:16:07: 2026-12-12T18:16:07.494Z [ledger] Helius socket up
+[32m29|older   | [39m2026-12-12T18:17:01: 2026-12-12T18:17:01.571Z [pub] status dump: state_build held the program 2901 ms — entries_read 583, note_counts 86, book_rows 709, overlap 2016, status 32, disk 70, state_build 2901, state_write 34, entries_compact 204, entries_write 961, runners_view 1836, runners_write 6, newcoins_write 28
+[32m29|older   | [39m2026-12-12T18:21:10: 2026-12-12T18:21:10.187Z [ledger] Helius socket up
+[32m29|older   | [39m2026-12-12T18:21:47: 2026-12-12T18:21:47.916Z [pub] status dump: state_build held the program 3014 ms — entries_read 322, note_counts 78, book_rows 691, overlap 2152, status 33, disk 66, state_build 3014, state_write 25, entries_compact 592, entries_write 1076, runners_view 1809, runners_write 6, newcoins_write 25
+[32m29|older   | [39m2026-12-12T18:26:12: 2026-12-12T18:26:12.646Z [ledger] Helius socket up
+[32m29|older   | [39m2026-12-12T18:26:49: 2026-12-12T18:26:49.259Z [pub] status dump: state_build held the program 3274 ms — entries_read 371, note_counts 86, book_rows 680, overlap 2417, status 33, disk 66, state_build 3274, state_write 26, entries_compact 568, entries_write 1000, runners_view 1675, runners_write 6, newcoins_write 28
+[32m29|older   | [39m2026-12-12T18:31:14: 2026-12-12T18:31:14.824Z [ledger] Helius socket up
+[32m29|older   | [39m2026-12-12T18:31:57: 2026-12-12T18:31:57.722Z [pub] status dump: state_build held the program 3078 ms — entries_read 129, note_counts 88, book_rows 686, overlap 2211, status 36, disk 76, state_build 3078, state_write 32, entries_compact 110, entries_write 1003, runners_view 1808, runners_write 8, newcoins_write 26
+[32m29|older   | [39m2026-12-12T18:35:49: 2026-12-12T18:35:49.194Z [retention] 21137 old bars removed
+[32m29|older   | [39m2026-12-12T18:36:18: 2026-12-12T18:36:18.979Z [ledger] Helius socket up
+[32m29|older   | [39m2026-12-12T18:37:02: 2026-12-12T18:37:02.659Z [pub] status dump: state_build held the program 3585 ms — entries_read 104, note_counts 84, book_rows 703, overlap 2703, status 36, disk 64, state_build 3585, state_write 27, entries_compact 675, entries_write 966, runners_view 2131, runners_write 9, newcoins_write 26
+[32m29|older   | [39m2026-12-12T18:41:21: 2026-12-12T18:41:21.279Z [ledger] Helius socket up
+[32m29|older   | [39m2026-12-12T18:42:03: 2026-12-12T18:42:03.764Z [pub] status dump: state_build held the program 4809 ms — entries_read 378, note_counts 89, book_rows 782, overlap 3813, status 40, disk 80, state_build 4809, state_write 27, entries_compact 115, entries_write 1018, runners_view 2124, runners_write 8, newcoins_write 28
+[32m29|older   | [39m2026-12-12T18:46:29: 2026-12-12T18:46:29.027Z [ledger] Helius socket up
+[32m29|older   | [39m2026-12-12T18:46:53: 2026-12-12T18:46:53.750Z [pub] status dump: state_build held the program 4474 ms — entries_read 171, note_counts 94, book_rows 1378, overlap 2904, status 40, disk 66, state_build 4474, state_write 27, entries_compact 125, entries_write 940, runners_view 1719, runners_write 6, newcoins_write 24
+[32m29|older   | [39m2026-12-12T18:51:33: 2026-12-12T18:51:33.975Z [ledger] Helius socket up
+[32m29|older   | [39m2026-12-12T18:52:03: 2026-12-12T18:52:03.683Z [pub] status dump: state_build held the program 3133 ms — entries_read 525, note_counts 84, book_rows 721, overlap 2225, status 36, disk 67, state_build 3133, state_write 32, entries_compact 559, entries_write 1037, runners_view 1879, runners_write 6, newcoins_write 25
+[32m29|older   | [39m2026-12-12T18:56:39: 2026-12-12T18:56:39.559Z [ledger] Helius socket up
+[32m29|older   | [39m2026-12-12T18:57:46: 2026-12-12T18:57:46.839Z [pub] status dump: state_build held the program 3529 ms — entries_read 179, note_counts 98, book_rows 746, overlap 2614, status 31, disk 81, state_build 3529, state_write 37, entries_compact 107, entries_write 1008, runners_view 1811, runners_write 7, newcoins_write 23
+[32m29|older   | [39m2026-12-12T19:01:46: 2026-12-12T19:01:46.499Z [ledger] Helius socket up
+[32m29|older   | [39m2026-12-12T19:03:26: 2026-12-12T19:03:26.844Z [pub] status dump: state_build held the program 3376 ms — entries_read 75, note_counts 90, book_rows 705, overlap 2480, status 36, disk 69, state_build 3376, state_write 26, entries_compact 105, entries_write 1019, runners_view 1725, runners_write 7, newcoins_write 28
+[32m29|older   | [39m2026-12-12T19:06:47: 2026-12-12T19:06:47.685Z [ledger] Helius socket up
+[32m29|older   | [39m2026-12-12T19:07:42: 2026-12-12T19:07:42.804Z [pub] status dump: state_build held the program 3109 ms — entries_read 295, note_counts 94, book_rows 678, overlap 2255, status 33, disk 67, state_build 3109, state_write 30, entries_compact 106, entries_write 941, runners_view 1779, runners_write 7, newcoins_write 26
+[32m29|older   | [39m2026-12-12T19:11:52: 2026-12-12T19:11:52.021Z [ledger] Helius socket up
+[32m29|older   | [39m2026-12-12T19:12:30: 2026-12-12T19:12:30.994Z [pub] status dump: state_build held the program 3752 ms — entries_read 427, note_counts 85, book_rows 1181, overlap 2391, status 35, disk 73, state_build 3752, state_write 27, entries_compact 117, entries_write 965, runners_view 1726, runners_write 7, newcoins_write 25
+[32m29|older   | [39m2026-12-12T19:16:55: 2026-12-12T19:16:55.118Z [ledger] Helius socket up
+[32m29|older   | [39m2026-12-12T19:17:41: 2026-12-12T19:17:41.674Z [pub] status dump: state_build held the program 3322 ms — entries_read 217, note_counts 95, book_rows 746, overlap 2385, status 38, disk 70, state_build 3322, state_write 26, entries_compact 625, entries_write 976, runners_view 1895, runners_write 6, newcoins_write 32
+[32m29|older   | [39m2026-12-12T19:21:57: 2026-12-12T19:21:57.998Z [ledger] Helius socket up
+[32m29|older   | [39m2026-12-12T19:22:02: 2026-12-12T19:22:02.636Z [pub] status dump: state_build held the program 2987 ms — entries_read 313, note_counts 86, book_rows 648, overlap 2162, status 32, disk 67, state_build 2987, state_write 25, entries_compact 807, entries_write 1019, runners_view 1859, runners_write 6, newcoins_write 26
+

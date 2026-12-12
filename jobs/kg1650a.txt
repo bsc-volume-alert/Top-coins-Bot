@@ -1,0 +1,21 @@
+job kg1650a · burst_replay.mjs DB 7e34226a20 NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump 081230 081412 20261211 600 57.2 · started 2026-12-12 16:39:41 UTC
+ENGINE REPLAY on NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump — 2026-12-11 081230 → 081412 UK · 1166 swaps · engine 7e34226a20 · rule 10 buyers / +15 SOL / +10% in 10 s · hold 30 s · stop 12% · landing 600 ms · times are block-derived (200 ms a block)
+
+1. LIVE (as it happened): swaps 1166 · duplicates dropped 0 · late 0 · stale events 0 · signals 1
+  SIGNAL 08:13:27.000 at $857K — 10 buyers, 46.5 SOL net, +19% · 8.6 s after the first buy of its window
+  BUY fills 08:13:27.600 at $859K (+0% vs signal price)
+  SELL decided 08:13:28.600 — stop 12% · lands 08:13:29.200 at $1112K = +25% after fees
+
+2. FEED STALLS for 3 s starting 1 s before the signal (swaps arrive in a lump afterwards): swaps 1166 · duplicates dropped 0 · late 24 · stale events 1 (longest 3200 ms) · signals 1
+  signal at 08:13:27.000 ($857K) NOT traded: feed just recovered
+
+3. WHOLE TAPE delivered 5 s late (catch-up / replay): swaps 1166 · duplicates dropped 0 · late 1166 · stale events 0 · signals 1
+  signal at 08:13:27.000 ($857K) NOT traded: late data (replay)
+
+4. EVERY SWAP delivered twice: swaps 1166 · duplicates dropped 1166 · late 0 · stale events 0 · signals 1
+  SIGNAL 08:13:27.000 at $857K — 10 buyers, 46.5 SOL net, +19% · 8.6 s after the first buy of its window
+  BUY fills 08:13:27.600 at $859K (+0% vs signal price)
+  SELL decided 08:13:28.600 — stop 12% · lands 08:13:29.200 at $1112K = +25% after fees
+
+rows 11648 · about 1170 credits · 5s
+finished 2026-12-12 16:39:46 UTC (exit 0)

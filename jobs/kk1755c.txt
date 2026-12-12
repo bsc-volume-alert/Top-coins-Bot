@@ -1,0 +1,11 @@
+job kk1755c · jd_disc.mjs DB 1 0 · started 2026-12-12 17:58:38 UTC
+DISCOVERY SCAN — logger's last 1 h (12 Dec, 16:58 → 12 Dec, 17:58 UK): 553 launches, first logged 12 Dec, 16:58 · 244 creators · with 4+ launches: 26 · logger gaps in the period: 0 · credit cap 0
+repeat creators (top 15 by launches): 7JXZ…MxZs×54 · 9jgQ…RDLU×30 · EsoB…rJx6×27 · 9s53…HvKt×20 · FpyJ…jdXu×16 · 3ctM…ubm2×14 · 2oD3…FY14×13 · 4reG…6HEQ×13 · GgQu…LTh8×12 · F8BQ…wT4e×10 · 2KJ4…qTY9×9 · 7Ax5…sh1L×8 · Ctbp…mqs4×8 · AHwN…jMyM×8 · 8ZrC…A2Df×6
+possible rotating teams (same unusual opening buy from 4+ creator wallets): 0.543 SOL ×6 from 6 creators
+
+CANDIDATES READ (1; discovery data — a good row earns a paper test on its NEXT launches, nothing more): candidate | launches in the period | scored of read | blind +5→+42 | insiders sell by +12 | group size | wave came (≤ +40) | wave slot | wave SOL | book-B form: fills | per ELIGIBLE launch | with one more slot of delay | on wave fills / no-wave fills | flag
+7JXZ…MxZs (creator) | 54 | 6 of 6 | -7.7% | 0% | 0 | 0% | +— | — | 0 | 0.0% | 0.0% | 0.0% (0) / 0.0% (0) | no repeating group
+not read (credit cap reached): 9jgQ…RDLU, EsoB…rJx6, 9s53…HvKt, FpyJ…jdXu, 3ctM…ubm2, 2oD3…FY14, 4reG…6HEQ, GgQu…LTh8, opening buy 0.543 SOL
+
+rpc calls 6 · full rows 274 · about 60 credits · 0s
+finished 2026-12-12 17:58:38 UTC (exit 0)
