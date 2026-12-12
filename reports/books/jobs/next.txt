@@ -1,1 +1,1 @@
-jx085133 jd_disc.mjs DB 24 10000
+jx085249 jd_status.mjs DB
