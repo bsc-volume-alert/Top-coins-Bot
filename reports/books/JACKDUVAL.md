@@ -497,3 +497,12 @@ Found while profiling unrelated wallets (reports/books/WATCHLIST.md): 5tzFkiKscX
   - By hour: 21:00 +0.034 (5 trades), 22:00 +0.046 (2), 23:00 −0.071 (10, the four timeouts), 00:00 +0.006 (1), 01:00 +0.058 (4, all up).
   - Verdict on execution: sound — fast, complete, no failed sale. Open faults unchanged: profit log doubles figures; account-closing transaction fails (23 failures, rent stays locked); non-SOL coins logged as errors. Next review at 50 round trips. No size increase.
   - Logger alive: 377 launches in the last hour, 0 gaps. Feed up, 638 MB today.
+
+## 12 Dec 05:45 UK — live check (wallet reconciliation)
+
+- Wallet 1.164553 → 1.226202 = **+0.0616 SOL** since 21:24 on 11 Dec; 26 real round trips, 17 up. No failed sale, not paused, feed up, logger alive (313 launches in the last hour, 0 gaps).
+- Since 02:33: 4 real trades, all book B, 2 up, **−0.0102 SOL**: QUANTS −0.0312 (16 s timeout), 2027 −0.0318 (16 s timeout), TERPBOT +0.0256, DV +0.0272. Team quiet 01:40–04:00.
+- Real beat paper on TERPBOT and DV: real buys landed 6–7 blocks after launch and sold ~0.85 s later for about +50% each; paper book B (entry 9–10 blocks) shows −14% and −25% on the same coins. Two coins only.
+- Found in live.mjs (`onOpen`): the program holds one position at a time and waits 3 s after a sale, and it skips silently (no row in live.jsonl). So book D gets no real trade when book B has just traded the same coin or another coin is open. Real book D missed NANCY (+140% paper), KEEGAN (+61%), TERPBOT (+37%), DV (−49%), TWINS (+11%) this way. Real book D is still only 4 trades — too few to judge, and it will stay thin while this holds. Not changed; a fourth item for the owner's decision.
+- Account-close still fails after every sale (27 failed transactions); 36 token accounts open, 0.0539 SOL rent locked.
+- Next full review at 50 round trips.
