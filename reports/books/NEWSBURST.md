@@ -78,3 +78,23 @@ Research behind it (Punch, feed choice, replays): `WATCHLIST.md`. This file is t
 - The coin's ticker and creation time are looked up after a signal (never in the buy path), cached, and saved on the trade. Also on the page: all books together, feed health, alerts (feed silent 3 s+, trading paused), and signals that were not bought with the reason.
 - Not yet checked: that port 8794 is reachable from outside the server.
 - Size: stays 0.05 SOL. Proposed bar before raising it (for the owner to set): both real round trips done, 50+ real trades, positive after fees across at least 3 days, and stop slippage measured. Liquidity note: at 0.05 SOL our own order does not move the price; at larger sizes on small coins it will.
+
+## 12 Dec 2026 20:45 UK — GPT-6.3 Astra's pre-launch review (pasted by the owner), checked against the code
+
+Verdict of the review: do not arm this version. **I agree.** Checked in the code and fixtures; confirmed real:
+- C1 wallet signs BEFORE the simulation (trader.build: signTx then simulateTransaction) — the RPC receives a signed, sendable transaction we may then reject. Also in burst_check.mjs. Fix: simulate unsigned, sign last.
+- C3 the buy is sent before its signature is saved (onBuy: send → persist); the 45 s give-up is a clock, not a blockhash-validity check.
+- C4 the late-data detector absorbs lag: run.mjs moves its baseline toward the current delay (`S.base += 0.0005 × …` per message ≈ 3 s time constant at 573 msg/s), and a feed that starts late sets the baseline late. Slot updates and pongs keep the engine "fresh" while transactions are missing. Late swaps can still feed the stop. The replay's "5 s late" test never exercised this code.
+- H1 the sell test's mock sold whatever the wallet held regardless of the amount encoded in the transaction, and tx.mjs does not check the encoded sell amount against our balance.
+- H3 the 30 s timer starts when the confirm loop notices the fill (can be blocked up to 6 s in an RPC call), not at the fill.
+- H4 a stale balance read can give a wrong P&L; a crash between writing the trade and clearing the position double-counts; damaged history resets the day tally.
+- H5 the hourly cap counts signals, not buys (engine pushes to `buys` before the trader decides); a blocked late signal still burns the coin's 30-minute cooldown.
+- H6 disarming during a build does not stop the send.
+- Decoder rent: the saved real buy shows the new coin account funded with 767,350 lamports, not the 2,039,280 the decoder assumes; the sale returns it. The test asserted the wrong figure. (Side answer to an open question: on the bonding curve the account's rent DOES come back at the sale.)
+- Replay bug: burst_replay.mjs only ticks the engine in gaps between prints, so the 30 s exit can be decided late or never on a busy tape (Punch showed the sale decided 31.4 s after the fill). The +135% stands as arithmetic on prints only.
+- Deploy tool's syntax check on `.mjs.new` names; /health open before the key; page reads history on the trading loop.
+- Business point: Shyft $199 ≈ 3.49 SOL a month ≈ 70 stakes of 0.05 SOL; at 1,000 trades a month that is about 7% of stake per trade just for the feed.
+
+Where I differ (judgement): building orders locally from the official program definitions is the right end state but is a large change — not a precondition for a 0.05 SOL pilot once signing-last and exact-amount checks are in. Sending further sell attempts when status and balance are unreadable is deliberate (a sale reduces risk and cannot double-sell). The 95% last step of the slippage ladder stays for the stop exit; could be capped for the timed exit.
+
+Fix order proposed: C1, C3, C4, H1, H3, H5, H6, H4, decoder rent, replay tick, deploy/page; then rerun tests and the Punch replay. Nothing deployed; waiting for the owner's go on the fixes.
