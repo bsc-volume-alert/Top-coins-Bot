@@ -1,0 +1,3 @@
+// READ-ONLY: show the shape of this project's own trade files (last rows, cut short) so the review tool reads the right fields. No keys in these files.
+import { readFileSync } from "node:fs";
+for (const fn of ["trades.jsonl", "live.jsonl"]) { try { const L = readFileSync("/root/jd/data/" + fn, "utf8").split("\n").filter(Boolean); console.log(`${fn}: ${L.length} rows`); const kinds = new Map(); for (const l of L) { let r; try { r = JSON.parse(l); } catch { continue; } const k = (r.kind || r.ev || r.type || "") + "|" + (r.book || "") + "|" + (r.why && /not sent/.test(r.why) ? "refused" : "done"); kinds.set(k, l.slice(0, 700)); } for (const [k, s] of kinds) console.log(`  [${k}] ${s}`); } catch (e) { console.log(fn + ": " + e.message); } }
