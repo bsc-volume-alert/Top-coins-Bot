@@ -8,32 +8,43 @@
 // one coin, SOL/WSOL the other way (so no USDC-paid or coin-for-coin trades), (b) have a SOL leg of minSol (0.05) or more, and (c) are not our own
 // orders. The stop compares the MIDDLE of the last five such prints (fewer if fewer exist) with the entry, and waits for three such prints after the
 // fill. So one or two bad prints cannot fire it, and a real fall needs three of the last five prints under the line.
-// SAFETY: no new buys while the feed is stale (no message for staleMs) and for windowMs after it recovers (the window must be rebuilt from live data);
-// swaps older than lateMs when received (replay / catch-up) rebuild windows but never trigger; one signal per coin per cooldownMs; a day-loss limit
-// and a trades-per-hour limit pause new buys. Open positions are always managed.
-export const BCFG = { windowMs: 10000, buyers: 10, netSol: 15, move: 0.1, holdMs: 30000, stop: 0.12, minSol: 0.05, cooldownMs: 1800e3, staleMs: 1000, lateMs: 2000, idleMs: 60000, dayLoss: 0.25, maxPerHour: 20 };
+// SAFETY (revised 12 Dec 2026 after the GPT-6.3 Astra review): no new buys for the first 10 s after start, while the TRANSACTION stream has been
+// silent 1 s or more, for 10 s after it returns or reconnects, or while the runner says the feed cannot be trusted (gate). A swap the runner marks
+// late (2 s or more behind the chain head) rebuilds windows but can never trigger and is never used for the stop. Windows are cut by each trade's
+// own time, so old trades arriving behind a fresh one cannot be counted. A coin's 30-minute cooldown and the hourly cap count orders actually
+// submitted, not signals. The stop uses prints from after the fill only. Open positions are always managed; a failed sale is retried.
+export const BCFG = { windowMs: 10000, buyers: 10, netSol: 15, move: 0.1, holdMs: 30000, stop: 0.12, minSol: 0.05, cooldownMs: 1800e3, staleMs: 1000, lateMs: 2000, idleMs: 60000, dayLoss: 0.25, maxPerHour: 20, retrySellMs: 20000 };
 const med = (v) => { const a = [...v].sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; };
 export class Burst {
-  constructor({ now = () => Date.now(), cfg = {}, onBuy = () => {}, onSell = () => {}, onLog = () => {} } = {}) { Object.assign(this, { now, cfg: { ...BCFG, ...cfg }, onBuy, onSell, onLog }); this.m = new Map(); this.seen = new Map(); this.pos = null; this.lastMsg = 0; this.freshFrom = 0; this.fired = new Map(); this.buys = []; this.dayPnl = 0; this.st = { swaps: 0, dup: 0, late: 0, signals: 0, blocked: {} }; }
-  heartbeat(t = this.now()) { if (this.lastMsg && t - this.lastMsg > this.cfg.staleMs) { this.freshFrom = t + this.cfg.windowMs; this.onLog({ kind: "stale", gapMs: t - this.lastMsg, t }); } this.lastMsg = t; }
-  // swap: { mint, sig, idx, slot, t (ms the trade happened, slot-derived or receipt), owner, buy (bool), sol (SOL/WSOL leg, absolute), price (SOL per token or cap — any consistent unit) }
-  swap(s, recv = this.now()) { this.heartbeat(recv); const id = s.sig + ":" + (s.idx ?? 0); if (this.seen.has(id)) { this.st.dup++; return null; } this.seen.set(id, recv); if (this.seen.size > 400000) { let n = 0; for (const k of this.seen.keys()) { this.seen.delete(k); if (++n >= 100000) break; } }
-    this.st.swaps++; const late = recv - s.t > this.cfg.lateMs; if (late) this.st.late++;
-    if (this.pos && this.pos.mint === s.mint && s.sol >= this.cfg.minSol && s.owner !== this.cfg.self) { const p = this.pos; (p.px ||= []).push(s.price); if (p.px.length > 5) p.px.shift(); p.last = med(p.px); if (p.entry != null && !p.exiting && p.sinceFill >= 0 && ++p.sinceFill >= 3 && p.last <= p.entry * (1 - this.cfg.stop)) this.exit("stop 12%", p.last, recv); }
-    if (!(s.sol >= this.cfg.minSol)) return null; let c = this.m.get(s.mint); if (!c) this.m.set(s.mint, (c = { w: [] })); c.w.push({ t: s.t, o: s.owner, buy: s.buy, sol: s.sol, p: s.price }); c.touch = recv; while (c.w.length && c.w[0].t < s.t - this.cfg.windowMs) c.w.shift();
-    if (!s.buy) return null; let net = 0; const b = new Set(); for (const x of c.w) { net += x.buy ? x.sol : -x.sol; if (x.buy) b.add(x.o); } const move = s.price / c.w[0].p - 1;
-    if (!(b.size >= this.cfg.buyers && net >= this.cfg.netSol && move >= this.cfg.move)) return null; const lf = this.fired.get(s.mint); if (lf && recv - lf < this.cfg.cooldownMs) return null; this.fired.set(s.mint, recv); this.st.signals++;
-    const sig = { mint: s.mint, t: s.t, recv, slot: s.slot, price: s.price, buyers: b.size, net, move, trigger: id }; const why = late ? "late data (replay)" : recv < this.freshFrom ? "feed just recovered" : this.pos ? "position open" : this.dayPnl <= -this.cfg.dayLoss ? "day-loss limit" : this.buys.filter((t) => recv - t < 3600e3).length >= this.cfg.maxPerHour ? "hourly trade limit" : null;
-    if (why) { this.st.blocked[why] = (this.st.blocked[why] || 0) + 1; this.onLog({ kind: "signal-skipped", why, ...sig }); return { ...sig, skipped: why }; }
-    this.buys.push(recv); this.buys = this.buys.filter((t) => recv - t < 3600e3); this.pos = { mint: s.mint, sig, entry: null, last: s.price, px: [s.price], opened: recv }; this.onLog({ kind: "signal", ...sig }); this.onBuy(this.pos); return sig; }
-  filled(price, t = this.now(), extra = {}) { if (!this.pos) return; Object.assign(this.pos, { entry: price, fillT: t, sinceFill: 0, ...extra }); }
+  constructor({ now = () => Date.now(), cfg = {}, onBuy = () => {}, onSell = () => {}, onLog = () => {} } = {}) { Object.assign(this, { now, cfg: { ...BCFG, ...cfg }, onBuy, onSell, onLog }); this.m = new Map(); this.seen = new Map(); this.pos = null; this.lastMsg = 0; this.freshFrom = this.now() + this.cfg.windowMs; this.gate = null; this.fired = new Map(); this.noted = new Map(); this.buys = []; this.dayPnl = 0; this.st = { swaps: 0, dup: 0, late: 0, signals: 0, eligible: 0, blocked: {} }; }
+  /** call on every TRANSACTION message only (block updates and pings do not prove trades are arriving) */
+  heartbeat(t = this.now()) { if (this.lastMsg && t - this.lastMsg >= this.cfg.staleMs) { this.freshFrom = Math.max(this.freshFrom, t + this.cfg.windowMs); this.onLog({ kind: "stale", gapMs: t - this.lastMsg, t }); } this.lastMsg = t; }
+  /** the runner calls this on every reconnect or restart of the stream: ten clean seconds before any buy */
+  recover(t = this.now(), why = "reconnected") { this.freshFrom = Math.max(this.freshFrom, t + this.cfg.windowMs); this.onLog({ kind: "recover", why, t }); }
+  silent(t = this.now()) { return !this.lastMsg || t - this.lastMsg >= this.cfg.staleMs; }
+  // swap: { mint, sig, idx, slot, t (ms the trade happened), late (bool, from the runner; if absent: recv − t ≥ lateMs), owner, buy, sol (SOL/WSOL leg), price }
+  swap(s, recv = this.now()) { const id = s.sig + ":" + (s.idx ?? 0); if (this.seen.has(id)) { this.st.dup++; return null; } this.seen.set(id, recv); if (this.seen.size > 400000) { let n = 0; for (const k of this.seen.keys()) { this.seen.delete(k); if (++n >= 100000) break; } }
+    this.st.swaps++; const late = s.late ?? recv - s.t >= this.cfg.lateMs; if (late) this.st.late++; const c0 = this.cfg;
+    if (!late && this.pos && this.pos.mint === s.mint && s.sol >= c0.minSol && s.owner !== c0.self) { const p = this.pos; if (p.entry != null && s.t >= p.fillT) { p.px.push(s.price); if (p.px.length > 5) p.px.shift(); p.last = med(p.px); if (!p.exiting && !p.retryAt && ++p.sinceFill >= 3 && p.last <= p.entry * (1 - c0.stop)) this.exit("stop 12%", p.last, recv); } else if (p.entry == null) p.last = s.price; }
+    if (!(s.sol >= c0.minSol)) return null; let c = this.m.get(s.mint); if (!c) this.m.set(s.mint, (c = { w: [] })); c.w.push({ t: s.t, o: s.owner, buy: s.buy, sol: s.sol, p: s.price }); c.touch = recv; const tmax = c.w.reduce((m, x) => (x.t > m ? x.t : m), 0); if (c.w.length > 1 && (c.w[0].t < tmax - c0.windowMs || s.t < tmax)) c.w = c.w.filter((x) => x.t >= tmax - c0.windowMs);
+    if (!s.buy || late || s.t < tmax) return null; let net = 0, first = null; const b = new Set(); for (const x of c.w) { if (x.t < s.t - c0.windowMs) continue; net += x.buy ? x.sol : -x.sol; if (x.buy) b.add(x.o); if (!first || x.t < first.t) first = x; } const move = s.price / first.p - 1;
+    if (!(b.size >= c0.buyers && net >= c0.netSol && move >= c0.move)) return null; const lf = this.fired.get(s.mint); if (lf && recv - lf < c0.cooldownMs) return null;
+    const sig = { mint: s.mint, t: s.t, recv, slot: s.slot, price: s.price, buyers: b.size, net, move, trigger: id }; const why = this.gate ? this.gate : recv < this.freshFrom ? "feed just started or recovered" : this.pos ? "position open" : this.dayPnl <= -c0.dayLoss ? "day-loss limit" : this.buys.filter((t) => recv - t < 3600e3).length >= c0.maxPerHour ? "hourly trade limit" : null;
+    if (why) { const k = s.mint + "|" + why, ln = this.noted.get(k); if (ln && recv - ln < 30000) return null; this.noted.set(k, recv); if (this.noted.size > 5000) this.noted.delete(this.noted.keys().next().value); this.st.signals++; this.st.blocked[why] = (this.st.blocked[why] || 0) + 1; this.onLog({ kind: "signal-skipped", why, ...sig }); return { ...sig, skipped: why }; }
+    this.st.signals++; this.st.eligible++; this.pos = { mint: s.mint, sig, entry: null, last: s.price, px: [], sinceFill: 0, opened: recv }; this.onLog({ kind: "signal", ...sig }); this.onBuy(this.pos); return sig; }
+  /** the trader calls this when an order has actually been SUBMITTED: only then do the hourly cap and the coin's cooldown count it */
+  bought(mint, t = this.now()) { this.buys.push(t); this.buys = this.buys.filter((x) => t - x < 3600e3); this.fired.set(mint, t); }
+  filled(price, t = this.now(), extra = {}) { if (!this.pos) return; Object.assign(this.pos, { entry: price, fillT: t, sinceFill: 0, px: [], last: price, ...extra }); }
   buyFailed(why, t = this.now()) { if (!this.pos) return; this.onLog({ kind: "buy-failed", why, mint: this.pos.mint, t }); this.pos = null; }
-  tick(t = this.now()) { if (this.pos && this.pos.entry != null && !this.pos.exiting && t - this.pos.fillT >= this.cfg.holdMs) this.exit("30 s", this.pos.last, t); if (this.pos && this.pos.entry == null && t - this.pos.opened > 90000) this.buyFailed("no fill reported in 90 s", t); for (const [k, c] of this.m) if (t - c.touch > this.cfg.idleMs) this.m.delete(k); }
+  tick(t = this.now()) { const p = this.pos; if (p && p.entry != null && !p.exiting && (p.retryAt ? t >= p.retryAt : t - p.fillT >= this.cfg.holdMs)) { const why = p.retryAt ? p.exitWhy || "30 s" : "30 s"; p.retryAt = null; this.exit(why, p.last, t); } if (this.pos && this.pos.entry == null && t - this.pos.opened > 300000) this.buyFailed("no fill reported in 5 min", t); for (const [k, c] of this.m) if (t - c.touch > this.cfg.idleMs) this.m.delete(k); }
   exit(why, price, t = this.now()) { if (!this.pos || this.pos.exiting) return; this.pos.exiting = true; this.pos.exitWhy = why; this.pos.exitRef = price; this.pos.exitT = t; this.onSell(this.pos, why); }
+  /** the trader calls this when every sell attempt was lost: the exit is asked again after retrySellMs, for as long as the coin is held */
+  exitFailed(t = this.now()) { if (!this.pos) return; this.pos.exiting = false; this.pos.retryAt = t + this.cfg.retrySellMs; }
   closed(pnlSol, t = this.now(), extra = {}) { if (!this.pos) return; this.dayPnl += pnlSol; this.onLog({ kind: "closed", mint: this.pos.mint, why: this.pos.exitWhy, entry: this.pos.entry, exitRef: this.pos.exitRef, pnl: pnlSol, dayPnl: this.dayPnl, t, ...extra }); this.pos = null; }
   /** a cost with no position attached (a failed order's fees) — counts toward the day-loss limit */
   cost(sol, why, t = this.now()) { this.dayPnl -= Math.abs(sol); this.onLog({ kind: "cost", sol: -Math.abs(sol), why, dayPnl: this.dayPnl, t }); }
-  /** after a restart: put back a position that is still held; the 30 s timer keeps running from the original fill */
-  restore(p) { this.pos = { mint: p.mint, sig: p.sig || null, entry: p.entry, fillT: p.fillT, sinceFill: 0, last: p.entry, px: [], opened: p.opened || p.fillT, restored: true }; this.fired.set(p.mint, p.opened || p.fillT); }
+  /** after a restart: put back a position that is still held. The 30 s timer keeps running from the ORIGINAL fill; an exit that had already been
+   *  decided (a stop, or the timer) is asked again at once instead of being forgotten. */
+  restore(p) { this.pos = { mint: p.mint, sig: p.sig || null, entry: p.entry, fillT: p.fillT, sinceFill: 0, last: p.entry, px: [], opened: p.opened || p.fillT, restored: true }; this.fired.set(p.mint, p.opened || p.fillT); if (p.exitWhy) this.exit(p.exitWhy, p.exitRef ?? p.entry, this.now()); }
   newDay() { this.dayPnl = 0; }
 }
