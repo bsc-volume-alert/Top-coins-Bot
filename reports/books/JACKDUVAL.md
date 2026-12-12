@@ -580,3 +580,13 @@ Found while profiling unrelated wallets (reports/books/WATCHLIST.md): 5tzFkiKscX
 - Others marked NEW on half or more of his coins, no CHANGE line, all listed at earlier runs: 6666…Ksfj, A75r…Wgaz, Gdfy…55Qr, 2fqT…kdpW, 4ZBC…fh1F, ESGf…Xvvj, E5Tp…VMrq, DxhR…CVdE, Fsws…A43t — sizes 0.10–0.64 SOL. In the bundle's own block on a few coins: 6666…Ksfj 7, DxhR…CVdE 6, E5Tp…VMrq 5, Fsws…A43t 5 — against 46–47 for a real bundle wallet. No first-time wallet on the list.
 - Not visible to this job: coins priced in the team's own token or PUMP instead of SOL (11 Dec 23:30 entry).
 - Run notes: queue was free (jl121244 finished); queued 12:37:04, ran at 12:37:12 in 16 s, first try.
+
+## 12 Dec 13:00 UK — winners against losers (45 real trades; data in JACKDUVAL_WL.md, tool jd_wl.mjs)
+
+- The whole difference is whether the team's buying wave came. Real book B: wave came 24 trades, 23 up, avg +35%; no wave (16 s timeout) 14 trades, 2 up, avg −49%. Break-even wave rate at these payoffs ≈ 58%; got 63% (24 of 38). Paper, every signal incl. unbuyable: wave on 47 of 72 (65%).
+- Nothing recorded BEFORE the buy separates them: same creator (DHr6UA on every book-B trade), opening buy 0 on all logged, hour, gap since previous launch, block of our fill — none splits cleanly on 38 trades. Curve-at-entry and outsiders/txs are measured after the fact and are not usable as filters.
+- Speed finding: when the wave arrives early (under 2.0 s) paper (entry 1.6 s) loses — 11 trades, 1 up, avg −18% — but real (entry ~0.6 s) wins — 6 trades, 6 up, avg +49%. Real's faster buy is what makes early-wave coins pay.
+- Late waves (4 s or later) still pay: paper 13 trades, 11 up, +26%; real 4 trades, 3 up, +26%. So a shorter timeout would lose those; cannot be judged without the price path of the no-wave coins.
+- Same-ticker relaunches within a minute: Steve (no wave → relaunch 10 s later, wave), DECEL (no wave → 14 s later, wave), SAFE (no wave → 55 s later, wave), CARROT (wave → 29 s later, no wave), GOAT ×3. Paper launches under 1 min after the previous: 9 trades, 7 up, +20%. First launch after a 30+ min break: 0 of 3 up. Small counts — hypotheses only.
+- Book D real: 7 trades, 4 up, avg +6%.
+- Missing data to test a real filter: what happened in blocks 0–2 before our buy (outside buyers, SOL in, curve at our fill) and the second-by-second price on no-wave coins. Read-only chain pull of the 72 coins ≈ 1,500 credits (estimate). Not run yet.
