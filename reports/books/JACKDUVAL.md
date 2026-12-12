@@ -599,3 +599,7 @@ Found while profiling unrelated wallets (reports/books/WATCHLIST.md): 5tzFkiKscX
 - Clock-only exits ("sell at S s if no wave") are worse or flat: 6 s −0.045, 8 s −0.019, 10 s +0.003; 5 s +0.039.
 - Shape: for the first 3–4 s timeouts and wave trades look the same (sale value −15% and −13% at 3 s). Timeouts then slide steadily: −29% at 6 s, −37% at 8 s, −47% at 14 s, about −60% at the real sale. No timeout loser ever offered a sale better than +3%; most were never above −5%. Late-wave winners dip hard first (BABYCOIN −58%, CATINU −46%, PRUNCE −42%, leap −47%).
 - Verdict: frozen candidate = 6 s / −25%. Do not put on the live program from 38 trades. Test out-of-sample by rerunning jd_path.mjs on the NEXT trades only (no change to the live program needed; about 150 credits a trade).
+
+## 12 Dec 14:58 UK — live check
+
+- No new real trades since 09:43; team quiet since the 10:18 Pizza launch (refused, not priced in SOL). Wallet unchanged at 1.255974 SOL = +0.0914; 45 round trips, 29 up. Not paused, feed up, no errors. Wallet reconciliation and logger scan not run (job queue in use by another chat; balance and trade count identical to 11:55).
