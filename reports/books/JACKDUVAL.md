@@ -612,3 +612,7 @@ Found while profiling unrelated wallets (reports/books/WATCHLIST.md): 5tzFkiKscX
 - Sale value by real second: winners and losers the same for the first 1.5–2 s (about −14%); timeouts −29% at 3 s, −37% at 4 s, −47% at 7 s, about −60% at the 16 s sale. The table did not cover 7–16 s.
 - Verdict: no exit rule is supported by these 38 trades. The "frozen 6 s / −25% candidate" is withdrawn. If retested, fix the tool to 0.2 s blocks and cover the full 16 s first.
 - Other places the 0.4 s assumption was used: the Punch burst replay (jd_burst.mjs: "25 blocks = 10 s" was a 5 s window; "entry 3 blocks later" was 0.6 s, not 1.2 s) — see WATCHLIST.md.
+
+## 12 Dec 18:00 UK — live check (wallet reconciliation)
+
+- No new real trades; the team has not launched since Pizza at 10:18 (about 7.5 h). Wallet 1.255974 SOL = +0.0914 since 21:24 on 11 Dec; 45 round trips, 29 up. Not paused, feed up, no errors. Logger: 553 launches in the last hour, 0 gaps. Open token accounts 35 (36 before), rent locked 0.0532 SOL.
