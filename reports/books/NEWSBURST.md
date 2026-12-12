@@ -1,0 +1,66 @@
+# News-burst bot (pump.fun, both venues) — notes
+
+Owner's instructions: 12 Dec 2026 16:36 UK (live 0.05 SOL pilot, paper gate removed) and 17:19 UK (approval to BUILD; deployment go is separate).
+Research behind it (Punch, feed choice, replays): `WATCHLIST.md`. This file is the bot itself.
+
+**State at 12 Dec 2026 17:40 UK: built and tested, NOT deployed, NOT armed. No real order has been sent by this bot.**
+
+## Exact parameters
+
+| What | Setting |
+|---|---|
+| Feed | One "processed" Yellowstone gRPC transactions subscription on the pump.fun bonding curve (`6EF8…F6P`) and PumpSwap (`pAMM…XEA`); failed and vote transactions excluded; block updates for health |
+| A swap | A signer whose balance of exactly ONE coin changed while its SOL/WSOL moved the other way. Paid-in-USDC and coin-for-coin trades are not swaps |
+| Trigger, per coin | Inside a rolling 10 s: 10 or more different buyers AND +15 SOL net buying AND price +10% from the first print of the window |
+| Trades counted | SOL leg of 0.05 SOL or more |
+| Repeat | One signal per coin per 30 minutes |
+| Buy | 0.05 SOL, once, slippage 25%, priority fee 0.0005 SOL |
+| Position | One at a time |
+| Sell — time | The whole position 30 s after the buy actually fills |
+| Sell — stop | Sooner, when the middle of the last five prints (0.05+ SOL, either venue, buys or sells, not our own) is 12% or more under our actual entry, and at least three such prints have come since the fill |
+| Sell slippage | 30% → 50% → 80% → 95% |
+| No new buys when | feed silent 1 s (and for 10 s after it returns) · the swap is replayed/late (2 s+) · a position is open · day's tally at −0.25 SOL · 20 buys in the last hour · wallet under 0.2 SOL · the bot is paused · not armed |
+| Day-loss tally | Wallet SOL after minus before for every trade, plus failed orders' fees, plus any SOL found missing while flat. Blocks new buys only |
+| Armed | Only while `/root/burst/LIVE` says `on` |
+
+## Files (`reports/books/burst/`)
+
+- `engine.mjs` — the rule, the stop, the limits. No network, no wallet.
+- `decode.mjs` — transaction → swaps (from balance changes).
+- `tx.mjs` — what a transaction must look like before our wallet signs it; separate rules for PumpSwap and the bonding curve.
+- `trader.mjs` — builds, checks, simulates, sends, confirms, sells, reconciles, restores after a restart.
+- `run.mjs` — the running program (feed → decoder → engine → orders), minute statistics to `data/feed.jsonl`.
+- `jdlive.mjs` — the Jack Duval wallet loader / parser / bonding-curve check / signer, reused unchanged (copied on deploy; the two bots share no files and no wallet).
+- `test.mjs`, `fixtures.jsonl`, `orders.json` — 78 tests on real saved transactions and real PumpPortal layouts.
+- Tools: `burst_check.mjs` (prelaunch check), `burst_deploy.mjs`, `burst_flag.mjs` (arm/disarm), `burst_newwallet.mjs`, `burst_replay.mjs`, `burst_txshape.mjs`, `burst_fixtures.mjs`.
+
+## What the tests verified (12 Dec 2026)
+
+- Decoder on six real mainnet transactions: PumpSwap buy and sell, our own bonding-curve buy and sell, and Punch's two "dust" prints (USDC-paid buys whose SOL change was only fees) → not swaps. gRPC message shape decodes identically to the RPC shape.
+- Punch's real tape through the bot's own decoder and engine (server, read-only): 11,648 transactions → 1,137 swaps (157 dropped as not-swaps). One signal at $856K (10 buyers, 46.5 SOL, +19%), fill $859K, sold at 30 s at $2,089K = +135% after 3.5% fees (prints). Stall 3 s across the signal → no trade. Tape 5 s late → no trade. Every swap twice → same result.
+- Order checks on five real PumpPortal layouts (PumpSwap buy/sell, bonding-curve buy/sell): all pass. Seventeen tampered versions are refused: wrong signer, second signer, wrong coin, buy/sell swapped, spend limit raised, wrap amount raised, wrap sent to a stranger, WSOL account not closed / closed to a stranger, oversized fee transfer, added token transfer, unknown program, user not us, pool not priced in SOL, priority fee raised, extra transfer on a sell, transfer from another account.
+- Order path on a mocked chain: one buy per signal; position opens with the actual coin amount; the 30 s timer runs from the actual fill; the sell asks for the actual balance; P&L = wallet after − wallet before; not armed → nothing built; tampered or over-spending buy refused before signing; buy never landing → no second buy, dropped only after 45 s and a balance check; failed buy's fee counted; sell timing out → signature and balance checked, then one replacement; first sell landing late → sold once, P&L exact; late cost after close → found by the flat-wallet check; slippage ladder; all sells lost → bot pauses, keeps the position on disk, blocks new buys; restart with a coin held / five minutes late / buy in flight / coin already gone / balance unreadable; feed silent 31 s → the 30 s sale still happens; stale feed and replayed swaps cannot trigger; hourly cap; day-loss stop.
+- The stop: 0.03 SOL prints ignored; two absurd prints among the last five do not fire it; our own prints excluded; on a steady 3%-a-print fall it fires two prints after a single-print stop would (−19% instead of −14% in the made-up tape at one print per 0.2 s); a sudden 33% crash fires on the third crash print. On Punch's real tape, forced in at the top ($2,207K and $2,193K): it fired two prints after the first single print, in the same 0.2 s block, 0.7 and 1.6 points lower.
+- Buy route dry run on Punch with the existing wallet (nothing sent): PumpSwap buy builds in 111–134 ms and simulates OK at about 0.052 SOL.
+
+## UNVERIFIED until the feed key, the wallet and a real round trip exist
+
+- Shyft: connection, message shape on the wire, speed, completeness, replay depth, keep-alive (the ping/reply behaviour of the stream is written from the library's types, not seen live).
+- A real PumpSwap SELL (cannot be simulated without holding the coin), and a real bonding-curve round trip through this bot.
+- Real time from trigger to landed buy on an older PumpSwap coin (Jack Duval's ~0.6 s is new bonding-curve coins).
+- Whether the rent of the coin account comes back after a sale (it is inside the P&L either way).
+- Whether the strategy makes money. One coin (Punch) is the whole evidence.
+
+## Known weaknesses, left as they are
+
+- The trigger's "+10%" compares single prints (first of the window against the latest). The stop uses a five-print middle; the trigger does not.
+- Buys paid in USDC or another token do not count toward buyers or the +15 SOL (by the owner's rule: SOL/WSOL only).
+- Tips and platform fees stay inside a print's SOL leg (small against 0.05+ SOL).
+
+## To launch (owner's steps and words needed)
+
+1. Shyft key on the server, typed into Termius by the owner (never in chat) — one line that asks for the address and the token and writes `/root/burst/.env`.
+2. A separate wallet: `burst_newwallet.mjs` makes it on the server and prints only the address; the owner funds it (0.5 SOL suggested).
+3. Owner's deployment go → `burst_deploy.mjs <commit>` (installs, runs the 78 tests on the server, starts pm2 app `burst`, watching only).
+4. `burst_check.mjs` → feed, wallet, routes.
+5. Owner's arming go → `burst_flag.mjs on`.

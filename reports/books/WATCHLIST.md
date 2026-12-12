@@ -266,3 +266,9 @@ Verdict: bottleneck was the RULE for both runners (and for Ape the launch was no
 - Not built yet: the Yellowstone receiver/decoder and the live executor. No real buy or sell has been sent.
 - Blocked on: (1) a Shyft key on the server (owner signs up; key never in chat); (2) a separate wallet for this bot — the Jack Duval program adds every SOL change in its wallet to its open position and checks each buy's cost against the wallet balance it is tracking (live.mjs), so a second bot trading in the same wallet would corrupt its results and could make it refuse buys; (3) owner's go to deploy a new always-on real-money program.
 - Credits today on this: 1,200 + 1,170 + 1,170.
+
+## 12 Dec 17:40 UK — news-burst bot built and tested (not deployed) → see NEWSBURST.md
+
+- Owner's build approval 17:19. Receiver, decoder, venue-specific order checks, order sender, tests (78 pass), deploy / prelaunch / arm tools written. Full detail, exact parameters, what is verified and what is not: `NEWSBURST.md`.
+- New facts found while building: the Punch "dust" prints were USDC-paid buys (SOL change = fees only) — the decoder now drops any signer that changed two coins; PumpPortal pool "pump" cannot buy a graduated coin (HTTP 400), pool "auto" builds a direct PumpSwap instruction; its fee is a separate 0.5% SOL transfer; a PumpSwap sell of "100%" is refused when the wallet holds nothing, so the bot sells its actual balance.
+- Helius credits used on this build: about 3,500 earlier + 1,170 × 2 replays + ~60 for fixtures.
