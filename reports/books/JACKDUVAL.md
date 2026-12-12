@@ -521,3 +521,11 @@ Found while profiling unrelated wallets (reports/books/WATCHLIST.md): 5tzFkiKscX
 - Others marked NEW on half or more of his coins, no CHANGE line and no daily coin count printed: 5oyK…P31h is OUR OWN trading wallet (ahead on 19, 0.05 SOL); Cq3S…Y1kQ (17, 0.21 SOL), nu9D…1H5y, A75r…Wgaz, EmAv…rPBy, HK3J…KHrT, nnnL…PSUA known snipers; first time on the list: MCmC…CmC, E5Tp…VMrq, 78eA…wh9c, 4ZBC…fh1F, Fsws…A43t, DxhR…CVdE, LM1o…jKVH, 8ueF…niGU, 2fqT…kdpW, ssss…Q57E, ESGf…Xvvj, E5RN…yxrM, BbFV…BAgr, 4bUv…QtKH — sizes 0.01–0.78 SOL. In the bundle's own block on a few coins: 8ueF…niGU 7, 6666…Ksfj 6, DxhR…CVdE 5 (0.40 SOL; first time listed), E5Tp…VMrq 3, Fsws…A43t 3 — against 27–28 for a real bundle wallet. The tool raised no CHANGE line for any of them. 4BHB…PqHP (2.54 SOL, flagged at 00:37 as the next to look at) is no longer on half of his coins.
 - Not visible to this job: coins priced in the team's own token or PUMP instead of SOL (11 Dec 23:30 entry).
 - Run notes: queue was free (box061540 finished); queued 06:36:51, ran at 06:37:24 in 12 s, first try.
+
+## 12 Dec 08:50 UK — live check (wallet reconciliation)
+
+- Wallet 1.164553 → 1.235821 = **+0.0713 SOL** since 21:24 on 11 Dec; 29 real round trips, 19 up. No failed sale, not paused, feed up.
+- Since 05:45: team quiet until 08:14, then 3 real trades (all book B), 2 up, **+0.0096 SOL**: normie +0.0101 (no wave, but up at the 16 s timeout), Boar +0.0260 (wave), GOAT 08:44 −0.0264 (16 s timeout).
+- Refused, not priced in SOL (6063): BKC 08:14 (paper −28%) and GOAT 08:38 for both books (paper B +52%, D +39%).
+- Launch logger: 267 launches in the last hour but **4 gaps** logged (0 at the earlier checks). Logger process online, restarts unchanged (2). Watch at the next check.
+- Account-close still fails after every sale (30 failed transactions); 36 token accounts open, 0.0539 SOL rent locked.
