@@ -633,3 +633,7 @@ Found while profiling unrelated wallets (reports/books/WATCHLIST.md): 5tzFkiKscX
 - Others marked NEW on half or more of his coins, no CHANGE line, all listed at earlier runs: HK3J…KHrT, A75r…Wgaz, Gdfy…55Qr, 2fqT…kdpW, 4ZBC…fh1F, ESGf…Xvvj, E5Tp…VMrq, DxhR…CVdE, Fsws…A43t — sizes 0.10–0.64 SOL. In the bundle's own block on a few coins: 6666…Ksfj 7, DxhR…CVdE 6, E5Tp…VMrq 5, Fsws…A43t 5 — against 46–47 for a real bundle wallet. No first-time wallet on the list.
 - Not visible to this job: coins priced in the team's own token or PUMP instead of SOL (11 Dec 23:30 entry); whether launcher DHr6 has created coins since 10:18.
 - Run notes: queue was free (jl181253 finished); queued 18:36:59, ran at 18:37:27 in 15 s, first try.
+
+## 12 Dec 21:08 UK — live check (wallet reconciliation)
+
+- No new real trades; the team has not launched since Pizza at 10:18 (about 11 h). Wallet 1.255974 SOL = +0.0914 since 21:24 on 11 Dec; 45 round trips, 29 up. Not paused, feed up, no errors. Logger: 679 launches in the last hour, 0 gaps.
