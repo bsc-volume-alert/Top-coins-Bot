@@ -529,3 +529,27 @@ Found while profiling unrelated wallets (reports/books/WATCHLIST.md): 5tzFkiKscX
 - Refused, not priced in SOL (6063): BKC 08:14 (paper −28%) and GOAT 08:38 for both books (paper B +52%, D +39%).
 - Launch logger: 267 launches in the last hour but **4 gaps** logged (0 at the earlier checks). Logger process online, restarts unchanged (2). Watch at the next check.
 - Account-close still fails after every sale (30 failed transactions); 36 token accounts open, 0.0539 SOL rent locked.
+
+## 12 Dec 2026 08:51–08:56 UK — DAILY DISCOVERY SCAN, second scheduled run (jd_disc.mjs DB 24 10000; job jx085133; status job jx085249)
+- **Worth a paper test: NONE.** 12 candidates read, none has a group of wallets that buys together after launch, so there is no wave to sell into.
+- Logger: 9,630 launches from 2,699 creators, 349 creators with 4+ launches. First line 11 Dec 10:22 UK, so the window is 22.5 hours, not 24 (08:51–10:22 is the tail of yesterday's stall, fixed 10:22/11:13). **12 gap events in the period** (4 of them in the last hour, per job jz0844c at 08:47) — the logger kept writing (about 430 launches an hour), so coverage is good but not complete; how long each gap lasted is not printed by this tool.
+- Candidates read (up to 12 launches each; 0.05 SOL, live fees):
+  | candidate | launches 24 h | scored | blind +5→+42 | insiders sell by +12 | repeat group | wave came | book-B form per eligible launch (fills) | flag |
+  |---|---|---|---|---|---|---|---|---|
+  | 7JXZ…MxZs | 878 | 12 of 12 | −8.0% | 0% | 0 | 0% | no fills | no repeating group |
+  | FjLa…83e5 | 324 | 12 of 12 | −7.4% | 0% | 0 | 0% | no fills | no repeating group |
+  | Dy1H…t1nH | 139 | 12 of 12 | −4.0% | 0% | 0 | 0% | no fills | no repeating group |
+  | HhLB…NoQW | 131 | 12 of 12 | −0.8% | 0% | 0 | 0% | no fills | no repeating group |
+  | DFPJ…GSKz | 121 | 12 of 12 | −7.4% | 0% | 0 | 0% | no fills | no repeating group |
+  | DYd3…DSm5 | 120 | 12 of 12 | −7.8% | 0% | 0 | 0% | no fills | no repeating group |
+  | 58Zm…aLrE | 117 | 12 of 12 | −8.2% | 0% | 0 | 0% | no fills | no repeating group |
+  | opening buy 0.863 SOL (29 creators) | 29 | 12 of 12 | −10.8% | 83% | 0 | 0% | −3.4% (2 fills, both no-wave, −20.6%) | no repeating group |
+  | opening buy 1.466 SOL (35 creators) | 35 | 11 of 12 | −11.5% | 91% | 0 | 0% | −6.5% (3 fills, all no-wave, −24.0%) | no repeating group |
+  | opening buy 0.593 SOL (28 creators) | 30 | 12 of 12 | −9.1% | 33% | 0 | 0% | −7.2% (8 fills, all no-wave, −10.8%; −9.7% with one more slot of delay) | no repeating group |
+  | 9s53…HvKt | 150 | 6 of 11 | −16.4% | 100% | 0 | 0% | −16.2% (6 fills, all no-wave) | no repeating group |
+  | BubU…moyk | 231 | 0 of 0 | — | — | — | — | — | too few complete reads to score |
+- Why they failed: the seven busiest creators are launch spam with no outside buyers (nothing to fill against; a blind trade just loses its fees). The three "rotating" opening-buy patterns are real repeats across 28–35 different creator wallets, but the creator sells its own buy by slot +12 on 83%, 91% and 33% of launches and no buying group follows; book-B form loses 3–7% a launch. 9s53 (also read on 11 Dec) sells by +12 every time, −16% a launch. BubU (231 launches) could not be read completely — unscored, not cleared.
+- Flagged as possible rotating teams but NOT read (the tool reads 12 candidates): 0.543 SOL ×29 from 29 creators, 2.550 ×29 from 29, 0.504 ×23 from 19, 1.805 ×20 from 9, 0.889 ×19 from 18. Unknown, not failed. Also unread: the repeat creators ranked below the top by launch count (Ctbp ×108, J1Hy ×90, BkLi ×82, 7np5 ×74, time…Lsyn ×71, DPxX ×67 and the rest of the 349). Limit of the tool as built: candidates are picked by launch count, so spam fills most of the 12 places.
+- Credits: about 4,000 of the 10,000 cap (144 calls, 30,912 rows, 6 s). Status job: none.
+- Live Jack book (jd_status 08:53 UK): real trading ON, not paused, no open position, no errors, **wallet 1.256193 SOL = +0.0916 SOL since 21:24 on 11 Dec, 30 real round trips** (one more since the 08:50 check: 5Nwdg7/Hashcover 08:51, wave, wallet +0.0204). The log's own day figure (+0.167) is the known doubled number — not used. Refused, not priced in SOL (6063): 4 more attempts 08:38–08:47 (two GOAT coins, both books). No new alert since 11 Dec 23:36. Paper since the process start: A 51 trades 27 up +0.040; B 50 trades 27 up +0.084; D 30 trades 11 up +0.045 (15 skips). Feed up (12 short breaks since 10 Dec 18:38). `jd-creates` online, restarts 2 (unchanged).
+- Nothing added to the paper or live books; no code changed; nothing restarted.
