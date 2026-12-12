@@ -553,3 +553,13 @@ Found while profiling unrelated wallets (reports/books/WATCHLIST.md): 5tzFkiKscX
 - Credits: about 4,000 of the 10,000 cap (144 calls, 30,912 rows, 6 s). Status job: none.
 - Live Jack book (jd_status 08:53 UK): real trading ON, not paused, no open position, no errors, **wallet 1.256193 SOL = +0.0916 SOL since 21:24 on 11 Dec, 30 real round trips** (one more since the 08:50 check: 5Nwdg7/Hashcover 08:51, wave, wallet +0.0204). The log's own day figure (+0.167) is the known doubled number — not used. Refused, not priced in SOL (6063): 4 more attempts 08:38–08:47 (two GOAT coins, both books). No new alert since 11 Dec 23:36. Paper since the process start: A 51 trades 27 up +0.040; B 50 trades 27 up +0.084; D 30 trades 11 up +0.045 (15 skips). Feed up (12 short breaks since 10 Dec 18:38). `jd-creates` online, restarts 2 (unchanged).
 - Nothing added to the paper or live books; no code changed; nothing restarted.
+
+## 12 Dec 11:55 UK — live check (wallet reconciliation)
+
+- Wallet 1.164553 → 1.255974 = **+0.0914 SOL** since 21:24 on 11 Dec; 45 real round trips, 29 up. No failed sale, not paused, feed up.
+- Since 08:50: busy spell 08:51–09:43, then quiet. 16 real trades, 10 up, **+0.0202 SOL**. Five 16 s timeouts lost 0.026–0.036 each (−0.156 together); eleven others made +0.176. Two were book D: CI +0.0021, Po (second) −0.0083.
+- Refused, not priced in SOL (6063): POINT (paper D +13%), MERT (paper B +40%, D +119%), Pizza 10:18 (paper −50%).
+- Paper since restart at 0.1 SOL: A 73 trades +0.106; B 72 trades, 38 up, +0.150; D 41 trades, 19 up, +0.287.
+- Launch logger: 362 launches in the last hour, 1 gap (4 in the hour to 08:47). Running; restarts unchanged.
+- Account-close still fails after every sale (46 failed transactions); rent locked 0.0539 SOL in 36 accounts (unchanged — to be checked why it is not growing).
+- 5 trades short of the 50-trade review.
