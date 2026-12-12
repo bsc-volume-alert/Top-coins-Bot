@@ -1,5 +1,5 @@
 {
- "checked": "11 Dec 2026, 20:22 UK",
+ "checked": "12 Dec 2026, 07:18 UK",
  "note": "Research list kept by hand: what each new coin claims to do, read from its X account and website only. No app was used and no audit was seen. Not advice.",
  "coins": [
   {
@@ -137,6 +137,18 @@
    "nch": 0,
    "site": "https://ombriq.com/",
    "x": "ombriqtrade"
+  },
+  {
+   "sym": "TOKOS",
+   "token": "0xe2b8bcb648a842127efe2a5a773b2628c11f0a2b",
+   "v": "older",
+   "what": "Hyperliquid funding as a rate you can trade: lock your funding at a fixed rate or take the floating side, settled in USDC on Elysium every hour",
+   "why": "No funding-rate market in the top 20 (HERON covers nearby ground); its own website and documents show this coin contract; the site has an app with HYPE, BTC and ETH markets and documents · followed by @CyrusAbrahimX · CODE: no public GitHub found on its site",
+   "risk": "15 days old and only about $25K after +220% in a day; what the coin does for holders has not been read; app not used by us; no audit seen; X account from 26 Nov with 655 followers; anonymous",
+   "country": "",
+   "nch": 0,
+   "site": "https://www.tokos.tech/",
+   "x": "tokosrate"
   },
   {
    "sym": "HERMES",
