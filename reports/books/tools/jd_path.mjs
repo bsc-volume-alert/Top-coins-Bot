@@ -1,14 +1,14 @@
 // READ-ONLY: WHAT COULD EACH REAL BOOK-B POSITION HAVE BEEN SOLD FOR, BLOCK BY BLOCK (owner 12 Dec 2026 13:25 UK — "the price data for the 38 trades and
 // the 6-second exit rule, see what happens"). For every real book-B round trip in live.jsonl it reads the coin's successful transactions from 3 s before
 // our buy to 22 s after, rebuilds the bonding curve after every transaction from the curve's own token balance (pump constant product: virtual tokens =
-// real tokens + 279.9M, virtual SOL = 32,190,000,000 / virtual tokens), and quotes a sale of OUR actual token amount at each block. The quote is scaled
+// curve token balance + 73M (same constants as the paper engine), virtual SOL = 32,190,000,000 / virtual tokens), and quotes a sale of OUR actual token amount at each block. The quote is scaled
 // by one factor measured on our real sells (real SOL received ÷ quoted SOL at the state just before our sell) so fees are included as actually paid.
 // Then replays exit rules on the same entries: "from S seconds after launch, if the wave has not been seen and the sale would be down X% or more, sell"
 // (sale assumed to land one block later), and plain "sell at S seconds if no wave yet". Blocks are 0.4 s; these are chain states, not what a feed delivered.
 // Key from /root/jd/.env, never printed. usage: node jd_path.mjs <db (unused)> <since ms>
 import { readFileSync } from "node:fs";
 const key = readFileSync("/root/jd/.env", "utf8").match(/^\s*HELIUS_API_KEY\s*=\s*["']?([^"'\s#]+)/m)[1], RPC = "https://mainnet.helius-rpc.com/?api-key=" + key;
-const WAL = "5oyKtoSiGVX6VjYQ1fffnvjH5JvqxYKmZ2MdJY6LP31h", K = 30 * 1.073e9, VOFF = 279.9e6, SINCE = Number(process.argv[3] || 0), T0 = Date.now(), STAKE = 0.05;
+const WAL = "5oyKtoSiGVX6VjYQ1fffnvjH5JvqxYKmZ2MdJY6LP31h", K = 30 * 1.073e9, VOFF = 73e6, SINCE = Number(process.argv[3] || 0), T0 = Date.now(), STAKE = 0.05;
 let calls = 0, rows = 0, credits = 0; const rpc = async (method, params) => { for (let i = 0; i < 5; i++) { calls++; try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(25000) }); if (r.status === 429) { await new Promise((z) => setTimeout(z, 1000)); continue; } const j = await r.json(); if (j.error) continue; const n = j.result?.data?.length; if (n != null) { rows += n; credits += Math.max(10, Math.ceil(n / 100) * 10); } return j.result; } catch {} } return null; };
 const rd = (fn) => readFileSync("/root/jd/data/" + fn, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((r) => r && r.t >= SINCE);
 const live = rd("live.jsonl").filter((r) => r.book === "B" && r.buySig && r.sellSig), paper = rd("trades.jsonl"), symOf = (m) => paper.find((r) => r.mint === m && r.sym)?.sym || m.slice(0, 6), waveMs = (m) => paper.find((r) => r.mint === m && r.book === "B")?.clusterMs ?? null;
