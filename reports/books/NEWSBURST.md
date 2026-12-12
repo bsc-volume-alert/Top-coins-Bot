@@ -64,3 +64,9 @@ Research behind it (Punch, feed choice, replays): `WATCHLIST.md`. This file is t
 3. Owner's deployment go → `burst_deploy.mjs <commit>` (installs, runs the 78 tests on the server, starts pm2 app `burst`, watching only).
 4. `burst_check.mjs` → feed, wallet, routes.
 5. Owner's arming go → `burst_flag.mjs on`.
+
+## 12 Dec 2026 17:55 UK — ChatGPT's scope note (pasted by the owner) checked against the build
+
+- Matches what is built: both venues, whole market, no age cutoff, SOL/WSOL only, the rule, one position, 30 s from the actual fill, −12% stop, 0.05 SOL, 20 buys an hour, 0.25 SOL day-loss stop, no paper wait, Raydium/Meteora out of scope. Its "receiver and order sender still outstanding" is out of date: both are written and tested offline; neither has run live.
+- Added for its point 3: `tools/burst_roundtrip.mjs` — one real 0.05 SOL buy-hold-sell of a named coin through the bot's own order code (to be run only on the owner's word; one PumpSwap coin, one bonding-curve coin).
+- NOT built yet, from its list: (a) alerts to the owner when the feed is stale or a sale fails — today these are only written to the log and the status file; (b) the coverage audit against finalized blocks and a concurrent reference (99.5% within 500 ms / 99.9% eventual, per program, busiest 5% of minutes, missed signals counted separately); (c) other quote currencies are counted but not logged trade by trade; (d) a status page.
