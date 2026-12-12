@@ -1,0 +1,3 @@
+// ARM or DISARM real trading for the news-burst bot (to be run ONLY on the owner's own word). "on" = real 0.05 SOL orders on signals; anything
+// else = watching only. An open position is still managed and sold when disarmed. usage: node burst_flag.mjs <database (unused)> <on|off>
+import { writeFileSync, readFileSync, existsSync } from "node:fs"; const v = process.argv[3] === "on" ? "on" : "off"; writeFileSync("/root/burst/LIVE", v + "\n"); console.log("time " + new Date().toISOString() + " · /root/burst/LIVE now says: " + readFileSync("/root/burst/LIVE", "utf8").trim() + " · position file: " + (existsSync("/root/burst/data/position.json") ? readFileSync("/root/burst/data/position.json", "utf8").slice(0, 80) : "none"));
