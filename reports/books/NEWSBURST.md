@@ -212,3 +212,6 @@ Exact parameters now:
 ## 13 Dec 2026 08:36 UK check
 - Since 07:30: zk256 (Da6B, 35 min old) −27.8% (35% stop). Holding 👍 (28Xc…, 6 days old, bought 08:25), high 2929 / last 2183. Current rules: 8 closed, 4 up, +0.055 SOL. Wallet 2.042761 + 👍. Buys refused: 1 more by the cost check (0.0603), and DRijWD 11× simulation error 6005 (coin mid-migration) within 5 s.
 - Jack Duval wallet 0.545680 (+0.0448 since 06:27).
+
+## 13 Dec 2026 09:40 UK check
+- Since 08:36: 👍 (6.4 days) −12.1% (no trades 60 s), PULSE (32 min) −31.5%, WONDER (5 days) −38.6%. Holding Uni (36 min old, bought 09:33). Current rules: 11 closed, 4 up, +0.014 SOL. Wallet 2.007886 + Uni. 2 buys FAILED on-chain (6004/6002 slippage, ~0.0005 fee each), 1 more cost-check refusal (5 today). Pattern so far: losers −20 to −46%, winners +4.5/+43/+60/+139%.
