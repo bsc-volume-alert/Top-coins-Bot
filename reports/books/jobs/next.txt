@@ -1,1 +1,1 @@
-kn2135a burst_mem.mjs DB
+ko0007a jd_status.mjs DB
