@@ -245,3 +245,8 @@ Exact parameters now:
 
 ## 13 Dec 2026 14:52 UK check
 - Since 13:46: CONCENTRIC (another coin, 8WbV…, 112 min old, curve) **+91.1%** (+0.046, held 36 min, trailing stop); ETHEL (1.9 days, curve) −66.6% (−0.033; stop line 51.9, sale landed 32.8 — fast dump). Still never 2 coins at once. Current rules 23 closed, 8 up; day count since 03:31 +0.074 SOL. Wallet 2.125383 flat. 38 eligible signals since 12:44 but only 2 buys — check how many were refused/not sent.
+
+## 13 Dec 15:41 UK check (owner asked: age split, top-10/bundle/holder filters, DYxN4…)
+- Since 14:52: AUGHHH −2.7%, PULSE (2nd buy) −28.1%, PARTNER −29.2%. BRUME bought again ~15:15 and DYxN4… bought 15:17:45 (AMM, entry 13,283 SOL mcap, filled 257 ms) — first time two coins held at once. Wallet 1.988 SOL with both open.
+- Age split, current rules (03:31 on, 25 closed): coin age under 6 h → 12 trades, 5 up, +0.078 SOL; over 6 h → 13 trades, 2 up, −0.033 SOL (−0.142 without BOUNCER). Small sample, leaning toward the young side; not yet a rule.
+- Owner's filter idea (top-10 holders %, bundle %, holder growth at 5/10/15 min): the bot records none of these at the signal today. LESSONS: holder concentration from trade logs is blind (needs a chain snapshot); on launch coins nothing at entry separated winners except the bundle-launch type and the holders-per-buyer rug tell. Proposal: record top-10 %, bundle %, holder count and holder change over the last 5/10/15 min at every eligible signal (bought or skipped), test thresholds after ~2 days. Awaiting go; asked which direction his 13% / 5% thresholds mean.
