@@ -180,3 +180,12 @@ Not done from the review (stated limits): orders are still built by PumpPortal, 
 - WHY: 6 of 7 were coins in their FIRST MINUTE on the bonding curve. Launch bundles/snipers make 10 buyers +15 SOL +10% in seconds, then dump; the "35%" stop sold at −50% to −92% because the price fell faster than prints arrived (sale landed far under the stop line). The rule was built on Punch (days old, PumpSwap). It must not run on launch-minute coins.
 - Every sale landed on the first try (sell route works on both venues). Buy land time 143–277 ms after the decision.
 - GPT-6.3 Astra review (02:54) — confirmed in code: (1) trader.mjs:70 treats an empty PROCESSED token read with no minimum slot as "already sold" → can record a sale without selling; (2) sell slippage ladder ends at 95% with a 1-lamport floor; (3) sell path sends even if the position file failed to save; (4) no RPC head for 5 s → all prints "late" → stop cannot fire; (5) final signing gate omits freshFrom; (6) run.mjs comment swallowed `let usd` → page 500 — FIXED and redeployed (commit after 1be3a6e), still disarmed.
+
+## 13 Dec 2026 03:15 UK — owner's go ("make the changes… first 30 minutes… continue"). Deployed 4be2930, DISARMED, PAPER TRADING
+Exact parameters now:
+- Only coins 30+ minutes old (creation seen on the feed, or looked up; unknown age → no buy). Buy: ≥10 buyers, ≥+15 SOL net, ≥+10% price in 10 s.
+- Sell: trailing 35% from the highest 5-print median (−35% from entry until it rises), OR no qualifying trade on the coin for 60 s. No timed sale.
+- Re-buy: 30 min after the SALE; max 2 buys of one coin per UTC day. Day-loss 0.1 SOL (real only). 20 buys/hour. Stake 0.05 SOL. One coin at a time.
+- Sells: slippage 15/25/40%, retry cycles 40/60% after 20 s, 60 s, then every 120 s. A zero coin balance counts as sold only with a sale sent AND a confirmed read at/after the buy's slot showing zero.
+- Paper while disarmed: entry = first print ≥250 ms after the signal, sale = latest print 300 ms after the exit decision, result = 0.05 × change − 0.0016 SOL. paper.jsonl; never touches the real tally.
+- Mistake made twice tonight: a `//` comment added mid-line swallowed code (page `usd`, delay stats, day tally). Use /* */ for inline notes in these one-line files.
