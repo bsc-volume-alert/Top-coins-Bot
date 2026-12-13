@@ -1,1 +1,1 @@
-kq0118g burst_golive.mjs DB 1
+kq0119t burst_trades.mjs DB
