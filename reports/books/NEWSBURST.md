@@ -238,3 +238,7 @@ Exact parameters now:
 ## 13 Dec 2026 13:46 UK check
 - Since 12:41: PUMPCHAT (20.6 h, curve) −12.7%, LILBOO (5 days) −31.8%, ZAP (8.9 days) −5.7% (no trades 60 s). No two coins held at once yet. Current rules 21 closed, 7 up; day count since 03:31 +0.061 SOL. Wallet 2.113151 flat. No sale problems. Data $8.80.
 - Jack Duval wallet 0.586261 (+0.027 since 12:41).
+
+## 13 Dec 2026 14:45 UK — TIGHT-STOP STUDY (tools/burst_grid.mjs, 40 rules, same model, 58 coins; candles cached in data/candles/)
+- Owner asked about a very tight stop right after buying. Every rule is negative in this (pessimistic) model. Best: hard 20% + trail 25% + sell at 3x −0.215; current trail 35% + sell at 2x −0.227; current rule (trail 35%, no TP) −0.402. Tight hard stops are among the WORST: hard 10% wins 5/58 (stopped out by normal wobble), hard 10% + trail 35% −0.424.
+- Differences between the better rules are ~0.003 SOL a coin — inside the model error (model −0.125 vs real −0.050 on the 13 bought coins). The skipped coins lose under every rule: the edge has to come from WHICH coins are bought, not only how they are sold.
