@@ -134,3 +134,8 @@ Not done from the review (stated limits): orders are still built by PumpPortal, 
 - Replay through the bot's own code (burst_replay.mjs, f937b53): (1) fires at the LAUNCH, ~$4K (14 buyers, 15 SOL, +109% — the launch crowd), 30 s → +77% after fees (prints); (2) the second move: signal **22:40:07 at $37K** (10 buyers, 16.9 SOL, +43%), fill $36K, sold at 30 s at $35K = **−6%**; the coin then went to $152K by 22:48 and ~$405K by 00:10. The 30-minute cooldown would have blocked a new buy until about 23:10; whether it fired again after that is not known (read cut).
 - Lesson for the exit (not changed; frozen): on this coin the signal was early and right, and the 30 s exit threw the run away. ChatGPT's "continue only if strongly profitable at 30 s" would not have held it either (−6% at 30 s). Also: the rule fires on fresh launches whenever 10+ wallets pile in — the 0–6 h book will be mostly launch snipes.
 - Credits: about 3,600 for three replays.
+
+## 13 Dec 2026 00:36 UK — the bot's own wallet made on the server (owner's yes 00:34)
+
+- Address (public): **4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2**. Key only in /root/burst-wallet/wallet.json (root only, made on the server, never printed or sent). Owner to fund about 0.5 SOL from Phantom. Withdrawals only to his Phantom wallet ARNZSdpFx5PAZBNWK7UJ1pR8P9cK7jNmgX9YwY3rAZXz.
+- Still needed: Shyft address + token on the server (owner, Termius line); deployment go; exit rule decision (owner 00:26: no 30 s sale — trailing stop to be tested); arming go.
