@@ -199,3 +199,8 @@ Exact parameters now:
 - NOT YET FIXED (lower risk, noted): pause reasons can overwrite each other; PumpSwap min-proceeds not independently checked (ladder caps at 40/60%); bonding-curve sell amount/direction unchecked (simulation is the guard); retry fees uncapped; UTC midnight rollover checked once a minute; burst_golive resets DAYFROM each run; with no RPC clock, replayed prints count as current; first sell waits for balance reads before building.
 
 ## 13 Dec 2026 04:01 UK — third Astra review: 2 reconciliation gaps fixed (unreadable balance on restart keeps the coin managed; unconfirmable sale not booked, buys paused until confirmed), paper sales no longer set the live cooldown, path.jsonl has owner/index/event time + dedupe + stays open while held. Deployed 96ce3bd, 140 tests, re-armed. BITPENGU held 25 min, ~+25%. Still open: sell price not independently checked against a quote (we only ask PumpPortal for the slippage); path tracking not persisted across restarts; BITPENGU path incomplete (bought before the recorder).
+
+## 13 Dec 2026 06:27 UK check
+- BUG FOUND + FIXED (c45e466): ZK256 could not be sold from 05:22 to 06:25 — PumpPortal rounded the sell amount down by 1 raw unit and checkAmm demanded an exact match (71 refused tries, never sent). Now ≤ one millionth (min 10 raw) under the held amount is accepted, never more; leftovers < 0.001 coins count as none. ZK256 then sold at +138.8% (+0.069 SOL) — LUCK: the 05:22 decision (stop at ~−25%) would have lost ~0.013.
+- Current-rule trades (since 03:31): BEPE −45.8%, BITPENGU +59.9% (held 94 min), CATCLIPSE −20.0% (no trades 60 s), ZK256 +138.8% → +0.066 SOL. Wallet 2.118256. Data 40 GB ≈ $3.00 by 06:27.
+- Age filter: 53 of 54 signals 05:2x–06:2x were coins under 30 min.
