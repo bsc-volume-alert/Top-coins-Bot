@@ -1,1 +1,1 @@
-kq0145s jd_status.mjs DB
+kq0146l jd_disc.mjs DB 1 0
