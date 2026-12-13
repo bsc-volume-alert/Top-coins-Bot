@@ -9,8 +9,8 @@
 //   "no trades for 60 s" → a gap of 2+ minutes with no candle sells at the last close
 //   each trade 0.05 SOL, minus 0.0016 SOL fees
 // Minute candles are coarser than the bot's own prints: treat results as a COMPARISON between rules, not exact profits.
-// usage: node burst_exits.mjs <database (unused)> [maxCoins=60]
-import { readFileSync } from "node:fs"; const D = "/root/burst/data", MAX = Number(process.argv[3] || 60), FROM = Date.parse("2026-12-13T03:31:49Z"), say = console.log;
+// usage: node burst_exits.mjs <database (unused)> [maxCoins=60] [skipFirst=0]   (GeckoTerminal allows ~30 calls a minute: ~25 coins per job)
+import { readFileSync } from "node:fs"; const D = "/root/burst/data", MAX = Number(process.argv[3] || 60), OFF = Number(process.argv[4] || 0), FROM = Date.parse("2026-12-13T03:31:49Z"), say = console.log;
 const rows = (f) => { try { return readFileSync(D + "/" + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return []; } };
 const uk = (t) => new Date(t).toLocaleTimeString("en-GB", { timeZone: "Europe/London", hour12: false }).slice(0, 5);
 const trades = rows("trades.jsonl").filter((t) => t.t >= FROM), eng = rows("engine.jsonl").filter((e) => e.t >= FROM && e.kind === "signal-skipped" && /position open|slots full/.test(e.why || "") && e.created && e.t - e.created >= 1800e3);
@@ -30,7 +30,7 @@ function run(c, rule, entry) { // c: candles ascending [ts(s), o, h, l, c]; entr
     hi = Math.max(hi, h); lastT = ts; lastC = cl; }
   return got + left * lastC * slip / entry; } // still held at 3 h: valued at the last close
 const tot = {}; for (const k of Object.keys(RULES)) tot[k] = { sol: 0, n: 0, won: 0, sB: 0, sS: 0 }; let done = 0;
-for (const c0 of cand.slice(0, MAX)) {
+for (const c0 of cand.slice(OFF, OFF + MAX)) {
   const pools = await gt(`/networks/solana/tokens/${c0.mint}/pools?page=1`); const pool = pools?.data?.[0]?.attributes?.address; if (!pool) { say(`${c0.mint.slice(0, 6)} no pool found`); continue; }
   if (!c0.sym) c0.sym = pools?.data?.[0]?.attributes?.name?.split(" / ")[0] || null;
   const t0 = Math.floor(c0.t / 1000), j = await gt(`/networks/solana/pools/${pool}/ohlcv/minute?aggregate=1&before_timestamp=${t0 + 3 * 3600}&limit=200&currency=usd&token=${c0.mint}`); const list = (j?.data?.attributes?.ohlcv_list || []).map((x) => x.map(Number)).sort((a, b) => a[0] - b[0]);
