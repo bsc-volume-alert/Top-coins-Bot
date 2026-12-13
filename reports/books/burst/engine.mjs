@@ -1,3 +1,8 @@
+// EXIT RULE REVISED 13 Dec 2026 02:29 UK (owner: "we don't need to sell immediately… remove the sell thing" (00:26) and "35% stop loss. Just keep it
+// like that"): NO timed sale (holdMs 0 = off). The only exit is a TRAILING 35% stop: sell when the five-print middle price is 35% or more under the
+// HIGHEST five-print middle seen since the fill (the entry counts as the first high). Until the coin rises, that is simply −35% from the entry; once it
+// rises, the line rises with it, so a winner is sold 35% off its top instead of being held all the way back down. trail:false = fixed −35% from entry.
+// The text below describes the first version (30 s sale, 12% stop); the five-print middle and the three-print wait are unchanged.
 // NEWS-BURST ENGINE (owner 12 Dec 2026 16:36 UK). Pure logic, no network, no wallet: the receiver feeds it executed swaps, it says when to buy and sell.
 // RULE (frozen): per coin, inside a rolling 10 seconds — 10 or more different buyer addresses, +15 SOL net buying (SOL/WSOL legs only), and price up
 // 10% or more from the first print in that window → BUY once. One position at a time. SELL the whole position 30 s after the buy fills, or as soon
@@ -15,7 +20,7 @@
 // late (2 s or more behind the chain head) rebuilds windows but can never trigger and is never used for the stop. Windows are cut by each trade's
 // own time, so old trades arriving behind a fresh one cannot be counted. A coin's 30-minute cooldown and the hourly cap count orders actually
 // submitted, not signals. The stop uses prints from after the fill only. Open positions are always managed; a failed sale is retried.
-export const BCFG = { windowMs: 10000, buyers: 10, netSol: 15, move: 0.1, holdMs: 30000, stop: 0.12, minSol: 0.05, cooldownMs: 1800e3, staleMs: 1000, lateMs: 2000, idleMs: 60000, dayLoss: 0.25, maxPerHour: 20, retrySellMs: 20000, dedupeMs: 120000 };
+export const BCFG = { windowMs: 10000, buyers: 10, netSol: 15, move: 0.1, holdMs: 0, stop: 0.35, trail: true, minSol: 0.05, cooldownMs: 1800e3, staleMs: 1000, lateMs: 2000, idleMs: 60000, dayLoss: 0.25, maxPerHour: 20, retrySellMs: 20000, dedupeMs: 120000 };
 const med = (v) => { const a = [...v].sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; };
 export class Burst {
   constructor({ now = () => Date.now(), cfg = {}, onBuy = () => {}, onSell = () => {}, onLog = () => {} } = {}) { Object.assign(this, { now, cfg: { ...BCFG, ...cfg }, onBuy, onSell, onLog }); this.m = new Map(); this.seen = new Map(); this.pos = null; this.lastMsg = 0; this.freshFrom = this.now() + this.cfg.windowMs; this.gate = null; this.fired = new Map(); this.noted = new Map(); this.buys = []; this.dayPnl = 0; this.nSeen = 0; this.st = { swaps: 0, dup: 0, late: 0, signals: 0, eligible: 0, blocked: {} }; }
@@ -27,7 +32,7 @@ export class Burst {
   // swap: { mint, sig, idx, slot, t (ms the trade happened), late (bool, from the runner; if absent: recv − t ≥ lateMs), owner, buy, sol (SOL/WSOL leg), price }
   swap(s, recv = this.now()) { const id = s.sig + ":" + (s.idx ?? 0); if (this.seen.has(id)) { this.st.dup++; return null; } this.seen.set(id, recv); if (++this.nSeen % 1000 === 0) for (const [k, at] of this.seen) { if (at >= recv - this.cfg.dedupeMs) break; this.seen.delete(k); }
     this.st.swaps++; const late = s.late ?? recv - s.t >= this.cfg.lateMs; if (late) this.st.late++; const c0 = this.cfg;
-    if (!late && this.pos && this.pos.mint === s.mint && s.sol >= c0.minSol && s.owner !== c0.self) { const p = this.pos; if (p.entry != null && s.t >= p.fillT) { p.px.push(s.price); if (p.px.length > 5) p.px.shift(); p.last = med(p.px); if (!p.exiting && !p.retryAt && ++p.sinceFill >= 3 && p.last <= p.entry * (1 - c0.stop)) this.exit("stop 12%", p.last, recv); } else if (p.entry == null) p.last = s.price; }
+    if (!late && this.pos && this.pos.mint === s.mint && s.sol >= c0.minSol && s.owner !== c0.self) { const p = this.pos; if (p.entry != null && s.t >= p.fillT) { p.px.push(s.price); if (p.px.length > 5) p.px.shift(); p.last = med(p.px); if (++p.sinceFill >= 3) p.high = Math.max(p.high ?? p.entry, p.last); const ref = c0.trail ? Math.max(p.entry, p.high ?? p.entry) : p.entry; if (!p.exiting && !p.retryAt && p.sinceFill >= 3 && p.last <= ref * (1 - c0.stop)) this.exit(ref > p.entry ? `fell ${Math.round(c0.stop * 100)}% from its high` : `stop ${Math.round(c0.stop * 100)}%`, p.last, recv); } else if (p.entry == null) p.last = s.price; }
     if (!(s.sol >= c0.minSol)) return null; let c = this.m.get(s.mint); if (!c) this.m.set(s.mint, (c = { w: [] })); c.w.push({ t: s.t, o: s.owner, buy: s.buy, sol: s.sol, p: s.price }); c.touch = recv; const tmax = c.w.reduce((m, x) => (x.t > m ? x.t : m), 0); if (c.w.length > 1 && (c.w[0].t < tmax - c0.windowMs || s.t < tmax)) c.w = c.w.filter((x) => x.t >= tmax - c0.windowMs);
     if (!s.buy || late || s.t < tmax) return null; let net = 0, first = null; const b = new Set(); for (const x of c.w) { if (x.t < s.t - c0.windowMs) continue; net += x.buy ? x.sol : -x.sol; if (x.buy) b.add(x.o); if (!first || x.t < first.t) first = x; } const move = s.price / first.p - 1;
     if (!(b.size >= c0.buyers && net >= c0.netSol && move >= c0.move)) return null; const lf = this.fired.get(s.mint); if (lf && recv - lf < c0.cooldownMs) return null;
@@ -38,7 +43,7 @@ export class Burst {
   bought(mint, t = this.now()) { this.buys.push(t); this.buys = this.buys.filter((x) => t - x < 3600e3); this.fired.set(mint, t); }
   filled(price, t = this.now(), extra = {}) { if (!this.pos) return; Object.assign(this.pos, { entry: price, fillT: t, sinceFill: 0, px: [], last: price, ...extra }); }
   buyFailed(why, t = this.now()) { if (!this.pos) return; this.onLog({ kind: "buy-failed", why, mint: this.pos.mint, t }); this.pos = null; }
-  tick(t = this.now()) { const p = this.pos; if (p && p.entry != null && !p.exiting && (p.retryAt ? t >= p.retryAt : t - p.fillT >= this.cfg.holdMs)) { const why = p.retryAt ? p.exitWhy || "30 s" : "30 s"; p.retryAt = null; this.exit(why, p.last, t); } if (this.pos && this.pos.entry == null && t - this.pos.opened > 300000) this.buyFailed("no fill reported in 5 min", t); for (const [k, c] of this.m) if (t - c.touch > this.cfg.idleMs) this.m.delete(k); if (t - (this.pruned || 0) > 60000) { this.pruned = t; for (const [k, at] of this.fired) if (t - at > this.cfg.cooldownMs) this.fired.delete(k); for (const [k, at] of this.noted) if (t - at > 60000) this.noted.delete(k); } }
+  tick(t = this.now()) { const p = this.pos; if (p && p.entry != null && !p.exiting && (p.retryAt ? t >= p.retryAt : this.cfg.holdMs > 0 && t - p.fillT >= this.cfg.holdMs)) { const why = p.retryAt ? p.exitWhy || "retry" : Math.round(this.cfg.holdMs / 1000) + " s"; p.retryAt = null; this.exit(why, p.last, t); } if (this.pos && this.pos.entry == null && t - this.pos.opened > 300000) this.buyFailed("no fill reported in 5 min", t); for (const [k, c] of this.m) if (t - c.touch > this.cfg.idleMs) this.m.delete(k); if (t - (this.pruned || 0) > 60000) { this.pruned = t; for (const [k, at] of this.fired) if (t - at > this.cfg.cooldownMs) this.fired.delete(k); for (const [k, at] of this.noted) if (t - at > 60000) this.noted.delete(k); } }
   exit(why, price, t = this.now()) { if (!this.pos || this.pos.exiting) return; this.pos.exiting = true; this.pos.exitWhy = why; this.pos.exitRef = price; this.pos.exitT = t; this.onSell(this.pos, why); }
   /** the trader calls this when every sell attempt was lost: the exit is asked again after retrySellMs, for as long as the coin is held */
   exitFailed(t = this.now()) { if (!this.pos) return; this.pos.exiting = false; this.pos.retryAt = t + this.cfg.retrySellMs; }
@@ -47,6 +52,6 @@ export class Burst {
   cost(sol, why, t = this.now()) { this.dayPnl -= Math.abs(sol); this.onLog({ kind: "cost", sol: -Math.abs(sol), why, dayPnl: this.dayPnl, t }); }
   /** after a restart: put back a position that is still held. The 30 s timer keeps running from the ORIGINAL fill; an exit that had already been
    *  decided (a stop, or the timer) is asked again at once instead of being forgotten. */
-  restore(p) { this.pos = { mint: p.mint, sig: p.sig || null, entry: p.entry, fillT: p.fillT, sinceFill: 0, last: p.entry, px: [], opened: p.opened || p.fillT, restored: true }; this.fired.set(p.mint, p.opened || p.fillT); if (p.exitWhy) this.exit(p.exitWhy, p.exitRef ?? p.entry, this.now()); }
+  restore(p) { this.pos = { mint: p.mint, sig: p.sig || null, entry: p.entry, fillT: p.fillT, sinceFill: 0, last: p.entry, high: p.high ?? p.entry, px: [], opened: p.opened || p.fillT, restored: true }; this.fired.set(p.mint, p.opened || p.fillT); if (p.exitWhy) this.exit(p.exitWhy, p.exitRef ?? p.entry, this.now()); }
   newDay() { this.dayPnl = 0; }
 }
