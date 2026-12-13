@@ -1,1 +1,1 @@
-kq0182c burst_climb.mjs DB 150 0
+kq0183j jd_status.mjs DB
