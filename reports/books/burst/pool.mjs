@@ -7,7 +7,7 @@ export class Pool {
   constructor({ n, engineOpts = {}, onLog = () => {} }) { this.n = n; this.shared = { fired: new Map(), perDay: new Map(), buys: [], tally: { v: 0 }, claims: new Set() };
     this.engines = Array.from({ length: n }, (_, k) => new Burst({ ...engineOpts, shared: this.shared, onLog: (l) => this.logFrom(k, l, onLog) })); this.traders = []; }
   // one signal → one log line: "held by another slot" means another slot took it (not logged); "position open" is logged once, from the LAST slot, as all slots full
-  logFrom(k, l, onLog) { if (l.kind === "signal-skipped" && /held by another slot|position open/.test(l.why || "")) { if (k !== this.n - 1 || /held by another slot/.test(l.why)) return; l = { ...l, why: `all ${this.n} slots full` }; } if ((l.kind === "stale" || l.kind === "recovered") && k !== 0) return; onLog({ ...l, slot: k }); }
+  logFrom(k, l, onLog) { if (l.kind === "signal-skipped" && /held by another slot|position open/.test(l.why || "")) { if (k !== this.n - 1 || /held by another slot/.test(l.why)) return; l = { ...l, why: `all ${this.n} slots full` }; } if ((l.kind === "stale" || l.kind === "recovered" || l.kind === "recover") && k !== 0) return; onLog({ ...l, slot: k }); }
   addTraders(mk) { this.traders = this.engines.map((e, k) => mk(e, k)); return this.traders; }
   // ---- engine side (what the runner used to call on the one engine) ----
   swap(s, now) { let r = null; for (const e of this.engines) r = e.swap(s, now) || r; return r; }
