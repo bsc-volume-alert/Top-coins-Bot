@@ -6,7 +6,7 @@ const rows = (f) => { try { return readFileSync(D + "/" + f, "utf8").split("\n")
 say("coin " + M + " · time " + new Date().toISOString());
 const sg = rows("signals.jsonl"); say(`signals.jsonl: ${sg.length}`); for (const s of sg.slice(-15)) say(`  ${uk(s.t)} buyers ${s.buyers} net ${(+s.net).toFixed(1)} SOL move +${(100 * s.move).toFixed(0)}% price ${(+s.price).toFixed(0)} created ${s.created ? uk(s.created) : "?"} armed ${s.armed}`);
 const en = rows("engine.jsonl"); const by = {}; for (const e of en) { const k = e.kind + (e.skipped ? ": " + e.skipped : e.why ? ": " + e.why : ""); by[k] = (by[k] || 0) + 1; } say("engine.jsonl events: " + JSON.stringify(by));
-for (const e of en.filter((e) => e.kind === "signal" || e.kind === "signal-skipped").slice(-12)) say(`  ${uk(e.t)} ${e.kind} ${e.skipped || ""} buyers ${e.buyers ?? "?"} net ${e.net != null ? (+e.net).toFixed(1) : "?"} move ${e.move != null ? "+" + (100 * e.move).toFixed(0) + "%" : "?"}`);
+for (const e of en.filter((e) => e.kind === "signal" || e.kind === "signal-skipped").slice(-12)) say(`  ${uk(e.t)} ${e.kind} ${e.why || ""} price ${e.price != null ? (+e.price).toFixed(1) + " SOL market cap" : "?"} buyers ${e.buyers ?? "?"} net ${e.net != null ? (+e.net).toFixed(1) : "?"} move ${e.move != null ? "+" + (100 * e.move).toFixed(0) + "%" : "?"}`);
 const tr = rows("trades.jsonl"); say(`trades: ${tr.length}`); for (const t of tr) say(`  ${uk(t.t)} ${(t.pct ?? 0).toFixed(1)}% ${t.why}`);
 const od = rows("orders.jsonl"); say(`orders: ${od.length}`); for (const o of od.slice(-8)) say(`  ${uk(o.t)} ${o.action} ${o.result} ${o.why || ""}`);
 let ages = {}; try { ages = JSON.parse(readFileSync(D + "/ages.json", "utf8")); } catch {} say("age known to the bot: " + (ages[M] ? uk(ages[M]) : "no"));
