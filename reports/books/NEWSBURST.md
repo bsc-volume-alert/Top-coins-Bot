@@ -189,3 +189,7 @@ Exact parameters now:
 - Sells: slippage 15/25/40%, retry cycles 40/60% after 20 s, 60 s, then every 120 s. A zero coin balance counts as sold only with a sale sent AND a confirmed read at/after the buy's slot showing zero.
 - Paper while disarmed: entry = first print ≥250 ms after the signal, sale = latest print 300 ms after the exit decision, result = 0.05 × change − 0.0016 SOL. paper.jsonl; never touches the real tally.
 - Mistake made twice tonight: a `//` comment added mid-line swallowed code (page `usd`, delay stats, day tally). Use /* */ for inline notes in these one-line files.
+
+## 13 Dec 2026 03:31 UK — LIVE AGAIN (real 0.05 SOL)
+- Owner topped up: wallet 2.051830 SOL (was 0.318083 → +1.733747 deposited). Money put in now 2.233747 SOL in total (0.5 + 1.733747) — page PUT_IN still says 0.5: update BURST_PUT_IN.
+- DAYFROM = 03:31:49 UTC: the day-loss count (0.1 SOL) starts from here. Armed by burst_golive.mjs. First seconds: age filter already skipping coins under 30 min.
