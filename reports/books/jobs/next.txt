@@ -1,1 +1,1 @@
-kq0185f burst_flag.mjs DB on
+kq0186c burst_climb.mjs DB 150 0
