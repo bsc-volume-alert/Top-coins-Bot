@@ -13,12 +13,32 @@
 // On a drop it reconnects, asks for a replay from a few blocks before the last transaction seen, and blocks new buys until ten clean seconds
 // have passed. Open positions keep their timer throughout (the exit clock is this process's own, not the feed's).
 import { activate, settings, positionTag, verifyCarry } from "./release.mjs";
+import { Missed } from "./missed.mjs";
 import { Outcomes } from "./outcomes.mjs";
 import { LiveBooks } from "./strategy.mjs";
 import { holderChange } from "./evidence.mjs";
 import { readdirSync, readFileSync, appendFileSync, writeFileSync, mkdirSync, existsSync, statSync, renameSync } from "node:fs"; import http from "node:http"; import { render } from "./page.mjs"; import { Recorder } from "./record.mjs"; import { Burst, BCFG } from "./engine.mjs"; import { Trader, TCFG } from "./trader.mjs"; import { Pool } from "./pool.mjs"; import { fromGrpc, swaps, creations, CURVE, AMM } from "./decode.mjs"; import { loadWallet } from "./jdlive.mjs"; import { Fresh } from "./fresh.mjs"; import { Board } from "./board.mjs";
 const DIR = process.env.BURST_DIR || "/root/burst", DATA = DIR + "/data"; mkdirSync(DATA, { recursive: true });
-const env = (f) => { const o = {}; try { for (const l of readFileSync(f, "utf8").split("\n")) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*["']?([^"'\s#]+)/); if (m) o[m[1]] = m[2]; } } catch {} return o; }; const E = { ...env("/root/jd/.env"), ...env(DIR + "/.env") }; const F624_LIM = { top10: 0.14, bundle: 0.05, fees: 3 }, F06_LIM = { top10: 0.14, bundle: 0.05, fees: 5 }, F624 = (sg) => { const h = sg?.created ? (Date.now() - sg.created) / 3600e3 : null; return h == null ? null : h < 6 ? RECORD.check624(sg.mint, F06_LIM) : h < 24 ? RECORD.check624(sg.mint, F624_LIM) : null; }; /* 18:52 owner: 0–6 h coins too — top 10 >= 14%, bundlers >= 5%, fees >= 5 SOL */ /* 13 Dec 18:30 owner: 6–24 h coins need top 10 >= 14%, bundlers >= 5%, fees >= 3 SOL (GMGN; owner 18:47 lowered fees from 10 to 3) */ const RECORD = new Recorder({ dir: DATA, key: E.GMGN_API_KEY || env("/root/older/.env").GMGN_API_KEY || "" }).start();
+const env = (f) => { const o = {}; try { for (const l of readFileSync(f, "utf8").split("\n")) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*["']?([^"'\s#]+)/); if (m) o[m[1]] = m[2]; } } catch {} return o; }; const E = { ...env("/root/jd/.env"), ...env(DIR + "/.env") }; const F624_LIM = { top10: 0.14, bundle: 0.05, fees: 3 }, F06_LIM = { top10: 0.14, bundle: 0.05, fees: 5 };
+const F624 = async sg => {
+  const h = sg?.created ? (Date.now() - sg.created) / 3600e3 : null;
+  if (h == null || h >= 24) return null;
+  // Start measuring at the first signal, including prints during a GMGN timeout.
+  // Only live attempts reaching this check can end up in the blocked list.
+  const watch = missed.begin(sg);
+  let missing = null;
+  try {
+    return await RECORD.check624(sg.mint, h < 6 ? F06_LIM : F624_LIM, notice => { missing = notice; });
+  } finally {
+    if (missing) {
+      sg.gmgnMissing = { ...missing, id:watch?.row.id };
+      const x = recent.findLast(l => l.kind === "signal" && l.trigger === sg.trigger && l.recv === sg.recv);
+      if (x) x.gmgnMissing = missing.reason;
+    }
+    missed.decision(watch,missing,Date.now());
+  }
+};
+const RECORD = new Recorder({ dir: DATA, key: E.GMGN_API_KEY || env("/root/older/.env").GMGN_API_KEY || "" }).start();
 const GRPC = E.BURST_GRPC_URL, TOKEN = E.BURST_GRPC_TOKEN, RPCURL = E.BURST_RPC_URL || (E.HELIUS_API_KEY ? "https://mainnet.helius-rpc.com/?api-key=" + E.HELIUS_API_KEY : null), WALLET = E.BURST_WALLET || "/root/burst-wallet/wallet.json";
 const log = (s) => console.log(new Date().toISOString().slice(11, 23) + " " + s); if (!GRPC || !TOKEN) { log("missing BURST_GRPC_URL or BURST_GRPC_TOKEN in " + DIR + "/.env — nothing started"); process.exit(1); } if (!RPCURL) { log("no RPC address — nothing started"); process.exit(1); }
 const rpc = async (method, params) => { try { const r = await fetch(RPCURL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(6000) }); if (!r.ok) return undefined; const j = await r.json(); return j.error ? undefined : j.result; } catch { return undefined; } };
@@ -28,7 +48,7 @@ const xOf = (v) => { if (!v || typeof v !== "string") return null; const m = v.t
 const meta = async (uri) => { if (!uri || !/^https?:\/\//.test(uri)) return null; try { const r = await fetch(uri, { signal: AbortSignal.timeout(5000) }); return await r.json(); } catch { return null; } };
 const facts = new Map(), info = async (mint) => { if (facts.has(mint) && facts.get(mint).created) return facts.get(mint); const [first, asset] = await Promise.all([rpc("getTransactionsForAddress", [mint, { transactionDetails: "signatures", limit: 1, sortOrder: "asc" }]), rpc("getAsset", [mint])]); const j = await meta(asset?.content?.json_uri); const o = { created: first?.data?.[0]?.blockTime ? first.data[0].blockTime * 1000 : null, sym: asset?.content?.metadata?.symbol || asset?.token_info?.symbol || null, twitter: xOf(j?.twitter) || xOf(j?.extensions?.twitter) || xOf(asset?.content?.links?.twitter) || null }; if (o.created || o.sym) facts.set(mint, o); if (facts.size > 5000) facts.delete(facts.keys().next().value); return o; };
 const recent = [], alerts = [], alert = (text) => { const a = { t: Date.now(), text }; alerts.push(a); if (alerts.length > 50) alerts.shift(); rec("alerts.jsonl", a); log("[ALERT] " + text); }; let lastPaused = null;
-const noteSignal = (l) => { const x = { ...l, skipped: l.skipped || (l.kind === "signal-skipped" ? l.why : null) }; recent.push(x); if (recent.length > 200) recent.shift(); setTimeout(() => info(l.mint).then((i) => Object.assign(x, i)).catch(() => {}), 5000); };
+const noteSignal = (l) => { const x = { ...l, skipped: l.skipped || (l.kind === "signal-skipped" ? l.why : null) }; recent.push(x); if (recent.length > 200) recent.shift(); setTimeout(() => info(l.mint).then(i => { Object.assign(x, i); if (x.gmgnMissing) missed.label(l,i?.sym); }).catch(() => {}), 5000); };
 // WHAT-IF DATA for the exit rule (owner 13 Dec 03:34: "trailing 35%… or sell at 2x or 3x… get a little bit of data"): for every closed position (real
 // or paper) the coin's prints are followed for 30 more minutes; after.jsonl gets entry, our exit, the highest and lowest print during the hold and in
 // the 30 min after, and the price at +5, +15 and +30 min — so any sell rule (2x, 3x, other stops) can be scored against the same coins.
@@ -61,7 +81,9 @@ try {
   alert("Deployment journal unavailable or inconsistent. New entries blocked, exits remain active.");
 }
 const outcomes = new Outcomes({dir:DATA});
+const missed = new Missed({dir:DATA, ruleId:release?.ruleId});
 const observeFill = (p, restored = false) => {
+  if (p?.fillT != null) missed.bought(p.mint,p.fillT);
   if (p?.signal?.book && p.fillT != null) outcomes.start({id:p.buySig, mint:p.mint, entry:p.entry,
     fillT:p.fillT, buySlot:p.buySlot, entryFromPrint:p.entryFromPrint, restored, fillSeenLate:p.fillSeenLate});
 };
@@ -100,7 +122,7 @@ function onData(u) { const now = Date.now(); S.msgs++; S.lastMsg = now; if (U.da
   const age = fresh.age(n.slot, now);
   // Only fresh transaction traffic proves that the coin feed is alive.
   if (age == null || age < BCFG.lateMs) {
-    if (age == null || (S.lastTx && now - S.lastTx >= BCFG.staleMs)) outcomes.gap(now);
+    if (age == null || (S.lastTx && now - S.lastTx >= BCFG.staleMs)) { outcomes.gap(now); missed.gap(); }
     engine.heartbeat(now, age != null);
     engine.gate = capGate() || (age == null ? "no independent clock (the RPC head is unreadable)" : null);
   }
@@ -139,6 +161,7 @@ function onData(u) { const now = Date.now(); S.msgs++; S.lastMsg = now; if (U.da
 
 function follow(s) {
   outcomes.trade(s);
+  missed.trade(s);
   const { mint, recv: now } = s, ep = engine.posOf(mint);
   const holding = ep?.entry != null && s.t >= ep.fillT && (ep.buySlot == null || s.slot > ep.buySlot);
   if (holding) {
@@ -168,7 +191,7 @@ function follow(s) {
 }
 async function connect() { for (let attempt = 0; ; attempt++) { while (capped === utcDay()) await new Promise((r) => setTimeout(r, 30000)); try { client = new Client(GRPC, TOKEN, undefined); await client.connect(); const from = S.lastTxSlot && Date.now() - S.lastTx < 25000 ? S.lastTxSlot - 10 : null; stream = await client.subscribe(request(from)); S.up = true; if (!feedSince) feedSince = Date.now(); engine.recover(Date.now(), S.reconnects ? "reconnected" : "started"); log(`[feed] connected${from ? " · replay asked from block " + from : ""}`); attempt = 0;
       await new Promise((res) => { endStream = res; stream.on("data", (u) => { try { onData(u); } catch (e) { log("[feed] decode error: " + String(e.message).slice(0, 120)); } }); stream.on("error", (e) => { log("[feed] error: " + String(e.message || e).slice(0, 120)); res(); }); stream.on("end", res); stream.on("close", res); }); }
-    catch (e) { log("[feed] connect failed: " + String(e.message || e).slice(0, 120)); } if (S.up && capped !== utcDay()) alert("the feed connection dropped — reconnecting; new buys blocked until ten clean seconds after it returns"); S.up = false; outcomes.gap(Date.now()); strategy.reset(); engine.gate = "disconnected"; S.reconnects++; rec("feed.jsonl", { t: Date.now(), kind: "disconnect", lastTxSlot: S.lastTxSlot }); await new Promise((r) => setTimeout(r, Math.min(5000, 250 * 2 ** Math.min(attempt, 5)))); } }
+    catch (e) { log("[feed] connect failed: " + String(e.message || e).slice(0, 120)); } if (S.up && capped !== utcDay()) alert("the feed connection dropped — reconnecting; new buys blocked until ten clean seconds after it returns"); S.up = false; outcomes.gap(Date.now()); missed.gap(); strategy.reset(); engine.gate = "disconnected"; S.reconnects++; rec("feed.jsonl", { t: Date.now(), kind: "disconnect", lastTxSlot: S.lastTxSlot }); await new Promise((r) => setTimeout(r, Math.min(5000, 250 * 2 ** Math.min(attempt, 5)))); } }
 connect(); setInterval(() => { if (stream && S.up) { try { stream.write({ ...request(), ping: { id: ++pingId } }); } catch {} } }, 10000);
 // the independent clock, and the watchdog that speaks up WHILE trades are missing (not only when they come back)
 setInterval(async () => { const s = await rpc("getSlot", [{ commitment: "processed" }]); if (typeof s === "number") fresh.rpcHead(s, Date.now()); }, 1000);
@@ -181,8 +204,9 @@ const feedOK = now => S.up && fresh.head(now) != null && !engine.engines[0].sile
 setInterval(() => {
   const now = Date.now();
   engine.tick(now);
-  if (!feedOK(now)) outcomes.gap(now);
+  if (!feedOK(now)) { outcomes.gap(now); missed.gap(); }
   outcomes.tick(now);
+  missed.tick(now);
 }, 200);
 setInterval(() => trader?.settleFlat().catch(() => {}), 30000);
 setInterval(() => { const now = Date.now(); for (const [m, path] of paths) if (now > path.until) paths.delete(m); for (const [m, a] of after) if (now - a.closedT >= 1800e3) { a.at30 = a.last; rec("after.jsonl", a); after.delete(m); } }, 30000);
@@ -200,7 +224,7 @@ let top = []; setInterval(() => { top = board.top(Date.now(), 5).map((x) => ({ .
 const SHOW_FROM = Number(E.BURST_SHOW_FROM || Date.parse("2026-12-13T03:31:49Z"));
 const PUT_IN = Number(E.BURST_PUT_IN || 2.233747); /* 0.5 SOL from the Jack Duval wallet (02:27) + 1.733747 SOL from the owner (03:30), 13 Dec 2026 */
 const state = () => { const now = Date.now(), st = trader?.status() ?? { armed: false, paused: "no wallet file", bal: null, dayPnl: engine.dayPnl, open: null }; const all = trades(), old = all.filter((r) => r.t < SHOW_FROM); return { now, trades: all.filter((r) => r.t >= SHOW_FROM), archived: old.length ? { n: old.length, won: old.filter((r) => r.pnl > 0).length, net: old.reduce((a, r) => a + (r.pnl || 0), 0), from: old[0].t, to: old.at(-1).t } : null, showFrom: SHOW_FROM,
-    release, releases, ...outcomes.report(all, release?.ruleId),
+    release, releases, gmgn:missed.report(facts), ...outcomes.report(all, release?.ruleId),
     strategy: strategy.status(all.filter(r => r.signal?.ruleId === release?.ruleId && !r.paper)), slots: capacity, signals: recent, open: st.open, opens: st.opens || (st.open ? [st.open] : []), status: st, top, feed: { up: S.up, lastMsgAgo: S.lastTx ? now - S.lastTx : null, swapsMin: lastRow?.swaps ?? null, lagP95: lastRow?.lagP95 ?? null, over500: lastRow?.over500 ?? null, reconnects: S.reconnects, coins: engine.m.size, clock: fresh.head(now) != null, startingUp: now < engine.freshFrom }, usd, cfg: { f624: F624_LIM, f06: F06_LIM, slots: capacity,
       cooldownMs: BCFG.cooldownMs, minSol: BCFG.minSol, minBalance: TCFG.minSol,
       entryDeadlineMs: TCFG.entryDeadlineMs, buySlip: TCFG.buySlip, sellSlips: TCFG.sellSlips,
@@ -225,7 +249,10 @@ setInterval(confirmHolding, 5000);
 setInterval(() => {
   const now = Date.now(), live = trader?.status();
   if (!rendered && KEY) {
-    try { rendered = render(state()).includes('id="comparison"'); } catch {}
+    try {
+      const html = render(state());
+      rendered = html.includes('id="comparison"') && html.includes('id="gmgn-blocked"');
+    } catch {}
   }
   const held = (trader?.traders || []).filter(tr => tr.p).map(tr => {
     const p = tr.p, ep = tr.engine.pos;
@@ -235,7 +262,8 @@ setInterval(() => {
         ep.mint === p.mint && ep.entry === p.entry && ep.fillT === p.fillT &&
         !ep.exiting && !ep.retryAt && !p.exitWhy && !p.sellSigs?.length && p.state === "open" };
   });
-  const ready = { held, t:now, pid:process.pid, commit:release?.sha, releaseId:release?.id, ruleId:release?.ruleId,
+  const {rows:_, ...gmgn} = missed.report(null,0);
+  const ready = { gmgn, held, t:now, pid:process.pid, commit:release?.sha, releaseId:release?.id, ruleId:release?.ruleId,
     mode:strategy.mode, rendered, armed:!!live?.armed, healthy:feedOK(now), clock:fresh.head(now) != null,
     active:engine.positions().length, paused:!live || !!live.paused, warm:now >= engine.freshFrom,
     walletRead:Number.isFinite(live?.bal), aboveReserve:live?.bal >= TCFG.minSol + TCFG.stake * (1 + TCFG.buySlip / 100) + 0.006,
@@ -247,5 +275,12 @@ setInterval(() => {
     renameSync(DATA + "/readiness.json.tmp", DATA + "/readiness.json");
   } catch {}
 }, 3000);
-http.createServer((q, r) => { const u = new URL(q.url, "http://x"); if (u.pathname === "/health") { r.writeHead(200, { "content-type": "application/json" }); return r.end(JSON.stringify({ ok: !!release && feedOK(Date.now()) })); } if (!KEY) { r.writeHead(503); return r.end("no site key on the server — page closed"); } if (u.searchParams.get("k") !== KEY) { r.writeHead(403); return r.end("key needed"); } try { const st = state(); if (u.pathname === "/api") { r.writeHead(200, { "content-type": "application/json" }); return r.end(JSON.stringify(st)); } r.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }); r.end(render(st)); } catch (e) { r.writeHead(500); r.end("page error"); } }).listen(PORT, () => log("[web] page on port " + PORT));
+http.createServer((q, r) => { const u = new URL(q.url, "http://x"); if (u.pathname === "/health") { r.writeHead(200, { "content-type": "application/json" }); return r.end(JSON.stringify({ ok: !!release && feedOK(Date.now()) })); } if (!KEY) { r.writeHead(503); return r.end("no site key on the server — page closed"); } if (u.searchParams.get("k") !== KEY) { r.writeHead(403); return r.end("key needed"); } try {
+    if (u.pathname === "/gmgn-blocks.json") {
+      r.writeHead(200, { "content-type":"application/json", "cache-control":"no-store",
+        "content-disposition":'attachment; filename="gmgn-blocks.json"' });
+      return r.end(JSON.stringify({ exportedAt:Date.now(), priceUnit:"lamports per token", timeUnit:"UTC milliseconds",
+        windowSeconds:300, ruleId:release?.ruleId, ...missed.report(facts,Infinity) }));
+    }
+    const st = state(); if (u.pathname === "/api") { r.writeHead(200, { "content-type": "application/json" }); return r.end(JSON.stringify(st)); } r.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }); r.end(render(st)); } catch (e) { r.writeHead(500); r.end("page error"); } }).listen(PORT, () => log("[web] page on port " + PORT));
 process.on("uncaughtException", (e) => log("[error] " + String(e?.message).slice(0, 200))); process.on("unhandledRejection", (e) => log("[error] " + String(e?.message || e).slice(0, 200)));

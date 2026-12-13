@@ -186,3 +186,86 @@ test("displays active entry gates while leaving open orders visible", () => {
   assert.match(render({ ...armed, data: { usd: 50, cap: 50 } }), /DATA LIMIT · NO NEW BUYS/);
   assert.match(render(armed), /ARMED · REAL ORDERS/);
 });
+
+const blocked = { mint: "B7pR6DFwJcHdRe9AesPCXR6YyWPump", sym: "MOON", t: now - 310000,
+  book: "independent", matches: ["independent", "momentum", "classic"], reason: "GMGN busy (rate limit)",
+  price: 12000, peak: 30000, hitT: now - 280000, status: "complete", boughtAt: null, releaseId: "r3", ruleId: "B" };
+const gmgn = { rows: [blocked], total: 1, attempts: 1, coins: 1, runners: 1, laterBought: 0, unknown: 0,
+  counts: { classic: 0, momentum: 0, independent: 1 }, error: false };
+
+test("each blocked attempt gets its own signal, peak, milestones, book and later-buy status", () => {
+  const again = { ...blocked, t: now - 300000, price: 20000, peak: 29999, hitT: null,
+    status: "incomplete", boughtAt: now - 200000, reason: "GMGN timed out" };
+  const html = render({ ...live, gmgn: { ...gmgn, rows: [again, blocked], total: 2, attempts: 2,
+    laterBought: 1, counts: { ...gmgn.counts, independent: 2 } } });
+  const panel = section(html, "gmgn-blocked");
+  assert.match(panel, /Blocked · GMGN data unavailable/);
+  assert.match(panel, /Potential runners · 1.5×.*>1<.*Distinct coins/);
+  assert.match(panel, /Unknown or incomplete.*>0</);
+  assert.equal(panel.split("/sol/token/" + blocked.mint).length - 1, 2);
+  assert.match(panel, /MOON.*✓ Classic.*Independent Growth/);
+  assert.match(panel, /GMGN timed out.*11:55:00.*0\.00002.*1\.49×.*Incomplete.*Yes.*11:56:40/);
+  assert.match(panel, /rate limit.*11:54:50.*0\.000012.*2\.50×.*Complete.*✓ 1\.5×.*✓ 2×.*– 3×.*– 4×.*11:55:20/);
+  assert.doesNotMatch(panel, /1\.50×|NaN|undefined|Infinity/);
+  for (const key of ["momentum", "classic", "independent"]) {
+    const card = article(html, key);
+    assert.match(card, /href="#gmgn-blocked"/);
+    assert.match(card, key === "independent" ? /2 blocked · GMGN/ : /0 blocked · GMGN/);
+    assert.match(card, /0 closed/);
+  }
+});
+
+test("missing, incomplete and historical GMGN coverage stays explicit", () => {
+  const past = { ...blocked, mint: "historic", historical: true, status: "unknown", peak: null,
+    hitT: null, price: null, reason: "<img src=x>", sym: "<script>", book: null, matches: null };
+  const watching = { ...blocked, status: "watching", peak: 48000 };
+  const html = render({ ...live, gmgn: { ...gmgn, rows: [watching, past], error: true, unknown: 1 } });
+  const panel = section(html, "gmgn-blocked");
+  assert.match(panel, /Counts and coverage may be incomplete/);
+  assert.match(panel, /Historical entries.*unavailable/);
+  assert.match(panel, /Watching.*✓ 3×.*✓ 4×/);
+  assert.match(panel, /&lt;script&gt;.*&lt;img src=x&gt;.*Unknown.*\? 1\.5×/);
+  assert.doesNotMatch(panel, /<script>|<img|NaN|undefined|Infinity/);
+  const empty = render({ ...live, gmgn: { error: true } });
+  assert.match(section(empty, "gmgn-blocked"), /No records available/);
+});
+
+test("recent signals label missing GMGN data separately from threshold failures and non-GMGN decisions", () => {
+  const signals = [{ ...blocked, gmgnMissing: "Timeout <b>test</b>", skipped: "buy not sent: filter: GMGN did not answer" },
+    ...["top 10 hold 13.1% (needs 14%+)", "bundlers 3.1% (needs 5%+)", "fees 0.1 SOL (needs 5+)"].map(skipped =>
+      ({ ...blocked, skipped: "buy not sent: filter: " + skipped })),
+    { ...blocked, skipped: "wallet paused" }];
+  const panel = section(render({ ...live, gmgn, signals }), "signals");
+  assert.equal(panel.split("GMGN missing").length - 1, 1);
+  assert.equal(panel.split("GMGN threshold failed").length - 1, 3);
+  assert.match(panel, /GMGN missing.*Timeout &lt;b&gt;test&lt;\/b&gt;/);
+  assert.match(panel, /wallet paused/);
+  assert.doesNotMatch(panel, /<b>test/);
+});
+
+test("GMGN table shows the most recent 150 entries without truncating totals", () => {
+  const rows = Array.from({ length: 151 }, (_, i) => ({ ...blocked, t: now - i * 1000, sym: "entry-" + i }));
+  const panel = section(render({ ...live, gmgn: { ...gmgn, rows, attempts: 151, total: 151 } }), "gmgn-blocked");
+  assert.match(panel, /Blocked entries.*>151</);
+  assert.match(panel, /entry-0<.*entry-149</);
+  assert.doesNotMatch(panel, /entry-150</);
+});
+
+test("a later fill cannot turn post-purchase prices into milestones for a blocked entry", () => {
+  const earlyHit = { ...blocked, boughtAt: now - 200000, peakT: now - 150000, status: "incomplete" };
+  const panel = section(render({ ...live, gmgn: { ...gmgn, rows: [earlyHit] } }), "gmgn-blocked");
+  assert.match(panel, /≥1\.5×.*✓ 1\.5×.*\? 2×/);
+  assert.doesNotMatch(panel, /2\.50×|✓ 2×/);
+  const lateHit = { ...earlyHit, hitT: earlyHit.boughtAt };
+  const later = section(render({ ...live, gmgn: { ...gmgn, rows: [lateHit] } }), "gmgn-blocked");
+  assert.doesNotMatch(later, /✓ 1\.5×/);
+});
+
+test("GMGN download keeps the current query on this origin without embedding a key", () => {
+  const html = render({ ...live, gmgn });
+  const panel = section(html, "gmgn-blocked");
+  assert.match(panel, /<button type="button" id="gmgn-download">Download all entries \(JSON\)<\/button>/);
+  assert.match(panel, /up to 150 recent entries/);
+  assert.match(html, /location\.assign\("\/gmgn-blocks\.json" \+ location\.search\)/);
+  assert.doesNotMatch(panel, /\?k=|gmgn-blocks\.json/);
+});

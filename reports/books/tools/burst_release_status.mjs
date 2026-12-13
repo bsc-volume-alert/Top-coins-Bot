@@ -48,7 +48,7 @@ console.log(JSON.stringify({ at:new Date().toISOString(), active:/^[a-f0-9]{7,40
   armed, held, positions, damaged, malformed, classic, books, online:pm2?.status === "online", processes:procs.length,
   uptimeSec:pm2 ? Math.floor((Date.now() - pm2.pm_uptime)/1000) : null, node:process.version,
   healthy:h?.ok === true && (gates?.healthy ?? true), clock:gates?.clock ?? status.independentClock, statusAgeSec:age,
-  verified, rendered:gates?.rendered, warm:gates?.warm, paused:gates?.paused ?? !!status.trader?.paused,
+  verified, gmgn:gates?.gmgn, rendered:gates?.rendered, warm:gates?.warm, paused:gates?.paused ?? !!status.trader?.paused,
   observations:gates?.observations, slots:gates?.slots, stake:gates?.stake, activeOrders:gates?.active, verifiedHolds:gates?.held?.filter(p => p.verified).length,
   lagP95:gates?.lagP95, reconnects:gates?.reconnects, monitored:gates?.monitored,
   walletRead:gates?.walletRead ?? Number.isFinite(status.trader?.bal), aboveReserve:gates?.aboveReserve ?? status.trader?.bal >= .2685,

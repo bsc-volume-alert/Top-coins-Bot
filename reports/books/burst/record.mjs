@@ -1,4 +1,4 @@
-// Historical recorder plus a separate live GMGN filter for 6–24 hour coins.
+// Historical recorder plus a separate live GMGN filter with age-specific limits.
 // RECORD-ONLY (13 Dec 2026, owner 16:01/16:04: "record top 10, bundles, holder growth, different wallets buying, fresh wallets, fees —
 // the 6-hour plan, to make sure it's not a rug"). Only the separate check624 method can block entries.
 // At every burst the bot could act on (bought, refused, or skipped for anything except "under 30 min old" / feed start / unknown age):
@@ -12,6 +12,32 @@ import { appendFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 
 const KEEP_MS = 40 * 60e3, MAX_PER_COIN = 6000, MAX_COINS = 15000;
+// Only these public messages can reach the decision log or the status page.
+const reasons = {
+  no_key: "no GMGN key",
+  rate_limit: "GMGN busy (rate limit)",
+  timeout: "GMGN did not answer (timeout)",
+  api_error: "GMGN did not answer (API failure)",
+  token_missing: "GMGN has no data for this token"
+};
+class GmgnError extends Error {
+  constructor(code) { super(reasons[code]); this.code = code; }
+}
+function failureCode(e) {
+  if (e instanceof GmgnError) return e.code;
+  return e?.name === "TimeoutError" || e?.name === "AbortError" || e?.code === "ETIMEDOUT"
+    ? "timeout" : "api_error";
+}
+
+// GMGN returns decimal strings as well as numbers. Never coerce missing
+// values, booleans, or arrays into a valid zero. Rates are fractions.
+function figure(value, max = Infinity) {
+  if (typeof value === "string" && /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value.trim())) {
+    value = Number(value);
+  }
+  return Number.isFinite(value) && value >= 0 && value <= max ? value : null;
+}
+
 export class Recorder {
   constructor({ dir, key = "", log = () => {}, now = () => Date.now(), fetchFn = (...a) => fetch(...a), write = null, snapsAt = [0, 5, 10, 15] }) {
     Object.assign(this, { dir, key, log, now, fetchFn, snapsAt }); this.write = write || ((o) => { try { appendFileSync(dir + "/record.jsonl", JSON.stringify(o) + "\n"); } catch {} });
@@ -37,10 +63,31 @@ export class Recorder {
         buyers: l.buyers, net: l.net, move: l.move, evidence: l.evidence, independentReasons: l.independentReasons }
       : { buyers10s: l.buyers ?? null, net10s: l.net ?? null, move10s: l.move ?? null }), skipped: l.kind === "signal-skipped" ? l.why : null, ...this.windows(l.mint, t) });
     if (this.key) for (const at of this.snapsAt) this.q.push({ id, mint: l.mint, due: t + at * 60e3, at }); if (this.q.length > 600) this.q.splice(0, this.q.length - 600); }
-  async get(path, params) { const q = new URLSearchParams({ ...params, timestamp: String(Math.floor(Date.now() / 1000)), client_id: randomUUID() });
-    const r = await this.fetchFn(`https://openapi.gmgn.ai${path}?${q}`, { headers: { "X-APIKEY": this.key, "Content-Type": "application/json" }, signal: AbortSignal.timeout(10000) });
-    const j = JSON.parse(await r.text()); if (r.status === 429 || /RATE_LIMIT/.test(j.error || "")) { this.pausedUntil = this.now() + 60e3; throw new Error("rate limited"); }
-    if (j.code !== 0) throw new Error(String(j.error || j.code).slice(0, 80)); return j.data && j.data.data && typeof j.data.data === "object" && !Array.isArray(j.data.data) && j.data.code !== undefined ? j.data.data : j.data; }
+  async get(path, params, signal = AbortSignal.timeout(10000)) {
+    const q = new URLSearchParams({ ...params, timestamp: String(Math.floor(Date.now() / 1000)), client_id: randomUUID() });
+    try {
+      const r = await this.fetchFn(`https://openapi.gmgn.ai${path}?${q}`, {
+        headers: { "X-APIKEY": this.key, "Content-Type": "application/json" }, signal
+      });
+      // A throttled endpoint can return HTML or an empty body.
+      if (r.status === 429) throw new GmgnError("rate_limit");
+      if (r.status === 404) throw new GmgnError("token_missing");
+      if (r.status === 408 || r.status === 504) throw new GmgnError("timeout");
+      const unwrap = j => {
+        const message = [j?.code, j?.error, j?.message, j?.msg].join(" ");
+        if (j?.code === 429 || /RATE[_ -]?LIMIT|TOO MANY REQUESTS/i.test(message)) throw new GmgnError("rate_limit");
+        if (j?.code === 404 || /TOKEN[_ -]?NOT[_ -]?FOUND/i.test(message)) throw new GmgnError("token_missing");
+        if (r.ok === false || r.status >= 400 || j?.code !== 0) throw new GmgnError("api_error");
+        return j.data;
+      };
+      const data = unwrap(JSON.parse(await r.text()));
+      return data?.code !== undefined ? unwrap(data) : data;
+    } catch (e) {
+      const code = failureCode(e);
+      if (code === "rate_limit") this.pausedUntil = this.now() + 60e3;
+      throw new GmgnError(code);
+    }
+  }
   async tick() { if (this.busy || this.now() < this.pausedUntil) return; const i = this.q.findIndex((x) => x.due <= this.now()); if (i < 0) return; const job = this.q.splice(i, 1)[0]; this.busy = true;
     try { const [info, sec, hold] = await Promise.all([this.get("/v1/token/info", { chain: "sol", address: job.mint }).catch((e) => ({ _err: e.message })), this.get("/v1/token/security", { chain: "sol", address: job.mint }).catch((e) => ({ _err: e.message })),
         (job.at === 0 ? this.get("/v1/market/token_top_holders", { chain: "sol", address: job.mint, limit: "20" }).then(holdersSummary).catch((e) => ({ _err: e.message })) : Promise.resolve(null))]);
@@ -48,16 +95,61 @@ export class Recorder {
       this.write({ kind: "gmgn", id: job.id, mint: job.mint, at: job.at, t: this.now(), info: slim(info), sec: slim(sec, 4000), hold }); this.st.gmgnOk++; }
     catch (e) { this.st.gmgnFail++; this.st.lastErr = e.message; this.write({ kind: "gmgn", id: job.id, mint: job.mint, at: job.at, t: this.now(), err: e.message }); }
     finally { this.busy = false; } }
-  // 13 Dec 18:30 owner rule for coins 6–24 h old: top 10 holders >= 14%, bundlers >= 5%, total fees >= 10 SOL (GMGN token info, cached 60 s).
-  // Returns null (pass) or the reason to skip. No answer from GMGN within 1.5 s = skip.
-  async check624(mint, lim = { top10: 0.14, bundle: 0.05, fees: 10 }) { if (!this.key) return "no GMGN key"; if (this.now() < this.pausedUntil) return "GMGN busy (rate limit)";
-    this.icache = this.icache || new Map(); let c = this.icache.get(mint);
-    if (!c || this.now() - c.t > 60e3) { let to; const v = await Promise.race([this.get("/v1/token/info", { chain: "sol", address: mint }), new Promise((_, rej) => { to = setTimeout(() => rej(new Error("GMGN took over 1.5 s")), 1500); })]).catch((e) => ({ _err: e.message })); clearTimeout(to);
-      if (v?._err) return "GMGN did not answer (" + v._err.slice(0, 40) + ")"; c = { t: this.now(), v }; this.icache.set(mint, c); if (this.icache.size > 500) this.icache.delete(this.icache.keys().next().value); }
-    const st = c.v?.stat || {}, top10 = Number(st.top_10_holder_rate), bundle = Number(st.top_bundler_trader_percentage), fees = Number(c.v?.total_fee), vals = { top10, bundle, fees };
-    let why = null; if (!Number.isFinite(top10) || !Number.isFinite(bundle) || !Number.isFinite(fees)) why = "GMGN gave no top 10 / bundle / fee figure";
-    else if (top10 < lim.top10) why = `top 10 hold ${(top10 * 100).toFixed(1)}% (needs ${lim.top10 * 100}%+)`; else if (bundle < lim.bundle) why = `bundlers ${(bundle * 100).toFixed(1)}% (needs ${lim.bundle * 100}%+)`; else if (fees < lim.fees) why = `fees ${fees.toFixed(1)} SOL (needs ${lim.fees}+)`;
-    this.write({ kind: "filter", mint, t: this.now(), ...vals, pass: !why, why }); return why; }
+  // The runner supplies the age band's limits. Keep the original defaults and
+  // null/string result for callers that do not track unavailable data.
+  async check624(mint, lim = { top10: 0.14, bundle: 0.05, fees: 10 }, onUnavailable) {
+    const vals = { top10: null, bundle: null, fees: null };
+    const finish = (why, code = null) => {
+      try { this.write({ kind: "filter", mint, t: this.now(), ...vals, pass: why === null, why, code }); } catch {}
+      if (code) {
+        // Report exactly once, before resolving. An observer cannot change a decision.
+        try { onUnavailable?.({ code, reason: why }); } catch {}
+      }
+      return why;
+    };
+    if (typeof this.key !== "string" || !this.key.trim()) return finish(reasons.no_key, "no_key");
+    if (this.now() < this.pausedUntil) return finish(reasons.rate_limit, "rate_limit");
+    this.icache ??= new Map();
+    let c = this.icache.get(mint);
+    if (!c || this.now() - c.t > 60e3) {
+      const controller = new AbortController();
+      let timer;
+      try {
+        const v = await Promise.race([
+          this.get("/v1/token/info", { chain: "sol", address: mint }, controller.signal),
+          new Promise((_, reject) => {
+            timer = setTimeout(() => {
+              reject(new GmgnError("timeout"));
+              controller.abort();
+            }, 1500);
+          })
+        ]);
+        c = { t: this.now(), v };
+        this.icache.set(mint, c);
+        if (this.icache.size > 500) this.icache.delete(this.icache.keys().next().value);
+      } catch (e) {
+        const code = failureCode(e);
+        const reason = controller.signal.aborted ? "GMGN did not answer (GMGN took over 1.5 s)" : reasons[code];
+        return finish(reason, code);
+      } finally { clearTimeout(timer); }
+    }
+    const v = c.v;
+    if (!v || typeof v !== "object" || Array.isArray(v) || !Object.keys(v).length)
+      return finish(reasons.token_missing, "token_missing");
+    const top10 = vals.top10 = figure(v.stat?.top_10_holder_rate, 1);
+    const bundle = vals.bundle = figure(v.stat?.top_bundler_trader_percentage, 1);
+    const fees = vals.fees = figure(v.total_fee);
+    // A known failed limit would have blocked the entry even with full data.
+    if (top10 != null && top10 < lim.top10) return finish(`top 10 hold ${(top10 * 100).toFixed(1)}% (needs ${Number((lim.top10 * 100).toFixed(6))}%+)`);
+    if (bundle != null && bundle < lim.bundle) return finish(`bundlers ${(bundle * 100).toFixed(1)}% (needs ${Number((lim.bundle * 100).toFixed(6))}%+)`);
+    if (fees != null && fees < lim.fees) return finish(`fees ${fees.toFixed(1)} SOL (needs ${lim.fees}+)`);
+    const missing = [];
+    if (top10 == null) missing.push("top 10 holder share");
+    if (bundle == null) missing.push("bundler share");
+    if (fees == null) missing.push("total fees");
+    if (missing.length) return finish("GMGN gave no " + missing.join(" / "), "partial_data");
+    return finish(null);
+  }
   start() { this.timers = [setInterval(() => this.tick(), 700), setInterval(() => this.prune(this.now()), 60e3)]; return this; }
   status() { return { ...this.st, coins: this.coins.size, queued: this.q.length }; }
 }

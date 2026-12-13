@@ -47,7 +47,8 @@ export function activate(dir, rules, now = Date.now()) {
     "Classic preserved with a 10 s window", "Added Momentum and Independent Growth",
     "One real order for shared signals", "Five-minute crash monitoring after a fill"
   ];
-  const release = { id:sha.slice(0,8) + "-" + at.toString(36), sha, at, deployedAt, ruleId, rules,
+  if (!prev?.gmgnTracking) diff.push("GMGN data blocks and five-minute price observations recorded separately from purchases");
+  const release = { gmgnTracking:true, id:sha.slice(0,8) + "-" + at.toString(36), sha, at, deployedAt, ruleId, rules,
     usd:quoted ? marker.usd : null, usdAt:quoted ? marker.usdAt : null,
     changes:diff.length ? diff : ["Same recorded parameters"] };
   appendFileSync(file, (text && !text.endsWith("\n") ? "\n" : "") + JSON.stringify(release) + "\n", {flush:true});

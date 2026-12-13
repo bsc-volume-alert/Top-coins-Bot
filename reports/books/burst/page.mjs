@@ -116,6 +116,32 @@ summary{cursor:pointer;color:var(--acc)}
 .tbl td:first-child{max-width:180px;overflow:hidden;text-overflow:ellipsis}
 .evidence{display:block;width:280px;white-space:normal}
 .guard{border-color:var(--amb);color:var(--amb)}
+.gmgn{border-top:3px solid var(--amb)}
+.gmgn h2,.gmgn .amount{color:var(--amb)}
+.gmgn .tbl{margin-top:9px;max-height:460px;overflow:auto}
+.gmgn .tbl td{vertical-align:top}
+.gmgn .tbl td,.gmgn .tbl th{padding:9px 6px}
+.gmgn .tbl th{color:#ff9ad4}
+.gmgn .reason{display:block;white-space:normal;min-width:140px;max-width:220px;overflow-wrap:anywhere}
+.gmgn .checks{display:flex;gap:6px}
+.gmgn .checks span{display:inline-block;padding:2px 5px;background:#ffffff0b;border-radius:4px;font-size:12px}
+.gmgn .checks .up{background:#39ff9c18;font-weight:700}
+.gmgn-label{display:none}
+.gmgn-missing{color:#221605;background:var(--amb);text-decoration:none}
+.gmgn-threshold{color:#ddd5ff;border:1px solid #7665bd}
+.gmgn-count{display:inline-block;margin-top:6px;font-size:12px}
+#gmgn-download{padding:6px 10px;font:inherit;font-size:12px;font-weight:700;color:var(--acc);border:1px solid currentColor;border-radius:6px;background:transparent;cursor:pointer}
+#gmgn-download:hover,#gmgn-download:focus-visible{color:#061525;background:var(--acc)}
+@media(max-width:800px){
+.gmgn table,.gmgn tbody{display:block}
+.gmgn thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.gmgn tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line);padding:6px}
+.gmgn .tbl td,.gmgn .tbl td:first-child{position:static;min-width:0;max-width:none;white-space:normal;overflow-wrap:anywhere;padding:5px 6px;border:0;background:transparent}
+.gmgn .tbl td:nth-child(3),.gmgn .tbl td:nth-child(8){grid-column:1/-1}
+.gmgn .reason{min-width:0;max-width:none}
+.gmgn-label{display:block;font-size:11px;color:var(--mut);margin-bottom:2px}
+.gmgn .tbl.scroll{max-height:65vh}
+}
 .stack{display:block;font-size:12px;color:var(--mut);margin-top:2px}
 .note{margin:8px 0 0;color:var(--mut);font-size:12px;overflow-wrap:anywhere}
 @media(max-width:800px){.pair{grid-template-columns:1fr;gap:0}header{position:static}main{padding:9px}.card{padding:12px}h1{font-size:19px}.amount{font-size:17px}.name{font-size:18px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -235,6 +261,69 @@ function settings(book, strategy, c) {
   </div>`;
 }
 
+function signalDecision(signal) {
+  const missing = identifier(signal.gmgnMissing);
+  if (missing) return `<a class="pill gmgn-missing" href="#gmgn-blocked">GMGN missing</a><span class="stack">${esc(missing)}</span>`;
+  const reason = signal.skipped || (signal.armed === false ? "Disarmed" : "Signal recorded");
+  // These are numeric GMGN refusals returned by the age filter. A timeout,
+  // missing field or unrelated wallet refusal must not be counted as one.
+  if (/(?:^|filter: )(?:top 10 hold|bundlers|fees) [0-9.]+(?:%| SOL) \(needs /i.test(reason)) {
+    return `<span class="pill gmgn-threshold">GMGN threshold failed</span><span class="stack">${esc(reason)}</span>`;
+  }
+  return esc(reason);
+}
+
+const coverage = { watching: "Watching", complete: "Complete", incomplete: "Incomplete", unknown: "Unknown" };
+// Truncate to keep an observed 1.499× from displaying as a 1.50× hit.
+const multipleFormat = new Intl.NumberFormat("en-GB", {
+  minimumFractionDigits: 2, maximumFractionDigits: 2, roundingMode: "trunc"
+});
+function gmgnPanel(g, { metric, markedCoin, tag, time }) {
+  if (!g) return "";
+  const entries = Array.isArray(g.rows) ? g.rows.slice(0, 150) : [];
+  const headers = ["Coin", "Book", "Why blocked", "Signal · UK", "Signal SOL/token", "Peak · 5 min", "Coverage", "Milestones", "Bought later · UK"];
+  const rows = entries.map(r => {
+    const status = Object.hasOwn(coverage, r.status) ? r.status : "unknown";
+    const observed = t => positive(t) && t >= r.t && t <= r.t + 300000 && (!positive(r.boughtAt) || t < r.boughtAt);
+    const peak = positive(r.price) && positive(r.peak) && (r.peakT == null || observed(r.peakT)) ? r.peak / r.price : null;
+    // A late fill can invalidate the final high while preserving an earlier 1.5× observation.
+    const hit = positive(r.price) && observed(r.hitT);
+    const valid = positive(peak);
+    const marks = [1.5, 2, 3, 4].map(level => {
+      const reached = (valid && peak >= level) || (level === 1.5 && hit);
+      const icon = reached ? "✓" : valid && status === "complete" ? "–" : "?";
+      return `<span class="${reached ? "up" : "mut"}">${icon} ${level}×</span>`;
+    }).join("");
+    const mint = String(r.mint || "");
+    const short = mint.length > 10 ? mint.slice(0, 4) + "…" + mint.slice(-4) : mint;
+    const cells = [
+      markedCoin(r) + (r.sym ? `<span class="stack" title="${esc(mint)}">${esc(short)}</span>` : ""),
+      r.book ? tag(r.book) : "Unknown",
+      `<span class="reason">${esc(identifier(r.reason) || "GMGN data unavailable")}</span>`,
+      `<span title="Release ${esc(releaseOf(r) || "—")} · Rules ${esc(ruleOf(r) || "—")}">${time(r.t)}</span>`,
+      token(r.price),
+      valid ? `<b class="${peak >= 1.5 ? "up" : ""}">${multipleFormat.format(peak)}×</b>` : hit ? "≥1.5×" : "—",
+      `<span class="${status === "incomplete" ? "guard" : status === "watching" ? "booktag momentum" : ""}">${coverage[status]}</span>` +
+        (r.historical || r.backfilled ? '<span class="stack">Historical</span>' : ""),
+      `<div class="checks">${marks}</div>` + (hit ? `<span class="stack">1.5× at ${time(r.hitT)} UK</span>` : ""),
+      positive(r.boughtAt) ? `Yes<span class="stack">${time(r.boughtAt)}</span>` : "None recorded"
+    ];
+    return cells.map((html, i) => `<span class="gmgn-label">${headers[i]}</span>${html}`);
+  });
+  return `<section class="card gmgn" id="gmgn-blocked">
+    <div class="bookhead"><h2>Blocked · GMGN data unavailable</h2><span class="caption">Since current rules began · newest first</span>
+      <button type="button" id="gmgn-download">Download all entries (JSON)</button></div>
+    ${g.error ? '<p role="alert" class="guard">The GMGN tracker could not read or save all records. Counts and coverage may be incomplete.</p>' : ""}
+    <div class="grid4">${metric("Blocked entries", num(g.attempts ?? g.total))}${metric("Distinct coins", num(g.coins))}
+      ${metric("Potential runners · 1.5×", num(g.runners), "Distinct coins")}${metric("Bought later", num(g.laterBought), "Distinct coins")}${metric("Unknown or incomplete", num(g.unknown))}</div>
+    <p class="caption">Each row is a separate entry blocked by missing GMGN data. Threshold failures are excluded.</p>
+    ${g.historical > 0 || entries.some(r => r.historical || r.backfilled) ? '<p class="guard caption">Historical entries came from earlier records. Their five-minute price coverage is unavailable.</p>' : ""}
+    ${table(headers, rows, g.error ? "No records available." : "No GMGN data blocks recorded under the current rules.")}
+    <p class="note">The peak compares the highest observed median with that signal’s price over the next five minutes. A buy during that window ends the watch early. Each median uses three to five fresh trades of at least 0.05 SOL, excluding this wallet. Each coin reaching 1.5× counts once. Complete coverage requires at least three trades per minute and no feed gaps.</p>
+    <p class="note">✓ Observed · – Not observed with complete coverage · ? Still watching or missing data. These price observations do not establish an achievable fill or profit. Showing up to 150 recent entries.</p>
+  </section>`;
+}
+
 function strategyPage(s, { MC, dur, age, coin, links, boardCard }) {
   const { strategy, status: st = {}, cfg: c = {}, now, feed = {}, data, archived } = s;
   const trades = realRows(s.trades);
@@ -320,6 +409,7 @@ function strategyPage(s, { MC, dur, age, coin, links, boardCard }) {
       <p class="caption">${description}</p>
       <div class="versions">Current rules · <b>${esc(currentRule ?? "Unversioned")}</b></div>
       <div class="track"><a class="jump" href="#${key}">${rows.length} closed</a> <span>${nOpen} active</span><span>${nSignals} recent signal${nSignals === 1 ? "" : "s"}</span></div>
+      ${s.gmgn ? `<a class="jump gmgn-count" href="#gmgn-blocked">${num(s.gmgn.counts?.[key])} blocked · GMGN data unavailable</a>` : ""}
       <div class="grid4">${result("Today · UTC", rows.filter(r => stamp(r) >= dayUTC))}
         ${result("Last 6 hours", rows.filter(r => stamp(r) >= now - 21600e3))}
         ${result("Last 24 hours", rows.filter(r => stamp(r) >= now - 86400e3))}
@@ -399,7 +489,7 @@ function strategyPage(s, { MC, dur, age, coin, links, boardCard }) {
         "Venue", "Signal to fill", "Links", "Exit rules", "P&L source", "Buyer evidence"], rows, "No closed trades in this book.")}</section>`;
   };
   const signalRows = signals.slice(0, 60).map(x => [
-    markedCoin(x), tag(x.book), esc(x.skipped || (x.armed === false ? "Disarmed" : "Signal recorded")),
+    markedCoin(x), tag(x.book), signalDecision(x),
     time(x.recv ?? x.t), entryInfo(x), token(x.price), MC(x.price), version(x), evidence(x.evidence), esc(x.independentReasons?.join?.(" · ") || "—"), links(x)
   ]);
   // Preserve the historical bands and their original UK purchase-time periods.
@@ -429,6 +519,7 @@ function strategyPage(s, { MC, dur, age, coin, links, boardCard }) {
     <style>${CSS}${STRATEGY_CSS}</style></head><body>${head}<main>
     ${alerts ? `<section class="card guard"><h2>Latest alerts</h2>${alerts}</section>` : ""}
     ${wallet}${opens.length ? openPanel : ""}${releasePanel(s.release, s.releases || [])}
+    ${gmgnPanel(s.gmgn, { metric, markedCoin, tag, time })}
     <div class="pair">${Object.keys(BOOKS).map(summary).join("")}</div>
     ${rules}${comparison}${versions}${opens.length ? "" : openPanel}
     ${Object.keys(BOOKS).map(key => history(key, assigned.filter(r => bookOf(r) === key))).join("")}
@@ -437,6 +528,10 @@ function strategyPage(s, { MC, dur, age, coin, links, boardCard }) {
     ${archive}${boardCard()}</main>
     <footer>Strategy periods use sale time. SOL/token divides the recorded price by one billion. An unavailable trade price is shown as a dash. Results use the recorded SOL profit or loss for each closed trade. The wallet also reflects failed orders and other cash flows. Market caps are estimates from trade prices${numeric(s.usd) ? " at $" + num(s.usd, 2) + " per SOL" : ""}. Refreshes in place every 1.5 seconds.</footer>
     <script type="text/javascript">
+    // The controls refresh in place. Keep the page credentials out of the markup.
+    document.addEventListener("click", event => {
+      if (event.target.closest("#gmgn-download")) location.assign("/gmgn-blocks.json" + location.search);
+    });
     // Preserve the scroll positions inside the separate tables and the archive.
     let refreshing = false;
     setInterval(async () => {

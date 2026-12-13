@@ -184,7 +184,8 @@ export class Trader {
       if (finalBlock) throw new Error("abandoned: " + finalBlock);
     } catch (e) {
       const why = String(e.message).slice(0, 160);
-      this.rec("orders.jsonl", { t: now, mint: p.mint, action: "buy", result: "not sent", why });
+      this.rec("orders.jsonl", { t: now, mint: p.mint, action: "buy", result: "not sent", why,
+        ...(sg.gmgnMissing ? { gmgnMissing:sg.gmgnMissing } : {}) });
       if (this.p === p) { this.p = null; this.persist(); }
       if (E.pos === pos) E.buyFailed("buy not sent: " + why, this.now());
       return;
