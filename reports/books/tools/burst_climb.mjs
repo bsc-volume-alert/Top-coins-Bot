@@ -33,7 +33,7 @@ function sell(c, i0, entry) { let hi = entry, lastT = c[i0][0], lastC = c[i0][4]
 for (const mint of mints.slice(OFF, OFF + MAX)) {
   const f = `${C}/day-${mint}-${TAG}.json`; let d = null;
   if (existsSync(f)) { d = JSON.parse(readFileSync(f, "utf8")); }
-  if (!d || Date.now() / 1000 - d.at > 1800) {
+  if (!d || Date.now() / 1000 - d.at > 10800) {
     const pools = await gt(`/networks/solana/tokens/${mint}/pools?page=1`), pool = pools?.data?.[0]?.attributes?.address; if (!pool) { say(`ROW ${mint.slice(0, 6)} nopool`); continue; }
     const j = await gt(`/networks/solana/pools/${pool}/ohlcv/minute?aggregate=1&limit=1000&currency=usd&before_timestamp=${Math.floor(Date.now() / 1000)}`);
     const list = (j?.data?.attributes?.ohlcv_list || []).filter((x) => x[0] * 1000 >= DAY0).sort((a, b) => a[0] - b[0]);
