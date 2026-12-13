@@ -1,1 +1,1 @@
-kq0181w burst_why.mjs DB
+kq0182c burst_climb.mjs DB 150 0
