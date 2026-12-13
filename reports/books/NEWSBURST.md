@@ -139,3 +139,11 @@ Not done from the review (stated limits): orders are still built by PumpPortal, 
 
 - Address (public): **4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2**. Key only in /root/burst-wallet/wallet.json (root only, made on the server, never printed or sent). Owner to fund about 0.5 SOL from Phantom. Withdrawals only to his Phantom wallet ARNZSdpFx5PAZBNWK7UJ1pR8P9cK7jNmgX9YwY3rAZXz.
 - Still needed: Shyft address + token on the server (owner, Termius line); deployment go; exit rule decision (owner 00:26: no 30 s sale — trailing stop to be tested); arming go.
+
+## 13 Dec 2026 01:05 UK — ChatGPT on the feed choice (pasted 00:59), checked
+
+- Its verdict: don't pay Shyft yet; test the free Supanode FOCUS 24-hour trial (no card) first; Shyft Build is a good candidate and if bought, buy Build, one month, turn off renewal at once.
+- Checked and accepted: Supanode offers a 24-hour self-serve gRPC trial with no card (their docs; portal address in their docs is stg.portal.supanode.xyz). Shyft's own best-practices page warns that streaming Pump.fun-class programs in one subscribe request can overwhelm a single client and cause backlog and disconnects, and recommends splitting the load and keeping business logic off the receiving thread — our run.mjs does exactly what it warns against (one subscription, decoding and the rule in the receive callback). Shyft's refund policy: performance figures not guaranteed, outages not refundable, "fair use" with no published number.
+- NEW FACT it did not have: **our server is in DigitalOcean nyc1 (New York)** (burst_where.mjs). Supanode and the RPC Fast trial are Frankfurt only (~80–90 ms across the Atlantic); Shyft has a New York endpoint. So a Frankfurt trial can test whether our server keeps up with the full feed (CPU, backlog, decoding) but not the speed we would get from a New York feed.
+- Accepted small fix: the reconnect asks for a replay only if the last trade was under 25 s ago and starts 10 blocks back — must stay inside each provider's replay depth (Shyft ~150 slots ≈ 30 s by its docs; Supanode/Chainstack ~100 ≈ 20 s).
+- Proposed order: Supanode free 24 h in watch-only mode (receiver load test) → if the server keeps up, Shyft Build on the New York endpoint, one month, renewal off → 24 h coverage check → round trips → arm.
