@@ -226,3 +226,11 @@ Exact parameters now:
 - Owner 11:56: "let's not have one [coin] at a time… hold as many coins as possible". CONCENTRIC had signalled 7 times today, every time skipped as "position open" (56 signals skipped that way since 06:25).
 - 10 engine+trader slots (BURST_SLOTS) share feed, wallet, cooldowns, per-coin counts, hourly buys (20), the real day tally (0.1 SOL) and the held-coin set. Results per trade from its own transactions (buy SOL, sale SOL, failed-sale fees). Late-cost check off with slots. 148 tests.
 - Before the switch: BRUME (40 min) **+113.1%** (+0.057). Current rules 16 closed, 6 up, +0.100 SOL. Wallet 2.150290, flat. Armed 12:04.
+
+## 13 Dec 2026 13:00 UK — EXIT STUDY (tools/burst_exits.mjs, GeckoTerminal 1-min candles, 3 h after each signal)
+- 60 of 72 coins since 03:31 (13 bought, 47 skipped for no free slot; BOUNCER/QCAT/ZKCOIN had no candles; the last 12 not yet run). Model: entry = signal-minute close +2%; stops test a candle's low against EARLIER highs; sale 8% under the line; TP fills 3% under; 0.0016 SOL fees.
+- Totals (SOL, 0.05 a coin): trail 35% (now) −0.394 · trail 25% −0.299 · trail 50% −0.667 · sell at 2x else trail 35% **−0.202** · sell at 3x else trail 35% −0.302 · half at 2x rest trail 35% −0.298 · hold 30 min no stop −0.502. 2x take-profit was the least bad in BOTH halves.
+- The model is PESSIMISTIC: on the 13 coins actually bought it gives −0.125 for trail 35% where the real result was −0.050 (minute-candle wicks + the 8% haircut). Use it to rank rules, not as profit.
+- Peaks within 3 h: 17/60 coins reached 2x at some point, 9/60 reached 3x — but many dipped through the stop first (老吴 peaked 7.5x and every rule lost on it).
+- REAL trades argue the other way: BOUNCER +218% and BRUME +113% (not in the candle study) would have been capped near +94% by a 2x sale; on the real current-rule trades a 2x cap ≈ −0.05 SOL worse. Inconclusive; compromise to consider: sell half at 2x, trail the rest.
+- Since 11:45 (live): BRUME (40 min) +113.1%, JEWDOLPH (33 h) −24.1%. Slots live 12:06; a coin retried a refused buy twice a second → 60-s cool-off added (150 tests), redeployed 12:44.
