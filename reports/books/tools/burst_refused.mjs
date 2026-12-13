@@ -4,11 +4,11 @@
 // GeckoTerminal 1-minute candles, scored with the bot's own exit (35% trailing stop, sold 8% under the line, fees) — "would it have paid".
 // usage: node burst_refused.mjs <database (unused)> [probe=1]
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
-const D = "/root/burst/data", C = D + "/candles", FROM = Date.parse("2026-12-13T12:44:00Z"), PROBE = process.argv[3] !== "0", say = console.log; mkdirSync(C, { recursive: true });
+const D = "/root/burst/data", C = D + "/candles", ONLY = process.argv[4] || "", FROM = Date.parse(ONLY === "gmgn" ? "2026-12-13T18:34:00Z" : "2026-12-13T12:44:00Z"), PROBE = process.argv[3] !== "0", say = console.log; mkdirSync(C, { recursive: true });
 const rows = (f) => { try { return readFileSync(D + "/" + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return []; } };
 const E = rows("engine.jsonl").filter((e) => e.t >= FROM), bought = new Set(rows("trades.jsonl").filter((t) => t.t >= FROM).map((t) => t.mint));
 let AG = {}; try { AG = JSON.parse(readFileSync(D + "/ages.json", "utf8")); } catch {} const CR = new Map(); for (const e of E) if (e.created && e.mint) CR.set(e.mint, e.created);
-const fails = new Map(); for (const e of E) if (e.kind === "buy-failed" && e.mint) { const f = fails.get(e.mint) || { first: e.t, n: 0, why: new Set() }; f.n++; f.why.add(String(e.why || "").replace(/[0-9.]+ SOL/, "N SOL").replace(/buy not sent: /, "").slice(0, 70)); fails.set(e.mint, f); }
+const fails = new Map(); for (const e of E) if (e.kind === "buy-failed" && e.mint && (ONLY !== "gmgn" || /GMGN (busy|did not answer)/.test(e.why || ""))) { const f = fails.get(e.mint) || { first: e.t, n: 0, why: new Set() }; f.n++; f.why.add(String(e.why || "").replace(/[0-9.]+ SOL/, "N SOL").replace(/buy not sent: /, "").slice(0, 70)); fails.set(e.mint, f); }
 const env = (f) => { const o = {}; try { for (const l of readFileSync(f, "utf8").split("\n")) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*["']?([^"'\s#]+)/); if (m) o[m[1]] = m[2]; } } catch {} return o; };
 let addr = null; try { const w = JSON.parse(readFileSync((env("/root/burst/.env").BURST_WALLET) || "/root/burst-wallet/wallet.json", "utf8")); addr = w.address || w.publicKey || null; } catch {} addr = addr || "4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); let gcalls = 0;
