@@ -1,0 +1,42 @@
+// Read-only deployment checks for the existing burst service. Publisher output
+// contains no trade rows, wallet address, credentials or individual balances.
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+const dir = "/root/burst", data = dir + "/data";
+const read = file => readFileSync(file, "utf8").trim();
+const started = Date.now();
+const active = read(dir + "/COMMIT");
+const armed = read(dir + "/LIVE") === "on";
+let held = 0, damaged = 0;
+for (const file of readdirSync(data).filter(f => /^position(?:-\d+)?\.json$/.test(f))) {
+  try { if (JSON.parse(read(data + "/" + file)) !== null) held++; } catch { damaged++; }
+}
+let classic = 0, books = 0, malformed = 0;
+for (const file of ["trades.jsonl", "orders.jsonl"]) {
+  if (!existsSync(data + "/" + file)) { malformed++; continue; }
+  for (const line of read(data + "/" + file).split("\n").filter(Boolean)) {
+    try {
+      const row = JSON.parse(line);
+      if (file === "trades.jsonl") {
+        if (!Number.isFinite(row.pnl)) malformed++;
+        row.signal?.book ? books++ : classic++;
+      }
+    } catch { malformed++; }
+  }
+}
+const procs = JSON.parse(execFileSync("pm2", ["jlist"], {encoding:"utf8", stdio:["ignore","pipe","ignore"]}))
+  .filter(p => p.name === "burst");
+const proc = procs.length === 1 ? procs[0] : null;
+const pm2 = proc?.pm2_env;
+const status = JSON.parse(read(data + "/status.json"));
+const port = Number(read(dir + "/.env").match(/^\s*BURST_PORT\s*=\s*["']?(\d+)/m)?.[1] || 8791);
+const h = await fetch("http://127.0.0.1:" + port + "/health", {signal:AbortSignal.timeout(3000)}).then(r => r.json()).catch(() => null);
+const age = Math.round((started - status.t) / 1000);
+const release = existsSync(data + "/releases.jsonl") ? JSON.parse(read(data + "/releases.jsonl").split("\n").at(-1)) : null;
+console.log(JSON.stringify({ at:new Date().toISOString(), active:/^[a-f0-9]{7,40}$/.test(active) ? active : null,
+  armed, held, damaged, malformed, classic, books, online:pm2?.status === "online", processes:procs.length,
+  uptimeSec:pm2 ? Math.floor((Date.now() - pm2.pm_uptime)/1000) : null, node:process.version,
+  healthy:h?.ok === true, clock:status.independentClock, statusAgeSec:age, paused:!!status.trader?.paused,
+  walletRead:Number.isFinite(status.trader?.bal), aboveReserve:status.trader?.bal >= .2685,
+  lossGateOpen:status.trader?.dayPnl > -.1, capOpen:status.data?.usd < status.data?.cap,
+  mode:status.books || "classic", activation:release?.at, ruleId:release?.ruleId, solUsd:release?.usd }));
