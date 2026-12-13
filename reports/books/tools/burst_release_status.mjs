@@ -8,8 +8,14 @@ const started = Date.now();
 const active = read(dir + "/COMMIT");
 const armed = read(dir + "/LIVE") === "on";
 let held = 0, damaged = 0;
+const positions = [];
 for (const file of readdirSync(data).filter(f => /^position(?:-\d+)?\.json$/.test(f))) {
-  try { if (JSON.parse(read(data + "/" + file)) !== null) held++; } catch { damaged++; }
+  try { const p = JSON.parse(read(data + "/" + file)); if (p !== null) {
+      held++;
+      positions.push({ state:["buying","selling","settling","open"].includes(p.state) ? p.state : "other",
+        ageMin:Math.floor((started - p.t0)/60000), exitRequested:!!p.exitWhy, attempts:p.sellSigs?.length ?? 0,
+        hasEntry:p.entry > 0, hasBuy:!!p.buySig, hasHigh:p.high > 0 });
+    } } catch { damaged++; }
 }
 let classic = 0, books = 0, malformed = 0;
 for (const file of ["trades.jsonl", "orders.jsonl"]) {
@@ -39,7 +45,7 @@ const verified = !!latest && !!proc && latest.commit === active && latest.releas
   started - latest.t < 10000 && started - latest.t >= -3000 && latest.armed === armed;
 const gates = verified ? latest : null;
 console.log(JSON.stringify({ at:new Date().toISOString(), active:/^[a-f0-9]{7,40}$/.test(active) ? active : null,
-  armed, held, damaged, malformed, classic, books, online:pm2?.status === "online", processes:procs.length,
+  armed, held, positions, damaged, malformed, classic, books, online:pm2?.status === "online", processes:procs.length,
   uptimeSec:pm2 ? Math.floor((Date.now() - pm2.pm_uptime)/1000) : null, node:process.version,
   healthy:h?.ok === true && (gates?.healthy ?? true), clock:gates?.clock ?? status.independentClock, statusAgeSec:age,
   verified, rendered:gates?.rendered, warm:gates?.warm, paused:gates?.paused ?? !!status.trader?.paused,
