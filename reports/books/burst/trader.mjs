@@ -45,9 +45,18 @@ export class Trader {
   observe(n) { if (!n || n.signers[0] !== this.address || this.seen.has(n.sig)) return; n.at = this.now(); this.seen.set(n.sig, n); if (this.seen.size > 60) this.seen.delete(this.seen.keys().next().value); if (n.slot >= this.balSlot) { this.balSlot = n.slot; this.bal = n.post[0] / 1e9; } const w = this.wake.get(n.sig); if (w) { this.wake.delete(n.sig); w(); } }
   // A buy must have an actual wallet snapshot. refreshBal can legitimately serve a
   // cached value for the dashboard, so it cannot prove funds are available here.
+  // 13 Dec 21:22 fix: the slot we ask for comes from the gRPC feed, which runs a slot or two ahead of the RPC node, so the
+  // node often answered "minimum context slot not reached" and 28 coins were refused with funds in the wallet. Ask up to
+  // 3 times, 150 ms apart, before refusing. The required slot itself is unchanged, so funds are never read from an older slot.
   async buyBalance(minSlot) {
-    const result = await this.rpc("getBalance", [this.address, { commitment: "processed", minContextSlot: minSlot }]);
-    const slot = result?.context?.slot, lamports = result?.value;
+    let slot, lamports;
+    for (let k = 0; k < 3; k++) {
+      if (k) await new Promise(r => setTimeout(r, 150));
+      let result = null;
+      try { result = await this.rpc("getBalance", [this.address, { commitment: "processed", minContextSlot: minSlot }]); } catch { result = null; }
+      slot = result?.context?.slot; lamports = result?.value;
+      if (Number.isSafeInteger(slot) && slot >= Math.max(minSlot, this.balSlot) && Number.isSafeInteger(lamports) && lamports >= 0) break;
+    }
     if (!Number.isSafeInteger(slot) || slot < Math.max(minSlot, this.balSlot) ||
         !Number.isSafeInteger(lamports) || lamports < 0) throw new Error("refused: missing or stale wallet balance");
     this.balSlot = slot;

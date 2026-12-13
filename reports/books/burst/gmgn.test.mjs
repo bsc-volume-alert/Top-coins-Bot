@@ -106,27 +106,34 @@ test("missing key and active pauses notify synchronously and issue no request", 
   assert.equal(await p, "no GMGN key");
   assert.equal(w.rows.length, 1);
   assert.equal(w.calls, 0);
+  // 13 Dec 21:22: the recorder's one-minute pause must never block the buy filter.
   const q = fixture(ok(token()));
-  q.rec.pausedUntil = q.t + 1;
-  const paused = q.check();
-  assert.equal(q.notices[0].code, "rate_limit");
-  assert.equal(await paused, "GMGN busy (rate limit)");
-  assert.equal(q.rows.length, 1);
-  assert.equal(q.calls, 0);
+  q.rec.pausedUntil = q.t + 60_000;
+  assert.equal(await q.check(), null);
+  assert.equal(q.calls, 1);
+  assert.deepEqual(q.notices, []);
 });
 
-test("HTTP and API throttling cause the same one-minute pause without retries", async () => {
-  for (const response of [reply("sensitive", 429), reply({ code: 1, error: "RATE_LIMIT sensitive" }),
-    ok({ code: 429, data: null })]) {
+test("filter throttling retries once, pauses only itself, and falls back to a reading under 10 minutes old", async () => {
+  for (const response of [reply("sensitive", 429), reply({ code: 1, error: "RATE_LIMIT sensitive" }), ok({ code: 429, data: null })]) {
     const w = fixture(response);
     await unavailable(w, "rate_limit");
-    w.t += 59_999;
-    await unavailable(w, "rate_limit");
-    assert.equal(w.calls, 1);
-    w.t++;
-    await unavailable(w, "rate_limit");
     assert.equal(w.calls, 2);
+    assert.equal(w.rec.pausedUntil, 0);
   }
+  let n = 0;
+  const w = fixture(() => ++n === 1 ? ok(token("0.3", "0.2", "20")) : reply("sensitive", 429));
+  assert.equal(await w.check(), null);
+  w.t += 5 * 60_000;
+  assert.equal(await w.check(), null);
+  assert.match(w.rows.at(-1).src, /^fallback 300 s old/);
+  assert.deepEqual(w.notices, []);
+  w.t += 6 * 60_000;
+  await unavailable(w, "rate_limit");
+  let m = 0;
+  const r = fixture(() => ++m === 1 ? reply("x", 429) : ok(token("0.3", "0.2", "20")));
+  assert.equal(await r.check(), null);
+  assert.equal(r.calls, 2);
 });
 
 test("missing tokens, outages, network exceptions and invalid response bodies are distinguished safely", async () => {

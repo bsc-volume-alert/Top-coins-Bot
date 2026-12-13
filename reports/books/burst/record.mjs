@@ -39,9 +39,9 @@ function figure(value, max = Infinity) {
 }
 
 export class Recorder {
-  constructor({ dir, key = "", log = () => {}, now = () => Date.now(), fetchFn = (...a) => fetch(...a), write = null, snapsAt = [0, 5, 10, 15] }) {
+  constructor({ dir, key = "", log = () => {}, now = () => Date.now(), fetchFn = (...a) => fetch(...a), write = null, snapsAt = [0, 10] }) {
     Object.assign(this, { dir, key, log, now, fetchFn, snapsAt }); this.write = write || ((o) => { try { appendFileSync(dir + "/record.jsonl", JSON.stringify(o) + "\n"); } catch {} });
-    this.coins = new Map(); this.lastSig = new Map(); this.q = []; this.busy = false; this.pausedUntil = 0; this.st = { signals: 0, gmgnOk: 0, gmgnFail: 0, lastErr: null };
+    this.coins = new Map(); this.lastSig = new Map(); this.q = []; this.busy = false; this.pausedUntil = 0; this.filterPausedUntil = 0; this.st = { signals: 0, gmgnOk: 0, gmgnFail: 0, lastErr: null };
   }
   // every decoded trade; ageOf = engine.ageOf(mint): number (creation ms), null (known old) or undefined (unknown)
   trade(s, t, created) { if (created === undefined) return; if (typeof created === "number" && t - created < 25 * 60e3) return;
@@ -63,7 +63,9 @@ export class Recorder {
         buyers: l.buyers, net: l.net, move: l.move, evidence: l.evidence, independentReasons: l.independentReasons }
       : { buyers10s: l.buyers ?? null, net10s: l.net ?? null, move10s: l.move ?? null }), skipped: l.kind === "signal-skipped" ? l.why : null, ...this.windows(l.mint, t) });
     if (this.key) for (const at of this.snapsAt) this.q.push({ id, mint: l.mint, due: t + at * 60e3, at }); if (this.q.length > 600) this.q.splice(0, this.q.length - 600); }
-  async get(path, params, signal = AbortSignal.timeout(10000)) {
+  // who: "rec" (background snapshots) or "filter" (live buy check). 13 Dec 21:22 fix: each has its own pause, so a throttled
+  // snapshot can never block a buy (50 coins were blocked this way 18:34–21:13).
+  async get(path, params, signal = AbortSignal.timeout(10000), who = "rec") {
     const q = new URLSearchParams({ ...params, timestamp: String(Math.floor(Date.now() / 1000)), client_id: randomUUID() });
     try {
       const r = await this.fetchFn(`https://openapi.gmgn.ai${path}?${q}`, {
@@ -84,12 +86,12 @@ export class Recorder {
       return data?.code !== undefined ? unwrap(data) : data;
     } catch (e) {
       const code = failureCode(e);
-      if (code === "rate_limit") this.pausedUntil = this.now() + 60e3;
+      if (code === "rate_limit") { if (who === "filter") this.filterPausedUntil = Date.now() + 300; else this.pausedUntil = this.now() + 60e3; }
       throw new GmgnError(code);
     }
   }
   async tick() { if (this.busy || this.now() < this.pausedUntil) return; const i = this.q.findIndex((x) => x.due <= this.now()); if (i < 0) return; const job = this.q.splice(i, 1)[0]; this.busy = true;
-    try { const [info, sec, hold] = await Promise.all([this.get("/v1/token/info", { chain: "sol", address: job.mint }).catch((e) => ({ _err: e.message })), this.get("/v1/token/security", { chain: "sol", address: job.mint }).catch((e) => ({ _err: e.message })),
+    try { const [info, sec, hold] = await Promise.all([this.get("/v1/token/info", { chain: "sol", address: job.mint }).catch((e) => ({ _err: e.message })), (job.at === 0 ? this.get("/v1/token/security", { chain: "sol", address: job.mint }).catch((e) => ({ _err: e.message })) : Promise.resolve(null)),
         (job.at === 0 ? this.get("/v1/market/token_top_holders", { chain: "sol", address: job.mint, limit: "20" }).then(holdersSummary).catch((e) => ({ _err: e.message })) : Promise.resolve(null))]);
       if (info?._err && sec?._err && hold?._err) throw new Error(info._err);
       this.write({ kind: "gmgn", id: job.id, mint: job.mint, at: job.at, t: this.now(), info: slim(info), sec: slim(sec, 4000), hold }); this.st.gmgnOk++; }
@@ -98,7 +100,7 @@ export class Recorder {
   // The runner supplies the age band's limits. Keep the original defaults and
   // null/string result for callers that do not track unavailable data.
   async check624(mint, lim = { top10: 0.14, bundle: 0.05, fees: 10 }, onUnavailable) {
-    const vals = { top10: null, bundle: null, fees: null };
+    const vals = { top10: null, bundle: null, fees: null, src: null };
     const finish = (why, code = null) => {
       try { this.write({ kind: "filter", mint, t: this.now(), ...vals, pass: why === null, why, code }); } catch {}
       if (code) {
@@ -108,30 +110,44 @@ export class Recorder {
       return why;
     };
     if (typeof this.key !== "string" || !this.key.trim()) return finish(reasons.no_key, "no_key");
-    if (this.now() < this.pausedUntil) return finish(reasons.rate_limit, "rate_limit");
+    // 13 Dec 21:22 fix: the filter has its own short pause (0.3 s after its own 429), retries once inside the same 1.5 s,
+    // and if GMGN still fails it uses this coin's last reading if it is under 10 minutes old. It blocks only with no reading.
     this.icache ??= new Map();
     let c = this.icache.get(mint);
+    vals.src = c && this.now() - c.t <= 60e3 ? "cache" : "fresh";
     if (!c || this.now() - c.t > 60e3) {
-      const controller = new AbortController();
-      let timer;
+      const controller = new AbortController(), deadline = Date.now() + 1500;
+      let timer, lastCode = null, got = false;
       try {
-        const v = await Promise.race([
-          this.get("/v1/token/info", { chain: "sol", address: mint }, controller.signal),
-          new Promise((_, reject) => {
-            timer = setTimeout(() => {
-              reject(new GmgnError("timeout"));
-              controller.abort();
-            }, 1500);
-          })
-        ]);
-        c = { t: this.now(), v };
-        this.icache.set(mint, c);
-        if (this.icache.size > 500) this.icache.delete(this.icache.keys().next().value);
-      } catch (e) {
-        const code = failureCode(e);
-        const reason = controller.signal.aborted ? "GMGN did not answer (GMGN took over 1.5 s)" : reasons[code];
-        return finish(reason, code);
+        for (let k = 0; k < 2 && !got; k++) {
+          const wait = this.filterPausedUntil - Date.now();
+          if (wait > 0) { if (Date.now() + wait > deadline - 300) { lastCode = "rate_limit"; break; } await new Promise(r => setTimeout(r, wait)); }
+          {
+            try {
+              const left = deadline - Date.now();
+              if (k && left < 300) break;
+              const v = await Promise.race([
+                this.get("/v1/token/info", { chain: "sol", address: mint }, controller.signal, "filter"),
+                new Promise((_, reject) => { timer = setTimeout(() => { reject(new GmgnError("timeout")); controller.abort(); }, Math.max(0, left)); })
+              ]);
+              clearTimeout(timer);
+              c = { t: this.now(), v }; got = true;
+              this.icache.set(mint, c);
+              if (this.icache.size > 500) this.icache.delete(this.icache.keys().next().value);
+            } catch (e) {
+              clearTimeout(timer); lastCode = controller.signal.aborted ? "timeout" : failureCode(e);
+              if (lastCode === "token_missing" || controller.signal.aborted) break;
+            }
+          }
+        }
       } finally { clearTimeout(timer); }
+      if (!got) {
+        if (c && this.now() - c.t <= 600e3 && lastCode !== "token_missing") vals.src = "fallback " + Math.round((this.now() - c.t) / 1000) + " s old";
+        else {
+          const reason = lastCode === "timeout" && controller.signal.aborted ? "GMGN did not answer (GMGN took over 1.5 s)" : reasons[lastCode || "api_error"];
+          return finish(reason, lastCode || "api_error");
+        }
+      }
     }
     const v = c.v;
     if (!v || typeof v !== "object" || Array.isArray(v) || !Object.keys(v).length)

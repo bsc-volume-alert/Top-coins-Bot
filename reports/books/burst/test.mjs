@@ -162,9 +162,9 @@ console.log("\n10 · record-only recorder (13 Dec)");
 { const { Recorder } = await import("./record.mjs"); let clock = 1e12; const out = [];
   const fake = async (url) => ({ status: 200, text: async () => JSON.stringify({ code: 0, data: url.includes("top_holders") ? { list: [{ address: "p", addr_type: 2, amount_percentage: 0.2 }, { address: "w1", amount_percentage: 0.08, tags: ["bundler"], holder_count: 900 }, { address: "w2", amount_percentage: 0.05, tags: ["fresh_wallet"] }] } : { holder_count: 900 } }) });
   const R = new Recorder({ dir: "/x", key: "k", now: () => clock, fetchFn: fake, write: (o) => out.push(o) }); R.signal({ kind: "signal", mint: "M", t: clock });
-  ok(R.q.length === 4, "GMGN snapshots queued at the signal and +5/+10/+15 min"); await R.tick(); const g = out.find((o) => o.kind === "gmgn");
+  ok(R.q.length === 2, "GMGN snapshots queued at the signal and +10 min"); await R.tick(); const g = out.find((o) => o.kind === "gmgn");
   ok(g && g.at === 0 && g.hold.top10 === 0.13 && g.hold.bundler === 0.08 && g.hold.fresh === 0.05 && g.hold.pool === 0.2 && g.hold.holder_count === 900, "GMGN snapshot: top 10 excludes the pool, bundler and fresh shares", JSON.stringify(g?.hold));
-  await R.tick(); ok(out.filter((o) => o.kind === "gmgn").length === 1, "later snapshots wait until they are due"); clock += 5 * 60e3; await R.tick(); ok(out.filter((o) => o.kind === "gmgn").length === 2, "the +5 min snapshot runs when due"); }
+  await R.tick(); ok(out.filter((o) => o.kind === "gmgn").length === 1, "later snapshots wait until they are due"); clock += 10 * 60e3; await R.tick(); ok(out.filter((o) => o.kind === "gmgn").length === 2, "the +10 min snapshot runs when due"); }
 
 console.log("\n11 · 6–24 h GMGN filter (13 Dec)");
 { const { Recorder } = await import("./record.mjs"); const out = []; const mk = (info) => new Recorder({ dir: "/x", key: "k", write: (o) => out.push(o), fetchFn: async () => ({ status: 200, text: async () => JSON.stringify({ code: 0, data: info }) }) });
@@ -258,4 +258,11 @@ console.log("\n12. Shared live books through the mocked order sender");
       book + " restored day P&L and cooldown once");
   }
 }
+console.log("\n12 · wallet balance read retries when the RPC is a slot behind the feed (13 Dec 21:22)");
+{ const { Trader: T2 } = await import("./trader.mjs"); let n = 0;
+  const me = { address: "W", balSlot: 100, rpc: async () => (++n < 3 ? (() => { throw new Error("Minimum context slot has not been reached"); })() : { context: { slot: 105 }, value: 2e9 }) };
+  const got = await T2.prototype.buyBalance.call(me, 104); ok(got.lamports === 2e9 && n === 3 && me.balSlot === 105, "balance read succeeds on the 3rd try instead of refusing the buy");
+  let k = 0; const never = { address: "W", balSlot: 100, rpc: async () => { k++; return { context: { slot: 99 }, value: 2e9 }; } };
+  let refused = ""; try { await T2.prototype.buyBalance.call(never, 104); } catch (e) { refused = e.message; }
+  ok(/stale wallet balance/.test(refused) && k === 3, "still refuses after 3 tries if the node never reaches the slot (never reads funds from an older slot)"); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
