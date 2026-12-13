@@ -12,7 +12,7 @@
 // independent head for 5 s, new buys are blocked. Only TRANSACTION messages count as the feed being alive — block updates and pings do not.
 // On a drop it reconnects, asks for a replay from a few blocks before the last transaction seen, and blocks new buys until ten clean seconds
 // have passed. Open positions keep their timer throughout (the exit clock is this process's own, not the feed's).
-import { activate, settings } from "./release.mjs";
+import { activate, settings, positionTag, verifyCarry } from "./release.mjs";
 import { Outcomes } from "./outcomes.mjs";
 import { LiveBooks } from "./strategy.mjs";
 import { holderChange } from "./evidence.mjs";
@@ -207,14 +207,35 @@ const state = () => { const now = Date.now(), st = trader?.status() ?? { armed: 
       retrySlips: TCFG.retrySlips, lateMs: BCFG.lateMs, staleMs: BCFG.staleMs, retrySellMs: BCFG.retrySellMs,
       stake: TCFG.stake, buyers: BCFG.buyers, netSol: BCFG.netSol, move: BCFG.move, windowS: BCFG.windowMs / 1000, holdS: BCFG.holdMs / 1000, stop: BCFG.stop, trail: BCFG.trail, minAgeMin: BCFG.minAgeMs / 60000, quietS: BCFG.quietMs / 1000, perCoinDay: BCFG.maxPerCoinDay, dayLoss: BCFG.dayLoss, maxPerHour: BCFG.maxPerHour }, alerts, wallet: trader?.address || "", data: { ...usage(), capped: capped === utcDay(now) }, putIn: PUT_IN }; };
 // A local readiness record for a separately authorised switch. It contains
-// no address, key, order details, wallet amount or account history.
-let rendered = false;
+// no address, key, token identifier, wallet amount or signature.
+let rendered = false, marker = null, checking = false, confirmedTag = null;
+try { marker = JSON.parse(readFileSync(DIR + "/ACTIVATION.json","utf8")); } catch {}
+async function confirmHolding() {
+  if (!marker?.carriedTag || marker.sha !== release?.sha || checking || confirmedTag) return;
+  const tr = trader?.traders.find(t => t.p?.buySig && positionTag(t.p) === marker.carriedTag);
+  if (!tr) return;
+  const p = tr.p;
+  checking = true;
+  try {
+    if (await verifyCarry(p, marker, tr.address, rpc) && tr.p === p) confirmedTag = marker.carriedTag;
+  } finally { checking = false; }
+}
+confirmHolding();
+setInterval(confirmHolding, 5000);
 setInterval(() => {
   const now = Date.now(), live = trader?.status();
   if (!rendered && KEY) {
     try { rendered = render(state()).includes('id="comparison"'); } catch {}
   }
-  const ready = { t:now, pid:process.pid, commit:release?.sha, releaseId:release?.id, ruleId:release?.ruleId,
+  const held = (trader?.traders || []).filter(tr => tr.p).map(tr => {
+    const p = tr.p, ep = tr.engine.pos;
+    const tag = p.buySig ? positionTag(p) : null;
+    return { tag, entry:ep?.entry, high:ep?.high, fillT:ep?.fillT, state:p.state, legacy:!p.signal?.book,
+      verified:!!tag && tag === confirmedTag && p.raw === marker?.carriedRaw && ep?.restored === true &&
+        ep.mint === p.mint && ep.entry === p.entry && ep.fillT === p.fillT &&
+        !ep.exiting && !ep.retryAt && !p.exitWhy && !p.sellSigs?.length && p.state === "open" };
+  });
+  const ready = { held, t:now, pid:process.pid, commit:release?.sha, releaseId:release?.id, ruleId:release?.ruleId,
     mode:strategy.mode, rendered, armed:!!live?.armed, healthy:feedOK(now), clock:fresh.head(now) != null,
     active:engine.positions().length, paused:!live || !!live.paused, warm:now >= engine.freshFrom,
     walletRead:Number.isFinite(live?.bal), aboveReserve:live?.bal >= TCFG.minSol + TCFG.stake * (1 + TCFG.buySlip / 100) + 0.006,

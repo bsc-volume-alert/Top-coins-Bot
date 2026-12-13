@@ -198,3 +198,32 @@ test("GMGN wait reserves the wallet and the arming flag is checked again after i
   assert.equal(w.sends, 0);
   assert.equal(w.pool.shared.claims.size, 0);
 });
+
+test("an existing unversioned Classic hold in a numbered slot keeps its high and exits after three fresh prices", async t => {
+  const w = setup(t), tr = w.traders[1], e = tr.engine;
+  writeFileSync(w.flag, "off");
+  const p = { mint, signal:{ mint }, t0:w.now-3_000_000, fillT:w.now-2_999_000,
+    buySlot:70, state:"open", buySig:"original", entry:1000, high:3000, raw:"100000000", sellSigs:[] };
+  writeFileSync(join(w.dir,"position-2.json"), JSON.stringify(p));
+  const orig = tr.rpc;
+  tr.rpc = async (name,params) => name === "getTokenAccountsByOwner" ?
+    { value:[{account:{data:{parsed:{info:{tokenAmount:{amount:p.raw, uiAmount:100}}}}}}] } : orig(name,params);
+  await w.pool.init();
+  assert.equal(w.pool.paused,null);
+  assert.equal(w.pool.open().length,1);
+  assert.equal(w.pool.shared.claims.has(mint),true);
+  assert.equal(e.pos.restored,true);
+  assert.equal(e.pos.fillT,p.fillT);
+  assert.equal(e.pos.high,p.high);
+  assert.equal(e.pos.entry,p.entry);
+  assert.equal(e.pos.sig.book,undefined);
+  const exits = [];
+  e.onSell = (pos,why) => exits.push(why);
+  e.tick(w.now);
+  const mark = slot => e.mark({mint, price:1900, owner:"other", sol:1, slot, t:w.now},w.now);
+  mark(101); mark(102);
+  assert.deepEqual(exits,[]);
+  mark(103);
+  assert.deepEqual(exits,["fell 35% from its high"]);
+  assert.equal(w.signs,0);
+});

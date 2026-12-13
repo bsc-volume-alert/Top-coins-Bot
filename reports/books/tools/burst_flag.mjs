@@ -2,6 +2,7 @@
 // deployment hash after "on" to require the current service to pass all checks.
 // node burst_flag.mjs <unused database> on [expected full commit]
 import { writeFileSync, readFileSync, existsSync, readdirSync, renameSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 const dir = "/root/burst", data = dir + "/data";
 const read = file => readFileSync(file, "utf8").trim();
@@ -15,13 +16,21 @@ if (on && expected !== undefined) {
     const proc = list[0], now = Date.now();
     const release = JSON.parse(read(data + "/releases.jsonl").split("\n").at(-1));
     const s = JSON.parse(read(data + "/readiness.json"));
-    const flat = readdirSync(data).filter(f => /^position(?:-\d+)?\.json$/.test(f))
-      .every(f => JSON.parse(read(data + "/" + f)) === null);
+    const saved = readdirSync(data).filter(f => /^position(?:-\d+)?\.json$/.test(f))
+      .map(f => JSON.parse(read(data + "/" + f))).filter(p => p !== null);
+    let safe = !saved.length && s.active === 0 && !s.held?.length;
+    if (process.argv[5] === "carry-one" && saved.length === 1 && s.active === 1 && s.held?.length === 1) {
+      const m = JSON.parse(read(dir + "/ACTIVATION.json")), p = saved[0], held = s.held[0];
+      const tag = createHash("sha256").update(p.buySig + "|" + p.mint).digest("hex");
+      safe = m.sha === expected && tag === m.carriedTag && held.tag === tag && held.legacy && held.verified &&
+        held.state === "open" && p.state === "open" && !p.exitWhy && !p.sellSigs?.length && !p.signal?.book &&
+        p.entry === held.entry && p.fillT === held.fillT && p.raw === m.carriedRaw && p.high > 0 && held.high > 0;
+    }
     if (!(/^[0-9a-f]{40}$/.test(expected) && expected === read(dir + "/COMMIT") &&
       release.sha === expected && s.commit === expected && s.releaseId === release.id && s.ruleId === release.ruleId &&
       list.length === 1 && proc.pm2_env?.status === "online" && proc.pid === s.pid &&
       now - proc.pm2_env.pm_uptime >= 15000 && now >= s.t && now - s.t < 8000 &&
-      flat && s.active === 0 && s.armed === false && read(dir + "/LIVE") === "off" &&
+      safe && s.armed === false && read(dir + "/LIVE") === "off" &&
       s.paused === false && s.mode === "all" && s.stake === .05 && s.slots > 0 &&
       s.rendered && s.warm && s.healthy && s.clock && s.observations && s.walletRead &&
       s.aboveReserve && s.lossGateOpen && s.capOpen && !existsSync(dir + "/.deploy.lock"))) throw Error();

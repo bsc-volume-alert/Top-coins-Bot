@@ -1,11 +1,12 @@
 // Authorized upgrade of an existing burst service. No first install or arming.
-// node burst_deploy.mjs <unused database> <commit> [expected previous commit prefix]
+// node burst_deploy.mjs <unused database> <commit> [expected previous commit prefix] [carry-one]
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
 import { performance } from "node:perf_hooks";
 
-const sha = process.argv[3], expected = process.argv[4];
+const sha = process.argv[3], expected = process.argv[4], carry = process.argv[5] === "carry-one";
 const D = "/root/burst", REL = `${D}/releases/${sha}`;
 const RAW = `https://raw.githubusercontent.com/bsc-volume-alert/Top-coins-Bot/${sha}/reports/books/`;
 const read = file => readFileSync(file, "utf8").trim();
@@ -53,25 +54,113 @@ function settings() {
   return port;
 }
 
-function flat() {
+function positions() {
   phase = "cannot verify position journals";
   requireCheck(read(D + "/LIVE") === "off", "LIVE changed during deployment");
   const data = D + "/data";
   return readdirSync(data).filter(f => /^position(?:-\d+)?\.json$/.test(f))
-    .every(f => JSON.parse(read(data + "/" + f)) === null);
+    .map(f => JSON.parse(read(data + "/" + f))).filter(p => p !== null);
+}
+
+const positive = n => Number.isFinite(n) && n > 0;
+const tag = p => createHash("sha256").update(p.buySig + "|" + p.mint).digest("hex");
+const history = name => read(D + "/data/" + name + ".jsonl").split("\n").filter(Boolean).map(line => JSON.parse(line));
+const matches = (r, p) => r.id === p.buySig || r.buySig === p.buySig;
+const same = (p, before) => p && p.mint === before.mint && p.buySig === before.buySig &&
+  p.entry === before.entry && p.t0 === before.t0 && p.fillT === before.fillT &&
+  p.raw === before.raw && p.buySlot === before.buySlot && p.high >= before.high && p.state === before.state;
+
+function plain(p) {
+  return p?.state === "open" && !p.signal?.book && !p.paper &&
+    typeof p.mint === "string" && p.mint.trim() && typeof p.buySig === "string" && p.buySig.trim() &&
+    typeof p.raw === "string" && /^[1-9]\d{0,19}$/.test(p.raw) && BigInt(p.raw) < 2n ** 64n &&
+    Number.isSafeInteger(p.buySlot) && p.buySlot > 0 &&
+    positive(p.entry) && positive(p.high) && Number.isSafeInteger(p.t0) && p.t0 > 0 &&
+    Number.isSafeInteger(p.fillT) && p.fillT >= p.t0 && Date.now() - p.fillT >= 300_000 &&
+    !p.exitWhy && !p.why && !p.exitT && !p.exitRef && !p.sellSentT && !p.sellErr && !p.sellSig &&
+    !p.saleSeenAt && !p.tries && !p.failedTx && Array.isArray(p.sellSigs) && !p.sellSigs.length;
+}
+
+// The old service writes status once per minute. Cross-check its single holding
+// against the journal and confirmed buy. No unresolved recent orders may remain.
+function eligible(list) {
+  if (list.length !== 1 || !plain(list[0])) return null;
+  phase = "cannot verify Classic position history";
+  const p = list[0], now = Date.now(), status = JSON.parse(read(D + "/data/status.json"));
+  const trader = status.trader, open = trader?.opens?.[0];
+  if (!Number.isSafeInteger(status.t) || status.t > now || now - status.t > 90_000 ||
+      status.up !== true || status.independentClock !== true || !(status.tx > 0) ||
+      !trader || (trader.paused !== null && trader.paused !== false) ||
+      trader.opens?.length !== 1 || open?.state !== "open" || open.mint !== p.mint ||
+      open.entry !== p.entry || open.fillT !== p.fillT || open.t !== p.t0 ||
+      (positive(open.high) && open.high > p.high) || (p.high < p.entry && p.high !== open.high)) return null;
+  const trades = history("trades"), orders = history("orders");
+  if (trades.some(r => matches(r, p)) ||
+      !orders.some(o => o.action === "buy" && o.mint === p.mint && o.sig === p.buySig && o.result === "confirmed" && o.slot === p.buySlot) ||
+      orders.some(o => o.action === "sell" && o.mint === p.mint && o.t >= p.t0)) return null;
+  const resolved = new Set(orders.filter(o => o.action === "buy" && (o.result === "confirmed" || o.cost != null)).map(o => o.sig));
+  for (const r of trades) {
+    resolved.add(r.buySig || r.id);
+    if (r.sellSig) resolved.add(r.sellSig);
+    for (const sig of r.sellSigs || []) resolved.add(sig);
+  }
+  if (orders.some(o => o.result === "submitted" && now - o.t < 300_000 && (!o.sig || !resolved.has(o.sig)))) return null;
+  return p;
 }
 
 async function waitForExits() {
   const deadline = performance.now() + 300_000;
-  let since = null;
+  let since = null, hold = null, flatOnly = !carry;
   while (performance.now() < deadline) {
-    if (flat()) {
+    const list = positions();
+    if (!list.length) {
+      if (hold) since = null;
+      hold = null;
+      flatOnly = true;
       since ??= performance.now();
-      if (performance.now() - since >= 4000) return;
-    } else since = null;
+    } else {
+      const next = flatOnly ? null : eligible(list);
+      if (next && (!hold || same(next, hold))) {
+        hold = next;
+        since ??= performance.now();
+      } else {
+        // Never swap in another holding or resume carrying after a pending order.
+        flatOnly = true;
+        hold = since = null;
+      }
+    }
+    if (since != null && performance.now() - since >= 4000) return hold;
     await sleep(Math.min(1000, Math.max(1, deadline - performance.now())));
   }
-  requireCheck(false, "positions still pending or not flat for four seconds");
+  requireCheck(false, "positions still pending or unstable");
+}
+
+// Recheck after every slow operation and capture the most recent trailing high.
+function recheck(hold) {
+  const list = positions(), latest = hold && eligible(list);
+  requireCheck(hold ? same(latest, hold) : !list.length, "position changed before restart");
+  return latest;
+}
+
+function restored(pid, hold, at) {
+  const list = positions();
+  if (!hold) return !list.length;
+  const s = JSON.parse(read(D + "/data/readiness.json")), now = Date.now();
+  if (s.pid !== pid || s.commit !== sha || !Number.isSafeInteger(s.t) || s.t < at ||
+      s.t > now || now - s.t > 10_000 || s.paused !== false || s.armed !== false ||
+      s.healthy !== true || !Array.isArray(s.held)) return false;
+  const closed = history("trades").filter(r => matches(r, hold));
+  if (!list.length) {
+    const r = closed[0];
+    return s.active === 0 && !s.held.length && closed.length === 1 && r.mint === hold.mint &&
+      r.entry === hold.entry && r.fillT === hold.fillT && Number.isFinite(r.pnl) &&
+      (r.settledT ?? r.exitT) >= at && (r.sellSig || r.sellSigs?.length > 0);
+  }
+  const h = s.held[0];
+  return s.active === 1 && s.held.length === 1 && !closed.length && list.length === 1 &&
+    plain(list[0]) && same(list[0], hold) && h?.legacy === true && h.verified === true &&
+    h.state === "open" && h.tag === tag(hold) && h.entry === hold.entry &&
+    h.fillT === hold.fillT && positive(h.high) && h.high >= hold.high;
 }
 
 async function price() {
@@ -91,7 +180,7 @@ async function price() {
   return { usd: null, usdAt: null };
 }
 
-async function verify(port, previous) {
+async function verify(port, previous, hold, at) {
   const deadline = performance.now() + 60_000;
   let stable = null, since;
   while (performance.now() < deadline) {
@@ -112,13 +201,14 @@ async function verify(port, previous) {
         });
         if (r.ok && (await r.json()).ok === true) {
           const check = service(true);
-          if (check?.pid === p.pid && check.started === p.started && check.restarts === p.restarts) return;
+          if (check?.pid === p.pid && check.started === p.started && check.restarts === p.restarts &&
+              restored(p.pid, hold, at)) return p.pid;
         }
       } catch {}
     }
     await sleep(2000);
   }
-  requireCheck(false, "service failed stability or feed health check");
+  requireCheck(false, "service failed stability, feed health or handover check");
 }
 
 async function stage(FILES, tests) {
@@ -164,33 +254,35 @@ async function upgrade() {
   phase = "could not disarm";
   writeFileSync(D + "/LIVE", "off\n");
   disarmed = true;
-  console.log("LIVE off. Waiting for all positions to clear.");
-  await waitForExits();
+  console.log(carry ? "LIVE off. Checking Classic handover or flat state." : "LIVE off. Waiting for all positions to clear.");
+  let hold = await waitForExits();
 
   const quote = await price();
   requireCheck(settings() === port && service().pid === original.pid && current() === previous, "installation changed while waiting");
-  requireCheck(flat(), "position appeared while waiting");
+  hold = recheck(hold);
   phase = "cannot prepare release files";
   for (const [, f] of FILES) copyFileSync(REL + "/" + f, D + "/" + f + ".tmp");
-  requireCheck(flat(), "position appeared before activation");
+  hold = recheck(hold);
   phase = "release file replacement failed";
   for (const [, f] of FILES) renameSync(D + "/" + f + ".tmp", D + "/" + f);
   writeFileSync(D + "/COMMIT.tmp", sha + "\n");
-  writeFileSync(D + "/ACTIVATION.json.tmp", JSON.stringify({ sha, at: Date.now(), ...quote }) + "\n");
+  const at = Date.now(), carriedTag = hold ? tag(hold) : null, carriedRaw = hold?.raw ?? null;
+  writeFileSync(D + "/ACTIVATION.json.tmp", JSON.stringify({ sha, at, ...quote, carriedTag, carriedRaw }) + "\n", { mode: 0o600 });
   renameSync(D + "/COMMIT.tmp", D + "/COMMIT");
   renameSync(D + "/ACTIVATION.json.tmp", D + "/ACTIVATION.json");
-  requireCheck(flat(), "position appeared before restart");
+  hold = recheck(hold);
   phase = "PM2 restart failed";
   attempted = true;
   execFileSync("pm2", ["restart", "burst", "--update-env"], { stdio: "ignore", timeout: 30000 });
-  await verify(port, original);
-  requireCheck(read(D + "/COMMIT") === sha && flat(), "post-deploy journal check failed");
-  console.log(JSON.stringify({ sha, healthy: true, stable: true, armed: false, ...quote }));
+  const pid = await verify(port, original, hold, at);
+  requireCheck(read(D + "/COMMIT") === sha && restored(pid, hold, at), "post-deploy journal check failed");
+  console.log(JSON.stringify({ sha, healthy: true, stable: true, armed: false, carried: !!hold, ...quote }));
 }
 
 let locked = false;
 try {
-  requireCheck(commit(sha) && (expected === undefined || commit(expected)), phase);
+  requireCheck(commit(sha) && (expected === undefined || commit(expected)) &&
+    (process.argv[5] === undefined || (carry && commit(expected))), phase);
   phase = "could not acquire deployment lock";
   writeFileSync(D + "/.deploy.lock", String(process.pid), { flag: "wx" });
   locked = true;

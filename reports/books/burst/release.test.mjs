@@ -48,3 +48,39 @@ test("mismatched deployment or corrupted history cannot silently reset the journ
   writeFileSync(dir+"/COMMIT","aaaaaaa");
   assert.throws(()=>activate(dir,rules),/marker/);
 });
+
+test("carrying one Classic position requires the exact original buy, holder, amount, and confirmed slot", async () => {
+  const {positionTag,verifyCarry} = await import("./release.mjs");
+  const p = {buySig:"sig", mint:"M", state:"open", buySlot:80, raw:"100001", sellSigs:[]};
+  const marker = {carriedTag:positionTag(p), carriedRaw:p.raw};
+  const owner = "payer";
+  const tx = {slot:80,transaction:{signatures:["sig"],message:{accountKeys:[{pubkey:owner,signer:true}]}},
+    meta:{err:null,postTokenBalances:[{owner,mint:p.mint,uiTokenAmount:{amount:p.raw,decimals:6}}]}};
+  const info = {owner,mint:p.mint,state:"initialized", tokenAmount:{amount:p.raw,decimals:6}};
+  const row = {account:{data:{parsed:{info}}}};
+  const accounts = {context:{slot:99},value:[row]};
+  const rpc = async (method,args) => {
+    assert.equal(args.at(-1).commitment,"confirmed");
+    if (method === "getTransaction") return tx;
+    assert.equal(args.at(-1).minContextSlot,p.buySlot);
+    return accounts;
+  };
+  const check = (patch={}) => verifyCarry({...p,...patch},marker,owner,rpc);
+  assert.equal(await check(),true);
+  for (const patch of [{mint:"other"},{raw:"100002"},{buySig:"other"},{state:"selling"},{sellSigs:["sale"]},
+      {signal:{book:"classic"}},{exitWhy:"stop"},{buySlot:90}]) assert.equal(await check(patch),false);
+  accounts.context.slot=70;
+  assert.equal(await check(),false);
+  accounts.context.slot=101;
+  accounts.value.push(row);
+  assert.equal(await check(),false);
+  accounts.value.pop();
+  info.state="frozen";
+  assert.equal(await check(),false);
+  info.state="initialized";
+  info.tokenAmount.amount="110000";
+  assert.equal(await check(),false);
+  info.tokenAmount.amount=p.raw;
+  tx.transaction.message.accountKeys[0].pubkey="different";
+  assert.equal(await check(),false);
+});

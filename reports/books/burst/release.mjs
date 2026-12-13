@@ -53,3 +53,35 @@ export function activate(dir, rules, now = Date.now()) {
   appendFileSync(file, (text && !text.endsWith("\n") ? "\n" : "") + JSON.stringify(release) + "\n", {flush:true});
   return { release, releases:[...releases,release] };
 }
+
+// Only used when upgrading with one settled Classic holding. These identifiers
+// and proof details stay on the server, separate from the public release history.
+export const positionTag = p => createHash("sha256").update(p.buySig + "|" + p.mint).digest("hex");
+export async function verifyCarry(p, marker, address, rpc) {
+  try {
+    if (!address || !p?.buySig || !p.mint || p.signal?.book || p.state !== "open" || p.exitWhy ||
+        p.sellSigs?.length || !Number.isSafeInteger(p.buySlot) || p.buySlot <= 0 ||
+        !/^[1-9]\d{0,19}$/.test(p.raw) || p.raw !== marker?.carriedRaw || positionTag(p) !== marker?.carriedTag) return false;
+    const [tx, result] = await Promise.all([
+      rpc("getTransaction", [p.buySig, { commitment:"confirmed", encoding:"jsonParsed", maxSupportedTransactionVersion:1 }]),
+      rpc("getTokenAccountsByOwner", [address, { mint:p.mint },
+        { commitment:"confirmed", encoding:"jsonParsed", minContextSlot:p.buySlot }])
+    ]);
+    const key = tx?.transaction?.message?.accountKeys?.[0];
+    if (tx?.meta?.err !== null || tx.slot !== p.buySlot || tx.transaction?.signatures?.[0] !== p.buySig ||
+        key?.pubkey !== address || key.signer !== true || !Number.isSafeInteger(result?.context?.slot) ||
+        result.context.slot < p.buySlot || !Array.isArray(result.value)) return false;
+    const post = tx.meta.postTokenBalances.filter(r => r.owner === address && r.mint === p.mint);
+    if (post.length !== 1 || post[0].uiTokenAmount?.amount !== p.raw || post[0].uiTokenAmount.decimals !== 6) return false;
+    let count = 0;
+    for (const a of result.value) {
+      const info = a.account?.data?.parsed?.info, amount = info?.tokenAmount?.amount;
+      if (info?.owner !== address || info.mint !== p.mint || info.tokenAmount?.decimals !== 6 ||
+          typeof amount !== "string" || !/^\d{1,20}$/.test(amount)) return false;
+      if (amount === "0") continue;
+      if (info.state !== "initialized" || amount !== p.raw || info.delegate) return false;
+      count++;
+    }
+    return count === 1 && p.state === "open" && !p.exitWhy && !p.sellSigs?.length;
+  } catch { return false; }
+}
