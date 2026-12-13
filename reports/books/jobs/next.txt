@@ -1,1 +1,1 @@
-kq0172g burst_grid.mjs DB 30 30
+kq0173g burst_grid.mjs DB 30 60
