@@ -1,1 +1,1 @@
-kq0205r burst_rec.mjs DB 3
+kq0206o burst_orders.mjs DB 40
