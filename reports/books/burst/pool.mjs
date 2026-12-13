@@ -1,0 +1,35 @@
+// SLOTS — 13 Dec 2026, owner: "let's not have one [coin] at a time… we can hold as many coins as possible."
+// N engine+trader pairs share ONE feed, ONE wallet and ONE set of limits (cooldowns, per-coin counts, hourly buys, the real day tally, the coins
+// held). Each slot holds at most one coin; a signal goes to the first FREE slot; a coin is never held by two slots. Every slot runs the same tested
+// single-position code. The runner talks to the pool exactly as it talked to one engine and one trader.
+import { Burst } from "./engine.mjs"; import { Trader } from "./trader.mjs";
+export class Pool {
+  constructor({ n, engineOpts = {}, onLog = () => {} }) { this.n = n; this.shared = { fired: new Map(), perDay: new Map(), buys: [], tally: { v: 0 }, claims: new Set() };
+    this.engines = Array.from({ length: n }, (_, k) => new Burst({ ...engineOpts, shared: this.shared, onLog: (l) => this.logFrom(k, l, onLog) })); this.traders = []; }
+  // one signal → one log line: "held by another slot" means another slot took it (not logged); "position open" is logged once, from the LAST slot, as all slots full
+  logFrom(k, l, onLog) { if (l.kind === "signal-skipped" && /held by another slot|position open/.test(l.why || "")) { if (k !== this.n - 1 || /held by another slot/.test(l.why)) return; l = { ...l, why: `all ${this.n} slots full` }; } if ((l.kind === "stale" || l.kind === "recovered") && k !== 0) return; onLog({ ...l, slot: k }); }
+  addTraders(mk) { this.traders = this.engines.map((e, k) => mk(e, k)); return this.traders; }
+  // ---- engine side (what the runner used to call on the one engine) ----
+  swap(s, now) { let r = null; for (const e of this.engines) r = e.swap(s, now) || r; return r; }
+  heartbeat(t) { for (const e of this.engines) e.heartbeat(t); } recover(t, why) { for (const e of this.engines) e.recover(t, why); } tick(t) { for (const e of this.engines) e.tick(t); }
+  newDay() { this.engines[0].newDay(); }
+  set gate(v) { for (const e of this.engines) e.gate = v; } get gate() { return this.engines[0].gate; }
+  set paperMode(v) { for (const e of this.engines) e.paperMode = v; }
+  set ageOf(f) { for (const e of this.engines) e.ageOf = f; } get ageOf() { return this.engines[0].ageOf; }
+  get m() { return this.engines[0].m; } get freshFrom() { return this.engines[0].freshFrom; } get dayPnl() { return this.shared.tally.v; } set dayPnl(v) { this.shared.tally.v = v; }
+  get st() { const last = this.engines[this.n - 1].st, blocked = {}; for (const [k, v] of Object.entries(last.blocked)) { if (/held by another slot/.test(k)) continue; blocked[/position open/.test(k) ? `all ${this.n} slots full` : k] = v; } const eligible = this.engines.reduce((a, e) => a + e.st.eligible, 0); return { ...last, eligible, signals: eligible + Object.values(blocked).reduce((a, v) => a + v, 0), blocked }; }
+  posOf(mint) { for (const e of this.engines) if (e.pos && e.pos.mint === mint) return e.pos; return null; }
+  positions() { return this.engines.map((e) => e.pos).filter(Boolean); }
+  get pos() { return this.positions()[0] || null; }
+  // ---- trader side ----
+  observe(n) { for (const t of this.traders) t.observe(n); }
+  get address() { return this.traders[0]?.address; } armed() { return this.traders[0]?.armed() ?? false; } get cfg() { return this.traders[0]?.cfg; }
+  get bal() { return this.traders.reduce((b, t) => (t.balSlot >= (b.s ?? -1) ? { v: t.bal, s: t.balSlot } : b), {}).v ?? null; }
+  get paused() { return this.traders.map((t) => t.paused).find(Boolean) || null; }
+  get p() { return this.traders.map((t) => t.p).find(Boolean) || null; }
+  open() { return this.traders.filter((t) => t.p) }
+  set info(f) { for (const t of this.traders) t.info = f; } set head(f) { for (const t of this.traders) t.head = f; }
+  async init() { const out = []; for (const t of this.traders) out.push(await t.init()); return out.map((x, k) => `slot ${k + 1}: ${x}`).filter((x) => !/no open position$/.test(x)).join(" · ") || "no open positions"; }
+  async settleFlat() { return 0; }
+  status() { const s0 = this.traders[0].status(), opens = this.traders.map((t) => t.status().open).filter(Boolean); return { ...s0, bal: this.bal, paused: this.paused, open: opens[0] || null, opens, slots: this.n, dayPnl: this.dayPnl }; }
+}
