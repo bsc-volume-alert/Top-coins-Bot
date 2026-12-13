@@ -221,3 +221,8 @@ Exact parameters now:
 
 ## 13 Dec 2026 11:45 UK check
 - BOUNCER (12 days old, bonding curve) **+218.2% (+0.109 SOL)**, held 27 min, trailing stop. PRINTER (54 min) −30.7%. Holding BRUME (45 min old, bought 11:40). Current rules: 15 closed, 5 up, **+0.044 SOL**. Wallet 2.038516 + BRUME. No sale problems. Data $6.96.
+
+## 13 Dec 2026 12:04 UK — SLOTS live (708f584)
+- Owner 11:56: "let's not have one [coin] at a time… hold as many coins as possible". CONCENTRIC had signalled 7 times today, every time skipped as "position open" (56 signals skipped that way since 06:25).
+- 10 engine+trader slots (BURST_SLOTS) share feed, wallet, cooldowns, per-coin counts, hourly buys (20), the real day tally (0.1 SOL) and the held-coin set. Results per trade from its own transactions (buy SOL, sale SOL, failed-sale fees). Late-cost check off with slots. 148 tests.
+- Before the switch: BRUME (40 min) **+113.1%** (+0.057). Current rules 16 closed, 6 up, +0.100 SOL. Wallet 2.150290, flat. Armed 12:04.
