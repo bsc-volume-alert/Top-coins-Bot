@@ -1,7 +1,7 @@
 // READ-ONLY (13 Dec 2026): counts the news-burst engine's events since a UTC time, by kind and reason, so we can see why
 // signals the bot could act on did not become buys. usage: node burst_why.mjs <database (unused)> [fromISO=2026-12-13T12:44:00Z]
 import { readFileSync } from "node:fs";
-const D = "/root/burst/data", FROM = Date.parse(process.argv[3] || "2026-12-13T12:44:00Z"), say = console.log;
+const D = "/root/burst/data", FROM = Date.parse(String(process.argv[3] || "2026-12-13T12h44").replace("h", ":") + ":00Z"), say = console.log;
 const rows = (f) => { try { return readFileSync(D + "/" + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return []; } };
 const seen = new Set(), E = rows("engine.jsonl").filter((e) => (e.t || 0) >= FROM).filter((e) => { const k = e.kind + "|" + e.mint + "|" + e.t + "|" + (e.why || ""); if (seen.has(k)) return false; seen.add(k); return true; }); /* each of the 10 slots logs the same skip: count it once */
 say("events since " + new Date(FROM).toISOString() + ": " + E.length);
