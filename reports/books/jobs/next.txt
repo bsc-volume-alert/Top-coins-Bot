@@ -1,1 +1,1 @@
-kq0186c burst_climb.mjs DB 150 0
+kq0187c burst_climb.mjs DB 50 50
