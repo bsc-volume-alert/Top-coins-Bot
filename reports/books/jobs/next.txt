@@ -1,1 +1,1 @@
-kq0106c burst_check.mjs DB 20
+kq0107a burst_flag.mjs DB on
