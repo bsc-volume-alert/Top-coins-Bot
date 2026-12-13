@@ -1,1 +1,1 @@
-kq0200d burst_deploy.mjs DB eff893741b55
+kq0201f burst_flag.mjs DB on
