@@ -127,3 +127,10 @@ Not done from the review (stated limits): orders are still built by PumpPortal, 
 - So no daily restart: a restart costs 10 s of no buying and, with a coin held, a restore; memory is bounded by time instead. pm2's 600 MB limit stays as a backstop.
 - Server (21:31 UK, burst_mem.mjs): 3.9 GB RAM, 1.9 GB available, 2 GB swap (40 MB used), no out-of-memory kills in the kernel log. 2 CPU cores, load 0.6. Biggest user: the old bot `older` 1,268 MB and 80% of a core, with NO memory limit. Disk 16% used. The news-burst bot fits; CPU is the tighter of the two and is unmeasured live.
 - What is on disk grows slowly (trades, orders, minute rows); not reset — it is the record.
+
+## 13 Dec 2026 00:20 UK — owner's question: would the bot have caught CONCENTRIC (AejoXuZM4ATs1bv2wk8iKiBUKNoBnxnnS4bzUDPxpump)?
+
+- DexScreener at 00:10 UK: launched on pump.fun 21:33 UK 12 Dec, on PumpSwap 21:43, $405K, +782% in an hour, $489K traded in the hour. Other pump coins are priced IN it (so its address is in many unrelated transactions: 12,000 transactions held only ~1,000 of its own swaps — replay reads were cut at 22:49).
+- Replay through the bot's own code (burst_replay.mjs, f937b53): (1) fires at the LAUNCH, ~$4K (14 buyers, 15 SOL, +109% — the launch crowd), 30 s → +77% after fees (prints); (2) the second move: signal **22:40:07 at $37K** (10 buyers, 16.9 SOL, +43%), fill $36K, sold at 30 s at $35K = **−6%**; the coin then went to $152K by 22:48 and ~$405K by 00:10. The 30-minute cooldown would have blocked a new buy until about 23:10; whether it fired again after that is not known (read cut).
+- Lesson for the exit (not changed; frozen): on this coin the signal was early and right, and the 30 s exit threw the run away. ChatGPT's "continue only if strongly profitable at 30 s" would not have held it either (−6% at 30 s). Also: the rule fires on fresh launches whenever 10+ wallets pile in — the 0–6 h book will be mostly launch snipes.
+- Credits: about 3,600 for three replays.

@@ -637,3 +637,9 @@ Found while profiling unrelated wallets (reports/books/WATCHLIST.md): 5tzFkiKscX
 ## 12 Dec 21:08 UK — live check (wallet reconciliation)
 
 - No new real trades; the team has not launched since Pizza at 10:18 (about 11 h). Wallet 1.255974 SOL = +0.0914 since 21:24 on 11 Dec; 45 round trips, 29 up. Not paused, feed up, no errors. Logger: 679 launches in the last hour, 0 gaps.
+
+## 13 Dec 00:12 UK — team back 22:08–23:37 on 12 Dec; real money now NEGATIVE; 50-trade review (jd_review.mjs DB 1797022800000 -0.051481)
+
+- Wallet 1.164553 → 1.113072 = **−0.0515 SOL** since 21:24 on 11 Dec; 59 real round trips, 33 up. Tonight (22:08–23:37): 14 trades, 4 up, **−0.143 SOL** — book B 10 trades, 2 up, −0.181; book D 4 trades, 2 up, +0.038. After 22:46: 8 B/D trades, 0 up. Not paused (day tally reset at midnight; true 12 Dec total ≈ −0.06, so the −0.25 day limit was not reached). Every sale first try. Logger 643 launches/h, 1 gap.
+- 50-trade review: **book B real 48 trades, 27 up, −0.110 SOL, −5% a trade** (paper on the same coins −6%). Wave 27 of 48 = 56%: wave trades 25 of 27 up, avg +33%; timeouts 21, 2 up, avg −53%. Break-even wave rate at these payoffs ≈ 62%. Tonight B had the wave on 3 of 10 (earlier 63%); at p = 0.63, 3 or fewer of 10 has about a 2% chance — likely a change in the team's behaviour or a bad session, not settled. **Book D real 11 trades, 6 up, +0.060 SOL, +11% a trade** (paper +3% on the same coins; all paper D signals +7% over 48). Execution: 59 of 59 sales first try; B buys 3 blocks after launch (625 ms after the signal); 35% of attempted coins refused (not priced in SOL).
+- Proposed to the owner (needs his go): stop real book B, keep book B on paper, keep real book D at 0.05 SOL.
