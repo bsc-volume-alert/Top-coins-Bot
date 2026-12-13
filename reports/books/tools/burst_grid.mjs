@@ -1,0 +1,25 @@
+// READ-ONLY STUDY (13 Dec 2026, owner 14:06: "how about a very tight stop loss when we buy… from these coins, what would be the most profitable
+// strategy right now?"). Same coins and same model as burst_exits.mjs (every coin bought or skipped for lack of a slot under the current rules,
+// one entry per coin per 30 min, GeckoTerminal 1-minute candles for 3 h). Candles are SAVED to /root/burst/data/candles/ so later runs cost nothing.
+// Each rule = a HARD stop under the entry price (none / 10 / 15 / 20 %) + a trailing stop under the highest earlier high (25 / 35 %) + a take-profit
+// (none / 1.5x / 2x / 3x / half at 2x). Fills: entry = signal-minute close +2%; stop sales 8% under the line; take-profits 3% under; a 2-minute gap
+// with no candle sells at the last close; 0.0016 SOL fees a trade; 0.05 SOL a coin. Prints one line per coin (results in % per rule) and totals.
+// usage: node burst_grid.mjs <database (unused)> [maxCoins=25] [skipFirst=0]
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs"; const D = "/root/burst/data", C = D + "/candles", MAX = Number(process.argv[3] || 25), OFF = Number(process.argv[4] || 0), FROM = Date.parse("2026-12-13T03:31:49Z"), say = console.log; mkdirSync(C, { recursive: true });
+const rows = (f) => { try { return readFileSync(D + "/" + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return []; } };
+const trades = rows("trades.jsonl").filter((t) => t.t >= FROM), eng = rows("engine.jsonl").filter((e) => e.t >= FROM && e.kind === "signal-skipped" && /position open|slots full/.test(e.why || "") && e.created && e.t - e.created >= 1800e3);
+const cand = []; for (const t of trades) cand.push({ mint: t.mint, sym: t.sym, t: t.signal?.recv || t.t, bought: true }); for (const e of eng.sort((a, b) => a.t - b.t)) { if (cand.some((c) => c.mint === e.mint && Math.abs(c.t - e.t) < 1800e3)) continue; cand.push({ mint: e.mint, sym: null, t: e.t, bought: false }); }
+cand.sort((a, b) => a.t - b.t); const done3h = cand.filter((c) => Date.now() - c.t > 3 * 3600e3); say(`coins with a full 3 h behind them: ${done3h.length} of ${cand.length} · this run: ${OFF}–${OFF + MAX - 1}`);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); let calls = 0; const gt = async (path) => { for (let k = 0; k < 4; k++) { await sleep(calls++ ? 2300 : 0); const r = await fetch("https://api.geckoterminal.com/api/v2" + path, { headers: { accept: "application/json" } }).catch(() => null); if (r?.status === 429) { await sleep(15000); continue; } if (!r || r.status !== 200) return null; return r.json().catch(() => null); } return null; };
+const HARD = [0, 0.1, 0.15, 0.2], TRAIL = [0.25, 0.35], TP = [null, 1.5, 2, 3, "half2"], RULES = []; for (const h of HARD) for (const tr of TRAIL) for (const tp of TP) RULES.push({ h, tr, tp, name: `${h ? "hard " + h * 100 + "%" : "no hard"} · trail ${tr * 100}% · ${tp == null ? "no TP" : tp === "half2" ? "half at 2x" : "sell " + tp + "x"}` });
+function run(c, r, entry) { let hi = entry, got = 0, left = 1, lastT = c[0][0], lastC = entry; const S = 0.92;
+  for (const [ts, o, h, l, cl] of c) { if (ts - lastT >= 180) return got + left * lastC * S / entry;
+    const stop = Math.max(r.h ? entry * (1 - r.h) : 0, hi * (1 - r.tr)); if (l <= stop) return got + left * stop * S / entry;
+    if (typeof r.tp === "number" && h >= entry * r.tp) return got + left * r.tp * 0.97; if (r.tp === "half2" && left === 1 && h >= entry * 2) { got += 0.5 * 2 * 0.97; left = 0.5; }
+    hi = Math.max(hi, h); lastT = ts; lastC = cl; } return got + left * lastC * S / entry; }
+say("RULES " + RULES.map((r, i) => i + "=" + r.name).join(" | "));
+for (const c0 of done3h.slice(OFF, OFF + MAX)) { const f = `${C}/${c0.mint}-${Math.floor(c0.t / 1000)}.json`; let list = null;
+  if (existsSync(f)) list = JSON.parse(readFileSync(f, "utf8")); else { const pools = await gt(`/networks/solana/tokens/${c0.mint}/pools?page=1`), pool = pools?.data?.[0]?.attributes?.address; if (!pool) { say(`ROW ${c0.mint.slice(0, 6)} nopool`); continue; } c0.sym = c0.sym || pools.data[0].attributes.name?.split(" / ")[0]; const t0 = Math.floor(c0.t / 1000), j = await gt(`/networks/solana/pools/${pool}/ohlcv/minute?aggregate=1&before_timestamp=${t0 + 3 * 3600}&limit=200&currency=usd&token=${c0.mint}`); list = { sym: c0.sym, c: (j?.data?.attributes?.ohlcv_list || []).map((x) => x.map(Number)).sort((a, b) => a[0] - b[0]) }; writeFileSync(f, JSON.stringify(list)); }
+  const t0 = Math.floor(c0.t / 1000), at = list.c.filter((x) => x[0] <= t0).at(-1), after = list.c.filter((x) => x[0] > t0); if (!at || after.length < 2) { say(`ROW ${list.sym || c0.mint.slice(0, 6)} nocandles`); continue; }
+  const entry = at[4] * 1.02; say(`ROW ${(list.sym || c0.mint.slice(0, 6)).replace(/\s/g, "_").slice(0, 12)} ${c0.bought ? "B" : "S"} ${(Math.max(...after.map((x) => x[2])) / entry).toFixed(2)} ` + RULES.map((r) => (100 * (run(after, r, entry) - 1)).toFixed(1)).join(",")); }
+say(`GeckoTerminal calls ${calls}`);
