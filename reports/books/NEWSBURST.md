@@ -208,3 +208,7 @@ Exact parameters now:
 ## 13 Dec 2026 07:30 UK check
 - Since 06:27: LOOKSMAX (122 days old) +4.5% (no trades 60 s), ZK256 again (2nd buy today) +42.9% (trailing), ZKOIN (2 h) −40.9% (35% stop; sale ~2% under the line). Current rules total 7 trades, 4 up, +0.069 SOL. Wallet 2.120483. No sell failures since the fix. 313 signals since 06:25: 280 blocked as under 30 min.
 - Buys REFUSED by our cost check ("simulation shows the wallet paying 0.0574–0.064 SOL") — 3 missed buys; check whether the cost limit is too tight for fast-moving coins (it is the guard against overpaying).
+
+## 13 Dec 2026 08:36 UK check
+- Since 07:30: zk256 (Da6B, 35 min old) −27.8% (35% stop). Holding 👍 (28Xc…, 6 days old, bought 08:25), high 2929 / last 2183. Current rules: 8 closed, 4 up, +0.055 SOL. Wallet 2.042761 + 👍. Buys refused: 1 more by the cost check (0.0603), and DRijWD 11× simulation error 6005 (coin mid-migration) within 5 s.
+- Jack Duval wallet 0.545680 (+0.0448 since 06:27).
