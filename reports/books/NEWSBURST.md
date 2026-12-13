@@ -204,3 +204,7 @@ Exact parameters now:
 - BUG FOUND + FIXED (c45e466): ZK256 could not be sold from 05:22 to 06:25 — PumpPortal rounded the sell amount down by 1 raw unit and checkAmm demanded an exact match (71 refused tries, never sent). Now ≤ one millionth (min 10 raw) under the held amount is accepted, never more; leftovers < 0.001 coins count as none. ZK256 then sold at +138.8% (+0.069 SOL) — LUCK: the 05:22 decision (stop at ~−25%) would have lost ~0.013.
 - Current-rule trades (since 03:31): BEPE −45.8%, BITPENGU +59.9% (held 94 min), CATCLIPSE −20.0% (no trades 60 s), ZK256 +138.8% → +0.066 SOL. Wallet 2.118256. Data 40 GB ≈ $3.00 by 06:27.
 - Age filter: 53 of 54 signals 05:2x–06:2x were coins under 30 min.
+
+## 13 Dec 2026 07:30 UK check
+- Since 06:27: LOOKSMAX (122 days old) +4.5% (no trades 60 s), ZK256 again (2nd buy today) +42.9% (trailing), ZKOIN (2 h) −40.9% (35% stop; sale ~2% under the line). Current rules total 7 trades, 4 up, +0.069 SOL. Wallet 2.120483. No sell failures since the fix. 313 signals since 06:25: 280 blocked as under 30 min.
+- Buys REFUSED by our cost check ("simulation shows the wallet paying 0.0574–0.064 SOL") — 3 missed buys; check whether the cost limit is too tight for fast-moving coins (it is the guard against overpaying).
