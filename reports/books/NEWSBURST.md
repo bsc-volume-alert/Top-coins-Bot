@@ -218,3 +218,6 @@ Exact parameters now:
 
 ## 13 Dec 2026 10:42 UK check
 - Uni (33 min old) −109.7% (−0.0548 SOL): stop decided at 1098 but the sale landed at 51 (price −96%, 2 tries) — a RUG, liquidity gone between decision and sale. WONDER again (2nd buy today) −19.3% (no trades 60 s). Holding BOUNCER (12 days old, bought 10:30). Current rules: 13 closed, 4 up, **−0.050 SOL**; day count −0.050 of −0.1. Wallet 1.947023 + BOUNCER. 8 PumpPortal 400s on one buy (not sent, free). Data $6.24.
+
+## 13 Dec 2026 11:45 UK check
+- BOUNCER (12 days old, bonding curve) **+218.2% (+0.109 SOL)**, held 27 min, trailing stop. PRINTER (54 min) −30.7%. Holding BRUME (45 min old, bought 11:40). Current rules: 15 closed, 5 up, **+0.044 SOL**. Wallet 2.038516 + BRUME. No sale problems. Data $6.96.
