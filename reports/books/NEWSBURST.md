@@ -166,3 +166,17 @@ Not done from the review (stated limits): orders are still built by PumpPortal, 
 ## 13 Dec 2026 02:44 UK — ARMED (real 0.05 SOL)
 - Owner 02:43: "start immediately… such a small amount". Skipped the separate round-trip test: the first real trade is the sell-route test. If a sale fails the bot retries with more slippage, then pauses itself and alerts.
 - Re-buy rule NOT yet chosen (asked 02:41: 1 = 30 min from buy [current], 2 = 30 min from sale [recommended], 3 = once a day). Dead-coin / blocking issue with no timed sale still open.
+
+## 13 Dec 2026 02:55 UK — DISARMED after 11 minutes live. Real result: 7 trades, 1 up, −0.182 SOL (wallet 0.5 → 0.318082654)
+| UK | coin | venue | age at buy | result | held |
+|---|---|---|---|---|---|
+| 02:44 | GOAT | curve | 0 min | −22.9% | 49 s |
+| 02:45 | Ł (6Ceg) | curve | 0 min | −92.3% | 48 s |
+| 02:45 | Maui | curve | 0 min | −65.2% | 5 s |
+| 02:45 | Floor | curve | 0 min | −72.4% | 72 s |
+| 02:47 | Ł (GHrK) | curve | 0 min | −66.3% | 121 s |
+| 02:49 | Quantpunch | curve | 0 min | −49.7% | 189 s |
+| 02:52 | BITPENGU | PumpSwap | 2 min | +5.0% | 284 s |
+- WHY: 6 of 7 were coins in their FIRST MINUTE on the bonding curve. Launch bundles/snipers make 10 buyers +15 SOL +10% in seconds, then dump; the "35%" stop sold at −50% to −92% because the price fell faster than prints arrived (sale landed far under the stop line). The rule was built on Punch (days old, PumpSwap). It must not run on launch-minute coins.
+- Every sale landed on the first try (sell route works on both venues). Buy land time 143–277 ms after the decision.
+- GPT-6.3 Astra review (02:54) — confirmed in code: (1) trader.mjs:70 treats an empty PROCESSED token read with no minimum slot as "already sold" → can record a sale without selling; (2) sell slippage ladder ends at 95% with a 1-lamport floor; (3) sell path sends even if the position file failed to save; (4) no RPC head for 5 s → all prints "late" → stop cannot fire; (5) final signing gate omits freshFrom; (6) run.mjs comment swallowed `let usd` → page 500 — FIXED and redeployed (commit after 1be3a6e), still disarmed.
