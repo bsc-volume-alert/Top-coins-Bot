@@ -215,3 +215,6 @@ Exact parameters now:
 
 ## 13 Dec 2026 09:40 UK check
 - Since 08:36: 👍 (6.4 days) −12.1% (no trades 60 s), PULSE (32 min) −31.5%, WONDER (5 days) −38.6%. Holding Uni (36 min old, bought 09:33). Current rules: 11 closed, 4 up, +0.014 SOL. Wallet 2.007886 + Uni. 2 buys FAILED on-chain (6004/6002 slippage, ~0.0005 fee each), 1 more cost-check refusal (5 today). Pattern so far: losers −20 to −46%, winners +4.5/+43/+60/+139%.
+
+## 13 Dec 2026 10:42 UK check
+- Uni (33 min old) −109.7% (−0.0548 SOL): stop decided at 1098 but the sale landed at 51 (price −96%, 2 tries) — a RUG, liquidity gone between decision and sale. WONDER again (2nd buy today) −19.3% (no trades 60 s). Holding BOUNCER (12 days old, bought 10:30). Current rules: 13 closed, 4 up, **−0.050 SOL**; day count −0.050 of −0.1. Wallet 1.947023 + BOUNCER. 8 PumpPortal 400s on one buy (not sent, free). Data $6.24.
