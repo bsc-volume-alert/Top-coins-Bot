@@ -234,3 +234,7 @@ Exact parameters now:
 - Peaks within 3 h: 17/60 coins reached 2x at some point, 9/60 reached 3x — but many dipped through the stop first (老吴 peaked 7.5x and every rule lost on it).
 - REAL trades argue the other way: BOUNCER +218% and BRUME +113% (not in the candle study) would have been capped near +94% by a 2x sale; on the real current-rule trades a 2x cap ≈ −0.05 SOL worse. Inconclusive; compromise to consider: sell half at 2x, trail the rest.
 - Since 11:45 (live): BRUME (40 min) +113.1%, JEWDOLPH (33 h) −24.1%. Slots live 12:06; a coin retried a refused buy twice a second → 60-s cool-off added (150 tests), redeployed 12:44.
+
+## 13 Dec 2026 13:46 UK check
+- Since 12:41: PUMPCHAT (20.6 h, curve) −12.7%, LILBOO (5 days) −31.8%, ZAP (8.9 days) −5.7% (no trades 60 s). No two coins held at once yet. Current rules 21 closed, 7 up; day count since 03:31 +0.061 SOL. Wallet 2.113151 flat. No sale problems. Data $8.80.
+- Jack Duval wallet 0.586261 (+0.027 since 12:41).
