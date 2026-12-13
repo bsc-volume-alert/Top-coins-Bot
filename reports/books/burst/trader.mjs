@@ -5,29 +5,34 @@
 //        re-checks that it is still armed, not paused, the feed is alive and the entry is not too old → ONLY THEN signed → the signature and the
 //        order's blockhash are SAVED TO DISK → sent. A signed transaction never leaves the server before every check has passed.
 //  BUY : 0.05 SOL, one attempt (a late buy is worthless), abandoned unsent if building took longer than entryDeadlineMs. It is "filled" the moment
-//        the feed shows it on-chain (the wait is woken at once), or when the RPC shows it. The 30 s exit timer runs from the FILL, not from when
+//        the feed shows it on-chain (the wait is woken at once), or when the RPC shows it. The exit clock runs from the FILL, not from when
 //        the bot noticed it. If it is not seen, it is NOT dropped on a clock: the chain is asked whether the order's blockhash can still land,
 //        and the coin balance is read, before the position is let go. An order that cannot be resolved pauses the bot with the position kept.
-//  SELL: the ACTUAL raw coin balance — the checks refuse a sell whose written amount differs. Slippage 30 → 50 → 80 → 95%. Each attempt is saved
+//  SELL: the ACTUAL raw coin balance — the checks refuse a sell whose written amount differs. Slippage 15 → 25 → 40%, then 40 → 60% on retries. Each attempt is saved
 //        before it is sent, confirmed on-chain, and the balance re-read. An attempt not seen in 6 s is reconciled (every sell signature, then the
 //        balance) BEFORE a replacement goes out; both cannot succeed. If the coin is still held after every attempt the bot PAUSES, keeps the
 //        position AND the reason for selling on disk, and asks again every 20 s.
-//  P&L : wallet SOL after the sale (from the sale transaction itself when seen) minus wallet SOL before the buy — fees, tips, PumpPortal's fee
-//        and rent are inside. Balance reads carry the chain's block number and an older read never overwrites a newer one. A trade is written
-//        once, keyed by its buy signature. Failed buys' costs and SOL found missing while flat are added to the day's tally. The day-loss limit
-//        only blocks NEW buys; it cannot cap a loss already open.
+//  P&L for Momentum and Independent Growth comes from confirmed transaction receipts.
+//        Ambiguous balances or missing receipts block new buys until reconciled. A
+//        stop blocks new buys but cannot cap losses on positions already open.
 //  RESTART: the day's tally, the last hour's buys and each coin's cooldown are rebuilt from the saved history (unreadable history pauses the
 //        bot). A buy in flight is reconciled. A held coin is put back with its ORIGINAL fill time and any exit already decided is asked again.
+import { receipts, failedBuyReceipt } from "./receipts.mjs";
 import { readFileSync, writeFileSync, appendFileSync, existsSync, renameSync } from "node:fs"; import { signTx, b58 } from "./jdlive.mjs"; import { checkOrder, blockhashOf } from "./tx.mjs"; import { own, fromRpc } from "./decode.mjs";
 export const DUST = 0.001; /* coins left after a sale below this count as none (13 Dec 2026: the router can leave a raw unit or two behind) */
-export const TCFG = { stake: 0.05, buySlip: 25, sellSlips: [15, 25, 40], retrySlips: [40, 60], prio: 0.0005, maxPrio: 1_500_000, minSol: 0.2, entryDeadlineMs: 1500, buyWaitMs: 20000, buyMaxMs: 180000, sellWaitMs: 6000, pollMs: 400, sellLooseCap: 10_000_000, pool: "auto", dec: 6, paper: true, paperFeeSol: 0.0016, posFile: "position.json", primary: true, multi: false, failFeeSol: 0.000505 };
+export const TCFG = { stake: 0.05, buySlip: 25, sellSlips: [15, 25, 40], retrySlips: [40, 60], prio: 0.0005, maxPrio: 1_500_000, minSol: 0.2, entryDeadlineMs: 1500, slotMs: 200, buyWaitMs: 20000, buyMaxMs: 180000, sellWaitMs: 6000, pollMs: 400, sellLooseCap: 10_000_000, pool: "auto", dec: 6, paper: false, paperFeeSol: 0.0016, posFile: "position.json", primary: true, multi: false, failFeeSol: 0.000505 };
 const SALE_PAUSE = "a sale did not go through — coin still held";
 export class Trader {
-  constructor({ wallet, rpc, engine, dir, flag, fetchImpl = globalThis.fetch, now = () => Date.now(), wait = (ms) => new Promise((r) => setTimeout(r, ms)), later = (f, ms) => setTimeout(f, ms), log = () => {}, cfg = {} }) { Object.assign(this, { w: wallet, rpc, engine, dir, flag, fetch: fetchImpl, now, wait, later, log, cfg: { ...TCFG, ...cfg } }); this.address = wallet.address; this.p = null; this.bal = null; this.balSlot = 0; this.paused = null; this.seen = new Map(); this.wake = new Map(); this.head = null; this.info = null;
+  constructor({ wallet, rpc, engine, dir, flag, fetchImpl = globalThis.fetch, now = () => Date.now(), wait = (ms) => new Promise((r) => setTimeout(r, ms)), later = (f, ms) => setTimeout(f, ms), log = () => {}, cfg = {} }) { Object.assign(this, { w: wallet, rpc, engine, dir, flag, fetch: fetchImpl, now, wait, later, log, cfg: { ...TCFG, ...cfg } }); this.address = wallet.address; this.p = null; this.bal = null; this.balSlot = 0; this.paused = this.fatal = null; this.seen = new Map(); this.wake = new Map(); this.head = null; this.info = null;
     engine.onBuy = (pos) => this.onBuy(pos).catch((e) => { this.log("[burst] buy path error: " + String(e.message).slice(0, 160)); if (!this.p && engine.pos && engine.pos.entry == null) engine.buyFailed("internal error"); }); engine.onSell = (pos, why) => this.onSell(pos, why).catch((e) => { this.log("[burst] sell path error: " + String(e.message).slice(0, 160)); this.sellGaveUp("internal error in the sell path"); }); engine.cfg.self = this.address; }
   armed() { try { return existsSync(this.flag) && readFileSync(this.flag, "utf8").trim() === "on"; } catch { return false; } }
-  persist() { try { const f = this.dir + "/" + this.cfg.posFile; writeFileSync(f + ".tmp", JSON.stringify(this.p)); renameSync(f + ".tmp", f); return true; } catch (e) { this.log("[burst] could not save the position file: " + e.message); return false; } }
-  rec(file, o) { try { appendFileSync(this.dir + "/" + file, JSON.stringify(o) + "\n"); } catch (e) { this.log("[burst] could not write " + file + ": " + e.message); if (!this.paused) this.paused = "the trade history could not be written — no new buys"; } }
+  persist() { try { const f = this.dir + "/" + this.cfg.posFile; writeFileSync(f + ".tmp", JSON.stringify(this.p)); renameSync(f + ".tmp", f); return true; } catch (e) { this.log("[burst] could not save the position file: " + e.message); this.paused ||= "position file write failed — no new buys"; return false; } }
+  rec(file, o) {
+    if (file === "orders.jsonl" && this.p?.signal) {
+      const { book, releaseId, ruleId } = this.p.signal;
+      o = { book, releaseId, ruleId, ...o };
+    }
+    try { appendFileSync(this.dir + "/" + file, JSON.stringify(o) + "\n"); return true; } catch (e) { this.log("[burst] could not write " + file + ": " + e.message); this.fatal = this.paused = "the trade history could not be written — no new buys"; return false; } }
   /** wallet SOL; a read from an older block than one already seen is ignored. null = not read */
   async refreshBal(minSlot) { const b = await this.rpc("getBalance", [this.address, { commitment: "processed", ...(minSlot ? { minContextSlot: minSlot } : {}) }]); if (b?.value == null) return null; const slot = b.context?.slot ?? 0; if (slot && slot < this.balSlot) return this.bal; this.balSlot = slot || this.balSlot; this.bal = b.value / 1e9; return this.bal; }
   /** our coin balance { ui, raw }; null = could not be read (never treated as zero) */
@@ -38,15 +43,68 @@ export class Trader {
   async tokenBalance(mint) { const t = await this.tokens(mint); return t == null ? null : t.ui; }
   /** every transaction the feed shows that OUR wallet paid for (deduplicated by signature); wakes anything waiting on it at once */
   observe(n) { if (!n || n.signers[0] !== this.address || this.seen.has(n.sig)) return; n.at = this.now(); this.seen.set(n.sig, n); if (this.seen.size > 60) this.seen.delete(this.seen.keys().next().value); if (n.slot >= this.balSlot) { this.balSlot = n.slot; this.bal = n.post[0] / 1e9; } const w = this.wake.get(n.sig); if (w) { this.wake.delete(n.sig); w(); } }
-  /** build → check → simulate UNSIGNED → gate → sign. Throws "refused: …" / "abandoned: …". Nothing is sent here. */
-  async build(action, mint, amount, slip, { expectRaw = null, gate = null } = {}) { const c = this.cfg, t0 = this.now(), r = await this.fetch("https://pumpportal.fun/api/trade-local", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ publicKey: this.address, action, mint, amount, denominatedInSol: action === "buy" ? "true" : "false", slippage: slip, priorityFee: c.prio, pool: c.pool }), signal: AbortSignal.timeout(4000) });
+  // A buy must have an actual wallet snapshot. refreshBal can legitimately serve a
+  // cached value for the dashboard, so it cannot prove funds are available here.
+  async buyBalance(minSlot) {
+    const result = await this.rpc("getBalance", [this.address, { commitment: "processed", minContextSlot: minSlot }]);
+    const slot = result?.context?.slot, lamports = result?.value;
+    if (!Number.isSafeInteger(slot) || slot < Math.max(minSlot, this.balSlot) ||
+        !Number.isSafeInteger(lamports) || lamports < 0) throw new Error("refused: missing or stale wallet balance");
+    this.balSlot = slot;
+    this.bal = lamports / 1e9;
+    return { slot, lamports };
+  }
+
+  /** build → check → simulate UNSIGNED → gate → sign. Nothing is sent here. */
+  async build(action, mint, amount, slip, { expectRaw = null, gate = null, entry = null } = {}) {
+    const c = this.cfg, t0 = this.now(), buy = action === "buy";
+    // Start the read alongside the builder. Include previous fills seen by other slots.
+    const minSlot = Math.max(this.balSlot, entry?.signal?.slot ?? 0, ...(this.pool?.traders || []).map(t => t.balSlot));
+    const [r, before] = await Promise.all([
+      this.fetch("https://pumpportal.fun/api/trade-local", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ publicKey: this.address, action, mint, amount, denominatedInSol: action === "buy" ? "true" : "false", slippage: slip, priorityFee: c.prio, pool: c.pool }), signal: AbortSignal.timeout(4000) }),
+      buy ? this.buyBalance(minSlot) : null
+    ]);
     if (r.status !== 200) throw new Error("PumpPortal " + r.status + " " + String(await r.text()).slice(0, 80)); const buf = Buffer.from(await r.arrayBuffer()), { t, venue, bad } = checkOrder(buf, { address: this.address, mint, action, stake: c.stake, slip, looseCap: action === "sell" ? c.sellLooseCap : 2_000_000, maxPrio: c.maxPrio, expectRaw }); if (bad) throw new Error("refused: " + bad);
-    const builtMs = this.now() - t0, sim = await this.rpc("simulateTransaction", [buf.toString("base64"), { encoding: "base64", sigVerify: false, commitment: "processed", accounts: { encoding: "base64", addresses: [this.address] } }]), v = sim?.value, after = v?.accounts?.[0]?.lamports;
-    if (!v || v.err || after == null || this.bal == null) throw new Error("refused: simulation " + (v?.err ? "error " + JSON.stringify(v.err).slice(0, 70) : "gave no answer")); const cost = this.bal * 1e9 - after;
-    if (action === "buy" && cost > (c.stake * 1.02 + 0.006) * 1e9) throw new Error(`refused: simulation shows the wallet paying ${(cost / 1e9).toFixed(4)} SOL`); if (action === "sell" && cost > 2_000_000) throw new Error("refused: simulation shows the sale costing SOL");
-    const g = gate ? gate() : null; if (g) throw new Error("abandoned: " + g); const raw = signTx(buf, t, this.w); return { raw, sig: b58(raw.subarray(1, 65)), blockhash: b58(blockhashOf(t)), venue, builtMs, simMs: this.now() - t0 - builtMs }; }
-  /** send the signed bytes; the three re-sends stop as soon as the order is seen or the position is gone */
-  send(raw, sig) { const b = raw.toString("base64"), go = () => { try { Promise.resolve(this.rpc("sendTransaction", [b, { encoding: "base64", skipPreflight: true, maxRetries: 0 }])).catch(() => {}); } catch {} }; go(); for (const ms of [300, 700, 1200]) this.later(() => { if (!this.seen.has(sig) && this.p && (this.p.buySig === sig || this.p.sellSigs?.includes(sig))) go(); }, ms); }
+    const floor = Math.ceil(c.minSol * 1e9);
+    if (buy) {
+      // Allow for slippage, fees and account creation without spending the reserve.
+      const reserve = Math.ceil((c.stake * (1 + slip / 100) + 0.006) * 1e9);
+      if (before.lamports < floor + reserve) throw new Error("refused: insufficient wallet reserve");
+      if (entry) entry.balBefore = before.lamports / 1e9;
+    }
+    const builtMs = this.now() - t0;
+    const sim = await this.rpc("simulateTransaction", [buf.toString("base64"), {
+      encoding: "base64", sigVerify: false, commitment: "processed",
+      ...(buy ? { minContextSlot: before.slot } : {}),
+      accounts: { encoding: "base64", addresses: [this.address] }
+    }]);
+    const v = sim?.value, after = v?.accounts?.[0]?.lamports;
+    if (!v || v.err || !Number.isSafeInteger(after) || this.bal == null) throw new Error("refused: simulation " + (v?.err ? "error " + JSON.stringify(v.err).slice(0, 70) : "gave no answer"));
+    if (buy) {
+      // A concurrent sale can make a costly buy look cheap. Require an unchanged
+      // wallet around the simulation, even when the feed missed the intervening sale.
+      const slot = sim.context?.slot;
+      if ((entry?.signal?.book || slot != null) && (!Number.isSafeInteger(slot) || slot < before.slot)) throw new Error("refused: missing or stale simulation slot");
+      const check = await this.buyBalance(slot ?? before.slot);
+      if (check.lamports !== before.lamports || (v.preBalances && v.preBalances[0] !== before.lamports))
+        throw new Error("refused: wallet changed during simulation");
+      const cost = before.lamports - after;
+      if (cost <= 0 || cost > Math.round((c.stake * 1.02 + 0.006) * 1e9)) throw new Error(`refused: simulation shows the wallet paying ${(cost / 1e9).toFixed(4)} SOL`);
+      if (after < floor) throw new Error("refused: simulated wallet below reserve");
+    } else if (this.bal * 1e9 - after > 2_000_000) throw new Error("refused: simulation shows the sale costing SOL");
+    const g = gate ? gate() : null; if (g) throw new Error("abandoned: " + g); const raw = signTx(buf, t, this.w); return { raw, simSlot: sim.context?.slot, sig: b58(raw.subarray(1, 65)), blockhash: b58(blockhashOf(t)), venue, builtMs, simMs: this.now() - t0 - builtMs }; }
+  /** Re-broadcast only the same signature. Entry restrictions never gate an exit. */
+  send(raw, sig, retryGate = null) {
+    const b = raw.toString("base64"), go = () => {
+      try { Promise.resolve(this.rpc("sendTransaction", [b, { encoding: "base64", skipPreflight: true, maxRetries: 0 }])).catch(() => {}); } catch {}
+    };
+    go();
+    for (const ms of [300, 700, 1200]) this.later(() => {
+      if (!this.p || this.seen.has(sig)) return;
+      if (this.p.buySig === sig && this.p.state === "buying" && !retryGate?.()) go();
+      else if (this.p.sellSigs?.includes(sig)) go();
+    }, ms);
+  }
   /** can a transaction with this blockhash still land? true / false / null (could not ask) */
   async canLand(blockhash) { if (!blockhash) return null; const r = await this.rpc("isBlockhashValid", [blockhash, { commitment: "processed" }]); return typeof r?.value === "boolean" ? r.value : null; }
   /** what happened to a signature: our result (from the feed, woken at once, or the RPC), { err }, or null if still unknown at the deadline */
@@ -56,24 +114,122 @@ export class Trader {
   /** when did a transaction in this block happen, on our clock? */
   whenSlot(slot, fallback) { const h = this.head ? this.head() : null; return h != null && slot != null ? Math.min(this.now(), this.now() - Math.max(0, h - slot) * 200) : fallback; }
   // ---------- buy ----------
-  async onBuy(pos) { const now = this.now(), E = this.engine, sg = pos.sig, c = this.cfg; if (!this.armed()) { this.rec("signals.jsonl", { ...sg, armed: false, paper: !!c.paper }); if (c.paper && !this.p) { pos.paper = true; return; } /* paper does not use the live hourly / per-coin counters */ return E.buyFailed("not armed", now); } if (this.paused) return E.buyFailed("paused: " + this.paused, now); if (E.dayPnl <= -E.cfg.dayLoss) return E.buyFailed("day-loss limit (real)", now); if (this.bal == null || this.bal < c.minSol) return E.buyFailed("wallet under " + c.minSol + " SOL", now); if (c.filter) { const fw = await Promise.resolve(c.filter(sg)).catch((e) => "filter error " + String(e.message).slice(0, 40)); if (fw) { this.rec("orders.jsonl", { t: this.now(), mint: sg.mint, action: "buy", result: "not sent", why: "filter: " + fw }); return E.buyFailed("buy not sent: filter: " + fw, this.now()); } } const t1 = this.now(); /* 13 Dec: GMGN filter time does not count against the build deadline */
-    const p = (this.p = { mint: sg.mint, state: "building", t0: now, signal: sg, balBefore: this.bal, sellSigs: [], tries: 0 }); this.rec("signals.jsonl", { ...sg, armed: true }); let b;
-    try { b = await this.build("buy", p.mint, c.stake, c.buySlip, { gate: () => (!this.armed() ? "disarmed while the order was being built" : this.paused ? "paused while the order was being built" : E.dayPnl <= -E.cfg.dayLoss ? "day-loss limit (real)" : E.silent(this.now()) ? "the feed went silent while the order was being built" : this.now() < E.freshFrom ? "the feed is recovering (ten clean seconds)" : E.gate ? E.gate : this.now() - t1 > c.entryDeadlineMs ? `building took ${this.now() - t1} ms (over the ${c.entryDeadlineMs} ms entry deadline)` : null) }); }
-    catch (e) { const why = String(e.message).slice(0, 160); this.rec("orders.jsonl", { t: now, mint: p.mint, action: "buy", result: "not sent", why }); this.p = null; this.persist(); return E.buyFailed("buy not sent: " + why, this.now()); }
-    Object.assign(p, { state: "buying", venue: b.venue, buildMs: b.builtMs, simMs: b.simMs, buySig: b.sig, blockhash: b.blockhash, sentT: this.now() }); if (!this.persist()) { this.p = null; return E.buyFailed("buy not sent: the position file could not be written", this.now()); }
-    this.rec("orders.jsonl", { t: p.sentT, mint: p.mint, action: "buy", sig: b.sig, result: "submitted" }); this.send(b.raw, b.sig); E.bought(p.mint, p.sentT); this.log(`[burst] BUY sent ${p.mint.slice(0, 6)} on ${b.venue} · built ${b.builtMs} ms · simulated ${b.simMs} ms`); return this.finishBuy(p); }
+  // The pool is single-threaded. Publishing state "building" synchronously, before
+  // the first await, reserves the wallet until success, refusal or reconciliation.
+  buyBlock(pos, p, retry = false) {
+    const E = this.engine, c = this.cfg, sg = pos.sig, now = this.now();
+    E.syncDay(now);
+    if (!this.armed()) return "disarmed while the order was being built";
+    const paused = this.fatal || this.paused || this.pool?.paused;
+    if (paused) return "paused: " + paused;
+    if (this.p !== p || E.pos !== pos || sg.mint !== pos.mint || (sg.book && !E.sh.claims.has(sg.mint)))
+      return "entry no longer owns this coin";
+    if (this.pool?.traders.some(t => t !== this && t.p && (t.p.mint === sg.mint || t.p.state !== "open")))
+      return "wallet busy with another order";
+    if (!Number.isFinite(E.dayPnl) || Math.round(E.dayPnl * 1e9) <= -Math.round(E.cfg.dayLoss * 1e9))
+      return "day-loss limit (real)";
+    if (!retry) {
+      if (E.buys.filter(t => now - t < 3600e3).length >= E.cfg.maxPerHour) return "hourly trade limit";
+      if ((E.perDay.get(sg.mint) || 0) >= E.cfg.maxPerCoinDay) return "coin daily limit";
+      const last = E.fired.get(sg.mint);
+      if (last != null && now - last < E.cfg.cooldownMs) return "coin cooldown";
+    }
+    if (E.gate) return E.gate;
+    if (E.silent(now)) return "the feed went silent while the order was being built";
+    if (now < E.freshFrom) return "the feed is recovering (ten clean seconds)";
+    if (now - (p?.buildStart ?? sg.recv ?? p?.t0 ?? now) > c.entryDeadlineMs) return "entry deadline exceeded";
+    if (sg.book) {
+      const mode = this.pool?.strategy?.mode;
+      if (mode && mode !== "all" && !(mode === "both" && ["momentum", "independent"].includes(sg.book)) && mode !== sg.book) return "book disabled";
+      if (sg.matches && !sg.matches.includes(sg.book)) return "book criteria not met";
+      const head = this.head?.();
+      if (!Number.isSafeInteger(head) || head <= 0) return "no independent clock";
+      if (!Number.isSafeInteger(sg.slot) || sg.slot > head || !Number.isFinite(sg.t) || !Number.isFinite(sg.recv) ||
+          sg.recv > now || sg.t > sg.recv || now - sg.t >= E.cfg.lateMs || (head - sg.slot) * c.slotMs >= E.cfg.lateMs)
+        return "late or invalid signal";
+    }
+    if (p?.balBefore != null && (this.bal !== p.balBefore || this.bal < c.minSol)) return "wallet changed before submission";
+    return null;
+  }
+
+  async onBuy(pos) {
+    const now = this.now(), E = this.engine, sg = pos.sig, c = this.cfg;
+    if (this.p || E.pos !== pos) return;
+    if (!this.armed()) {
+      this.rec("signals.jsonl", { ...sg, armed: false, paper: !!c.paper && !sg.book });
+      if (c.paper && !sg.book) { pos.paper = true; return; }
+      return E.buyFailed("not armed", now);
+    }
+    const blocked = this.buyBlock(pos, null);
+    if (blocked) return E.buyFailed(blocked, now);
+    const p = this.p = { mint: sg.mint, state: "building", t0: now, signal: sg, sellSigs: [], tries: 0 };
+    this.rec("signals.jsonl", { ...sg, armed: true });
+    const gate = () => this.buyBlock(pos, p);
+    let b;
+    try {
+      if (c.filter) {
+        const refused = await c.filter(sg);
+        if (refused) throw new Error("filter: " + refused);
+        p.buildStart = this.now();
+        const reason = gate();
+        if (reason) throw new Error("abandoned: " + reason);
+      }
+      b = await this.build("buy", p.mint, c.stake, c.buySlip, { gate, entry: p });
+      Object.assign(p, { state: "buying", venue: b.venue, buildMs: b.builtMs, simMs: b.simMs, buySig: b.sig, blockhash: b.blockhash, sentSlot: this.head?.() ?? null, sentT: this.now() });
+      if (!this.persist()) throw new Error("the position file could not be written");
+      const reason = gate();
+      if (reason) throw new Error("abandoned: " + reason);
+      this.rec("orders.jsonl", { t: p.sentT, mint: p.mint, action: "buy", sig: b.sig, result: "submitted" });
+      const finalBlock = gate();
+      if (finalBlock) throw new Error("abandoned: " + finalBlock);
+    } catch (e) {
+      const why = String(e.message).slice(0, 160);
+      this.rec("orders.jsonl", { t: now, mint: p.mint, action: "buy", result: "not sent", why });
+      if (this.p === p) { this.p = null; this.persist(); }
+      if (E.pos === pos) E.buyFailed("buy not sent: " + why, this.now());
+      return;
+    }
+    this.send(b.raw, b.sig, () => this.buyBlock(pos, p, true));
+    E.bought(p.mint, p.sentT);
+    this.log(`[burst] BUY sent ${p.mint.slice(0, 6)} on ${b.venue} · built ${b.builtMs} ms · simulated ${b.simMs} ms`);
+    return this.finishBuy(p);
+  }
+  // Hold the journal and wallet-wide pause during an RPC gap. Only one
+  // retry is scheduled per failed pass, and none can revive an old position.
+  deferProof(p, reason, retry) {
+    if (this.p !== p) return;
+    const pause = "waiting for transaction evidence: " + reason;
+    if (!this.paused) this.paused = pause;
+    this.persist();
+    this.later(() => {
+      if (this.p !== p) return;
+      if (this.paused === pause) this.paused = null;
+      return retry().catch(() => this.deferProof(p, reason, retry));
+    }, 5000);
+  }
+
   async finishBuy(p, restarted = false) { const E = this.engine, c = this.cfg; let r = await this.confirm(p.buySig, p.mint, (p.sentT || p.t0) + c.buyWaitMs), late = false;
-    while (!r) { const can = await this.canLand(p.blockhash); if (can === false) { r = await this.confirm(p.buySig, p.mint, this.now()); if (!r) { const tb = await this.tokens(p.mint); if (tb == null) { this.paused = "a buy could not be reconciled (its order can no longer land, but the coin balance is unreadable)"; this.log("[burst] PAUSED: " + this.paused); this.persist(); return; } if (tb.ui > DUST) { r = { tokens: tb.ui, tokensAfter: tb.ui, rawAfter: tb.raw, price: null, lamports: null, slot: null }; late = true; await this.refreshBal(); } } break; }
-      if (this.now() - (p.sentT || p.t0) > c.buyMaxMs) { this.paused = "a buy is still unresolved after 3 minutes — position kept, no new buys"; this.log("[burst] PAUSED: " + this.paused); this.persist(); return; } r = await this.confirm(p.buySig, p.mint, this.now() + 3000); }
+    while (!r) { const can = await this.canLand(p.blockhash); if (can === false) { r = await this.confirm(p.buySig, p.mint, this.now()); if (!r) { const tb = await this.tokens(p.mint); if (tb == null) { if (p.signal?.book) return this.deferProof(p, "buy balance unreadable", () => this.finishBuy(p, restarted)); this.paused = "a buy could not be reconciled (its order can no longer land, but the coin balance is unreadable)"; this.log("[burst] PAUSED: " + this.paused); this.persist(); return; } if (tb.ui > DUST) { r = { tokens: tb.ui, tokensAfter: tb.ui, rawAfter: tb.raw, price: null, lamports: null, slot: null }; late = true; await this.refreshBal(); } } break; }
+      if (this.now() - (p.sentT || p.t0) > c.buyMaxMs) { if (p.signal?.book) return this.deferProof(p, "unresolved purchase", () => this.finishBuy(p, restarted)); this.paused = "a buy is still unresolved after 3 minutes — position kept, no new buys"; this.log("[burst] PAUSED: " + this.paused); this.persist(); return; } r = await this.confirm(p.buySig, p.mint, this.now() + 3000); }
     if (r && !r.err && r.tokens > 0) { const seenLate = restarted || late || r.at == null, fillT = r.at != null && !restarted ? r.at : r.slot != null && !restarted ? this.whenSlot(r.slot, p.sentT || p.t0) : p.sentT || p.t0; Object.assign(p, { state: "open", tokens: r.tokensAfter ?? r.tokens, raw: r.rawAfter ?? null, entry: r.price ?? p.signal?.price ?? 0, entryFromPrint: r.price != null, spent: r.lamports != null ? -r.lamports / 1e9 : null, buySlot: r.slot, fillT, fillSeenLate: seenLate }); this.persist(); this.rec("orders.jsonl", { t: this.now(), mint: p.mint, action: "buy", sig: p.buySig, result: "confirmed", slot: r.slot });
-      if (this.info) Promise.resolve(this.info(p.mint)).then((i) => { if (i && this.p === p) { p.sym = i.sym ?? null; p.created = i.created ?? null; p.twitter = i.twitter ?? null; this.persist(); } }).catch(() => {}); this.log(`[burst] BUY filled ${p.mint.slice(0, 6)} · ${p.fillT - p.t0} ms after the decision · entry ${Number(p.entry).toFixed(1)}`); if (!E.pos || E.pos.mint !== p.mint) E.restore({ mint: p.mint, entry: p.entry, fillT: p.fillT, opened: p.t0, sig: p.signal }); else E.filled(p.entry, p.fillT, { tokens: p.tokens }); return; }
-    const bal = await this.refreshBal(), cost = this.cfg.multi ? (r?.err ? this.cfg.failFeeSol : 0) : bal != null ? Math.max(0, p.balBefore - bal) : 0, why = r?.err ? "buy failed on-chain: " + r.err : "buy never landed (its order can no longer land and no coins arrived)"; this.rec("orders.jsonl", { t: p.t0, mint: p.mint, action: "buy", sig: p.buySig, result: why, cost }); this.p = null; if (bal != null) this.flatBal = bal; this.persist(); if (E.pos && E.pos.mint === p.mint) E.buyFailed(why, this.now()); if (cost > 0) E.cost(cost, "failed buy"); }
+      if (this.info) Promise.resolve(this.info(p.mint)).then((i) => { if (i && this.p === p) { p.sym = i.sym ?? null; p.created = i.created ?? null; p.twitter = i.twitter ?? null; this.persist(); } }).catch(() => {}); this.log(`[burst] BUY filled ${p.mint.slice(0, 6)} · ${p.fillT - p.t0} ms after the decision · entry ${Number(p.entry).toFixed(1)}`); if (!E.pos || E.pos.mint !== p.mint) E.restore({ mint: p.mint, buySlot: p.buySlot, entry: p.entry, fillT: p.fillT, opened: p.t0, sig: p.signal }); else E.filled(p.entry, p.fillT, { tokens: p.tokens, buySlot: p.buySlot });
+      try { c.onFill?.(p, restarted); } catch { this.log("[burst] fill comparison unavailable"); }
+      return; }
+    const proof = p.signal?.book ? await failedBuyReceipt(p, this.address, this.rpc) : null;
+    if (proof?.error) return this.deferProof(p, proof.error, () => this.finishBuy(p, restarted));
+    const bal = await this.refreshBal(), cost = proof ? proof.cost : this.cfg.multi ? (r?.err ? this.cfg.failFeeSol : 0) : bal != null ? Math.max(0, p.balBefore - bal) : 0, why = r?.err ? "buy failed on-chain: " + r.err : "buy never landed (its order can no longer land and no coins arrived)"; if (!this.rec("orders.jsonl", { t: proof ? this.now() : p.t0, mint: p.mint, book: p.signal?.book, action: "buy", sig: p.buySig, result: why, cost })) return; this.p = null; if (bal != null) this.flatBal = bal; this.persist(); if (E.pos && E.pos.mint === p.mint) E.buyFailed(why, this.now()); if (cost > 0) E.cost(cost, "failed buy"); }
   // ---------- sell ----------
   sellGaveUp(note) { const p = this.p; if (!p) return; this.paused = SALE_PAUSE; p.state = "open"; this.persist(); this.rec("orders.jsonl", { t: this.now(), mint: p.mint, action: "sell", result: "SALE FAILED — still held" + (note ? " (" + note + ")" : ""), tries: p.tries }); this.log(`[burst] PAUSED: could not sell ${p.mint} after ${p.tries} tries; the coin is still in the wallet — asking again in ${this.engine.cfg.retrySellMs / 1000} s`); this.engine.exitFailed(this.now()); }
-  async onSell(pos, why) { if (pos.paper) return this.paperSell(pos, why); const p = this.p, c = this.cfg, slips = (pos.fails || 0) > 0 ? c.retrySlips : c.sellSlips; if (!p || p.mint !== pos.mint || p.state !== "open") return; Object.assign(p, { state: "selling", exitWhy: p.exitWhy || why, why: p.exitWhy || why, exitT: p.exitT || this.now(), exitRef: p.exitRef ?? pos.exitRef ?? null }); this.persist(); let sold = null;
+  async onSell(pos, why) { if (pos.paper) return this.paperSell(pos, why); const p = this.p, c = this.cfg, slips = (pos.fails || 0) > 0 ? c.retrySlips : c.sellSlips; if (!p || p.mint !== pos.mint || p.state !== "open") return; Object.assign(p, { state: "selling", high: p.highAtExit ?? pos.high ?? p.entry, highAtExit: p.highAtExit ?? pos.high ?? p.entry, exitWhy: p.exitWhy || why, why: p.exitWhy || why, exitT: p.exitT || this.now(), exitRef: p.exitRef ?? pos.exitRef ?? null }); this.persist(); let sold = null;
     for (const slip of slips) { p.tries++; const [held] = await Promise.all([this.tokens(p.mint, p.buySlot || undefined), this.refreshBal()]); if (held != null) { if (held.ui <= DUST) { if (await this.flatProof(p)) { sold = { reconciled: true }; break; } this.rec("orders.jsonl", { t: this.now(), mint: p.mint, action: "sell", result: "coin balance read zero with no sale to explain it — ignored, selling the saved amount" }); } else { p.tokens = held.ui; p.raw = held.raw; } } const raw = p.raw != null ? BigInt(p.raw) : BigInt(Math.round(p.tokens * 10 ** c.dec)), amount = Number(raw) / 10 ** c.dec; let b;
       try { b = await this.build("sell", p.mint, amount, slip, { expectRaw: raw }); } catch (e) { p.sellErr = String(e.message).slice(0, 160); this.rec("orders.jsonl", { t: this.now(), mint: p.mint, action: "sell", slip, result: "not sent", why: p.sellErr }); this.log("[burst] sell attempt not sent: " + p.sellErr); await this.wait(300); continue; }
-      p.sellSigs.push(b.sig); if (!p.sellSentT) p.sellSentT = this.now(); if (!this.persist()) { this.paused = "the position file could not be saved during a sale — no new buys"; this.log("[burst] PAUSED: " + this.paused); } this.rec("orders.jsonl", { t: this.now(), mint: p.mint, action: "sell", slip, sig: b.sig, result: "submitted", raw: raw.toString() }); this.send(b.raw, b.sig);
+      p.sellSigs.push(b.sig);
+      (p.sellHashes ??= {})[b.sig] = b.blockhash;
+      (p.sellSlots ??= {})[b.sig] = this.head?.() ?? b.simSlot ?? null;
+      if (!p.sellSentT) p.sellSentT = this.now(); if (!this.persist()) {
+        p.sellSigs.pop();
+        return this.sellGaveUp("could not journal sale before broadcast");
+      } this.rec("orders.jsonl", { t: this.now(), mint: p.mint, action: "sell", slip, sig: b.sig, result: "submitted", raw: raw.toString() }); this.send(b.raw, b.sig);
       const r = await this.confirm(b.sig, p.mint, this.now() + c.sellWaitMs); if (r && !r.err) { p.got = (p.got || 0) + (r.lamports || 0); if (r.tokensAfter <= DUST) { sold = { ...r, sig: b.sig }; break; } p.tokens = r.tokensAfter; p.raw = r.rawAfter ?? null; this.persist(); continue; }
       if (r?.err) { p.failedTx = (p.failedTx || 0) + 1; this.rec("orders.jsonl", { t: this.now(), mint: p.mint, action: "sell", slip, sig: b.sig, result: "failed on-chain: " + r.err }); continue; }
       // not seen in time → reconcile BEFORE any replacement: every sell signature so far, then the coin balance itself
@@ -81,30 +237,88 @@ export class Trader {
       if (landed) { p.got = (p.got || 0) + (landed.lamports || 0); sold = landed; break; } if (tb != null && tb.ui <= DUST && (await this.flatProof(p))) { sold = { reconciled: true }; break; } }
     if (!sold) { if (await this.flatProof(p)) sold = { reconciled: true }; else return this.sellGaveUp(); }
     if (!sold.reconciled) { let left = null; for (let i = 0; i < 6; i++) { if (i) await this.wait(1000); const t = await this.tokens(p.mint, sold.slot || undefined, "confirmed"); if (t != null) { left = t; break; } } if (!left) { this.paused = "a sale landed but the wallet balance could not be CONFIRMED — no new buys until it is"; p.state = "open"; this.persist(); this.rec("orders.jsonl", { t: this.now(), mint: p.mint, action: "sell", result: "sale seen, confirmed balance unreadable — kept open, checking again" }); this.engine.exitFailed(this.now()); return; } if (left.ui > DUST) { p.tokens = left.ui; p.raw = left.raw; p.state = "open"; this.persist(); this.rec("orders.jsonl", { t: this.now(), mint: p.mint, action: "sell", result: "sale landed but the wallet still holds " + left.ui + " — selling the rest" }); this.engine.exitFailed(this.now()); return; } }
-    await this.wait(400); const bal = sold.balAfter != null ? Math.min(sold.balAfter / 1e9, (await this.refreshBal(sold.slot)) ?? Infinity) : (await this.refreshBal()) ?? this.bal; this.close(p, sold, bal); }
+    await this.wait(400); const bal = sold.balAfter != null ? Math.min(sold.balAfter / 1e9, (await this.refreshBal(sold.slot)) ?? Infinity) : (await this.refreshBal()) ?? this.bal; return this.settle(p, sold, bal); }
   /** PAPER (not armed, 13 Dec 2026): what the bot WOULD have done. Entry = the first trade print 250 ms or more after the signal (our real buys
    *  landed 143–277 ms after the decision); sale = the latest trade print 300 ms after the exit decision. Result = stake × price change − 0.0016 SOL
    *  (network fees, priority tips and the 0.5% order fee both ways, from tonight's real trades). Written to paper.jsonl, never mixed with real trades. */
   async paperSell(pos, why) { const E = this.engine, c = this.cfg; await this.wait(300); const px = E.pos && E.pos.mint === pos.mint ? E.pos.lastRaw ?? E.pos.last : pos.lastRaw ?? pos.last; const now = this.now(), pct = px && pos.entry ? px / pos.entry - 1 : 0, pnl = c.stake * pct - c.paperFeeSol;
     const info = this.info ? await Promise.resolve(this.info(pos.mint)).catch(() => null) : null, rec = { paper: true, t: pos.opened, fillT: pos.fillT, exitT: now, heldMs: now - pos.fillT, mint: pos.mint, sym: info?.sym ?? null, twitter: info?.twitter ?? null, created: info?.created ?? null, entry: pos.entry, high: pos.high ?? null, exitRef: pos.exitRef ?? null, sellPrice: px ?? null, pct: 100 * pnl / c.stake, pnl, why: pos.exitWhy || why, signal: pos.sig, landMs: pos.paperFillLagMs ?? null };
     this.rec("paper.jsonl", rec); this.log(`[burst] PAPER ${pos.mint.slice(0, 6)}: ${pnl >= 0 ? "+" : ""}${pnl.toFixed(5)} SOL (${rec.pct.toFixed(1)}%) · ${rec.why}`); if (E.pos && E.pos.mint === pos.mint) E.closed(pnl, now, { paper: true }); }
-  close(p, sold, bal, note) { const now = this.now(), txOk = this.cfg.multi && p.got > 0 && p.spent != null, pnl = txOk ? p.got / 1e9 - p.spent - (p.failedTx || 0) * this.cfg.failFeeSol : bal - p.balBefore, pnlFrom = txOk ? "transactions" : "wallet", sg = p.signal || {}, soldT = sold?.at ?? now; const rec = { id: p.buySig, t: p.t0, fillT: p.fillT ?? null, mint: p.mint, sym: p.sym ?? null, twitter: p.twitter ?? null, created: p.created ?? null, exitT: soldT, heldMs: p.fillT != null ? soldT - p.fillT : null, landMs: p.fillT != null && sg.recv != null ? p.fillT - sg.recv : null, fillSeenLate: !!p.fillSeenLate, venue: p.venue ?? null, why: note || p.exitWhy || p.why, pnl, pct: (100 * pnl) / this.cfg.stake, pnlFrom, balBefore: p.balBefore, balAfter: bal, signal: sg, decideMs: sg.recv != null ? p.t0 - sg.recv : null, buildMs: p.buildMs ?? null, simMs: p.simMs ?? null, buySig: p.buySig, buySlot: p.buySlot ?? null, slotsAfterTrigger: p.buySlot != null && sg.slot != null ? p.buySlot - sg.slot : null, fillMs: p.fillT != null ? p.fillT - p.t0 : null, entry: p.entry, entryFromPrint: !!p.entryFromPrint, tokens: p.tokens, spent: p.spent ?? null, exitRef: p.exitRef ?? null, exitDecidedMs: p.exitT != null && p.fillT != null ? p.exitT - p.fillT : null, sellSigs: p.sellSigs, sellSig: sold?.sig ?? null, sellSlot: sold?.slot ?? null, sellPrice: sold?.price ?? null, exitSlip: sold?.price != null && p.exitRef ? sold.price / p.exitRef - 1 : null, sellMs: p.exitT != null ? soldT - p.exitT : null, tries: p.tries };
-    this.rec("trades.jsonl", rec); this.p = null; this.flatBal = bal; this.persist(); if (this.paused === SALE_PAUSE || /^(a sale landed but|restart: the coin balance)/.test(this.paused || "")) this.paused = null; this.log(`[burst] DONE ${p.mint.slice(0, 6)}: ${pnl >= 0 ? "+" : ""}${pnl.toFixed(5)} SOL (${rec.pct.toFixed(1)}%) · ${rec.why}`); if (this.engine.pos && this.engine.pos.mint === p.mint) this.engine.closed(pnl, now, { venue: rec.venue }); else this.engine.dayPnl += pnl; return rec; }
+  async settle(p, sold, bal, note) {
+    if (this.p !== p) return;
+    if (!p.signal?.book) return this.close(p, sold, bal, note);
+    p.state = "settling";
+    p.saleSeenAt ??= sold?.at ?? this.now();
+    this.persist();
+    const proof = await receipts(p, this.address, this.rpc);
+    if (proof.error) {
+      // A processed sale may disappear. A verified balance on a bank at
+      // least as new as the purchase takes priority over bookkeeping.
+      const left = await this.tokens(p.mint, Math.max(p.buySlot || 0, sold?.slot || 0), "confirmed");
+      if (left?.ui > DUST && this.p === p) {
+        p.tokens = left.ui;
+        p.raw = left.raw;
+        p.state = "open";
+        delete p.saleSeenAt;
+        this.persist();
+        if (this.engine.pos?.mint === p.mint) return this.sellGaveUp("holding reappeared during settlement");
+        this.engine.restore({ mint: p.mint, buySlot: p.buySlot, entry: p.entry, high: p.high,
+          fillT: p.fillT, opened: p.t0, sig: p.signal, exitWhy: p.exitWhy || "retry", exitRef: p.exitRef });
+        return;
+      }
+      return this.deferProof(p, proof.error, () => this.settle(p, sold, bal, note));
+    }
+    if (this.p !== p) return;
+    p.spent = proof.spent;
+    p.buySlot = proof.buySlot;
+    const last = { sig: proof.sellSig, slot: proof.sellSlot, price: proof.sellPrice, at: p.saleSeenAt };
+    return this.close(p, last, bal, note, proof);
+  }
+
+  close(p, sold, bal, note, proof) {
+    if (p.signal?.book && !Number.isFinite(proof?.pnl)) throw new Error("missing confirmed P&L");
+    this.engine.syncDay();
+    const now = this.now(), txOk = this.cfg.multi && p.got > 0 && p.spent != null;
+    const pnl = proof ? proof.pnl : txOk ? p.got / 1e9 - p.spent - (p.failedTx || 0) * this.cfg.failFeeSol : bal - p.balBefore;
+    const pnlFrom = proof ? "confirmed receipts" : txOk ? "transactions" : "wallet";
+    const sg = p.signal || {}, soldT = sold?.at ?? now;
+    const rec = { id: p.buySig, high: p.highAtExit ?? p.high ?? null, settledT: now, failedFeesLamports: proof?.failedFeesLamports, t: p.t0, fillT: p.fillT ?? null, mint: p.mint, sym: p.sym ?? null, twitter: p.twitter ?? null, created: p.created ?? null, exitT: soldT, heldMs: p.fillT != null ? soldT - p.fillT : null, landMs: p.fillT != null && sg.recv != null ? p.fillT - sg.recv : null, fillSeenLate: !!p.fillSeenLate, venue: p.venue ?? null, why: note || p.exitWhy || p.why, pnl, pct: (100 * pnl) / this.cfg.stake, pnlFrom, balBefore: p.balBefore, balAfter: bal, signal: sg, decideMs: sg.recv != null ? p.t0 - sg.recv : null, buildMs: p.buildMs ?? null, simMs: p.simMs ?? null, buySig: p.buySig, buySlot: p.buySlot ?? null, slotsAfterTrigger: p.buySlot != null && sg.slot != null ? p.buySlot - sg.slot : null, fillMs: p.fillT != null ? p.fillT - p.t0 : null, entry: p.entry, entryFromPrint: !!p.entryFromPrint, tokens: p.tokens, spent: p.spent ?? null, exitRef: p.exitRef ?? null, exitDecidedMs: p.exitT != null && p.fillT != null ? p.exitT - p.fillT : null, sellSigs: p.sellSigs, sellSig: sold?.sig ?? null, sellSlot: sold?.slot ?? null, sellPrice: sold?.price ?? null, exitSlip: sold?.price != null && p.exitRef ? sold.price / p.exitRef - 1 : null, sellMs: p.exitT != null ? soldT - p.exitT : null, tries: p.tries };
+    if (!this.rec("trades.jsonl", rec)) return;
+    this.p = null; this.flatBal = bal; this.persist(); if (this.paused === SALE_PAUSE || /^(a sale landed but|restart: the coin balance)/.test(this.paused || "")) this.paused = null; this.log(`[burst] DONE ${p.mint.slice(0, 6)}: ${pnl >= 0 ? "+" : ""}${pnl.toFixed(5)} SOL (${rec.pct.toFixed(1)}%) · ${rec.why}`); if (this.engine.pos && this.engine.pos.mint === p.mint) this.engine.closed(pnl, now, { venue: rec.venue }); else { this.engine.dayPnl += pnl; this.engine.fired.set(p.mint, now); } return rec; }
   /** every 30 s while flat: the wallet is this bot's alone, so SOL that has gone missing since the last close is a late cost (e.g. a duplicate
    *  order that failed after the trade was closed) and is added to the day's tally. A higher balance is just noted (a deposit). */
   async settleFlat() { if (this.cfg.multi || this.p || this.flatBal == null) return 0; /* several slots share the wallet: a lower balance is not a late cost */ const bal = await this.refreshBal(this.balSlot || undefined); if (bal == null || this.p) return 0; const short = this.flatBal - bal; this.flatBal = bal; if (short > 1e-6) { this.rec("orders.jsonl", { t: this.now(), action: "late cost", cost: short, result: "wallet lower than at the last close while flat" }); this.engine.cost(short, "late cost after close"); return short; } return 0; }
   // SLOTS (13 Dec 2026): with several slots sharing ONE wallet (cfg.multi), a trade's result is taken from its own transactions (SOL paid by the buy,
   // SOL received by the sale, a network fee for each sale that failed on-chain), not from the wallet before/after — other slots trade in between.
   // ---------- start / restart ----------
-  async init() { const E = this.engine, now = this.now(); await this.refreshBal(); this.flatBal = this.bal; const day = new Date(now).toISOString().slice(0, 10); let bad = 0; const rd = (f) => { let txt; try { txt = readFileSync(this.dir + "/" + f, "utf8"); } catch { return []; } return txt.split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { bad++; return null; } }).filter(Boolean); }, trades = rd("trades.jsonl"), orders = rd("orders.jsonl");
-    if (bad) { this.paused = `saved history has ${bad} unreadable line(s) — the day's loss tally cannot be trusted`; this.log("[burst] PAUSED: " + this.paused); } let from = 0; try { from = Number(readFileSync(this.flag.replace(/[^/]*$/, "") + "DAYFROM", "utf8").trim()) || 0; } catch {} /* owner can restart the day's loss count from a moment (13 Dec 2026: after topping up) */
-    if (this.cfg.primary) { E.dayPnl = trades.filter((r) => new Date(r.exitT ?? r.t).toISOString().slice(0, 10) === day && (r.exitT ?? r.t) >= from).reduce((s, r) => s + (r.pnl || 0), 0) - orders.filter((r) => r.cost > 0 && new Date(r.t).toISOString().slice(0, 10) === day && r.t >= from).reduce((s, r) => s + r.cost, 0);
-    for (const o of orders) if (o.action === "buy" && o.result === "submitted") { if (now - o.t < 3600e3) E.buys.push(o.t); if (now - o.t < E.cfg.cooldownMs) E.fired.set(o.mint, o.t); if (new Date(o.t).toISOString().slice(0, 10) === day) E.perDay.set(o.mint, (E.perDay.get(o.mint) || 0) + 1); } for (const r of trades) if (r.exitT && now - r.exitT < E.cfg.cooldownMs && (E.fired.get(r.mint) || 0) < r.exitT) E.fired.set(r.mint, r.exitT); } /* with several slots only the first rebuilds the shared counters */
-    let p = null, raw = null; try { raw = readFileSync(this.dir + "/" + this.cfg.posFile, "utf8"); } catch {} if (raw != null) { try { p = JSON.parse(raw); } catch { this.paused = "the position file is unreadable — check the wallet by hand before trading"; return this.paused; } } if (!p) return "no open position"; if (p.buySig && trades.some((t) => (t.id || t.buySig) === p.buySig)) { this.p = null; this.persist(); return "the saved position was already recorded as closed"; } this.p = p;
+  async init() { const E = this.engine, now = this.now(); await this.refreshBal(); this.flatBal = this.bal; const day = new Date(now).toISOString().slice(0, 10); let bad = 0; const rd = (f) => { let txt; try { txt = readFileSync(this.dir + "/" + f, "utf8"); } catch (e) { if (e.code !== "ENOENT") bad++; return []; } return txt.split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { bad++; return null; } }).filter(Boolean); }, trades = rd("trades.jsonl"), orders = rd("orders.jsonl");
+    if (bad) { this.fatal = this.paused = `saved history has ${bad} unreadable line(s) — the day's loss tally cannot be trusted`; this.log("[burst] PAUSED: " + this.paused); } let from = 0; try { from = Number(readFileSync(this.flag.replace(/[^/]*$/, "") + "DAYFROM", "utf8").trim()) || 0; } catch {} /* owner can restart the day's loss count from a moment (13 Dec 2026: after topping up) */
+    if (this.cfg.primary) { E.dayPnl = trades.filter((r) => new Date(r.settledT ?? r.exitT ?? r.t).toISOString().slice(0, 10) === day && (r.settledT ?? r.exitT ?? r.t) >= from).reduce((s, r) => s + (r.pnl || 0), 0) - orders.filter((r) => r.cost > 0 && new Date(r.t).toISOString().slice(0, 10) === day && r.t >= from).reduce((s, r) => s + r.cost, 0);
+    for (const o of orders) if (o.action === "buy" && o.result === "submitted") { if (now - o.t < 3600e3) E.buys.push(o.t); if (now - o.t < E.cfg.cooldownMs) E.fired.set(o.mint, o.t); if (new Date(o.t).toISOString().slice(0, 10) === day) E.perDay.set(o.mint, (E.perDay.get(o.mint) || 0) + 1); } for (const r of trades) {
+      const closed = r.settledT ?? r.exitT;
+      if (closed && now - closed < E.cfg.cooldownMs && (E.fired.get(r.mint) || 0) < closed) E.fired.set(r.mint, closed);
+    } } /* with several slots only the first rebuilds the shared counters */
+    let p = null, raw = null; try { raw = readFileSync(this.dir + "/" + this.cfg.posFile, "utf8"); } catch (e) { if (e.code !== "ENOENT") return this.paused = "cannot read the saved position"; } if (raw != null) { try { p = JSON.parse(raw); } catch { this.paused = "the position file is unreadable — check the wallet by hand before trading"; return this.paused; } } if (p == null) return "no open position";
+    if (!p.mint || !["buying", "building", "open", "selling", "settling"].includes(p.state) ||
+        (p.state !== "building" && !p.buySig)) return this.paused = "invalid saved position — check the wallet";
+    if (p.buySig && trades.some((t) => (t.id || t.buySig) === p.buySig)) { this.p = null; this.persist(); return "the saved position was already recorded as closed"; } this.p = p;
+    if (p.state === "settling" && p.signal?.book) {
+      await this.settle(p, null, this.bal);
+      return this.p ? "awaiting sale receipts" : "sale receipts recovered";
+    }
     if (p.state === "building") { this.p = null; this.persist(); return "an order was being built at the crash and was never signed"; }
+    if (p.state === "buying" && orders.some(o => o.sig === p.buySig && o.cost != null)) {
+      this.p = null;
+      this.persist();
+      return "failed buy already accounted for";
+    }
     if (p.state === "buying") { this.log("[burst] restart: a buy was in flight — reconciling " + p.buySig); await this.finishBuy(p, true); return this.p ? "restored a position from a buy in flight" : "the buy in flight did not land"; }
-    const tb = await this.tokens(p.mint); if (tb == null) { this.paused = "restart: the coin balance could not be read — no new buys; the position is still managed"; const ex = p.state === "selling" || !!p.exitWhy; p.state = "open"; this.persist(); E.restore({ mint: p.mint, entry: p.entry, high: p.high, fillT: p.fillT, opened: p.t0, sig: p.signal, exitWhy: ex ? p.exitWhy || p.why || "retry" : null, exitRef: p.exitRef }); return this.paused; }
-    if (tb.ui > DUST) { p.tokens = tb.ui; p.raw = tb.raw; const exiting = p.state === "selling" || !!p.exitWhy; p.state = "open"; this.persist(); E.restore({ mint: p.mint, entry: p.entry, high: p.high, fillT: p.fillT, opened: p.t0, sig: p.signal, exitWhy: exiting ? p.exitWhy || p.why || "retry" : null, exitRef: p.exitRef }); return `restored an open position (${p.mint.slice(0, 6)}, filled ${Math.round((now - p.fillT) / 1000)} s ago${exiting ? ", exit already decided: " + (p.exitWhy || p.why) : ""})`; }
-    if (!(await this.flatProof(p))) { this.paused = "restart: the coin balance reads zero but no sale is on record — no new buys; the position is still managed"; p.state = "open"; this.persist(); E.restore({ mint: p.mint, entry: p.entry, high: p.high, fillT: p.fillT, opened: p.t0, sig: p.signal }); return this.paused; } const bal = (await this.refreshBal()) ?? this.bal; this.close(p, null, bal, "closed while the bot was down (" + (p.exitWhy || p.why || "sale completed") + ")"); return "the saved position had already been sold"; }
-  status() { return { armed: this.armed(), paused: this.paused, bal: this.bal, stake: this.cfg.stake, open: this.p ? { mint: this.p.mint, sym: this.p.sym ?? null, twitter: this.p.twitter ?? null, created: this.p.created ?? null, high: this.engine.pos?.mint === this.p.mint ? this.engine.pos.high ?? null : null, last: this.engine.pos?.mint === this.p.mint ? this.engine.pos.last ?? null : null, t: this.p.t0, fillT: this.p.fillT ?? null, entry: this.p.entry ?? null, state: this.p.state, sinceFillMs: this.p.fillT ? this.now() - this.p.fillT : null } : null, dayPnl: this.engine.dayPnl }; }
+    const tb = await this.tokens(p.mint); if (tb == null) { this.paused = "restart: the coin balance could not be read — no new buys; the position is still managed"; const ex = p.state === "selling" || !!p.exitWhy; p.state = "open"; this.persist(); E.restore({ mint: p.mint, buySlot: p.buySlot, entry: p.entry, high: p.high, fillT: p.fillT, opened: p.t0, sig: p.signal, exitWhy: ex ? p.exitWhy || p.why || "retry" : null, exitRef: p.exitRef }); return this.paused; }
+    if (tb.ui > DUST) { p.tokens = tb.ui; p.raw = tb.raw; const exiting = p.state === "selling" || !!p.exitWhy; p.state = "open"; this.persist(); E.restore({ mint: p.mint, buySlot: p.buySlot, entry: p.entry, high: p.high, fillT: p.fillT, opened: p.t0, sig: p.signal, exitWhy: exiting ? p.exitWhy || p.why || "retry" : null, exitRef: p.exitRef }); return `restored an open position (${p.mint.slice(0, 6)}, filled ${Math.round((now - p.fillT) / 1000)} s ago${exiting ? ", exit already decided: " + (p.exitWhy || p.why) : ""})`; }
+    if (!(await this.flatProof(p))) { this.paused = "restart: the coin balance reads zero but no sale is on record — no new buys; the position is still managed"; const exiting = p.state === "selling" || !!p.exitWhy; p.state = "open"; this.persist(); E.restore({ mint: p.mint, buySlot: p.buySlot, entry: p.entry, high: p.high, fillT: p.fillT, opened: p.t0, sig: p.signal, exitWhy: exiting ? p.exitWhy || p.why || "retry" : null, exitRef: p.exitRef }); return this.paused; } const bal = (await this.refreshBal()) ?? this.bal; await this.settle(p, null, bal, "closed while the bot was down (" + (p.exitWhy || p.why || "sale completed") + ")");
+    return this.p ? "awaiting sale receipts" : "the saved position had already been sold"; }
+  status() { return { armed: this.armed(), paused: this.fatal || this.paused, bal: this.bal, stake: this.cfg.stake, open: this.p ? { mint: this.p.mint, book: this.p.signal?.book ?? null,
+      signalPrice: this.p.signal?.price ?? null, releaseId: this.p.signal?.releaseId,
+      ruleId: this.p.signal?.ruleId, matches: this.p.signal?.matches, entryFromPrint: this.p.entryFromPrint,
+      exit: this.p.signal?.exit ?? null, sym: this.p.sym ?? null, twitter: this.p.twitter ?? null, created: this.p.created ?? null, high: this.engine.pos?.mint === this.p.mint ? this.engine.pos.high ?? null : null, last: this.engine.pos?.mint === this.p.mint ? this.engine.pos.last ?? null : null, t: this.p.t0, fillT: this.p.fillT ?? null, entry: this.p.entry ?? null, state: this.p.state, sinceFillMs: this.p.fillT ? this.now() - this.p.fillT : null } : null, dayPnl: this.engine.dayPnl }; }
 }

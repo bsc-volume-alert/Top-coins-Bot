@@ -1,11 +1,12 @@
+// Historical recorder plus a separate live GMGN filter for 6–24 hour coins.
 // RECORD-ONLY (13 Dec 2026, owner 16:01/16:04: "record top 10, bundles, holder growth, different wallets buying, fresh wallets, fees —
-// the 6-hour plan, to make sure it's not a rug"). Changes NOTHING about buying or selling.
+// the 6-hour plan, to make sure it's not a rug"). Only the separate check624 method can block entries.
 // At every burst the bot could act on (bought, refused, or skipped for anything except "under 30 min old" / feed start / unknown age):
-//  1. From our own Alchemy feed (free, exact): for the last 5 / 10 / 15 min on that coin — buys, sells, different buying wallets, different
+//  1. From the existing decoded Alchemy feed: for the last 5 / 10 / 15 min on that coin — buys, sells, different buying wallets, different
 //     selling wallets, NEW buying wallets (not seen trading this coin earlier in our memory), buy SOL, sell SOL, net SOL; and how many minutes of
 //     memory we had for the coin (the feed only remembers coins 25+ min old, up to 40 min back).
 //  2. From GMGN at the signal and again 5, 10 and 15 min later: token info + security (holders, top 10, bundlers, insiders, snipers, fresh
-//     wallets, dev, fees if GMGN gives them — kept slimmed) and the top-20 holders summarised by GMGN's wallet tags.
+//     wallets, dev, fees if GMGN gives them — kept slimmed) and, at signal only, a top-20 holder summary.
 // Written to data/record.jsonl: one "stream" line at the signal, then one "gmgn" line per snapshot (at = 0 / 5 / 10 / 15).
 import { appendFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
@@ -32,7 +33,9 @@ export class Recorder {
   signal(l) { if (!l?.mint) return; if (l.kind === "signal-skipped" && /under 30 min|feed just started|age not known/.test(l.why || "")) return;
     const t = l.t || this.now(), last = this.lastSig.get(l.mint); if (last && t - last < 60e3) return; this.lastSig.set(l.mint, t); if (this.lastSig.size > 5000) this.lastSig.delete(this.lastSig.keys().next().value);
     this.st.signals++; const id = l.mint + ":" + t;
-    this.write({ kind: "stream", id, mint: l.mint, t, created: l.created ?? null, price: l.price ?? null, buyers10s: l.buyers ?? null, net10s: l.net ?? null, move10s: l.move ?? null, skipped: l.kind === "signal-skipped" ? l.why : null, ...this.windows(l.mint, t) });
+    this.write({ kind: "stream", id, mint: l.mint, t, created: l.created ?? null, price: l.price ?? null, ...(l.book ? { book: l.book, matches: l.matches, ruleId: l.ruleId, releaseId: l.releaseId, classicStats: l.classicStats, windowS: l.windowS, qualifyingWindows: l.qualifyingWindows,
+        buyers: l.buyers, net: l.net, move: l.move, evidence: l.evidence, independentReasons: l.independentReasons }
+      : { buyers10s: l.buyers ?? null, net10s: l.net ?? null, move10s: l.move ?? null }), skipped: l.kind === "signal-skipped" ? l.why : null, ...this.windows(l.mint, t) });
     if (this.key) for (const at of this.snapsAt) this.q.push({ id, mint: l.mint, due: t + at * 60e3, at }); if (this.q.length > 600) this.q.splice(0, this.q.length - 600); }
   async get(path, params) { const q = new URLSearchParams({ ...params, timestamp: String(Math.floor(Date.now() / 1000)), client_id: randomUUID() });
     const r = await this.fetchFn(`https://openapi.gmgn.ai${path}?${q}`, { headers: { "X-APIKEY": this.key, "Content-Type": "application/json" }, signal: AbortSignal.timeout(10000) });

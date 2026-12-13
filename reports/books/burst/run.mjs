@@ -8,16 +8,20 @@
 // key in /root/jd/.env is used for RPC), optional BURST_WALLET (default /root/burst-wallet/wallet.json — a 64-number key file, separate from Jack Duval's).
 // One "processed" transactions subscription on both Pump programs (failed and vote transactions excluded) plus block updates.
 // FRESHNESS (fresh.mjs): every trade's age is measured in blocks against the chain head, taken from the feed AND from an independent RPC asked
-// once a second. Nothing adapts to a slow feed. Trades 2 s or more behind the head rebuild windows but cannot trigger or move the stop. With no
+// once a second. Nothing adapts to a slow feed. Trades 2 s or more behind the head are excluded from signals and stops. With no
 // independent head for 5 s, new buys are blocked. Only TRANSACTION messages count as the feed being alive — block updates and pings do not.
 // On a drop it reconnects, asks for a replay from a few blocks before the last transaction seen, and blocks new buys until ten clean seconds
 // have passed. Open positions keep their timer throughout (the exit clock is this process's own, not the feed's).
-import { readFileSync, appendFileSync, writeFileSync, mkdirSync, existsSync, statSync, renameSync } from "node:fs"; import http from "node:http"; import { render } from "./page.mjs"; import { Recorder } from "./record.mjs"; import { Burst, BCFG } from "./engine.mjs"; import { Trader, TCFG } from "./trader.mjs"; import { Pool } from "./pool.mjs"; import { fromGrpc, swaps, creations, CURVE, AMM } from "./decode.mjs"; import { loadWallet } from "./jdlive.mjs"; import { Fresh } from "./fresh.mjs"; import { Board } from "./board.mjs";
+import { activate, settings } from "./release.mjs";
+import { Outcomes } from "./outcomes.mjs";
+import { LiveBooks } from "./strategy.mjs";
+import { holderChange } from "./evidence.mjs";
+import { readdirSync, readFileSync, appendFileSync, writeFileSync, mkdirSync, existsSync, statSync, renameSync } from "node:fs"; import http from "node:http"; import { render } from "./page.mjs"; import { Recorder } from "./record.mjs"; import { Burst, BCFG } from "./engine.mjs"; import { Trader, TCFG } from "./trader.mjs"; import { Pool } from "./pool.mjs"; import { fromGrpc, swaps, creations, CURVE, AMM } from "./decode.mjs"; import { loadWallet } from "./jdlive.mjs"; import { Fresh } from "./fresh.mjs"; import { Board } from "./board.mjs";
 const DIR = process.env.BURST_DIR || "/root/burst", DATA = DIR + "/data"; mkdirSync(DATA, { recursive: true });
-const env = (f) => { const o = {}; try { for (const l of readFileSync(f, "utf8").split("\n")) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*["']?([^"'\s#]+)/); if (m) o[m[1]] = m[2]; } } catch {} return o; }; const E = { ...env("/root/jd/.env"), ...env(DIR + "/.env") }; const F624_LIM = { top10: 0.14, bundle: 0.05, fees: 3 }, F06_LIM = { top10: 0.14, bundle: 0.05, fees: 5 }, F624 = (sg) => { const h = sg?.created ? (Date.now() - sg.created) / 3600e3 : null; return h == null ? null : h < 6 ? RECORD.check624(sg.mint, F06_LIM) : h < 24 ? RECORD.check624(sg.mint, F624_LIM) : null; }; /* 18:52 owner: 0–6 h coins too — top 10 >= 14%, bundlers >= 5%, fees >= 5 SOL */ /* 13 Dec 18:30 owner: 6–24 h coins need top 10 >= 14%, bundlers >= 5%, fees >= 3 SOL (GMGN; owner 18:47 lowered fees from 10 to 3) */ const RECORD = new Recorder({ dir: DATA, key: E.GMGN_API_KEY || env("/root/older/.env").GMGN_API_KEY || "" }).start(); /* record-only (13 Dec): top 10 / bundles / holders / wallet growth at every burst; changes no buy or sell */
+const env = (f) => { const o = {}; try { for (const l of readFileSync(f, "utf8").split("\n")) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*["']?([^"'\s#]+)/); if (m) o[m[1]] = m[2]; } } catch {} return o; }; const E = { ...env("/root/jd/.env"), ...env(DIR + "/.env") }; const F624_LIM = { top10: 0.14, bundle: 0.05, fees: 3 }, F06_LIM = { top10: 0.14, bundle: 0.05, fees: 5 }, F624 = (sg) => { const h = sg?.created ? (Date.now() - sg.created) / 3600e3 : null; return h == null ? null : h < 6 ? RECORD.check624(sg.mint, F06_LIM) : h < 24 ? RECORD.check624(sg.mint, F624_LIM) : null; }; /* 18:52 owner: 0–6 h coins too — top 10 >= 14%, bundlers >= 5%, fees >= 5 SOL */ /* 13 Dec 18:30 owner: 6–24 h coins need top 10 >= 14%, bundlers >= 5%, fees >= 3 SOL (GMGN; owner 18:47 lowered fees from 10 to 3) */ const RECORD = new Recorder({ dir: DATA, key: E.GMGN_API_KEY || env("/root/older/.env").GMGN_API_KEY || "" }).start();
 const GRPC = E.BURST_GRPC_URL, TOKEN = E.BURST_GRPC_TOKEN, RPCURL = E.BURST_RPC_URL || (E.HELIUS_API_KEY ? "https://mainnet.helius-rpc.com/?api-key=" + E.HELIUS_API_KEY : null), WALLET = E.BURST_WALLET || "/root/burst-wallet/wallet.json";
 const log = (s) => console.log(new Date().toISOString().slice(11, 23) + " " + s); if (!GRPC || !TOKEN) { log("missing BURST_GRPC_URL or BURST_GRPC_TOKEN in " + DIR + "/.env — nothing started"); process.exit(1); } if (!RPCURL) { log("no RPC address — nothing started"); process.exit(1); }
-const rpc = async (method, params) => { try { const r = await fetch(RPCURL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(6000) }); const j = await r.json(); return j.result ?? null; } catch { return null; } };
+const rpc = async (method, params) => { try { const r = await fetch(RPCURL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(6000) }); if (!r.ok) return undefined; const j = await r.json(); return j.error ? undefined : j.result; } catch { return undefined; } };
 const rec = (f, o) => { try { appendFileSync(DATA + "/" + f, JSON.stringify(o) + "\n"); } catch {} };
 // coin facts for the page (ticker, creation time → which age book) — looked up some seconds AFTER a signal, never in or beside the buy path
 const xOf = (v) => { if (!v || typeof v !== "string") return null; const m = v.trim().match(/^(?:https?:\/\/)?(?:www\.)?(?:twitter|x)\.com\/(.+)$/i); return m ? "https://x.com/" + m[1] : /^@?[A-Za-z0-9_]{1,15}$/.test(v.trim()) ? "https://x.com/" + v.trim().replace(/^@/, "") : null; };
@@ -35,8 +39,33 @@ const paths = new Map();
 // SLOTS (13 Dec 2026, owner: "let's not have one [coin] at a time… as many coins as possible"): BURST_SLOTS engine+trader pairs (default 10)
 // share the feed, the wallet and every limit; a signal goes to the first free slot. Still bounded by: 0.2 SOL kept in the wallet, 20 buys an hour,
 // the real day-loss limit, the data limit.
-const SLOTS = Math.max(1, Number(E.BURST_SLOTS || 10));
-const engine = new Pool({ n: SLOTS, onLog: (l) => { rec("engine.jsonl", l); if (l.kind === "closed" && l.mint) { const pp = paths.get(l.mint); if (pp) { pp.closedT = l.t || Date.now(); pp.until = Math.max(pp.fillT + 1800e3, pp.closedT + 1800e3); } const h = held.get(l.mint) || {}; held.delete(l.mint); after.set(l.mint, { mint: l.mint, paper: !!l.paper, closedT: l.t, entry: l.entry, exitRef: l.exitRef, why: l.why, holdMax: h.max ?? null, holdMin: h.min ?? null, max: null, min: null, at5: null, at15: null, at30: null, last: null }); } if (l.kind === "signal" || l.kind === "signal-skipped") { noteSignal(l); try { RECORD.signal(l); } catch {} } if (l.kind === "buy-failed" && !/not armed|no wallet/.test(l.why || "")) { const x = recent.findLast((r) => r.mint === l.mint); if (x) x.skipped = l.why; } if (l.kind !== "signal-skipped" || !/slots full|position open/.test(l.why || "")) log("[engine] " + l.kind + (l.why ? " · " + l.why : "") + (l.mint ? " · " + l.mint.slice(0, 6) : "") + (l.gapMs ? " · gap " + l.gapMs + " ms" : "")); } });
+// Restore every saved slot even if the configured slot count has fallen.
+// Recovery-only slots cannot accept a new order.
+const requested = Number(E.BURST_SLOTS || 10);
+const validSlots = Number.isSafeInteger(requested) && requested >= 1 && requested <= 100;
+const saved = readdirSync(DATA).filter(f => /^position-[1-9]\d*\.json$/.test(f))
+  .filter(f => {
+    try { return readFileSync(DATA + "/" + f, "utf8").trim() !== "null"; }
+    catch { return true; } // Trader.init reports the unreadable file and blocks entries.
+  }).map(f => Number(f.match(/\d+/)[0]));
+const capacity = validSlots ? requested : 0;
+const SLOTS = Math.max(1, capacity, ...saved);
+const CAP_USD = Number(E.BURST_DATA_CAP_USD || 50);
+const strategy = new LiveBooks({ mode: validSlots && Number.isFinite(CAP_USD) && CAP_USD > 0 ? (E.BURST_BOOKS ?? "all") : "off" });
+let release = null, releases = [];
+try {
+  ({ release, releases } = activate(DIR, settings({ mode:strategy.mode, capacity, f624:F624_LIM, f06:F06_LIM, dataCap:CAP_USD })));
+  strategy.release = release;
+} catch {
+  strategy.mode = "off";
+  alert("Deployment journal unavailable or inconsistent. New entries blocked, exits remain active.");
+}
+const outcomes = new Outcomes({dir:DATA});
+const observeFill = (p, restored = false) => {
+  if (p?.signal?.book && p.fillT != null) outcomes.start({id:p.buySig, mint:p.mint, entry:p.entry,
+    fillT:p.fillT, buySlot:p.buySlot, entryFromPrint:p.entryFromPrint, restored, fillSeenLate:p.fillSeenLate});
+};
+const engine = new Pool({ n: SLOTS, capacity, strategy, onLog: (l) => { rec("engine.jsonl", l); if (l.kind === "closed" && l.mint) { const pp = paths.get(l.mint); if (pp) { pp.closedT = l.t || Date.now(); pp.until = Math.max(pp.fillT + 1800e3, pp.closedT + 1800e3); } const h = held.get(l.mint) || {}; held.delete(l.mint); after.set(l.mint, { mint: l.mint, paper: !!l.paper, closedT: l.t, entry: l.entry, exitRef: l.exitRef, why: l.why, holdMax: h.max ?? null, holdMin: h.min ?? null, max: null, min: null, at5: null, at15: null, at30: null, last: null }); } if (l.kind === "signal" || l.kind === "signal-skipped") { noteSignal(l); try { RECORD.signal(l); } catch {} } if (l.kind === "buy-failed") { const x = recent.findLast((r) => r.mint === l.mint); if (x) x.skipped = l.why; } if (l.kind !== "signal-skipped" || !/slots full|position open/.test(l.why || "")) log("[engine] " + l.kind + (l.why ? " · " + l.why : "") + (l.mint ? " · " + l.mint.slice(0, 6) : "") + (l.gapMs ? " · gap " + l.gapMs + " ms" : "")); } });
 const fresh = new Fresh({ slotMs: 200 }), board = new Board({ mins: 30 });
 // AGE FILTER (13 Dec 2026): coins whose creation this feed has seen, and when. Once the feed has run longer than the age limit, a coin whose creation
 // was NOT seen is older than the limit. Before that, an unknown coin is looked up (getTransactionsForAddress, oldest first) as soon as buying builds
@@ -46,40 +75,123 @@ const fresh = new Fresh({ slotMs: 200 }), board = new Board({ mins: 30 });
 const born = new Map(), asked = new Set(), ages = new Map(); let feedSince = null;
 try { for (const [m, t] of Object.entries(JSON.parse(readFileSync(DATA + "/ages.json", "utf8")))) ages.set(m, t); } catch {}
 engine.ageOf = (m) => { if (born.has(m)) return born.get(m); if (ages.has(m)) return ages.get(m); const f = facts.get(m); if (f?.created) { ages.set(m, f.created); return f.created; } return undefined; };
-const lookAge = (m, k = 0) => info(m).then((o) => { if (o?.created) ages.set(m, o.created); else if (k < 3) setTimeout(() => lookAge(m, k + 1), [2000, 5000, 15000][k]); }).catch(() => { if (k < 3) setTimeout(() => lookAge(m, k + 1), [2000, 5000, 15000][k]); });
+async function lookAge(mint, k = 0) {
+  // Do not wait for token artwork, social metadata or an asset lookup.
+  const first = await rpc("getTransactionsForAddress", [mint, { transactionDetails: "signatures", limit: 1, sortOrder: "asc" }]);
+  const created = first?.data?.[0]?.blockTime;
+  if (Number.isSafeInteger(created) && created > 0) ages.set(mint, created * 1000);
+  else if (k < 3) setTimeout(() => lookAge(mint, k + 1), [2000, 5000, 15000][k]);
+  else setTimeout(() => asked.delete(mint), 60000);
+}
 setInterval(() => { const now = Date.now(); for (const [m, t] of born) { ages.set(m, t); if (t < now - BCFG.minAgeMs - 600e3) born.delete(m); } if (asked.size > 20000) asked.clear(); while (ages.size > 60000) ages.delete(ages.keys().next().value); try { writeFileSync(DATA + "/ages.json.tmp", JSON.stringify(Object.fromEntries(ages))); renameSync(DATA + "/ages.json.tmp", DATA + "/ages.json"); } catch {} }, 60000);
-let trader = null; if (existsSync(WALLET)) { const wal = loadWallet(WALLET); engine.addTraders((e, k) => new Trader({ wallet: wal, rpc, engine: e, dir: DATA, flag: DIR + "/LIVE", log, cfg: { filter: F624, posFile: k ? `position-${k + 1}.json` : "position.json", primary: k === 0, multi: SLOTS > 1 } })); trader = engine; trader.info = info; trader.head = () => fresh.head(Date.now()); log("[burst] wallet " + trader.address + " · " + (await trader.init()) + " · balance " + (trader.bal ?? "unreadable") + " SOL · armed " + trader.armed()); } else { for (const e of engine.engines) e.onBuy = (p) => { rec("signals.jsonl", { ...p.sig, armed: false, why: "no wallet file" }); e.buyFailed("no wallet file"); }; log("[burst] no wallet file at the configured path — watching only"); }
+let trader = null; if (existsSync(WALLET)) { const wal = loadWallet(WALLET); engine.addTraders((e, k) => new Trader({ wallet: wal, rpc, engine: e, dir: DATA, flag: DIR + "/LIVE", log, cfg: { filter: F624, onFill: observeFill, paper: false, posFile: k ? `position-${k + 1}.json` : "position.json", primary: k === 0, multi: SLOTS > 1 } })); trader = engine; trader.info = info; trader.head = () => fresh.head(Date.now()); log("[burst] wallet " + trader.address + " · " + (await trader.init()) + " · balance " + (trader.bal ?? "unreadable") + " SOL · armed " + trader.armed()); } else { for (const e of engine.engines) e.onBuy = (p) => { rec("signals.jsonl", { ...p.sig, armed: false, why: "no wallet file" }); e.buyFailed("no wallet file"); }; log("[burst] no wallet file at the configured path — watching only"); }
+for (const tr of trader?.traders || []) observeFill(tr.p, true);
 // ---------- feed ----------
 const { default: Client, CommitmentLevel } = await import("@triton-one/yellowstone-grpc");
 // ---------- the daily data limit ----------
-const CAP_USD = Number(E.BURST_DATA_CAP_USD || 50), USD_TB = 75, utcDay = (t = Date.now()) => new Date(t).toISOString().slice(0, 10); let SU = null; try { SU = (await import(new URL("./node_modules/@triton-one/yellowstone-grpc/dist/esm/grpc/geyser.js", import.meta.url).href)).SubscribeUpdate; } catch {}
+const USD_TB = 75, utcDay = (t = Date.now()) => new Date(t).toISOString().slice(0, 10); let SU = null; try { SU = (await import(new URL("./node_modules/@triton-one/yellowstone-grpc/dist/esm/grpc/geyser.js", import.meta.url).href)).SubscribeUpdate; } catch {}
 const U = { day: utcDay(), tx: 0, other: 0, n: 0, sz: 0, fail: 0 }; try { const u0 = JSON.parse(readFileSync(DATA + "/usage.json", "utf8")); if (u0.day === U.day) Object.assign(U, u0); } catch {}
 const usage = () => { const avg = U.n >= 20 ? U.sz / U.n : null, bytes = avg != null ? (U.tx + U.other) * avg : U.tx * 7100 + U.other * 60; return { day: U.day, bytes, usd: (bytes / 1e12) * USD_TB, cap: CAP_USD, measured: avg != null, avg }; };
 let capped = null; const capGate = () => (capped === utcDay() ? "daily data limit reached ($" + CAP_USD + ") — feed closed until midnight UTC" : usage().usd >= CAP_USD ? "daily data limit reached ($" + CAP_USD + ") — no new buys" : null); const S = { msgs: 0, tx: 0, swaps: 0, amb: 0, curve: 0, amm: 0, late: 0, age: [], reconnects: 0, lastTxSlot: 0, lastMsg: 0, lastTx: 0, up: false, stalled: false }; let pingId = 0, stream = null, client = null, endStream = null;
 const request = (fromSlot) => ({ accounts: {}, slots: { s: {} }, transactions: { pump: { vote: false, failed: false, accountInclude: [CURVE, AMM], accountExclude: [], accountRequired: [] } }, transactionsStatus: {}, blocks: {}, blocksMeta: {}, entry: {}, blockFooter: {}, accountsDataSlice: [], commitment: CommitmentLevel.PROCESSED, ...(fromSlot ? { fromSlot: String(fromSlot) } : {}) });
-function onData(u) { const now = Date.now(); S.msgs++; S.lastMsg = now; if (U.day !== utcDay(now)) Object.assign(U, { day: utcDay(now), tx: 0, other: 0 }); u.transaction ? U.tx++ : U.other++; if (SU && (U.tx + U.other) % 50 === 0) { try { U.sz += SU.encode(u).finish().length; U.n++; } catch { U.fail++; } } if (u.slot) { fresh.feedSlot(Number(u.slot.slot)); return; } if (!u.transaction) return; const n = fromGrpc(u); if (!n) return; S.tx++; S.lastTx = now; S.stalled = false; if (n.slot > S.lastTxSlot) S.lastTxSlot = n.slot; fresh.feedSlot(n.slot); engine.heartbeat(now);
-  for (const m of creations(n)) born.set(m, now); const age = fresh.age(n.slot, now); engine.gate = capGate() || (age == null ? "no independent clock (the RPC head is unreadable)" : null); const late = age != null && age >= BCFG.lateMs, t = now - (age ?? 0); /* no clock: buys are blocked by the gate, but prints still move the stop (review 13 Dec) */ if (age != null) S.age.push(age); if (late) S.late++;
-  if (trader && n.signers[0] === trader.address) trader.observe(n); const r = swaps(n); S.amb += r.ambiguous; for (const s of r.swaps) { S.swaps++; s.venue === "amm" ? S.amm++ : S.curve++; if (!late) board.add(s, now); engine.swap({ mint: s.mint, sig: s.sig, idx: s.idx + ":" + s.mint, slot: s.slot, t, late, owner: s.owner, buy: s.buy, sol: s.sol, price: s.price }, now); if (!late) try { RECORD.trade(s, now, engine.ageOf(s.mint)); } catch {} if (s.sol >= BCFG.minSol && !late && s.owner !== trader?.address) { const ep = engine.posOf(s.mint); if (ep && ep.entry != null && !paths.has(s.mint)) paths.set(s.mint, { id: trader?.traders?.find((t) => t.p?.mint === s.mint)?.p?.buySig || s.mint + ":" + ep.opened, paper: !!ep.paper, entry: ep.entry, fillT: ep.fillT, closedT: null, until: Infinity, seen: new Set() }); const pp = paths.get(s.mint); if (pp) { const k = s.sig + ":" + s.idx; if (pp.closedT && now > pp.until) paths.delete(s.mint); else if (!pp.seen.has(k)) { pp.seen.add(k); rec("path.jsonl", { id: pp.id, mint: s.mint, t: now, ev: t, slot: s.slot, sig: s.sig, idx: s.idx, owner: s.owner, buy: s.buy, sol: +s.sol.toFixed(4), price: +s.price.toFixed(3), venue: s.venue }); } } }
-      if (s.sol >= BCFG.minSol) { if (engine.posOf(s.mint)?.entry != null) { const h = held.get(s.mint) || {}; h.max = Math.max(h.max ?? 0, s.price); h.min = Math.min(h.min ?? Infinity, s.price); held.set(s.mint, h); } const a = after.get(s.mint); if (a) { a.max = Math.max(a.max ?? 0, s.price); a.min = Math.min(a.min ?? Infinity, s.price); a.last = s.price; const dt = now - a.closedT; if (a.at5 == null && dt >= 300e3) a.at5 = s.price; if (a.at15 == null && dt >= 900e3) a.at15 = s.price; } } if (s.buy && engine.ageOf(s.mint) === undefined && !asked.has(s.mint)) { const w = engine.m.get(s.mint)?.w; if (w && new Set(w.filter((x) => x.buy).map((x) => x.o)).size >= 3) { asked.add(s.mint); lookAge(s.mint); } } } }
+function onData(u) { const now = Date.now(); S.msgs++; S.lastMsg = now; if (U.day !== utcDay(now)) Object.assign(U, { day: utcDay(now), tx: 0, other: 0 }); u.transaction ? U.tx++ : U.other++; if (SU && (U.tx + U.other) % 50 === 0) { try { U.sz += SU.encode(u).finish().length; U.n++; } catch { U.fail++; } } if (u.slot) { fresh.feedSlot(Number(u.slot.slot)); return; } if (!u.transaction) return; const n = fromGrpc(u); if (!n) return; S.tx++; if (n.slot > S.lastTxSlot) S.lastTxSlot = n.slot; fresh.feedSlot(n.slot);
+  for (const m of creations(n)) born.set(m, now);
+  if (trader && n.signers[0] === trader.address) trader.observe(n);
+  const age = fresh.age(n.slot, now);
+  // Only fresh transaction traffic proves that the coin feed is alive.
+  if (age == null || age < BCFG.lateMs) {
+    if (age == null || (S.lastTx && now - S.lastTx >= BCFG.staleMs)) outcomes.gap(now);
+    engine.heartbeat(now, age != null);
+    engine.gate = capGate() || (age == null ? "no independent clock (the RPC head is unreadable)" : null);
+  }
+  if (age == null) return;
+  S.age.push(age);
+  if (age >= BCFG.lateMs) { S.late++; return; }
+
+  S.lastTx = now; S.stalled = false;
+  const t = now - age, r = swaps(n);
+  S.amb += r.ambiguous;
+  let checkedFunding = false;
+  for (const s of r.swaps) {
+    // Never let the first signer in a multi-signer exchange trigger before the
+    // offsetting leg of the very same atomic transaction has been seen.
+    if (r.swaps.length > 1 && r.swaps.some(x => x !== s && x.mint === s.mint)) { S.amb++; continue; }
+    const event = { ...s, t, index: n.index, change: holderChange(n, s) };
+    engine.swap(event, now, (x, accepted) => {
+      S.swaps++;
+      x.venue === "amm" ? S.amm++ : S.curve++;
+      if (!checkedFunding) {
+        strategy.wallets.observeFunding(u, n, now);
+        checkedFunding = true;
+      }
+      board.add(x, now);
+      const created = engine.ageOf(x.mint);
+      if (x.buy && created === undefined && !asked.has(x.mint) && strategy.building(accepted.c, t)) {
+        asked.add(x.mint);
+        lookAge(x.mint);
+      }
+      // Include the triggering trade in the recorder, exactly once.
+      try { RECORD.trade(x, t, created); } catch {}
+      if (accepted.latest && x.sol >= BCFG.minSol) follow(x);
+    });
+  }
+}
+
+function follow(s) {
+  outcomes.trade(s);
+  const { mint, recv: now } = s, ep = engine.posOf(mint);
+  const holding = ep?.entry != null && s.t >= ep.fillT && (ep.buySlot == null || s.slot > ep.buySlot);
+  if (holding) {
+    const id = trader?.traders?.find(tr => tr.p?.mint === mint)?.p?.buySig || mint + ":" + ep.opened;
+    if (paths.get(mint)?.id !== id) paths.set(mint, {
+      id, entry: ep.entry, fillT: ep.fillT, closedT: null, until: Infinity, book: ep.sig?.book
+    });
+    const h = held.get(mint) || {};
+    h.max = Math.max(h.max ?? 0, s.price);
+    h.min = Math.min(h.min ?? Infinity, s.price);
+    held.set(mint, h);
+  }
+  const path = paths.get(mint);
+  if (path && (holding || (path.closedT && now <= path.until))) {
+    rec("path.jsonl", { id: path.id, mint, book: path.book, t: now, ev: s.t, slot: s.slot,
+      sig: s.sig, idx: s.idx, owner: s.owner, buy: s.buy, sol: s.sol, price: s.price, venue: s.venue });
+  }
+  const a = after.get(mint);
+  if (a) {
+    a.max = Math.max(a.max ?? 0, s.price);
+    a.min = Math.min(a.min ?? Infinity, s.price);
+    a.last = s.price;
+    const dt = now - a.closedT;
+    if (a.at5 == null && dt >= 300e3) a.at5 = s.price;
+    if (a.at15 == null && dt >= 900e3) a.at15 = s.price;
+  }
+}
 async function connect() { for (let attempt = 0; ; attempt++) { while (capped === utcDay()) await new Promise((r) => setTimeout(r, 30000)); try { client = new Client(GRPC, TOKEN, undefined); await client.connect(); const from = S.lastTxSlot && Date.now() - S.lastTx < 25000 ? S.lastTxSlot - 10 : null; stream = await client.subscribe(request(from)); S.up = true; if (!feedSince) feedSince = Date.now(); engine.recover(Date.now(), S.reconnects ? "reconnected" : "started"); log(`[feed] connected${from ? " · replay asked from block " + from : ""}`); attempt = 0;
       await new Promise((res) => { endStream = res; stream.on("data", (u) => { try { onData(u); } catch (e) { log("[feed] decode error: " + String(e.message).slice(0, 120)); } }); stream.on("error", (e) => { log("[feed] error: " + String(e.message || e).slice(0, 120)); res(); }); stream.on("end", res); stream.on("close", res); }); }
-    catch (e) { log("[feed] connect failed: " + String(e.message || e).slice(0, 120)); } if (S.up && capped !== utcDay()) alert("the feed connection dropped — reconnecting; new buys blocked until ten clean seconds after it returns"); S.up = false; S.reconnects++; rec("feed.jsonl", { t: Date.now(), kind: "disconnect", lastTxSlot: S.lastTxSlot }); await new Promise((r) => setTimeout(r, Math.min(5000, 250 * 2 ** Math.min(attempt, 5)))); } }
+    catch (e) { log("[feed] connect failed: " + String(e.message || e).slice(0, 120)); } if (S.up && capped !== utcDay()) alert("the feed connection dropped — reconnecting; new buys blocked until ten clean seconds after it returns"); S.up = false; outcomes.gap(Date.now()); strategy.reset(); engine.gate = "disconnected"; S.reconnects++; rec("feed.jsonl", { t: Date.now(), kind: "disconnect", lastTxSlot: S.lastTxSlot }); await new Promise((r) => setTimeout(r, Math.min(5000, 250 * 2 ** Math.min(attempt, 5)))); } }
 connect(); setInterval(() => { if (stream && S.up) { try { stream.write({ ...request(), ping: { id: ++pingId } }); } catch {} } }, 10000);
 // the independent clock, and the watchdog that speaks up WHILE trades are missing (not only when they come back)
 setInterval(async () => { const s = await rpc("getSlot", [{ commitment: "processed" }]); if (typeof s === "number") fresh.rpcHead(s, Date.now()); }, 1000);
-setInterval(() => { const now = Date.now(), us = usage(); if (us.usd >= CAP_USD && capped !== utcDay(now) && !(trader?.p)) { capped = utcDay(now); alert(`daily data limit reached: about ${(us.bytes / 1e9).toFixed(0)} GB ≈ $${us.usd.toFixed(2)} today (limit $${CAP_USD}) — feed closed and no buys until midnight UTC`); try { stream?.cancel?.(); } catch {} try { stream?.destroy?.(); } catch {} try { stream?.end?.(); } catch {} try { client?.close?.(); } catch {} endStream?.(); } if (capped && capped !== utcDay(now)) { capped = null; log("[feed] new UTC day — the data limit resets, reconnecting"); }
+setInterval(() => { const now = Date.now();
+  if (U.day !== utcDay(now)) Object.assign(U, { day: utcDay(now), tx: 0, other: 0 });
+  const us = usage(); if (us.usd >= CAP_USD && capped !== utcDay(now) && !(trader?.p)) { capped = utcDay(now); alert(`daily data limit reached: about ${(us.bytes / 1e9).toFixed(0)} GB ≈ $${us.usd.toFixed(2)} today (limit $${CAP_USD}) — feed closed and no buys until midnight UTC`); try { stream?.cancel?.(); } catch {} try { stream?.destroy?.(); } catch {} try { stream?.end?.(); } catch {} try { client?.close?.(); } catch {} endStream?.(); } if (capped && capped !== utcDay(now)) { capped = null; log("[feed] new UTC day — the data limit resets, reconnecting"); }
   for (const t of trader?.traders || []) { const ep = t.p ? engine.posOf(t.p.mint) : null; if (ep && ep.high != null && ep.high !== t.p.high) { t.p.high = ep.high; t.persist(); } }
   if (capped === utcDay(now)) return; if (S.up && S.lastTx && now - S.lastTx >= 5000 && !S.stalled) { S.stalled = true; alert(`connected, but no trades have arrived for ${((now - S.lastTx) / 1000).toFixed(0)} s — new buys are blocked`); } const p = trader?.paused || null; if (p && p !== lastPaused) alert("real trading PAUSED: " + p); lastPaused = p; }, 1000);
-setInterval(() => { engine.paperMode = !!trader && !trader.armed() && !!trader.cfg.paper; engine.tick(Date.now()); }, 200); // the exit timer runs on this clock, not on the feed — a stale feed cannot delay the 30 s sale
+const feedOK = now => S.up && fresh.head(now) != null && !engine.engines[0].silent(now) && strategy.since != null;
+setInterval(() => {
+  const now = Date.now();
+  engine.tick(now);
+  if (!feedOK(now)) outcomes.gap(now);
+  outcomes.tick(now);
+}, 200);
 setInterval(() => trader?.settleFlat().catch(() => {}), 30000);
-setInterval(() => { const now = Date.now(); for (const [m, a] of after) if (now - a.closedT >= 1800e3) { a.at30 = a.last; rec("after.jsonl", a); after.delete(m); } }, 30000);
-let day = new Date().toISOString().slice(0, 10), lastRow = null; const q = (v, p) => (v.length ? v[Math.min(v.length - 1, Math.floor(v.length * p))] : null);
-setInterval(() => { const now = Date.now(), d = new Date(now).toISOString().slice(0, 10); if (d !== day) { day = d; engine.newDay(); } const a = S.age.sort((x, y) => x - y), row = { t: now, up: S.up, msgs: S.msgs, tx: S.tx, swaps: S.swaps, curve: S.curve, amm: S.amm, ambiguous: S.amb, lagP50: q(a, 0.5), lagP95: q(a, 0.95), lagP99: q(a, 0.99), lagMax: a.at(-1) ?? null, over500: a.filter((x) => x > 500).length, late: S.late, feedBehind: fresh.feedBehind(now), independentClock: fresh.head(now) != null, reconnects: S.reconnects, lastTxSlot: S.lastTxSlot, coins: engine.m.size, signals: engine.st.signals, eligible: engine.st.eligible, dup: engine.st.dup, blocked: engine.st.blocked, trader: trader?.status() ?? null };
-  row.data = usage(); row.record = RECORD.status(); lastRow = row; rec("feed.jsonl", row); try { writeFileSync(DATA + "/usage.json", JSON.stringify({ day: U.day, tx: U.tx, other: U.other, n: U.n, sz: U.sz })); } catch {} try { writeFileSync(DATA + "/status.json", JSON.stringify(row)); } catch {} Object.assign(S, { msgs: 0, tx: 0, swaps: 0, amb: 0, curve: 0, amm: 0, late: 0, age: [] }); }, 60000);
-log(`[burst] started · rule ${BCFG.buyers} buyers / +${BCFG.netSol} SOL / +${BCFG.move * 100}% in ${BCFG.windowMs / 1000} s · ${BCFG.holdMs ? "hold " + BCFG.holdMs / 1000 + " s · " : "no timed sale · "}${BCFG.trail ? "trailing " : ""}stop ${Math.round(BCFG.stop * 100)}% · data limit $${CAP_USD} a day · stake ${TCFG.stake} SOL · day-loss stop ${BCFG.dayLoss} SOL · ${BCFG.maxPerHour} buys an hour`);
+setInterval(() => { const now = Date.now(); for (const [m, path] of paths) if (now > path.until) paths.delete(m); for (const [m, a] of after) if (now - a.closedT >= 1800e3) { a.at30 = a.last; rec("after.jsonl", a); after.delete(m); } }, 30000);
+let lastRow = null; const q = (v, p) => (v.length ? v[Math.min(v.length - 1, Math.floor(v.length * p))] : null);
+setInterval(() => { const now = Date.now(); const a = S.age.sort((x, y) => x - y), row = { t: now, up: S.up, msgs: S.msgs, tx: S.tx, swaps: S.swaps, curve: S.curve, amm: S.amm, ambiguous: S.amb, lagP50: q(a, 0.5), lagP95: q(a, 0.95), lagP99: q(a, 0.99), lagMax: a.at(-1) ?? null, over500: a.filter((x) => x > 500).length, late: S.late, feedBehind: fresh.feedBehind(now), independentClock: fresh.head(now) != null, reconnects: S.reconnects, lastTxSlot: S.lastTxSlot, coins: engine.m.size, signals: engine.st.signals, eligible: engine.st.eligible, dup: engine.st.dup, blocked: engine.st.blocked, trader: trader?.status() ?? null };
+  row.data = usage(); row.books = strategy.mode; row.releaseId = release?.id; row.ruleId = release?.ruleId; row.commit = release?.sha; row.outcomeError = !!outcomes.error; row.record = RECORD.status(); lastRow = row; rec("feed.jsonl", row); try { writeFileSync(DATA + "/usage.json", JSON.stringify({ day: U.day, tx: U.tx, other: U.other, n: U.n, sz: U.sz })); } catch {} try { writeFileSync(DATA + "/status.json", JSON.stringify(row)); } catch {} Object.assign(S, { msgs: 0, tx: 0, swaps: 0, amb: 0, curve: 0, amm: 0, late: 0, age: [] }); }, 60000);
+log(`[burst] started · real books ${strategy.mode} · ${BCFG.buyers} buyers / +${BCFG.netSol} SOL / +${BCFG.move * 100}% in 3/10/30/60/300 s · ${BCFG.holdMs ? "hold " + BCFG.holdMs / 1000 + " s · " : "no timed sale · "}${BCFG.trail ? "trailing " : ""}stop ${Math.round(BCFG.stop * 100)}% · data limit $${CAP_USD} a day · stake ${TCFG.stake} SOL · day-loss stop ${BCFG.dayLoss} SOL · ${BCFG.maxPerHour} buys an hour`);
 // ---------- the page (same site key as the other pages; never printed). No key file → the page refuses everyone. ----------
 let KEY = ""; try { KEY = readFileSync("/root/jd/.key", "utf8").trim(); } catch {} const PORT = Number(E.BURST_PORT || 8791); /* 8794 is taken by the Montra/ELYSIUM bot (found 13 Dec 2026); 8791 is free and open in the firewall */ let usd = null; const price = async () => { try { const r = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd", { signal: AbortSignal.timeout(6000) }); const j = await r.json(); if (j?.solana?.usd > 0) usd = j.solana.usd; } catch {} }; price(); setInterval(price, 300000);
-let pCache = { m: 0, rows: [] }; const paper = () => { try { const m = statSync(DATA + "/paper.jsonl").mtimeMs; if (m !== pCache.m) pCache = { m, rows: readFileSync(DATA + "/paper.jsonl", "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean) }; } catch {} return pCache.rows; };
 let tCache = { m: 0, rows: [] }; const trades = () => { try { const m = statSync(DATA + "/trades.jsonl").mtimeMs; if (m !== tCache.m) tCache = { m, rows: readFileSync(DATA + "/trades.jsonl", "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean) }; } catch {} return tCache.rows; };
 let top = []; setInterval(() => { top = board.top(Date.now(), 5).map((x) => ({ ...x, ...(facts.get(x.mint) || {}) })); for (const x of top) if (!facts.has(x.mint)) info(x.mint).catch(() => {}); }, 5000);
 // money put into the bot wallet (owner's deposits), so the page can show the wallet against it. 13 Dec 2026 02:27 UK: 0.5 SOL from the Jack Duval wallet.
@@ -87,6 +199,32 @@ let top = []; setInterval(() => { top = board.top(Date.now(), 5).map((x) => ({ .
 // 03:31:49 UTC. Earlier trades (launch coins, 02:44–02:55) stay in trades.jsonl and are summed in one line on the page.
 const SHOW_FROM = Number(E.BURST_SHOW_FROM || Date.parse("2026-12-13T03:31:49Z"));
 const PUT_IN = Number(E.BURST_PUT_IN || 2.233747); /* 0.5 SOL from the Jack Duval wallet (02:27) + 1.733747 SOL from the owner (03:30), 13 Dec 2026 */
-const state = () => { const now = Date.now(), st = trader?.status() ?? { armed: false, paused: "no wallet file", bal: null, dayPnl: engine.dayPnl, open: null }; const all = trades(), old = all.filter((r) => r.t < SHOW_FROM); return { now, trades: all.filter((r) => r.t >= SHOW_FROM), archived: old.length ? { n: old.length, won: old.filter((r) => r.pnl > 0).length, net: old.reduce((a, r) => a + (r.pnl || 0), 0), from: old[0].t, to: old.at(-1).t } : null, showFrom: SHOW_FROM, paper: paper(), paperOpen: engine.positions().find((x) => x.paper) ? (() => { const x = engine.positions().find((y) => y.paper); return { mint: x.mint, entry: x.entry, high: x.high, last: x.last, t: x.opened, ...(facts.get(x.mint) || {}) }; })() : null, slots: SLOTS, signals: recent, open: st.open, opens: st.opens || (st.open ? [st.open] : []), status: st, top, feed: { up: S.up, lastMsgAgo: S.lastTx ? now - S.lastTx : null, swapsMin: lastRow?.swaps ?? null, lagP95: lastRow?.lagP95 ?? null, over500: lastRow?.over500 ?? null, reconnects: S.reconnects, coins: engine.m.size, clock: fresh.head(now) != null, startingUp: now < engine.freshFrom }, usd, cfg: { f624: F624_LIM, f06: F06_LIM, slots: SLOTS, stake: TCFG.stake, buyers: BCFG.buyers, netSol: BCFG.netSol, move: BCFG.move, windowS: BCFG.windowMs / 1000, holdS: BCFG.holdMs / 1000, stop: BCFG.stop, trail: BCFG.trail, minAgeMin: BCFG.minAgeMs / 60000, quietS: BCFG.quietMs / 1000, perCoinDay: BCFG.maxPerCoinDay, dayLoss: BCFG.dayLoss, maxPerHour: BCFG.maxPerHour }, alerts, wallet: trader?.address || "", data: { ...usage(), capped: capped === utcDay(now) }, putIn: PUT_IN }; };
-http.createServer((q, r) => { const u = new URL(q.url, "http://x"); if (u.pathname === "/health") { r.writeHead(200, { "content-type": "application/json" }); return r.end(JSON.stringify({ ok: S.up && !S.stalled })); } if (!KEY) { r.writeHead(503); return r.end("no site key on the server — page closed"); } if (u.searchParams.get("k") !== KEY) { r.writeHead(403); return r.end("key needed"); } try { const st = state(); if (u.pathname === "/api") { r.writeHead(200, { "content-type": "application/json" }); return r.end(JSON.stringify(st)); } r.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }); r.end(render(st)); } catch (e) { r.writeHead(500); r.end("page error"); } }).listen(PORT, () => log("[web] page on port " + PORT));
+const state = () => { const now = Date.now(), st = trader?.status() ?? { armed: false, paused: "no wallet file", bal: null, dayPnl: engine.dayPnl, open: null }; const all = trades(), old = all.filter((r) => r.t < SHOW_FROM); return { now, trades: all.filter((r) => r.t >= SHOW_FROM), archived: old.length ? { n: old.length, won: old.filter((r) => r.pnl > 0).length, net: old.reduce((a, r) => a + (r.pnl || 0), 0), from: old[0].t, to: old.at(-1).t } : null, showFrom: SHOW_FROM,
+    release, releases, ...outcomes.report(all, release?.ruleId),
+    strategy: strategy.status(all.filter(r => r.signal?.ruleId === release?.ruleId && !r.paper)), slots: capacity, signals: recent, open: st.open, opens: st.opens || (st.open ? [st.open] : []), status: st, top, feed: { up: S.up, lastMsgAgo: S.lastTx ? now - S.lastTx : null, swapsMin: lastRow?.swaps ?? null, lagP95: lastRow?.lagP95 ?? null, over500: lastRow?.over500 ?? null, reconnects: S.reconnects, coins: engine.m.size, clock: fresh.head(now) != null, startingUp: now < engine.freshFrom }, usd, cfg: { f624: F624_LIM, f06: F06_LIM, slots: capacity,
+      cooldownMs: BCFG.cooldownMs, minSol: BCFG.minSol, minBalance: TCFG.minSol,
+      entryDeadlineMs: TCFG.entryDeadlineMs, buySlip: TCFG.buySlip, sellSlips: TCFG.sellSlips,
+      retrySlips: TCFG.retrySlips, lateMs: BCFG.lateMs, staleMs: BCFG.staleMs, retrySellMs: BCFG.retrySellMs,
+      stake: TCFG.stake, buyers: BCFG.buyers, netSol: BCFG.netSol, move: BCFG.move, windowS: BCFG.windowMs / 1000, holdS: BCFG.holdMs / 1000, stop: BCFG.stop, trail: BCFG.trail, minAgeMin: BCFG.minAgeMs / 60000, quietS: BCFG.quietMs / 1000, perCoinDay: BCFG.maxPerCoinDay, dayLoss: BCFG.dayLoss, maxPerHour: BCFG.maxPerHour }, alerts, wallet: trader?.address || "", data: { ...usage(), capped: capped === utcDay(now) }, putIn: PUT_IN }; };
+// A local readiness record for a separately authorised switch. It contains
+// no address, key, order details, wallet amount or account history.
+let rendered = false;
+setInterval(() => {
+  const now = Date.now(), live = trader?.status();
+  if (!rendered && KEY) {
+    try { rendered = render(state()).includes('id="comparison"'); } catch {}
+  }
+  const ready = { t:now, pid:process.pid, commit:release?.sha, releaseId:release?.id, ruleId:release?.ruleId,
+    mode:strategy.mode, rendered, armed:!!live?.armed, healthy:feedOK(now), clock:fresh.head(now) != null,
+    active:engine.positions().length, paused:!live || !!live.paused, warm:now >= engine.freshFrom,
+    walletRead:Number.isFinite(live?.bal), aboveReserve:live?.bal >= TCFG.minSol + TCFG.stake * (1 + TCFG.buySlip / 100) + 0.006,
+    lossGateOpen:Number.isFinite(engine.dayPnl) && Math.round(engine.dayPnl * 1e9) > -Math.round(BCFG.dayLoss * 1e9),
+    capOpen:!capGate(), stake:TCFG.stake, slots:capacity, observations:!outcomes.error,
+    lagP95:lastRow?.lagP95 ?? null, reconnects:S.reconnects, monitored:strategy.rows };
+  try {
+    writeFileSync(DATA + "/readiness.json.tmp", JSON.stringify(ready));
+    renameSync(DATA + "/readiness.json.tmp", DATA + "/readiness.json");
+  } catch {}
+}, 3000);
+http.createServer((q, r) => { const u = new URL(q.url, "http://x"); if (u.pathname === "/health") { r.writeHead(200, { "content-type": "application/json" }); return r.end(JSON.stringify({ ok: !!release && feedOK(Date.now()) })); } if (!KEY) { r.writeHead(503); return r.end("no site key on the server — page closed"); } if (u.searchParams.get("k") !== KEY) { r.writeHead(403); return r.end("key needed"); } try { const st = state(); if (u.pathname === "/api") { r.writeHead(200, { "content-type": "application/json" }); return r.end(JSON.stringify(st)); } r.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }); r.end(render(st)); } catch (e) { r.writeHead(500); r.end("page error"); } }).listen(PORT, () => log("[web] page on port " + PORT));
 process.on("uncaughtException", (e) => log("[error] " + String(e?.message).slice(0, 200))); process.on("unhandledRejection", (e) => log("[error] " + String(e?.message || e).slice(0, 200)));

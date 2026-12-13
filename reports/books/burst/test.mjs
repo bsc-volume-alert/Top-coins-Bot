@@ -2,7 +2,7 @@
 // Uses REAL saved material: fixtures.jsonl (six mainnet transactions, incl. Punch's USDC-paid "dust" prints) and orders.json (five unsigned
 // transactions PumpPortal built on 12 Dec 2026 for PumpSwap and the bonding curve). Everything on-chain is mocked: RPC, PumpPortal, the clock.
 import { readFileSync, mkdtempSync, writeFileSync, existsSync } from "node:fs"; import { tmpdir } from "node:os"; import { generateKeyPairSync, sign } from "node:crypto";
-import { Burst } from "./engine.mjs"; import { Trader } from "./trader.mjs"; import { Fresh } from "./fresh.mjs"; import { Board } from "./board.mjs"; import { fromRpc, fromGrpc, swaps, own, AMM, WSOL } from "./decode.mjs"; import { checkOrder, checkAmm, prioLamports } from "./tx.mjs"; import { parseTx, b58, unb58 } from "./jdlive.mjs";
+import { Burst } from "./engine.mjs"; import { Trader } from "./trader.mjs"; import { Fresh } from "./fresh.mjs"; import { Board } from "./board.mjs"; import { fromRpc, fromGrpc, swaps, own, AMM, WSOL } from "./decode.mjs"; import { blockhashOf, checkOrder, checkAmm, prioLamports } from "./tx.mjs"; import { parseTx, b58, unb58 } from "./jdlive.mjs";
 const here = new URL(".", import.meta.url).pathname; let pass = 0, fail = 0; const ok = (c, name, extra = "") => { if (c) pass++; else fail++; console.log(`${c ? "  ok  " : "FAIL  "}${name}${extra ? " — " + extra : ""}`); };
 const FIX = readFileSync(here + "fixtures.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)), ORD = JSON.parse(readFileSync(here + "orders.json", "utf8")), PUNCH = "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump", JD = "5oyKtoSiGVX6VjYQ1fffnvjH5JvqxYKmZ2MdJY6LP31h";
 
@@ -165,6 +165,7 @@ console.log("\n10 · record-only recorder (13 Dec)");
   ok(R.q.length === 4, "GMGN snapshots queued at the signal and +5/+10/+15 min"); await R.tick(); const g = out.find((o) => o.kind === "gmgn");
   ok(g && g.at === 0 && g.hold.top10 === 0.13 && g.hold.bundler === 0.08 && g.hold.fresh === 0.05 && g.hold.pool === 0.2 && g.hold.holder_count === 900, "GMGN snapshot: top 10 excludes the pool, bundler and fresh shares", JSON.stringify(g?.hold));
   await R.tick(); ok(out.filter((o) => o.kind === "gmgn").length === 1, "later snapshots wait until they are due"); clock += 5 * 60e3; await R.tick(); ok(out.filter((o) => o.kind === "gmgn").length === 2, "the +5 min snapshot runs when due"); }
+
 console.log("\n11 · 6–24 h GMGN filter (13 Dec)");
 { const { Recorder } = await import("./record.mjs"); const out = []; const mk = (info) => new Recorder({ dir: "/x", key: "k", write: (o) => out.push(o), fetchFn: async () => ({ status: 200, text: async () => JSON.stringify({ code: 0, data: info }) }) });
   ok(await mk({ total_fee: "14.5", stat: { top_10_holder_rate: "0.2686", top_bundler_trader_percentage: "0.0692" } }).check624("A") === null, "filter passes: top 10 26.9%, bundlers 6.9%, fees 14.5 SOL");
@@ -176,4 +177,85 @@ console.log("\n11 · 6–24 h GMGN filter (13 Dec)");
   ok(out.filter((o) => o.kind === "filter").length === 5, "every filter decision is recorded"); }
 { const W0 = world(); W0.tcfg = { paper: false, filter: () => "top 10 hold 9.0% (needs 14%+)" }; const W = await W0.mk(); await W.burst(); await W.advance(2_000);
   ok(!W.T.p && !(W.rd("trades.jsonl") || []).length && (W.rd("orders.jsonl") || []).some((o) => /filter: top 10/.test(o.why || "")), "a filtered coin is not bought and the reason is logged"); }
+console.log("\n12. Shared live books through the mocked order sender");
+{
+  const { LiveBooks } = await import("./strategy.mjs");
+  const { Pool } = await import("./pool.mjs");
+  for (const book of ["classic", "momentum", "independent"]) {
+    const independent = book === "independent";
+    const W = world({ feed: true });
+    W.cfg = {};
+    const fills = [];
+    W.tcfg = { multi: true, paper: false, onFill:p => fills.push(p.buySig) };
+    const baseRpc = W.rpc;
+    const hashes = new Map();
+    let provisional = independent;
+    W.rpc = async (method, params) => {
+      if (method === "getSignatureStatuses") return { value: params[0].map(sig => {
+        const tx = W.status.get(sig);
+        return tx ? { slot: tx.slot, err: null, confirmationStatus: provisional ? "processed" : "confirmed" } : null;
+      }) };
+      const result = await baseRpc(method, params);
+      if (method === "simulateTransaction") result.context = { slot: W.slotNow() };
+      if (method === "sendTransaction") {
+        const tx = parseTx(Buffer.from(params[0], "base64"));
+        hashes.set(result, b58(blockhashOf(tx)));
+      }
+      if (method === "getTransaction" && result) {
+        const keys = [...result.keys, { pubkey: PUNCH }];
+        result.transaction = { signatures: [params[0]], message: { accountKeys: keys, recentBlockhash: hashes.get(params[0]) } };
+      }
+      return result;
+    };
+    await W.mk();
+    const strategy = new LiveBooks(), pool = new Pool({ n: 1, strategy, engineOpts: { now: () => W.clock } });
+    pool.engines[0] = W.E;
+    W.E.sh = pool.shared;
+    strategy.release = { id:"release-a", ruleId:"rule-a" };
+    pool.addTraders(() => W.T);
+    pool.ageOf = () => BASE - 3600e3;
+    strategy.ready(BASE - 310e3);
+    if (independent) for (let i = 0; i < 3; i++) {
+      for (const [mint, t] of [["X", BASE - 3600e3], ["Y", BASE - 600e3]])
+        strategy.wallets.observe({ owner: "w" + i, mint, slot: 100 + i, buy: true, sol: 1, t });
+    }
+    let seq = 0;
+    const print = (price, i) => {
+      W.clock += 20;
+      pool.heartbeat(W.clock);
+      pool.swap({ mint: PUNCH, owner: "w" + i, sig: "flow" + seq++, idx: 0, index: seq, slot: W.slotNow(),
+        price, sol: 2, buy: true, t: W.clock, change: 1 }, W.clock);
+    };
+    for (let i = 0; i < 10; i++) {
+      if (book === "classic" && i === 9) await W.advance(4000);
+      print(12600 + i * 200, i);
+    }
+    await W.flush();
+    await W.advance(600);
+
+    ok(W.sends.length === 1 && W.pos()?.signal?.book === book && W.T.p?.state === "open", book + " reached the real order code once using mock RPC");
+    ok(fills.length === 1 && fills[0] === W.T.p?.buySig && W.T.p.signal.matches.includes("classic"),
+      book + " attributed the observed fill once and captured the Classic match");
+    for (let i = 0; i < 6; i++) print(75000, i);
+    ok(W.E.pos?.high === 75000 && W.sends.length === 1, book + " ran beyond 4x without a take-profit sale");
+    writeFileSync(W.flag, "off");
+    for (let i = 0; i < 4; i++) print(45000, i);
+    W.price = 45000;
+    await W.flush();
+    await W.advance(1200);
+    if (provisional) {
+      ok(W.raw === 0n && W.T.paused && W.pos()?.state === "settling" && !W.rd("trades.jsonl").length,
+        "processed-only receipts keep the journal and pause new entries");
+      provisional = false;
+      await W.restart();
+    }
+    const tr = W.rd("trades.jsonl")[0];
+    ok(W.sends.length === 2 && tr?.signal?.book === book && tr.signal.releaseId === "release-a" && tr.signal.ruleId === "rule-a" && tr?.high === 75000 && tr.why === "fell 35% from its high" &&
+      W.raw === 0n && tr.pnlFrom === "confirmed receipts" && Math.abs(tr.pnl - W.wallet$()) < 1e-9,
+      book + " retained its attribution, sold even when disarmed and verified the exact receipt P&L");
+    await W.restart();
+    ok(W.rd("trades.jsonl").length === 1 && W.E.fired.has(PUNCH) && Math.abs(W.E.dayPnl - W.wallet$()) < 1e-9,
+      book + " restored day P&L and cooldown once");
+  }
+}
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
