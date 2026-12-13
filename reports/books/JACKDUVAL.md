@@ -656,3 +656,6 @@ Found while profiling unrelated wallets (reports/books/WATCHLIST.md): 5tzFkiKscX
 
 ## 13 Dec 2026 06:27 UK check
 - Wallet 0.500905 (+0.5 moved = 1.000905) → since 03:19: −0.0236 (1 real trade, book B 16 s timeout −); since start −0.164; not paused. Proposal (stop real B) still unanswered.
+
+## 13 Dec 2026 09:32 UK check
+- Wallet 0.559143 (+0.5 moved = 1.059143) → since 06:27: **+0.0582 SOL**; since start (1.164553): −0.105. Not paused, no failed sale. Since 06:27 book B: DJxU 16 s timeout −, 7LW8 cluster seen +, wFdN cluster seen +; 3 buys not sent (6063, coin not priced in SOL). Logger 342 launches/h, 0 gaps.
