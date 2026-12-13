@@ -162,3 +162,7 @@ Not done from the review (stated limits): orders are still built by PumpPortal, 
 - Wallet 4C5Wc…5oy2 funded 0.5 SOL from the Jack Duval wallet (sig 4vphtz…kY9, 02:27). Page: port 8791 (8794 is Montra's), same site key. Page: WALLET & PROFIT card, FOMO / Axiom / X links per coin (X = coin's own account from its metadata, else an X search of the address).
 - Fix: while not armed a coin re-signalled on every trade → watch-only now gives the coin its 30-min quiet period (test added; 124 pass).
 - PRELAUNCH CHECK 02:38 (commit 1be3a6e): 361 msgs/s, 161 swaps/s decoded; delay beyond the fastest message: middle 5 ms, 95% < 24 ms, 99% < 148 ms, worst 157 ms, 0 over 500 ms. Replay reaches back ~48 h. Both BUY routes simulate OK (PumpSwap 0.0557, curve 0.0528 SOL). SELL routes unverified until a real round trip. Armed: off.
+
+## 13 Dec 2026 02:44 UK — ARMED (real 0.05 SOL)
+- Owner 02:43: "start immediately… such a small amount". Skipped the separate round-trip test: the first real trade is the sell-route test. If a sale fails the bot retries with more slippage, then pauses itself and alerts.
+- Re-buy rule NOT yet chosen (asked 02:41: 1 = 30 min from buy [current], 2 = 30 min from sale [recommended], 3 = once a day). Dead-coin / blocking issue with no timed sale still open.
