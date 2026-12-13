@@ -648,3 +648,8 @@ Found while profiling unrelated wallets (reports/books/WATCHLIST.md): 5tzFkiKscX
 - Owner's explicit yes 02:26 UK: 0.5 SOL moved from the Jack Duval live wallet to the news-burst wallet 4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2.
 - Signature 4vphtzSpczmcW1HpdbP4cmr72bYEwDihU413TGkNzrcyP3bLaDjR5te3mnjhi4MFwpqSosnVfdPSXMcfrcMSkcY9 (finalized). Wallet 1.011601 → 0.511596 SOL.
 - Every reconciliation from now on must ADD BACK 0.5 SOL. Balance was 1.011601 before the move, down from 1.113072 at the 00:12 check (−0.101 since) — to be explained by the 03:16 check.
+
+## 13 Dec 2026 03:19 UK check
+- Wallet 0.524539 SOL + 0.5 moved to the burst wallet = 1.024539 equivalent → since start (1.164553): −0.140 SOL; since 00:12 (1.113072): **−0.0885 SOL**. Not paused, no failed sale. True day loss well under −0.25.
+- Real trades since 00:12: 11 completed + 2 not sent (PumpPortal 400 / sim error). Book B 8 trades, 3 up (5 × "16 s timeout" losses ~−50%); book D 3 trades: beater (big win), varn, Crossy (losses). Program's own figures double (dayPnl −0.176 ≈ 2 × −0.088).
+- Logger: 545 launches/h, 0 gaps. Proposal (stop real B, keep D) still unanswered.
