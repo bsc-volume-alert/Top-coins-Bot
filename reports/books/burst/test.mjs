@@ -165,4 +165,15 @@ console.log("\n10 · record-only recorder (13 Dec)");
   ok(R.q.length === 4, "GMGN snapshots queued at the signal and +5/+10/+15 min"); await R.tick(); const g = out.find((o) => o.kind === "gmgn");
   ok(g && g.at === 0 && g.hold.top10 === 0.13 && g.hold.bundler === 0.08 && g.hold.fresh === 0.05 && g.hold.pool === 0.2 && g.hold.holder_count === 900, "GMGN snapshot: top 10 excludes the pool, bundler and fresh shares", JSON.stringify(g?.hold));
   await R.tick(); ok(out.filter((o) => o.kind === "gmgn").length === 1, "later snapshots wait until they are due"); clock += 5 * 60e3; await R.tick(); ok(out.filter((o) => o.kind === "gmgn").length === 2, "the +5 min snapshot runs when due"); }
+console.log("\n11 · 6–24 h GMGN filter (13 Dec)");
+{ const { Recorder } = await import("./record.mjs"); const out = []; const mk = (info) => new Recorder({ dir: "/x", key: "k", write: (o) => out.push(o), fetchFn: async () => ({ status: 200, text: async () => JSON.stringify({ code: 0, data: info }) }) });
+  ok(await mk({ total_fee: "14.5", stat: { top_10_holder_rate: "0.2686", top_bundler_trader_percentage: "0.0692" } }).check624("A") === null, "filter passes: top 10 26.9%, bundlers 6.9%, fees 14.5 SOL");
+  ok(/top 10 hold 13.1%/.test(await mk({ total_fee: "95", stat: { top_10_holder_rate: "0.1314", top_bundler_trader_percentage: "0.3" } }).check624("B")), "filter skips top 10 under 14%");
+  ok(/bundlers 0.0%/.test(await mk({ total_fee: "95", stat: { top_10_holder_rate: "0.3", top_bundler_trader_percentage: "0" } }).check624("C")), "filter skips bundlers under 5%");
+  ok(/fees 0\.[0-9] SOL \(needs 10\+\)/.test(await mk({ total_fee: "0.95", stat: { top_10_holder_rate: "0.3", top_bundler_trader_percentage: "0.2" } }).check624("D")), "filter skips fees under 10 SOL");
+  ok(/no top 10/.test(await mk({ stat: {} }).check624("E")), "filter skips when GMGN has no figures");
+  const slow = new Recorder({ dir: "/x", key: "k", write: () => {}, fetchFn: () => new Promise(() => {}) }); ok(/over 1.5 s/.test(await slow.check624("F")), "filter skips when GMGN takes over 1.5 s");
+  ok(out.filter((o) => o.kind === "filter").length === 5, "every filter decision is recorded"); }
+{ const W0 = world(); W0.tcfg = { paper: false, filter: () => "top 10 hold 9.0% (needs 14%+)" }; const W = await W0.mk(); await W.burst(); await W.advance(2_000);
+  ok(!W.T.p && !(W.rd("trades.jsonl") || []).length && (W.rd("orders.jsonl") || []).some((o) => /filter: top 10/.test(o.why || "")), "a filtered coin is not bought and the reason is logged"); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

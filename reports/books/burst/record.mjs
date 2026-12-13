@@ -40,11 +40,21 @@ export class Recorder {
     if (j.code !== 0) throw new Error(String(j.error || j.code).slice(0, 80)); return j.data && j.data.data && typeof j.data.data === "object" && !Array.isArray(j.data.data) && j.data.code !== undefined ? j.data.data : j.data; }
   async tick() { if (this.busy || this.now() < this.pausedUntil) return; const i = this.q.findIndex((x) => x.due <= this.now()); if (i < 0) return; const job = this.q.splice(i, 1)[0]; this.busy = true;
     try { const [info, sec, hold] = await Promise.all([this.get("/v1/token/info", { chain: "sol", address: job.mint }).catch((e) => ({ _err: e.message })), this.get("/v1/token/security", { chain: "sol", address: job.mint }).catch((e) => ({ _err: e.message })),
-        this.get("/v1/market/token_top_holders", { chain: "sol", address: job.mint, limit: "20" }).then(holdersSummary).catch((e) => ({ _err: e.message }))]);
+        (job.at === 0 ? this.get("/v1/market/token_top_holders", { chain: "sol", address: job.mint, limit: "20" }).then(holdersSummary).catch((e) => ({ _err: e.message })) : Promise.resolve(null))]);
       if (info?._err && sec?._err && hold?._err) throw new Error(info._err);
       this.write({ kind: "gmgn", id: job.id, mint: job.mint, at: job.at, t: this.now(), info: slim(info), sec: slim(sec, 4000), hold }); this.st.gmgnOk++; }
     catch (e) { this.st.gmgnFail++; this.st.lastErr = e.message; this.write({ kind: "gmgn", id: job.id, mint: job.mint, at: job.at, t: this.now(), err: e.message }); }
     finally { this.busy = false; } }
+  // 13 Dec 18:30 owner rule for coins 6–24 h old: top 10 holders >= 14%, bundlers >= 5%, total fees >= 10 SOL (GMGN token info, cached 60 s).
+  // Returns null (pass) or the reason to skip. No answer from GMGN within 1.5 s = skip.
+  async check624(mint, lim = { top10: 0.14, bundle: 0.05, fees: 10 }) { if (!this.key) return "no GMGN key"; if (this.now() < this.pausedUntil) return "GMGN busy (rate limit)";
+    this.icache = this.icache || new Map(); let c = this.icache.get(mint);
+    if (!c || this.now() - c.t > 60e3) { let to; const v = await Promise.race([this.get("/v1/token/info", { chain: "sol", address: mint }), new Promise((_, rej) => { to = setTimeout(() => rej(new Error("GMGN took over 1.5 s")), 1500); })]).catch((e) => ({ _err: e.message })); clearTimeout(to);
+      if (v?._err) return "GMGN did not answer (" + v._err.slice(0, 40) + ")"; c = { t: this.now(), v }; this.icache.set(mint, c); if (this.icache.size > 500) this.icache.delete(this.icache.keys().next().value); }
+    const st = c.v?.stat || {}, top10 = Number(st.top_10_holder_rate), bundle = Number(st.top_bundler_trader_percentage), fees = Number(c.v?.total_fee), vals = { top10, bundle, fees };
+    let why = null; if (!Number.isFinite(top10) || !Number.isFinite(bundle) || !Number.isFinite(fees)) why = "GMGN gave no top 10 / bundle / fee figure";
+    else if (top10 < lim.top10) why = `top 10 hold ${(top10 * 100).toFixed(1)}% (needs ${lim.top10 * 100}%+)`; else if (bundle < lim.bundle) why = `bundlers ${(bundle * 100).toFixed(1)}% (needs ${lim.bundle * 100}%+)`; else if (fees < lim.fees) why = `fees ${fees.toFixed(1)} SOL (needs ${lim.fees}+)`;
+    this.write({ kind: "filter", mint, t: this.now(), ...vals, pass: !why, why }); return why; }
   start() { this.timers = [setInterval(() => this.tick(), 700), setInterval(() => this.prune(this.now()), 60e3)]; return this; }
   status() { return { ...this.st, coins: this.coins.size, queued: this.q.length }; }
 }
