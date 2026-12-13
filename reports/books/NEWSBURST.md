@@ -242,3 +242,6 @@ Exact parameters now:
 ## 13 Dec 2026 14:45 UK — TIGHT-STOP STUDY (tools/burst_grid.mjs, 40 rules, same model, 58 coins; candles cached in data/candles/)
 - Owner asked about a very tight stop right after buying. Every rule is negative in this (pessimistic) model. Best: hard 20% + trail 25% + sell at 3x −0.215; current trail 35% + sell at 2x −0.227; current rule (trail 35%, no TP) −0.402. Tight hard stops are among the WORST: hard 10% wins 5/58 (stopped out by normal wobble), hard 10% + trail 35% −0.424.
 - Differences between the better rules are ~0.003 SOL a coin — inside the model error (model −0.125 vs real −0.050 on the 13 bought coins). The skipped coins lose under every rule: the edge has to come from WHICH coins are bought, not only how they are sold.
+
+## 13 Dec 2026 14:52 UK check
+- Since 13:46: CONCENTRIC (another coin, 8WbV…, 112 min old, curve) **+91.1%** (+0.046, held 36 min, trailing stop); ETHEL (1.9 days, curve) −66.6% (−0.033; stop line 51.9, sale landed 32.8 — fast dump). Still never 2 coins at once. Current rules 23 closed, 8 up; day count since 03:31 +0.074 SOL. Wallet 2.125383 flat. 38 eligible signals since 12:44 but only 2 buys — check how many were refused/not sent.
