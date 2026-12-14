@@ -324,3 +324,4 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
   - Momentum by exit: trailing 33 trades −0.220 (7 later beat 2x buy); quiet 25 trades +0.177.
   - Losers (99): 62 later touched break-even, 16 touched 1.5x, 10 touched 2x within 6 h.
   - Momentum by fastest window: 5-min-only 43 trades, 7 won, −0.322; ≤1 min 30 trades, 8 won, +0.198. Net ≥20 SOL at signal +0.072 (36) vs <20 SOL −0.197 (37).
+- 14 Dec 12:30 release ccd3237f (owner go 12:24): Momentum — 3 s trigger 6+ buyers, windows 3/10/30/60 s, 10+ buyers +20 SOL +10%. Momentum 5 — 3 s trigger 3+, windows ≤1 min, 5+ buyers +20 SOL +10%, lowest priority. Slow climb — 3 s trigger 3+, 5-min window 10+ buyers +15 SOL +10%, coins under 24 h only, 50% trailing stop (older coins fall back to Momentum 5). Independent = Momentum + wallet checks. Priority: Independent → Momentum → Classic → Slow → Momentum 5. Figures restart under the new rules id.
