@@ -6,7 +6,7 @@ import { copyFileSync, mkdirSync, readFileSync, readdirSync, renameSync, statSyn
 import { setTimeout as sleep } from "node:timers/promises";
 import { performance } from "node:perf_hooks";
 
-const sha = process.argv[3], expected = process.argv[4], carry = process.argv[5] === "carry-one";
+const sha = process.argv[3], expected = process.argv[4], carryBook = process.argv[5] === "carry-book", carry = process.argv[5] === "carry-one" || carryBook; /* carry-book: owner approved 14 Dec 02:16 — carry one held book coin (BEAT) through the upgrade so the new Sell button can sell it */
 const D = "/root/burst", REL = `${D}/releases/${sha}`;
 const RAW = `https://raw.githubusercontent.com/bsc-volume-alert/Top-coins-Bot/${sha}/reports/books/`;
 const read = file => readFileSync(file, "utf8").trim();
@@ -71,7 +71,7 @@ const same = (p, before) => p && p.mint === before.mint && p.buySig === before.b
   p.raw === before.raw && p.buySlot === before.buySlot && p.high >= before.high && p.state === before.state;
 
 function plain(p) {
-  return p?.state === "open" && !p.signal?.book && !p.paper &&
+  return p?.state === "open" && (carryBook || !p.signal?.book) && !p.paper &&
     typeof p.mint === "string" && p.mint.trim() && typeof p.buySig === "string" && p.buySig.trim() &&
     typeof p.raw === "string" && /^[1-9]\d{0,19}$/.test(p.raw) && BigInt(p.raw) < 2n ** 64n &&
     Number.isSafeInteger(p.buySlot) && p.buySlot > 0 &&
@@ -158,7 +158,7 @@ function restored(pid, hold, at) {
   }
   const h = s.held[0];
   return s.active === 1 && s.held.length === 1 && !closed.length && list.length === 1 &&
-    plain(list[0]) && same(list[0], hold) && h?.legacy === true && h.verified === true &&
+    plain(list[0]) && same(list[0], hold) && (carryBook || h?.legacy === true) && h.verified === true &&
     h.state === "open" && h.tag === tag(hold) && h.entry === hold.entry &&
     h.fillT === hold.fillT && positive(h.high) && h.high >= hold.high;
 }
