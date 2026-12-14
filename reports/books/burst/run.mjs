@@ -52,7 +52,9 @@ const noteSignal = (l) => { const x = { ...l, skipped: l.skipped || (l.kind === 
 // WHAT-IF DATA for the exit rule (owner 13 Dec 03:34: "trailing 35%… or sell at 2x or 3x… get a little bit of data"): for every closed position (real
 // or paper) the coin's prints are followed for 30 more minutes; after.jsonl gets entry, our exit, the highest and lowest print during the hold and in
 // the 30 min after, and the price at +5, +15 and +30 min — so any sell rule (2x, 3x, other stops) can be scored against the same coins.
-const after = new Map(), held = new Map(), after6 = new Map(); /* 14 Dec 02:36 owner: highest market cap for 6 hours after each sale → after6h.jsonl */
+const after = new Map(), held = new Map(), after6 = new Map(); /* 14 Dec 03:33 owner: "the highest is not accurate" (Win hit $35K) — the after-sale tracking lived only in memory and every update restart wiped it. It is now saved every 15 s and reloaded on start. */
+try { const j = JSON.parse(readFileSync(DATA + "/after-live.json", "utf8")); for (const a of j.after || []) after.set(a.mint, a); for (const a of j.after6 || []) after6.set(a.mint, a); for (const [m, h] of j.held || []) held.set(m, h); } catch {}
+setInterval(() => { try { writeFileSync(DATA + "/after-live.json.tmp", JSON.stringify({ t: Date.now(), after: [...after.values()], after6: [...after6.values()], held: [...held] })); renameSync(DATA + "/after-live.json.tmp", DATA + "/after-live.json"); } catch {} }, 15000); /* 14 Dec 02:36 owner: highest market cap for 6 hours after each sale → after6h.jsonl */
 // PRICE PATHS (second review, 13 Dec 03:55): every qualifying print (≥0.05 SOL, not late, not ours) on an entered coin, in order, from the fill until
 // 30 minutes after the fill AND 30 minutes after the sale, into data/path.jsonl — so 2x / 3x / other stops can be replayed trade by trade in order.
 const paths = new Map();
