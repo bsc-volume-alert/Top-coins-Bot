@@ -265,4 +265,12 @@ console.log("\n12 · wallet balance read retries when the RPC is a slot behind t
   let k = 0; const never = { address: "W", balSlot: 100, rpc: async () => { k++; return { context: { slot: 99 }, value: 2e9 }; } };
   let refused = ""; try { await T2.prototype.buyBalance.call(never, 104); } catch (e) { refused = e.message; }
   ok(/stale wallet balance/.test(refused) && k === 3, "still refuses after 3 tries if the node never reaches the slot (never reads funds from an older slot)"); }
+console.log("\n13 · SELL 50% from the page (14 Dec)");
+{ const { Trader: T3 } = await import("./trader.mjs");
+  ok((await T3.prototype.sellPart.call({ p: null, cfg: {} }, 0.5)).why === "not held", "sell 50% refuses when nothing is held");
+  ok(/not open/.test((await T3.prototype.sellPart.call({ p: { state: "selling" }, cfg: {} }, 0.5)).why), "sell 50% refuses while a full sale is running");
+  const p = { state: "open", mint: "M", got: 0 }; const sent = []; const me = { p, cfg: { dec: 6, sellSlips: [15], sellWaitMs: 10 }, now: () => 1, wait: async () => {}, rec: () => {}, persist: () => true, refreshBal: async () => 1,
+    tokens: async () => ({ ui: 1000, raw: "1000000000" }), build: async (a, m, amount, slip, o) => { sent.push(o.expectRaw); return { sig: "S", raw: "x" }; }, send: () => {}, confirm: async () => ({ lamports: 25e6, tokensAfter: 500, rawAfter: "500000000" }) };
+  const r = await T3.prototype.sellPart.call(me, 0.5);
+  ok(r.ok && sent[0] === 500000000n && p.got === 25e6 && p.tokens === 500 && p.state === "open" && !p.partBusy, "sell 50% sells exactly half, keeps the rest open and counts the proceeds"); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
