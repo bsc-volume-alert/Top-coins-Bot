@@ -1,1 +1,1 @@
-kq0380v burst_gmgn429.mjs DB 2026-12-14T18h05
+kq0381v burst_lasttrades.mjs DB 30
