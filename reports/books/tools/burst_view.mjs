@@ -7,7 +7,7 @@
 import { readFileSync, mkdirSync, copyFileSync } from "node:fs"; import { execFileSync } from "node:child_process"; import http from "node:http";
 import { fileURLToPath } from "node:url";
 const me = fileURLToPath(import.meta.url), cmd = process.argv[3];
-if (cmd === "check") { const k = readFileSync("/root/jd/.key", "utf8").trim(); for (let i = 0; i < 2; i++) { const j = await (await fetch("http://127.0.0.1:8790/live.json?k=" + encodeURIComponent(k))).json(); console.log("TOP5: " + String(j.top5 || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 1200)); await new Promise((r) => setTimeout(r, 8000)); } const a = await (await fetch("http://127.0.0.1:8791/api?k=" + encodeURIComponent(k))).json(); console.log("hot list from bot: " + (a.hot || []).length + " coins"); process.exit(0); }
+if (cmd === "check") { const k = readFileSync("/root/jd/.key", "utf8").trim(); for (let i = 0; i < 3; i++) { const j = await (await fetch("http://127.0.0.1:8790/live.json?k=" + encodeURIComponent(k))).json(); console.log("gmgn " + JSON.stringify(j.gmgn) + " TOP5: " + String(j.top5 || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 1200)); await new Promise((r) => setTimeout(r, 8000)); } const a = await (await fetch("http://127.0.0.1:8791/api?k=" + encodeURIComponent(k))).json(); console.log("hot list from bot: " + (a.hot || []).length + " coins"); process.exit(0); }
 if (cmd === "start" || cmd === "stop") {
   const pm2 = (a) => { try { return execFileSync("pm2", a, { encoding: "utf8", timeout: 20000 }); } catch (e) { return String(e.stdout || e.message); } };
   if (cmd === "stop") { console.log(pm2(["delete", "burst-view"]).slice(-300)); process.exit(0); }
@@ -19,10 +19,10 @@ if (cmd === "start" || cmd === "stop") {
 }
 if (cmd === "serve") {
   const GK = (() => { try { const m = readFileSync("/root/older/.env", "utf8").match(/^GMGN_API_KEY=(.*)$/m); return m ? m[1].trim().replace(/^["']|["']$/g, "") : ""; } catch { return ""; } })(); /* never printed */
-  const GC = new Map(); const ginfo = (mint) => { const c = GC.get(mint), now = Date.now(); if (c && (now - c.t < 20000 || c.p)) return c.p || Promise.resolve(c.d); if (!GK) return Promise.resolve(null);
+  let GIN = 0; const GST = {}; const GC = new Map(); const ginfo = (mint) => { const c = GC.get(mint), now = Date.now(); if (c && (now - c.t < 30000 || c.p)) return c.p || Promise.resolve(c.d); if (!GK || GIN >= 4) return Promise.resolve(c?.d || null); GIN++; /* at most 4 GMGN lookups at a time — the bots share the key */
     const q = new URLSearchParams({ chain: "sol", address: mint, timestamp: String(Math.floor(now / 1000)), client_id: crypto.randomUUID() });
-    const p = fetch("https://openapi.gmgn.ai/v1/token/info?" + q, { headers: { "X-APIKEY": GK }, signal: AbortSignal.timeout(4000) }).then((r) => r.ok ? r.json() : null).then((j) => { const d = j?.data ?? null; GC.set(mint, { t: Date.now(), d: d || c?.d || null }); if (GC.size > 500) GC.delete(GC.keys().next().value); return d || c?.d || null; }).catch(() => { GC.set(mint, { t: Date.now(), d: c?.d || null }); return c?.d || null; });
-    GC.set(mint, { t: c?.t || 0, d: c?.d || null, p }); return p; };
+    const p = fetch("https://openapi.gmgn.ai/v1/token/info?" + q, { headers: { "X-APIKEY": GK }, signal: AbortSignal.timeout(4000) }).then((r) => { GST[r.status] = (GST[r.status] || 0) + 1; return r.ok ? r.json() : null; }).then((j) => { const d = j?.data ?? null; GC.set(mint, { t: Date.now(), d: d || c?.d || null }); if (GC.size > 500) GC.delete(GC.keys().next().value); return d || c?.d || null; }).catch(() => { GC.set(mint, { t: Date.now(), d: c?.d || null }); return c?.d || null; });
+    GC.set(mint, { t: c?.t || 0, d: c?.d || null, p }); p.finally(() => { GIN--; }); return p; };
   const num = (v) => (v == null || v === "" || !isFinite(Number(v)) || Number(v) <= 0 ? null : Number(v));
   const gcap = (g) => { if (!g) return null; const mc = num(g.market_cap) ?? num(g.usd_market_cap); if (mc) return mc; const pr = num(g.price?.price) ?? num(g.price), sup = num(g.circulating_supply) ?? num(g.total_supply); return pr && sup ? pr * sup : null; };
   const gv5 = (g) => num(g?.price?.volume_5m) ?? num(g?.volume_5m);
@@ -119,7 +119,7 @@ a{color:#ff9f43!important}
         const frag = (id) => { const i = b.indexOf(`id="${id}"`); if (i < 0) return null; const s0 = b.lastIndexOf("<section", i), s1 = b.indexOf("</section>", i); return b.slice(b.indexOf(">", s0) + 1, s1); };
         const hdr = (b.match(/UK time[^<]*/) || [""])[0], top = (() => { const i = b.indexOf("Wallet SOL"); if (i < 0) return null; const s0 = b.lastIndexOf('<div class="grid4', i) >= 0 ? b.lastIndexOf("<div", b.lastIndexOf('<div class="stat"', i) - 1) : -1; return null; })();
         const stats = [...b.matchAll(/<div class="stat">([\s\S]*?)<\/div><\/div>/g)].slice(0, 4).map((m) => m[0]);
-        r.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" }); return r.end(JSON.stringify({ hdr, stats, active: frag("active"), top5: frag("top5"), latest: frag("latest") }));
+        r.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" }); return r.end(JSON.stringify({ gmgn: { status: GST, cached: [...GC.values()].filter((x) => x.d).length }, hdr, stats, active: frag("active"), top5: frag("top5"), latest: frag("latest") }));
       }
       b = b.replace("</body>", `<script>(function(){var busy=false,k=new URLSearchParams(location.search).get("k");function set(id,h){var e=document.getElementById(id);if(e&&h!=null&&e.innerHTML!==h){var t=e.querySelector(".tbl"),x=t?t.scrollLeft:0,y=t?t.scrollTop:0;e.innerHTML=h;var n=e.querySelector(".tbl");if(n){n.scrollLeft=x;n.scrollTop=y;}}}
 setInterval(function(){if(busy||document.hidden||document.activeElement&&document.activeElement.tagName==="BUTTON")return;busy=true;fetch("/live.json?k="+encodeURIComponent(k),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;var h=document.querySelector("header");if(h&&j.hdr)h.innerHTML=h.innerHTML.replace(/UK time[^<]*/,j.hdr);var st=document.querySelectorAll(".stat");j.stats.forEach(function(x,i){if(st[i]&&st[i].outerHTML!==x)st[i].outerHTML=x});set("active",j.active);set("top5",j.top5);set("latest",j.latest);}).catch(function(){}).then(function(){busy=false})},1000)})();</script></body>`);
