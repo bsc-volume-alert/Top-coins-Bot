@@ -22,3 +22,9 @@ test("watches held coins, then 60 min after sale, never prints the key", async (
   t += 3700e3; await h.tick(); assert.equal(h.w.has("M1"), false);
   assert.ok(!JSON.stringify(h.status()).includes("SECRETKEY"));
 });
+// 14 Dec 20:50 incident: a deploy reloaded SANTAHAT and HOMELESS without their HOLD setting and sold them. Every reload path must carry hold + trailHigh.
+import { readFileSync } from "node:fs";
+test("every position reload in trader.mjs carries HOLD and the trail", () => {
+  const src = readFileSync(new URL("./trader.mjs", import.meta.url), "utf8"), calls = src.match(/\b(?:E|this\.engine)\.restore\(\{[^}]*/g) || [];
+  assert.ok(calls.length >= 4); for (const c of calls) { assert.match(c, /hold: p\.hold/); assert.match(c, /trailHigh: p\.trailHigh/); }
+});
