@@ -287,6 +287,16 @@ http.createServer((q, r) => { const u = new URL(q.url, "http://x"); if (u.pathna
       if (!trader?.traders?.[0]?.armed?.()) return r.end(JSON.stringify({ ok: false, why: "bot is not armed" }));
       log(`[web] buy ${sol} SOL by hand · ${mint}`); return r.end(JSON.stringify(engine.manualBuy(mint, sol, Date.now())));
     }
+    if (u.pathname === "/hold") { /* 14 Dec 17:06 owner: switch automatic selling off / on for one held coin — POST only, page key required */
+      r.writeHead(q.method === "POST" ? 200 : 405, { "content-type": "application/json", "cache-control": "no-store" });
+      if (q.method !== "POST") return r.end(JSON.stringify({ ok: false, why: "POST only" }));
+      const mint = String(u.searchParams.get("mint") || ""), on = u.searchParams.get("on") === "1", e = engine.engines?.find((x) => x.pos?.mint === mint);
+      if (!e || e.pos.entry == null) return r.end(JSON.stringify({ ok: false, why: "not held" }));
+      if (e.pos.exiting) return r.end(JSON.stringify({ ok: false, why: "already selling" }));
+      e.pos.hold = on; if (!on) e.pos.trailHigh = e.pos.last ?? e.pos.entry;
+      const tr = engine.traders?.[engine.engines.indexOf(e)]; if (tr?.p) { tr.p.hold = on; tr.p.trailHigh = e.pos.trailHigh; try { tr.persist(); } catch {} }
+      log(`[web] auto-sell ${on ? "OFF (hold)" : "back ON"} · ${mint}`); return r.end(JSON.stringify({ ok: true, why: on ? "auto-sell off — holding" : "auto-sell back on (35% from now)" }));
+    }
     if (u.pathname === "/sell") { /* 14 Dec 01:36 owner: instant sell (100%) of a held coin — POST only, page key required; uses the bot's normal sale path */
       r.writeHead(q.method === "POST" ? 200 : 405, { "content-type": "application/json", "cache-control": "no-store" });
       if (q.method !== "POST") return r.end(JSON.stringify({ ok: false, why: "POST only" }));
