@@ -1,1 +1,1 @@
-kq0288v burst_gmgn429.mjs DB 2026-12-14T02h05
+kq0289v gmgn_plan.mjs DB
