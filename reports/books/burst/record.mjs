@@ -157,6 +157,7 @@ export class Recorder {
     const fees = vals.fees = figure(v.total_fee);
     // A known failed limit would have blocked the entry even with full data.
     if (top10 != null && top10 < lim.top10) return finish(`top 10 hold ${(top10 * 100).toFixed(1)}% (needs ${Number((lim.top10 * 100).toFixed(6))}%+)`);
+    if (lim.twitter && !String(v.link?.twitter_username ?? "").trim()) return finish("no Twitter link on GMGN"); /* owner 14 Dec 10:11: no Twitter link, no buy — every book */
     if (lim.bundle != null && bundle != null && bundle < lim.bundle) return finish(`bundlers ${(bundle * 100).toFixed(1)}% (needs ${Number((lim.bundle * 100).toFixed(6))}%+)`);
     if (lim.fees != null && fees != null && fees < lim.fees) return finish(`fees ${fees.toFixed(1)} SOL (needs ${lim.fees}+)`);
     const missing = [];
