@@ -1,0 +1,7 @@
+// READ-ONLY: everything the bot logged today for a coin ticker (recorder stream/gmgn/filter rows, signals, skips) — to see why it was or wasn't bought.
+import { readFileSync, existsSync } from "node:fs"; const sym = (process.argv[3] || "").toLowerCase(), D = "/root/burst/data/";
+const rd = (f) => existsSync(D + f) ? readFileSync(D + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean) : [];
+const R = rd("record.jsonl"); const mints = new Set(R.filter((r) => String(r.info?.symbol || r.sym || "").toLowerCase() === sym).map((r) => r.mint));
+console.log("mints: " + [...mints].join(", "));
+for (const r of R.filter((r) => mints.has(r.mint))) { const i = r.info || {}, st = i.stat || {}; console.log(new Date(r.t).toISOString().slice(11, 19) + " " + r.kind + " " + (r.kind === "gmgn" ? `top10 ${(st.top_10_holder_rate * 100).toFixed(1)}% twitter ${i.link?.twitter_username || "-"} holders ${st.holder_count}` : JSON.stringify({ book: r.book, skipped: r.skipped, buyers10s: r.buyers10s, net10s: r.net10s, move10s: r.move10s, buyers: r.buyers, net: r.net, why: r.why, pass: r.pass, reason: r.reason }).slice(0, 260))); }
+for (const f of ["signals.jsonl", "skipped.jsonl", "blocked.jsonl", "gmgn-blocks.jsonl"]) { const a = rd(f).filter((x) => mints.has(x.mint)); if (a.length) { console.log(f + ": " + a.length); for (const x of a.slice(-5)) console.log("  " + JSON.stringify(x).slice(0, 300)); } }
