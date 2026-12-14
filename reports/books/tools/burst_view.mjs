@@ -13,7 +13,7 @@ if (cmd === "start" || cmd === "stop") {
   mkdirSync("/root/burst-view", { recursive: true }); copyFileSync(me, "/root/burst-view/view.mjs");
   pm2(["delete", "burst-view"]); console.log(pm2(["start", "/root/burst-view/view.mjs", "--name", "burst-view", "--max-memory-restart", "150M", "--", "x", "serve"]).slice(-600));
   await new Promise((r) => setTimeout(r, 2500));
-  try { const k = readFileSync("/root/jd/.key", "utf8").trim(); const r = await fetch("http://127.0.0.1:8790/?k=" + encodeURIComponent(k)); const b = await r.text(); console.log(`check: HTTP ${r.status} · ${(b.length / 1024).toFixed(0)} KB · scripts left ${(b.match(/<script/gi) || []).length}`); } catch (e) { console.log("check failed: " + e.message); }
+  try { const k = readFileSync("/root/jd/.key", "utf8").trim(); const r = await fetch("http://127.0.0.1:8790/?k=" + encodeURIComponent(k)); const b = await r.text(); console.log(`check: HTTP ${r.status} · ${(b.length / 1024).toFixed(0)} KB · scripts left ${(b.match(/<script/gi) || []).length}`); const i = b.indexOf('id="active"'); console.log("open positions: " + b.slice(i, b.indexOf("</section>", i)).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 600)); } catch (e) { console.log("check failed: " + e.message); }
   process.exit(0);
 }
 if (cmd === "serve") {
