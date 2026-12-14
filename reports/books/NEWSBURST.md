@@ -318,3 +318,9 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
 - But on our 66 real trades on 24 h+ coins, a high top 10 did NOT pick winners: top 10 ≥ 14% → 36 trades, 3 won, −0.300 SOL; 12–14% → 4, 1 won, −0.086; < 12% → 7, 2 won, −0.069; no reading → 19, 5 won, −0.041 (BOUNCER 3.18x is here). 24 h+ overall: 66 trades, 11 won, ≈ −0.50 SOL.
 - Conclusion: a 14% top-10 filter on 24 h+ coins would have kept mostly the losers; not adopted. The bigger issue is that 24 h+ entries lose overall.
 - 14 Dec 10:05–10:16 rules (owner): coins 24 h+ old need GMGN top 10 over 9% (F24_LIM; was no filter); every book and age needs a Twitter link on GMGN (info.link.twitter_username; 75% of 441 recorded coins have one). Before: with Twitter 65 trades, 12 won, −0.144 SOL; no Twitter 18, 5 won, −0.102; no GMGN reading 31, 8 won, −0.154. 24 h+ coins under 9% top 10: 7 trades, 2 won, −0.069. Daily loss limit off (09:43, dayLoss 1000). Release 896aa6eb, armed 10:16. Fast-coins page box: top 10 over 7%.
+- 14 Dec 12:17 after-sale study (tools/burst_aftersale.mjs close mode, GMGN 5-min candle CLOSES, 127 trades; high mode was spoiled by one-trade spikes, e.g. NBR 35,815x):
+  - Trailing-stop sales (75): within 30 min 11 rose 1.5x+ above our sale price; 15 later went above 2x our BUY within 6 h (Win 6.3x, Thingy-Bob 5.3x, SERBS 4.8x, Starknet 4.2x). Net −0.184.
+  - 60 s quiet-exit sales (43): only 2 rose 1.5x+ within 30 min; 6 later beat 2x our buy (WONDER, TA, MUTATE…), mostly hours later. Net +0.137 (popferret +0.352 is a quiet exit).
+  - Momentum by exit: trailing 33 trades −0.220 (7 later beat 2x buy); quiet 25 trades +0.177.
+  - Losers (99): 62 later touched break-even, 16 touched 1.5x, 10 touched 2x within 6 h.
+  - Momentum by fastest window: 5-min-only 43 trades, 7 won, −0.322; ≤1 min 30 trades, 8 won, +0.198. Net ≥20 SOL at signal +0.072 (36) vs <20 SOL −0.197 (37).
