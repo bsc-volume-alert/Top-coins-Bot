@@ -280,7 +280,7 @@ const multipleFormat = new Intl.NumberFormat("en-GB", {
 });
 function gmgnPanel(g, { metric, markedCoin, tag, time }) {
   if (!g) return "";
-  const entries = Array.isArray(g.rows) ? g.rows.slice(0, 150) : [];
+  const entries = Array.isArray(g.rows) ? g.rows.slice(0, 25) : []; /* 14 Dec 00:08: 150 rows made the page 381 KB and crashed the iPad on 1.5 s refreshes — full list stays in the JSON download */
   const headers = ["Coin", "Book", "Why blocked", "Signal · UK", "Signal SOL/token", "Peak · 5 min", "Coverage", "Milestones", "Bought later · UK"];
   const rows = entries.map(r => {
     const status = Object.hasOwn(coverage, r.status) ? r.status : "unknown";
@@ -320,7 +320,7 @@ function gmgnPanel(g, { metric, markedCoin, tag, time }) {
     ${g.historical > 0 || entries.some(r => r.historical || r.backfilled) ? '<p class="guard caption">Historical entries came from earlier records. Their five-minute price coverage is unavailable.</p>' : ""}
     ${table(headers, rows, g.error ? "No records available." : "No GMGN data blocks recorded under the current rules.")}
     <p class="note">The peak compares the highest observed median with that signal’s price over the next five minutes. A buy during that window ends the watch early. Each median uses three to five fresh trades of at least 0.05 SOL, excluding this wallet. Each coin reaching 1.5× counts once. Complete coverage requires at least three trades per minute and no feed gaps.</p>
-    <p class="note">✓ Observed · – Not observed with complete coverage · ? Still watching or missing data. These price observations do not establish an achievable fill or profit. Showing up to 150 recent entries.</p>
+    <p class="note">✓ Observed · – Not observed with complete coverage · ? Still watching or missing data. These price observations do not establish an achievable fill or profit. Showing the 25 most recent entries.</p>
   </section>`;
 }
 
@@ -540,7 +540,10 @@ function strategyPage(s, { MC, dur, age, coin, links, boardCard }) {
       try {
         const r = await fetch(location.href, {cache:"no-store",signal:AbortSignal.timeout(10000)});
         if (!r.ok) return;
-        const next = new DOMParser().parseFromString(await r.text(), "text/html");
+        const text = await r.text();
+        if (text === window.__lastPage) return;
+        window.__lastPage = text;
+        const next = new DOMParser().parseFromString(text, "text/html");
         if (!next.querySelector("#momentum-summary")) return;
         const y = scrollY;
         const tableKey = el => el.closest("details[id],section[id]")?.id || "board";
