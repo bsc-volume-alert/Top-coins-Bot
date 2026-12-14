@@ -1,1 +1,1 @@
-kq0286v burst_flag.mjs DB on 0c3e7cf25e005dc1920ae5f24d77507011befd3c carry-all
+kq0287v burst_view.mjs DB start
