@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync, renameSync } from "node:fs";
 
 const DS = "https://api.dexscreener.com/tokens/v1/elysium/", GT = "https://api.geckoterminal.com/api/v2/networks/elysium/pools/";
 const DS_S = 60, GT_GAP_MS = 6000, GT_EVERY_S = 6 * 3600, MAX = 300;
-const B = { t: 0, c: {}, err: 0, lastErr: "", gtT: 0, gtErr: "", gtOk: 0 }; // c[token] = { sym, px, mc, pc1, pc6, pc, quiet1, born, pool, liq, t, p7, l7, t7, pc7 }
+const B = { t: 0, c: {}, miss: {}, err: 0, lastErr: "", gtT: 0, gtErr: "", gtOk: 0 }; // c[token] = { sym, px, mc, pc1, pc6, pc, quiet1, born, pool, liq, t, p7, l7, t7, pc7 }
 let FILE = null, log = () => {}, want = () => [], dirty = false;
 const now = () => Math.floor(Date.now() / 1000), nap = (ms) => new Promise((r) => setTimeout(r, ms)), low = (s) => String(s || "").toLowerCase();
 const num = (v) => (v == null || v === "" || !isFinite(+v) ? null : +v);
@@ -34,7 +34,8 @@ async function dsRound() {
           pc1: num(pc.h1) ?? 0, pc6: num(pc.h6) ?? 0, pc: num(pc.h24) ?? 0, quiet1: num(pc.h1) == null, quiet24: num(pc.h24) == null,
           born: first.has(tk) ? Math.floor(first.get(tk) / 1000) : o.born || null, pool: low(p.pairAddress), liq: num(p.liquidity?.usd) || 0, t: now() };
         if (o.pool && o.pool !== n.pool) { n.p7 = null; n.t7 = 0; n.pc7 = null; } // biggest pool changed: read its 7-day candles again
-        p7Set(n); B.c[tk] = n; dirty = true; }
+        p7Set(n); B.c[tk] = n; delete B.miss[tk]; dirty = true; }
+      for (const tk of part) if (!pairs.has(tk)) B.miss[tk] = now(); // DexScreener has no pool with a price for this coin
       B.err = 0;
     } catch (e) { B.err++; B.lastErr = String(e?.message || e).slice(0, 60); if (B.err === 1 || B.err % 30 === 0) log("price book: DexScreener read failed", B.lastErr); }
     await nap(1200);
@@ -61,11 +62,13 @@ function save() { if (!FILE || !dirty) return; try { writeFileSync(FILE + ".tmp"
 
 export function pxStart({ file, wanted, logf }) {
   FILE = file || null; if (typeof wanted === "function") want = wanted; if (typeof logf === "function") log = logf;
-  try { const j = JSON.parse(readFileSync(FILE, "utf8")); if (j && j.c) Object.assign(B.c, j.c); } catch {}
+  try { const j = JSON.parse(readFileSync(FILE, "utf8")); if (j && j.c) Object.assign(B.c, j.c); if (j && j.miss) Object.assign(B.miss, j.miss); } catch {}
   (async () => { await nap(20000); for (;;) { try { await dsRound(); } catch {} const until = now() + DS_S; while (now() < until) { let did = false; try { did = await gtOne(); } catch {} await nap(did ? GT_GAP_MS : 5000); } save(); } })();
   log("price book: on (DexScreener every 60 s for price / market cap / 1 h / 6 h / 24 h; GeckoTerminal candles for 7 d)");
 }
 
 // a reading counts only if it is under 15 minutes old
 export function pxGet(token) { const o = B.c[low(token)]; return o && now() - (o.t || 0) < 900 ? o : null; }
+// the time DexScreener last answered that it has no trading pool for this coin (null if it has one, or was not asked)
+export function pxMiss(token) { const t = B.miss[low(token)]; return t && now() - t < 900 ? t : null; }
 export function pxStatus() { const T = now(), all = Object.values(B.c), fresh = all.filter((o) => T - (o.t || 0) < 900).length, d7 = all.filter((o) => o.pc7 != null && T - (o.t || 0) < 900).length; return { t: B.t, fresh, d7, err: B.err, lastErr: B.lastErr, gtErr: B.gtErr }; }
