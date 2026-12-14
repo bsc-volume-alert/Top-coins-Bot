@@ -276,6 +276,16 @@ setInterval(() => {
   } catch {}
 }, 3000);
 http.createServer((q, r) => { const u = new URL(q.url, "http://x"); if (u.pathname === "/health") { r.writeHead(200, { "content-type": "application/json" }); return r.end(JSON.stringify({ ok: !!release && feedOK(Date.now()) })); } if (!KEY) { r.writeHead(503); return r.end("no site key on the server — page closed"); } if (u.searchParams.get("k") !== KEY) { r.writeHead(403); return r.end("key needed"); } try {
+    if (u.pathname === "/sell") { /* 14 Dec 01:36 owner: instant sell (100%) of a held coin — POST only, page key required; uses the bot's normal sale path */
+      r.writeHead(q.method === "POST" ? 200 : 405, { "content-type": "application/json", "cache-control": "no-store" });
+      if (q.method !== "POST") return r.end(JSON.stringify({ ok: false, why: "POST only" }));
+      const mint = String(u.searchParams.get("mint") || ""), e = engine.engines?.find((x) => x.pos?.mint === mint);
+      if (!e) return r.end(JSON.stringify({ ok: false, why: "not held" }));
+      if (e.pos.entry == null) return r.end(JSON.stringify({ ok: false, why: "buy not filled yet" }));
+      if (e.pos.exiting) return r.end(JSON.stringify({ ok: false, why: "already selling" }));
+      log(`[web] sell by hand · ${mint}`); e.exit("sold by hand", e.pos.last ?? e.pos.entry, Date.now());
+      return r.end(JSON.stringify({ ok: true, why: "sale sent" }));
+    }
     if (u.pathname === "/gmgn-blocks.json") {
       r.writeHead(200, { "content-type":"application/json", "cache-control":"no-store",
         "content-disposition":'attachment; filename="gmgn-blocks.json"' });

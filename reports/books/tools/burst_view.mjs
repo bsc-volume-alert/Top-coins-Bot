@@ -35,6 +35,11 @@ a{color:#ff9f43!important}
 </style>`, FIX = `<style>html{overflow:visible!important;overscroll-behavior:auto!important}body{overflow-x:clip!important;overflow-y:visible!important;overscroll-behavior:auto!important}main{overflow:visible!important}</style>`;
   http.createServer(async (q, r) => {
     const u = new URL(q.url, "http://x"), k = key();
+    if (k && u.searchParams.get("k") === k && u.pathname === "/sell" && q.method === "POST") {
+      const mint = String(u.searchParams.get("mint") || "").replace(/[^A-Za-z0-9]/g, "");
+      let msg = "no answer"; try { const up = await fetch("http://127.0.0.1:8791/sell?k=" + encodeURIComponent(k) + "&mint=" + mint, { method: "POST", signal: AbortSignal.timeout(8000) }); const j = await up.json().catch(() => null); msg = j ? (j.ok ? "Sale sent" : "Not sold: " + j.why) : "the bot does not have the sell button yet (installs when no coin is held)"; } catch (e) { msg = "error: " + e.message; }
+      r.writeHead(303, { location: "/?k=" + encodeURIComponent(k) + "&msg=" + encodeURIComponent(msg) }); return r.end();
+    }
     if (!k || u.searchParams.get("k") !== k || u.pathname !== "/") { r.writeHead(404); return r.end("not found"); }
     try {
       const up = await fetch("http://127.0.0.1:8791/?k=" + encodeURIComponent(k), { signal: AbortSignal.timeout(10000) });
@@ -71,12 +76,13 @@ a{color:#ff9f43!important}
             const rows = sec.slice(sec.indexOf(">", tb0) + 1, tb1).split(/(?=<tr[\s>])/).filter((x) => /^<tr/.test(x)).map((tr) => {
               const c = [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1]); if (c.length < 14) return tr;
               const e = usd(c[4]), now = usd(c[5]), hi = usd(c[6]);
-              return `<tr><td>${c[0]}<div style="font-size:.85em;margin-top:2px">${c[13]}</div></td><td>${c[1]}<div style="font-size:.8em;opacity:.7">${c[8]}</div></td><td>${c[4]}</td><td>${c[5]}${col(pc(now, e))}</td><td>${c[6]}${col(pc(hi, e))}</td><td>${c[11]}</td><td style="opacity:.6">Sell — coming</td></tr>`; });
+              return `<tr><td>${c[0]}<div style="font-size:.85em;margin-top:2px">${c[13]}</div></td><td>${c[1]}<div style="font-size:.8em;opacity:.7">${c[8]}</div></td><td>${c[4]}</td><td>${c[5]}${col(pc(now, e))}</td><td>${c[6]}${col(pc(hi, e))}</td><td>${c[11]}</td>${(() => { const mm = c[0].match(/token\/([A-Za-z0-9]+)/), mint = mm ? mm[1] : ""; const sym = c[0].replace(/<[^>]+>/g, "").trim().split(/\s/)[0]; return mint ? `<td><form method="post" action="/sell?k=${encodeURIComponent(k)}&mint=${mint}" onsubmit="return confirm('Sell ALL of ${sym.replace(/['"<>]/g, "")} now?')" style="margin:0"><button style="background:#ff3b6b;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:800;font-size:1em;cursor:pointer">SELL 100%</button></form></td>` : "<td></td>"; })()}</tr>`; });
             const tbl = `<table><thead><tr><th>Coin</th><th>Book</th><th>Bought at</th><th>Now</th><th>Highest</th><th>Age at buy</th><th></th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
             const h2end = sec.indexOf("</h2>") + 5; b = b.slice(0, i) + sec.slice(0, h2end) + `<div class="tbl">${tbl}</div>` + b.slice(j); } } }
       { const hi = b.indexOf("<h2>Reading the results</h2>"); if (hi > 0) { const s0 = b.lastIndexOf("<section", hi), s1 = b.indexOf("</section>", hi) + 10; b = b.slice(0, s0) + b.slice(s1); } } /* owner 01:20: removed */
       { const m0 = b.indexOf("<main"), m1 = b.indexOf("</main>"); if (m0 > 0 && m1 > m0) b = b.slice(0, m0) + b.slice(m0, m1).replace(/(>[^<]*?)\$\s?(\d[\d,]*(?:\.\d+)?)\s?([KMB])(?![A-Za-z])/g, (_, pre, n, u) => `${pre}<span class="mc">${n}<span class="u">${u}</span></span>`) + b.slice(m1); } /* owner 01:20: market caps without $ */
       b = b.replace("</head>", FONTS + FIX + "</head>").replace(/Refreshes in place every 1\.5 seconds\.|Page updates itself every 1\.5 s\./g, "Viewer copy · press reload for fresh figures.");
+      { const msg = u.searchParams.get("msg"); if (msg) b = b.replace("<main", `<div style="margin:10px 16px;padding:10px 14px;border-radius:10px;background:#2a1640;color:#ffd166;font-weight:700">${msg.replace(/[<>&"']/g, "")}</div><main`); }
       r.writeHead(up.status, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }); r.end(b);
     } catch (e) { r.writeHead(502, { "content-type": "text/plain" }); r.end("the bot's page did not answer: " + e.message); }
   }).listen(8790);
