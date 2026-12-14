@@ -1,1 +1,1 @@
-kq0266v burst_release_status.mjs DB
+kq0267v burst_view.mjs DB start
