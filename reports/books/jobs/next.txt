@@ -1,1 +1,1 @@
-kq0318v burst_deploy.mjs DB ddf07f7853a2ad1f43db9dfa8601884862211587 c65d00a9babd carry-all
+kq0319v burst_flag.mjs DB on ddf07f7853a2ad1f43db9dfa8601884862211587 carry-all
