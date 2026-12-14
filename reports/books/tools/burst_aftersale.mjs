@@ -10,7 +10,7 @@ for (const t of T) { const buy = t.fillT || t.t, sold = t.exitT, end = Math.min(
   if (!Array.isArray(L) || !L.length) { rows.push({ t, ok: false }); continue; }
   const c = L.map((x) => ({ t: x.time, h: +x.high, o: +x.open, c: +x.close })).sort((a, b) => a.t - b.t);
   const at = (ts) => (c.filter((x) => x.t <= ts).at(-1) || c[0]); const pBuy = at(buy).c || at(buy).o, pSold = at(sold).c;
-  const hi = (a, b) => Math.max(0, ...c.filter((x) => x.t + 300e3 > a && x.t <= b).map((x) => x.h));
+  const hi = (a, b) => Math.max(0, ...c.filter((x) => x.t + 300e3 > a && x.t <= b).map((x) => (process.argv[3] === "close" ? x.c : x.h)));
   rows.push({ t, ok: true, why: String(t.why || "").replace(/\d+%/, "35%"), book: t.signal?.book || "classic", ageH: (buy - t.created) / 3600e3, xHold: hi(buy, sold) / pBuy, x30: hi(sold, sold + 1800e3) / pSold, x6h: hi(sold, end) / pSold, xBuy6h: hi(sold, end) / pBuy, pnl: Number(t.pnl) }); }
 const ok = rows.filter((r) => r.ok); say(`trades ${rows.length} · with GMGN candles ${ok.length}`);
 const grp = (n, a) => { if (!a.length) return say(`${n}: none`); const f = (k, x) => a.filter((r) => r[k] >= x).length; say(`${n.padEnd(30)} ${String(a.length).padStart(3)} · after sale went 1.5x+ of sale price: 30 min ${f("x30", 1.5)}, 6 h ${f("x6h", 1.5)} · 2x+: 30 min ${f("x30", 2)}, 6 h ${f("x6h", 2)} · later beat 2x our BUY ${f("xBuy6h", 2)} · net ${a.reduce((s, r) => s + r.pnl, 0).toFixed(4)}`); };
