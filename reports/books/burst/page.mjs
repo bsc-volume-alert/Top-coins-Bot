@@ -57,7 +57,7 @@ function safeSocial(value) {
   } catch { return false; }
 }
 
-const BOOKS = { momentum: "Momentum", independent: "Independent Growth", classic: "Classic" };
+const BOOKS = { momentum: "Momentum", independent: "Independent Growth", classic: "Classic", slow: "Slow climb", momentum5: "Momentum 5" };
 const bookName = key => Object.hasOwn(BOOKS, key) ? BOOKS[key] : key ? "Unattributed" : "Classic";
 const numeric = Number.isFinite;
 const num = (n, places = 0) => numeric(n) ? n.toFixed(places) : "—";
@@ -87,7 +87,7 @@ header{z-index:4}section{scroll-margin-top:90px}
 .pair .grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
 .stat{padding:8px 0;border-top:1px solid var(--line)}
 .amount{font-size:clamp(14px,1.65vw,21px);font-weight:700;letter-spacing:-.04em}
-.momentum{--accent:var(--acc)}.independent{--accent:#ff94ca}
+.momentum{--accent:var(--acc)}.independent{--accent:#ff94ca}.slow{--accent:#7ee0a1}.momentum5{--accent:#ffb84d}
 .booktag{display:inline-block;color:var(--accent,var(--mut));font-weight:bold}
 .milestones{display:flex;flex-wrap:wrap;gap:6px 15px;margin-top:6px}
 .milestones b{color:var(--accent)}
@@ -397,7 +397,7 @@ function strategyPage(s, { MC, dur, age, coin, links, boardCard }) {
     const rows = current.filter(r => bookOf(r) === key);
     const nOpen = opens.filter(r => bookOf(r) === key).length;
     const nSignals = signals.filter(r => bookOf(r) === key).length;
-    const description = key === "classic" ? "The original single-window entry. New strategies have priority when they also qualify." : key === "momentum" ? "Looks for a rise in price, distinct buying addresses and net SOL buying in the same window." :
+    const description = key === "classic" ? "The original single-window entry. New strategies have priority when they also qualify." : key === "momentum" ? "Fast burst: 6+ buyers in 3 s, then in 3 s/10 s/30 s/1 min: 10+ buyers, +20 SOL net, +10% price." : key === "slow" ? "Slow climb, coins under 24 h: 3+ buyers in 3 s, then over 5 min: 10+ buyers, +15 SOL net, +10% price. Sells on a 50% trailing stop." : key === "momentum5" ? "Looser fast burst: 3+ buyers in 3 s, then in 3 s/10 s/30 s/1 min: 5+ buyers, +20 SOL net, +10% price. Lowest priority." :
       "Adds checks for buyer groups and growth in observed holders. Group estimates cannot prove identity.";
     const byAge = BANDS.map(([name]) => {
       const subset = rows.filter(r => ageBand(r) === name);

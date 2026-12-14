@@ -33,6 +33,13 @@ export class Pool {
     if (holder || this.shared.claims.has(s.mint) || (last != null && now - last < cfg.cooldownMs)) return null;
     const sig = this.strategy.decide(event, accepted);
     if (!sig) return null;
+    if (sig.book === "slow") { /* slow climb: coins under 24 h old only (owner 14 Dec 12:24) */
+      const cr = this.engines[0].ageOf?.(s.mint);
+      if (!(Number.isFinite(cr) && cr > 0 && s.t - cr < 24 * 3600e3)) {
+        if (!sig.matches.includes("momentum5")) return null;
+        sig.book = "momentum5"; sig.exit = { ...sig.exit, stop: this.engines[0].cfg.stop };
+      }
+    }
     const occupied = this.engines.filter((e, k) => e.pos || this.traders[k]?.p).length;
     const free = occupied < this.capacity ? this.engines.find((e, k) => k < this.capacity && !e.pos && !this.traders[k]?.p) : null;
     const slot = free ?? this.engines.at(-1);

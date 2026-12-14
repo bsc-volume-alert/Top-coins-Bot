@@ -28,7 +28,7 @@ function setup(mode = "both", capacity = 3) {
   return { strategy, logs, buys, sells, pool, trade, burst, establish };
 }
 
-for (const [seconds, oldest] of [[3, 3000], [10, 3001], [30, 10001], [60, 30001], [300, 300000]]) {
+for (const [seconds, oldest] of [[3, 3000], [10, 3001], [30, 10001], [60, 30001]]) { /* 14 Dec: Momentum windows end at 1 minute */
   test("earliest complete rolling window " + seconds + "s, one order per mint across all slots", () => {
     const w = setup();
     w.trade({ t: NOW - oldest });
@@ -45,6 +45,16 @@ for (const [seconds, oldest] of [[3, 3000], [10, 3001], [30, 10001], [60, 30001]
     assert.equal(w.pool.positions().length, 1);
   });
 }
+
+test("14 Dec: Momentum no longer uses the 5-minute window — it waits for 10 buyers inside 3 s", () => {
+  const w = setup();
+  w.trade({ t: NOW - 300000 });
+  w.burst(12);
+  assert.equal(w.buys.length, 1);
+  assert.equal(w.buys[0].book, "momentum");
+  assert.equal(w.buys[0].windowS, 3);
+  assert.equal(w.buys[0].slot, 1011);
+});
 
 test("no five-minute overflow, late or isolated prints reviving an old burst", () => {
   const w = setup();
@@ -66,7 +76,7 @@ test("same evidence qualifies both books, one Independent Growth entry, excludes
   w.burst();
   const [sig] = w.buys;
   assert.equal(sig.book, "independent");
-  assert.deepEqual(sig.matches, ["classic", "momentum", "independent"]);
+  assert.deepEqual(sig.matches, ["classic", "momentum", "slow", "momentum5", "independent"]);
   assert.equal(sig.evidence.establishedRetainedGroups, 3);
   assert.equal(sig.evidence.newlySeen, 7);
   assert.equal(sig.evidence.holderNet, 10);
@@ -174,7 +184,7 @@ test("35% trail runs through every profit milestone, ignores same-slot prints an
     assert.equal(w.pool.pos.high, price);
   }
   const counts = levelCounts([{ signal: w.buys[0], entry: 100, high: w.pool.pos.high }]);
-  assert.deepEqual(counts.map(x => x.reached), [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]);
+  assert.deepEqual(counts.map(x => x.reached), [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
   for (let j = 0; j < 6; j++) w.trade({ price: 260, slot: 1600 });
   assert.deepEqual(w.sells, ["fell 35% from its high"]);
 });
@@ -265,12 +275,23 @@ test("new rules take priority, keep the Classic tick, and share one holding", ()
   }
 });
 
-test("a longer new-only window never gets a Classic check mark", () => {
+test("a longer new-only window never gets a Classic check mark (14 Dec: only 4 buyers in 3 s → not Momentum; slow climb takes it on a young coin)", () => {
   const w = setup("all");
   w.burst(6, { t: NOW - 20000 });
   w.burst(4);
   assert.equal(w.buys.length, 1);
-  assert.equal(w.buys[0].book, "momentum");
+  assert.equal(w.buys[0].book, "slow");
+  assert.equal(w.buys[0].exit.stop, 0.5);
   assert.equal(w.buys[0].classicStats, null);
-  assert.deepEqual(w.buys[0].matches, ["momentum"]);
+  assert.deepEqual(w.buys[0].matches, ["slow", "momentum5"]);
+});
+
+test("14 Dec: slow climb is for coins under 24 h — an older coin falls back to Momentum 5 on the 35% stop", () => {
+  const w = setup("all");
+  w.pool.ageOf = () => NOW - 30 * 3600e3;
+  w.burst(6, { t: NOW - 20000 });
+  w.burst(4);
+  assert.equal(w.buys.length, 1);
+  assert.equal(w.buys[0].book, "momentum5");
+  assert.equal(w.buys[0].exit.stop, 0.35);
 });

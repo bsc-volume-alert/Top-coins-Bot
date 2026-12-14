@@ -54,7 +54,7 @@ export class Burst {
   // The decision to exit is independent of the entry gate and book. When we
   // only know the fill slot, a print in that slot cannot prove post-fill order.
   mark(s, recv) {
-    const p = this.pos, cfg = this.cfg;
+    const p = this.pos, cfg = p?.sig?.exit?.stop ? { ...this.cfg, stop: p.sig.exit.stop } : this.cfg; /* 14 Dec: each book can carry its own stop (slow climb 50%) */
     if (!p || p.mint !== s.mint || !(s.sol >= cfg.minSol) || s.owner === cfg.self) return;
     if (p.entry == null) {
       p.last = s.price;
