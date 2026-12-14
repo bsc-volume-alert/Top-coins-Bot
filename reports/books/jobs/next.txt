@@ -1,1 +1,1 @@
-kq0290v burst_view.mjs DB start
+kq0291v gmgn_plan.mjs DB
