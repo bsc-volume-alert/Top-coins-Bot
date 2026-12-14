@@ -1,1 +1,1 @@
-kq0305v burst_trades.mjs DB
+kq0306v gmgn_plan.mjs DB
