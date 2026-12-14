@@ -1,1 +1,1 @@
-kq0337v burst_momwin.mjs DB
+kq0338v burst_bysym.mjs DB two
