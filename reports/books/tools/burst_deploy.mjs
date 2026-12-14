@@ -6,7 +6,7 @@ import { copyFileSync, mkdirSync, readFileSync, readdirSync, renameSync, statSyn
 import { setTimeout as sleep } from "node:timers/promises";
 import { performance } from "node:perf_hooks";
 
-const sha = process.argv[3], expected = process.argv[4], carryBook = process.argv[5] === "carry-book", carry = process.argv[5] === "carry-one" || carryBook; /* carry-book: owner approved 14 Dec 02:16 — carry one held book coin (BEAT) through the upgrade so the new Sell button can sell it */
+const sha = process.argv[3], expected = process.argv[4], carryBook = process.argv[5] === "carry-book", carryAll = process.argv[5] === "carry-all", carry = process.argv[5] === "carry-one" || carryBook; /* carry-all: owner approved 14 Dec 03:00 — keep trading through updates; every held coin of any book is carried and restored from its position file */ /* carry-book: owner approved 14 Dec 02:16 — carry one held book coin (BEAT) through the upgrade so the new Sell button can sell it */
 const D = "/root/burst", REL = `${D}/releases/${sha}`;
 const RAW = `https://raw.githubusercontent.com/bsc-volume-alert/Top-coins-Bot/${sha}/reports/books/`;
 const read = file => readFileSync(file, "utf8").trim();
@@ -109,6 +109,19 @@ function eligible(list) {
 }
 
 async function waitForExits() {
+  if (carryAll) {
+    const deadline = performance.now() + 300_000, key = l => l.map(p => p.mint + "|" + p.buySig + "|" + p.entry).sort().join(",");
+    let since = null, last = null;
+    while (performance.now() < deadline) {
+      const list = positions(), now = Date.now(), orders = history("orders");
+      const settled = list.every(p => p?.state === "open" && typeof p.buySig === "string" && p.entry > 0 && !p.exitWhy && !p.sellSentT && !p.sellSigs?.length) &&
+        !orders.some(o => o.result === "submitted" && now - o.t < 120_000);
+      const k = settled ? key(list) : null;
+      if (k != null && k === last) { if (performance.now() - since >= 4000) return list.length ? list : null; } else { last = k; since = performance.now(); }
+      await sleep(1000);
+    }
+    requireCheck(false, "held coins were mid-order for 5 minutes");
+  }
   const deadline = performance.now() + 300_000;
   let since = null, hold = null, flatOnly = !carry;
   while (performance.now() < deadline) {
@@ -137,6 +150,7 @@ async function waitForExits() {
 
 // Recheck after every slow operation and capture the most recent trailing high.
 function recheck(hold) {
+  if (carryAll) { const list = positions(); requireCheck(list.every(p => p?.state === "open" && !p.exitWhy && !p.sellSigs?.length), "a held coin started selling before restart"); return list.length ? list : null; }
   const list = positions(), latest = hold && eligible(list);
   requireCheck(hold ? same(latest, hold) : !list.length, "position changed before restart");
   return latest;
@@ -144,6 +158,12 @@ function recheck(hold) {
 
 function restored(pid, hold, at) {
   const list = positions();
+  if (carryAll) {
+    const s = JSON.parse(read(D + "/data/readiness.json")), now = Date.now();
+    return s.pid === pid && s.commit === sha && Number.isSafeInteger(s.t) && s.t >= at && now - s.t <= 10_000 && s.paused === false &&
+      s.armed === false && s.healthy === true && Array.isArray(s.held) && s.held.length === list.length && s.active === list.length &&
+      list.every(p => s.held.some(h => h.entry === p.entry && h.fillT === p.fillT && (h.state === "open" || h.state === "selling")));
+  }
   if (!hold) return !list.length;
   const s = JSON.parse(read(D + "/data/readiness.json")), now = Date.now();
   if (s.pid !== pid || s.commit !== sha || !Number.isSafeInteger(s.t) || s.t < at ||
@@ -254,7 +274,7 @@ async function upgrade() {
   phase = "could not disarm";
   writeFileSync(D + "/LIVE", "off\n");
   disarmed = true;
-  console.log(carry ? "LIVE off. Checking Classic handover or flat state." : "LIVE off. Waiting for all positions to clear.");
+  console.log(carryAll ? "LIVE off. Carrying every held coin through the restart." : carry ? "LIVE off. Checking Classic handover or flat state." : "LIVE off. Waiting for all positions to clear.");
   let hold = await waitForExits();
 
   const quote = await price();
@@ -266,7 +286,7 @@ async function upgrade() {
   phase = "release file replacement failed";
   for (const [, f] of FILES) renameSync(D + "/" + f + ".tmp", D + "/" + f);
   writeFileSync(D + "/COMMIT.tmp", sha + "\n");
-  const at = Date.now(), carriedTag = hold ? tag(hold) : null, carriedRaw = hold?.raw ?? null;
+  const at = Date.now(), carriedTag = hold && !carryAll ? tag(hold) : null, carriedRaw = carryAll ? null : hold?.raw ?? null;
   writeFileSync(D + "/ACTIVATION.json.tmp", JSON.stringify({ sha, at, ...quote, carriedTag, carriedRaw }) + "\n", { mode: 0o600 });
   renameSync(D + "/COMMIT.tmp", D + "/COMMIT");
   renameSync(D + "/ACTIVATION.json.tmp", D + "/ACTIVATION.json");
@@ -282,7 +302,7 @@ async function upgrade() {
 let locked = false;
 try {
   requireCheck(commit(sha) && (expected === undefined || commit(expected)) &&
-    (process.argv[5] === undefined || (carry && commit(expected))), phase);
+    (process.argv[5] === undefined || ((carry || carryAll) && commit(expected))), phase);
   phase = "could not acquire deployment lock";
   writeFileSync(D + "/.deploy.lock", String(process.pid), { flag: "wx" });
   locked = true;

@@ -19,6 +19,10 @@ if (on && expected !== undefined) {
     const saved = readdirSync(data).filter(f => /^position(?:-\d+)?\.json$/.test(f))
       .map(f => JSON.parse(read(data + "/" + f))).filter(p => p !== null);
     let safe = !saved.length && s.active === 0 && !s.held?.length;
+    if (process.argv[5] === "carry-all") { /* owner approved 14 Dec 03:00: arm with held coins of any book after an update — every saved position restored, open and matched */
+      safe = saved.length === s.active && Array.isArray(s.held) && s.held.length === saved.length &&
+        saved.every(p => p.state === "open" && p.entry > 0 && !p.exitWhy && !p.sellSigs?.length && s.held.some(h => h.entry === p.entry && h.fillT === p.fillT && h.state === "open" && h.high > 0));
+    }
     if (process.argv[5] === "carry-one" && saved.length === 1 && s.active === 1 && s.held?.length === 1) {
       const m = JSON.parse(read(dir + "/ACTIVATION.json")), p = saved[0], held = s.held[0];
       const tag = createHash("sha256").update(p.buySig + "|" + p.mint).digest("hex");
