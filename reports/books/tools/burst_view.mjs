@@ -73,7 +73,7 @@ a{color:#ff9f43!important}
         const gi = b.indexOf('id="gmgn-blocked"'); if (gi > 0) { const s0 = b.lastIndexOf("<section", gi), s1 = b.indexOf("</section>", gi) + 10; b = b.slice(0, s0) + latest + b.slice(s1); }
         // 14 Dec 01:58 owner: fast coins under $5M, ranked by OUR buy measure (different wallets buying in the last 5 min), laid out like Axiom's row
         { const bi = b.indexOf("BUSIEST COINS"); if (bi > 0) { const c0 = b.lastIndexOf('<div class="card">', bi), c1 = b.indexOf("</main>", bi); b = b.slice(0, c0) + b.slice(c1); }
-          const st = await api(k), list = (st?.hot?.length ? st.hot : st?.top || []).slice(0, 14), usd = st?.usd || USD;
+          const st = await api(k), list = (st?.hot?.length ? st.hot : [...(st?.top || [])].sort((a, b) => (b.trades || 0) - (a.trades || 0))).slice(0, 14), usd = st?.usd || USD;
           const got = await Promise.all(list.map(async (x) => ({ x, g: await ginfo(x.mint) })));
           const rows = got.map(({ x, g }) => { const mc = gcap(g) ?? (x.price && usd ? x.price * usd : null), v5 = gv5(g) ?? (x.vol5 * usd); return { x, g, mc, v5 }; }).filter((r) => r.mc != null && r.mc <= 5e6).slice(0, 5);
           const f$ = (v) => v == null || !isFinite(v) ? "—" : v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : v >= 1e3 ? Math.round(v / 1e3) + "K" : Math.round(v) + "";
