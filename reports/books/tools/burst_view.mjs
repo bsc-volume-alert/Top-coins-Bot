@@ -7,6 +7,7 @@
 import { readFileSync, mkdirSync, copyFileSync } from "node:fs"; import { execFileSync } from "node:child_process"; import http from "node:http";
 import { fileURLToPath } from "node:url";
 const me = fileURLToPath(import.meta.url), cmd = process.argv[3];
+if (cmd === "check") { const k = readFileSync("/root/jd/.key", "utf8").trim(); for (let i = 0; i < 2; i++) { const j = await (await fetch("http://127.0.0.1:8790/live.json?k=" + encodeURIComponent(k))).json(); console.log("TOP5: " + String(j.top5 || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 1200)); await new Promise((r) => setTimeout(r, 8000)); } const a = await (await fetch("http://127.0.0.1:8791/api?k=" + encodeURIComponent(k))).json(); console.log("hot list from bot: " + (a.hot || []).length + " coins"); process.exit(0); }
 if (cmd === "start" || cmd === "stop") {
   const pm2 = (a) => { try { return execFileSync("pm2", a, { encoding: "utf8", timeout: 20000 }); } catch (e) { return String(e.stdout || e.message); } };
   if (cmd === "stop") { console.log(pm2(["delete", "burst-view"]).slice(-300)); process.exit(0); }
