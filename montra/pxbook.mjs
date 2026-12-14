@@ -71,4 +71,6 @@ export function pxStart({ file, wanted, logf }) {
 export function pxGet(token) { const o = B.c[low(token)]; return o && now() - (o.t || 0) < 900 ? o : null; }
 // the time DexScreener last answered that it has no trading pool for this coin (null if it has one, or was not asked)
 export function pxMiss(token) { const t = B.miss[low(token)]; return t && now() - t < 900 ? t : null; }
+// the last reading of any age (to show what a coin was worth before DexScreener stopped listing its pool)
+export function pxLast(token) { return B.c[low(token)] || null; }
 export function pxStatus() { const T = now(), all = Object.values(B.c), fresh = all.filter((o) => T - (o.t || 0) < 900).length, d7 = all.filter((o) => o.pc7 != null && T - (o.t || 0) < 900).length; return { t: B.t, fresh, d7, err: B.err, lastErr: B.lastErr, gtErr: B.gtErr }; }
