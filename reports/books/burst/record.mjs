@@ -157,12 +157,12 @@ export class Recorder {
     const fees = vals.fees = figure(v.total_fee);
     // A known failed limit would have blocked the entry even with full data.
     if (top10 != null && top10 < lim.top10) return finish(`top 10 hold ${(top10 * 100).toFixed(1)}% (needs ${Number((lim.top10 * 100).toFixed(6))}%+)`);
-    if (bundle != null && bundle < lim.bundle) return finish(`bundlers ${(bundle * 100).toFixed(1)}% (needs ${Number((lim.bundle * 100).toFixed(6))}%+)`);
-    if (fees != null && fees < lim.fees) return finish(`fees ${fees.toFixed(1)} SOL (needs ${lim.fees}+)`);
+    if (lim.bundle != null && bundle != null && bundle < lim.bundle) return finish(`bundlers ${(bundle * 100).toFixed(1)}% (needs ${Number((lim.bundle * 100).toFixed(6))}%+)`);
+    if (lim.fees != null && fees != null && fees < lim.fees) return finish(`fees ${fees.toFixed(1)} SOL (needs ${lim.fees}+)`);
     const missing = [];
     if (top10 == null) missing.push("top 10 holder share");
-    if (bundle == null) missing.push("bundler share");
-    if (fees == null) missing.push("total fees");
+    if (bundle == null && lim.bundle != null) missing.push("bundler share");
+    if (fees == null && lim.fees != null) missing.push("total fees");
     if (missing.length) return finish("GMGN gave no " + missing.join(" / "), "partial_data");
     return finish(null);
   }

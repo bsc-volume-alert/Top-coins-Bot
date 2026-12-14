@@ -19,16 +19,16 @@ import { LiveBooks } from "./strategy.mjs";
 import { holderChange } from "./evidence.mjs";
 import { readdirSync, readFileSync, appendFileSync, writeFileSync, mkdirSync, existsSync, statSync, renameSync } from "node:fs"; import http from "node:http"; import { render } from "./page.mjs"; import { Recorder } from "./record.mjs"; import { Burst, BCFG } from "./engine.mjs"; import { Trader, TCFG } from "./trader.mjs"; import { Pool } from "./pool.mjs"; import { fromGrpc, swaps, creations, CURVE, AMM } from "./decode.mjs"; import { loadWallet } from "./jdlive.mjs"; import { Fresh } from "./fresh.mjs"; import { Board } from "./board.mjs";
 const DIR = process.env.BURST_DIR || "/root/burst", DATA = DIR + "/data"; mkdirSync(DATA, { recursive: true });
-const env = (f) => { const o = {}; try { for (const l of readFileSync(f, "utf8").split("\n")) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*["']?([^"'\s#]+)/); if (m) o[m[1]] = m[2]; } } catch {} return o; }; const E = { ...env("/root/jd/.env"), ...env(DIR + "/.env") }; const F624_LIM = { top10: 0.14, bundle: 0.05, fees: 3 }, F06_LIM = { top10: 0.14, bundle: 0.05, fees: 5 };
+const env = (f) => { const o = {}; try { for (const l of readFileSync(f, "utf8").split("\n")) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*["']?([^"'\s#]+)/); if (m) o[m[1]] = m[2]; } } catch {} return o; }; const E = { ...env("/root/jd/.env"), ...env(DIR + "/.env") }; const F624_LIM = { top10: 0.14, bundle: 0.05, fees: 3 }, F06_LIM = { top10: 0.14, bundle: 0.05, fees: 5 }; const F24_LIM = { top10: 0.09, bundle: null, fees: null }; /* owner 14 Dec 10:05: coins 24 h+ old — top 10 must hold over 9%, every book */
 const F624 = async sg => {
   const h = sg?.created ? (Date.now() - sg.created) / 3600e3 : null;
-  if (h == null || h >= 24) return null;
+  if (h == null) return null;
   // Start measuring at the first signal, including prints during a GMGN timeout.
   // Only live attempts reaching this check can end up in the blocked list.
   const watch = missed.begin(sg);
   let missing = null;
   try {
-    return await RECORD.check624(sg.mint, h < 6 ? F06_LIM : F624_LIM, notice => { missing = notice; });
+    return await RECORD.check624(sg.mint, h < 6 ? F06_LIM : h < 24 ? F624_LIM : F24_LIM, notice => { missing = notice; });
   } finally {
     if (missing) {
       sg.gmgnMissing = { ...missing, id:watch?.row.id };
@@ -76,7 +76,7 @@ const CAP_USD = Number(E.BURST_DATA_CAP_USD || 50);
 const strategy = new LiveBooks({ mode: validSlots && Number.isFinite(CAP_USD) && CAP_USD > 0 ? (E.BURST_BOOKS ?? "all") : "off" });
 let release = null, releases = [];
 try {
-  ({ release, releases } = activate(DIR, settings({ mode:strategy.mode, capacity, f624:F624_LIM, f06:F06_LIM, dataCap:CAP_USD })));
+  ({ release, releases } = activate(DIR, settings({ mode:strategy.mode, capacity, f624:F624_LIM, f06:F06_LIM, f24:F24_LIM, dataCap:CAP_USD })));
   strategy.release = release;
 } catch {
   strategy.mode = "off";
