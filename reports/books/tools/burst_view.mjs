@@ -81,6 +81,9 @@ a{color:#ff9f43!important}
             const h2end = sec.indexOf("</h2>") + 5; b = b.slice(0, i) + sec.slice(0, h2end) + `<div class="tbl">${tbl}</div>` + b.slice(j); } } }
       { const hi = b.indexOf("<h2>Reading the results</h2>"); if (hi > 0) { const s0 = b.lastIndexOf("<section", hi), s1 = b.indexOf("</section>", hi) + 10; b = b.slice(0, s0) + b.slice(s1); } } /* owner 01:20: removed */
       { const m0 = b.indexOf("<main"), m1 = b.indexOf("</main>"); if (m0 > 0 && m1 > m0) b = b.slice(0, m0) + b.slice(m0, m1).replace(/(>[^<]*?)\$\s?(\d[\d,]*(?:\.\d+)?)\s?([KMB])(?![A-Za-z])/g, (_, pre, n, u) => `${pre}<span class="mc">${n}<span class="u">${u}</span></span>`) + b.slice(m1); } /* owner 01:20: market caps without $ */
+      { /* owner 01:43: wallet at the top in green when at/above the money put in, red when below */
+        const dm = b.match(/([\d.]+) SOL deposited/), wi = b.indexOf("Wallet SOL"); if (dm && wi > 0) { const vi = b.indexOf('class="big', wi), ve = b.indexOf("</div>", vi); const val = b.slice(b.indexOf(">", vi) + 1, ve).replace(/<[^>]+>/g, "").trim(), w = parseFloat(val), d = parseFloat(dm[1]);
+          if (vi > 0 && Number.isFinite(w)) { const col = w >= d ? "#39ff9c" : "#ff5c7a"; b = b.slice(0, vi) + `style="color:${col}!important;text-shadow:0 0 12px ${col}55" ` + b.slice(vi); } } }
       b = b.replace("</head>", FONTS + FIX + "</head>").replace(/Refreshes in place every 1\.5 seconds\.|Page updates itself every 1\.5 s\./g, "Viewer copy · press reload for fresh figures.");
       { const msg = u.searchParams.get("msg"); if (msg) b = b.replace("<main", `<div style="margin:10px 16px;padding:10px 14px;border-radius:10px;background:#2a1640;color:#ffd166;font-weight:700">${msg.replace(/[<>&"']/g, "")}</div><main`); }
       r.writeHead(up.status, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }); r.end(b);
