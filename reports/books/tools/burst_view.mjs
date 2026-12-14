@@ -40,7 +40,7 @@ a{color:#ff9f43!important}
       let msg = "no answer"; try { const up = await fetch("http://127.0.0.1:8791/sell?k=" + encodeURIComponent(k) + "&mint=" + mint + (u.searchParams.get("pct") === "50" ? "&pct=50" : ""), { method: "POST", signal: AbortSignal.timeout(30000) }); const j = await up.json().catch(() => null); msg = j ? (j.ok ? "Sale sent" : "Not sold: " + j.why) : "the bot does not have the sell button yet (installs when no coin is held)"; } catch (e) { msg = "error: " + e.message; }
       r.writeHead(303, { location: "/?k=" + encodeURIComponent(k) + "&msg=" + encodeURIComponent(msg) }); return r.end();
     }
-    if (!k || u.searchParams.get("k") !== k || u.pathname !== "/") { r.writeHead(404); return r.end("not found"); }
+    if (!k || u.searchParams.get("k") !== k || (u.pathname !== "/" && u.pathname !== "/live.json")) { r.writeHead(404); return r.end("not found"); }
     try {
       const up = await fetch("http://127.0.0.1:8791/?k=" + encodeURIComponent(k), { signal: AbortSignal.timeout(10000) });
       let b = await up.text();
@@ -86,6 +86,14 @@ a{color:#ff9f43!important}
           if (vi > 0 && Number.isFinite(w)) { const col = w >= d ? "#39ff9c" : "#ff5c7a"; b = b.slice(0, vi) + `style="color:${col}!important;text-shadow:0 0 12px ${col}55" ` + b.slice(vi); } } }
       b = b.replace("</head>", FONTS + FIX + "</head>").replace(/Refreshes in place every 1\.5 seconds\.|Page updates itself every 1\.5 s\./g, "Viewer copy · press reload for fresh figures.");
       { const msg = u.searchParams.get("msg"); if (msg) b = b.replace("<main", `<div style="margin:10px 16px;padding:10px 14px;border-radius:10px;background:#2a1640;color:#ffd166;font-weight:700">${msg.replace(/[<>&"']/g, "")}</div><main`); }
+      if (u.pathname === "/live.json") { /* owner 01:49: live figures every second without rebuilding the page */
+        const frag = (id) => { const i = b.indexOf(`id="${id}"`); if (i < 0) return null; const s0 = b.lastIndexOf("<section", i), s1 = b.indexOf("</section>", i); return b.slice(b.indexOf(">", s0) + 1, s1); };
+        const hdr = (b.match(/UK time[^<]*/) || [""])[0], top = (() => { const i = b.indexOf("Wallet SOL"); if (i < 0) return null; const s0 = b.lastIndexOf('<div class="grid4', i) >= 0 ? b.lastIndexOf("<div", b.lastIndexOf('<div class="stat"', i) - 1) : -1; return null; })();
+        const stats = [...b.matchAll(/<div class="stat">([\s\S]*?)<\/div><\/div>/g)].slice(0, 4).map((m) => m[0]);
+        r.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" }); return r.end(JSON.stringify({ hdr, stats, active: frag("active"), top5: frag("top5"), latest: frag("latest") }));
+      }
+      b = b.replace("</body>", `<script>(function(){var busy=false,k=new URLSearchParams(location.search).get("k");function set(id,h){var e=document.getElementById(id);if(e&&h!=null&&e.innerHTML!==h){var t=e.querySelector(".tbl"),x=t?t.scrollLeft:0;e.innerHTML=h;var n=e.querySelector(".tbl");if(n)n.scrollLeft=x;}}
+setInterval(function(){if(busy||document.hidden||document.activeElement&&document.activeElement.tagName==="BUTTON")return;busy=true;fetch("/live.json?k="+encodeURIComponent(k),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;var h=document.querySelector("header");if(h&&j.hdr)h.innerHTML=h.innerHTML.replace(/UK time[^<]*/,j.hdr);var st=document.querySelectorAll(".stat");j.stats.forEach(function(x,i){if(st[i]&&st[i].outerHTML!==x)st[i].outerHTML=x});set("active",j.active);set("top5",j.top5);set("latest",j.latest);}).catch(function(){}).then(function(){busy=false})},1000)})();</script></body>`);
       r.writeHead(up.status, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }); r.end(b);
     } catch (e) { r.writeHead(502, { "content-type": "text/plain" }); r.end("the bot's page did not answer: " + e.message); }
   }).listen(8790);
