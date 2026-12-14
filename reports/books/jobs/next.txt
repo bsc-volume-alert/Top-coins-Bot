@@ -1,1 +1,1 @@
-kq0306v gmgn_plan.mjs DB
+kq0307v jd_status.mjs DB
