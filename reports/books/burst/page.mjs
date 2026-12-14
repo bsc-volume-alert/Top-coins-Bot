@@ -9,10 +9,10 @@ export const BANDS = [["0–6 H", "coins under 6 hours old when we bought"], ["6
 export const band = (created, t) => { if (!created || !t) return "AGE NOT KNOWN"; const h = (t - created) / 3600e3; return h < 6 ? "0–6 H" : h < 24 ? "6–24 H" : "24 H+"; };
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const CSS = `:root{--card:rgba(14,10,40,.72);--line:#3a2a6a;--tx:#e9e6ff;--mut:#9a8fd0;--up:#39ff9c;--dn:#ff4d7a;--acc:#4ad8ff;--mag:#ff3ea5;--amb:#ffb84d}
-*{box-sizing:border-box}html{background:#071a3f;overflow-x:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}body{margin:0;min-height:100vh;width:100%;max-width:100vw;overflow-x:hidden;overscroll-behavior:none;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#1b0b3a 0%,#2a0f5a 30%,#0e1f5a 70%,#071a3f 100%);color:var(--tx);font:14px/1.45 ui-monospace,'SF Mono',Menlo,Consolas,'Cascadia Mono','JetBrains Mono',monospace}
+*{box-sizing:border-box}html{background:#071a3f;-webkit-text-size-adjust:100%}body{margin:0;min-height:100vh;width:100%;max-width:100vw;overflow-x:clip;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#1b0b3a 0%,#2a0f5a 30%,#0e1f5a 70%,#071a3f 100%);color:var(--tx);font:14px/1.45 ui-monospace,'SF Mono',Menlo,Consolas,'Cascadia Mono','JetBrains Mono',monospace}
 header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;position:sticky;top:0;background:rgba(18,10,42,.85);backdrop-filter:blur(8px);z-index:2}
 h1{font-size:24px;margin:0;color:var(--mag);letter-spacing:.02em;font-weight:800;text-shadow:0 0 18px rgba(255,62,165,.35)}#sub{font-size:12px;margin-top:2px;color:var(--mut)}
-main{padding:12px 16px;max-width:1280px;margin:0 auto;overflow-x:hidden}.mut{color:var(--mut)}.up{color:var(--up)}.dn{color:var(--dn)}
+main{padding:12px 16px;max-width:1280px;margin:0 auto}.mut{color:var(--mut)}.up{color:var(--up)}.dn{color:var(--dn)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 0 0 1px rgba(255,62,165,.08),0 10px 30px rgba(0,0,0,.35);margin-bottom:12px}
 .rule{font-size:12px;color:var(--mut);min-height:16px;margin:2px 0 6px}
 .mode{display:inline-block;padding:2px 9px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.08em;margin-left:8px;vertical-align:middle}.mode.sim{background:#ffb84d;color:#1a0f00}.mode.warn{background:#ff4d4d;color:#fff}.mode.live{background:#39ff9c;color:#04140a}
