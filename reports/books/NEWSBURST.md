@@ -312,3 +312,8 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
 2. trader.mjs buyBalance (line ~50): 28 coins / 118 events "refused: missing or stale wallet balance" while the wallet held ~2.19 SOL. Suspect: balSlot is advanced by observe() from the feed, so the RPC's processed slot is often < balSlot → refused. Accept an RPC answer at slot >= minSlot (not >= balSlot), or retry once after 200 ms.
 3. Cosmetic: "needs 14.000000000000002%" — round lim.top10*100.
 4. Only 1 buy (DERP −2%) since the 19:11 re-arm; items 1–2 are the cause.
+
+### 14 Dec 2026 09:53 — top 10 on older coins (tools/burst_top10age.mjs, job kq0315v)
+- Owner asked: are bigger/older coins' top 10 necessarily spread out? NO (owner was right). GMGN top 10 at the signal, 428 coins: 0–6 h middle 18.2% (60% over 14%); 6–24 h 25.5% (80%); 1–7 days 23.7% (84%); 7 days+ 26.1% (85%). 24 h+ coins under $1M: 85% over 14%. Only 4 coins 24 h+ above $1M (too few; UOF-type $10M coins: 1, at 11%).
+- But on our 66 real trades on 24 h+ coins, a high top 10 did NOT pick winners: top 10 ≥ 14% → 36 trades, 3 won, −0.300 SOL; 12–14% → 4, 1 won, −0.086; < 12% → 7, 2 won, −0.069; no reading → 19, 5 won, −0.041 (BOUNCER 3.18x is here). 24 h+ overall: 66 trades, 11 won, ≈ −0.50 SOL.
+- Conclusion: a 14% top-10 filter on 24 h+ coins would have kept mostly the losers; not adopted. The bigger issue is that 24 h+ entries lose overall.
