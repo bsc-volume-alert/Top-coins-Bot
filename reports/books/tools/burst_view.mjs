@@ -18,7 +18,15 @@ if (cmd === "start" || cmd === "stop") {
 }
 if (cmd === "serve") {
   const key = () => { try { return readFileSync("/root/jd/.key", "utf8").trim(); } catch { return ""; } };
-  const FIX = `<style>html{overflow:visible!important;overscroll-behavior:auto!important}body{overflow-x:clip!important;overflow-y:visible!important;overscroll-behavior:auto!important}main{overflow:visible!important}</style>`;
+  const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet"><style>
+@font-face{font-family:"Seg";src:url("https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2") format("woff2");unicode-range:U+0030-0039,U+002E;font-display:swap}
+body{zoom:1.18}
+body,table,td,th,.big,.num,code{font-family:"Seg",ui-monospace,SFMono-Regular,Menlo,monospace!important}
+td,.big,.num{letter-spacing:.04em}
+h1,h2,h3,th,.lab,.bookhead b{font-family:"Oswald",Impact,"Arial Narrow",sans-serif!important;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+h1{font-size:2.2em!important}h2{font-size:1.35em!important}
+.big{font-size:2em!important}
+</style>`, FIX = `<style>html{overflow:visible!important;overscroll-behavior:auto!important}body{overflow-x:clip!important;overflow-y:visible!important;overscroll-behavior:auto!important}main{overflow:visible!important}</style>`;
   http.createServer(async (q, r) => {
     const u = new URL(q.url, "http://x"), k = key();
     if (!k || u.searchParams.get("k") !== k || u.pathname !== "/") { r.writeHead(404); return r.end("not found"); }
@@ -60,7 +68,7 @@ if (cmd === "serve") {
               return `<tr><td>${c[0]}<div style="font-size:.85em;margin-top:2px">${c[13]}</div></td><td>${c[1]}<div style="font-size:.8em;opacity:.7">${c[8]}</div></td><td>${c[4]}</td><td>${c[5]}${col(pc(now, e))}</td><td>${c[6]}${col(pc(hi, e))}</td><td>${c[11]}</td><td style="opacity:.6">Sell — coming</td></tr>`; });
             const tbl = `<table><thead><tr><th>Coin</th><th>Book</th><th>Bought at</th><th>Now</th><th>Highest</th><th>Age at buy</th><th></th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
             const h2end = sec.indexOf("</h2>") + 5; b = b.slice(0, i) + sec.slice(0, h2end) + `<div class="tbl">${tbl}</div>` + b.slice(j); } } }
-      b = b.replace("</head>", FIX + "</head>").replace(/Refreshes in place every 1\.5 seconds\.|Page updates itself every 1\.5 s\./g, "Viewer copy · press reload for fresh figures.");
+      b = b.replace("</head>", FONTS + FIX + "</head>").replace(/Refreshes in place every 1\.5 seconds\.|Page updates itself every 1\.5 s\./g, "Viewer copy · press reload for fresh figures.");
       r.writeHead(up.status, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }); r.end(b);
     } catch (e) { r.writeHead(502, { "content-type": "text/plain" }); r.end("the bot's page did not answer: " + e.message); }
   }).listen(8790);
