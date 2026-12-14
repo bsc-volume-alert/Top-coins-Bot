@@ -7,11 +7,11 @@ export const CRITERIA = Object.freeze({ buyers3s: 6, minGroups: 0.80, maxShare: 
   retained: 0.60, netGrowth: 0.50, establishedGroups: 3, ...HISTORY_RULE });
 /* 14 Dec 2026 12:24 owner ("make all the changes"): Momentum sharpened — 3 s trigger needs 6+ buyers, windows only up to 1 minute,
    +20 SOL. Momentum 5 — 3 s trigger 3+ buyers, windows up to 1 minute, 5+ buyers, +20 SOL. Slow climb — the old 5-minute window
-   (10 buyers, +15 SOL, +10%) only for coins under 24 h old, sold on a 50% trailing stop. Independent Growth = Momentum + wallet checks. */
+   (10 buyers, +15 SOL, +10%) only for coins under 24 h old, sold on the 35% trailing stop. Independent Growth = Momentum + wallet checks. */
 export const BOOK_RULES = Object.freeze({
   momentum: { trigger: 6, windows: [3, 10, 30, 60], buyers: 10, netSol: 20, move: 0.1 },
   momentum5: { trigger: 3, windows: [3, 10, 30, 60], buyers: 5, netSol: 20, move: 0.1 },
-  slow: { trigger: 3, windows: [300], buyers: 10, netSol: 15, move: 0.1, maxAgeH: 24, stop: 0.5 }
+  slow: { trigger: 3, windows: [300], buyers: 10, netSol: 15, move: 0.1, maxAgeH: 24 } /* 14 Dec 12:50 owner: every book on the 35% stop (replay: 50% worse) */
 });
 export const WINDOWS = [3, 10, 30, 60, 300].map(seconds => ({
   seconds, books: Object.entries(BOOK_RULES).filter(([, r]) => r.windows.includes(seconds)).map(([k]) => k)

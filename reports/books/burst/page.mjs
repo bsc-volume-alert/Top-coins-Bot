@@ -397,7 +397,7 @@ function strategyPage(s, { MC, dur, age, coin, links, boardCard }) {
     const rows = current.filter(r => bookOf(r) === key);
     const nOpen = opens.filter(r => bookOf(r) === key).length;
     const nSignals = signals.filter(r => bookOf(r) === key).length;
-    const description = key === "classic" ? "The original single-window entry. New strategies have priority when they also qualify." : key === "momentum" ? "Fast burst: 6+ buyers in 3 s, then in 3 s/10 s/30 s/1 min: 10+ buyers, +20 SOL net, +10% price." : key === "slow" ? "Slow climb, coins under 24 h: 3+ buyers in 3 s, then over 5 min: 10+ buyers, +15 SOL net, +10% price. Sells on a 50% trailing stop." : key === "momentum5" ? "Looser fast burst: 3+ buyers in 3 s, then in 3 s/10 s/30 s/1 min: 5+ buyers, +20 SOL net, +10% price. Lowest priority." :
+    const description = key === "classic" ? "The original single-window entry. New strategies have priority when they also qualify." : key === "momentum" ? "Fast burst: 6+ buyers in 3 s, then in 3 s/10 s/30 s/1 min: 10+ buyers, +20 SOL net, +10% price." : key === "slow" ? "Slow climb, coins under 24 h: 3+ buyers in 3 s, then over 5 min: 10+ buyers, +15 SOL net, +10% price." : key === "momentum5" ? "Looser fast burst: 3+ buyers in 3 s, then in 3 s/10 s/30 s/1 min: 5+ buyers, +20 SOL net, +10% price. Lowest priority." :
       "Adds checks for buyer groups and growth in observed holders. Group estimates cannot prove identity.";
     const byAge = BANDS.map(([name]) => {
       const subset = rows.filter(r => ageBand(r) === name);

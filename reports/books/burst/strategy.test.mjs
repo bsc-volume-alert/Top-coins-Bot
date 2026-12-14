@@ -281,12 +281,12 @@ test("a longer new-only window never gets a Classic check mark (14 Dec: only 4 b
   w.burst(4);
   assert.equal(w.buys.length, 1);
   assert.equal(w.buys[0].book, "slow");
-  assert.equal(w.buys[0].exit.stop, 0.5);
+  assert.equal(w.buys[0].exit.stop, 0.35);
   assert.equal(w.buys[0].classicStats, null);
   assert.deepEqual(w.buys[0].matches, ["slow", "momentum5"]);
 });
 
-test("14 Dec: slow climb is for coins under 24 h — an older coin falls back to Momentum 5 on the 35% stop", () => {
+test("14 Dec: slow climb is for coins under 24 h — an older coin falls back to Momentum 5", () => {
   const w = setup("all");
   w.pool.ageOf = () => NOW - 30 * 3600e3;
   w.burst(6, { t: NOW - 20000 });
