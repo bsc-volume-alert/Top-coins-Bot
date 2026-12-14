@@ -13,7 +13,7 @@ if (cmd === "start" || cmd === "stop") {
   mkdirSync("/root/burst-view", { recursive: true }); copyFileSync(me, "/root/burst-view/view.mjs");
   pm2(["delete", "burst-view"]); console.log(pm2(["start", "/root/burst-view/view.mjs", "--name", "burst-view", "--max-memory-restart", "150M", "--", "x", "serve"]).slice(-600));
   await new Promise((r) => setTimeout(r, 2500));
-  try { const k = readFileSync("/root/jd/.key", "utf8").trim(); const r = await fetch("http://127.0.0.1:8790/?k=" + encodeURIComponent(k)); const b = await r.text(); console.log(`check: HTTP ${r.status} · ${(b.length / 1024).toFixed(0)} KB · scripts left ${(b.match(/<script/gi) || []).length}`); const i = b.indexOf('id="active"'); console.log("open positions: " + b.slice(i, b.indexOf("</section>", i)).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 600)); } catch (e) { console.log("check failed: " + e.message); }
+  try { const k = readFileSync("/root/jd/.key", "utf8").trim(); const r = await fetch("http://127.0.0.1:8790/?k=" + encodeURIComponent(k)); const b = await r.text(); console.log(`check: HTTP ${r.status} · ${(b.length / 1024).toFixed(0)} KB · scripts left ${(b.match(/<script/gi) || []).length}`); const i = b.indexOf('id="active"'); console.log("open positions: " + b.slice(i, b.indexOf("</section>", i)).slice(0,200) + " || " + b.slice(b.indexOf('id="top5"'), b.indexOf('id="top5"') + 3000).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 400) + " || " + b.slice(b.indexOf('id="latest"'), b.indexOf('id="latest"') + 4000).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 600)); } catch (e) { console.log("check failed: " + e.message); }
   process.exit(0);
 }
 if (cmd === "serve") {
@@ -26,6 +26,26 @@ if (cmd === "serve") {
       const up = await fetch("http://127.0.0.1:8791/?k=" + encodeURIComponent(k), { signal: AbortSignal.timeout(10000) });
       let b = await up.text();
       b = b.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<meta[^>]+http-equiv=["']?refresh[^>]*>/gi, "");
+      { /* owner 01:06: GMGN-blocked box removed → "Latest trades"; busiest coins moved near the top and simplified */
+        const rd = (f) => { try { return readFileSync("/root/burst/data/" + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return []; } };
+        const usdm = b.match(/at \$([\d.]+) per SOL/), USD = usdm ? Number(usdm[1]) : 57.7;
+        const M = (sol) => { if (!(sol > 0)) return "—"; const v = sol * USD; return v >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : "$" + Math.round(v / 1e3) + "K"; };
+        const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        const lk = (m) => `<div style="font-size:.85em;opacity:.8"><a href="https://fomo.family/tokens/solana/${esc(m)}" target="_blank">FOMO</a> · <a href="https://axiom.trade/t/${esc(m)}" target="_blank">Axiom</a> · <a href="https://x.com/search?q=${esc(m)}&f=live" target="_blank">X</a></div>`;
+        const aft = new Map(); for (const a of rd("after.jsonl")) aft.set(a.mint + ":" + (a.closedT || a.exitT || ""), a), aft.set(a.mint, a);
+        const T = rd("trades.jsonl").filter((t) => t.exitT || t.t).sort((x, y) => (y.exitT || y.t) - (x.exitT || x.t)).slice(0, 15);
+        const trs = T.map((t) => { const a = aft.get(t.mint) || {}; const ath = Math.max(t.high || 0, a.high || 0, a.highAfter || 0, a.hi || 0); const pnl = Number(t.pnl), pct = Number(t.pct);
+          return `<tr><td><a class="coin" href="https://gmgn.ai/sol/token/${esc(t.mint)}" target="_blank">${esc(t.sym || t.mint.slice(0, 6))}</a>${lk(t.mint)}</td><td>${M(t.entry)}</td><td>${M(t.sellPrice ?? t.sold ?? t.exit)}</td><td>${M(ath)}</td><td><b style="color:${pnl >= 0 ? "#39ff9c" : "#ff5c7a"}">${pnl >= 0 ? "+" : "−"}${Math.abs(pnl).toFixed(4)} SOL</b>${Number.isFinite(pct) ? ` <span style="opacity:.8">(${pct >= 0 ? "+" : "−"}${Math.abs(pct).toFixed(1)}%)</span>` : ""}</td></tr>`; });
+        const latest = `<section class="card" id="latest"><h2>Latest trades</h2><div class="tbl"><table><thead><tr><th>Coin</th><th>Bought at</th><th>Sold at</th><th>Highest</th><th>Profit</th></tr></thead><tbody>${trs.join("")}</tbody></table></div><p class="caption">Newest first · market caps at $${USD} per SOL · highest = during the hold and up to 30 min after the sale</p></section>`;
+        const gi = b.indexOf('id="gmgn-blocked"'); if (gi > 0) { const s0 = b.lastIndexOf("<section", gi), s1 = b.indexOf("</section>", gi) + 10; b = b.slice(0, s0) + latest + b.slice(s1); }
+        // busiest coins: move up, simplify to coin (+links), market cap, holders, age
+        const bi = b.indexOf("BUSIEST COINS"); if (bi > 0) { const c0 = b.lastIndexOf('<div class="card">', bi), c1 = b.indexOf("</main>", bi); const card = b.slice(c0, c1); b = b.slice(0, c0) + b.slice(c1);
+          const hold = new Map(); for (const r of rd("record.jsonl")) if (r.kind === "gmgn" && !r.err) { const h = r.hold?.holder_count ?? r.info?.holder_count ?? r.info?.stat?.holder_count; if (h != null) hold.set(r.mint, h); }
+          const rows = [...card.matchAll(/<tr[\s>][\s\S]*?<\/tr>/g)].map((m) => [...m[0].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((x) => x[1])).filter((c) => c.length >= 12).slice(0, 5);
+          const brs = rows.map((c) => { const mm = c[1].match(/token\/([A-Za-z0-9]+)/), mint = mm ? mm[1] : ""; return `<tr><td>${c[1]}<div style="font-size:.85em;opacity:.8">${c[2]}</div></td><td>${c[10]}</td><td>${hold.has(mint) ? Number(hold.get(mint)).toLocaleString("en-GB") : "—"}</td><td>${c[3]}</td><td style="opacity:.6">Buy — coming</td></tr>`; });
+          const top = `<section class="card" id="top5"><h2>Top 5 busiest coins · last 30 min</h2><div class="tbl"><table><thead><tr><th>Coin</th><th>Market cap</th><th>Holders</th><th>Age</th><th></th></tr></thead><tbody>${brs.join("")}</tbody></table></div></section>`;
+          const ai = b.indexOf('id="active"'), a0 = ai > 0 ? b.lastIndexOf("<section", ai) : -1; if (a0 > 0) b = b.slice(0, a0) + top + b.slice(a0); }
+      }
       { const i = b.indexOf('id="gmgn-blocked"'), t0 = i < 0 ? -1 : b.indexOf("<tbody", i), t1 = t0 < 0 ? -1 : b.indexOf("</tbody>", t0); /* owner 00:43: only the last 5 GMGN blocks */
         if (t1 > 0) { const head = b.indexOf(">", t0) + 1, rows = b.slice(head, t1).split(/(?=<tr[\s>])/).filter((x) => /^<tr/.test(x)); b = b.slice(0, head) + rows.slice(0, 5).join("") + b.slice(t1); b = b.replace(/Showing (up to 150 recent entries|the 25 most recent entries)/, "Showing the 5 most recent entries"); } }
       { /* owner 00:56: simple open-positions table — coin (links under), book, bought at, now %, highest %, age at buy */
