@@ -460,13 +460,16 @@ function strategyPage(s, { MC, dur, age, coin, links, boardCard }) {
     const exit = o.exit ?? o.signal?.exit ?? (Object.hasOwn(BOOKS, bookOf(o)) ? strategy.exit : null);
     const stop = exit && numeric(exit.stop) && o.entry > 0 ?
       (exit.trail ? Math.max(o.entry, o.high ?? 0) : o.entry) * (1 - exit.stop) : null;
-    return [markedCoin(o), tag(bookOf(o)), esc(o.state ?? "—"), o.fillT ? dur(now - o.fillT) : "—",
-      o.entryFromPrint === false ? "—" : MC(o.entry), MC(o.last), MC(o.high), MC(stop), exitInfo(exit),
-      token(o.signal?.price ?? o.signalPrice), entryPrice(o), age({ t: boughtAt(o), created: createdAt(o) }), version(o), links(o)];
+    // 14 Dec 00:56 owner: simple row — coin with its links underneath, book, entry, now with % (green/red), highest, age at buy, sell.
+    const pctOf = (v) => o.entry > 0 && numeric(v) ? (v / o.entry - 1) * 100 : null, pNow = pctOf(o.last), pHigh = pctOf(o.high);
+    const col = (p) => p == null ? "" : `<b class="${p >= 0 ? "up" : "dn"}" style="font-size:1.1em">${change(p)}%</b>`;
+    void stop;
+    return [`${markedCoin(o)}<div class="mut" style="font-size:.85em;margin-top:2px">${links(o)}</div>`, `${tag(bookOf(o))}<div class="mut" style="font-size:.8em">${exitInfo(exit)}</div>`,
+      o.entryFromPrint === false ? "—" : MC(o.entry), `${MC(o.last)} ${col(pNow)}`, `${MC(o.high)} ${col(pHigh)}`,
+      age({ t: boughtAt(o), created: createdAt(o) }), '<span class="mut" title="Sell button is being added">Sell — coming</span>'];
   });
   const openPanel = `<section class="card" id="active"><h2>Open positions and pending orders · ${opens.length}</h2>
-    ${table(["Coin", "Book", "State", "Held", "Entry cap", "Last cap", "High cap", "Stop cap", "Exit rules",
-      "Signal SOL/token", "Entry SOL/token", "Age at buy", "Release / rules", "Links"],
+    ${table(["Coin", "Book", "Bought at", "Now", "Highest", "Age at buy", ""],
       openRows, "No open positions or pending orders.")}</section>`;
   const history = (key, records, id = key, title = tag(key) + " · Closed trades · all versions", totals = "") => {
     const shown = records.slice().sort((a, b) => stamp(b) - stamp(a)).slice(0, 120);

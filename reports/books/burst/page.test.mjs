@@ -52,8 +52,8 @@ test("all open orders keep their own risk settings and book when selection chang
     { mint: "next", sym: "OtherToken", entry: 90, high: 110, book: "independent", exit: { ...exit, stop: 0.2 } }];
   const html = render({ ...sample, strategy: { ...strategy, mode: "off" }, status: { armed: true }, opens });
   assert.match(html, /STRATEGIES OFF · NO NEW BUYS/);
-  assert.match(html, /FirstToken.*Momentum.*130 SOL.*35% trailing stop/);
-  assert.match(html, /OtherToken.*Independent Growth.*88 SOL.*20% trailing stop/);
+  assert.match(html, /FirstToken.*Momentum.*35% trailing stop/);
+  assert.match(html, /OtherToken.*Independent Growth.*20% trailing stop/);
   assert.doesNotMatch(html, /ARMED · REAL ORDERS/);
 });
 
@@ -181,7 +181,7 @@ test("displays active entry gates while leaving open orders visible", () => {
     opens: [{ mint: "M", sym: "HeldNow", entry: 13000, book: "momentum", matches: ["classic", "momentum"], signalPrice: 12000, exit }] };
   const html = render({ ...armed, feed: { up: true, lastMsgAgo: 1000 } });
   assert.match(html, /ARMED · FEED BLOCKED · NO NEW BUYS/);
-  assert.match(section(html, "active"), /HeldNow.*✓ Classic.*0\.000012.*0\.000013/);
+  assert.match(section(html, "active"), /HeldNow.*✓ Classic/);
   assert.match(render({ ...armed, status: { armed: true, dayPnl: -0.1 } }), /LOSS LIMIT · NO NEW BUYS/);
   assert.match(render({ ...armed, data: { usd: 50, cap: 50 } }), /DATA LIMIT · NO NEW BUYS/);
   assert.match(render(armed), /ARMED · REAL ORDERS/);
