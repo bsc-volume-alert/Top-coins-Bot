@@ -66,7 +66,7 @@ export class Trader {
 
   /** build → check → simulate UNSIGNED → gate → sign. Nothing is sent here. */
   async build(action, mint, amount, slip, { expectRaw = null, gate = null, entry = null } = {}) {
-    const c = this.cfg, t0 = this.now(), buy = action === "buy";
+    const buy = action === "buy", c = buy && Number.isFinite(amount) && amount !== this.cfg.stake ? { ...this.cfg, stake: amount } : this.cfg, t0 = this.now(); /* 14 Dec 02:37 owner: hand buys of 0.1 / 0.5 / 1 SOL — the checks use the amount actually bought */
     // Start the read alongside the builder. Include previous fills seen by other slots.
     const minSlot = Math.max(this.balSlot, entry?.signal?.slot ?? 0, ...(this.pool?.traders || []).map(t => t.balSlot));
     const [r, before] = await Promise.all([
@@ -176,14 +176,14 @@ export class Trader {
     const gate = () => this.buyBlock(pos, p);
     let b;
     try {
-      if (c.filter) {
+      if (c.filter && !sg.manual) { /* hand buys skip the GMGN filter: the owner chose the coin */
         const refused = await c.filter(sg);
         if (refused) throw new Error("filter: " + refused);
         p.buildStart = this.now();
         const reason = gate();
         if (reason) throw new Error("abandoned: " + reason);
       }
-      b = await this.build("buy", p.mint, c.stake, c.buySlip, { gate, entry: p });
+      p.stake = sg.stake ?? c.stake; b = await this.build("buy", p.mint, p.stake, c.buySlip, { gate, entry: p });
       Object.assign(p, { state: "buying", venue: b.venue, buildMs: b.builtMs, simMs: b.simMs, buySig: b.sig, blockhash: b.blockhash, sentSlot: this.head?.() ?? null, sentT: this.now() });
       if (!this.persist()) throw new Error("the position file could not be written");
       const reason = gate();
@@ -304,7 +304,7 @@ export class Trader {
     const pnl = proof ? proof.pnl : txOk ? p.got / 1e9 - p.spent - (p.failedTx || 0) * this.cfg.failFeeSol : bal - p.balBefore;
     const pnlFrom = proof ? "confirmed receipts" : txOk ? "transactions" : "wallet";
     const sg = p.signal || {}, soldT = sold?.at ?? now;
-    const rec = { id: p.buySig, high: p.highAtExit ?? p.high ?? null, settledT: now, failedFeesLamports: proof?.failedFeesLamports, t: p.t0, fillT: p.fillT ?? null, mint: p.mint, sym: p.sym ?? null, twitter: p.twitter ?? null, created: p.created ?? null, exitT: soldT, heldMs: p.fillT != null ? soldT - p.fillT : null, landMs: p.fillT != null && sg.recv != null ? p.fillT - sg.recv : null, fillSeenLate: !!p.fillSeenLate, venue: p.venue ?? null, why: note || p.exitWhy || p.why, pnl, pct: (100 * pnl) / this.cfg.stake, pnlFrom, balBefore: p.balBefore, balAfter: bal, signal: sg, decideMs: sg.recv != null ? p.t0 - sg.recv : null, buildMs: p.buildMs ?? null, simMs: p.simMs ?? null, buySig: p.buySig, buySlot: p.buySlot ?? null, slotsAfterTrigger: p.buySlot != null && sg.slot != null ? p.buySlot - sg.slot : null, fillMs: p.fillT != null ? p.fillT - p.t0 : null, entry: p.entry, entryFromPrint: !!p.entryFromPrint, tokens: p.tokens, spent: p.spent ?? null, exitRef: p.exitRef ?? null, exitDecidedMs: p.exitT != null && p.fillT != null ? p.exitT - p.fillT : null, sellSigs: p.sellSigs, sellSig: sold?.sig ?? null, sellSlot: sold?.slot ?? null, sellPrice: sold?.price ?? null, exitSlip: sold?.price != null && p.exitRef ? sold.price / p.exitRef - 1 : null, sellMs: p.exitT != null ? soldT - p.exitT : null, tries: p.tries };
+    const rec = { id: p.buySig, high: p.highAtExit ?? p.high ?? null, settledT: now, failedFeesLamports: proof?.failedFeesLamports, t: p.t0, fillT: p.fillT ?? null, mint: p.mint, sym: p.sym ?? null, twitter: p.twitter ?? null, created: p.created ?? null, exitT: soldT, heldMs: p.fillT != null ? soldT - p.fillT : null, landMs: p.fillT != null && sg.recv != null ? p.fillT - sg.recv : null, fillSeenLate: !!p.fillSeenLate, venue: p.venue ?? null, why: note || p.exitWhy || p.why, pnl, pct: (100 * pnl) / (p.stake ?? this.cfg.stake), pnlFrom, balBefore: p.balBefore, balAfter: bal, signal: sg, decideMs: sg.recv != null ? p.t0 - sg.recv : null, buildMs: p.buildMs ?? null, simMs: p.simMs ?? null, buySig: p.buySig, buySlot: p.buySlot ?? null, slotsAfterTrigger: p.buySlot != null && sg.slot != null ? p.buySlot - sg.slot : null, fillMs: p.fillT != null ? p.fillT - p.t0 : null, entry: p.entry, entryFromPrint: !!p.entryFromPrint, tokens: p.tokens, spent: p.spent ?? null, exitRef: p.exitRef ?? null, exitDecidedMs: p.exitT != null && p.fillT != null ? p.exitT - p.fillT : null, sellSigs: p.sellSigs, sellSig: sold?.sig ?? null, sellSlot: sold?.slot ?? null, sellPrice: sold?.price ?? null, exitSlip: sold?.price != null && p.exitRef ? sold.price / p.exitRef - 1 : null, sellMs: p.exitT != null ? soldT - p.exitT : null, tries: p.tries };
     if (!this.rec("trades.jsonl", rec)) return;
     this.p = null; this.flatBal = bal; this.persist(); if (this.paused === SALE_PAUSE || /^(a sale landed but|restart: the coin balance)/.test(this.paused || "")) this.paused = null; this.log(`[burst] DONE ${p.mint.slice(0, 6)}: ${pnl >= 0 ? "+" : ""}${pnl.toFixed(5)} SOL (${rec.pct.toFixed(1)}%) · ${rec.why}`); if (this.engine.pos && this.engine.pos.mint === p.mint) this.engine.closed(pnl, now, { venue: rec.venue }); else { this.engine.dayPnl += pnl; this.engine.fired.set(p.mint, now); } return rec; }
   /** every 30 s while flat: the wallet is this bot's alone, so SOL that has gone missing since the last close is a late cost (e.g. a duplicate

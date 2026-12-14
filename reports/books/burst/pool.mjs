@@ -41,6 +41,23 @@ export class Pool {
     return slot.consider(sig, blocked);
   }
 
+  /* 14 Dec 02:37 owner: Buy 0.1 / 0.5 / 1 SOL buttons on the fast-coins table. A hand buy takes a free slot and is then managed exactly like a
+     Momentum coin (35% trailing stop, 60 s quiet exit, SELL buttons). The 30-minute age rule and the GMGN filter do not apply; the wallet,
+     day-loss and arming checks still do. */
+  manualBuy(mint, sol, now = Date.now()) {
+    if (!(sol > 0 && sol <= 1)) return { ok: false, why: "amount must be 0.1, 0.5 or 1 SOL" };
+    if (this.engines.some(e => e.pos?.mint === mint) || this.shared.claims.has(mint)) return { ok: false, why: "already held" };
+    if (this.paused) return { ok: false, why: "wallet paused" };
+    if (this.traders.some(t => t.p && t.p.state !== "open")) return { ok: false, why: "wallet busy with another order — try again in a few seconds" };
+    const k = this.engines.findIndex((e, i) => i < this.capacity && !e.pos && !this.traders[i]?.p);
+    if (k < 0) return { ok: false, why: "all trading slots busy" };
+    const e = this.engines[k], sig = { mint, t: now, recv: now, price: null, book: "momentum", matches: ["momentum"], manual: true, stake: sol,
+      exit: { stop: e.cfg.stop, trail: e.cfg.trail, quietMs: e.cfg.quietMs }, buyers: 0, net: 0, move: 0, trigger: "manual:" + now, created: e.ageOf?.(mint) ?? null };
+    e.syncDay?.(now); this.shared.claims.add(mint); e.pos = { mint, sig, entry: null, last: null, px: [], sinceFill: 0, opened: now };
+    e.onLog({ kind: "signal", ...sig }); e.onBuy(e.pos);
+    return { ok: true, why: `buy of ${sol} SOL sent` };
+  }
+
   heartbeat(t, clockOK = true) {
     const first = this.engines[0];
     if (this.strategy) {

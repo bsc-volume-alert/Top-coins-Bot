@@ -52,7 +52,7 @@ const noteSignal = (l) => { const x = { ...l, skipped: l.skipped || (l.kind === 
 // WHAT-IF DATA for the exit rule (owner 13 Dec 03:34: "trailing 35%… or sell at 2x or 3x… get a little bit of data"): for every closed position (real
 // or paper) the coin's prints are followed for 30 more minutes; after.jsonl gets entry, our exit, the highest and lowest print during the hold and in
 // the 30 min after, and the price at +5, +15 and +30 min — so any sell rule (2x, 3x, other stops) can be scored against the same coins.
-const after = new Map(), held = new Map();
+const after = new Map(), held = new Map(), after6 = new Map(); /* 14 Dec 02:36 owner: highest market cap for 6 hours after each sale → after6h.jsonl */
 // PRICE PATHS (second review, 13 Dec 03:55): every qualifying print (≥0.05 SOL, not late, not ours) on an entered coin, in order, from the fill until
 // 30 minutes after the fill AND 30 minutes after the sale, into data/path.jsonl — so 2x / 3x / other stops can be replayed trade by trade in order.
 const paths = new Map();
@@ -179,6 +179,7 @@ function follow(s) {
     rec("path.jsonl", { id: path.id, mint, book: path.book, t: now, ev: s.t, slot: s.slot,
       sig: s.sig, idx: s.idx, owner: s.owner, buy: s.buy, sol: s.sol, price: s.price, venue: s.venue });
   }
+  const a6 = after6.get(mint); if (a6) a6.max = Math.max(a6.max ?? 0, s.price);
   const a = after.get(mint);
   if (a) {
     a.max = Math.max(a.max ?? 0, s.price);
@@ -209,7 +210,7 @@ setInterval(() => {
   missed.tick(now);
 }, 200);
 setInterval(() => trader?.settleFlat().catch(() => {}), 30000);
-setInterval(() => { const now = Date.now(); for (const [m, path] of paths) if (now > path.until) paths.delete(m); for (const [m, a] of after) if (now - a.closedT >= 1800e3) { a.at30 = a.last; rec("after.jsonl", a); after.delete(m); } }, 30000);
+setInterval(() => { const now = Date.now(); for (const [m, path] of paths) if (now > path.until) paths.delete(m); for (const [m, a] of after) if (now - a.closedT >= 1800e3) { a.at30 = a.last; rec("after.jsonl", a); after6.set(m, { mint: m, closedT: a.closedT, max: Math.max(a.max ?? 0, a.holdMax ?? 0) || null }); after.delete(m); } for (const [m, a] of after6) if (now - a.closedT >= 6 * 3600e3) { rec("after6h.jsonl", { ...a, t: now }); after6.delete(m); } }, 30000);
 let lastRow = null; const q = (v, p) => (v.length ? v[Math.min(v.length - 1, Math.floor(v.length * p))] : null);
 setInterval(() => { const now = Date.now(); const a = S.age.sort((x, y) => x - y), row = { t: now, up: S.up, msgs: S.msgs, tx: S.tx, swaps: S.swaps, curve: S.curve, amm: S.amm, ambiguous: S.amb, lagP50: q(a, 0.5), lagP95: q(a, 0.95), lagP99: q(a, 0.99), lagMax: a.at(-1) ?? null, over500: a.filter((x) => x > 500).length, late: S.late, feedBehind: fresh.feedBehind(now), independentClock: fresh.head(now) != null, reconnects: S.reconnects, lastTxSlot: S.lastTxSlot, coins: engine.m.size, signals: engine.st.signals, eligible: engine.st.eligible, dup: engine.st.dup, blocked: engine.st.blocked, trader: trader?.status() ?? null };
   row.data = usage(); row.books = strategy.mode; row.releaseId = release?.id; row.ruleId = release?.ruleId; row.commit = release?.sha; row.outcomeError = !!outcomes.error; row.record = RECORD.status(); lastRow = row; rec("feed.jsonl", row); try { writeFileSync(DATA + "/usage.json", JSON.stringify({ day: U.day, tx: U.tx, other: U.other, n: U.n, sz: U.sz })); } catch {} try { writeFileSync(DATA + "/status.json", JSON.stringify(row)); } catch {} Object.assign(S, { msgs: 0, tx: 0, swaps: 0, amb: 0, curve: 0, amm: 0, late: 0, age: [] }); }, 60000);
@@ -225,7 +226,7 @@ const SHOW_FROM = Number(E.BURST_SHOW_FROM || Date.parse("2026-12-13T03:31:49Z")
 const PUT_IN = Number(E.BURST_PUT_IN || 2.233747); /* 0.5 SOL from the Jack Duval wallet (02:27) + 1.733747 SOL from the owner (03:30), 13 Dec 2026 */
 const state = () => { const now = Date.now(), st = trader?.status() ?? { armed: false, paused: "no wallet file", bal: null, dayPnl: engine.dayPnl, open: null }; const all = trades(), old = all.filter((r) => r.t < SHOW_FROM); return { now, trades: all.filter((r) => r.t >= SHOW_FROM), archived: old.length ? { n: old.length, won: old.filter((r) => r.pnl > 0).length, net: old.reduce((a, r) => a + (r.pnl || 0), 0), from: old[0].t, to: old.at(-1).t } : null, showFrom: SHOW_FROM,
     release, releases, gmgn:missed.report(facts), ...outcomes.report(all, release?.ruleId),
-    strategy: strategy.status(all.filter(r => r.signal?.ruleId === release?.ruleId && !r.paper)), slots: capacity, signals: recent, open: st.open, opens: st.opens || (st.open ? [st.open] : []), status: st, top, hot, feed: { up: S.up, lastMsgAgo: S.lastTx ? now - S.lastTx : null, swapsMin: lastRow?.swaps ?? null, lagP95: lastRow?.lagP95 ?? null, over500: lastRow?.over500 ?? null, reconnects: S.reconnects, coins: engine.m.size, clock: fresh.head(now) != null, startingUp: now < engine.freshFrom }, usd, cfg: { f624: F624_LIM, f06: F06_LIM, slots: capacity,
+    strategy: strategy.status(all.filter(r => r.signal?.ruleId === release?.ruleId && !r.paper)), slots: capacity, signals: recent, open: st.open, opens: st.opens || (st.open ? [st.open] : []), status: st, top, hot, high6: Object.fromEntries([...after6].map(([m, v]) => [m, v.max]).concat([...after].map(([m, v]) => [m, Math.max(v.max ?? 0, v.holdMax ?? 0) || null]))), feed: { up: S.up, lastMsgAgo: S.lastTx ? now - S.lastTx : null, swapsMin: lastRow?.swaps ?? null, lagP95: lastRow?.lagP95 ?? null, over500: lastRow?.over500 ?? null, reconnects: S.reconnects, coins: engine.m.size, clock: fresh.head(now) != null, startingUp: now < engine.freshFrom }, usd, cfg: { f624: F624_LIM, f06: F06_LIM, slots: capacity,
       cooldownMs: BCFG.cooldownMs, minSol: BCFG.minSol, minBalance: TCFG.minSol,
       entryDeadlineMs: TCFG.entryDeadlineMs, buySlip: TCFG.buySlip, sellSlips: TCFG.sellSlips,
       retrySlips: TCFG.retrySlips, lateMs: BCFG.lateMs, staleMs: BCFG.staleMs, retrySellMs: BCFG.retrySellMs,
@@ -276,6 +277,14 @@ setInterval(() => {
   } catch {}
 }, 3000);
 http.createServer((q, r) => { const u = new URL(q.url, "http://x"); if (u.pathname === "/health") { r.writeHead(200, { "content-type": "application/json" }); return r.end(JSON.stringify({ ok: !!release && feedOK(Date.now()) })); } if (!KEY) { r.writeHead(503); return r.end("no site key on the server — page closed"); } if (u.searchParams.get("k") !== KEY) { r.writeHead(403); return r.end("key needed"); } try {
+    if (u.pathname === "/buy") { /* 14 Dec 02:37 owner: Buy 0.1 / 0.5 / 1 SOL by hand — POST only, page key required */
+      r.writeHead(q.method === "POST" ? 200 : 405, { "content-type": "application/json", "cache-control": "no-store" });
+      if (q.method !== "POST") return r.end(JSON.stringify({ ok: false, why: "POST only" }));
+      const mint = String(u.searchParams.get("mint") || ""), sol = Number(u.searchParams.get("sol"));
+      if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(mint) || ![0.1, 0.5, 1].includes(sol)) return r.end(JSON.stringify({ ok: false, why: "bad coin or amount" }));
+      if (!trader?.traders?.[0]?.armed?.()) return r.end(JSON.stringify({ ok: false, why: "bot is not armed" }));
+      log(`[web] buy ${sol} SOL by hand · ${mint}`); return r.end(JSON.stringify(engine.manualBuy(mint, sol, Date.now())));
+    }
     if (u.pathname === "/sell") { /* 14 Dec 01:36 owner: instant sell (100%) of a held coin — POST only, page key required; uses the bot's normal sale path */
       r.writeHead(q.method === "POST" ? 200 : 405, { "content-type": "application/json", "cache-control": "no-store" });
       if (q.method !== "POST") return r.end(JSON.stringify({ ok: false, why: "POST only" }));
