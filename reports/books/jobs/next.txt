@@ -1,1 +1,1 @@
-kq0278v burst_pagecheck.mjs DB
+kq0279v burst_view.mjs DB check
