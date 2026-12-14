@@ -243,12 +243,12 @@ test("recent signals label missing GMGN data separately from threshold failures 
   assert.doesNotMatch(panel, /<b>test/);
 });
 
-test("GMGN table shows the most recent 25 entries without truncating totals", () => {
+test("GMGN table shows the most recent 5 entries without truncating totals", () => {
   const rows = Array.from({ length: 151 }, (_, i) => ({ ...blocked, t: now - i * 1000, sym: "entry-" + i }));
   const panel = section(render({ ...live, gmgn: { ...gmgn, rows, attempts: 151, total: 151 } }), "gmgn-blocked");
   assert.match(panel, /Blocked entries.*>151</);
-  assert.match(panel, /entry-0<.*entry-24</);
-  assert.doesNotMatch(panel, /entry-25</);
+  assert.match(panel, /entry-0<.*entry-4</);
+  assert.doesNotMatch(panel, /entry-5</);
 });
 
 test("a later fill cannot turn post-purchase prices into milestones for a blocked entry", () => {
@@ -265,7 +265,7 @@ test("GMGN download keeps the current query on this origin without embedding a k
   const html = render({ ...live, gmgn });
   const panel = section(html, "gmgn-blocked");
   assert.match(panel, /<button type="button" id="gmgn-download">Download all entries \(JSON\)<\/button>/);
-  assert.match(panel, /the 25 most recent entries/);
+  assert.match(panel, /the 5 most recent entries/);
   assert.match(html, /location\.assign\("\/gmgn-blocks\.json" \+ location\.search\)/);
   assert.doesNotMatch(panel, /\?k=|gmgn-blocks\.json/);
 });

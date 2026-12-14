@@ -26,6 +26,8 @@ if (cmd === "serve") {
       const up = await fetch("http://127.0.0.1:8791/?k=" + encodeURIComponent(k), { signal: AbortSignal.timeout(10000) });
       let b = await up.text();
       b = b.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<meta[^>]+http-equiv=["']?refresh[^>]*>/gi, "");
+      { const i = b.indexOf('id="gmgn-blocked"'), t0 = i < 0 ? -1 : b.indexOf("<tbody", i), t1 = t0 < 0 ? -1 : b.indexOf("</tbody>", t0); /* owner 00:43: only the last 5 GMGN blocks */
+        if (t1 > 0) { const head = b.indexOf(">", t0) + 1, rows = b.slice(head, t1).split(/(?=<tr[\s>])/).filter((x) => /^<tr/.test(x)); b = b.slice(0, head) + rows.slice(0, 5).join("") + b.slice(t1); b = b.replace(/Showing (up to 150 recent entries|the 25 most recent entries)/, "Showing the 5 most recent entries"); } }
       b = b.replace("</head>", FIX + "</head>").replace(/Refreshes in place every 1\.5 seconds\.|Page updates itself every 1\.5 s\./g, "Viewer copy · press reload for fresh figures.");
       r.writeHead(up.status, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }); r.end(b);
     } catch (e) { r.writeHead(502, { "content-type": "text/plain" }); r.end("the bot's page did not answer: " + e.message); }
