@@ -1,1 +1,1 @@
-kq0494v burst_salechk.mjs DB
+kq0495v burst_isolate.mjs DB status
