@@ -10,7 +10,7 @@
 //  7. Portfolio limits: 10 slots — a trade is dropped if the replay still holds 10 coins at its buy time; a coin still held by the replay blocks its re-buy.
 //  8. 5 vs 10 min time exit with the 25% trail starting at 1.5x and at 2x.
 // usage: node burst_replay3.mjs DB calib | run
-import { readFileSync, existsSync } from "node:fs"; const D = "/root/burst/data/", WALLET = "4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2", MODE = process.argv.find((x) => /^(calib|run)$/.test(x)) || "run";
+import { readFileSync, existsSync } from "node:fs"; const D = "/root/burst/data/", WALLET = "4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2", MODE = process.argv.find((x) => /^(calib|run|filters)$/.test(x)) || "run";
 const FROM = Date.parse("2026-12-14T00:00:00Z"), BOOKS_FROM = Date.parse("2026-12-14T12:30:00Z"), NEWRULE_T = Date.parse("2026-12-15T15:18:00Z"), SLOTS = 10, LAG = 250;
 const rd = (f) => readFileSync(D + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
 const med = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; }, q = (a, p) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; };
@@ -50,3 +50,24 @@ if (MODE === "run") {
     for (const [bn, bf] of Object.entries(sets)) for (const [rn, R] of Object.entries(rules)) { const S = S0.filter(bf), P = portfolio(S, R), h1 = P.v.filter((z) => z.t < half).reduce((a, z) => a + z.x, 0), top = [...P.v].sort((a, b) => b.x - a.x), b = boot(P.v, baseOld);
       console.log(`${P.tot.toFixed(3).padStart(7)} | halves ${h1.toFixed(3).padStart(6)} / ${(P.tot - h1).toFixed(3).padStart(6)} | w/o best 2 ${(P.tot - (top[0]?.x ?? 0) - (top[1]?.x ?? 0)).toFixed(3).padStart(6)} | P(profit>0) ${(b.pPos * 100).toFixed(0).padStart(3)}% · P(beats OLD on all books) ${(b.pBeat * 100).toFixed(0).padStart(3)}% · 90% range ${b.lo.toFixed(2)}…${b.hi.toFixed(2)} | trades ${P.v.length} (dropped ${P.dropped}, open ${P.open}) | ${bn} · ${rn}`); } }
 }
+
+if (MODE === "filters") { // 15 Dec 19:05 owner: BUY filters (what separates Punch-type sustained runs from spikes that die), tested as one portfolio each
+  const age = (t) => (t.created ? (t.t - t.created) / 3600e3 : null), mv = (t) => (t.signal?.move ?? 0) * 100, nw = (t) => (t.signal?.qualifyingWindows || []).length, ev = (t) => t.signal?.evidence || {};
+  const grp = (t) => { const a = age(t); return a == null ? "?" : a < 24 ? "young" : a < 168 ? "mid" : "old"; };
+  const F = { "no filter (Classic already off)": () => true,
+    "skip signal move < 20%": (t) => mv(t) >= 20,
+    "skip 1–7-day-old coins": (t) => grp(t) !== "mid",
+    "OLD coins need 2+ windows": (t) => grp(t) !== "old" || nw(t) >= 2,
+    "OLD coins: 2+ windows AND move ≥ 50%": (t) => grp(t) !== "old" || (nw(t) >= 2 && mv(t) >= 50),
+    "OLD coins: largest wallet group < 30% (unconnected buyers)": (t) => grp(t) !== "old" || (ev(t).largestShare ?? 1) < 0.3,
+    "FULL SET: young move≥50% or 2+ windows · mid skip · old 2+ windows & move≥50%": (t) => { const g = grp(t); return g === "young" ? mv(t) >= 50 || nw(t) >= 2 : g === "mid" ? false : g === "old" ? nw(t) >= 2 && mv(t) >= 50 : true; },
+    "LIGHT SET: skip move<20% · skip mid · old need 2+ windows": (t) => mv(t) >= 20 && grp(t) !== "mid" && (grp(t) !== "old" || nw(t) >= 2) };
+  const R = { LIVE: { floor: 0.65, trail: 0.35, arm: 2, quiet: 60e3 }, NEW: { floor: 0.65, trail: 0.25, arm: 1.5, time: 300e3, quiet: 60e3 } };
+  const S0 = T.filter((t) => t.t >= BOOKS_FROM && t.signal?.book !== "classic"), half = S0[Math.floor(S0.length / 2)]?.t; console.log(`trades since 14 Dec 12:30, Classic excluded: ${S0.length} · REAL ${S0.reduce((a, t) => a + t.pnl, 0).toFixed(3)} SOL`);
+  const run = (S, Rr) => { const held = new Map(), ends = [], v = []; let quiet = 0; for (const t of S) { const live = ends.filter((e) => e > t.t); ends.length = 0; ends.push(...live); const u = held.get(t.mint); if ((u && t.t < u) || ends.length >= SLOTS) continue; const z = sim(t, Rr); held.set(t.mint, z.t); ends.push(z.t); if (z.why === "quiet") quiet++; v.push({ m: t.mint, x: z.pnl, t: t.t }); } return { v, quiet }; };
+  const bootP = (v) => { const ms = [...new Set(v.map((z) => z.m))], by = new Map(ms.map((m) => [m, 0])); for (const z of v) by.set(z.m, by.get(z.m) + z.x); let pos = 0; for (let b = 0; b < 2000; b++) { let s2 = 0; for (let i = 0; i < ms.length; i++) s2 += by.get(ms[Math.floor(rnd() * ms.length)]); if (s2 > 0) pos++; } return pos / 2000; };
+  for (const [rn, Rr] of Object.entries(R)) { console.log(`\n=== exit ${rn} ===`); for (const [fn, f] of Object.entries(F)) { const S = S0.filter(f), { v, quiet } = run(S, Rr), tot = v.reduce((a, z) => a + z.x, 0), h1 = v.filter((z) => z.t < half).reduce((a, z) => a + z.x, 0), top = [...v].sort((a, b) => b.x - a.x);
+    console.log(`${tot.toFixed(3).padStart(7)} | halves ${h1.toFixed(3).padStart(6)} / ${(tot - h1).toFixed(3).padStart(6)} | w/o best 2 ${(tot - (top[0]?.x ?? 0) - (top[1]?.x ?? 0)).toFixed(3).padStart(6)} | P(profit>0) ${(bootP(v) * 100).toFixed(0).padStart(3)}% | trades ${String(v.length).padStart(3)} · quiet exits ${quiet} · winners ${v.filter((z) => z.x > 0).length} | ${fn}`); } }
+  // what bought the quiet-exit coins: the buy rule behind every real quiet exit since 14 Dec 12:30
+  const Q = T.filter((t) => t.t >= BOOKS_FROM && /no trades/.test(t.why || "")), key = (t) => `${t.signal?.book} · ${t.signal?.windowS}s window · ${grp(t)} coin · move ${mv(t) < 20 ? "<20%" : mv(t) < 50 ? "20–49%" : "50%+"}`, k = {}; for (const t of Q) { const z = key(t); k[z] ??= { n: 0, p: 0 }; k[z].n++; k[z].p += t.pnl; }
+  console.log(`\nBUY RULE behind the ${Q.length} real quiet exits (top 12):`); for (const [z, o] of Object.entries(k).sort((a, b) => b[1].n - a[1].n).slice(0, 12)) console.log(`  ${String(o.n).padStart(3)} × ${z} · ${o.p.toFixed(4)} SOL`); }
