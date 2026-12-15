@@ -178,3 +178,14 @@ RANKING (measured): 1 Chainstack newHeads+getLogs per block — fastest median, 
 3 Chainstack receipts (fast, heavy download); 4 Alchemy receipts; 5 Alchemy polling (slow); 6 Alchemy websocket logs (too expensive).
 NOT YET ESTABLISHED: 24-hour reliability; graduated-pool identification (the 2.3M/day "buyer lookup" figure is chain-wide, meaningless until
 restricted to Flap/Four.meme pools); Four.meme coverage; the 13 unresolved outage blocks; trading-signal replay.
+
+## 15 Dec 2026 12:35 UK — Which BNB launchpads matter now? (owner 12:17 UK) — tools/bnb_padscan.mjs on the test droplet (jobs bnb0022/0024)
+On-chain, 30 min (blocks 139486148–139490148, 12:03–12:33 UTC): 513 new tokens (mint ≥100M units from zero):
+- Flap-style …7777: 383 (75%) — 131 created straight through the Flap Portal, the rest through helper/bot contracts calling it (0x9049…4c06 50,
+  many …6666 bot contracts); four.meme TokenManager2: 94 (18%; tokens now end …ffff, one …4444); plain deployments 25; nothing else >1.
+  (An earlier 30-min window at 12:19 also showed 11 tokens ending …cccc from an unknown creator; absent in this window — negligible.)
+- Activity: Flap Portal 13,128 tx/hour (51,014 logs per 30 min); four.meme TokenManager2 1,590 tx/hour; four.meme V1 0; next contract 100 tx/hour.
+- four.meme is ~8× busier at UK midday than at 3 am (187 trades/hour in the night test) — far behind Flap, not dead.
+DefiLlama BSC launchpads (fees 24 h, 15 Dec 06:04 UTC copy): Flap $731,296 · Binance Alpha $12,007 (Binance listing service, not a meme launchpad) ·
+four.meme $4,527 · o1 Launchpad $223 · PinkSale $422 · Genius.fun $122 · everything else ≈ $0.
+CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches and ~8× four.meme's trades); no third launchpad worth covering now.
