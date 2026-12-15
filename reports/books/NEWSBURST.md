@@ -380,3 +380,10 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
 - LIVE rule: quiet exit always −0.578 · only when in profit −0.509 (second half worse, 151 trades still open at path end = unmeasured) · never −0.679.
 - PROPOSED 3-min rule: quiet always +0.543 · only in profit +0.497 · never +0.464 — keep the quiet exit.
 - After 136 quiet exits at a loss: 5 and 15 min later the median price was 0.98x of our sale (owner right: they hang around); 42 lower vs 24–27 higher; 21/136 went 1.5x+ later at some point.
+
+## 15 Dec 18:04 — REPLAY v2 (accurate) and the most profitable setup (burst_replay2: kq0581v, 0583v, 0584v calib · 0582v compare · 0585v re-buys · 0586v books)
+- Fixes per ChatGPT's review: sale price = calibrated executable price (actual sale ≈ 0.986 × last raw trade 250 ms after the decision; error p50 1.3%, p90 4.4% on 218 real sales); real coins, real SOL spent, each trade's own fee factor; one merged path per coin; a hold still open at the next real buy of the coin removes that buy.
+- Calibration: replaying the rule that was live reproduces 214/218 real sell decisions within 3 s. Totals differ only through stuck sales (PQC 12 tries sold 6.2x by luck, DEFIB 593 tries, HAMX 269, Tama 12) — execution failures fixed today, not exit-rule effects.
+- 230 real trades 14 Dec → 15 Dec 18:00, realistic replay: OLD 35% trail −0.319 · LIVE (65% → 35% trail at 2x) −0.513 · BEST CONSISTENT: 65% (or 50%/35%, all similar) below buy → 25% trailing once 1.5x → sell at 10 min if never 2x: +0.133 (halves +0.079 / +0.054), beats OLD in 99–100% of 1000 paired resamples. 3-min versions less consistent (first half −0.15). 59 rules tested.
+- By book under the best rule: momentum5 +0.200 · slow +0.097 · momentum +0.069 · independent −0.101 (both halves negative) · classic −0.222 (both halves negative; also worst under OLD and LIVE). Without classic + independent the best rule makes ≈ +0.45 on these trades.
+- Third+ buys of the same coin per day (349 skipped signals, 102 simulated re-buys): −0.327 — the 2-per-coin-per-day limit is right. The 30-min cooldown can't be measured yet (those signals are not logged).
