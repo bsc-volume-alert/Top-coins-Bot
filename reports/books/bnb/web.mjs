@@ -6,6 +6,7 @@ import { market } from './market.mjs';
 import { books, ageBands } from './books.mjs';
 import { DATA } from './config.mjs';
 
+const viewerDir=process.env.BNB_VIEW_DATA||DATA;
 const demo=process.argv.includes('--demo');
 const local=demo||process.argv.includes('--local');
 const user=process.env.BNB_VIEW_USER, password=process.env.BNB_VIEW_PASSWORD;
@@ -16,11 +17,11 @@ const assets=new Map([['/','index.html'],['/style.css','style.css'],['/app.js','
   [path,readFileSync(new URL(file,import.meta.url))]));
 let sample, snapshot, body, previous;
 if (demo) sample=(await import('./sample.mjs')).sample;
-else mkdirSync(DATA,{recursive:true});
+else mkdirSync(viewerDir,{recursive:true,mode:0o700});
 function refresh(){
   let data;
   try {
-    if(!demo) snapshot??=market();
+    if(!demo) snapshot??=market(DATA,viewerDir);
     data=demo?sample():snapshot();
   }catch{
     data={now:Date.now(),error:'Recorder unavailable',healthy:false,coins:[],positions:[],results:[],signals:[],costs:[]};

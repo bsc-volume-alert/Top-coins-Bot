@@ -40,3 +40,11 @@ The new sellCheck compares token balances before and after purchase, checks both
 Provision only after server isolation and source review on the dedicated BNB host. The interactive wallet.mjs init command requires a private root TTY and the exact deployment path below /root/bnb-burst/repo/reports/books/bnb. It writes an encrypted Ethereum V3 keystore under /root/bnb-burst/vault outside the repository. The host path guard cannot independently authenticate a droplet. Confirm its identity first. Use a strong unique passphrase held privately by the owner. Never send it through chat, logs, scripts or the dashboard. Loss of either the passphrase or keystore can permanently lose funds. Establish a secure owner-controlled recovery procedure before funding.
 
 Use wallet.mjs verify in the same private console to decrypt and independently compare the displayed public address. Never fund a test fixture, an address supplied by chat or an unverified address. This tool does not unlock the running bot. The host must isolate the signer from deployment and dashboard access before production use.
+
+## Live market preview
+
+Use Node 24 with outbound HTTPS to bsc-rpc.publicnode.com. Run node preview.mjs and node snapshot.mjs to build the separate illustrative dashboard and dated server report. Run node --use-env-proxy live.mjs for a loopback-only market reader on port 3000. The --cloud-preview option is for the authenticated private Cloud preview only. This preview has no built-in authentication, signer, recorder credentials or access to the trading database.
+
+The public endpoint is sampled on demand, roughly every five seconds. The market page follows eight factory-checked pairs from the 15 December diagnostic and Flap Portal events. The last 666 blocks ending three blocks behind the tip approximate five minutes. Provider omissions and reorganisations are possible. Data older than 30 seconds is flagged. Never use this view to trigger orders.
+
+For the separate HTTPS recorder viewer (web.mjs), set BNB_VIEW_DATA to a private writable directory outside BNB_DIR. Give the viewer account read-only access to recorder status and SQLite files including WAL and shared memory, with no access to secrets. Without BNB_VIEW_DATA the local default is the existing data directory.

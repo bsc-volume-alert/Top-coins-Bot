@@ -5,7 +5,7 @@ import {evaluate,filterReasons,exitState} from './books.mjs';
 import {journal} from './ledger.mjs';
 import {follow} from './outcomes.mjs';
 import {market} from './market.mjs';
-import {mkdtempSync,writeFileSync} from 'node:fs';
+import {existsSync,mkdtempSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 
 const now=1800000000000,token='0x'+'a'.repeat(40),ctx={now,created:now-3600000,readyFrom:now-300000,depthUsd:5000};
@@ -80,10 +80,23 @@ test('reader uses recorder schema, de-duplicates and observes outage',()=>{
  db.exec('CREATE TABLE tokens(token,symbol,created_ts,tax_bps,graduated); CREATE TABLE trades(n,li,tx,ts_ms,token,venue,side,trader,tok,quote_amt,usd,price_usd,live)');
  db.prepare('INSERT INTO tokens VALUES(?,?,?,?,?)').run(token,'TEST',ctx.created/1000,100,0);
  const status=t=>writeFileSync(dir+'/status.json',JSON.stringify({at:new Date(t),feed:{lastBlock:30,lastEmitAgoMs:100,behind:0,csHealthy:true,reorgs:0}}));
- const snapshot=market(dir);
+ const viewer=mkdtempSync(tmpdir()+'/viewer-');
+ const snapshot=market(dir,viewer);
+ assert.equal(existsSync(dir+'/platform.db'),false);
+ assert.equal(existsSync(viewer+'/platform.db'),true);
  status(now-310000);snapshot(now-310000);
  for(const r of rows)db.prepare('INSERT INTO trades VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)').run(r.n,1,r.tx,r.ts_ms,token,'flap','buy',r.trader,1,1,r.usd,r.price_usd,1);
  status(now);assert.equal(snapshot(now).coins[0].buyers,10);
  assert.equal(snapshot(now+1000).signals.length,1);
  assert.equal(snapshot(now+20000).healthy,false);
+});
+
+import {swap} from './public-market.mjs';
+test('public V2 amounts respect pool ordering and preserve flow direction',()=>{
+ const event=values=>({data:'0x'+values.map(n=>BigInt(n).toString(16).padStart(64,'0')).join('')});
+ const q=10n**18n,t=q*10n;
+ assert.deepEqual(swap(event([0,q,t,0]),true),{flow:1,price:.1});
+ assert.deepEqual(swap(event([0,t,q,0]),false),{flow:-1,price:.1});
+ assert.equal(swap(event([q,q,q,q]),true),null);
+ assert.throws(()=>swap({data:'0x'},false));
 });

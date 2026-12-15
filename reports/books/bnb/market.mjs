@@ -5,9 +5,9 @@ import { evaluate } from './books.mjs';
 import { follow } from './outcomes.mjs';
 import { journal } from './ledger.mjs';
 
-export function market(dir=DATA) {
+export function market(dir=DATA,viewerDir=dir) {
   const db=new DatabaseSync(dir+'/bnb.db',{readOnly:true});
-  const out=new DatabaseSync(dir+'/platform.db');
+  const out=new DatabaseSync(viewerDir+'/platform.db');
   out.exec('PRAGMA journal_mode=WAL');
   const log=journal(out);
   db.exec('PRAGMA busy_timeout=250');
