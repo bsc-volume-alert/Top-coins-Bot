@@ -122,10 +122,10 @@ export class Pool {
   observe(n) { for (const t of this.traders) t.observe(n); }
   get address() { return this.traders[0]?.address; } armed() { return this.traders[0]?.armed() ?? false; } get cfg() { return this.traders[0]?.cfg; }
   get bal() { return this.traders.reduce((b, t) => (t.balSlot >= (b.s ?? -1) ? { v: t.bal, s: t.balSlot } : b), {}).v ?? null; }
-  get paused() { return this.traders.map((t) => t.fatal || t.paused).find(Boolean) || null; }
+  get paused() { return this.traders.map((t) => t.fatal || t.paused).find(Boolean) || null; } /* Release 1 (15 Dec): ANY pause on any slot stops all buying — unchanged */
   get p() { return this.traders.map((t) => t.p).find(Boolean) || null; }
   open() { return this.traders.filter((t) => t.p) }
-  set info(f) { for (const t of this.traders) t.info = f; } set head(f) { for (const t of this.traders) t.head = f; }
+  set info(f) { for (const t of this.traders) t.info = f; } set head(f) { for (const t of this.traders) t.head = f; } set venue(f) { for (const t of this.traders) t.venue = f; }
   async init() { const out = []; for (const t of this.traders) out.push(await t.init()); return out.map((x, k) => `slot ${k + 1}: ${x}`).filter((x) => !/no open position$/.test(x)).join(" · ") || "no open positions"; }
   async settleFlat() { return 0; }
   status() { const s0 = this.traders[0].status(), opens = this.traders.map((t) => t.status().open).filter(Boolean); return { ...s0, bal: this.bal, paused: this.paused, open: opens[0] || null, opens, slots: this.n, dayPnl: this.dayPnl }; }

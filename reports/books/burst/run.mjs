@@ -59,6 +59,7 @@ setInterval(() => { try { writeFileSync(DATA + "/after-live.json.tmp", JSON.stri
 // PRICE PATHS (second review, 13 Dec 03:55): every qualifying print (≥0.05 SOL, not late, not ours) on an entered coin, in order, from the fill until
 // 30 minutes after the fill AND 30 minutes after the sale, into data/path.jsonl — so 2x / 3x / other stops can be replayed trade by trade in order.
 const paths = new Map();
+const venues = new Map(); /* 15 Dec: last venue (curve / amm) seen on the live feed per coin — tells the seller when a coin has moved to PumpSwap */
 // SLOTS (13 Dec 2026, owner: "let's not have one [coin] at a time… as many coins as possible"): BURST_SLOTS engine+trader pairs (default 10)
 // share the feed, the wallet and every limit; a signal goes to the first free slot. Still bounded by: 0.2 SOL kept in the wallet, 20 buys an hour,
 // the real day-loss limit, the data limit.
@@ -112,7 +113,7 @@ async function lookAge(mint, k = 0) {
   else setTimeout(() => asked.delete(mint), 60000);
 }
 setInterval(() => { const now = Date.now(); for (const [m, t] of born) { ages.set(m, t); if (t < now - BCFG.minAgeMs - 600e3) born.delete(m); } if (asked.size > 20000) asked.clear(); while (ages.size > 60000) ages.delete(ages.keys().next().value); try { writeFileSync(DATA + "/ages.json.tmp", JSON.stringify(Object.fromEntries(ages))); renameSync(DATA + "/ages.json.tmp", DATA + "/ages.json"); } catch {} }, 60000);
-let trader = null; if (existsSync(WALLET)) { const wal = loadWallet(WALLET); engine.addTraders((e, k) => new Trader({ wallet: wal, rpc, engine: e, dir: DATA, flag: DIR + "/LIVE", log, cfg: { filter: F624, onFill: observeFill, paper: false, posFile: k ? `position-${k + 1}.json` : "position.json", primary: k === 0, multi: SLOTS > 1 } })); trader = engine; trader.info = info; trader.head = () => fresh.head(Date.now()); log("[burst] wallet " + trader.address + " · " + (await trader.init()) + " · balance " + (trader.bal ?? "unreadable") + " SOL · armed " + trader.armed()); } else { for (const e of engine.engines) e.onBuy = (p) => { rec("signals.jsonl", { ...p.sig, armed: false, why: "no wallet file" }); e.buyFailed("no wallet file"); }; log("[burst] no wallet file at the configured path — watching only"); }
+let trader = null; if (existsSync(WALLET)) { const wal = loadWallet(WALLET); engine.addTraders((e, k) => new Trader({ wallet: wal, rpc, engine: e, dir: DATA, flag: DIR + "/LIVE", log, cfg: { filter: F624, onFill: observeFill, paper: false, posFile: k ? `position-${k + 1}.json` : "position.json", primary: k === 0, multi: SLOTS > 1 } })); trader = engine; trader.info = info; trader.head = () => fresh.head(Date.now()); trader.venue = (m) => venues.get(m) || null; log("[burst] wallet " + trader.address + " · " + (await trader.init()) + " · balance " + (trader.bal ?? "unreadable") + " SOL · armed " + trader.armed()); } else { for (const e of engine.engines) e.onBuy = (p) => { rec("signals.jsonl", { ...p.sig, armed: false, why: "no wallet file" }); e.buyFailed("no wallet file"); }; log("[burst] no wallet file at the configured path — watching only"); }
 for (const tr of trader?.traders || []) observeFill(tr.p, true);
 // ---------- feed ----------
 const { default: Client, CommitmentLevel } = await import("@triton-one/yellowstone-grpc");
@@ -145,6 +146,7 @@ function onData(u) { const now = Date.now(); S.msgs++; S.lastMsg = now; if (U.da
     // offsetting leg of the very same atomic transaction has been seen.
     if (r.swaps.length > 1 && r.swaps.some(x => x !== s && x.mint === s.mint)) { S.amb++; continue; }
     const event = { ...s, t, index: n.index, change: holderChange(n, s) };
+    if (s.venue && s.mint) { venues.set(s.mint, { venue: s.venue, t, slot: s.slot }); if (venues.size > 20000) venues.delete(venues.keys().next().value); } /* 15 Dec (ChatGPT 3rd review): recorded BEFORE the engine sees the trade (the trade that fires a stop is already known), with the trade's own time and slot */
     engine.swap(event, now, (x, accepted) => {
       S.swaps++;
       x.venue === "amm" ? S.amm++ : S.curve++;
@@ -205,7 +207,7 @@ setInterval(async () => { const s = await rpc("getSlot", [{ commitment: "process
 setInterval(() => { const now = Date.now();
   if (U.day !== utcDay(now)) Object.assign(U, { day: utcDay(now), tx: 0, other: 0 });
   const us = usage(); if (us.usd >= CAP_USD && capped !== utcDay(now) && !(trader?.p)) { capped = utcDay(now); alert(`daily data limit reached: about ${(us.bytes / 1e9).toFixed(0)} GB ≈ $${us.usd.toFixed(2)} today (limit $${CAP_USD}) — feed closed and no buys until midnight UTC`); try { stream?.cancel?.(); } catch {} try { stream?.destroy?.(); } catch {} try { stream?.end?.(); } catch {} try { client?.close?.(); } catch {} endStream?.(); } if (capped && capped !== utcDay(now)) { capped = null; log("[feed] new UTC day — the data limit resets, reconnecting"); }
-  for (const t of trader?.traders || []) { const ep = t.p ? engine.posOf(t.p.mint) : null; if (ep && ep.high != null && ep.high !== t.p.high) { t.p.high = ep.high; t.persist(); } }
+  for (const t of trader?.traders || []) { const ep = t.p ? engine.posOf(t.p.mint) : null; if (ep && ((ep.high != null && ep.high !== t.p.high) || (ep.trailHigh != null && ep.trailHigh !== t.p.trailHigh))) { t.p.high = ep.high ?? t.p.high; t.p.trailHigh = ep.trailHigh ?? t.p.trailHigh; t.persist(); } /* 15 Dec: the trail high is saved too, so a restart after HOLD-off keeps the right stop */ }
   if (capped === utcDay(now)) return; if (S.up && S.lastTx && now - S.lastTx >= 5000 && !S.stalled) { S.stalled = true; alert(`connected, but no trades have arrived for ${((now - S.lastTx) / 1000).toFixed(0)} s — new buys are blocked`); } const p = trader?.paused || null; if (p && p !== lastPaused) alert("real trading PAUSED: " + p); lastPaused = p; }, 1000);
 const feedOK = now => S.up && fresh.head(now) != null && !engine.engines[0].silent(now) && strategy.since != null;
 setInterval(() => {
@@ -296,7 +298,7 @@ http.createServer((q, r) => { const u = new URL(q.url, "http://x"); if (u.pathna
       if (q.method !== "POST") return r.end(JSON.stringify({ ok: false, why: "POST only" }));
       const mint = String(u.searchParams.get("mint") || ""), on = u.searchParams.get("on") === "1", e = engine.engines?.find((x) => x.pos?.mint === mint);
       if (!e || e.pos.entry == null) return r.end(JSON.stringify({ ok: false, why: "not held" }));
-      if (e.pos.exiting) return r.end(JSON.stringify({ ok: false, why: "already selling" }));
+      if (e.pos.exiting || e.pos.retryAt) return r.end(JSON.stringify({ ok: false, why: "a sale is already decided and being retried — HOLD cannot stop it now" }));
       e.pos.hold = on; if (!on) e.pos.trailHigh = e.pos.last ?? e.pos.entry;
       const tr = engine.traders?.[engine.engines.indexOf(e)]; if (tr?.p) { tr.p.hold = on; tr.p.trailHigh = e.pos.trailHigh; try { tr.persist(); } catch {} }
       log(`[web] auto-sell ${on ? "OFF (hold)" : "back ON"} · ${mint}`); return r.end(JSON.stringify({ ok: true, why: on ? "auto-sell off — holding" : "auto-sell back on (35% from now)" }));
@@ -308,7 +310,7 @@ http.createServer((q, r) => { const u = new URL(q.url, "http://x"); if (u.pathna
       if (!e) return r.end(JSON.stringify({ ok: false, why: "not held" }));
       if (e.pos.entry == null) return r.end(JSON.stringify({ ok: false, why: "buy not filled yet" }));
       if (e.pos.exiting) return r.end(JSON.stringify({ ok: false, why: "already selling" }));
-      if (u.searchParams.get("pct") === "50") { const tr = engine.traders?.[engine.engines.indexOf(e)]; if (!tr?.sellPart) return r.end(JSON.stringify({ ok: false, why: "no trader for this slot" }));
+      if (u.searchParams.get("pct") === "50") return r.end(JSON.stringify({ ok: false, why: "SELL 50% is switched off (15 Dec: owner does not need it; half sales are not safe yet)" })); if (false) { const tr = engine.traders?.[engine.engines.indexOf(e)]; if (!tr?.sellPart) return r.end(JSON.stringify({ ok: false, why: "no trader for this slot" }));
         log(`[web] sell 50% by hand · ${mint}`); return tr.sellPart(0.5).then((x) => r.end(JSON.stringify(x))).catch((x) => r.end(JSON.stringify({ ok: false, why: String(x?.message || x).slice(0, 120) }))); }
       log(`[web] sell by hand · ${mint}`); e.exit("sold by hand", e.pos.last ?? e.pos.entry, Date.now());
       return r.end(JSON.stringify({ ok: true, why: "sale sent" }));
