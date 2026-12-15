@@ -2,7 +2,7 @@
 import { DatabaseSync } from "node:sqlite"; import { mkdirSync } from "node:fs"; import { DATA } from "./config.mjs"; import { quoteInfo, px } from "./prices.mjs";
 mkdirSync(DATA, { recursive: true });
 export const db = new DatabaseSync(DATA + "/bnb.db");
-db.exec(`PRAGMA journal_mode=WAL;
+db.exec(`PRAGMA journal_mode=WAL; PRAGMA busy_timeout=10000;
 CREATE TABLE IF NOT EXISTS tokens(token TEXT PRIMARY KEY, created_ts INTEGER, created_n INTEGER, creator TEXT, name TEXT, symbol TEXT, quote TEXT, quote_known INTEGER DEFAULT 0,
   tax_bps INTEGER, dexpref TEXT, migrator TEXT, version TEXT, graduated INTEGER DEFAULT 0, grad_n INTEGER, pool TEXT, cl_pool_id TEXT, first_seen INTEGER, source TEXT);
 CREATE TABLE IF NOT EXISTS pools(pool TEXT PRIMARY KEY, token TEXT, kind TEXT, quote TEXT, token_is0 INTEGER, verified INTEGER DEFAULT 0, created_n INTEGER);

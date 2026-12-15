@@ -46,7 +46,10 @@ git -C repo fetch -q --depth 1 origin older-coins && git -C repo reset -q --hard
 cd repo/reports/books/bnb && for f in *.mjs; do node --check $f; done
 if pm2 describe bnb-burst >/dev/null 2>&1; then pm2 reload bnb-burst --update-env >/dev/null; else BNB_DIR=/root/bnb-burst pm2 start run.mjs --name bnb-burst --max-memory-restart 900M --node-args="--max-old-space-size=800 --no-warnings" >/dev/null; pm2 save >/dev/null; pm2 startup systemd -u root --hp /root >/dev/null 2>&1 || true; fi
 sleep 8; pm2 jlist | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const p of JSON.parse(s)) console.log(p.name, p.pm2_env.status, "restarts", p.pm2_env.restart_time, "mem", Math.round(p.monit.memory/1e6)+"MB")})'`, null, 600000));
-} else if (cmd === "botstatus") say(ssh(`cd /root/bnb-burst/repo/reports/books/bnb && BNB_DIR=/root/bnb-burst node --no-warnings run.mjs status`));
+} else if (cmd === "history") { const days = String(Number(process.argv[5]) || 7); // background: Flap creation-time events of the last N days → token database
+  say(ssh(`cd /root/bnb-burst/repo && git fetch -q --depth 1 origin older-coins && git reset -q --hard origin/older-coins; cd reports/books/bnb && pkill -f "history.mjs" || true; BNB_DIR=/root/bnb-burst setsid nohup nice -n 10 node --no-warnings history.mjs ${days} > /root/bnb-burst/data/history.log 2>&1 < /dev/null & sleep 20; tail -5 /root/bnb-burst/data/history.log`));
+} else if (cmd === "histlog") say(ssh(`tail -8 /root/bnb-burst/data/history.log; pgrep -f history.mjs >/dev/null && echo "(still running)" || echo "(finished)"`));
+else if (cmd === "botstatus") say(ssh(`cd /root/bnb-burst/repo/reports/books/bnb && BNB_DIR=/root/bnb-burst node --no-warnings run.mjs status`));
 else if (cmd === "logs") say(ssh(`pm2 logs bnb-burst --lines 40 --nostream 2>&1 | tail -45`));
 else if (cmd === "report") say(ssh(`cd /root/bnb-burst/probe && node feedprobe.mjs DB report; echo; echo "--- last log lines"; tail -5 run.log 2>/dev/null`));
 else if (cmd === "status") say(ssh(`uptime; free -m | sed -n 1,2p; pgrep -af "feedprobe.mjs DB run" || echo "probe not running"; ls -la /root/bnb-burst/probe 2>/dev/null | tail -4`));
