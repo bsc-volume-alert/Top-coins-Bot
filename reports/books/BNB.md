@@ -146,3 +146,35 @@ New tool tools/bnb_remote.mjs: the main server drives the droplet over SSH with 
 live server's IP; keys go main server → droplet over SSH, never through GitHub.
 Not yet done (should-fix, next): graduated-pool identification for Pancake swaps (factory/manager + token checks), real buyer-lookup timing, replaying
 the BNB book rules per feed (signals missed per provider), 24-hour run of the winner, historical pool registry.
+
+## 15 Dec 2026 03:45 UK — PHASE 1 RESULT: 1-hour feed comparison (probe v2 on temporary droplet bnb-test, NYC1, 02:36–03:36 UK)
+Setup: droplet 159.223.121.179 (2 vCPU/4 GB, no Solana files) driven from the main server over SSH (jobs bnb0004–0021); keys via encrypted drop.
+Capability check (bnb0012): 21/21 PASS on Alchemy + Chainstack + publicnode — chain 56, ms block time (header milliTimestamp), getLogs by
+blockHash topic-only, getBlockReceipts, eth_simulateV1 on BOTH Alchemy and Chainstack (Chainstack docs did not confirm it), identical block hashes.
+MEASURED (8,031 blocks, avg 450 ms; reference = Alchemy + Chainstack + publicnode, every block resolved, 0 single-source logs, 0 hash disagreements):
+- Main window (B, C1, D1 on the SAME 7,141 blocks; 217,953 logs; 15,660 Flap/Four.meme trades):
+  | feed | on time ≤250 / 500 / 1000 ms (launchpad trades) | age p50/p95/p99 | missing |
+  | Chainstack newHeads → getLogs per block (D1) | 89.6% / 99.67% / 99.97% | 200 / 300 / 450 ms | 0 |
+  | Alchemy newHeads → getLogs per block (C1) | 83.3% / 99.99% / 99.99% | 250 / 300 / 350 ms | 17 (0 launchpad) |
+  | Alchemy 1-s polling (B) | 4.5% / 26.7% / 74.9% | 750 / 1200 / 1250 ms | 0 |
+- All-six window (653 blocks, 954 launchpad trades): Alchemy websocket logs p50 350 ms; Alchemy receipts p50 250; Chainstack receipts p50 200;
+  every feed 0 missing.
+- Chainstack per-block: 209 "block not yet available" answers right after the head + 55 other errors + 40 rate refusals (free plan 25 rps,
+  incl. our reference load) — all retried within ~100–400 ms; this is its tail (99.67% vs 99.99% at 500 ms).
+- Outages: 10-s close → full recovery. 45-s close → both feeds reconnected at 45.0 s and back-filled ~100 blocks, but 1,510 logs (111 launchpad
+  trades) arrived after the probe had already scored those blocks ("late" 1,510/1,527 ≈ "missing" 1,510) and 13 blocks stayed unresolved in the
+  probe — a PROBE scoring flaw (blocks scored ~20 s behind the head, before recovery finished) plus 13 blocks to investigate. 15-s silent socket →
+  watchdog reconnected after 4 s on both. Recovered trades are never counted as on time.
+- Droplet load for SIX feeds: CPU 3.7% avg (10% max), 236 MB max, event loop ≤40 ms; 1.8 GB downloaded in the hour (receipts alone 293 MB per 5 min).
+- Volumes per hour: Flap trades 15,473; Four.meme TokenManager2 trades 187 (very low — check other Four.meme contracts); Pancake swaps ≈198,000
+  chain-wide (V2 94,790 · V3 73,168 · Infinity CL 30,632 · Bin 295). Unknown topics on the Flap portal: 0x115c78ad (CirculatingSupplyChanged, per
+  trade), 0xb4aa5d6b… and 0x4c35e20d… (per trade), 0xb8cee91d…/0x445abee5…/0x6b3125ac… (365 each ≈ per launch); 2 unknown on Four.meme.
+COST — measured for the hour, extrapolated ×720 for 30 days (production = one feed only):
+- Chainstack D1 = heads 7,846 + getLogs 8,300 RU/h → **11.6M RU/month → fits Growth's 20M ($49)**; the free 3M lasts ~7.7 days.
+- Alchemy C1 = heads 748K CU/h (headers ~2.3 KB each, not 1 KB) + getLogs 480K → 884M CU/month ≈ **$413/month**.
+- Alchemy 1-s polling 252K CU/h → 181M → ≈ $91/month (but 750 ms median).  Alchemy websocket logs 750,848 CU in 5 min → ≈ **$2,900/month**.
+- Test spend: Alchemy ≈ $1.36 (our meter), Chainstack 24,882 of 3M free RU, droplet ≈ $0.05.
+RANKING (measured): 1 Chainstack newHeads+getLogs per block — fastest median, 0 missing, $49; 2 Alchemy per-block — best tail, $413;
+3 Chainstack receipts (fast, heavy download); 4 Alchemy receipts; 5 Alchemy polling (slow); 6 Alchemy websocket logs (too expensive).
+NOT YET ESTABLISHED: 24-hour reliability; graduated-pool identification (the 2.3M/day "buyer lookup" figure is chain-wide, meaningless until
+restricted to Flap/Four.meme pools); Four.meme coverage; the 13 unresolved outage blocks; trading-signal replay.
