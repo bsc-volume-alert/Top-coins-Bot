@@ -17,7 +17,7 @@ import { Missed } from "./missed.mjs";
 import { Outcomes } from "./outcomes.mjs";
 import { LiveBooks } from "./strategy.mjs";
 import { holderChange } from "./evidence.mjs";
-import { Hype } from "./hype.mjs";
+import { Hype } from "./hype.mjs"; import { Aftermath } from "./aftermath.mjs";
 import { readdirSync, readFileSync, appendFileSync, writeFileSync, mkdirSync, existsSync, statSync, renameSync } from "node:fs"; import http from "node:http"; import { render } from "./page.mjs"; import { Recorder } from "./record.mjs"; import { Burst, BCFG } from "./engine.mjs"; import { Trader, TCFG } from "./trader.mjs"; import { Pool } from "./pool.mjs"; import { fromGrpc, swaps, creations, CURVE, AMM } from "./decode.mjs"; import { loadWallet } from "./jdlive.mjs"; import { Fresh } from "./fresh.mjs"; import { Board } from "./board.mjs";
 const DIR = process.env.BURST_DIR || "/root/burst", DATA = DIR + "/data"; mkdirSync(DATA, { recursive: true });
 const env = (f) => { const o = {}; try { for (const l of readFileSync(f, "utf8").split("\n")) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*["']?([^"'\s#]+)/); if (m) o[m[1]] = m[2]; } } catch {} return o; }; const E = { ...env("/root/jd/.env"), ...env(DIR + "/.env") }; const F624_LIM = { top10: 0.14, bundle: 0.05, fees: 3, twitter: true }, F06_LIM = { top10: 0.14, bundle: 0.05, fees: 5, twitter: true }; const F24_LIM = { top10: 0.09, bundle: null, fees: null, twitter: true }; /* owner 14 Dec 10:05: coins 24 h+ old — top 10 must hold over 9%, every book */
@@ -59,6 +59,8 @@ setInterval(() => { try { writeFileSync(DATA + "/after-live.json.tmp", JSON.stri
 // PRICE PATHS (second review, 13 Dec 03:55): every qualifying print (≥0.05 SOL, not late, not ours) on an entered coin, in order, from the fill until
 // 30 minutes after the fill AND 30 minutes after the sale, into data/path.jsonl — so 2x / 3x / other stops can be replayed trade by trade in order.
 const paths = new Map();
+/* 15 Dec 14:49 owner (+ ChatGPT review): per-BUY price measurement — held vs after-sale highs kept apart, confirmed (multi-trade) highs, checkpoints, drawdown, coverage. Measurement only: every call is wrapped and can never touch trading. */
+const AM = new Aftermath({ file: DATA + "/aftermath-live.json", rec, usd: () => (typeof usd === "number" ? usd : null) }); const amTry = (f) => { try { f(); } catch (e) { if (!amTry.warned) { amTry.warned = true; log("[aftermath] recording error (trading unaffected): " + String(e?.message || e).slice(0, 120)); } } };
 const venues = new Map(); /* 15 Dec: last venue (curve / amm) seen on the live feed per coin — tells the seller when a coin has moved to PumpSwap */
 // SLOTS (13 Dec 2026, owner: "let's not have one [coin] at a time… as many coins as possible"): BURST_SLOTS engine+trader pairs (default 10)
 // share the feed, the wallet and every limit; a signal goes to the first free slot. Still bounded by: 0.2 SOL kept in the wallet, 20 buys an hour,
@@ -91,7 +93,7 @@ const observeFill = (p, restored = false) => {
   if (p?.signal?.book && p.fillT != null) outcomes.start({id:p.buySig, mint:p.mint, entry:p.entry,
     fillT:p.fillT, buySlot:p.buySlot, entryFromPrint:p.entryFromPrint, restored, fillSeenLate:p.fillSeenLate});
 };
-const engine = new Pool({ n: SLOTS, capacity, strategy, onLog: (l) => { rec("engine.jsonl", l); if (l.kind === "closed" && l.mint) { const pp = paths.get(l.mint); if (pp) { pp.closedT = l.t || Date.now(); pp.until = Math.max(pp.fillT + 1800e3, pp.closedT + 1800e3); } const h = held.get(l.mint) || {}; held.delete(l.mint); after.set(l.mint, { mint: l.mint, paper: !!l.paper, closedT: l.t, entry: l.entry, exitRef: l.exitRef, why: l.why, holdMax: h.max ?? null, holdMin: h.min ?? null, max: null, min: null, at5: null, at15: null, at30: null, last: null }); } if (l.kind === "signal" || l.kind === "signal-skipped") { noteSignal(l); try { RECORD.signal(l); } catch {} } if (l.kind === "buy-failed") { const x = recent.findLast((r) => r.mint === l.mint); if (x) x.skipped = l.why; } if (l.kind !== "signal-skipped" || !/slots full|position open/.test(l.why || "")) log("[engine] " + l.kind + (l.why ? " · " + l.why : "") + (l.mint ? " · " + l.mint.slice(0, 6) : "") + (l.gapMs ? " · gap " + l.gapMs + " ms" : "")); } });
+const engine = new Pool({ n: SLOTS, capacity, strategy, onLog: (l) => { rec("engine.jsonl", l); if (l.kind === "closed" && l.mint) { if (!l.paper) amTry(() => AM.sold({ mint: l.mint, t: l.t || Date.now(), exitRef: l.exitRef ?? null, why: l.why ?? null })); const pp = paths.get(l.mint); if (pp) { pp.closedT = l.t || Date.now(); pp.until = Math.max(pp.fillT + 1800e3, pp.closedT + 1800e3); } const h = held.get(l.mint) || {}; held.delete(l.mint); after.set(l.mint, { mint: l.mint, paper: !!l.paper, closedT: l.t, entry: l.entry, exitRef: l.exitRef, why: l.why, holdMax: h.max ?? null, holdMin: h.min ?? null, max: null, min: null, at5: null, at15: null, at30: null, last: null }); } if (l.kind === "signal" || l.kind === "signal-skipped") { noteSignal(l); try { RECORD.signal(l); } catch {} } if (l.kind === "buy-failed") { const x = recent.findLast((r) => r.mint === l.mint); if (x) x.skipped = l.why; } if (l.kind !== "signal-skipped" || !/slots full|position open/.test(l.why || "")) log("[engine] " + l.kind + (l.why ? " · " + l.why : "") + (l.mint ? " · " + l.mint.slice(0, 6) : "") + (l.gapMs ? " · gap " + l.gapMs + " ms" : "")); } });
 const fresh = new Fresh({ slotMs: 200 }), board = new Board({ mins: 30 });
 /* 14 Dec 2026 20:39 owner: every coin we hold gets its X/Twitter watched (Stage 1: record and show only, no effect on buying or selling) */
 const HYPE = new Hype({ dir: DATA, envKey: E.TWITTERAPI_KEY || "", cap: Number(E.BURST_X_CAP || 1e6), log, held: () => engine.positions().filter((p) => p && p.entry != null),
@@ -175,6 +177,7 @@ function follow(s) {
   const holding = ep?.entry != null && s.t >= ep.fillT && (ep.buySlot == null || s.slot > ep.buySlot);
   if (holding) {
     const id = trader?.traders?.find(tr => tr.p?.mint === mint)?.p?.buySig || mint + ":" + ep.opened;
+    const rp = trader?.traders?.find(tr => tr.p?.mint === mint)?.p; if (rp?.buySig && !ep.paper) amTry(() => AM.open({ id: rp.buySig, mint, fillT: ep.fillT, entry: ep.entry, book: ep.sig?.book ?? null }));
     if (paths.get(mint)?.id !== id) paths.set(mint, {
       id, entry: ep.entry, fillT: ep.fillT, closedT: null, until: Infinity, book: ep.sig?.book
     });
@@ -183,6 +186,7 @@ function follow(s) {
     h.min = Math.min(h.min ?? Infinity, s.price);
     held.set(mint, h);
   }
+  amTry(() => AM.print(s));
   const path = paths.get(mint);
   if (path && (holding || (path.closedT && now <= path.until))) {
     rec("path.jsonl", { id: path.id, mint, book: path.book, t: now, ev: s.t, slot: s.slot,
@@ -219,6 +223,7 @@ setInterval(() => {
   missed.tick(now);
 }, 200);
 setInterval(() => trader?.settleFlat().catch(() => {}), 30000);
+setInterval(() => amTry(() => AM.tick(Date.now(), feedOK(Date.now()))), 1000); setInterval(() => amTry(() => AM.save()), 15000);
 setInterval(() => { const now = Date.now(); for (const [m, path] of paths) if (now > path.until) paths.delete(m); for (const [m, a] of after) if (now - a.closedT >= 1800e3) { a.at30 = a.last; rec("after.jsonl", a); after6.set(m, { mint: m, closedT: a.closedT, max: Math.max(a.max ?? 0, a.holdMax ?? 0) || null }); after.delete(m); } for (const [m, a] of after6) if (now - a.closedT >= 6 * 3600e3) { rec("after6h.jsonl", { ...a, t: now }); after6.delete(m); } }, 30000);
 let lastRow = null; const q = (v, p) => (v.length ? v[Math.min(v.length - 1, Math.floor(v.length * p))] : null);
 setInterval(() => { const now = Date.now(); const a = S.age.sort((x, y) => x - y), row = { t: now, up: S.up, msgs: S.msgs, tx: S.tx, swaps: S.swaps, curve: S.curve, amm: S.amm, ambiguous: S.amb, lagP50: q(a, 0.5), lagP95: q(a, 0.95), lagP99: q(a, 0.99), lagMax: a.at(-1) ?? null, over500: a.filter((x) => x > 500).length, late: S.late, feedBehind: fresh.feedBehind(now), independentClock: fresh.head(now) != null, reconnects: S.reconnects, lastTxSlot: S.lastTxSlot, coins: engine.m.size, signals: engine.st.signals, eligible: engine.st.eligible, dup: engine.st.dup, blocked: engine.st.blocked, trader: trader?.status() ?? null };
