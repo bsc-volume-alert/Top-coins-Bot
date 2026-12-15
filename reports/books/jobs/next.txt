@@ -1,1 +1,1 @@
-bnb0010 bnb_keydrop.mjs DB apply keys2.json
+bnb0011 bnb_remote.mjs DB setup 159.223.121.179
