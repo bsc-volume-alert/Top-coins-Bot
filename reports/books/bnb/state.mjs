@@ -27,7 +27,9 @@ export async function apply(ev, blk) {
     case "dexpref": case "migrator": case "version": S[ev.k].run(ev.value, t); refresh(t); return;
     case "clpool": S.cl.run(ev.poolId, t); refresh(t); return;
     case "grad": ss.grads++; S.grad.run(ev.n, ev.pool, t); S.pool.run(ev.pool, t, "unverified", null, ev.n); refresh(t); return;
-    case "buy": case "sell": { const r = tokenRow(t); ss.trades++;
+    case "buy": case "sell": { let r = tokenRow(t); ss.trades++;
+      // the history scan writes quote/created data into the DB while we run: re-read a coin whose quote is still unknown (at most every 30 s)
+      if (!r.quote_known && r.created_n == null && Date.now() - (r._chk || 0) > 30000) { r = refresh(t); r._chk = Date.now(); }
       // a coin created while we watch has no TokenQuoteSet if it trades against BNB; a coin we did NOT see created keeps quote "unknown" until the history scan fills it
       const quoteKnown = r.quote_known || (r.created_n != null); const q = quoteKnown ? await quoteInfo(r.quote) : null;
       if (!q) { ss.unknownQuote++; } else if (!q.trusted) ss.untrusted++;
