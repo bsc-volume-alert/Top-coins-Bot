@@ -1,1 +1,1 @@
-kq0581v burst_replay2.mjs DB calib
+kq0582v burst_replay2.mjs DB compare
