@@ -1,1 +1,1 @@
-kq0644v burst_coin.mjs DB BYLL7ct9HDz9u8vQwdS11KHfCDdwh2znSNZgdsTpump
+bnb0054 bnb_remote.mjs DB botstatus 159.223.121.179
