@@ -111,8 +111,8 @@ function uniList() { const U = new Map(); for (const x of top.list) { U.set(x.to
 // owner 14 Dec 2026 12:29 UK: "all the market caps need to be available… a 7-day, a 1 hour, a 24-hour… fill in all the gaps for the whole website".
 // Every coin the page can show is read by the price book; a row with no price, or a blank 1 h / 6 h / 24 h, takes the book's reading; 7 d always comes from it.
 function pxFill(c, tok) { const t = low(c?.token || tok || ""), d = t ? pxGet(t) : null; if (!d) return c ? pxYoung({ ...c, pc7: c.pc7 ?? null }) : c;
-  if (!c || !(c.mc > 0)) return { ...(c || {}), sym: c?.sym || d.sym, token: t, mc: d.mc, px: d.px, born: c?.born || d.born, pc1: c?.pc1 ?? d.pc1, pc6: c?.pc6 ?? d.pc6, pc: c?.pc ?? d.pc, pc7: d.pc7 ?? null, l7: d.l7, tw: c?.tw || cb.tw[t] || "", pad: c?.pad || "dex", src: c?.src || "dex", dex: true };
-  return pxYoung({ ...c, born: c.born || d.born, pc1: c.pc1 ?? d.pc1, pc6: c.pc6 ?? d.pc6, pc: c.pc ?? d.pc, pc7: c.pc7 ?? d.pc7 ?? null, l7: c.pc7 != null ? c.l7 : d.l7 }); }
+  if (!c || !(c.mc > 0)) return { ...(c || {}), sym: c?.sym || d.sym, token: t, mc: d.mc, px: d.px, born: (c?.born > 0 && d.born > 0 ? Math.min(c.born, d.born) : c?.born || d.born), pc1: c?.pc1 ?? d.pc1, pc6: c?.pc6 ?? d.pc6, pc: c?.pc ?? d.pc, pc7: d.pc7 ?? null, l7: d.l7, tw: c?.tw || cb.tw[t] || "", pad: c?.pad || "dex", src: c?.src || "dex", dex: true };
+  return pxYoung({ ...c, born: /* the earliest known birth: our chain book can first see an old coin late (e.g. HOLDERS showed 1 h old at 14 d) */ (c.born > 0 && d.born > 0 ? Math.min(c.born, d.born) : c.born || d.born), pc1: c.pc1 ?? d.pc1, pc6: c.pc6 ?? d.pc6, pc: c.pc ?? d.pc, pc7: c.pc7 ?? d.pc7 ?? null, l7: c.pc7 != null ? c.l7 : d.l7 }); }
 // a coin under 24 hours old has no 7-day history yet: its 7 d change is its change since launch, which is its 24 h figure
 function pxYoung(c) { return c && c.pc7 == null && c.pc != null && c.born && now() - c.born < 86400 ? { ...c, pc7: c.pc, l7: true } : c; }
 // the coins the price book reads: GMGN's list, our Montra coins, the research list, the watch list, followed coins and every Montra coin under 24 h that reached $5K
