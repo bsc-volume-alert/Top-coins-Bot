@@ -135,7 +135,7 @@ export class Trader {
         /* 15 Dec 02:45 (ChatGPT 5th review): NO feed-price estimate any more — the engine stops updating the price once a sale starts, so a crashing coin was judged
            against its pre-crash price and became unsellable. Without pre-balances, use THIS simulation against the balance read just before it (the price you can
            actually sell at now) with a loose 0.2 margin: another sale landing mid-check only makes the expected figure bigger, and a 1-lamport minimum is still refused. */
-        const ref2 = Number.isSafeInteger(sellRef?.lamports) ? sellRef.lamports : null, exp = pre != null ? Math.max(0, after - pre) : ref2 != null ? Math.max(0, after - ref2) : null, floorOut = exp == null ? null : Math.floor(exp * (pre != null ? (1 - slip / 100) * 0.95 : 0.2));
+        const ref2 = Number.isSafeInteger(sellRef?.lamports) ? sellRef.lamports : null, exp = pre != null ? Math.max(0, after - pre) : ref2 != null ? Math.max(0, after - ref2) : null, floorOut = exp == null ? null : Math.floor(exp * (pre != null ? (1 - slip / 100) * 0.5 : 0.2)); /* 15 Dec 05:12 HOTFIX: real PumpPortal PumpSwap minima are about 0.72–0.85 × (quote × (1 − slippage)) (Arm4NZeG 05:08: 0.0512 vs 0.0707 at 15%) — 0.95 refused real sales. 0.5 still refuses absurd minima (1 lamport). */
         /* 15 Dec 02:50 (ChatGPT 6th review): without pre-balances, another coin's sale landing between our balance read and the simulation inflates the expected
            figure. If the check fails there (or no balance could be read at all), re-read the balance AT the simulation's slot: if the wallet moved, the comparison
            is discarded and the order is rebuilt at once at the SAME slippage (marked walletMoved — never a price failure, no back-off). */
