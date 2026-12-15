@@ -11,6 +11,8 @@ import { existsSync, readdirSync, unlinkSync, appendFileSync } from "node:fs"; i
 mkdirSync(DATA, { recursive: true }); const STATUS = DATA + "/status.json";
 if (process.argv[2] === "status") { try { const s = JSON.parse(readFileSync(STATUS, "utf8")); console.log(redact(JSON.stringify(s, null, 1)).slice(0, 6000)); } catch (e) { console.log("no status yet: " + e.message); } process.exit(0); }
 if (typeof WebSocket === "undefined") { console.error("needs Node 22+"); process.exit(1); }
+{ const LOCK = DATA + "/bot.pid"; for (let i = 0; i < 20; i++) { let other = 0; try { other = Number(readFileSync(LOCK, "utf8")); } catch {} let alive = false; if (other && other !== process.pid) { try { process.kill(other, 0); alive = true; } catch {} }
+  if (!alive) break; if (i === 19) { console.error("another bot copy (pid " + other + ") is still running — exiting so two copies never share the wallet"); process.exit(1); } await new Promise((r) => setTimeout(r, 500)); } writeFileSync(LOCK, String(process.pid)); }
 const T0 = Date.now(); await refreshBnb(); console.log(`${VERSION} starting · BNB $${px.bnb.toFixed(2)}`);
 let queue = Promise.resolve(), reorgs = [];
 // ---------- the trading engine (identical rules to Solana; amounts in SOL-equivalent = USD ÷ 57) ----------
@@ -27,10 +29,10 @@ const GM = new Gmgn({ key: env.GMGN_API_KEY || "", file: DATA + "/gmgn.jsonl", l
 let wallet = null, sender = null; try { if (existsSync(WALLET_FILE)) { wallet = loadWallet(); sender = new Sender(wallet, log); } } catch (e) { alert("wallet file unreadable — no trading: " + e.message.slice(0, 80)); }
 if (wallet) { engine.addTraders((e, k) => new Trader({ wallet, sender, engine: e, dir: DATA, flag: DIR + "/LIVE", log, gmgn: GM, tokenRow: freshRow, cfg: { posFile: k ? `position-${k + 1}.json` : "position.json" } })); log("[bnb] positions: " + (await engine.init())); }
 else for (const e of engine.engines) e.onBuy = () => e.buyFailed("no wallet on the server yet — signal recorded only");
-const feedState = { lastLive: 0 };
+const feedState = { lastLive: 0 }, applyErr = { n: 0, last: null }; /* one bad event never drops the rest of its block */
 const feed = startFeed((blk) => { queue = queue.then(async () => { const now = Date.now();
     if (blk.live) { feedState.lastLive = now; engine.heartbeat(now, true); }
-    for (const l of blk.logs) { const ev = decode(l); if (!ev) continue; const tr = await apply(ev, blk); if (!tr || !tr.bnbQuote) continue;
+    for (const l of blk.logs) { const ev = decode(l); if (!ev) continue; let tr; try { tr = await apply(ev, blk); } catch (e) { applyErr.n++; applyErr.last = e.message; continue; } if (!tr || !tr.bnbQuote) continue;
       engine.swap({ mint: tr.mint, sig: tr.tx, idx: tr.li, slot: tr.n, index: tr.li, t: Math.min(tr.t || now, now), owner: tr.owner, buy: tr.buy, sol: tr.usd / SOL_USD, price: tr.price, change: null, late: !blk.live }, now); } })
     .catch((e) => console.error("[apply]", e.message)); },
   (n) => { reorgs.push({ n, at: Date.now() }); if (reorgs.length > 50) reorgs.shift(); strategy.reset(); });
@@ -46,7 +48,7 @@ function status() { const f = feed.stats(), tok = db.prepare("SELECT COUNT(*) c,
   return { version: VERSION, mode: !wallet ? "WATCH-ONLY (no wallet)" : engine.armed() ? "ARMED — real orders" : "NOT ARMED (wallet ready, owner switch off)", at: new Date().toISOString(), upMin: +((Date.now() - T0) / 60000).toFixed(1), bnbUsd: +px.bnb.toFixed(2),
     feed: { blocks: f.blocks, live: f.live, history: f.history, liveAgeMs: { p50: f.p50, p95: f.p95, p99: f.p99 }, behind: f.behind, reorgs: f.reorgs, retries: f.retries, errors: f.errors, csHealthy: f.csHealthy, csDrops: f.csDrops, csStalls: f.csStalls, alcBlocks: f.alcBlocks, fallbackOn: f.fallbackOn, fallbackMs: f.fallbackMs, lastBlock: f.lastBlock, lastEmitAgoMs: Date.now() - f.lastEmit },
     usage: { chainstackRequests: meter.cs, alchemyCU: Math.round(meter.alc), publicnode: meter.pub, errors: meter.errors }, decoded: dstats, trades: ss,
-    tokens: { known: Number(tok.c), seenCreated: Number(tok.seen), quoteKnown: Number(tok.q), graduated: Number(tok.g) }, fastCoins: fastCoins(5), reorgs: reorgs.slice(-5), engine: { signals: engine.st.signals, eligible: engine.st.eligible, blocked: engine.st.blocked, coins: strategy.coins.size, ready: strategy.since != null }, trader: wallet ? engine.status() : null, gmgn: GM.status() }; }
+    tokens: { known: Number(tok.c), seenCreated: Number(tok.seen), quoteKnown: Number(tok.q), graduated: Number(tok.g) }, fastCoins: fastCoins(5), reorgs: reorgs.slice(-5), engine: { signals: engine.st.signals, eligible: engine.st.eligible, blocked: engine.st.blocked, coins: strategy.coins.size, ready: strategy.since != null }, applyErrors: applyErr, trader: wallet ? engine.status() : null, gmgn: GM.status() }; }
 setInterval(() => { try { const tmp = STATUS + ".tmp"; writeFileSync(tmp, JSON.stringify(status())); renameSync(tmp, STATUS); } catch (e) { console.error("[status]", e.message); } }, 5000);
 const LIVE = DATA + "/live.json";
 setInterval(() => { try { const now = Date.now(), f = feed.stats(), st = wallet ? engine.status() : { armed: false, paused: "no wallet yet", bal: null, opens: [] };

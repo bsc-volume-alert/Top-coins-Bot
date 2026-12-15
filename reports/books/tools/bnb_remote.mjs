@@ -46,7 +46,7 @@ git -C repo fetch -q --depth 1 origin older-coins && git -C repo reset -q --hard
 cd repo/reports/books/bnb && for f in *.mjs; do node --check $f; done
 if [ -f package-lock.json ] && ! cmp -s package-lock.json node_modules/.lock-copy 2>/dev/null; then npm ci --ignore-scripts --no-fund --no-audit --omit=dev >/dev/null 2>&1 && cp package-lock.json node_modules/.lock-copy && echo "packages installed"; fi
 WHAT="${["bot", "view"].includes(process.argv[5]) ? process.argv[5] : "both"}"
-if [ "$WHAT" != view ]; then if pm2 describe bnb-burst >/dev/null 2>&1; then pm2 reload bnb-burst --update-env >/dev/null; else BNB_DIR=/root/bnb-burst pm2 start run.mjs --name bnb-burst --max-memory-restart 900M --node-args="--max-old-space-size=800 --no-warnings" >/dev/null; fi; fi
+if [ "$WHAT" != view ]; then if pm2 describe bnb-burst >/dev/null 2>&1; then pm2 restart bnb-burst --update-env >/dev/null; else BNB_DIR=/root/bnb-burst pm2 start run.mjs --name bnb-burst --max-memory-restart 900M --node-args="--max-old-space-size=800 --no-warnings" >/dev/null; fi; fi
 if [ "$WHAT" != bot ]; then if pm2 describe bnb-view >/dev/null 2>&1; then pm2 reload bnb-view --update-env >/dev/null; else BNB_DIR=/root/bnb-burst pm2 start view.mjs --name bnb-view --max-memory-restart 200M --node-args="--no-warnings" >/dev/null; fi; fi
 pm2 save >/dev/null; pm2 startup systemd -u root --hp /root >/dev/null 2>&1 || true
 sleep 8; pm2 jlist | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const p of JSON.parse(s)) console.log(p.name, p.pm2_env.status, "restarts", p.pm2_env.restart_time, "mem", Math.round(p.monit.memory/1e6)+"MB")})'`, null, 600000));
