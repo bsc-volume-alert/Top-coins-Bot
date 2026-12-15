@@ -359,4 +359,20 @@ for (const withPre of [true, false]) { const W = await world().mk(); await W.bur
 // coin without the 'pump' ending, made by pump.fun: wrong pool on an automatic buy is refused
 { const M = b58(Buffer.alloc(32, 7)); const W = world(); const rpc = W.rpc; W.rpc = async (m, p) => (m === "getAccountInfo" ? { value: { owner: "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P" } } : rpc(m, p)); await W.mk(); W.evil = reviewWrong; await W.burst(M); ok(W.sends.length === 0 && W.rd("orders.jsonl").some((o) => /official pool/.test(o.why || "")), "pump.fun coin WITHOUT the 'pump' ending: wrong automatic pool refused (origin read on-chain)"); }
 { const M = b58(Buffer.alloc(32, 8)); const W = world(); const rpc = W.rpc; W.rpc = async (m, p) => (m === "getAccountInfo" ? { value: null } : rpc(m, p)); await W.mk(); await W.burst(M); ok(W.sends.length === 1, "a coin with NO pump.fun curve account keeps the old checks (not blocked)"); }
+
+console.log("\n12. RELEASE 1.2.1 — ChatGPT's fifth-review cases");
+// crash: 35% trailing stop, prices 15000, 15000, 9000, 8850, 4800, sale executable at 4800, NO simulation pre-balances
+{ const W = world(); W.cfg = { holdMs: 0, stop: 0.35, trail: true }; await W.mk(); await W.burst(); await W.advance(500);
+  for (const px of [15000, 15000]) { W.print(px); await W.flush(); } W.price = 4800; /* what the coin can really be sold for, from the moment the crash starts */ for (const px of [9000, 8850, 4800]) { W.print(px); await W.flush(); }
+  for (let i = 0; i < 20; i++) { W.print(4800); await W.advance(1_000); }
+  const tr = W.rd("trades.jsonl")[0]; ok(tr && W.raw === 0n && !W.T.paused, "crash case: stop fires, coin collapses to 4800, no pre-balances → SOLD at the real price (old frozen-price check would refuse)", JSON.stringify(W.rd("orders.jsonl").filter((o) => o.why).map((o) => o.why)).slice(0, 300)); }
+// same after a restart mid-crash
+{ const W = world(); W.cfg = { holdMs: 0, stop: 0.35, trail: true }; await W.mk(); await W.burst(); await W.advance(500); W.print(15000); await W.flush(); await W.restart(); W.price = 4800; for (let i = 0; i < 30; i++) { W.print(4800); await W.advance(1_000); }
+  ok(W.raw === 0n && W.rd("trades.jsonl").length === 1, "…and the same after a restart (restored position starts from its entry price)", JSON.stringify(W.rd("orders.jsonl").filter((o) => o.why).map((o) => o.why)).slice(0, 300)); }
+// genuine curve price failures, then graduation: the PumpSwap sale must not go out at 60%
+{ const W = await gradWorld().mk(); await W.burst(); await W.advance(500); let curveFails = 3; const rpc = W.T.rpc; W.T.rpc = async (m, p) => { if (m === "simulateTransaction" && curveFails > 0 && W.lastPool !== "pump-amm") { curveFails--; return { context: { slot: W.slotNow() }, value: { err: { InstructionError: [3, { Custom: 6003 }] }, logs: ["Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P failed: custom program error: 0x1773", "Program FAdo9NCw1ssek6Z6yeWzWjhLVsr8uiCwcWNUnKgzTnHe failed: custom program error: 0x1773"], accounts: null } }; } return rpc(m, p); };
+  await W.advance(31_500); ok(W.T.p?.priceFail === true, "three genuine curve 6003 price failures mark a real price failure"); W.graduated = true; W.ammGivesCurve = true; await W.advance(21_000); W.ammGivesCurve = false; await W.advance(10_000);
+  const amm = W.builds.filter((b) => b.action === "sell" && b.pool === "pump-amm").map((b) => b.slippage); ok(W.raw === 0n && amm.length && Math.max(...amm) <= 40, "after graduation every PumpSwap attempt stays at or under 40% (the round's 40/60 list is reset on switching)", `pump-amm slippages ${amm.join(",")} · all ${W.sellSlipsUsed.join(",")}`); }
+// structured on-chain error kept
+{ const { priceError } = await import("./trader.mjs"); ok(priceError({ InstructionError: [1, { Custom: 6004 }] }, undefined) === true && priceError(JSON.stringify({ InstructionError: [1, { Custom: 6004 }] }), undefined) === false, "an on-chain PumpSwap 6004 is recognised from the structured error (text form is not trusted)"); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
