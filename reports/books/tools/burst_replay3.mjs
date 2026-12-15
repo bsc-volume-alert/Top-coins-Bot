@@ -10,7 +10,7 @@
 //  7. Portfolio limits: 10 slots — a trade is dropped if the replay still holds 10 coins at its buy time; a coin still held by the replay blocks its re-buy.
 //  8. 5 vs 10 min time exit with the 25% trail starting at 1.5x and at 2x.
 // usage: node burst_replay3.mjs DB calib | run
-import { readFileSync, existsSync } from "node:fs"; const D = "/root/burst/data/", WALLET = "4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2", MODE = process.argv.find((x) => /^(calib|run|filters)$/.test(x)) || "run";
+import { readFileSync, existsSync } from "node:fs"; const D = "/root/burst/data/", WALLET = "4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2", MODE = process.argv.find((x) => /^(calib|run|filters|flow)$/.test(x)) || "run";
 const FROM = Date.parse("2026-12-14T00:00:00Z"), BOOKS_FROM = Date.parse("2026-12-14T12:30:00Z"), NEWRULE_T = Date.parse("2026-12-15T15:18:00Z"), SLOTS = 10, LAG = 250;
 const rd = (f) => readFileSync(D + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
 const med = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; }, q = (a, p) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; };
@@ -71,3 +71,37 @@ if (MODE === "filters") { // 15 Dec 19:05 owner: BUY filters (what separates Pun
   // what bought the quiet-exit coins: the buy rule behind every real quiet exit since 14 Dec 12:30
   const Q = T.filter((t) => t.t >= BOOKS_FROM && /no trades/.test(t.why || "")), key = (t) => `${t.signal?.book} · ${t.signal?.windowS}s window · ${grp(t)} coin · move ${mv(t) < 20 ? "<20%" : mv(t) < 50 ? "20–49%" : "50%+"}`, k = {}; for (const t of Q) { const z = key(t); k[z] ??= { n: 0, p: 0 }; k[z].n++; k[z].p += t.pnl; }
   console.log(`\nBUY RULE behind the ${Q.length} real quiet exits (top 12):`); for (const [z, o] of Object.entries(k).sort((a, b) => b[1].n - a[1].n).slice(0, 12)) console.log(`  ${String(o.n).padStart(3)} × ${z} · ${o.p.toFixed(4)} SOL`); }
+
+if (MODE === "flow") { // 15 Dec 22:26 owner: "this doubling is not going to work… hold while buys stay ahead of sells; if the sell side grows more than ~15%, come out" — and treat RE-BUYS separately
+  // generic simulator with a FLOW exit: sells vs buys (SOL, trades ≥0.05 SOL, our own excluded) over a rolling window
+  function simF(t, R) { const L = byMint.get(t.mint) || [], end = coverEnd(t), px = [], win = []; let n = 0, high = t.entry, lastT = t.fillT, last = t.entry;
+    const ex = (td, why) => { const raw = rawAt(L, td + LAG) ?? last, p = raw * CAL; return { t: td, p, why, pnl: KMED * t.tokens * p / 1e9 - t.spent }; };
+    const timeAt = R.time ? t.fillT + R.time : Infinity, maxAt = R.max ? t.fillT + R.max : Infinity;
+    for (const x of L) { if (x.t <= t.fillT || (t.buySlot && x.slot <= t.buySlot)) continue; if (x.t > end) break;
+      const qa = lastT + R.quiet, ta = high < t.entry * 2 && !R.flowAfter ? timeAt : Infinity, d = Math.min(qa, ta, maxAt); if (d <= x.t) return ex(d, d === qa ? "quiet" : d === maxAt ? "max hold" : "time");
+      lastT = x.t; win.push(x); while (win.length && win[0].t < x.t - R.flowWin) win.shift();
+      px.push(x.price); if (px.length > 5) px.shift(); last = med(px); if (++n < 3) continue; high = Math.max(high, last);
+      const on = high >= t.entry * R.arm, ref = on ? high : t.entry, st = on ? R.trail : R.floor; if (last <= ref * (1 - st)) return ex(x.t, on ? "trail" : "floor");
+      if (R.flow && x.t - t.fillT >= (R.flowFrom ?? 0) && !(R.flowOnlyUnder2x && high >= t.entry * 2)) { const b = win.filter((y) => y.buy).reduce((a, y) => a + y.sol, 0), sv = win.filter((y) => !y.buy).reduce((a, y) => a + y.sol, 0); if (x.t - t.fillT >= R.flowWin && sv > b * (1 + R.flow)) return ex(x.t, "flow"); } }
+    const qa = lastT + R.quiet, d = Math.min(qa, high < t.entry * 2 && !R.flowAfter ? timeAt : Infinity, maxAt); if (d <= end) return ex(d, d === qa ? "quiet" : "time"); return { t: Infinity, p: last, why: "open", pnl: KMED * t.tokens * last / 1e9 - t.spent, open: true }; }
+  const base = { floor: 0.65, trail: 0.25, arm: 1.5, quiet: 60e3 };
+  const R = { "A · LIVE: sell at 5 min if never 2x": { ...base, time: 300e3 },
+    "B · no time exit at all": { ...base },
+    "C · after 5 min, hold while 60 s sells ≤ buys +15%, else sell": { ...base, flow: 0.15, flowWin: 60e3, flowFrom: 300e3, flowAfter: true, flowOnlyUnder2x: true },
+    "D · after 5 min, hold while 2 min sells ≤ buys +15%": { ...base, flow: 0.15, flowWin: 120e3, flowFrom: 300e3, flowAfter: true, flowOnlyUnder2x: true },
+    "E · from 1 min, sell when 60 s sells > buys +15%": { ...base, flow: 0.15, flowWin: 60e3, flowFrom: 60e3, flowAfter: true },
+    "F · from 1 min, sell when 2 min sells > buys +15%": { ...base, flow: 0.15, flowWin: 120e3, flowFrom: 60e3, flowAfter: true },
+    "G · from 1 min, sell when 2 min sells > buys +30%": { ...base, flow: 0.3, flowWin: 120e3, flowFrom: 60e3, flowAfter: true },
+    "H · from 1 min, sell when 2 min sells > buys +5%": { ...base, flow: 0.05, flowWin: 120e3, flowFrom: 60e3, flowAfter: true } };
+  const S0 = T.filter((t) => t.t >= BOOKS_FROM && t.signal?.book !== "classic"), half = S0[Math.floor(S0.length / 2)]?.t; const day = (t) => new Date(t.t).toISOString().slice(0, 10), seen = new Map(), first = new Set(); for (const t of S0) { const k = t.mint + day(t); if (!seen.has(k)) { seen.set(k, 1); first.add(t); } }
+  console.log(`trades since 14 Dec 12:30, Classic excluded: ${S0.length} (first buys of a coin that day ${first.size}, re-buys ${S0.length - first.size}) · REAL ${S0.reduce((a, t) => a + t.pnl, 0).toFixed(3)} SOL`);
+  const run = (S, rule) => { const held = new Map(), ends = [], v = []; const why = {}; for (const t of S) { const live = ends.filter((e) => e > t.t); ends.length = 0; ends.push(...live); const u = held.get(t.mint); if ((u && t.t < u) || ends.length >= SLOTS) continue; const Rr = typeof rule === "function" ? rule(t) : rule, z = simF(t, Rr); held.set(t.mint, z.t); ends.push(z.t); why[z.why] = (why[z.why] || 0) + 1; v.push({ m: t.mint, x: z.pnl, t: t.t, first: first.has(t), cap: t.entry * 56 / 1000 }); } return { v, why }; };
+  const bootP = (v) => { const ms = [...new Set(v.map((z) => z.m))], by = new Map(ms.map((m) => [m, 0])); for (const z of v) by.set(z.m, by.get(z.m) + z.x); let pos = 0; for (let b = 0; b < 2000; b++) { let s2 = 0; for (let i = 0; i < ms.length; i++) s2 += by.get(ms[Math.floor(rnd() * ms.length)]); if (s2 > 0) pos++; } return pos / 2000; };
+  const sum = (v) => v.reduce((a, z) => a + z.x, 0), line = (nm, o) => { const tot = sum(o.v), h1 = sum(o.v.filter((z) => z.t < half)), fb = o.v.filter((z) => z.first), rb = o.v.filter((z) => !z.first), lo = o.v.filter((z) => z.cap < 40), hi = o.v.filter((z) => z.cap >= 40);
+    console.log(`${tot.toFixed(3).padStart(7)} | halves ${h1.toFixed(3).padStart(6)} / ${(tot - h1).toFixed(3).padStart(6)} | P>0 ${(bootP(o.v) * 100).toFixed(0).padStart(3)}% | FIRST buys ${sum(fb).toFixed(3)} (${fb.length}) · RE-buys ${sum(rb).toFixed(3)} (${rb.length}) | bought under $40K ${sum(lo).toFixed(3)} (${lo.length}) · $40K+ ${sum(hi).toFixed(3)} (${hi.length}) | exits ${JSON.stringify(o.why)} | ${nm}`); };
+  for (const [nm, Rr] of Object.entries(R)) line(nm, run(S0, Rr));
+  console.log("\nCOMBINATIONS (different rule for first buys and re-buys / by market cap):");
+  const combos = { "first: B (no time exit) · re-buy: A (5 min)": (t) => (first.has(t) ? R["B · no time exit at all"] : R["A · LIVE: sell at 5 min if never 2x"]), "first: F (2 min flow) · re-buy: A (5 min)": (t) => (first.has(t) ? R["F · from 1 min, sell when 2 min sells > buys +15%"] : R["A · LIVE: sell at 5 min if never 2x"]), "first: D · re-buy: F": (t) => (first.has(t) ? R["D · after 5 min, hold while 2 min sells ≤ buys +15%"] : R["F · from 1 min, sell when 2 min sells > buys +15%"]), "under $40K: B · $40K+: F": (t) => (t.entry * 56 / 1000 < 40 ? R["B · no time exit at all"] : R["F · from 1 min, sell when 2 min sells > buys +15%"]), "under $40K: A · $40K+: F": (t) => (t.entry * 56 / 1000 < 40 ? R["A · LIVE: sell at 5 min if never 2x"] : R["F · from 1 min, sell when 2 min sells > buys +15%"]), "skip re-buys entirely · first: A": null, "skip re-buys entirely · first: F": null };
+  for (const [nm, f] of Object.entries(combos)) { if (f) line(nm, run(S0, f)); else line(nm, run(S0.filter((t) => first.has(t)), nm.endsWith("A") ? R["A · LIVE: sell at 5 min if never 2x"] : R["F · from 1 min, sell when 2 min sells > buys +15%"])); }
+  // what the 5-min exit actually sold, live since 19:19
+  const L5 = T.filter((t) => t.t >= Date.parse("2026-12-15T19:19:00Z") && /min without/.test(t.why || "")); console.log(`\nLIVE 5-min exits since 19:19: ${L5.length} trades · ${L5.reduce((a, t) => a + t.pnl, 0).toFixed(4)} SOL · won ${L5.filter((t) => t.pnl > 0).length}`); }
