@@ -69,6 +69,7 @@ export class Trader {
   async allowance(token, spender) { const r = await rpc("eth_call", [{ to: token, data: "0xdd62ed3e" + padA(this.address) + padA(spender) }, "latest"], { pub: false }); return big(word(r, 0)); }
   /** which way can this coin be traded right now? { route, pool } or { why } */
   async routeOf(token, buying) { const r = this.tokenRow(token); if (!r) return { why: "coin not in the token database" };
+    if (buying && r.tax_bps != null && r.tax_bps > this.cfg.maxTaxBps) return { why: `coin tax ${(r.tax_bps / 100).toFixed(1)}% (max ${this.cfg.maxTaxBps / 100}%)` }; /* Flap's tax also applies on PancakeSwap after graduation */
     if (r.graduated) { const pair = addr(word(await rpc("eth_call", [{ to: A.V2_FACTORY, data: "0xe6a43905" + padA(token) + padA(A.WBNB) }, "latest"], { pub: false }), 0));
       if (pair === NATIVE) return { why: "graduated, but no PancakeSwap V2 WBNB pair (other DEX not enabled yet)" }; if (r.pool && pair !== r.pool) return { why: "graduated pool is not PancakeSwap V2's own WBNB pair" }; return { route: "v2", pool: pair, spender: A.V2_ROUTER }; }
     if (buying) { if ((r.quote || NATIVE) !== NATIVE) return { why: "curve coin not quoted in BNB" }; if (!this.cfg.migratorOk.includes(String(r.migrator ?? ""))) return { why: `graduation route not verified (migrator ${r.migrator ?? "unknown"})` };
