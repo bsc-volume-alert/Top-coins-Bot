@@ -8,7 +8,7 @@ export const DATA = DIR + "/data";
 export const CHAIN_ID = 56;
 export const A = { // addresses (lower case)
   FLAP: "0xe2ce6ab80874fa9fa2aae65d277dd6b8e65c9de0", FOUR: "0x5c952063c7fc8610ffdb798152d69f0b9550762b",
-  WBNB: "0xbb4cdb9cbd36b01bd8cbaebf2de08d9173bc095c", USDT: "0x55d398326f99059ff775485246999027b3197955",
+  WBNB: "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c", USDT: "0x55d398326f99059ff775485246999027b3197955",
   V2_FACTORY: "0xca143ce32fe78f1f7019d7d551a6402fc5350c73", V2_ROUTER: "0x10ed43c718714eb63d5aa57b78b54704e256024e",
   V2_WBNB_USDT: "0x16b9a82891338f9ba80e2d6970fdda79d1eb0dae",
 };
