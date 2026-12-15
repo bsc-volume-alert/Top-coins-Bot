@@ -1,0 +1,149 @@
+/* COPIED UNCHANGED from reports/books/burst/engine.mjs (Solana news-burst, commit 171e1a71, 15 Dec 2026) so BNB runs the identical rules. BNB feeds it amounts in SOL-equivalent (USD ÷ 57, the agreed fixed rate). Re-copy to follow Solana changes. */
+// The runner uses shared LiveBooks detections via Pool and consider(). Standalone
+// swap() retains the historical 10 s rule for comparisons and replay.
+// REVISED 13 Dec 2026 03:05 UK after 11 minutes live (7 trades, −0.182 SOL: six were coins in their first minute) and the GPT-6.3 Astra review:
+//  · AGE FILTER (owner: "we can't do new coins… the first 30 minutes"): no buy on a coin under 30 minutes old (minAgeMs). ageOf(mint) comes from the
+//    runner: a creation time it knows, null = known to be older, undefined = not known yet → no buy.
+//  · QUIET EXIT: sell if no qualifying trade on the coin for 60 s (a coin nobody trades can no longer be held forever).
+//  · RE-BUY: the 30-minute quiet period restarts at the SALE; at most 2 buys of one coin per UTC day. Day-loss stop 0.1 SOL while testing.
+//  · A sale that failed is asked again after 20 s, then 60 s, then every 120 s.
+// EXIT RULE REVISED 13 Dec 2026 02:29 UK (owner: "we don't need to sell immediately… remove the sell thing" (00:26) and "35% stop loss. Just keep it
+// like that"): NO timed sale (holdMs 0 = off). The only exit is a TRAILING 35% stop: sell when the five-print middle price is 35% or more under the
+// HIGHEST five-print middle seen since the fill (the entry counts as the first high). Until the coin rises, that is simply −35% from the entry; once it
+// rises, the line rises with it, so a winner is sold 35% off its top instead of being held all the way back down. trail:false = fixed −35% from entry.
+// The text below describes the first version (30 s sale, 12% stop); the five-print middle and the three-print wait are unchanged.
+// NEWS-BURST ENGINE (owner 12 Dec 2026 16:36 UK). Pure logic, no network, no wallet: the receiver feeds it executed swaps, it says when to buy and sell.
+// RULE (frozen): per coin, inside a rolling 10 seconds — 10 or more different buyer addresses, +15 SOL net buying (SOL/WSOL legs only), and price up
+// 10% or more from the first print in that window → BUY once. One position at a time. SELL the whole position 30 s after the buy fills, or as soon
+// as the price is 12% or more under the actual entry price, whichever comes first. "Price" for the stop is the MIDDLE of the last five prints, and at
+// least three prints after the fill — single trade prints are unreliable (tips, routed trades): on Punch one odd print would have stopped us out
+// 1 s after the buy at +25% instead of holding to +128% (replay 12 Dec 2026).
+// THE STOP'S PRICE: prints on the position's coin, on either venue, buys and sells alike, that (a) the decoder accepts as a swap — one signer,
+// one coin, SOL/WSOL the other way (so no USDC-paid or coin-for-coin trades), (b) have a SOL leg of minSol (0.05) or more, and (c) are not our own
+// orders. The stop compares the MIDDLE of the last five such prints (fewer if fewer exist) with the entry, and waits for three such prints after the
+// fill. So one or two bad prints cannot fire it, and a real fall needs three of the last five prints under the line.
+// MEMORY (12 Dec 2026, measured): everything here is kept only as long as the rule needs it — trade windows 10 s, the duplicate check 2 minutes
+// (it was a 400,000-entry list, about 500 MB on a simulated day at 58 trades a second), cooldowns 30 minutes. Nothing grows with time.
+// SAFETY (revised 12 Dec 2026 after the GPT-6.3 Astra review): no new buys for the first 10 s after start, while the TRANSACTION stream has been
+// silent 1 s or more, for 10 s after it returns or reconnects, or while the runner says the feed cannot be trusted (gate). A swap the runner marks
+// late (2 s or more behind the chain head) rebuilds windows but can never trigger and is never used for the stop. Windows are cut by each trade's
+// own time, so old trades arriving behind a fresh one cannot be counted. A coin's 30-minute cooldown and the hourly cap count orders actually
+// submitted, not signals. The stop uses prints from after the fill only. Open positions are always managed; a failed sale is retried.
+/* 15 Dec 15:11 OWNER: universal exit for every book — a FIXED stop 65% below our buy price; once the coin has reached 2x our buy, the 35% TRAILING
+   stop from its high takes over. Quiet exit stays 60 s. Applied to the live engines by run.mjs (tests keep their own settings). */
+/* 15 Dec 19:15 OWNER (+ ChatGPT, replay v3: −0.422 → +0.205 SOL on 152 trades): fixed stop 65% below our buy; once the coin reaches 1.5x, a 25%
+   trailing stop from its high; if it has not reached 2x within 5 minutes of the buy, sell. Quiet exit stays 60 s. HOLD switches all of these off. */
+export const LIVE_EXIT = Object.freeze({ floorStop: 0.65, trailFrom: 1.5, stop: 0.25, timeMs: 300e3, timeArm: 2 });
+export const BCFG = { windowMs: 10000, buyers: 10, netSol: 15, move: 0.1, holdMs: 0, stop: 0.35, trail: true, minAgeMs: 1800e3, quietMs: 60000, maxPerCoinDay: 2, minSol: 0.05, cooldownMs: 1800e3, staleMs: 1000, lateMs: 2000, idleMs: 60000, dayLoss: 1000 /* owner 14 Dec 09:43: "get rid of the daily loss limit" — 1000 SOL = off in practice */, maxPerHour: 20, retrySellMs: 20000, dedupeMs: 120000 };
+const med = (v) => { const a = [...v].sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; };
+export class Burst {
+  constructor({ now = () => Date.now(), cfg = {}, onBuy = () => {}, onSell = () => {}, onLog = () => {}, shared = null } = {}) { Object.assign(this, { now, cfg: { ...BCFG, ...cfg }, onBuy, onSell, onLog }); this.sh = shared || { fired: new Map(), perDay: new Map(), buys: [], tally: { v: 0 }, claims: new Set() }; this.sh.utcDay ??= Math.floor(this.now() / 86400e3); this.m = new Map(); this.seen = new Map(); this.pos = null; this.lastMsg = 0; this.freshFrom = this.now() + this.cfg.windowMs; this.gate = null; this.noted = new Map(); this.ageOf = () => null; this.nSeen = 0; this.st = { swaps: 0, dup: 0, late: 0, signals: 0, eligible: 0, blocked: {} }; }
+  /* SLOTS (13 Dec 2026, owner: "we can hold as many coins as possible"): several engines run side by side, one coin each, and SHARE the cooldowns,
+     per-coin counts, hourly buys, the real day tally and the set of coins held ("claims") — so a coin is held by one slot at most and every
+     limit counts across all slots. With one engine nothing changes. */
+  get fired() { return this.sh.fired; } get perDay() { return this.sh.perDay; } get buys() { return this.sh.buys; } set buys(v) { this.sh.buys = v; } get dayPnl() { return this.sh.tally.v; } set dayPnl(v) { this.sh.tally.v = v; }
+  /** call on every TRANSACTION message only (block updates and pings do not prove trades are arriving) */
+  heartbeat(t = this.now()) { if (this.lastMsg && t - this.lastMsg >= this.cfg.staleMs) { this.freshFrom = Math.max(this.freshFrom, t + this.cfg.windowMs); this.onLog({ kind: "stale", gapMs: t - this.lastMsg, t }); } this.lastMsg = t; }
+  /** the runner calls this on every reconnect or restart of the stream: ten clean seconds before any buy */
+  recover(t = this.now(), why = "reconnected") { this.freshFrom = Math.max(this.freshFrom, t + this.cfg.windowMs); this.onLog({ kind: "recover", why, t }); }
+  silent(t = this.now()) { return !this.lastMsg || t - this.lastMsg >= this.cfg.staleMs; }
+  // swap: { mint, sig, idx, slot, t (ms the trade happened), late (bool, from the runner; if absent: recv − t ≥ lateMs), owner, buy, sol (SOL/WSOL leg), price }
+  swap(s, recv = this.now()) { const id = s.sig + ":" + (s.idx ?? 0); if (this.seen.has(id)) { this.st.dup++; return null; } this.seen.set(id, recv); if (++this.nSeen % 1000 === 0) for (const [k, at] of this.seen) { if (at >= recv - this.cfg.dedupeMs) break; this.seen.delete(k); }
+    this.st.swaps++; const late = s.late ?? recv - s.t >= this.cfg.lateMs; if (late) this.st.late++; const c0 = this.cfg;
+    if (!late) this.mark(s, recv);
+    if (!(s.sol >= c0.minSol)) return null; let c = this.m.get(s.mint); if (!c) this.m.set(s.mint, (c = { w: [] })); c.w.push({ t: s.t, o: s.owner, buy: s.buy, sol: s.sol, p: s.price }); c.touch = recv; const tmax = c.w.reduce((m, x) => (x.t > m ? x.t : m), 0); if (c.w.length > 1 && (c.w[0].t < tmax - c0.windowMs || s.t < tmax)) c.w = c.w.filter((x) => x.t >= tmax - c0.windowMs);
+    if (!s.buy || late || s.t < tmax) return null; let net = 0, first = null; const b = new Set(); for (const x of c.w) { if (x.t < s.t - c0.windowMs) continue; net += x.buy ? x.sol : -x.sol; if (x.buy) b.add(x.o); if (!first || x.t < first.t) first = x; } const move = s.price / first.p - 1;
+    if (!(b.size >= c0.buyers && net >= c0.netSol && move >= c0.move)) return null;
+    return this.consider({ mint: s.mint, t: s.t, recv, slot: s.slot, price: s.price, buyers: b.size, net, move, trigger: id });
+  }
+
+  // The decision to exit is independent of the entry gate and book. When we
+  // only know the fill slot, a print in that slot cannot prove post-fill order.
+  mark(s, recv) {
+    const p = this.pos, cfg = p?.sig?.exit?.stop && this.cfg.floorStop == null ? { ...this.cfg, stop: p.sig.exit.stop } : this.cfg; /* with the universal exit (floorStop) the book's own stop no longer applies */ /* 14 Dec: each book can carry its own stop (slow climb 50%) */
+    if (!p || p.mint !== s.mint || !(s.sol >= cfg.minSol) || s.owner === cfg.self) return;
+    if (p.entry == null) {
+      p.last = s.price;
+      if (p.paper && recv >= p.opened + 250) this.filled(s.price, recv, { paperFillLagMs: recv - p.opened });
+      return;
+    }
+    if (p.exiting || p.retryAt || s.t < p.fillT || (p.sig?.book && p.buySlot != null && !(s.slot > p.buySlot))) return;
+    if (p.sig?.book) {
+      if (s.slot < p.lastSlot || (s.slot === p.lastSlot && s.index < p.lastIndex)) return;
+      p.lastSlot = s.slot;
+      p.lastIndex = s.index;
+    }
+    p.lastPrintT = recv;
+    p.lastRaw = s.price;
+    p.px.push(s.price);
+    if (p.px.length > 5) p.px.shift();
+    p.last = med(p.px);
+    if (++p.sinceFill < 3) return;
+    p.high = Math.max(p.high ?? p.entry, p.last);
+    p.trailHigh = Math.max(p.trailHigh ?? p.high, p.last); /* 14 Dec 17:06 owner: HOLD switches auto-selling off; switching it back on restarts the trail from that moment */
+    if (p.hold) return;
+    const on = cfg.trail && (p.stopMode === "35" || cfg.floorStop == null || !(cfg.trailFrom > 0) || p.high >= p.entry * cfg.trailFrom), /* 15 Dec 15:16 owner: per-coin choice — "35" = 35% trailing from the high now; default = 65% below buy, 35% trailing once 2x */ ref = on ? p.trailHigh : p.entry, st = p.stopMode === "35" ? 0.35 : on ? cfg.stop : (cfg.floorStop ?? cfg.stop); /* the "35% trailing" button keeps meaning 35% */
+    if (p.last <= ref * (1 - st)) {
+      const pct = Math.round(st * 100);
+      this.exit(on && ref > p.entry ? `fell ${pct}% from its high` : `stop ${pct}%` + (cfg.floorStop != null ? " below our buy" : ""), p.last, recv);
+    }
+  }
+
+  syncDay(t = this.now()) {
+    const day = Math.floor(t / 86400e3);
+    if (day > this.sh.utcDay) {
+      this.sh.utcDay = day;
+      this.newDay();
+    }
+  }
+
+  consider(sig, blocked = null) {
+    this.syncDay(sig.recv);
+    const { mint, recv } = sig, c = this.cfg;
+    const last = this.fired.get(mint);
+    if (last != null && recv - last < c.cooldownMs) return null;
+    const cr = this.ageOf(mint);
+    sig.created = Number.isFinite(cr) ? cr : null;
+    const why = this.gate || (recv < this.freshFrom ? "feed just started or recovered"
+      : cr === undefined || (cr !== null && (!Number.isFinite(cr) || cr <= 0)) || (sig.book && cr === null) ? "coin's age not known yet"
+      : cr != null && recv - cr < c.minAgeMs ? `coin under ${Math.round(c.minAgeMs / 60000)} min old`
+      : (this.perDay.get(mint) || 0) >= c.maxPerCoinDay ? `already bought ${c.maxPerCoinDay} times today`
+      : this.sh.claims.has(mint) && this.pos?.mint !== mint ? "held by another slot"
+      : this.pos ? "position open"
+      : !this.paperMode && this.dayPnl <= -c.dayLoss ? "day-loss limit"
+      : this.buys.filter(t => recv - t < 3600e3).length >= c.maxPerHour ? "hourly trade limit"
+      : blocked);
+    if (why) {
+      const key = mint + "|" + why, previous = this.noted.get(key);
+      if (previous != null && recv - previous < 30000) return null;
+      this.noted.set(key, recv);
+      if (this.noted.size > 5000) this.noted.delete(this.noted.keys().next().value);
+      this.st.signals++;
+      this.st.blocked[why] = (this.st.blocked[why] || 0) + 1;
+      this.onLog({ kind: "signal-skipped", why, ...sig });
+      return { ...sig, skipped: why };
+    }
+    this.st.signals++;
+    this.st.eligible++;
+    this.sh.claims.add(mint);
+    this.pos = { mint, sig, entry: null, last: sig.price, px: [], sinceFill: 0, opened: recv };
+    this.onLog({ kind: "signal", ...sig });
+    this.onBuy(this.pos);
+    return sig;
+  }
+  /** the trader calls this when an order has actually been SUBMITTED: only then do the hourly cap and the coin's cooldown count it */
+  bought(mint, t = this.now()) { this.syncDay(t); this.buys.push(t); this.buys = this.buys.filter((x) => t - x < 3600e3); this.fired.set(mint, t); this.perDay.set(mint, (this.perDay.get(mint) || 0) + 1); }
+  filled(price, t = this.now(), extra = {}) { if (!this.pos) return; Object.assign(this.pos, { entry: price, fillT: t, sinceFill: 0, px: [], last: price, ...extra }); }
+  buyFailed(why, t = this.now()) { if (!this.pos) return; this.onLog({ kind: "buy-failed", why, mint: this.pos.mint, t }); if (/not armed|no wallet/.test(why || "")) this.fired.set(this.pos.mint, t); else if (/not sent/.test(why || "")) this.fired.set(this.pos.mint, Math.max(this.fired.get(this.pos.mint) || 0, t - this.cfg.cooldownMs + 60e3)); /* 13 Dec: a buy that could not even be built (router 400, refused check) waits 60 s before that coin is tried again — one coin was retried twice a second */ this.sh.claims.delete(this.pos.mint); this.pos = null; } // watching only: the coin still gets its 30-minute quiet period, so one burst is ONE signal (13 Dec 2026: without this a coin re-signalled on every trade)
+  tick(t = this.now()) { const p = this.pos; if (p && p.entry != null && !p.exiting && (p.retryAt ? t >= p.retryAt : this.cfg.holdMs > 0 && t - p.fillT >= this.cfg.holdMs)) { const why = p.retryAt ? p.exitWhy || "retry" : Math.round(this.cfg.holdMs / 1000) + " s"; p.retryAt = null; this.exit(why, p.last, t); } if (p && p.entry != null && !p.exiting && !p.retryAt && !p.hold && this.cfg.quietMs > 0 && t - Math.max(p.lastPrintT || 0, p.fillT || 0) >= this.cfg.quietMs) this.exit(`no trades for ${Math.round(this.cfg.quietMs / 1000)} s`, p.last, t); if (p && this.pos === p && p.entry != null && !p.exiting && !p.retryAt && !p.hold && this.cfg.timeMs > 0 && t - (p.fillT || 0) >= this.cfg.timeMs && (p.high ?? p.entry) < p.entry * (this.cfg.timeArm ?? 2)) this.exit(`${Math.round(this.cfg.timeMs / 60000)} min without reaching ${this.cfg.timeArm ?? 2}x`, p.last, t); /* 15 Dec 19:15 owner: time exit */ if (this.pos && !this.pos.sig?.book && this.pos.entry == null && t - this.pos.opened > 300000) this.buyFailed("no fill reported in 5 min", t); for (const [k, c] of this.m) if (t - c.touch > this.cfg.idleMs) this.m.delete(k); if (t - (this.pruned || 0) > 60000) { this.pruned = t; for (const [k, at] of this.fired) if (t - at > this.cfg.cooldownMs) this.fired.delete(k); for (const [k, at] of this.noted) if (t - at > 60000) this.noted.delete(k); } }
+  exit(why, price, t = this.now()) { if (!this.pos || this.pos.exiting) return; this.pos.exiting = true; this.pos.exitWhy = why; this.pos.exitRef = price; this.pos.exitT = t; this.onSell(this.pos, why); }
+  /** the trader calls this when every sell attempt was lost: the exit is asked again after retrySellMs, for as long as the coin is held */
+  exitFailed(t = this.now(), fast = false) { if (!this.pos) return; this.pos.exiting = false; if (fast) { /* a routing wait is not a price failure: it does NOT count toward the higher retry slippage */ const f = (this.pos.fastFails = (this.pos.fastFails || 0) + 1); this.pos.retryAt = t + (f <= 10 ? 2000 : 5000); return; } const n = (this.pos.fails = (this.pos.fails || 0) + 1); this.pos.retryAt = t + this.cfg.retrySellMs * (n <= 1 ? 1 : n === 2 ? 3 : 6); } /* 15 Dec: a verified PumpSwap wait (or a half sale in progress) is retried every 2 s, then every 5 s — not 20 s / 60 s / 120 s */ // 20 s, then 60 s, then every 120 s
+  closed(pnlSol, t = this.now(), extra = {}) { this.syncDay(t); if (!this.pos) return; if (!extra.paper) { this.dayPnl += pnlSol; this.fired.delete(this.pos.mint); /* owner 14 Dec 03:12: after a sale the coin can be bought again straight away if the rules fire again (was: 30 min after the sale); the 2-a-day cap per coin stays */ } /* paper results never touch the real tally or the live cooldown */ this.onLog({ kind: "closed", mint: this.pos.mint, why: this.pos.exitWhy, entry: this.pos.entry, exitRef: this.pos.exitRef, pnl: pnlSol, dayPnl: this.dayPnl, t, ...extra }); this.sh.claims.delete(this.pos.mint); this.pos = null; }
+  /** a cost with no position attached (a failed order's fees) — counts toward the day-loss limit */
+  cost(sol, why, t = this.now()) { this.syncDay(t); this.dayPnl -= Math.abs(sol); this.onLog({ kind: "cost", sol: -Math.abs(sol), why, dayPnl: this.dayPnl, t }); }
+  /** after a restart: put back a position that is still held. The 30 s timer keeps running from the ORIGINAL fill; an exit that had already been
+   *  decided (a stop, or the timer) is asked again at once instead of being forgotten. */
+  restore(p) { this.sh.claims.add(p.mint); this.pos = { mint: p.mint, sig: p.sig || null, entry: p.entry, fillT: p.fillT, buySlot: p.buySlot, sinceFill: 0, last: p.entry, high: p.high ?? p.entry, hold: !!p.hold, stopMode: p.stopMode ?? null, trailHigh: p.trailHigh ?? undefined, lastPrintT: this.now(), px: [], opened: p.opened || p.fillT, restored: true }; this.fired.set(p.mint, p.opened || p.fillT); if (p.exitWhy) this.exit(p.exitWhy, p.exitRef ?? p.entry, this.now()); }
+  newDay() { this.dayPnl = 0; this.perDay.clear(); }
+}
