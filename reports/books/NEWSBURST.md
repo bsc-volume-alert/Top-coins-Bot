@@ -358,3 +358,10 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
 ## 15 Dec 15:18–15:57 — universal exit live + per-coin stop buttons; time-exit replay
 - 15:18 live (9a0a9b1): every book — fixed stop 65% below our buy; once 2x of buy, 35% trailing from the high; quiet exit 60 s (owner chose this after seeing the replay below). 15:22 (d312534): per-coin buttons on the page — "65% · 35% after 2x" / "35% trailing" next to SELL 100% and HOLD (stops off); choice survives restarts. Page verified 15:57 (kq0537v).
 - Replay of 206–210 real trades since 14 Dec (burst_exitsim, own recorded paths; trades still open at path end valued at last price): old 35% trail −0.057 · LIVE rule −0.40 · −65% no trail +0.048 · LIVE rule + sell if never 2x within 5 min +0.061 (77 winners, only 4 sold at 2x+) · 10 min −0.054 · 15 min −0.079 · 20 min −0.161 · 30 min −0.338. Quiet 120 s worse in every version.
+
+## 15 Dec 16:08 — exit grid on ALL recorded real trades (kq0540v, burst_exitgrid: 284 trades 13 Dec 03:35 → 15 Dec 15:59, split into two halves by time)
+- Real result −0.299. Replays: old trail 35% −0.131 (halves +0.21 / −0.34) · LIVE rule (65% → 35% trail once 2x) −0.674 (−0.08 / −0.60).
+- Time exit on the LIVE rule: 2 min −0.014 · 3 min +0.019 · 5 min −0.130 · 7 min −0.423 · 10 min −0.252 · 15 min −0.153 · 30 min −0.508.
+- Most CONSISTENT (best worse-half): 65% below buy → trail 25% once 2x · sell at 3 min if never 2x: +0.238 (halves +0.110 / +0.127), 93 winners. 50% floor nearly identical (+0.219) — the floor barely matters once the 3-min exit is there.
+- Highest totals (+0.40–0.44: trail 25% once 3x · 15 min) come from the first half's runners and LOSE in the second half — not trusted.
+- Reading: coins that do not double within ~3 min of our buy rarely do; once doubled, a 25% trail beats 35%. Caveats: ~200 rules tested (overfitting risk, hence the half-split check), 2.5 days of data, trades open at path end valued at last price.
