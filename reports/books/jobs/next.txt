@@ -1,1 +1,1 @@
-kq0431v burst_view.mjs DB start
+kq0432v burst_viewdiag.mjs DB
