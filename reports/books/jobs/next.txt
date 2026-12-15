@@ -1,1 +1,1 @@
-bnb0014 bnb_remote.mjs DB report 159.223.121.179
+bnb0015 bnb_remote.mjs DB start 159.223.121.179 60
