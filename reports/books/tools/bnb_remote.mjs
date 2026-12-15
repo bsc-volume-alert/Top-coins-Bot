@@ -44,6 +44,7 @@ ls /root/burst /root/burst-wallet 2>/dev/null && echo "WARNING: Solana folders e
 if [ ! -d repo/.git ]; then git clone -q --depth 1 --branch older-coins --filter=blob:none --sparse https://github.com/bsc-volume-alert/Top-coins-Bot repo && git -C repo sparse-checkout set reports/books/bnb; fi
 git -C repo fetch -q --depth 1 origin older-coins && git -C repo reset -q --hard origin/older-coins && echo "code at $(git -C repo log -1 --format='%h %ci')"
 cd repo/reports/books/bnb && for f in *.mjs; do node --check $f; done
+if [ -f package-lock.json ] && ! cmp -s package-lock.json node_modules/.lock-copy 2>/dev/null; then npm ci --ignore-scripts --no-fund --no-audit --omit=dev >/dev/null 2>&1 && cp package-lock.json node_modules/.lock-copy && echo "packages installed"; fi
 if pm2 describe bnb-burst >/dev/null 2>&1; then pm2 reload bnb-burst --update-env >/dev/null; else BNB_DIR=/root/bnb-burst pm2 start run.mjs --name bnb-burst --max-memory-restart 900M --node-args="--max-old-space-size=800 --no-warnings" >/dev/null; pm2 save >/dev/null; pm2 startup systemd -u root --hp /root >/dev/null 2>&1 || true; fi
 sleep 8; pm2 jlist | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const p of JSON.parse(s)) console.log(p.name, p.pm2_env.status, "restarts", p.pm2_env.restart_time, "mem", Math.round(p.monit.memory/1e6)+"MB")})'`, null, 600000));
 } else if (cmd === "history") { const days = String(Number(process.argv[5]) || 7); // background: Flap creation-time events of the last N days → token database
