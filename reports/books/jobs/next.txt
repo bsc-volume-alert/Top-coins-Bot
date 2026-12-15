@@ -1,1 +1,1 @@
-bnb0033 bnb_remote.mjs DB deploy 159.223.121.179
+kq0536v burst_viewdiag.mjs DB
