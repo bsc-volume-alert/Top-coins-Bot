@@ -1,0 +1,22 @@
+// READ-ONLY (owner 15 Dec 17:38: "if you sell at no trading after 60 s but you're at a loss, it might be better holding until you're in the game…
+// the coins aren't done, they hang around that price"). Replays all real trades: the 60 s quiet exit as now vs. quiet exit ONLY when in profit
+// (at a loss: keep holding — the other stops still apply), on the live rule and on the proposed 3-min rule. Also: what happened next to coins
+// the quiet exit sold at a loss (price 5 / 15 / 30 min later, from the recorded path).
+import { readFileSync } from "node:fs"; const D = "/root/burst/data/", from = Date.parse("2026-12-13T00:00:00Z");
+const rd = (f) => readFileSync(D + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+const T = rd("trades.jsonl").filter((t) => !t.paper && t.t >= from && t.entry > 0 && t.fillT && (t.sellPrice ?? t.exit) > 0).sort((a, b) => a.t - b.t), P = new Map(); for (const x of rd("path.jsonl")) { if (!x.id) continue; (P.get(x.id) || P.set(x.id, []).get(x.id)).push(x); }
+const med = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; }, net = (t, L, at) => { let b = 0, s = 0; for (const x of L) if (x.t >= t.fillT + at - 60e3 && x.t < t.fillT + at) x.buy ? (b += x.sol) : (s += x.sol); return b - s; };
+const sim = (t, L, R) => { const px = []; let n = 0, high = t.entry, lastT = t.fillT, last = t.entry, dl = R.time, ck = false;
+  for (const x of L) { if (x.t < t.fillT) continue; const el = x.t - t.fillT; if (R.alive && !ck && R.time && el >= R.time) { ck = true; if (high < t.entry * 2 && net(t, L, R.time) >= 1) dl = R.ext; }
+    if (dl && el >= dl && high < t.entry * 2) return { p: last, why: "time", t: x.t }; if (x.t - lastT >= R.quiet && (!R.qProfit || last >= t.entry * R.qProfit)) return { p: last, why: "quiet", t: lastT + R.quiet };
+    lastT = x.t; px.push(x.price); if (px.length > 5) px.shift(); last = med(px); if (++n < 3) continue; high = Math.max(high, last); const on = high >= t.entry * R.arm, ref = on ? high : t.entry, st = on ? R.trail : R.floor; if (last <= ref * (1 - st)) return { p: last, why: on ? "trail" : "floor", t: x.t }; }
+  return { p: last, why: "open", t: L.at(-1)?.t }; };
+const rows = T.map((t) => ({ t, L: (P.get(t.buySig || t.id) || []).sort((a, b) => a.t - b.t) })).filter((r) => r.L.length >= 3), half = Math.floor(rows.length / 2);
+const base = { live: { floor: 0.65, trail: 0.35, arm: 2, time: null, quiet: 60e3 }, prop: { floor: 0.65, trail: 0.25, arm: 2, time: 180e3, alive: true, ext: 600e3, quiet: 60e3 } };
+console.log(`trades ${rows.length}`); for (const [bn, b] of Object.entries(base)) for (const [qn, q] of [["quiet exit always (now)", {}], ["quiet exit only when in profit (at/above buy)", { qProfit: 1 }], ["quiet exit only when 5%+ up", { qProfit: 1.05 }], ["no quiet exit at all", { quiet: 1e12 }]]) {
+  const R = { ...b, ...q }; let a = 0, h1 = 0, h2 = 0, w = 0, open = 0, qs = 0; rows.forEach((r, i) => { const s = sim(r.t, r.L, R), v = r.t.pnl + 0.05 * (s.p - (r.t.sellPrice ?? r.t.exit)) / r.t.entry; a += v; i < half ? (h1 += v) : (h2 += v); if (v > 0) w++; if (s.why === "open") open++; if (s.why === "quiet") qs++; });
+  console.log(`${a.toFixed(3).padStart(7)} | halves ${h1.toFixed(3)} / ${h2.toFixed(3)} | winners ${w} | quiet exits ${qs} | open at path end ${open} | ${bn === "live" ? "LIVE rule" : "PROPOSED 3-min rule"} · ${qn}`); }
+// what happened after the quiet exits that sold at a loss (live rule)
+const after = []; for (const r of rows) { const s = sim(r.t, r.L, base.live); if (s.why !== "quiet" || s.p >= r.t.entry) continue; const at = (ms) => { const w = r.L.filter((x) => x.t <= s.t + ms).slice(-5).map((x) => x.price); return w.length && r.L.at(-1).t >= s.t + ms ? med(w) / s.p : null; }; after.push([at(5 * 60e3), at(15 * 60e3), at(30 * 60e3), Math.max(...r.L.filter((x) => x.t > s.t).map((x) => x.price), 0) / s.p]); }
+const sm = (k) => { const v = after.map((a) => a[k]).filter((x) => x != null).sort((a, b) => a - b); return v.length ? `median ${v[Math.floor(v.length / 2)].toFixed(2)}x · higher than our sale ${v.filter((x) => x > 1.05).length}/${v.length} · lower ${v.filter((x) => x < 0.95).length}/${v.length}` : "-"; };
+console.log(`\nQUIET EXITS AT A LOSS (live rule): ${after.length}\n  5 min later: ${sm(0)}\n  15 min later: ${sm(1)}\n  30 min later: ${sm(2)}\n  went 1.5x+ of our quiet-exit price at any point later: ${after.filter((a) => a[3] >= 1.5).length}/${after.length}`);
