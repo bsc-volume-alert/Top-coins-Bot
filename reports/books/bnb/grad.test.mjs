@@ -45,7 +45,7 @@ function fixture(token = addr("1")) {
   }
   async function simulate(args) {
     f.sims++;
-    assert.deepEqual(args, { route: "v2", token, wallet, stakeWei });
+    assert.deepEqual(args, { route: "v2", token, wallet, stakeWei, expectedHash: hash("c"), blockNumber: "0x20" });
     return f.sim;
   }
   f.run = () => checkGraduation(row, { read, simulate, wallet, stakeWei });

@@ -88,7 +88,7 @@ export async function checkGraduation(row, { wallet, stakeWei, read = readRpc,
     if (!address(wallet) || address(wallet) === zero || typeof stakeWei !== "bigint" ||
         stakeWei <= 0n || stakeWei >= 2n ** 256n)
       return blocked("simulation inputs required", evidence);
-    const s = await simulate({ route: "v2", wallet, token, stakeWei });
+    const s = await simulate({ route: "v2", wallet, token, stakeWei, expectedHash: head.hash, blockNumber: head.number });
     if ((await header(read, head.number)).hash !== head.hash)
       return blocked("snapshot changed");
     if (s?.ok !== true || s.route !== "v2" || s.sameBlock !== true || s.nextBlock !== true ||

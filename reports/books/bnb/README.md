@@ -4,10 +4,12 @@ This branch leaves the watch-only recorder unchanged. No signer, armed mode, ord
 
 ## Review locally
 
-Use Node 22.23 or newer in this directory. No package installation is needed.
+Use Node 22.23 or newer in this directory. Install the locked dependencies for wallet and ABI tests with npm ci --ignore-scripts.
 
     node grad.test.mjs
     node platform.test.mjs
+    node simulation.test.mjs
+    node wallet.test.mjs
     node web.mjs --demo
 
 The sample viewer binds to http://127.0.0.1:8795 and generates illustrative figures. Run it only on a private local machine. For a private local test against a recorder, set BNB_DIR to its directory and run node web.mjs --local. Both local modes have no authentication. Neither is suitable for a reverse proxy or public forwarding.
@@ -26,3 +28,15 @@ The viewer reads data/status.json and data/bnb.db and writes a separate data/pla
 - ledger.mjs exercises reservation, replacement and receipt bookkeeping with caller-provided state. It is disconnected from the web API. External receipt and balance verification, gas and fee policy, restart reconciliation against chain state, loss accounting, live migration, emergency exits, authenticated operator actions and execution remain unimplemented.
 - grad.mjs is a separate read-only audit. It cannot authorise curve entries. Real chain and provider tests remain outstanding.
 - Before release, test failure recovery, sustained load, credentials, HTTPS, actual provider costs and alert delivery. Health messages currently go to local process output. There is no external alert delivery.
+
+## Disarmed commissioning review
+
+From a separate checkout of this branch on the BNB host, use the existing private BNB_DIR and run `node readiness.mjs 3`. The report checks up to three graduated destinations and three recently active curve tokens. This consumes provider calls, including possible fallback. It needs the recorder database, watch-only status and configured primary RPC. It never signs, broadcasts or writes to the feed database. The approximate $3 simulation uses the status price, which may be stale. The simulated balance override does not prove wallet solvency. Missing or unsupported routes cannot pass. Never infer live eligibility from this report.
+
+The new sellCheck compares token balances before and after purchase, checks both sale timings against a fixed block height, rechecks the block hash and reports the worse gas-inclusive loss using the provider gas quote. It retains diagnostic zero minimums unless explicitly given minTokens and minWei. Tax separation, production bounds and migration while holding still require independent verification.
+
+## Vault provisioning is separate from funding
+
+Provision only after server isolation and source review on the dedicated BNB host. The interactive wallet.mjs init command requires a private root TTY and the exact deployment path below /root/bnb-burst/repo/reports/books/bnb. It writes an encrypted Ethereum V3 keystore under /root/bnb-burst/vault outside the repository. The host path guard cannot independently authenticate a droplet. Confirm its identity first. Use a strong unique passphrase held privately by the owner. Never send it through chat, logs, scripts or the dashboard. Loss of either the passphrase or keystore can permanently lose funds. Establish a secure owner-controlled recovery procedure before funding.
+
+Use wallet.mjs verify in the same private console to decrypt and independently compare the displayed public address. Never fund a test fixture, an address supplied by chat or an unverified address. This tool does not unlock the running bot. The host must isolate the signer from deployment and dashboard access before production use.
