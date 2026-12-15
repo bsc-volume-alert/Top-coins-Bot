@@ -1,0 +1,7 @@
+// READ-ONLY: tag skeleton of the page's top half (open/close of section/main/div with class/id/style) to find why sections don't show in the owner's browser.
+import { readFileSync } from "node:fs"; const k = readFileSync("/root/jd/.key", "utf8").trim(); const b = await (await fetch("http://127.0.0.1:8790/?k=" + encodeURIComponent(k))).text();
+for (const w of ["Latest alerts", "LATEST ALERTS", "Selected strategies", "SELECTED STRATEGIES", "Fast coins", "Open positions", "Latest trades", "<main", "</main>"]) console.log(w, b.indexOf(w));
+const end = b.indexOf('id="latest"') + 200; let depth = 0; const out = [];
+for (const m of b.slice(0, end).matchAll(/<(\/?)(section|main|header|div|table|form|details|template|style|script)\b([^>]*)>/g)) { const close = m[1] === "/"; if (close) depth--; if (m[2] !== "div" || /id=|class="(grid|wrap|card|tbl|panel|stats|row)/.test(m[3]) || close === false && /style="[^"]*(display|hidden|height|overflow|position)/.test(m[3])) out.push(`${m.index} ${"  ".repeat(Math.max(0, depth))}${close ? "/" : ""}${m[2]} ${m[3].slice(0, 110)}`); if (!close) depth++; }
+console.log(out.filter((l) => !/^\d+ \s*\/?div $/.test(l)).slice(0, 140).join("\n"));
+const css = (b.match(/<style[^>]*>([\s\S]*?)<\/style>/) || [, ""])[1]; for (const sel of ["#top5", "#active", "section", "main", ".tbl", "@media"]) { const i = css.indexOf(sel); console.log("CSS", sel, i < 0 ? "-" : css.slice(i, i + 220).replace(/\s+/g, " ")); }
