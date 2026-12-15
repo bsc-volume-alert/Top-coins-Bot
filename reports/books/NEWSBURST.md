@@ -375,3 +375,8 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
 ## 15 Dec 16:35 — runners check (kq0548v) + data pack for outside review
 - 21 of 296 real trades went 3x+ of our buy inside the recorded path. Fast runners (peak within ~5 min: TOKEN, AI, WEIGHTS, PQC, PEARL, Steve, ORIGAMI) are caught about as well or better by the 3-min rules. Slow runners peaking 10–35 min after the buy (BOUNCER 5.3x, SERBS 6.3x, LIVING 5.2x, Win 5.5x, Thingy-Bob 6.0x, NANA 4.7x, DEFIB 5.4x, Rosa 3.5x, BRUME 3.1x) would be sold at ~0.8–1.4x at 3 min; the alive check saves popferret (7.8x) and part of Win. The 3-min rule still scores best in total because it cuts many more losers than the runners it gives up.
 - Data pack on older-data: trades kq0551v; 30-s price/volume series kq0561v–kq0564v; analyses kq0534v (time exits), kq0540v (grid + halves), kq0545v (alive test), kq0548v (runners).
+
+## 15 Dec 17:39 — quiet exit at a loss: hold instead? (kq0576v, burst_quiet, 299 trades)
+- LIVE rule: quiet exit always −0.578 · only when in profit −0.509 (second half worse, 151 trades still open at path end = unmeasured) · never −0.679.
+- PROPOSED 3-min rule: quiet always +0.543 · only in profit +0.497 · never +0.464 — keep the quiet exit.
+- After 136 quiet exits at a loss: 5 and 15 min later the median price was 0.98x of our sale (owner right: they hang around); 42 lower vs 24–27 higher; 21/136 went 1.5x+ later at some point.
