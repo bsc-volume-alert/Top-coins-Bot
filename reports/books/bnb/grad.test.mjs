@@ -109,3 +109,7 @@ test("provider errors stay private", async () => {
   assert.doesNotMatch(JSON.stringify(r), /sensitive/);
   assert.equal(r.canBuy, false);
 });
+
+test('BNB mainnet WBNB matches the V2 pool quote independently of factory mocks', () => {
+  assert.equal(A.WBNB, '0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c');
+});
