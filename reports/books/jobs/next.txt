@@ -1,1 +1,1 @@
-bnb0045 bnb_remote.mjs DB pushenv 159.223.121.179
+bnb0046 bnb_remote.mjs DB deploy 159.223.121.179
