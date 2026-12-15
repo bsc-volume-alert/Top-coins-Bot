@@ -1,1 +1,1 @@
-kq0561v burst_export.mjs DB series1
+kq0562v burst_export.mjs DB series2
