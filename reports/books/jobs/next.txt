@@ -1,1 +1,1 @@
-bnb0048 bnb_remote.mjs DB webcheck 159.223.121.179
+bnb0049 bnb_remote.mjs DB logs 159.223.121.179
