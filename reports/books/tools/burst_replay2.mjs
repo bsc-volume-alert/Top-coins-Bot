@@ -27,7 +27,7 @@ export function sim(t, R, X) { const L = byMint.get(t.mint) || [], px = []; let 
     lastT = x.t; px.push(x.price); if (px.length > 5) px.shift(); last = med(px); if (++n < 3) continue; high = Math.max(high, last);
     const on = R.floor == null || high >= t.entry * R.arm, ref = on ? high : t.entry, st = on ? R.trail : R.floor; if (last <= ref * (1 - st)) return out(t, L, x.t, on ? "trail" : "floor", X); }
   return { open: true, t: covEnd(L), p: last, why: "open", pnl: X.k(t) * t.tokens * last / 1e9 * X.openHaircut - t.spent }; }
-function out(t, L, td, why, X) { const raw = rawAt(L, td + X.delay) ?? t.entry, p = raw * X.c; return { t: td, p, why, pnl: X.k(t) * t.tokens * p / 1e9 - t.spent }; }
+function out(t, L, td, why, X) { const raw = (X.est ? X.est(L, td) : rawAt(L, td + X.delay)) ?? t.entry, p = raw * X.c; return { t: td, p, why, pnl: X.k(t) * t.tokens * p / 1e9 - t.spent }; }
 export const X0 = { delay: 0, c: 1, k: (t) => kOf(t) ?? KMED, openHaircut: 1 };
 if (MODE === "calib") {
   console.log(`real trades since 14 Dec: ${T.length} · real total ${T.reduce((a, t) => a + t.pnl, 0).toFixed(4)} SOL · median fee factor k ${KMED.toFixed(4)} (proceeds / (coins × sale price)) · manual sales ${T.filter(manual).length} · no sale price ${T.filter((t) => !(t.sellPrice > 0)).length}`);
@@ -64,3 +64,12 @@ if (MODE === "compare") {
   console.log("\nTOP 12 by the worse half (consistency):"); for (const r of [...res].sort((a, b) => Math.min(b.h1, b.h2) - Math.min(a.h1, a.h2)).slice(0, 12)) console.log(line(r));
   console.log(`\n(${res.length} rules tested — expect the best of ${res.length} to look better than it really is; trust rules that are good in BOTH halves, without the best 2, and in most resamples)`);
 }
+
+if (MODE === "calib") {
+  const next = (n, d = 0) => (L, td) => { const a = []; for (const x of L) { if (x.t >= td + d) { a.push(x.price); if (a.length >= n) break; } } return a.length ? med(a) : null; };
+  const win = (w) => (L, td) => { const a = L.filter((x) => x.t >= td && x.t <= td + w).map((x) => x.price); return a.length ? med(a) : rawAt(L, td); };
+  const ests = { "raw last trade at +250 ms": (L, td) => rawAt(L, td + 250), "median of next 3 trades after decision": next(3), "median of next 5 trades": next(5), "median of trades in next 1 s": win(1000), "median of trades in next 2 s": win(2000), "median of next 3 trades after +250 ms": next(3, 250) };
+  const dec = T.filter((t) => t.sellPrice > 0 && t.exitDecidedMs != null && !manual(t));
+  console.log("\nEXECUTION ESTIMATORS (fit c = median actual/estimate, then replay the real live rule):");
+  for (const [nm, est] of Object.entries(ests)) { const r = dec.map((t) => { const e = est(byMint.get(t.mint) || [], t.fillT + t.exitDecidedMs); return e ? t.sellPrice / e : null; }).filter(Boolean), c = q(r, 0.5), X = { ...X0, est, c }; let real = 0, rep = 0; const errs = []; for (const t of T) { if (manual(t)) continue; const z = sim(t, ruleOf(t), X); real += t.pnl; rep += z.pnl; errs.push(z.pnl - t.pnl); }
+    console.log(`  ${nm.padEnd(42)} c ${c.toFixed(3)} · price |error| p50 ${(q(r.map((v) => Math.abs(Math.log(v / c))), 0.5) * 100).toFixed(1)}% p90 ${(q(r.map((v) => Math.abs(Math.log(v / c))), 0.9) * 100).toFixed(1)}% · REAL ${real.toFixed(4)} vs REPLAY ${rep.toFixed(4)} · worst trades ${[...errs].sort((a, b) => Math.abs(b) - Math.abs(a)).slice(0, 3).map((x) => x.toFixed(3)).join(", ")}`); } }
