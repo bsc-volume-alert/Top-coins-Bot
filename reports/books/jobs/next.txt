@@ -1,1 +1,1 @@
-bnb0003 bnb_remote.mjs DB sshkey
+kq0424v jd_status.mjs DB
