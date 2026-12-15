@@ -8,3 +8,6 @@ const t = db.prepare(`SELECT tk.quote q, COUNT(*) c, SUM(tr.usd IS NULL) unprice
 console.log("trades by coin quote:"); for (const r of t) console.log(" ", r.q, "trades", r.c, "unpriced", r.unpriced);
 const s = db.prepare(`SELECT COUNT(*) c, MIN(created_n) lo, MAX(created_n) hi FROM tokens WHERE source='history' OR created_n IS NOT NULL`).get(); console.log("created known:", s);
 console.log("stables:", Object.values(STABLES).join(","));
+const tx = db.prepare(`SELECT tax_bps t, COUNT(*) c FROM tokens WHERE created_n IS NOT NULL GROUP BY 1 ORDER BY c DESC LIMIT 12`).all(); console.log("tax_bps of created coins:", tx.map((r) => `${r.t}:${r.c}`).join(" "));
+const g = db.prepare(`SELECT COUNT(*) c, SUM(pool IS NOT NULL) withPool FROM tokens WHERE graduated=1`).get(); console.log("graduated:", g);
+const qq = db.prepare(`SELECT quote q, COUNT(*) c FROM tokens WHERE quote_known=1 GROUP BY 1 ORDER BY c DESC LIMIT 8`).all(); console.log("quote addresses:", qq.map((r) => `${r.q}:${r.c}`).join(" "));
