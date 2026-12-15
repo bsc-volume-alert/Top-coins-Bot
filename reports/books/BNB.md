@@ -189,3 +189,12 @@ On-chain, 30 min (blocks 139486148–139490148, 12:03–12:33 UTC): 513 new toke
 DefiLlama BSC launchpads (fees 24 h, 15 Dec 06:04 UTC copy): Flap $731,296 · Binance Alpha $12,007 (Binance listing service, not a meme launchpad) ·
 four.meme $4,527 · o1 Launchpad $223 · PinkSale $422 · Genius.fun $122 · everything else ≈ $0.
 CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches and ~8× four.meme's trades); no third launchpad worth covering now.
+
+## 15 Dec 16:30 UK — step 2 status (handover point)
+- Bot `bnb-burst` (pm2) live on droplet bnb-test, WATCH-ONLY, no wallet. Code 226f085, redeployed 16:21 UTC. Feed: median 0.20 s, p95 0.45 s, 0 behind, 0 reorgs over 3,767 blocks; Chainstack primary, Alchemy fallback worked (14 blocks, 3 s).
+- 7-day history scan done (4.8 min, ~54K Alchemy CU): 68,605 Flap coins, 333 graduated (all with a recorded pool, DEX not yet verified).
+- Quote mix: BNB (address 0) 78%; 0x9b8e987e… 10%; BTCB and others ~12%. Non-BNB/non-stable quotes need a ≥20 BNB V2 WBNB pool to be priced, else untrusted → never bought.
+- Tax mix (tax_bps): 1000:49% · 100:23% · 200:12% · 900:8% · 250:5% · 300:2% · ≥400:<1%. Rule tax ≤3% each way excludes ~58% of coins.
+- sellCheck (eth_simulateV1, throwaway address, $3): 6/6 Flap curve coins sellable; round-trip loss 7.83% (5 coins) and 5.9% (1) ≈ 4%/3% each way — split between Flap fee and coin tax still to confirm (simtest now prints tax_bps). V2 graduated route NOT yet tested (no recent graduation had a V2 WBNB pair).
+- Fixed: live bot cached token rows, so coins filled by the history scan stayed unpriced → re-read rows with unknown quote every 30 s.
+- Open: graduation-destination verification (owner's condition), V3/Infinity routes, books+exits (Solana 14 Dec rules), order/nonce manager, website (BNB colours — owner to send), hourly health, fixtures/failover tests, evidence report before funding.
