@@ -365,3 +365,9 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
 - Most CONSISTENT (best worse-half): 65% below buy → trail 25% once 2x · sell at 3 min if never 2x: +0.238 (halves +0.110 / +0.127), 93 winners. 50% floor nearly identical (+0.219) — the floor barely matters once the 3-min exit is there.
 - Highest totals (+0.40–0.44: trail 25% once 3x · 15 min) come from the first half's runners and LOSE in the second half — not trusted.
 - Reading: coins that do not double within ~3 min of our buy rarely do; once doubled, a 25% trail beats 35%. Caveats: ~200 rules tested (overfitting risk, hence the half-split check), 2.5 days of data, trades open at path end valued at last price.
+
+## 15 Dec 16:16 — "is the coin still alive at 3 min?" test (kq0545v, burst_alive, 285 trades; base: 65% below buy → 25% trail once 2x, quiet 60 s)
+- Plain "sell at 3 min if never 2x": +0.217 (halves +0.110 / +0.106).
+- Hold to 10 min if net buying in the last 60 s ≥ 1 SOL: +0.509 (+0.483 / +0.026) — best total, positive in both halves, 10 sold at 2x+; gain mostly from first-half runners. Buys ≥ sells → 10 min: +0.454 (+0.443 / +0.011).
+- Hold to 5 min if buys ≥ 1.5× sells: +0.236 (+0.110 / +0.126) — the safest small improvement.
+- New buyer wallets (holders) and trade counts did NOT help (≥3 new buyers → 10 min: +0.084, second half −0.161).
