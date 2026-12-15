@@ -94,7 +94,8 @@ if (cmd === "check") {
         try { const g = await rpc(pv, "eth_simulateV1", [{ blockStateCalls: [{ calls: [{ from: "0x0000000000000000000000000000000000000001", to: "0x0000000000000000000000000000000000000002", value: "0x0" }] }] }, "latest"], "check"); ok(p, "eth_simulateV1", !!g.result, `${g.ms} ms`); } catch (e) { ok(p, "eth_simulateV1", false, errCode(e)); } }
       try { const g = await rpc(pv, "eth_getLogs", [{ fromBlock: hex(n - 30), toBlock: hex(n), address: [FLAP, FOUR] }], "check"); const unk = new Set(g.result.map((l) => l.topics[0]).filter((t) => !TSET.has(t))); ok(p, "getLogs 31 blocks Flap+Four by address", true, `${g.result.length} logs · topics not in our list: ${unk.size}`); } catch (e) { ok(p, "getLogs by address", false, errCode(e)); }
     } catch (e) { ok(p, "header", false, errCode(e)); } }
-  const hs = Object.values(hashes); ok("all", "same block hash from every provider", hs.length > 1 && hs.every((x) => x === hs[0]), `${hs.length} providers`);
+  { const n = headNow - 8, hs = {}; for (const pv of [ALC, CS, PUB]) { if (!pv) continue; try { hs[pv.id] = (await rpc(pv, "eth_getBlockByNumber", [hex(n), false], "check")).result?.hash; } catch {} } // same height for everyone
+    const v = Object.values(hs).filter(Boolean); ok("all", `same hash for block ${n} from every provider`, v.length > 1 && v.every((x) => x === v[0]), `${v.length} providers`); }
   for (const pv of [ALC, CS]) { if (!pv?.ws) continue; const seen = { newHeads: 0, logs: 0 };
     const w = new Ws("check", pv, [["newHeads"], ["logs", { topics: [TOPICS] }]], (k) => { seen[k] = (seen[k] || 0) + 1; }); await nap(15000); w.stop();
     ok(pv.id, "websocket newHeads + topic-only logs subscriptions acknowledged", w.ackFail === 0 && seen.newHeads > 0, `${seen.newHeads} heads (${(seen.newHeads / 15).toFixed(2)}/s) · ${seen.logs} logs · ${(w.bytes / 15 / 1024).toFixed(0)} KB/s`); }
