@@ -16,7 +16,7 @@ export const BOOK_RULES = Object.freeze({
 export const WINDOWS = [3, 10, 30, 60, 300].map(seconds => ({
   seconds, books: Object.entries(BOOK_RULES).filter(([, r]) => r.windows.includes(seconds)).map(([k]) => k)
 }));
-export const EXIT = { stop: BCFG.stop, trail: BCFG.trail, quietMs: BCFG.quietMs, floorStop: LIVE_EXIT.floorStop, trailFrom: LIVE_EXIT.trailFrom, timeMs: LIVE_EXIT.timeMs, timeArm: LIVE_EXIT.timeArm, liveStop: LIVE_EXIT.stop }; /* display + records; the live engines take LIVE_EXIT directly (run.mjs) — exit.stop stays the base value so tests/paper keep their settings */ /* 15 Dec 15:11 owner: universal exit (display + records) */
+export const EXIT = { stop: BCFG.stop, trail: BCFG.trail, quietMs: BCFG.quietMs, floorStop: LIVE_EXIT.floorStop, trailFrom: LIVE_EXIT.trailFrom, timeMs: LIVE_EXIT.timeMs, timeArm: LIVE_EXIT.timeArm, flowRatio: LIVE_EXIT.flowRatio, liveStop: LIVE_EXIT.stop }; /* display + records; the live engines take LIVE_EXIT directly (run.mjs) — exit.stop stays the base value so tests/paper keep their settings */ /* 15 Dec 15:11 owner: universal exit (display + records) */
 export const exitFor = () => ({ ...EXIT }); /* 15 Dec 15:11 owner: one exit for every book — book-specific stops retired */
 export const LEVELS = [1.5, 2, 3, 4];
 const MAX_MS = 300_000, MAX_MINTS = 15_000, MAX_ROWS = 100_000, MAX_PER_MINT = 6000;
