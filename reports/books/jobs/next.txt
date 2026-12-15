@@ -1,1 +1,1 @@
-kq0645v burst_replay3.mjs DB coin BYLL7ct9HDz9u8vQwdS11KHfCDdwh2znSNZgdsTpump
+bnb0054 bnb_remote.mjs DB botstatus 159.223.121.179
