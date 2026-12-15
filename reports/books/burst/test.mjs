@@ -274,4 +274,44 @@ console.log("\n13 · SELL 50% from the page (14 Dec)");
     tokens: async () => ({ ui: 1000, raw: "1000000000" }), build: async (a, m, amount, slip, o) => { sent.push(o.expectRaw); return { sig: "S", raw: "x" }; }, send: () => {}, confirm: async () => ({ lamports: 25e6, tokensAfter: 500, rawAfter: "500000000" }) };
   const r = await T3.prototype.sellPart.call(me, 0.5);
   ok(r.ok && sent[0] === 500000000n && p.got === 25e6 && p.tokens === 500 && p.state === "open" && !p.partBusy, "sell 50% sells exactly half, keeps the rest open and counts the proceeds"); }
+
+console.log("\n9. SELL FIXES 15 Dec (graduation to PumpSwap, pauses, half sales) — ChatGPT review checklist");
+{ const { curveDoneProof, PUMP_PROGRAM, MIG_PAUSE, TCFG } = await import("./trader.mjs"); const { Pool } = await import("./pool.mjs");
+  const E6005 = { InstructionError: [3, { Custom: 6005 }] }, LOG = [`Program ${PUMP_PROGRAM} failed: custom program error: 0x1775`];
+  ok(curveDoneProof(E6005, LOG, null)?.includes("pump.fun log"), "6005 with pump.fun's own failure log (0x1775) → curve complete");
+  ok(curveDoneProof(E6005, ["Program pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA failed: custom program error: 0x1775"], null) === null, "6005 from ANOTHER program (PumpSwap = InvalidAdmin) → NOT treated as curve complete");
+  ok(curveDoneProof(E6005, [], { venue: "amm" })?.includes("live feed") && curveDoneProof(E6005, [], { venue: "curve" }) === null, "6005 without logs: switch only if our live feed already saw the coin on PumpSwap");
+  ok(curveDoneProof({ InstructionError: [1, { Custom: 6004 }] }, LOG, { venue: "amm" }) === null, "6004 (PumpSwap slippage) never triggers a venue switch");
+  ok(JSON.stringify(TCFG.sellSlips) === "[15,25,40]" && JSON.stringify(TCFG.retrySlips) === "[40,60]", "slippage settings are never changed by a retry");
+  const get = Object.getOwnPropertyDescriptor(Pool.prototype, "paused").get, now = Date.now(), open = { state: "open" };
+  const mig = (x = {}) => ({ paused: MIG_PAUSE, pauseKind: "migration", pauseSince: now, bal: 1, p: { ...open }, ...x }), S = "a sale did not go through — coin still held";
+  ok(get.call({ traders: [mig(), {}, {}] }) === null, "ONE verified PumpSwap wait → other slots may keep buying");
+  ok(/2 coins waiting/.test(get.call({ traders: [mig(), mig()] })), "TWO PumpSwap waits → all buying stops");
+  ok(get.call({ traders: [{ paused: S, pauseKind: "sale", p: open }, {}] }) === S, "any ordinary failed sale (journal write, internal error, unknown) still stops ALL buying");
+  ok(get.call({ traders: [mig(), { fatal: "history unreadable", paused: "history unreadable" }] }) === "history unreadable", "a PumpSwap wait plus any other pause → all buying stops");
+  ok(get.call({ traders: [mig({ bal: null })] }) === MIG_PAUSE, "unknown wallet balance → the exception does not apply");
+  ok(get.call({ traders: [mig({ p: { state: "open", partBusy: true } })] }) === MIG_PAUSE, "half sale running → the exception does not apply");
+  ok(get.call({ traders: [mig({ pauseSince: now - 301e3 })] }) === MIG_PAUSE, "the exception expires after 5 minutes");
+  ok(get.call({ traders: [mig({ paused: MIG_PAUSE, pauseKind: "sale" })] }) === MIG_PAUSE, "the exception needs the explicit migration state, not just the words");
+  { const E = new Burst({ now: () => 1000, cfg: {} }); E.pos = { mint: "M" }; E.exitFailed(1000, true); const a = E.pos.retryAt; E.exitFailed(1000); ok(a === 3000 && E.pos.retryAt === 1000 + E.cfg.retrySellMs * 3, "a PumpSwap wait is retried after 2 s (not 20 s / 60 s / 120 s); other failures keep the slow safety back-off"); } }
+// mocked chain: PumpPortal 'auto' keeps building a CURVE sale after graduation (the 14 Dec fault); asking for pump-amm works
+const gradWorld = (opt = {}) => { const W = world(opt), rpc = W.rpc, fetch = W.fetch; W.lastPool = null;
+  W.fetch = async (url, o) => { const q = JSON.parse(o.body); if (q.action === "sell") W.lastPool = q.pool; if (q.action === "sell" && q.pool === "pump-amm" && W.ammGivesCurve) { W.builds.push(q); const t = clone(parseTx(O(CURVECOIN, "sell"))); t.keys = t.keys.map((k) => (k === CURVECOIN ? q.mint : k === JD ? W.wallet.address : k)); return { status: 200, arrayBuffer: async () => ser(t) }; } return fetch(url, o); };
+  W.rpc = async (m, p) => { if (m === "simulateTransaction" && W.graduated) { const t = parseTx(Buffer.from(p[0], "base64")), a = ammOf(t), isSell = a && a.data.subarray(0, 8).toString("hex") !== BUYD; if (isSell && W.lastPool !== "pump-amm") return { context: { slot: W.slotNow() }, value: { err: { InstructionError: [3, { Custom: 6005 }] }, logs: W.noLog ? [] : ["Program log: Instruction: Sell", `Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P failed: custom program error: 0x1775`], accounts: null } }; } return rpc(m, p); };
+  return W; };
+{ const W = await gradWorld().mk(); await W.burst(); await W.advance(500); W.graduated = true; await W.advance(31_500); await W.advance(2_000); const o = W.rd("orders.jsonl"), tr = W.rd("trades.jsonl")[0];
+  ok(W.raw === 0n && tr && W.builds.some((b) => b.action === "sell" && b.pool === "pump-amm") && o.some((x) => /curve finished/.test(x.result || "")), "coin graduates while held → first curve sale refused with pump.fun's 0x1775 → switched to PumpSwap and SOLD in the same exit (no pause, no 2-minute wait)", `trades ${!!tr}`);
+  ok(!W.T.paused && !o.some((x) => /SALE FAILED/.test(x.result || "")), "no pause at all"); ok(o.some((x) => x.simLogs?.length || x.proof), "the failure evidence (program log / proof) is written to orders.jsonl"); }
+{ const W = await gradWorld().mk(); W.noLog = true; await W.burst(); await W.advance(500); W.graduated = true; await W.advance(31_500); await W.advance(3_000);
+  ok(W.raw > 0n && W.T.paused === "a sale did not go through — coin still held" && !W.builds.some((b) => b.pool === "pump-amm"), "6005 with NO pump.fun log and no feed evidence → no blind venue switch; ordinary failed-sale pause (all buying stops)", W.T.paused); }
+{ const W = await gradWorld().mk(); W.noLog = true; await W.burst(); await W.advance(500); W.graduated = true; W.T.venue = () => ({ venue: "amm" }); await W.advance(31_500); await W.advance(2_000);
+  ok(W.raw === 0n && W.builds.filter((b) => b.action === "sell")[0]?.pool === "pump-amm", "live feed already shows the coin on PumpSwap → the FIRST sale attempt goes straight to PumpSwap"); }
+{ const W = await gradWorld().mk(); await W.burst(); await W.advance(500); W.graduated = true; W.ammGivesCurve = true; await W.advance(31_500); await W.advance(3_000); const o = W.rd("orders.jsonl");
+  ok(W.raw > 0n && o.some((x) => /asked PumpPortal for a PumpSwap order but got a curve order/.test(x.why || "")) && W.sends.length === 1, "asked for PumpSwap but PumpPortal returned a curve order → refused unsigned", o.filter((x) => x.why).map((x) => x.why).at(-1));
+  ok(W.T.pauseKind === "migration" && W.T.paused?.startsWith("a sale is waiting for PumpSwap") && W.E.pos?.retryAt - W.clock <= 2_000, "verified curve finished but PumpSwap order not usable yet → 'waiting for PumpSwap' state, re-tried every 2 s", `${W.T.pauseKind} · ${W.T.paused} · retry in ${W.E.pos?.retryAt - W.clock}`); }
+{ const W = await world().mk(); await W.burst(); await W.advance(500); const pr = W.T.sellPart(0.5); await W.advance(1_500); const r = await pr; const saved = W.pos();
+  ok(r.ok && W.T.p.partSigs?.length === 1 && saved?.partSigs?.length === 1 && saved.partBusy === undefined, "SELL 50%: the half-sale is journalled BEFORE sending and the saved file never carries the busy lock", JSON.stringify(r));
+  await W.advance(31_500); await W.advance(2_000); const tr = W.rd("trades.jsonl")[0];
+  ok(W.raw === 0n && tr && W.T.p === null && Math.abs(tr.pnl - W.wallet$()) < 1e-9, "half sale then full sale → SETTLES, profit equals the real wallet change", tr ? `pnl ${tr.pnl}` : "not settled"); }
+{ const W = await world().mk(); await W.burst(); await W.advance(500); const T = W.T; T.p.partBusy = true; await W.advance(31_500); await W.advance(75_000); ok(W.sends.length === 1 && W.raw > 0n && W.rd("orders.jsonl").some((x) => /half sale still in progress/.test(x.result || "")), "a full sale never runs on top of an unresolved half sale — it is asked again shortly instead", `sends ${W.sends.length} raw ${W.raw} orders ${JSON.stringify(W.rd("orders.jsonl").map((x) => x.result)).slice(0, 200)} exiting ${W.E.pos?.exiting}`); T.p.partBusy = false; await W.advance(3_000); ok(W.raw === 0n, "…and sells as soon as the half sale is done"); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

@@ -59,6 +59,7 @@ setInterval(() => { try { writeFileSync(DATA + "/after-live.json.tmp", JSON.stri
 // PRICE PATHS (second review, 13 Dec 03:55): every qualifying print (≥0.05 SOL, not late, not ours) on an entered coin, in order, from the fill until
 // 30 minutes after the fill AND 30 minutes after the sale, into data/path.jsonl — so 2x / 3x / other stops can be replayed trade by trade in order.
 const paths = new Map();
+const venues = new Map(); /* 15 Dec: last venue (curve / amm) seen on the live feed per coin — tells the seller when a coin has moved to PumpSwap */
 // SLOTS (13 Dec 2026, owner: "let's not have one [coin] at a time… as many coins as possible"): BURST_SLOTS engine+trader pairs (default 10)
 // share the feed, the wallet and every limit; a signal goes to the first free slot. Still bounded by: 0.2 SOL kept in the wallet, 20 buys an hour,
 // the real day-loss limit, the data limit.
@@ -112,7 +113,7 @@ async function lookAge(mint, k = 0) {
   else setTimeout(() => asked.delete(mint), 60000);
 }
 setInterval(() => { const now = Date.now(); for (const [m, t] of born) { ages.set(m, t); if (t < now - BCFG.minAgeMs - 600e3) born.delete(m); } if (asked.size > 20000) asked.clear(); while (ages.size > 60000) ages.delete(ages.keys().next().value); try { writeFileSync(DATA + "/ages.json.tmp", JSON.stringify(Object.fromEntries(ages))); renameSync(DATA + "/ages.json.tmp", DATA + "/ages.json"); } catch {} }, 60000);
-let trader = null; if (existsSync(WALLET)) { const wal = loadWallet(WALLET); engine.addTraders((e, k) => new Trader({ wallet: wal, rpc, engine: e, dir: DATA, flag: DIR + "/LIVE", log, cfg: { filter: F624, onFill: observeFill, paper: false, posFile: k ? `position-${k + 1}.json` : "position.json", primary: k === 0, multi: SLOTS > 1 } })); trader = engine; trader.info = info; trader.head = () => fresh.head(Date.now()); log("[burst] wallet " + trader.address + " · " + (await trader.init()) + " · balance " + (trader.bal ?? "unreadable") + " SOL · armed " + trader.armed()); } else { for (const e of engine.engines) e.onBuy = (p) => { rec("signals.jsonl", { ...p.sig, armed: false, why: "no wallet file" }); e.buyFailed("no wallet file"); }; log("[burst] no wallet file at the configured path — watching only"); }
+let trader = null; if (existsSync(WALLET)) { const wal = loadWallet(WALLET); engine.addTraders((e, k) => new Trader({ wallet: wal, rpc, engine: e, dir: DATA, flag: DIR + "/LIVE", log, cfg: { filter: F624, onFill: observeFill, paper: false, posFile: k ? `position-${k + 1}.json` : "position.json", primary: k === 0, multi: SLOTS > 1 } })); trader = engine; trader.info = info; trader.head = () => fresh.head(Date.now()); trader.venue = (m) => venues.get(m) || null; log("[burst] wallet " + trader.address + " · " + (await trader.init()) + " · balance " + (trader.bal ?? "unreadable") + " SOL · armed " + trader.armed()); } else { for (const e of engine.engines) e.onBuy = (p) => { rec("signals.jsonl", { ...p.sig, armed: false, why: "no wallet file" }); e.buyFailed("no wallet file"); }; log("[burst] no wallet file at the configured path — watching only"); }
 for (const tr of trader?.traders || []) observeFill(tr.p, true);
 // ---------- feed ----------
 const { default: Client, CommitmentLevel } = await import("@triton-one/yellowstone-grpc");
@@ -166,6 +167,7 @@ function onData(u) { const now = Date.now(); S.msgs++; S.lastMsg = now; if (U.da
 }
 
 function follow(s) {
+  if (s.venue && s.mint) { venues.set(s.mint, { venue: s.venue, t: s.recv ?? Date.now(), slot: s.slot }); if (venues.size > 20000) venues.delete(venues.keys().next().value); }
   outcomes.trade(s);
   missed.trade(s);
   const { mint, recv: now } = s, ep = engine.posOf(mint);

@@ -82,8 +82,9 @@ async function read(call, p, address, sig, status) {
 
 async function collect(p, address, rpc, failedBuy) {
   check(text(address) && text(p?.mint) && text(p.buySig), "missing order identity");
-  check(failedBuy ? !p.sellSigs?.length : Array.isArray(p.sellSigs) && p.sellSigs.length > 0, "invalid sell journal");
-  const sells = [...new Set(p.sellSigs ?? [])], signatures = [p.buySig, ...sells];
+  check(failedBuy ? !p.sellSigs?.length && !p.partSigs?.length : (Array.isArray(p.sellSigs) && p.sellSigs.length > 0) || (Array.isArray(p.partSigs) && p.partSigs.length > 0), "invalid sell journal");
+  // 15 Dec (ChatGPT review): half sales (SELL 50%) are journalled in partSigs — settlement must count them, or a half-then-full exit never settles.
+  const sells = [...new Set([...(p.partSigs ?? []), ...(p.sellSigs ?? [])])], signatures = [p.buySig, ...sells];
   check(sells.every(s => text(s) && s !== p.buySig) && signatures.length <= 128, "invalid or oversized signature journal");
   const statuses = await rpc("getSignatureStatuses", [signatures, { searchTransactionHistory: true }]);
   check(Array.isArray(statuses?.value) && statuses.value.length === signatures.length, "signature history unavailable");

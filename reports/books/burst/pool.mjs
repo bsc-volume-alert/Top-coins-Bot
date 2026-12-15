@@ -122,10 +122,16 @@ export class Pool {
   observe(n) { for (const t of this.traders) t.observe(n); }
   get address() { return this.traders[0]?.address; } armed() { return this.traders[0]?.armed() ?? false; } get cfg() { return this.traders[0]?.cfg; }
   get bal() { return this.traders.reduce((b, t) => (t.balSlot >= (b.s ?? -1) ? { v: t.bal, s: t.balSlot } : b), {}).v ?? null; }
-  get paused() { return this.traders.map((t) => t.fatal || t.paused).find(Boolean) || null; }
+  get paused() { /* 15 Dec 00:40 (owner + ChatGPT review): EVERY pause still stops all buying, with one exception — exactly ONE coin whose sale is
+    waiting for PumpSwap after pump.fun confirmed its curve finished, with nothing sent, no half sale running, its slot open and the wallet balance known,
+    for at most 5 minutes. A second such coin, or any other pause of any kind, stops all buying as before. */
+    const now = Date.now(), ps = this.traders.map((t) => ({ t, why: t.fatal || t.paused })).filter((x) => x.why);
+    const ok = (x) => !x.t.fatal && x.t.pauseKind === "migration" && /^a sale is waiting for PumpSwap/.test(x.why) && x.t.p && x.t.p.state === "open" && !x.t.p.partBusy && x.t.bal != null && now - (x.t.pauseSince || 0) < 300e3;
+    const mig = ps.filter(ok), other = ps.filter((x) => !ok(x));
+    if (other.length) return other[0].why; if (mig.length >= 2) return "2 coins waiting to sell on PumpSwap — " + mig[0].why; return null; }
   get p() { return this.traders.map((t) => t.p).find(Boolean) || null; }
   open() { return this.traders.filter((t) => t.p) }
-  set info(f) { for (const t of this.traders) t.info = f; } set head(f) { for (const t of this.traders) t.head = f; }
+  set info(f) { for (const t of this.traders) t.info = f; } set head(f) { for (const t of this.traders) t.head = f; } set venue(f) { for (const t of this.traders) t.venue = f; }
   async init() { const out = []; for (const t of this.traders) out.push(await t.init()); return out.map((x, k) => `slot ${k + 1}: ${x}`).filter((x) => !/no open position$/.test(x)).join(" · ") || "no open positions"; }
   async settleFlat() { return 0; }
   status() { const s0 = this.traders[0].status(), opens = this.traders.map((t) => t.status().open).filter(Boolean); return { ...s0, bal: this.bal, paused: this.paused, open: opens[0] || null, opens, slots: this.n, dayPnl: this.dayPnl }; }
