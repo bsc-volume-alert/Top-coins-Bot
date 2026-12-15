@@ -20,3 +20,4 @@ export function canonicalPool(mint) {
   const auth = findPda([Buffer.from("pool-authority"), unb58(mint)], PUMP_PROGRAM), idx = Buffer.alloc(2);
   return findPda([Buffer.from("pool"), idx, unb58(auth), unb58(mint), unb58(WSOL_MINT)], AMM_PROGRAM);
 }
+export const bondingCurve = (mint) => findPda([Buffer.from("bonding-curve"), unb58(mint)], PUMP_PROGRAM);
