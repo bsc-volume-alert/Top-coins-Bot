@@ -2,10 +2,10 @@
 // N engine+trader pairs share ONE feed, ONE wallet and ONE set of limits (cooldowns, per-coin counts, hourly buys, the real day tally, the coins
 // held). Each slot holds at most one coin; a signal goes to the first FREE slot; a coin is never held by two slots. Every slot runs the same tested
 // single-position code. The runner talks to the pool exactly as it talked to one engine and one trader.
-import { Burst } from "./engine.mjs";
+import { Burst } from "./engine.mjs"; import { MIG_PAUSE, CHECK_PAUSE } from "./trader.mjs";
 export class Pool {
   constructor({ n, capacity = n, strategy = null, engineOpts = {}, onLog = () => {} }) { this.n = n; this.capacity = capacity; this.strategy = strategy; this.shared = { fired: new Map(), perDay: new Map(), buys: [], tally: { v: 0 }, claims: new Set() };
-    this.engines = Array.from({ length: n }, (_, k) => new Burst({ ...engineOpts, shared: this.shared, onLog: (l) => this.logFrom(k, l, onLog) })); this.traders = []; }
+    this.engines = Array.from({ length: n }, (_, k) => new Burst({ ...engineOpts, shared: this.shared, onLog: (l) => this.logFrom(k, l, onLog) })); this.traders = []; this.isolate = () => false; }
   // one signal → one log line: "held by another slot" means another slot took it (not logged); "position open" is logged once, from the LAST slot, as all slots full
   logFrom(k, l, onLog) { if (l.kind === "signal-skipped" && /held by another slot|position open/.test(l.why || "")) { if (k !== this.n - 1 || /held by another slot/.test(l.why)) return; l = { ...l, why: `all ${this.n} slots full` }; } if ((l.kind === "stale" || l.kind === "recovered" || l.kind === "recover") && k !== 0) return; onLog({ ...l, engineSlot: k + 1 }); }
   addTraders(mk) { this.traders = this.engines.map((e, k) => { const t = mk(e, k); t.pool = this; return t; }); return this.traders; }
@@ -44,7 +44,7 @@ export class Pool {
     const free = occupied < this.capacity ? this.engines.find((e, k) => k < this.capacity && !e.pos && !this.traders[k]?.p) : null;
     const slot = free ?? this.engines.at(-1);
     const blocked = !free ? "all trading slots busy" : !sig.matches.includes(sig.book) ? "independence checks failed"
-      : this.paused ? "wallet paused" : this.traders.some(t => t.p && t.p.state !== "open") ? "wallet busy" : null;
+      : this.paused ? "wallet paused" : this.busy() ? "wallet busy" : null;
     return slot.consider(sig, blocked);
   }
 
@@ -55,7 +55,7 @@ export class Pool {
     if (!(sol > 0 && sol <= 1)) return { ok: false, why: "amount must be 0.1, 0.5 or 1 SOL" };
     if (this.engines.some(e => e.pos?.mint === mint) || this.shared.claims.has(mint)) return { ok: false, why: "already held" };
     if (this.paused) return { ok: false, why: "wallet paused" };
-    if (this.traders.some(t => t.p && t.p.state !== "open")) return { ok: false, why: "wallet busy with another order — try again in a few seconds" };
+    if (this.busy()) return { ok: false, why: "wallet busy with another order — try again in a few seconds" };
     const k = this.engines.findIndex((e, i) => i < this.capacity && !e.pos && !this.traders[i]?.p);
     if (k < 0) return { ok: false, why: "all trading slots busy" };
     const e = this.engines[k], sig = { mint, t: now, recv: now, price: null, book: "momentum", matches: ["momentum"], manual: true, stake: sol,
@@ -122,11 +122,20 @@ export class Pool {
   observe(n) { for (const t of this.traders) t.observe(n); }
   get address() { return this.traders[0]?.address; } armed() { return this.traders[0]?.armed() ?? false; } get cfg() { return this.traders[0]?.cfg; }
   get bal() { return this.traders.reduce((b, t) => (t.balSlot >= (b.s ?? -1) ? { v: t.bal, s: t.balSlot } : b), {}).v ?? null; }
-  get paused() { return this.traders.map((t) => t.fatal || t.paused).find(Boolean) || null; } /* Release 1 (15 Dec): ANY pause on any slot stops all buying — unchanged */
+  get paused() { const ps = this.traders.filter((t) => t.fatal || t.paused); if (!ps.length) return null; const iso = this.isolated(); if (iso && ps.length === 1 && ps[0] === iso) return null; return ps.map((t) => t.fatal || t.paused)[0]; } /* any pause on any slot stops all buying — EXCEPT one isolated coin (below, switch off by default) */
+  /** 15 Dec 12:48 owner: STUCK-COIN ISOLATION (switch: /root/burst/ISOLATE, off unless the file exists). Other slots may keep buying only when ALL hold:
+   *  exactly one slot is paused, and its pause is a sale stuck for a reason proven specific to that coin (verified curve-finished proof, or our own price
+   *  check refusing) with NO sale or half-sale ever sent for it; no slot has a fatal error; the wallet SOL balance is readable. The stuck coin keeps its
+   *  slot (it still counts as occupied, and a held coin is never bought twice) and keeps retrying on its own timer — exits are never gated by buys.
+   *  The moment it sends a transaction, a second slot pauses, or anything else is uncertain, buying stops again as before. */
+  isolated() { if (!this.isolate()) return null; const st = this.traders.filter((t) => t.paused); if (st.length !== 1) return null; const t = st[0], p = t.p;
+    if (!p || !p.coinStuck || t.pauseKind !== "migration" || (t.paused !== MIG_PAUSE && t.paused !== CHECK_PAUSE) || p.sellSigs?.length || p.partSigs?.length || p.partBusy) return null;
+    if (this.traders.some((x) => x.fatal) || this.bal == null) return null; return t; }
+  busy() { const iso = this.isolated(); return this.traders.some((t) => t.p && t.p.state !== "open" && t !== iso); } /* an isolated coin retrying its sale does not hold up buys; anything it SENDS ends the isolation */
   get p() { return this.traders.map((t) => t.p).find(Boolean) || null; }
   open() { return this.traders.filter((t) => t.p) }
   set info(f) { for (const t of this.traders) t.info = f; } set head(f) { for (const t of this.traders) t.head = f; } set venue(f) { for (const t of this.traders) t.venue = f; }
   async init() { const out = []; for (const t of this.traders) out.push(await t.init()); return out.map((x, k) => `slot ${k + 1}: ${x}`).filter((x) => !/no open position$/.test(x)).join(" · ") || "no open positions"; }
   async settleFlat() { return 0; }
-  status() { const s0 = this.traders[0].status(), opens = this.traders.map((t) => t.status().open).filter(Boolean); return { ...s0, bal: this.bal, paused: this.paused, open: opens[0] || null, opens, slots: this.n, dayPnl: this.dayPnl }; }
+  status() { const s0 = this.traders[0].status(), opens = this.traders.map((t) => t.status().open).filter(Boolean); const iso = this.isolated(); return { ...s0, bal: this.bal, paused: this.paused, isolated: iso ? { mint: iso.p.mint, since: iso.pauseSince, why: iso.paused } : null, isolateOn: !!this.isolate(), open: opens[0] || null, opens, slots: this.n, dayPnl: this.dayPnl }; }
 }

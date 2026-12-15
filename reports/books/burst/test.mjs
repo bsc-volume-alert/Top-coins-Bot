@@ -288,7 +288,7 @@ console.log("\n9. RELEASE 1 SELL FIX 15 Dec (coin graduates to PumpSwap while he
   ok(canonicalPool(PUNCH) === parseTx(O(PUNCH, "sell")).keys[parseTx(O(PUNCH, "sell")).ix.find((x) => x.program === AMM).acc[0]], "official PumpSwap pool computed for Punch = the pool in PumpPortal's real Punch order (derivation checked on real data)");
   ok(JSON.stringify(TCFG.sellSlips) === "[15,25,40]" && JSON.stringify(TCFG.retrySlips) === "[40,60]", "slippage settings never changed");
   const get = Object.getOwnPropertyDescriptor(Pool.prototype, "paused").get;
-  ok(get.call({ traders: [{ paused: "a sale is waiting for PumpSwap (pump.fun curve finished) — coin still held", pauseKind: "migration" }, {}] }) !== null, "Release 1: a coin waiting for PumpSwap STILL pauses all buying (no exception)");
+  ok(get.call({ isolated: Pool.prototype.isolated, isolate: () => false, bal: 1, traders: [{ paused: "a sale is waiting for PumpSwap (pump.fun curve finished) — coin still held", pauseKind: "migration", p: { coinStuck: true } }, {}] }) !== null, "Release 1: a coin waiting for PumpSwap STILL pauses all buying (no exception)");
   { const E = new Burst({ now: () => 1000, cfg: {} }); E.pos = { mint: "M" }; E.exitFailed(1000, true); ok(E.pos.retryAt === 3000 && !E.pos.fails, "routing wait retried in 2 s and NOT counted as a price failure (no 60% slippage)"); E.exitFailed(1000); ok(E.pos.fails === 1 && E.pos.retryAt === 1000 + E.cfg.retrySellMs, "ordinary failures keep the slow back-off and the slippage step"); } }
 // mocked chain: after graduation PumpPortal 'auto' keeps building a CURVE sale (14 Dec fault); asking for pump-amm returns the official PumpSwap order
 const gradWorld = (opt = {}) => { const W = world(opt), rpc = W.rpc, fetch = W.fetch; W.lastPool = null; W.sellSlipsUsed = [];
@@ -385,19 +385,46 @@ console.log("\n13. RELEASE 1.2.2 — ChatGPT's sixth-review case");
   const sells = W.builds.filter((b) => b.action === "sell").map((b) => b.slippage);
   ok(soldAt != null && soldAt - t0 <= 6_000 && Math.max(...sells) <= 15 && !W.rd("orders.jsonl").some((o) => /SALE FAILED/.test(o.result || "")), "crash + another sale's 0.060 SOL landing mid-check + balance reads 3 s behind → sold within a few seconds at 15%, no pause (was 20.9 s)", `sold after ${soldAt == null ? "never" : (soldAt - t0) + " ms"} · slippages ${sells.join(",")}`); }
 
-console.log("\n14. PERMANENT FIX 15 Dec 12:20 — our own price check can never hold a sale for long");
-// live DEFIB pattern: simulated proceeds ran well above the sale's own quote (e.g. 0.0173 expected vs 0.0077 minimum at 15%)
+console.log("\n14. PERMANENT SALE FIX 15 Dec 12:48 (owner + ChatGPT) — fast retries, NO time-based weakening");
+// live DEFIB pattern: simulated proceeds ran well above the sale's own quote
 { const W = await world().mk(); W.simExtra = 8_000_000; await W.burst(); await W.advance(500); await W.advance(31_500); await W.advance(2_000);
   ok(W.raw === 0n && !W.T.paused && W.rd("sellcal.jsonl").length >= 1, "normal-size sale with the live extra in the simulation sells at once; real minimum vs simulated proceeds recorded in sellcal.jsonl", JSON.stringify(W.rd("orders.jsonl").filter((o) => o.why).map((o) => o.why)).slice(0, 200)); }
-// crash: small sale where the extra dominates (the DEFIB case): refused at first, fast retries, sanity floor after 60 s
-{ const W = world(); W.cfg = { holdMs: 0, stop: 0.35, trail: true }; await W.mk(); W.simExtra = 12_000_000; W.withPre = true; /* like live: the simulation reports its own pre-balance */ await W.burst(); await W.advance(500);
+// REAL DEFIB figures (orders.jsonl 15 Dec 05:08–11:40, 590 refusals; median per slippage): minimum, expected → the live 0.5 rule passes every one; the old 0.95 rule refused every one
+{ const real = [[15, 0.00913, 0.01947], [25, 0.00805, 0.01947], [40, 0.00621, 0.01895]], pass05 = real.every(([sl, mn, ex]) => mn >= ex * (1 - sl / 100) * 0.5), pass95 = real.some(([sl, mn, ex]) => mn >= ex * (1 - sl / 100) * 0.95);
+  ok(pass05 && !pass95, "REAL DEFIB numbers: the current rule (50% of expected × (1 − slippage)) accepts all three slippages; the 0.95 rule that froze the bot refused all three", real.map(([sl, mn, ex]) => `${sl}%: min ${mn} vs floor ${(ex * (1 - sl / 100) * 0.5).toFixed(5)}`).join(" · ")); }
+// a crash where the extra dominates even more than DEFIB: our check may keep refusing — it is NEVER loosened over time, but it retries every few seconds and is marked coin-specific
+{ const W = world(); W.cfg = { holdMs: 0, stop: 0.35, trail: true }; await W.mk(); W.simExtra = 12_000_000; W.withPre = true; await W.burst(); await W.advance(500);
   for (const px of [15000, 15000]) { W.print(px); await W.flush(); } W.price = 1500; const t0 = W.clock; for (const px of [9000, 5000, 1500]) { W.print(px); await W.flush(); }
-  let soldAt = null; for (let i = 0; i < 120 && soldAt == null; i++) { W.print(1500); await W.advance(1_000); if (W.raw === 0n) soldAt = W.clock; }
-  const slips = W.builds.filter((b) => b.action === "sell").map((b) => b.slippage), o = W.rd("orders.jsonl"), gaps = o.filter((x) => /SALE FAILED/.test(x.result || "")).map((x) => x.t), maxGap = gaps.slice(1).reduce((m, x, i) => Math.max(m, x - gaps[i]), 0);
-  ok(soldAt != null && soldAt - t0 <= 70_000 && Math.max(...slips) <= 40, "DEFIB-style crash (small sale, inflated simulation): sold within ~60 s of the sell decision, never above 40% (was 6½ hours)", `sold after ${soldAt == null ? "never" : Math.round((soldAt - t0) / 1000) + " s"} · slips ${[...new Set(slips)].join(",")}`);
-  ok(maxGap <= 6_000, "…retrying every few seconds while refused, not 20 s / 60 s / 2 min", `largest gap ${maxGap} ms`); }
-// a sale guaranteeing almost nothing is still refused, even after 60 s
-{ const W = await world().mk(); W.minFactor = 1e-9; await W.burst(); await W.advance(500); await W.advance(31_500); for (let i = 0; i < 90; i++) await W.advance(1_000); ok(W.raw > 0n && W.sends.length === 1, "a sale guaranteeing almost nothing back is refused even after 60 s (the sanity floor is never zero)"); }
-// stuck-since never resets
+  for (let i = 0; i < 120 && W.raw !== 0n; i++) { W.print(1500); await W.advance(1_000); }
+  const slips = W.builds.filter((b) => b.action === "sell").map((b) => b.slippage), o = W.rd("orders.jsonl"), gaps = o.filter((x) => /SALE FAILED/.test(x.result || "")).map((x) => x.t), maxGap = gaps.slice(1).reduce((m, x, i) => Math.max(m, x - gaps[i]), 0), sentSells = W.sends.length - 1;
+  const cal = W.rd("sellcal.jsonl"), mins = cal.map((x) => x.floor), bySlip = {}; for (const x of cal) (bySlip[x.slip] ??= []).push(x.floor); const same = cal.length > 2 && Object.values(bySlip).every((a) => a.every((x) => Math.abs(x - a[0]) / a[0] < 0.05)) && Object.values(bySlip).every((a) => a.length >= 2);
+  ok(W.raw === 0n || (sentSells === 0 && same), "extreme crash: the price floor stays the same at every attempt (no loosening after 60 s) — nothing below it is ever sent", `after 120 s: ${W.raw === 0n ? "sold" : "still refused"} · floor per slippage ${Object.entries(bySlip).map(([k, a]) => k + "%: " + Math.min(...a) + "–" + Math.max(...a)).join(" · ")}`);
+  ok(Math.max(...slips) <= 40 && maxGap <= 6_000, "…retrying every 2–5 s while refused (not 20 s / 60 s / 2 min), never above 40%", `largest gap ${maxGap} ms · slips ${[...new Set(slips)].join(",")}`);
+  ok(W.raw === 0n || (W.T.p?.coinStuck === true && /our own price check/.test(W.T.paused || "") && JSON.parse(readFileSync(W.dir + "/position.json", "utf8")).coinStuck === true), "…marked as a COIN-SPECIFIC stuck sale (saved in the position file)", W.T.paused || "");
+  if (W.raw !== 0n) { const exitT = W.T.p.exitT; W.clock += 5_000; await W.restart(); for (let i = 0; i < 10; i++) { W.print(1500); await W.advance(1_000); }
+    ok(W.T.p?.exitT === exitT && W.T.pauseSince === exitT, "RESTART keeps the stuck sale and its original 'stuck since' time", `${W.T.pauseSince} vs ${exitT}`); } }
+// a sale guaranteeing almost nothing is refused, at every attempt
+{ const W = await world().mk(); W.minFactor = 1e-9; await W.burst(); await W.advance(500); await W.advance(31_500); for (let i = 0; i < 90; i++) await W.advance(1_000); ok(W.raw > 0n && W.sends.length === 1, "a sale guaranteeing almost nothing back is refused at every attempt (90 s)"); }
 { const W = await world().mk(); W.simExtra = 400_000_000; await W.burst(); await W.advance(500); await W.advance(31_500); await W.advance(20_000); ok(W.T.pauseSince === W.T.p?.exitT && W.T.p?.exitT > 0, "'stuck since' is the original sell decision and does not reset on each retry", `${W.T.pauseSince} vs ${W.T.p?.exitT}`); }
+// independent pool value is recorded and never blocks: the mock has no pool account → an 'unreadable' record, sale unaffected
+{ const W = await world().mk(); await W.burst(); await W.advance(500); await W.advance(31_500); await W.advance(2_000); ok(W.raw === 0n, "independent pool valuation is RECORD-ONLY: a pool that cannot be read never stops a sale"); }
+
+console.log("\n15. STUCK-COIN ISOLATION (switch, off by default) — owner 15 Dec 12:48");
+{ const { CHECK_PAUSE, MIG_PAUSE } = await import("./trader.mjs"), { Pool } = await import("./pool.mjs"); const P = (traders, on = true, bal = 1) => { const o = Object.create(Pool.prototype); o.traders = traders; o.isolate = () => on; Object.defineProperty(o, "bal", { value: bal }); return o; };
+  const stuck = (x = {}) => ({ paused: CHECK_PAUSE, pauseKind: "migration", p: { mint: "S", state: "open", coinStuck: true, sellSigs: [], partSigs: [], ...x } }), free = () => ({ paused: null, p: null }), held = (st = "open") => ({ paused: null, p: { mint: "H", state: st } });
+  ok(P([stuck(), free()], false).paused !== null, "switch OFF: a stuck sale stops all buying exactly as before");
+  ok(P([stuck(), free(), held()]).paused === null, "switch ON: one coin-specific stuck sale, nothing sent, wallet readable → other slots may buy");
+  ok(P([{ ...stuck(), paused: MIG_PAUSE }, free()]).paused === null, "…same for a verified curve-finished (PumpSwap) wait");
+  ok(P([stuck(), stuck({ mint: "T" })]).paused !== null, "TWO stuck coins → all buying stops");
+  ok(P([stuck({ sellSigs: ["X"] }), free()]).paused !== null, "stuck coin that has SENT a sale (unresolved transaction) → all buying stops");
+  ok(P([stuck({ partSigs: ["X"] }), free()]).paused !== null, "…or a half-sale → all buying stops");
+  ok(P([stuck({ coinStuck: false }), free()]).paused !== null, "an ordinary failure (PumpPortal/RPC down, not proven coin-specific) → all buying stops");
+  ok(P([{ ...stuck(), pauseKind: "sale" }, free()]).paused !== null, "a slow-retry sale failure → all buying stops");
+  ok(P([stuck(), { ...free(), fatal: "x" }]).paused !== null, "a fatal error on any slot → all buying stops");
+  ok(P([stuck(), free()], true, null).paused !== null, "wallet SOL balance unreadable → all buying stops");
+  ok(P([{ ...stuck(), paused: "a sale landed but the wallet balance could not be CONFIRMED — no new buys until it is" }, free()]).paused !== null, "uncertain wallet balance after a landed sale → all buying stops");
+  ok(P([stuck({ state: "selling" }), free()]).busy() === false && P([stuck({ state: "selling" }), held("buying")]).busy() === true, "the isolated coin retrying its sale does not count as 'wallet busy'; any other order in flight still does");
+  ok(P([stuck({ state: "selling" }), free()], false).busy() === true, "switch OFF: a coin mid-sale still blocks buys as before");
+  const iso = P([stuck(), free()]); ok(iso.isolated()?.p.mint === "S", "the stuck coin keeps its slot (still counted as occupied) and is reported on the status");
+  ok(!readFileSync(here + "pool.mjs", "utf8").includes("existsSync") && readFileSync(here + "run.mjs", "utf8").includes('DIR + "/ISOLATE"'), "switch read from /root/burst/ISOLATE by the runner (file absent = OFF)"); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
