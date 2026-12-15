@@ -28,6 +28,9 @@
 // late (2 s or more behind the chain head) rebuilds windows but can never trigger and is never used for the stop. Windows are cut by each trade's
 // own time, so old trades arriving behind a fresh one cannot be counted. A coin's 30-minute cooldown and the hourly cap count orders actually
 // submitted, not signals. The stop uses prints from after the fill only. Open positions are always managed; a failed sale is retried.
+/* 15 Dec 15:11 OWNER: universal exit for every book — a FIXED stop 65% below our buy price; once the coin has reached 2x our buy, the 35% TRAILING
+   stop from its high takes over. Quiet exit stays 60 s. Applied to the live engines by run.mjs (tests keep their own settings). */
+export const LIVE_EXIT = Object.freeze({ floorStop: 0.65, trailFrom: 2 });
 export const BCFG = { windowMs: 10000, buyers: 10, netSol: 15, move: 0.1, holdMs: 0, stop: 0.35, trail: true, minAgeMs: 1800e3, quietMs: 60000, maxPerCoinDay: 2, minSol: 0.05, cooldownMs: 1800e3, staleMs: 1000, lateMs: 2000, idleMs: 60000, dayLoss: 1000 /* owner 14 Dec 09:43: "get rid of the daily loss limit" — 1000 SOL = off in practice */, maxPerHour: 20, retrySellMs: 20000, dedupeMs: 120000 };
 const med = (v) => { const a = [...v].sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; };
 export class Burst {
@@ -54,7 +57,7 @@ export class Burst {
   // The decision to exit is independent of the entry gate and book. When we
   // only know the fill slot, a print in that slot cannot prove post-fill order.
   mark(s, recv) {
-    const p = this.pos, cfg = p?.sig?.exit?.stop ? { ...this.cfg, stop: p.sig.exit.stop } : this.cfg; /* 14 Dec: each book can carry its own stop (slow climb 50%) */
+    const p = this.pos, cfg = p?.sig?.exit?.stop && this.cfg.floorStop == null ? { ...this.cfg, stop: p.sig.exit.stop } : this.cfg; /* with the universal exit (floorStop) the book's own stop no longer applies */ /* 14 Dec: each book can carry its own stop (slow climb 50%) */
     if (!p || p.mint !== s.mint || !(s.sol >= cfg.minSol) || s.owner === cfg.self) return;
     if (p.entry == null) {
       p.last = s.price;
@@ -76,10 +79,10 @@ export class Burst {
     p.high = Math.max(p.high ?? p.entry, p.last);
     p.trailHigh = Math.max(p.trailHigh ?? p.high, p.last); /* 14 Dec 17:06 owner: HOLD switches auto-selling off; switching it back on restarts the trail from that moment */
     if (p.hold) return;
-    const ref = cfg.trail ? p.trailHigh : p.entry;
-    if (p.last <= ref * (1 - cfg.stop)) {
-      const pct = Math.round(cfg.stop * 100);
-      this.exit(ref > p.entry ? `fell ${pct}% from its high` : `stop ${pct}%`, p.last, recv);
+    const on = cfg.trail && (cfg.floorStop == null || !(cfg.trailFrom > 0) || p.high >= p.entry * cfg.trailFrom), ref = on ? p.trailHigh : p.entry, st = on ? cfg.stop : (cfg.floorStop ?? cfg.stop);
+    if (p.last <= ref * (1 - st)) {
+      const pct = Math.round(st * 100);
+      this.exit(on && ref > p.entry ? `fell ${pct}% from its high` : `stop ${pct}%` + (cfg.floorStop != null ? " below our buy" : ""), p.last, recv);
     }
   }
 

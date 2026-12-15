@@ -1,6 +1,6 @@
 // One five-minute tape per mint shared by all live slots. Timestamps are milliseconds.
 // Only use facts available at the decision. No network requests or trading in this file.
-import { BCFG } from "./engine.mjs";
+import { BCFG, LIVE_EXIT } from "./engine.mjs";
 import { WalletEvidence, HISTORY_RULE } from "./evidence.mjs";
 
 export const CRITERIA = Object.freeze({ buyers3s: 6, minGroups: 0.80, maxShare: 0.25,
@@ -16,8 +16,8 @@ export const BOOK_RULES = Object.freeze({
 export const WINDOWS = [3, 10, 30, 60, 300].map(seconds => ({
   seconds, books: Object.entries(BOOK_RULES).filter(([, r]) => r.windows.includes(seconds)).map(([k]) => k)
 }));
-export const EXIT = { stop: BCFG.stop, trail: BCFG.trail, quietMs: BCFG.quietMs };
-export const exitFor = (book) => ({ ...EXIT, ...(BOOK_RULES[book]?.stop ? { stop: BOOK_RULES[book].stop } : {}) });
+export const EXIT = { stop: BCFG.stop, trail: BCFG.trail, quietMs: BCFG.quietMs, ...LIVE_EXIT }; /* 15 Dec 15:11 owner: universal exit (display + records) */
+export const exitFor = () => ({ ...EXIT }); /* 15 Dec 15:11 owner: one exit for every book — book-specific stops retired */
 export const LEVELS = [1.5, 2, 3, 4];
 const MAX_MS = 300_000, MAX_MINTS = 15_000, MAX_ROWS = 100_000, MAX_PER_MINT = 6000;
 

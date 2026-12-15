@@ -427,4 +427,10 @@ console.log("\n15. STUCK-COIN ISOLATION (switch, off by default) — owner 15 De
   ok(P([stuck({ state: "selling" }), free()], false).busy() === true, "switch OFF: a coin mid-sale still blocks buys as before");
   const iso = P([stuck(), free()]); ok(iso.isolated()?.p.mint === "S", "the stuck coin keeps its slot (still counted as occupied) and is reported on the status");
   ok(!readFileSync(here + "pool.mjs", "utf8").includes("existsSync") && readFileSync(here + "run.mjs", "utf8").includes('DIR + "/ISOLATE"'), "switch read from /root/burst/ISOLATE by the runner (file absent = OFF)"); }
+console.log("\n16. UNIVERSAL EXIT 15 Dec 15:11 (owner): −65% below our buy, then 35% trailing once 2x");
+{ const { LIVE_EXIT } = await import("./engine.mjs"), { exitFor } = await import("./strategy.mjs"); const mkE = () => { const E = new Burst({ now: () => 0, cfg: { holdMs: 0, stop: 0.35, trail: true, ...LIVE_EXIT } }); const ex = []; E.exit = (why, px) => ex.push([why, px]); E.pos = { mint: "M", entry: 100, fillT: 0, px: [], sinceFill: 0, sig: { exit: { stop: 0.5 } } }; return { E, ex }; }, pr = (E, p, k) => { for (let i = 0; i < k; i++) E.mark({ mint: "M", sol: 1, price: p, t: 1 + i, owner: "x" }, 1 + i); };
+  { const { E, ex } = mkE(); pr(E, 150, 5); pr(E, 70, 5); ok(ex.length === 0, "up 1.5x then down to 0.70x (−53% from its high): NOT sold — the old 35% trail would have sold here"); pr(E, 34, 5); ok(ex[0]?.[0] === "stop 65% below our buy", "below 0.35x of our buy → sold: 'stop 65% below our buy'", JSON.stringify(ex[0])); }
+  { const { E, ex } = mkE(); pr(E, 210, 5); pr(E, 150, 5); ok(ex.length === 0, "reached 2.1x, then 150 (−29% from its high): held"); pr(E, 130, 5); ok(ex[0]?.[0] === "fell 35% from its high", "after reaching 2x, a 35% fall from the high sells", JSON.stringify(ex[0])); }
+  { const { E, ex } = mkE(); pr(E, 64, 5); ok(ex.length === 0, "a book's own 50% stop no longer applies (−36% held)"); }
+  ok(exitFor("slow").floorStop === 0.65 && exitFor("momentum").trailFrom === 2 && exitFor("classic").stop === 0.35, "every book shows the same universal exit"); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

@@ -171,6 +171,7 @@ function entryInfo(sig) {
 }
 function exitInfo(exit) {
   if (!exit) return "—";
+  if (numeric(exit.floorStop)) return [`${pct(exit.floorStop)} fixed stop below our buy, then ${pct(exit.stop)} trailing once ${exit.trailFrom}x`, numeric(exit.quietMs) && exit.quietMs > 0 && `${exit.quietMs / 1000} s quiet exit`].filter(Boolean).join(" · "); /* 15 Dec 15:11 owner */
   return [numeric(exit.stop) && `${pct(exit.stop)} ${exit.trail ? "trailing" : "fixed"} stop`,
     numeric(exit.quietMs) && exit.quietMs > 0 && `${exit.quietMs / 1000} s quiet exit`].filter(Boolean).join(" · ") || "—";
 }
