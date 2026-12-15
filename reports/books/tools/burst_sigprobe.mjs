@@ -1,0 +1,3 @@
+// READ-ONLY: full content of one recorder "stream" line and the signal block of a recent real trade (what is known about the burst at buy time).
+import { readFileSync } from "node:fs"; const D = "/root/burst/data/"; const L = readFileSync(D + "record.jsonl", "utf8").split("\n").filter((l) => l.includes('"kind":"stream"')); console.log("STREAM", L.at(-1).slice(0, 1500));
+const T = readFileSync(D + "trades.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)).filter((t) => !t.paper && t.signal?.qualifyingWindows); const s = T.at(-1).signal; console.log("SIGNAL", JSON.stringify({ ...s, evidence: undefined }).slice(0, 1500)); console.log("EVIDENCE", JSON.stringify(s.evidence).slice(0, 800));
