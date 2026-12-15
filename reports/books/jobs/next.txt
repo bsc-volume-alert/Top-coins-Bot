@@ -1,1 +1,1 @@
-bnb0017 bnb_remote.mjs DB report 159.223.121.179
+kq0437v burst_deploy.mjs DB 575aa5de28a53c90687fe7b463709c38462099d3 e228135d4b19 carry-all
