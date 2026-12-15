@@ -310,7 +310,7 @@ http.createServer((q, r) => { const u = new URL(q.url, "http://x"); if (u.pathna
       if (!e) return r.end(JSON.stringify({ ok: false, why: "not held" }));
       if (e.pos.entry == null) return r.end(JSON.stringify({ ok: false, why: "buy not filled yet" }));
       if (e.pos.exiting) return r.end(JSON.stringify({ ok: false, why: "already selling" }));
-      if (u.searchParams.get("pct") === "50") { const tr = engine.traders?.[engine.engines.indexOf(e)]; if (!tr?.sellPart) return r.end(JSON.stringify({ ok: false, why: "no trader for this slot" }));
+      if (u.searchParams.get("pct") === "50") return r.end(JSON.stringify({ ok: false, why: "SELL 50% is switched off (15 Dec: owner does not need it; half sales are not safe yet)" })); if (false) { const tr = engine.traders?.[engine.engines.indexOf(e)]; if (!tr?.sellPart) return r.end(JSON.stringify({ ok: false, why: "no trader for this slot" }));
         log(`[web] sell 50% by hand · ${mint}`); return tr.sellPart(0.5).then((x) => r.end(JSON.stringify(x))).catch((x) => r.end(JSON.stringify({ ok: false, why: String(x?.message || x).slice(0, 120) }))); }
       log(`[web] sell by hand · ${mint}`); e.exit("sold by hand", e.pos.last ?? e.pos.entry, Date.now());
       return r.end(JSON.stringify({ ok: true, why: "sale sent" }));
