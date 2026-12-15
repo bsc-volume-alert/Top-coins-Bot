@@ -1,0 +1,4 @@
+// READ-ONLY: the per-buy price measurement records being tracked right now (aftermath-live.json) and finished ones (aftermath.jsonl).
+import { readFileSync } from "node:fs"; let j = {}; try { j = JSON.parse(readFileSync("/root/burst/data/aftermath-live.json", "utf8")); } catch (e) { console.log("no live file yet: " + e.message); }
+console.log("saved", j.t ? new Date(j.t).toISOString() : "-", "· records", (j.records || []).length);
+for (const r of j.records || []) console.log(r.id.slice(0, 8), r.mint.slice(0, 6), r.exitT ? "sold " + new Date(r.exitT).toISOString().slice(11, 19) : "held", "· hold raw/conf high", r.hold?.rawHigh?.toFixed?.(0), r.hold?.confHigh?.toFixed?.(0), "· after conf high", r.after?.confHigh?.toFixed?.(0) ?? "-", "· checks", Object.keys(r.after?.checks || {}).join(","), "· gaps", r.gapsMs);
