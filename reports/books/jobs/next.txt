@@ -1,1 +1,1 @@
-kq0505v burst_sellfail.mjs DB
+kq0506v burst_viewdiag.mjs DB
