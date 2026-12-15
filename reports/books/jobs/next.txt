@@ -1,1 +1,1 @@
-bnb0004 bnb_remote.mjs DB setup 159.223.121.179
+bnb0005 bnb_remote.mjs DB setup 159.223.121.179
