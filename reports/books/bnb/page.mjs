@@ -65,6 +65,7 @@ export function render(s) {
   const alerts = (L.alerts || []).slice(-8).reverse().map((a) => `<div class=small>${ukT(a.t)} · ${esc(a.text)}</div>`).join("");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>BNB news-burst</title><style>${CSS}</style></head><body>${head}<main>
     <section class=card id=pnl><h2>Profit after all fees (real money)</h2><div class=grid4>${strip}</div></section>
+    <section class=card id=exit><h2>Exit rule (every book · same as Solana 15 Dec 19:15)</h2><div class=grid4><div><div class=lab>Floor</div><div class=big>−65%</div><div class=small>sell if 65% below our buy</div></div><div><div class=lab>Trailing</div><div class=big>25%</div><div class=small>once the coin reaches 1.5x, sell 25% off its high</div></div><div><div class=lab>Time</div><div class=big>5 min</div><div class=small>not 2x within 5 minutes → sell</div></div><div><div class=lab>Quiet</div><div class=big>60 s</div><div class=small>no trades for 60 s → sell</div></div></div><div class=small>Price for the stop = middle of the last five trades, at least three trades after our buy.</div></section>
     ${fast}${open}${completed}
     <section class=card><h2>Rules for every book</h2><ul class=rule>${ALL.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>
     <div class=pair>${books}</div>
