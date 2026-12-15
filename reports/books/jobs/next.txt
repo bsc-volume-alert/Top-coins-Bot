@@ -1,1 +1,1 @@
-tl234327 montra_tlog.mjs DB 30
+bnb0055 bnb_remote.mjs DB botstatus 159.223.121.179
