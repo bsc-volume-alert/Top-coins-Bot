@@ -1,0 +1,7 @@
+// READ-ONLY: checks the live.json pieces the browser swaps in every second for anything that could wipe page sections.
+import { readFileSync } from "node:fs"; const k = readFileSync("/root/jd/.key", "utf8").trim();
+const b = await (await fetch("http://127.0.0.1:8790/?k=" + encodeURIComponent(k))).text(), lj = await (await fetch("http://127.0.0.1:8790/live.json?k=" + encodeURIComponent(k))).json();
+console.log("stats count", lj.stats.length, "lengths", lj.stats.map((s) => s.length).join(","));
+lj.stats.forEach((s, i) => { const o = (s.match(/<div/g) || []).length, c = (s.match(/<\/div>/g) || []).length; console.log(`stat ${i}: <div ${o} </div> ${c} ${o === c ? "balanced" : "UNBALANCED"} · has sections: ${/id="(top5|active|latest|pstrip)"/.test(s)} · ${s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 90)}`); });
+const statsInPage = [...b.matchAll(/class="stat"/g)].map((m) => m.index); console.log("class=stat positions in page:", statsInPage.slice(0, 8).join(","), "· top5 at", b.indexOf('id="top5"'), "active at", b.indexOf('id="active"'), "main at", b.indexOf("<main"));
+for (const id of ["active", "top5", "latest", "pstrip"]) { const s = lj[id] || ""; const o = (s.match(/<(div|section|table|tbody|tr|td|form)\b/g) || []).length, c = (s.match(/<\/(div|section|table|tbody|tr|td|form)>/g) || []).length; console.log(`${id}: ${s.length} chars, open ${o} close ${c} ${o === c ? "balanced" : "UNBALANCED"}`); }

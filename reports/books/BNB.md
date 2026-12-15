@@ -72,3 +72,77 @@ Tool tools/flap_rows.mjs (one row per coin and entry time, 30 s and 60 s, with f
   - Accepted as correct: PancakeSwap V3/Infinity standard routers do not support fee-on-transfer tokens (route check per coin + migration-while-held test); V3 Swap event has two extra protocol-fee fields; buyer ≠ tx sender in general (four.meme buys for a recipient); one wallet = sequential nonces (persistent nonce/tx manager; start with few slots); honeypot/adjustable-tax checks and a stateful buy→approve→sell simulation; per-bot GMGN budget; fully-loaded P&L (data + gas + failed orders) on the page; 35% trail loses money on a 1.5x peak (0.975x gross).
   - Cost (Alchemy PAYG $0.50/M CU first 300M): getLogs once a second ≈ $78/month, websocket logs ≈ $385–504/month; getLogs adds ~0.5 s average wait. To be measured, not assumed.
 - Open for the owner: tax limit, slots at start, loss limit for the first days, BNB withdrawal address, same server vs separate.
+
+## 15 Dec 2026 00:02–00:35 UK — PHASE 1 (feed testing) — owner's brief 00:02 UK; status: tools ready, WAITING FOR CREDENTIALS
+Rules kept: Solana bot untouched (no code/config/restart); BNB only in /root/bnb-burst; probes run as their own niced pm2 app "bnb-probe"
+(memory-capped, no auto-restart) so the shared job queue is used only for short start/report jobs; job ids "bnb…", queue checked free first.
+**MEASURED — server baseline (job bnb0001, 00:04–00:05 UTC, 64 s sample)**
+- DigitalOcean NYC1, 2 cores, 3.9 GB RAM (1.44 GB available), disk 17% used. CPU busy 52% of both cores: `older` 47% avg (peaks >100%), 1.2 GB;
+  Solana `burst` 31% avg (peak 54%), 533 MB; `burst-view` 13%. Network in 2.9 MB/s (Solana gRPC feed).
+- Solana bot: armed, feed delay p50/p95/p99 0 ms, 0 reconnects. Its RPC is Helius; Alchemy is used only for its gRPC feed.
+- Ports 8795–8797 free; /root/bnb-burst did not exist; no BNB credentials on the server. Node 22.23.3 (built-in WebSocket), pm2 7.0.4.
+- Headroom ≈ 1 core and 1.4 GB. A full-receipt feed or chain-wide websocket could compete with `older` + `burst` → probe guard stops heavy
+  feeds at >75% host CPU, >380 MB own memory, >2 s event-loop delay, or Solana feed p95 above max(2×baseline, baseline+150 ms) for 30 s.
+**BUILT (not yet run on BSC — no credentials)**
+- tools/bnb_feedprobe.mjs — six feeds side by side over the same blocks: A Alchemy websocket logs (own cap 2.5M CU), B Alchemy 1-s getLogs
+  polling, C1 Alchemy newHeads→getLogs(blockHash), C2 Alchemy newHeads→getBlockReceipts (5-min window), D1 Chainstack newHeads→getLogs,
+  D2 Chainstack newHeads→getBlockReceipts (5-min window). Per feed: logs, missing, duplicates, late, back-filled, delay vs the first feed and vs
+  block time (BEP-520 ms from header), launchpad-trade delay and count >1.5 s, busiest-5-minute p95, call latency, bytes. Forced BNB-only websocket
+  interruption at 30 min with automatic gap back-fill (back-filled logs are marked and can never be treated as live). Rolling REFERENCE ~60
+  blocks behind the head (inside Chainstack's 127-block non-archive window): Alchemy + Chainstack topic getLogs + publicnode address getLogs for
+  Flap/Four.meme — union = reference; logs seen by only one reference source are counted, so two providers agreeing is not taken as proof.
+  Spend caps: Alchemy 8M CU total (~$4), Chainstack 150K RU. Tested end-to-end on a local mock chain (3 mock providers, one lossy): caught the
+  28 deliberately dropped logs (14 launchpad trades), measured the forced drop (~1 s down, 96 logs back-filled), 0 false misses.
+- Topics: Flap TokenCreated/Bought/Sold/LaunchedToDEX/QuoteSet/TaxSet, Four.meme TokenCreate/Purchase/Sale/LiquidityAdded, Pancake V2 Swap +
+  PairCreated, Pancake V3 Swap (with the 2 protocol-fee fields, 0x19b47279…) + PoolCreated — all match the prefixes of our earlier working tools.
+  Infinity CL Swap 0x04206ad2… / Initialize 0x426cc62f… / Bin Swap 0xeb86ab4f… computed from the published interfaces, NOT yet seen live.
+- tools/bnb_keydrop.mjs + bnb-keys/: server-side RSA-3072 key pair (job bnb0002, fingerprint 3eb8f5a7a9bf6625; private half only in
+  /root/bnb-burst/.keydrop). Keys are encrypted with bnb-keys/server_public.pem and only ciphertext is committed; "apply" writes /root/bnb-burst/.env.
+**VERIFIED TERMS (vendor pages, 15 Dec 2026 — vendor claims, not measurements)**
+- Chainstack: Developer free 3M RU/month, 25 RPS, no archive, WebSockets included, getLogs range 100 blocks; Growth $49/month, 20M RU, 250 RPS,
+  archive included, getLogs range 10,000 blocks, extra $15 per 1M RU (extra usage can be switched off). 1 RU per full call regardless of
+  response size; 2 RU if the block is ≥127 behind the tip (archive); every websocket notification = 1 RU. eth_getBlockReceipts listed;
+  eth_simulateV1 NOT listed for BSC.
+- Alchemy: pay-as-you-go $0.50 per 1M CU first 300M, $0.45 after (pricing page from 1 Dec 2026; docs still say flat $0.525). eth_getLogs 60 CU,
+  eth_blockNumber 10, eth_getBlockReceipts 20, eth_subscribe 10 + 0.04 CU per delivered byte. BSC lists eth_simulateV1 and eth_getBlockReceipts.
+**ESTIMATES (to be replaced by the probe's measurements; assume 450 ms blocks = 192,000/day, 5.76M per 30 days)**
+- Chainstack Growth, newHeads + 1 getLogs per block: 5.76M + 5.76M = 11.5M RU; + recovery/reference ~0.3M; + one-off history of all
+  graduated pools (archive getLogs, 10,000-block ranges, ~6,000 calls ×2) ~0.012M; + buyer lookups only for coins near a trigger (unknown —
+  50,000/day would be 1.5M). ≈ 13–14M of 20M → fits IF one filtered getLogs per block covers everything (to be measured: chain-wide Pancake
+  swaps make each response larger — free on Chainstack's meter, but CPU/network on our server).
+- Alchemy: 1-s polling ≈ (10+60) CU × 2.59M = 181M CU ≈ $91/month (+~0.5 s average wait); newHeads + getLogs per block ≈ 346M CU for logs +
+  header bytes (~1 KB × 0.04 × 5.76M ≈ 230M) ≈ $260–300/month; websocket logs = bytes-driven, measured in the probe.
+**NEEDED FROM THE OWNER** (no purchase): (1) an Alchemy app with BNB Smart Chain mainnet enabled → its API key; (2) a Chainstack free Developer
+account with one BSC mainnet Global Node → its HTTPS and WSS endpoints. Pasted in chat → Claude encrypts → job "apply" → job "check" →
+1-hour probe.
+
+## 15 Dec 2026 01:02–01:25 UK — ChatGPT code review of the Phase 1 probe (7308a7c) checked; probe rewritten (v2); nothing run on BSC yet
+Checked against the code / by recomputing: ALL of these were true and are fixed in v2:
+- Infinity Bin Swap hash was WRONG (now 0x3e8aae37… = Swap(bytes32,address,int128,int128,uint24,uint24,uint16)); Bin Initialize 0xddfde590… added.
+  Added Flap FlapTokenCLPoolCreated 0xb1acc4d0… and TokenDexSupplyThreshSet 0x6f10bbe1… (both recompute AND match hashes our Oct tracker saw live),
+  TokenCurveSetV2 0x71a10912… (matches Oct), TokenDexPreferenceSet 0xfaffa086… / TokenMigratorSet 0xcf2372b9… / TokenVersionSet 0x37502bf2… (taken
+  from Oct live hashes — the obvious signatures do NOT reproduce them, exact types unknown), FlapTokenAsymmetricTaxSet and Four.meme TradeStop
+  (computed from docs, unverified live). The reference now keeps RAW Flap/Four.meme logs and reports any topic not in our list.
+- Back-filled logs were credited as live → v2 keeps LIVE vs RECOVERED per feed; recovered never counts as on time.
+- ">1.5 s" was relative to the fastest feed → v2 measures ABSOLUTE age (arrival − block ms time) and on-time % at 250/500/750/1000/1500 ms over ALL
+  reference logs (missing stay in the denominator); launchpad trades reported separately.
+- Feeds were never all on together → v2 schedule: 0–5 min all six; 5–60 min B, C1, D1; stats grouped by the exact set of feeds active on each block
+  (identical blocks only); outage periods reported as their own group.
+- Cursor advanced before success / unbounded recovery → per-feed worker: live queue first, recovery queue, max 3 concurrent, 5 tries with back-off,
+  null answers retried, unresolved blocks counted; polling is an awaited loop (no overlap). Subscriptions must be acknowledged; 4-s silence watchdog.
+  Outage tests: 10 s close (20 min), 45 s close (30 min), 15 s connected-but-silent (40 min).
+- Reference could skip blocks on errors → per-block coverage status, retried up to 5 times; any unresolved block makes its group INCONCLUSIVE.
+- Reorgs: record key is blockHash+txHash+logIndex; Alchemy vs Chainstack hash disagreements counted.
+- Budgets checked BEFORE every request incl. reference; websocket bytes metered as they arrive; a capped provider's feeds leave the comparison.
+- Output redacted (no keys, no URLs; error CODES only). Key drop: names allow-listed + format-checked, all-or-nothing atomic write, 48-h expiry.
+- BEP-520 ms timing confirmed correct by the review; v2 keeps the best header per height and counts negative ages instead of hiding them.
+Mock-chain test of v2 (3 min, three mock providers, one lossy, three outages): lossy provider caught (30 missing, 15 launchpad trades), 1,371
+back-filled logs marked recovered (on-time 39% in the outage group, as it should be), silent socket detected, 1-s polling shows 50% on time at
+500 ms, budget cap stopped Chainstack at 201/200 RU.
+**Accepted: run the probe on a TEMPORARY separate NYC1 droplet (2 cores/4 GB, ~$0.04/hour, destroyed afterwards), not on the live server.**
+Verified by the review from Alchemy's billing docs: Solana gRPC usage does not count toward Alchemy usage limits, so BNB use reaching the 50M CU cap
+cannot stop the Solana feed (other metered Alchemy services could stop).
+New tool tools/bnb_remote.mjs: the main server drives the droplet over SSH with its own dedicated key (/root/bnb-burst/.ssh/orch_ed25519); refuses the
+live server's IP; keys go main server → droplet over SSH, never through GitHub.
+Not yet done (should-fix, next): graduated-pool identification for Pancake swaps (factory/manager + token checks), real buyer-lookup timing, replaying
+the BNB book rules per feed (signals missed per provider), 24-hour run of the winner, historical pool registry.
