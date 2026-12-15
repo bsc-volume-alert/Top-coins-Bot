@@ -1,1 +1,1 @@
-kq0499v burst_coin.mjs DB oQZM44fUc32JX2Mxv9wQKc22ndu1Ak2AhZ8zF1ipump
+kq0500v burst_window.mjs DB 2026-12-14T23H05 2026-12-14T23H27
