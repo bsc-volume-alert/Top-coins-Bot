@@ -432,5 +432,7 @@ console.log("\n16. UNIVERSAL EXIT 15 Dec 15:11 (owner): −65% below our buy, th
   { const { E, ex } = mkE(); pr(E, 150, 5); pr(E, 70, 5); ok(ex.length === 0, "up 1.5x then down to 0.70x (−53% from its high): NOT sold — the old 35% trail would have sold here"); pr(E, 34, 5); ok(ex[0]?.[0] === "stop 65% below our buy", "below 0.35x of our buy → sold: 'stop 65% below our buy'", JSON.stringify(ex[0])); }
   { const { E, ex } = mkE(); pr(E, 210, 5); pr(E, 150, 5); ok(ex.length === 0, "reached 2.1x, then 150 (−29% from its high): held"); pr(E, 130, 5); ok(ex[0]?.[0] === "fell 35% from its high", "after reaching 2x, a 35% fall from the high sells", JSON.stringify(ex[0])); }
   { const { E, ex } = mkE(); pr(E, 64, 5); ok(ex.length === 0, "a book's own 50% stop no longer applies (−36% held)"); }
+  { const { E, ex } = mkE(); E.pos.stopMode = "35"; pr(E, 150, 5); pr(E, 95, 5); ok(ex[0]?.[0] === "fell 35% from its high", "per-coin choice '35% trailing': a 35% fall from the high sells even before 2x", JSON.stringify(ex[0])); }
+  { const E = new Burst({ now: () => 0, cfg: LIVE_EXIT }); E.restore({ mint: "R", entry: 1, fillT: 0, stopMode: "35", hold: true }); ok(E.pos.stopMode === "35" && E.pos.hold === true, "restart keeps the coin's stop choice and HOLD"); }
   ok(exitFor("slow").floorStop === 0.65 && exitFor("momentum").trailFrom === 2 && exitFor("classic").stop === 0.35, "every book shows the same universal exit"); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

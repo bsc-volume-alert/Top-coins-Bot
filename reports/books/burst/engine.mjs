@@ -79,7 +79,7 @@ export class Burst {
     p.high = Math.max(p.high ?? p.entry, p.last);
     p.trailHigh = Math.max(p.trailHigh ?? p.high, p.last); /* 14 Dec 17:06 owner: HOLD switches auto-selling off; switching it back on restarts the trail from that moment */
     if (p.hold) return;
-    const on = cfg.trail && (cfg.floorStop == null || !(cfg.trailFrom > 0) || p.high >= p.entry * cfg.trailFrom), ref = on ? p.trailHigh : p.entry, st = on ? cfg.stop : (cfg.floorStop ?? cfg.stop);
+    const on = cfg.trail && (p.stopMode === "35" || cfg.floorStop == null || !(cfg.trailFrom > 0) || p.high >= p.entry * cfg.trailFrom), /* 15 Dec 15:16 owner: per-coin choice — "35" = 35% trailing from the high now; default = 65% below buy, 35% trailing once 2x */ ref = on ? p.trailHigh : p.entry, st = on ? cfg.stop : (cfg.floorStop ?? cfg.stop);
     if (p.last <= ref * (1 - st)) {
       const pct = Math.round(st * 100);
       this.exit(on && ref > p.entry ? `fell ${pct}% from its high` : `stop ${pct}%` + (cfg.floorStop != null ? " below our buy" : ""), p.last, recv);
@@ -141,6 +141,6 @@ export class Burst {
   cost(sol, why, t = this.now()) { this.syncDay(t); this.dayPnl -= Math.abs(sol); this.onLog({ kind: "cost", sol: -Math.abs(sol), why, dayPnl: this.dayPnl, t }); }
   /** after a restart: put back a position that is still held. The 30 s timer keeps running from the ORIGINAL fill; an exit that had already been
    *  decided (a stop, or the timer) is asked again at once instead of being forgotten. */
-  restore(p) { this.sh.claims.add(p.mint); this.pos = { mint: p.mint, sig: p.sig || null, entry: p.entry, fillT: p.fillT, buySlot: p.buySlot, sinceFill: 0, last: p.entry, high: p.high ?? p.entry, hold: !!p.hold, trailHigh: p.trailHigh ?? undefined, lastPrintT: this.now(), px: [], opened: p.opened || p.fillT, restored: true }; this.fired.set(p.mint, p.opened || p.fillT); if (p.exitWhy) this.exit(p.exitWhy, p.exitRef ?? p.entry, this.now()); }
+  restore(p) { this.sh.claims.add(p.mint); this.pos = { mint: p.mint, sig: p.sig || null, entry: p.entry, fillT: p.fillT, buySlot: p.buySlot, sinceFill: 0, last: p.entry, high: p.high ?? p.entry, hold: !!p.hold, stopMode: p.stopMode ?? null, trailHigh: p.trailHigh ?? undefined, lastPrintT: this.now(), px: [], opened: p.opened || p.fillT, restored: true }; this.fired.set(p.mint, p.opened || p.fillT); if (p.exitWhy) this.exit(p.exitWhy, p.exitRef ?? p.entry, this.now()); }
   newDay() { this.dayPnl = 0; this.perDay.clear(); }
 }
