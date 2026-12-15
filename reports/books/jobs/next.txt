@@ -1,1 +1,1 @@
-bnb0031 bnb_remote.mjs DB histlog 159.223.121.179
+bnb0032 bnb_remote.mjs DB bnbrun 159.223.121.179 diag.mjs
