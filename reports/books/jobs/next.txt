@@ -1,1 +1,1 @@
-bnb1215dest1813 bnb_remote.mjs DB script 159.223.121.179 bnb_destinations.mjs
+bnb1215fix1815 bnb_remote.mjs DB script 159.223.121.179 bnb_reviewcheck.mjs
