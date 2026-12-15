@@ -48,7 +48,7 @@ const keyOf = (l) => `${String(l.blockHash).toLowerCase()}:${String(l.transactio
 const errCode = (e) => { const m = String(e?.message || e); const h = m.match(/^(\d{3})/); return h ? "http" + h[1] : /timeout|aborted/i.test(m) ? "timeout" : /budget/i.test(m) ? "budget" : /limit|rate|429/i.test(m) ? "rate" : /range|too many|exceed/i.test(m) ? "range" : /not found|unsupported|does not exist|method/i.test(m) ? "method" : "error"; };
 
 // ---------------- metering with budgets checked BEFORE each request ----------------
-const O = Object.fromEntries(args.slice(1).map((a) => a.split("=")).map(([k, v]) => [k, Number(v)]));
+const O = Object.fromEntries(args.slice(1).map((a) => a.split(/[=_]/)).map(([k, v]) => [k, Number(v)])); // k=v or k_v (job runner forbids "=")
 const BUDGET = { alc: O.alcCap ?? 8e6, cs: O.csCap ?? 150000, pub: 1e9 }, CAP_A = O.capA ?? 2.5e6;
 const spent = { alc: 0, cs: 0, pub: 0 }, byFeed = {}, stopped = { alc: false, cs: false };
 const ALC_CU = { eth_blockNumber: 10, eth_getLogs: 60, eth_getBlockReceipts: 20, eth_getBlockByNumber: 20, eth_getBlockByHash: 20, eth_chainId: 0, eth_simulateV1: 40, eth_call: 26, eth_getTransactionByHash: 20, eth_subscribe: 10 };

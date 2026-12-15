@@ -19,9 +19,9 @@ if (ip === "159.89.50.72") { say("REFUSED: that is the live Solana server"); pro
 const SSH = ["-i", KEY, "-o", "IdentitiesOnly=yes", "-o", "StrictHostKeyChecking=accept-new", "-o", "UserKnownHostsFile=" + S + "/known_hosts", "-o", "ConnectTimeout=15", "-o", "BatchMode=yes", "root@" + ip];
 const ssh = (script, input, timeout = 600000) => { try { return execFileSync("ssh", [...SSH, "bash", "-s"], { input: (input != null ? "" : "") + script, encoding: "utf8", timeout, maxBuffer: 16e6 }); } catch (e) { return "SSH ERROR " + (e.stderr || e.message || "").toString().slice(0, 300) + "\n" + (e.stdout || ""); } };
 const put = (path, content, mode = "600") => { try { execFileSync("ssh", [...SSH, `umask 077; mkdir -p "$(dirname ${path})"; cat > ${path}.tmp && chmod ${mode} ${path}.tmp && mv ${path}.tmp ${path}`], { input: content, timeout: 60000 }); return true; } catch (e) { say("copy failed: " + String(e.stderr || e.message).slice(0, 200)); return false; } };
-const probe = () => { // the job runner copies only this file into its .jobs folder, so look in the repo too
-  for (const p of [join(here, "bnb_feedprobe.mjs"), join(here, "..", "reports", "books", "tools", "bnb_feedprobe.mjs"), join(here, "..", "..", "reports", "books", "tools", "bnb_feedprobe.mjs")]) if (existsSync(p)) return readFileSync(p, "utf8");
-  throw new Error("bnb_feedprobe.mjs not found next to the job or in the repo"); };
+const probe = () => { // the job runner extracts only this tool; read the probe from the runner's own copy of the repo (<db folder>/jobs/repo, ref "coins")
+  if (existsSync(join(here, "bnb_feedprobe.mjs"))) return readFileSync(join(here, "bnb_feedprobe.mjs"), "utf8");
+  return execFileSync("git", ["-C", join(dirname(process.argv[2] || "."), "jobs", "repo"), "show", "coins:reports/books/tools/bnb_feedprobe.mjs"], { encoding: "utf8", maxBuffer: 8e6 }); };
 const ENVOUT = () => ["BNB_ALCHEMY_KEY", "CHAINSTACK_BSC_HTTPS", "CHAINSTACK_BSC_WSS"].filter((k) => env[k]).map((k) => `${k}=${env[k]}`).join("\n") + "\n";
 if (cmd === "setup") {
   say(ssh(`set -e; export DEBIAN_FRONTEND=noninteractive
@@ -32,7 +32,7 @@ echo "region hint: $(curl -s -m 5 http://169.254.169.254/metadata/v1/region || e
 ls /root/burst /root/burst-wallet 2>/dev/null && echo "WARNING: Solana folders exist on this machine" || echo "no Solana folders on this machine (correct)"`));
   say("probe copied: " + put("/root/bnb-burst/probe/feedprobe.mjs", probe(), "644") + " · keys copied: " + put("/root/bnb-burst/.env", ENVOUT()) + " (names: " + ["BNB_ALCHEMY_KEY", "CHAINSTACK_BSC_HTTPS", "CHAINSTACK_BSC_WSS"].filter((k) => env[k]).join(", ") + ")");
 } else if (cmd === "check") { put("/root/bnb-burst/probe/feedprobe.mjs", probe(), "644"); say(ssh(`cd /root/bnb-burst/probe && timeout 240 node feedprobe.mjs DB check`));
-} else if (cmd === "start") { const extra = process.argv.slice(5).filter((a) => /^[a-zA-Z0-9]+(=[0-9.]+)?$/.test(a)).join(" ");
+} else if (cmd === "start") { const extra = process.argv.slice(5).filter((a) => /^[a-zA-Z0-9]+([=_][0-9.]+)?$/.test(a)).map((a) => a.replace("_", "=")).join(" ");
   put("/root/bnb-burst/probe/feedprobe.mjs", probe(), "644");
   say(ssh(`cd /root/bnb-burst/probe && pkill -f "feedprobe.mjs DB run" || true; rm -f summary.json; setsid nohup node --max-old-space-size=1800 feedprobe.mjs DB run ${extra} > run.log 2>&1 < /dev/null & sleep 5; pgrep -f "feedprobe.mjs DB run" >/dev/null && echo "probe running: ${extra}" || { echo "probe NOT running"; tail -20 run.log; }`));
 } else if (cmd === "report") say(ssh(`cd /root/bnb-burst/probe && node feedprobe.mjs DB report; echo; echo "--- last log lines"; tail -5 run.log 2>/dev/null`));

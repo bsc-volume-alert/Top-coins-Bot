@@ -5,7 +5,7 @@
 // Never touches /root/burst or any Solana file.
 // usage (job): node bnb_keydrop.mjs DB init | apply <file.json> | names
 import { readFileSync, writeFileSync, existsSync, mkdirSync, chmodSync, renameSync } from "node:fs"; import { generateKeyPairSync, privateDecrypt, constants, createHash } from "node:crypto";
-import { fileURLToPath } from "node:url"; import { dirname, join, basename } from "node:path";
+import { fileURLToPath } from "node:url"; import { execFileSync } from "node:child_process"; import { dirname, join, basename } from "node:path";
 const D = "/root/bnb-burst", K = D + "/.keydrop", ENV = D + "/.env", cmd = process.argv[3], say = console.log;
 mkdirSync(K, { recursive: true, mode: 0o700 }); chmodSync(D, 0o700);
 const readEnv = () => { const o = {}; if (existsSync(ENV)) for (const l of readFileSync(ENV, "utf8").split("\n")) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)$/); if (m) o[m[1]] = m[2].trim(); } return o; };
@@ -15,9 +15,9 @@ if (cmd === "init") {
   const pub = readFileSync(K + "/public.pem", "utf8"); say("fingerprint " + createHash("sha256").update(pub).digest("hex").slice(0, 16)); say(pub);
 } else if (cmd === "apply") { // all values must decrypt and pass checks, else NOTHING is written; then an atomic replace of .env
   const ALLOW = { BNB_ALCHEMY_KEY: /^[A-Za-z0-9_-]{16,64}$/, CHAINSTACK_BSC_HTTPS: /^https:\/\/[A-Za-z0-9.-]+\.(?:chainstack\.com|p2pify\.com|core\.chainstack\.com)\/[A-Za-z0-9\/_-]+$/, CHAINSTACK_BSC_WSS: /^wss:\/\/[A-Za-z0-9.-]+\.(?:chainstack\.com|p2pify\.com|core\.chainstack\.com)\/[A-Za-z0-9\/_-]+$/ };
-  const here = dirname(fileURLToPath(import.meta.url)), nm = basename(process.argv[4] || ""), f = [join(here, "..", "bnb-keys", nm), join(here, "..", "reports", "books", "bnb-keys", nm), join(here, "..", "..", "reports", "books", "bnb-keys", nm)].find((x) => existsSync(x)) || "missing";
-  if (!existsSync(f)) { say("no such file " + basename(f)); process.exit(0); }
-  const j = JSON.parse(readFileSync(f, "utf8")), priv = readFileSync(K + "/private.pem", "utf8"), got = {}, bad = [];
+  const nm = basename(process.argv[4] || ""); let raw = null; try { raw = execFileSync("git", ["-C", join(dirname(process.argv[2] || "."), "jobs", "repo"), "show", "coins:reports/books/bnb-keys/" + nm], { encoding: "utf8" }); } catch {}
+  if (!raw) { say("no such file " + nm); process.exit(0); }
+  const j = JSON.parse(raw), priv = readFileSync(K + "/private.pem", "utf8"), got = {}, bad = [];
   if (Date.now() - Date.parse(j.made || 0) > 48 * 3600e3) { say("REFUSED: hand-off older than 48 h"); process.exit(0); }
   for (const [name, b64] of Object.entries(j.values || {})) { if (!ALLOW[name]) { bad.push(name + " (name not allowed)"); continue; }
     try { const v = privateDecrypt({ key: priv, padding: constants.RSA_PKCS1_OAEP_PADDING, oaepHash: "sha256" }, Buffer.from(b64, "base64")).toString("utf8").trim(); if (!ALLOW[name].test(v)) bad.push(name + " (format check failed)"); else got[name] = v; } catch { bad.push(name + " (could not decrypt)"); } }
