@@ -1,1 +1,1 @@
-tl121245 montra_tlog.mjs DB 30
+bnb0022 bnb_remote.mjs DB script 159.223.121.179 bnb_padscan.mjs 4000
