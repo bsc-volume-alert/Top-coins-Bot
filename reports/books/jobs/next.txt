@@ -1,1 +1,1 @@
-kq0480v burst_lasttrades.mjs DB 3
+tl110753 montra_tlog.mjs DB 30
