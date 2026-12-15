@@ -1,1 +1,1 @@
-kq0529v burst_flag.mjs DB on d312534cbd45834c87d64cd7071087702d14329b carry-all
+bnb0028 bnb_remote.mjs DB botstatus 159.223.121.179
