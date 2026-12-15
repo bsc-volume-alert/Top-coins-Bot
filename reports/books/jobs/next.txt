@@ -1,1 +1,1 @@
-bnb0022 bnb_remote.mjs DB script 159.223.121.179 bnb_padscan.mjs 4000
+bnb0023 bnb_remote.mjs DB script 159.223.121.179 bnb_padscan.mjs 4000
