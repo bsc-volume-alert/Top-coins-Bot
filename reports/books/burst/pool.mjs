@@ -3,9 +3,12 @@
 // held). Each slot holds at most one coin; a signal goes to the first FREE slot; a coin is never held by two slots. Every slot runs the same tested
 // single-position code. The runner talks to the pool exactly as it talked to one engine and one trader.
 import { Burst } from "./engine.mjs"; import { MIG_PAUSE, CHECK_PAUSE } from "./trader.mjs";
+/* 15 Dec 18:35 owner (ChatGPT review agreed): real buying suspended for these books. Their signals are still logged as skipped; a suspended book's
+   signal is NOT re-assigned to another book it also matched (replay v3: rejecting beats falling through). */
+export const SUSPENDED = new Set(["classic"]); /* applied to the LIVE pool by run.mjs (pool.suspended); tests keep every book */
 export class Pool {
   constructor({ n, capacity = n, strategy = null, engineOpts = {}, onLog = () => {} }) { this.n = n; this.capacity = capacity; this.strategy = strategy; this.shared = { fired: new Map(), perDay: new Map(), buys: [], tally: { v: 0 }, claims: new Set() };
-    this.engines = Array.from({ length: n }, (_, k) => new Burst({ ...engineOpts, shared: this.shared, onLog: (l) => this.logFrom(k, l, onLog) })); this.traders = []; this.isolate = () => false; }
+    this.engines = Array.from({ length: n }, (_, k) => new Burst({ ...engineOpts, shared: this.shared, onLog: (l) => this.logFrom(k, l, onLog) })); this.traders = []; this.isolate = () => false; this.suspended = new Set(); }
   // one signal → one log line: "held by another slot" means another slot took it (not logged); "position open" is logged once, from the LAST slot, as all slots full
   logFrom(k, l, onLog) { if (l.kind === "signal-skipped" && /held by another slot|position open/.test(l.why || "")) { if (k !== this.n - 1 || /held by another slot/.test(l.why)) return; l = { ...l, why: `all ${this.n} slots full` }; } if ((l.kind === "stale" || l.kind === "recovered" || l.kind === "recover") && k !== 0) return; onLog({ ...l, engineSlot: k + 1 }); }
   addTraders(mk) { this.traders = this.engines.map((e, k) => { const t = mk(e, k); t.pool = this; return t; }); return this.traders; }
@@ -43,7 +46,7 @@ export class Pool {
     const occupied = this.engines.filter((e, k) => e.pos || this.traders[k]?.p).length;
     const free = occupied < this.capacity ? this.engines.find((e, k) => k < this.capacity && !e.pos && !this.traders[k]?.p) : null;
     const slot = free ?? this.engines.at(-1);
-    const blocked = !free ? "all trading slots busy" : !sig.matches.includes(sig.book) ? "independence checks failed"
+    const blocked = this.suspended.has(sig.book) ? `book suspended: ${sig.book} (owner 15 Dec — signal recorded, not bought, not passed to another book)` : !free ? "all trading slots busy" : !sig.matches.includes(sig.book) ? "independence checks failed"
       : this.paused ? "wallet paused" : this.busy() ? "wallet busy" : null;
     return slot.consider(sig, blocked);
   }

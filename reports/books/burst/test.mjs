@@ -435,4 +435,7 @@ console.log("\n16. UNIVERSAL EXIT 15 Dec 15:11 (owner): −65% below our buy, th
   { const { E, ex } = mkE(); E.pos.stopMode = "35"; pr(E, 150, 5); pr(E, 95, 5); ok(ex[0]?.[0] === "fell 35% from its high", "per-coin choice '35% trailing': a 35% fall from the high sells even before 2x", JSON.stringify(ex[0])); }
   { const E = new Burst({ now: () => 0, cfg: LIVE_EXIT }); E.restore({ mint: "R", entry: 1, fillT: 0, stopMode: "35", hold: true }); ok(E.pos.stopMode === "35" && E.pos.hold === true, "restart keeps the coin's stop choice and HOLD"); }
   ok(exitFor("slow").floorStop === 0.65 && exitFor("momentum").trailFrom === 2 && exitFor("classic").stop === 0.35, "every book shows the same universal exit"); }
+console.log("\n17. CLASSIC SUSPENDED 15 Dec 18:35 (owner)");
+{ const { SUSPENDED, Pool: P2 } = await import("./pool.mjs"); ok(SUSPENDED.has("classic") && !SUSPENDED.has("momentum") && !SUSPENDED.has("independent") && !SUSPENDED.has("slow") && !SUSPENDED.has("momentum5"), "only Classic is suspended");
+  const src = readFileSync(here + "pool.mjs", "utf8"); ok(/this\.suspended\.has\(sig\.book\) \? `book suspended/.test(src) && readFileSync(here + "run.mjs", "utf8").includes("engine.suspended = SUSPENDED"), "a Classic signal is blocked with its own reason (logged as skipped, never re-assigned to another book)"); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
