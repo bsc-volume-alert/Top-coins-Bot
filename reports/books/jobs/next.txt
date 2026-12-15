@@ -1,1 +1,1 @@
-kq0476v burst_trades.mjs DB
+kq0477v burst_lasttrades.mjs DB 4
