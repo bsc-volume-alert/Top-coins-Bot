@@ -6,6 +6,14 @@
 //                 node burst_view.mjs <db> stop
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs"; import { execFileSync } from "node:child_process"; import http from "node:http";
 import { fileURLToPath } from "node:url";
+/* ===== PAGE ORDER — SEALED BY THE OWNER (15 Dec 2026 20:52: "a sealed thing that's forever… the chronological order in the code should be always fixed").
+   Top of the page, in this order, on every load, update and restart — never change it without the owner asking:
+     1. profit boxes (last 1/4/8/12/24 h) + the NEW EXIT box   (id pstrip, with the what-if stake buttons above it)
+     2. Fast coins (top 5)                                        (id top5)
+     3. Open positions — the coins we hold                        (id active)
+     4. Latest trades                                             (id latest)
+   Everything else (strategy figures, books, alerts) comes below. The server checks this order on every page build. ===== */
+export const PAGE_ORDER = ["pstrip", "top5", "active", "latest"];
 const me = fileURLToPath(import.meta.url), cmd = process.argv[3];
 if (cmd === "check") { const k = readFileSync("/root/jd/.key", "utf8").trim(); for (let i = 0; i < 3; i++) { const j = await (await fetch("http://127.0.0.1:8790/live.json?k=" + encodeURIComponent(k))).json(); console.log("gmgn " + JSON.stringify(j.gmgn) + " TOP5: " + String(j.top5 || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 1200)); await new Promise((r) => setTimeout(r, 8000)); } { const j2 = await (await fetch("http://127.0.0.1:8790/live.json?k=" + encodeURIComponent(k))).json(); console.log("PROFIT STRIP: " + String(j2.pstrip || "missing").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")); } const a = await (await fetch("http://127.0.0.1:8791/api?k=" + encodeURIComponent(k))).json(); console.log("hot list from bot: " + (a.hot || []).length + " coins"); process.exit(0); }
 if (cmd === "start" || cmd === "stop") {
@@ -152,7 +160,7 @@ a{color:#ff9f43!important}
         const dm = b.match(/([\d.]+) SOL deposited/), wi = b.indexOf("Wallet SOL"); if (dm && wi > 0) { const vi = b.indexOf('class="amount', wi), ve = b.indexOf("</div>", vi); const val = b.slice(b.indexOf(">", vi) + 1, ve).replace(/<[^>]+>/g, "").trim(), w = parseFloat(val), d = parseFloat(dm[1]);
           if (vi > 0 && Number.isFinite(w)) { const col = w >= d ? "#39ff9c" : "#ff5c7a"; b = b.slice(0, vi) + `style="color:${col}!important;text-shadow:0 0 12px ${col}55" ` + b.slice(vi); } } }
       b = b.replace("</head>", FONTS + FIX + "</head>").replace(/Refreshes in place every 1\.5 seconds\.|Page updates itself every 1\.5 s\./g, "Viewer copy · press reload for fresh figures.");
-      let PSTRIP = ""; /* 15 Dec 20:40 owner, SET IN STONE: 1 Fast coins (top 5) · 2 coins we hold · 3 latest trades — the profit boxes and NEW EXIT box go BELOW them */
+      let PSTRIP = ""; /* see PAGE_ORDER at the top of this file — SEALED by the owner 15 Dec 20:52 */
       { /* owner 14 Dec 13:34: total profit for the last 1 / 4 / 8 / 12 / 24 h across the top — green profit, red loss */
         let TR = []; try { TR = readFileSync("/root/burst/data/trades.jsonl", "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((t) => t && !t.paper && Number.isFinite(Number(t.pnl))); } catch {}
         /* 15 Dec 19:23 owner: results of the NEW EXIT only (live 19:19 UK: 65% below buy · 25% trailing once 1.5x · sold at 5 min if never 2x · quiet 60 s) —
@@ -165,8 +173,8 @@ a{color:#ff9f43!important}
         PSTRIP = (`<div class="pscale" id="pscale"><span>What-if stake per buy:</span>${[0.05, 0.1, 1, 3, 5].map((x) => `<button type="button" data-s="${x}" onclick="window.__setStake(${x})">${x} SOL${x === 0.05 ? " · now" : ""}</button>`).join("")}<span class="pnote">0.05 = real results; the others multiply them (bigger buys would get worse prices)</span></div><section id="pstrip" class="pstrip">${[1, 4, 8, 12, 24].map(cell).join("")}${newExit()}</section>`); }
       { /* 15 Dec 01:40 owner: order at the top must be Fast coins → open positions (live trades) → all trades; alerts and strategy figures go below */
         const cut = (id) => { const i = b.indexOf(`id="${id}"`); if (i < 0) return ""; const s0 = b.lastIndexOf("<section", i), s1 = b.indexOf("</section>", i) + 10; const sec = b.slice(s0, s1); b = b.slice(0, s0) + b.slice(s1); return sec; };
-        const t5 = cut("top5"), ac = cut("active"), la = cut("latest"), mi = b.indexOf(">", b.indexOf("<main")) + 1; if (mi > 0) b = b.slice(0, mi) + t5 + ac + la + PSTRIP + b.slice(mi); else b = b.replace("</body>", t5 + ac + la + PSTRIP + "</body>");
-        { const o = ["top5", "active", "latest", "pstrip"].map((id) => b.indexOf(`id="${id}"`)); if (o.some((x, i) => i > 0 && o[i - 1] >= 0 && x >= 0 && x < o[i - 1])) console.error("[view] ORDER CHECK FAILED " + o.join(",")); } }
+        const t5 = cut("top5"), ac = cut("active"), la = cut("latest"), mi = b.indexOf(">", b.indexOf("<main")) + 1; if (mi > 0) b = b.slice(0, mi) + PSTRIP + t5 + ac + la + b.slice(mi); else b = b.replace("</body>", PSTRIP + t5 + ac + la + "</body>");
+        { const o = PAGE_ORDER.map((id) => b.indexOf(`id="${id}"`)); if (o.some((x, i) => i > 0 && o[i - 1] >= 0 && x >= 0 && x < o[i - 1])) console.error("[view] ORDER CHECK FAILED " + o.join(",")); } }
       { const msg = u.searchParams.get("msg"); if (msg) b = b.replace("<main", `<div style="margin:10px 16px;padding:10px 14px;border-radius:10px;background:#2a1640;color:#a99bff;font-weight:700">${msg.replace(/[<>&"']/g, "")}</div><main`); }
       if (u.pathname === "/live.json") { /* owner 01:49: live figures every second without rebuilding the page */
         const frag = (id) => { const i = b.indexOf(`id="${id}"`); if (i < 0) return null; const s0 = b.lastIndexOf("<section", i), s1 = b.indexOf("</section>", i); return b.slice(b.indexOf(">", s0) + 1, s1); };
