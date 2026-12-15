@@ -1,1 +1,1 @@
-kq0506v burst_viewdiag.mjs DB
+kq0507v jd_status.mjs DB
