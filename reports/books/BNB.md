@@ -115,3 +115,34 @@ Rules kept: Solana bot untouched (no code/config/restart); BNB only in /root/bnb
 **NEEDED FROM THE OWNER** (no purchase): (1) an Alchemy app with BNB Smart Chain mainnet enabled → its API key; (2) a Chainstack free Developer
 account with one BSC mainnet Global Node → its HTTPS and WSS endpoints. Pasted in chat → Claude encrypts → job "apply" → job "check" →
 1-hour probe.
+
+## 15 Dec 2026 01:02–01:25 UK — ChatGPT code review of the Phase 1 probe (7308a7c) checked; probe rewritten (v2); nothing run on BSC yet
+Checked against the code / by recomputing: ALL of these were true and are fixed in v2:
+- Infinity Bin Swap hash was WRONG (now 0x3e8aae37… = Swap(bytes32,address,int128,int128,uint24,uint24,uint16)); Bin Initialize 0xddfde590… added.
+  Added Flap FlapTokenCLPoolCreated 0xb1acc4d0… and TokenDexSupplyThreshSet 0x6f10bbe1… (both recompute AND match hashes our Oct tracker saw live),
+  TokenCurveSetV2 0x71a10912… (matches Oct), TokenDexPreferenceSet 0xfaffa086… / TokenMigratorSet 0xcf2372b9… / TokenVersionSet 0x37502bf2… (taken
+  from Oct live hashes — the obvious signatures do NOT reproduce them, exact types unknown), FlapTokenAsymmetricTaxSet and Four.meme TradeStop
+  (computed from docs, unverified live). The reference now keeps RAW Flap/Four.meme logs and reports any topic not in our list.
+- Back-filled logs were credited as live → v2 keeps LIVE vs RECOVERED per feed; recovered never counts as on time.
+- ">1.5 s" was relative to the fastest feed → v2 measures ABSOLUTE age (arrival − block ms time) and on-time % at 250/500/750/1000/1500 ms over ALL
+  reference logs (missing stay in the denominator); launchpad trades reported separately.
+- Feeds were never all on together → v2 schedule: 0–5 min all six; 5–60 min B, C1, D1; stats grouped by the exact set of feeds active on each block
+  (identical blocks only); outage periods reported as their own group.
+- Cursor advanced before success / unbounded recovery → per-feed worker: live queue first, recovery queue, max 3 concurrent, 5 tries with back-off,
+  null answers retried, unresolved blocks counted; polling is an awaited loop (no overlap). Subscriptions must be acknowledged; 4-s silence watchdog.
+  Outage tests: 10 s close (20 min), 45 s close (30 min), 15 s connected-but-silent (40 min).
+- Reference could skip blocks on errors → per-block coverage status, retried up to 5 times; any unresolved block makes its group INCONCLUSIVE.
+- Reorgs: record key is blockHash+txHash+logIndex; Alchemy vs Chainstack hash disagreements counted.
+- Budgets checked BEFORE every request incl. reference; websocket bytes metered as they arrive; a capped provider's feeds leave the comparison.
+- Output redacted (no keys, no URLs; error CODES only). Key drop: names allow-listed + format-checked, all-or-nothing atomic write, 48-h expiry.
+- BEP-520 ms timing confirmed correct by the review; v2 keeps the best header per height and counts negative ages instead of hiding them.
+Mock-chain test of v2 (3 min, three mock providers, one lossy, three outages): lossy provider caught (30 missing, 15 launchpad trades), 1,371
+back-filled logs marked recovered (on-time 39% in the outage group, as it should be), silent socket detected, 1-s polling shows 50% on time at
+500 ms, budget cap stopped Chainstack at 201/200 RU.
+**Accepted: run the probe on a TEMPORARY separate NYC1 droplet (2 cores/4 GB, ~$0.04/hour, destroyed afterwards), not on the live server.**
+Verified by the review from Alchemy's billing docs: Solana gRPC usage does not count toward Alchemy usage limits, so BNB use reaching the 50M CU cap
+cannot stop the Solana feed (other metered Alchemy services could stop).
+New tool tools/bnb_remote.mjs: the main server drives the droplet over SSH with its own dedicated key (/root/bnb-burst/.ssh/orch_ed25519); refuses the
+live server's IP; keys go main server → droplet over SSH, never through GitHub.
+Not yet done (should-fix, next): graduated-pool identification for Pancake swaps (factory/manager + token checks), real buyer-lookup timing, replaying
+the BNB book rules per feed (signals missed per provider), 24-hour run of the winner, historical pool registry.

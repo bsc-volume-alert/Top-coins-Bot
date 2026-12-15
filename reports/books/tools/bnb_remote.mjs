@@ -1,0 +1,40 @@
+// BNB PHASE 1 — drives the feed probe on a TEMPORARY droplet over SSH, so the probe's load never touches the live Solana server.
+// Runs as a short job on the main server. Uses ONLY its own SSH key (/root/bnb-burst/.ssh/orch_ed25519) and known_hosts file; never reads or
+// changes /root/burst, the Solana wallet or any Solana setting. Provider keys go main server → droplet over SSH (stdin), never through GitHub.
+// All output is redacted (keys, URLs) before printing, because job output is published to a public branch.
+// usage (jobs): node bnb_remote.mjs DB sshkey                  → makes the key if missing, prints the PUBLIC key to add to the droplet
+//               node bnb_remote.mjs DB setup <ip>              → Node 22 + folders + probe + .env on the droplet; prints machine facts
+//               node bnb_remote.mjs DB check <ip>              → runs the probe's capability check there (~1 min)
+//               node bnb_remote.mjs DB start <ip> <min> [k=v…] → starts the probe there in the background
+//               node bnb_remote.mjs DB report <ip> | status <ip> | stop <ip>
+import { readFileSync, existsSync, mkdirSync } from "node:fs"; import { execFileSync } from "node:child_process"; import { fileURLToPath } from "node:url"; import { dirname, join } from "node:path";
+const D = "/root/bnb-burst", S = D + "/.ssh", KEY = S + "/orch_ed25519", here = dirname(fileURLToPath(import.meta.url)), cmd = process.argv[3], ip = process.argv[4];
+const env = (() => { const o = {}; try { for (const l of readFileSync(D + "/.env", "utf8").split("\n")) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*["']?([^"'\s#]+)/); if (m) o[m[1]] = m[2]; } } catch {} return o; })();
+const redact = (s) => { s = String(s); for (const v of Object.values(env)) if (v.length >= 8) s = s.split(v).join("[secret]"); return s.replace(/(https?|wss?):\/\/[^\s"'`)]+/g, "[url]"); };
+const say = (s) => console.log(redact(s));
+mkdirSync(S, { recursive: true, mode: 0o700 });
+if (cmd === "sshkey") { if (!existsSync(KEY)) execFileSync("ssh-keygen", ["-t", "ed25519", "-N", "", "-C", "bnb-orchestrator", "-f", KEY], { stdio: "ignore" }); say("PUBLIC key for the temporary droplet (safe to share):\n" + readFileSync(KEY + ".pub", "utf8").trim()); process.exit(0); }
+if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip || "")) { say("give the droplet's IPv4 address"); process.exit(0); }
+if (ip === "159.89.50.72") { say("REFUSED: that is the live Solana server"); process.exit(0); }
+const SSH = ["-i", KEY, "-o", "IdentitiesOnly=yes", "-o", "StrictHostKeyChecking=accept-new", "-o", "UserKnownHostsFile=" + S + "/known_hosts", "-o", "ConnectTimeout=15", "-o", "BatchMode=yes", "root@" + ip];
+const ssh = (script, input, timeout = 600000) => { try { return execFileSync("ssh", [...SSH, "bash", "-s"], { input: (input != null ? "" : "") + script, encoding: "utf8", timeout, maxBuffer: 16e6 }); } catch (e) { return "SSH ERROR " + (e.stderr || e.message || "").toString().slice(0, 300) + "\n" + (e.stdout || ""); } };
+const put = (path, content, mode = "600") => { try { execFileSync("ssh", [...SSH, `umask 077; mkdir -p "$(dirname ${path})"; cat > ${path}.tmp && chmod ${mode} ${path}.tmp && mv ${path}.tmp ${path}`], { input: content, timeout: 60000 }); return true; } catch (e) { say("copy failed: " + String(e.stderr || e.message).slice(0, 200)); return false; } };
+const probe = () => readFileSync(join(here, "bnb_feedprobe.mjs"), "utf8");
+const ENVOUT = () => ["BNB_ALCHEMY_KEY", "CHAINSTACK_BSC_HTTPS", "CHAINSTACK_BSC_WSS"].filter((k) => env[k]).map((k) => `${k}=${env[k]}`).join("\n") + "\n";
+if (cmd === "setup") {
+  say(ssh(`set -e; export DEBIAN_FRONTEND=noninteractive
+if ! command -v node >/dev/null || [ "$(node -v | cut -c2-3)" -lt 22 ]; then curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null 2>&1; apt-get install -y nodejs >/dev/null 2>&1; fi
+timedatectl set-ntp true >/dev/null 2>&1 || true; mkdir -p /root/bnb-burst/probe; chmod 700 /root/bnb-burst
+echo "node $(node -v) · cores $(nproc) · $(free -m | awk '/Mem/{print $2" MB RAM, "$7" MB available"}') · disk $(df -h / | awk 'NR==2{print $4" free"}') · clock synced $(timedatectl show -p NTPSynchronized --value)"
+echo "region hint: $(curl -s -m 5 http://169.254.169.254/metadata/v1/region || echo ?) · hostname $(hostname)"
+ls /root/burst /root/burst-wallet 2>/dev/null && echo "WARNING: Solana folders exist on this machine" || echo "no Solana folders on this machine (correct)"`));
+  say("probe copied: " + put("/root/bnb-burst/probe/feedprobe.mjs", probe(), "644") + " · keys copied: " + put("/root/bnb-burst/.env", ENVOUT()) + " (names: " + ["BNB_ALCHEMY_KEY", "CHAINSTACK_BSC_HTTPS", "CHAINSTACK_BSC_WSS"].filter((k) => env[k]).join(", ") + ")");
+} else if (cmd === "check") { put("/root/bnb-burst/probe/feedprobe.mjs", probe(), "644"); say(ssh(`cd /root/bnb-burst/probe && timeout 240 node feedprobe.mjs DB check`));
+} else if (cmd === "start") { const extra = process.argv.slice(5).filter((a) => /^[a-zA-Z0-9]+(=[0-9.]+)?$/.test(a)).join(" ");
+  put("/root/bnb-burst/probe/feedprobe.mjs", probe(), "644");
+  say(ssh(`cd /root/bnb-burst/probe && pkill -f "feedprobe.mjs DB run" || true; rm -f summary.json; setsid nohup node --max-old-space-size=1800 feedprobe.mjs DB run ${extra} > run.log 2>&1 < /dev/null & sleep 5; pgrep -f "feedprobe.mjs DB run" >/dev/null && echo "probe running: ${extra}" || { echo "probe NOT running"; tail -20 run.log; }`));
+} else if (cmd === "report") say(ssh(`cd /root/bnb-burst/probe && node feedprobe.mjs DB report; echo; echo "--- last log lines"; tail -5 run.log 2>/dev/null`));
+else if (cmd === "status") say(ssh(`uptime; free -m | sed -n 1,2p; pgrep -af "feedprobe.mjs DB run" || echo "probe not running"; ls -la /root/bnb-burst/probe 2>/dev/null | tail -4`));
+else if (cmd === "stop") say(ssh(`pkill -f "feedprobe.mjs DB run" && echo stopped || echo "was not running"`));
+else say("usage: sshkey | setup <ip> | check <ip> | start <ip> <min> [k=v] | report <ip> | status <ip> | stop <ip>");
+process.exit(0);
