@@ -6,7 +6,7 @@ import { copyFileSync, mkdirSync, readFileSync, readdirSync, renameSync, statSyn
 import { setTimeout as sleep } from "node:timers/promises";
 import { performance } from "node:perf_hooks";
 
-const sha = process.argv[3], expected = process.argv[4], carryBook = process.argv[5] === "carry-book", carryAll = process.argv[5] === "carry-all", carry = process.argv[5] === "carry-one" || carryBook; /* carry-all: owner approved 14 Dec 03:00 — keep trading through updates; every held coin of any book is carried and restored from its position file */ /* carry-book: owner approved 14 Dec 02:16 — carry one held book coin (BEAT) through the upgrade so the new Sell button can sell it */
+const sha = process.argv[3], expected = process.argv[4], carryBook = process.argv[5] === "carry-book", carryAll = process.argv[5] === "carry-all" || process.argv[5] === "carry-exiting", carryExiting = process.argv[5] === "carry-exiting" /* 15 Dec 11:40 owner go: also carry a coin whose sale is DECIDED but was never sent (stuck behind a refusing check) — the restart retries the sale */, carry = process.argv[5] === "carry-one" || carryBook; /* carry-all: owner approved 14 Dec 03:00 — keep trading through updates; every held coin of any book is carried and restored from its position file */ /* carry-book: owner approved 14 Dec 02:16 — carry one held book coin (BEAT) through the upgrade so the new Sell button can sell it */
 const D = "/root/burst", REL = `${D}/releases/${sha}`;
 const RAW = `https://raw.githubusercontent.com/bsc-volume-alert/Top-coins-Bot/${sha}/reports/books/`;
 const read = file => readFileSync(file, "utf8").trim();
@@ -114,7 +114,7 @@ async function waitForExits() {
     let since = null, last = null;
     while (performance.now() < deadline) {
       const list = positions(), now = Date.now(), orders = history("orders");
-      const settled = list.every(p => p?.state === "open" && typeof p.buySig === "string" && p.entry > 0 && !p.exitWhy && !p.sellSentT && !p.sellSigs?.length) &&
+      const settled = list.every(p => p?.state === "open" && typeof p.buySig === "string" && p.entry > 0 && (carryExiting || !p.exitWhy) && !p.sellSentT && !p.sellSigs?.length) &&
         !orders.some(o => o.result === "submitted" && now - o.t < 120_000);
       const k = settled ? key(list) : null;
       if (k != null && k === last) { if (performance.now() - since >= 4000) return list.length ? list : null; } else { last = k; since = performance.now(); }
@@ -150,7 +150,7 @@ async function waitForExits() {
 
 // Recheck after every slow operation and capture the most recent trailing high.
 function recheck(hold) {
-  if (carryAll) { const list = positions(); requireCheck(list.every(p => p?.state === "open" && !p.exitWhy && !p.sellSigs?.length), "a held coin started selling before restart"); return list.length ? list : null; }
+  if (carryAll) { const list = positions(); requireCheck(list.every(p => p?.state === "open" && (carryExiting || !p.exitWhy) && !p.sellSigs?.length), "a held coin started selling before restart"); return list.length ? list : null; }
   const list = positions(), latest = hold && eligible(list);
   requireCheck(hold ? same(latest, hold) : !list.length, "position changed before restart");
   return latest;
