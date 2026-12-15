@@ -43,3 +43,24 @@ if (MODE === "calib") {
       if (s.open) open++; n++; simT += s.pnl; realT += t.pnl; errs.push(Math.abs(s.pnl - t.pnl)); const rd2 = t.exitDecidedMs != null ? t.fillT + t.exitDecidedMs : t.exitT; if (!s.open && Math.abs(s.t - rd2) < 3000) same++; }
     console.log(`\nCALIBRATION — ${nm}: trades ${n} · REAL ${realT.toFixed(4)} vs REPLAY ${simT.toFixed(4)} SOL · per-trade |error| median ${q(errs, 0.5).toFixed(4)} p90 ${q(errs, 0.9).toFixed(4)} · exit within 3 s of the real decision ${same}/${n} · open at path end ${open}`); }
 }
+if (MODE === "compare") {
+  const X = { ...X0, delay: 250, c: 0.986 }; // calibrated on 218 real sales: actual sale ≈ 0.986 × the raw price 250 ms after the decision
+  // calibration check with these settings
+  { let r = 0, s = 0; for (const t of T) { if (manual(t)) continue; r += t.pnl; s += sim(t, ruleOf(t), X).pnl; } console.log(`calibration (non-manual trades): REAL ${r.toFixed(4)} · REPLAY of the rule that was live ${s.toFixed(4)} SOL`); }
+  const rules = { "OLD: trail 35% from the buy": { floor: null, trail: 0.35, arm: 1, quiet: 60e3 }, "LIVE: 65% below buy → trail 35% once 2x": { floor: 0.65, trail: 0.35, arm: 2, quiet: 60e3 } };
+  for (const floor of [0.35, 0.5, 0.65]) for (const trail of [0.25, 0.35]) for (const arm of [1.5, 2]) for (const time of [null, 180e3, 300e3, 600e3]) rules[`${floor * 100}% below buy → trail ${trail * 100}% once ${arm}x${time ? ` · sell at ${time / 60e3} min if never 2x` : ""}`] = { floor, trail, arm, time, quiet: 60e3 };
+  for (const trail of [0.25, 0.35, 0.5]) for (const time of [null, 180e3, 300e3]) rules[`trail ${trail * 100}% from the buy${time ? ` · sell at ${time / 60e3} min if never 2x` : ""}`] = { floor: null, trail, arm: 1, time, quiet: 60e3 };
+  const half = Math.floor(T.length / 2), res = [];
+  for (const [nm, R] of Object.entries(rules)) { const held = new Map(), v = []; let open = 0, dropped = 0;
+    T.forEach((t, i) => { const until = held.get(t.mint); if (until && t.t < until) { dropped++; v.push({ i, x: 0, m: t.mint }); return; } const s = sim(t, R, X); held.set(t.mint, s.open ? Infinity : s.t); if (s.open) open++; v.push({ i, x: s.pnl, m: t.mint }); });
+    const tot = v.reduce((a, z) => a + z.x, 0), h1 = v.filter((z) => z.i < half).reduce((a, z) => a + z.x, 0), top = [...v].sort((a, b) => b.x - a.x), no2 = tot - top[0].x - top[1].x, w = v.filter((z) => z.x > 0).length;
+    res.push({ nm, tot, h1, h2: tot - h1, no2, w, open, dropped, v }); }
+  // paired bootstrap vs OLD: chance the rule beats the old rule, resampling trades
+  const base = res[0].v.map((z) => z.x); let seed = 7; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+  for (const r of res) { const d = r.v.map((z, i) => z.x - base[i]); let win = 0; const B = 1000, sums = []; for (let b = 0; b < B; b++) { let s = 0; for (let j = 0; j < d.length; j++) s += d[Math.floor(rnd() * d.length)]; sums.push(s); if (s > 0) win++; } r.pBeat = win / B; r.lo = q(sums, 0.05); }
+  const line = (r) => `${r.tot.toFixed(3).padStart(7)} | halves ${r.h1.toFixed(3).padStart(6)} / ${r.h2.toFixed(3).padStart(6)} | w/o best 2 ${r.no2.toFixed(3).padStart(6)} | beats OLD in ${(r.pBeat * 100).toFixed(0).padStart(3)}% of resamples (5th pct ${r.lo.toFixed(3)}) | winners ${r.w} | open ${r.open} | blocked re-buys ${r.dropped} | ${r.nm}`;
+  console.log(`\nreal trades ${T.length} (14 Dec → now) · real total ${T.reduce((a, t) => a + t.pnl, 0).toFixed(4)}\nREFERENCE:`); for (const r of res.slice(0, 2)) console.log(line(r));
+  console.log("\nTOP 12 by total:"); for (const r of [...res].sort((a, b) => b.tot - a.tot).slice(0, 12)) console.log(line(r));
+  console.log("\nTOP 12 by the worse half (consistency):"); for (const r of [...res].sort((a, b) => Math.min(b.h1, b.h2) - Math.min(a.h1, a.h2)).slice(0, 12)) console.log(line(r));
+  console.log(`\n(${res.length} rules tested — expect the best of ${res.length} to look better than it really is; trust rules that are good in BOTH halves, without the best 2, and in most resamples)`);
+}
