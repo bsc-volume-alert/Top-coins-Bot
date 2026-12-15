@@ -21,9 +21,10 @@ const mints = new Map(); for (let a = from; a <= head; a += 100) { const logs = 
 say(`new tokens (mint ≥100M units from zero): ${mints.size}`);
 // 2. creator = tx.to
 const toks = [...mints.entries()], by = new Map();
-for (let i = 0; i < toks.length; i += 50) { const part = toks.slice(i, i + 50), res = await batch(CS, part.map(([, h]) => ({ method: "eth_getTransactionByHash", params: [h] })));
-  res.forEach((tx, k) => { const to = tx ? (tx.to ? tx.to.toLowerCase() : "contract deploy") : "lookup failed"; const e = by.get(to) || { n: 0, suf: {}, sample: part[k][0] }; e.n++; const s = part[k][0].slice(-4); e.suf[s] = (e.suf[s] || 0) + 1; by.set(to, e); }); }
+for (let i = 0; i < toks.length; i += 10) { const part = toks.slice(i, i + 10), res = await batch(ALC, part.map(([, h]) => ({ method: "eth_getTransactionByHash", params: [h] })));
+  cu += 20 * part.length; res.forEach((tx, k) => { const to = tx ? (tx.to ? tx.to.toLowerCase() : "contract deploy") : "lookup failed"; const e = by.get(to) || { n: 0, suf: {}, sample: part[k][0] }; e.n++; const s = part[k][0].slice(-4); e.suf[s] = (e.suf[s] || 0) + 1; by.set(to, e); }); }
 const ranked = [...by.entries()].sort((a, b) => b[1].n - a[1].n);
+const suf = {}; for (const [t] of toks) suf[t.slice(-4)] = (suf[t.slice(-4)] || 0) + 1; say("token address endings (all new tokens): " + JSON.stringify(Object.fromEntries(Object.entries(suf).sort((a, b) => b[1] - a[1]).slice(0, 8))));
 say("CREATORS of new tokens (launches in the window):"); for (const [to, e] of ranked.slice(0, 15)) say(`  ${String(e.n).padStart(5)}  ${to}  ${KNOWN[to] || ""}  suffixes ${JSON.stringify(Object.fromEntries(Object.entries(e.suf).sort((a, b) => b[1] - a[1]).slice(0, 3)))}`);
 // 3. activity of the top creators + the two known launchpads
 const top = [...new Set([...ranked.slice(0, 8).map(([a]) => a).filter((a) => a.startsWith("0x")), ...Object.keys(KNOWN).filter((a) => a.length === 42)])];
