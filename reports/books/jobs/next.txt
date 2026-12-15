@@ -1,1 +1,1 @@
-kq0540v burst_exitgrid.mjs DB
+bnb0034 bnb_remote.mjs DB bnbrun 159.223.121.179 simtest.mjs 8
