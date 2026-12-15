@@ -39,7 +39,16 @@ ls /root/burst /root/burst-wallet 2>/dev/null && echo "WARNING: Solana folders e
   const src = existsSync(join(here, tool)) ? readFileSync(join(here, tool), "utf8") : execFileSync("git", ["-C", join(dirname(process.argv[2] || "."), "jobs", "repo"), "show", "coins:reports/books/tools/" + tool], { encoding: "utf8", maxBuffer: 8e6 });
   const extra = process.argv.slice(6).filter((a) => /^[a-zA-Z0-9_.-]+$/.test(a)).join(" ");
   put("/root/bnb-burst/probe/" + tool, src, "644"); say(ssh(`cd /root/bnb-burst/probe && timeout 780 node ${tool} DB ${extra} 2>&1 | tail -80`, null, 800000));
-} else if (cmd === "report") say(ssh(`cd /root/bnb-burst/probe && node feedprobe.mjs DB report; echo; echo "--- last log lines"; tail -5 run.log 2>/dev/null`));
+} else if (cmd === "deploy") { // BNB bot: the droplet pulls the public repo itself (sparse: reports/books/bnb only) and (re)starts pm2 "bnb-burst"
+  say(ssh(`set -e; command -v pm2 >/dev/null || npm i -g pm2@6 >/dev/null 2>&1; cd /root/bnb-burst
+if [ ! -d repo/.git ]; then git clone -q --depth 1 --branch older-coins --filter=blob:none --sparse https://github.com/bsc-volume-alert/Top-coins-Bot repo && git -C repo sparse-checkout set reports/books/bnb; fi
+git -C repo fetch -q --depth 1 origin older-coins && git -C repo reset -q --hard origin/older-coins && echo "code at $(git -C repo log -1 --format='%h %ci')"
+cd repo/reports/books/bnb && for f in *.mjs; do node --check $f; done
+if pm2 describe bnb-burst >/dev/null 2>&1; then pm2 reload bnb-burst --update-env >/dev/null; else BNB_DIR=/root/bnb-burst pm2 start run.mjs --name bnb-burst --max-memory-restart 900M --node-args="--max-old-space-size=800 --no-warnings" >/dev/null; pm2 save >/dev/null; pm2 startup systemd -u root --hp /root >/dev/null 2>&1 || true; fi
+sleep 8; pm2 jlist | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const p of JSON.parse(s)) console.log(p.name, p.pm2_env.status, "restarts", p.pm2_env.restart_time, "mem", Math.round(p.monit.memory/1e6)+"MB")})'`, null, 600000));
+} else if (cmd === "botstatus") say(ssh(`cd /root/bnb-burst/repo/reports/books/bnb && BNB_DIR=/root/bnb-burst node --no-warnings run.mjs status`));
+else if (cmd === "logs") say(ssh(`pm2 logs bnb-burst --lines 40 --nostream 2>&1 | tail -45`));
+else if (cmd === "report") say(ssh(`cd /root/bnb-burst/probe && node feedprobe.mjs DB report; echo; echo "--- last log lines"; tail -5 run.log 2>/dev/null`));
 else if (cmd === "status") say(ssh(`uptime; free -m | sed -n 1,2p; pgrep -af "feedprobe.mjs DB run" || echo "probe not running"; ls -la /root/bnb-burst/probe 2>/dev/null | tail -4`));
 else if (cmd === "stop") say(ssh(`pkill -f "feedprobe.mjs DB run" && echo stopped || echo "was not running"`));
 else say("usage: sshkey | setup <ip> | check <ip> | start <ip> <min> [k=v] | report <ip> | status <ip> | stop <ip>");
