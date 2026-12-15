@@ -22,7 +22,7 @@ const put = (path, content, mode = "600") => { try { execFileSync("ssh", [...SSH
 const probe = () => { // the job runner extracts only this tool; read the probe from the runner's own copy of the repo (<db folder>/jobs/repo, ref "coins")
   if (existsSync(join(here, "bnb_feedprobe.mjs"))) return readFileSync(join(here, "bnb_feedprobe.mjs"), "utf8");
   return execFileSync("git", ["-C", join(dirname(process.argv[2] || "."), "jobs", "repo"), "show", "coins:reports/books/tools/bnb_feedprobe.mjs"], { encoding: "utf8", maxBuffer: 8e6 }); };
-const ENVOUT = () => ["BNB_ALCHEMY_KEY", "CHAINSTACK_BSC_HTTPS", "CHAINSTACK_BSC_WSS"].filter((k) => env[k]).map((k) => `${k}=${env[k]}`).join("\n") + "\n";
+const ENVOUT = () => ["BNB_ALCHEMY_KEY", "CHAINSTACK_BSC_HTTPS", "CHAINSTACK_BSC_WSS", "BNB_SITE_KEY"].filter((k) => env[k]).map((k) => `${k}=${env[k]}`).join("\n") + "\n";
 if (cmd === "setup") {
   say(ssh(`set -e; export DEBIAN_FRONTEND=noninteractive
 if ! command -v node >/dev/null || [ "$(node -v | cut -c2-3)" -lt 22 ]; then curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null 2>&1; apt-get install -y nodejs >/dev/null 2>&1; fi
@@ -45,7 +45,10 @@ if [ ! -d repo/.git ]; then git clone -q --depth 1 --branch older-coins --filter
 git -C repo fetch -q --depth 1 origin older-coins && git -C repo reset -q --hard origin/older-coins && echo "code at $(git -C repo log -1 --format='%h %ci')"
 cd repo/reports/books/bnb && for f in *.mjs; do node --check $f; done
 if [ -f package-lock.json ] && ! cmp -s package-lock.json node_modules/.lock-copy 2>/dev/null; then npm ci --ignore-scripts --no-fund --no-audit --omit=dev >/dev/null 2>&1 && cp package-lock.json node_modules/.lock-copy && echo "packages installed"; fi
-if pm2 describe bnb-burst >/dev/null 2>&1; then pm2 reload bnb-burst --update-env >/dev/null; else BNB_DIR=/root/bnb-burst pm2 start run.mjs --name bnb-burst --max-memory-restart 900M --node-args="--max-old-space-size=800 --no-warnings" >/dev/null; pm2 save >/dev/null; pm2 startup systemd -u root --hp /root >/dev/null 2>&1 || true; fi
+WHAT="${["bot", "view"].includes(process.argv[5]) ? process.argv[5] : "both"}"
+if [ "$WHAT" != view ]; then if pm2 describe bnb-burst >/dev/null 2>&1; then pm2 reload bnb-burst --update-env >/dev/null; else BNB_DIR=/root/bnb-burst pm2 start run.mjs --name bnb-burst --max-memory-restart 900M --node-args="--max-old-space-size=800 --no-warnings" >/dev/null; fi; fi
+if [ "$WHAT" != bot ]; then if pm2 describe bnb-view >/dev/null 2>&1; then pm2 reload bnb-view --update-env >/dev/null; else BNB_DIR=/root/bnb-burst pm2 start view.mjs --name bnb-view --max-memory-restart 200M --node-args="--no-warnings" >/dev/null; fi; fi
+pm2 save >/dev/null; pm2 startup systemd -u root --hp /root >/dev/null 2>&1 || true
 sleep 8; pm2 jlist | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const p of JSON.parse(s)) console.log(p.name, p.pm2_env.status, "restarts", p.pm2_env.restart_time, "mem", Math.round(p.monit.memory/1e6)+"MB")})'`, null, 600000));
 } else if (cmd === "history") { const days = String(Number(process.argv[5]) || 7); // background: Flap creation-time events of the last N days → token database
   say(ssh(`cd /root/bnb-burst/repo && git fetch -q --depth 1 origin older-coins && git reset -q --hard origin/older-coins; cd reports/books/bnb && pkill -f "history.mjs" || true; BNB_DIR=/root/bnb-burst setsid nohup nice -n 10 node --no-warnings history.mjs ${days} > /root/bnb-burst/data/history.log 2>&1 < /dev/null & sleep 20; tail -5 /root/bnb-burst/data/history.log`));
@@ -53,6 +56,7 @@ sleep 8; pm2 jlist | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end"
 else if (cmd === "bnbrun") { const f = process.argv[5] || ""; if (!/^[a-z]+\.mjs$/.test(f) || ["run.mjs", "history.mjs"].includes(f)) { say("file must be a bnb/*.mjs tool"); process.exit(0); }
   const extra = process.argv.slice(6).filter((a) => /^[a-zA-Z0-9_.-]+$/.test(a)).join(" ");
   say(ssh(`cd /root/bnb-burst/repo && git fetch -q --depth 1 origin older-coins && git reset -q --hard origin/older-coins && cd reports/books/bnb && BNB_DIR=/root/bnb-burst timeout 600 node --no-warnings ${f} ${extra} 2>&1 | tail -60`, null, 700000)); }
+else if (cmd === "pushenv") say("keys copied: " + put("/root/bnb-burst/.env", ENVOUT()) + " (names: " + ["BNB_ALCHEMY_KEY", "CHAINSTACK_BSC_HTTPS", "CHAINSTACK_BSC_WSS", "BNB_SITE_KEY"].filter((k) => env[k]).join(", ") + ")");
 else if (cmd === "botstatus") say(ssh(`cd /root/bnb-burst/repo/reports/books/bnb && BNB_DIR=/root/bnb-burst node --no-warnings run.mjs status`));
 else if (cmd === "logs") say(ssh(`pm2 logs bnb-burst --lines 40 --nostream 2>&1 | tail -45`));
 else if (cmd === "report") say(ssh(`cd /root/bnb-burst/probe && node feedprobe.mjs DB report; echo; echo "--- last log lines"; tail -5 run.log 2>/dev/null`));
