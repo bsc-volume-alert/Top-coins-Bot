@@ -146,6 +146,7 @@ function onData(u) { const now = Date.now(); S.msgs++; S.lastMsg = now; if (U.da
     // offsetting leg of the very same atomic transaction has been seen.
     if (r.swaps.length > 1 && r.swaps.some(x => x !== s && x.mint === s.mint)) { S.amb++; continue; }
     const event = { ...s, t, index: n.index, change: holderChange(n, s) };
+    if (s.venue && s.mint) { venues.set(s.mint, { venue: s.venue, t, slot: s.slot }); if (venues.size > 20000) venues.delete(venues.keys().next().value); } /* 15 Dec (ChatGPT 3rd review): recorded BEFORE the engine sees the trade (the trade that fires a stop is already known), with the trade's own time and slot */
     engine.swap(event, now, (x, accepted) => {
       S.swaps++;
       x.venue === "amm" ? S.amm++ : S.curve++;
@@ -167,7 +168,6 @@ function onData(u) { const now = Date.now(); S.msgs++; S.lastMsg = now; if (U.da
 }
 
 function follow(s) {
-  if (s.venue && s.mint) { venues.set(s.mint, { venue: s.venue, t: s.recv ?? Date.now(), slot: s.slot }); if (venues.size > 20000) venues.delete(venues.keys().next().value); }
   outcomes.trade(s);
   missed.trade(s);
   const { mint, recv: now } = s, ep = engine.posOf(mint);
@@ -207,7 +207,7 @@ setInterval(async () => { const s = await rpc("getSlot", [{ commitment: "process
 setInterval(() => { const now = Date.now();
   if (U.day !== utcDay(now)) Object.assign(U, { day: utcDay(now), tx: 0, other: 0 });
   const us = usage(); if (us.usd >= CAP_USD && capped !== utcDay(now) && !(trader?.p)) { capped = utcDay(now); alert(`daily data limit reached: about ${(us.bytes / 1e9).toFixed(0)} GB ≈ $${us.usd.toFixed(2)} today (limit $${CAP_USD}) — feed closed and no buys until midnight UTC`); try { stream?.cancel?.(); } catch {} try { stream?.destroy?.(); } catch {} try { stream?.end?.(); } catch {} try { client?.close?.(); } catch {} endStream?.(); } if (capped && capped !== utcDay(now)) { capped = null; log("[feed] new UTC day — the data limit resets, reconnecting"); }
-  for (const t of trader?.traders || []) { const ep = t.p ? engine.posOf(t.p.mint) : null; if (ep && ep.high != null && ep.high !== t.p.high) { t.p.high = ep.high; t.persist(); } }
+  for (const t of trader?.traders || []) { const ep = t.p ? engine.posOf(t.p.mint) : null; if (ep && ((ep.high != null && ep.high !== t.p.high) || (ep.trailHigh != null && ep.trailHigh !== t.p.trailHigh))) { t.p.high = ep.high ?? t.p.high; t.p.trailHigh = ep.trailHigh ?? t.p.trailHigh; t.persist(); } /* 15 Dec: the trail high is saved too, so a restart after HOLD-off keeps the right stop */ }
   if (capped === utcDay(now)) return; if (S.up && S.lastTx && now - S.lastTx >= 5000 && !S.stalled) { S.stalled = true; alert(`connected, but no trades have arrived for ${((now - S.lastTx) / 1000).toFixed(0)} s — new buys are blocked`); } const p = trader?.paused || null; if (p && p !== lastPaused) alert("real trading PAUSED: " + p); lastPaused = p; }, 1000);
 const feedOK = now => S.up && fresh.head(now) != null && !engine.engines[0].silent(now) && strategy.since != null;
 setInterval(() => {
@@ -298,7 +298,7 @@ http.createServer((q, r) => { const u = new URL(q.url, "http://x"); if (u.pathna
       if (q.method !== "POST") return r.end(JSON.stringify({ ok: false, why: "POST only" }));
       const mint = String(u.searchParams.get("mint") || ""), on = u.searchParams.get("on") === "1", e = engine.engines?.find((x) => x.pos?.mint === mint);
       if (!e || e.pos.entry == null) return r.end(JSON.stringify({ ok: false, why: "not held" }));
-      if (e.pos.exiting) return r.end(JSON.stringify({ ok: false, why: "already selling" }));
+      if (e.pos.exiting || e.pos.retryAt) return r.end(JSON.stringify({ ok: false, why: "a sale is already decided and being retried — HOLD cannot stop it now" }));
       e.pos.hold = on; if (!on) e.pos.trailHigh = e.pos.last ?? e.pos.entry;
       const tr = engine.traders?.[engine.engines.indexOf(e)]; if (tr?.p) { tr.p.hold = on; tr.p.trailHigh = e.pos.trailHigh; try { tr.persist(); } catch {} }
       log(`[web] auto-sell ${on ? "OFF (hold)" : "back ON"} · ${mint}`); return r.end(JSON.stringify({ ok: true, why: on ? "auto-sell off — holding" : "auto-sell back on (35% from now)" }));
