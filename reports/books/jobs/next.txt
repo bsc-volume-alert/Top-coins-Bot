@@ -1,1 +1,1 @@
-kq0526v burst_deploy.mjs DB 9a0a9b1bf10ccb1f249f8b5981cb64c532442160 2eda9554736b carry-all
+kq0527v burst_flag.mjs DB on 9a0a9b1bf10ccb1f249f8b5981cb64c532442160 carry-all
