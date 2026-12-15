@@ -371,3 +371,7 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
 - Hold to 10 min if net buying in the last 60 s ≥ 1 SOL: +0.509 (+0.483 / +0.026) — best total, positive in both halves, 10 sold at 2x+; gain mostly from first-half runners. Buys ≥ sells → 10 min: +0.454 (+0.443 / +0.011).
 - Hold to 5 min if buys ≥ 1.5× sells: +0.236 (+0.110 / +0.126) — the safest small improvement.
 - New buyer wallets (holders) and trade counts did NOT help (≥3 new buyers → 10 min: +0.084, second half −0.161).
+
+## 15 Dec 16:35 — runners check (kq0548v) + data pack for outside review
+- 21 of 296 real trades went 3x+ of our buy inside the recorded path. Fast runners (peak within ~5 min: TOKEN, AI, WEIGHTS, PQC, PEARL, Steve, ORIGAMI) are caught about as well or better by the 3-min rules. Slow runners peaking 10–35 min after the buy (BOUNCER 5.3x, SERBS 6.3x, LIVING 5.2x, Win 5.5x, Thingy-Bob 6.0x, NANA 4.7x, DEFIB 5.4x, Rosa 3.5x, BRUME 3.1x) would be sold at ~0.8–1.4x at 3 min; the alive check saves popferret (7.8x) and part of Win. The 3-min rule still scores best in total because it cuts many more losers than the runners it gives up.
+- Data pack on older-data: trades kq0551v; 30-s price/volume series kq0561v–kq0564v; analyses kq0534v (time exits), kq0540v (grid + halves), kq0545v (alive test), kq0548v (runners).
