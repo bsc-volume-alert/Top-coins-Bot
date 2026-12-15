@@ -49,6 +49,9 @@ sleep 8; pm2 jlist | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end"
 } else if (cmd === "history") { const days = String(Number(process.argv[5]) || 7); // background: Flap creation-time events of the last N days → token database
   say(ssh(`cd /root/bnb-burst/repo && git fetch -q --depth 1 origin older-coins && git reset -q --hard origin/older-coins; cd reports/books/bnb && pkill -f "history.mjs" || true; BNB_DIR=/root/bnb-burst setsid nohup nice -n 10 node --no-warnings history.mjs ${days} > /root/bnb-burst/data/history.log 2>&1 < /dev/null & sleep 20; tail -5 /root/bnb-burst/data/history.log`));
 } else if (cmd === "histlog") say(ssh(`tail -8 /root/bnb-burst/data/history.log; pgrep -f history.mjs >/dev/null && echo "(still running)" || echo "(finished)"`));
+else if (cmd === "bnbrun") { const f = process.argv[5] || ""; if (!/^[a-z]+\.mjs$/.test(f) || ["run.mjs", "history.mjs"].includes(f)) { say("file must be a bnb/*.mjs tool"); process.exit(0); }
+  const extra = process.argv.slice(6).filter((a) => /^[a-zA-Z0-9_.-]+$/.test(a)).join(" ");
+  say(ssh(`cd /root/bnb-burst/repo && git fetch -q --depth 1 origin older-coins && git reset -q --hard origin/older-coins && cd reports/books/bnb && BNB_DIR=/root/bnb-burst timeout 600 node --no-warnings ${f} ${extra} 2>&1 | tail -60`, null, 700000)); }
 else if (cmd === "botstatus") say(ssh(`cd /root/bnb-burst/repo/reports/books/bnb && BNB_DIR=/root/bnb-burst node --no-warnings run.mjs status`));
 else if (cmd === "logs") say(ssh(`pm2 logs bnb-burst --lines 40 --nostream 2>&1 | tail -45`));
 else if (cmd === "report") say(ssh(`cd /root/bnb-burst/probe && node feedprobe.mjs DB report; echo; echo "--- last log lines"; tail -5 run.log 2>/dev/null`));
