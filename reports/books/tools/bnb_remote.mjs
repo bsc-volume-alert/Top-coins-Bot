@@ -35,6 +35,10 @@ ls /root/burst /root/burst-wallet 2>/dev/null && echo "WARNING: Solana folders e
 } else if (cmd === "start") { const extra = process.argv.slice(5).filter((a) => /^[a-zA-Z0-9]+([=_][0-9.]+)?$/.test(a)).map((a) => a.replace("_", "=")).join(" ");
   put("/root/bnb-burst/probe/feedprobe.mjs", probe(), "644");
   say(ssh(`cd /root/bnb-burst/probe && pkill -f "feedprobe.mjs DB run" || true; rm -f summary.json; setsid nohup node --max-old-space-size=1800 feedprobe.mjs DB run ${extra} > run.log 2>&1 < /dev/null & sleep 5; pgrep -f "feedprobe.mjs DB run" >/dev/null && echo "probe running: ${extra}" || { echo "probe NOT running"; tail -20 run.log; }`));
+} else if (cmd === "script") { const tool = process.argv[5] || ""; if (!/^bnb_[a-z0-9_]+\.mjs$/.test(tool)) { say("tool must be a bnb_*.mjs file"); process.exit(0); }
+  const src = existsSync(join(here, tool)) ? readFileSync(join(here, tool), "utf8") : execFileSync("git", ["-C", join(dirname(process.argv[2] || "."), "jobs", "repo"), "show", "coins:reports/books/tools/" + tool], { encoding: "utf8", maxBuffer: 8e6 });
+  const extra = process.argv.slice(6).filter((a) => /^[a-zA-Z0-9_.-]+$/.test(a)).join(" ");
+  put("/root/bnb-burst/probe/" + tool, src, "644"); say(ssh(`cd /root/bnb-burst/probe && timeout 780 node ${tool} DB ${extra} 2>&1 | tail -80`, null, 800000));
 } else if (cmd === "report") say(ssh(`cd /root/bnb-burst/probe && node feedprobe.mjs DB report; echo; echo "--- last log lines"; tail -5 run.log 2>/dev/null`));
 else if (cmd === "status") say(ssh(`uptime; free -m | sed -n 1,2p; pgrep -af "feedprobe.mjs DB run" || echo "probe not running"; ls -la /root/bnb-burst/probe 2>/dev/null | tail -4`));
 else if (cmd === "stop") say(ssh(`pkill -f "feedprobe.mjs DB run" && echo stopped || echo "was not running"`));
