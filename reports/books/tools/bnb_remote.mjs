@@ -19,7 +19,9 @@ if (ip === "159.89.50.72") { say("REFUSED: that is the live Solana server"); pro
 const SSH = ["-i", KEY, "-o", "IdentitiesOnly=yes", "-o", "StrictHostKeyChecking=accept-new", "-o", "UserKnownHostsFile=" + S + "/known_hosts", "-o", "ConnectTimeout=15", "-o", "BatchMode=yes", "root@" + ip];
 const ssh = (script, input, timeout = 600000) => { try { return execFileSync("ssh", [...SSH, "bash", "-s"], { input: (input != null ? "" : "") + script, encoding: "utf8", timeout, maxBuffer: 16e6 }); } catch (e) { return "SSH ERROR " + (e.stderr || e.message || "").toString().slice(0, 300) + "\n" + (e.stdout || ""); } };
 const put = (path, content, mode = "600") => { try { execFileSync("ssh", [...SSH, `umask 077; mkdir -p "$(dirname ${path})"; cat > ${path}.tmp && chmod ${mode} ${path}.tmp && mv ${path}.tmp ${path}`], { input: content, timeout: 60000 }); return true; } catch (e) { say("copy failed: " + String(e.stderr || e.message).slice(0, 200)); return false; } };
-const probe = () => readFileSync(join(here, "bnb_feedprobe.mjs"), "utf8");
+const probe = () => { // the job runner copies only this file into its .jobs folder, so look in the repo too
+  for (const p of [join(here, "bnb_feedprobe.mjs"), join(here, "..", "reports", "books", "tools", "bnb_feedprobe.mjs"), join(here, "..", "..", "reports", "books", "tools", "bnb_feedprobe.mjs")]) if (existsSync(p)) return readFileSync(p, "utf8");
+  throw new Error("bnb_feedprobe.mjs not found next to the job or in the repo"); };
 const ENVOUT = () => ["BNB_ALCHEMY_KEY", "CHAINSTACK_BSC_HTTPS", "CHAINSTACK_BSC_WSS"].filter((k) => env[k]).map((k) => `${k}=${env[k]}`).join("\n") + "\n";
 if (cmd === "setup") {
   say(ssh(`set -e; export DEBIAN_FRONTEND=noninteractive

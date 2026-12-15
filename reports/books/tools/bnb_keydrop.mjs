@@ -15,7 +15,7 @@ if (cmd === "init") {
   const pub = readFileSync(K + "/public.pem", "utf8"); say("fingerprint " + createHash("sha256").update(pub).digest("hex").slice(0, 16)); say(pub);
 } else if (cmd === "apply") { // all values must decrypt and pass checks, else NOTHING is written; then an atomic replace of .env
   const ALLOW = { BNB_ALCHEMY_KEY: /^[A-Za-z0-9_-]{16,64}$/, CHAINSTACK_BSC_HTTPS: /^https:\/\/[A-Za-z0-9.-]+\.(?:chainstack\.com|p2pify\.com|core\.chainstack\.com)\/[A-Za-z0-9\/_-]+$/, CHAINSTACK_BSC_WSS: /^wss:\/\/[A-Za-z0-9.-]+\.(?:chainstack\.com|p2pify\.com|core\.chainstack\.com)\/[A-Za-z0-9\/_-]+$/ };
-  const f = join(dirname(fileURLToPath(import.meta.url)), "..", "bnb-keys", basename(process.argv[4] || ""));
+  const here = dirname(fileURLToPath(import.meta.url)), nm = basename(process.argv[4] || ""), f = [join(here, "..", "bnb-keys", nm), join(here, "..", "reports", "books", "bnb-keys", nm), join(here, "..", "..", "reports", "books", "bnb-keys", nm)].find((x) => existsSync(x)) || "missing";
   if (!existsSync(f)) { say("no such file " + basename(f)); process.exit(0); }
   const j = JSON.parse(readFileSync(f, "utf8")), priv = readFileSync(K + "/private.pem", "utf8"), got = {}, bad = [];
   if (Date.now() - Date.parse(j.made || 0) > 48 * 3600e3) { say("REFUSED: hand-off older than 48 h"); process.exit(0); }
