@@ -1,1 +1,1 @@
-bnb0420 bnb_remote.mjs DB deploy 159.223.121.179 bot
+kq0801v burst_log.mjs DB
