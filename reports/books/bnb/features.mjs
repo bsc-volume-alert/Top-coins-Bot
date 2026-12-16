@@ -29,3 +29,8 @@ for (const [k, lab] of keys) console.log(lab.padEnd(40).slice(0, 40) + groups.ma
 for (const [lab, fn] of [["creator sold before signal", (r) => r.creatorSold], ["Binance/CZ/羊 name", (r) => r.theme], ["book momentum5", (r) => r.book === "momentum5"], ["book classic", (r) => r.book === "classic"], ["book slow", (r) => r.book === "slow"], ["book momentum", (r) => r.book === "momentum"]])
   console.log(lab.padEnd(40) + groups.map(([, a]) => pct(a, fn).padStart(10)).join(""));
 console.log("RUNNERS: " + groups[0][1].sort((a, b) => b.hiX - a.hiX).map((r) => `${r.sym} ${r.hiX.toFixed(1)}x age${r.ageMin.toFixed(0)}m b${r.buyers} top${r.topBuyerPct.toFixed(0)}% sell${r.sellPct.toFixed(0)}%`).join(" | "));
+// candidate young-coin filters: how many runners / middles / rugs each would have let through
+const F = { "no seller yet": (r) => r.sellers === 0, "creator bought under $150": (r) => r.creatorBuyUsd < 150, "10+ buyers in signal window": (r) => r.sigBuyers >= 10,
+  "all three": (r) => r.sellers === 0 && r.creatorBuyUsd < 150 && r.sigBuyers >= 10, "no seller + creator < $150": (r) => r.sellers === 0 && r.creatorBuyUsd < 150, "no seller + 10 buyers": (r) => r.sellers === 0 && r.sigBuyers >= 10 };
+console.log("FILTER (passes: RUNNER / MIDDLE / RUG)");
+for (const [lab, fn] of Object.entries(F)) console.log(lab.padEnd(32) + groups.map(([, a]) => `${a.filter(fn).length}/${a.length}`.padStart(9)).join(""));
