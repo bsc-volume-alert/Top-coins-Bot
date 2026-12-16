@@ -1,1 +1,1 @@
-bnb0341 bnb_remote.mjs DB export 159.223.121.179 coins
+bnb0342 bnb_remote.mjs DB export 159.223.121.179 tape 0 35
