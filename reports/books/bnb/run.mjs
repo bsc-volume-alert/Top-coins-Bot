@@ -30,6 +30,11 @@ const GM = new Gmgn({ key: env.GMGN_API_KEY || "", file: DATA + "/gmgn.jsonl", l
 let wallet = null, sender = null; try { if (existsSync(WALLET_FILE)) { wallet = loadWallet(); sender = new Sender(wallet, log); } } catch (e) { alert("wallet file unreadable — no trading: " + e.message.slice(0, 80)); }
 if (wallet) { engine.addTraders((e, k) => new Trader({ wallet, sender, engine: e, dir: DATA, flag: DIR + "/LIVE", log, gmgn: GM, tokenRow: freshRow, cfg: { posFile: k ? `position-${k + 1}.json` : "position.json" } })); log("[bnb] positions: " + (await engine.init())); }
 else for (const e of engine.engines) e.onBuy = () => e.buyFailed("no wallet on the server yet — signal recorded only");
+/* 16 Dec 12:30 fix: a restart wiped today's limits (coins bought again, day loss reset) — rebuild them from today's real buys and sales */
+try { const e0 = engine.engines[0], now = Date.now(), day = Math.floor(now / 86400e3); e0.syncDay(now); const rd = (f) => { try { return readFileSync(DATA + "/" + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return []; } };
+  let nb = 0, pnl = 0; for (const o of rd("orders.jsonl")) if (o.kind === "buy" && o.mint && Math.floor(o.t / 86400e3) === day) { e0.perDay.set(o.mint, (e0.perDay.get(o.mint) || 0) + 1); if (now - o.t < 3600e3) e0.buys.push(o.t); nb++; }
+  for (const r of rd("trades.jsonl")) if (Math.floor((r.exitT || 0) / 86400e3) === day && Number.isFinite(r.pnlUsd)) pnl += r.pnlUsd;
+  e0.dayPnl = pnl / SOL_USD; log(`[bnb] restored today: ${nb} buys, day result $${pnl.toFixed(2)}`); } catch (err) { log("[bnb] restore failed: " + err.message); }
 /* CZ day limit counts only buys actually sent (16 Dec 07:38: refusals were counted and used up the 10) */
 for (const e of engine.engines) { const ob = e.bought.bind(e); e.bought = (m, t) => { if (e.pos?.sig?.book === "cz" && !e.pos.czCounted) { e.pos.czCounted = true; const d = new Date().toISOString().slice(0, 10); if (CZ.day !== d) { CZ.day = d; CZ.n = 0; } CZ.n++; CZ.bought++; } return ob(m, t); }; }
 /* CZ BOOK (owner 16 Dec 01:56–01:57): a Flap coin launched within 15 min of a post by CZ, He Yi, Binance, BNB Chain, Flap, Four.meme or Genius,
