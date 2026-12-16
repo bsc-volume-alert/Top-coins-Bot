@@ -1,0 +1,10 @@
+// READ-ONLY (owner 16 Dec 03:32): for one coin — every signal / skip / refused buy with the market cap at that moment, and what we'd have made buying there.
+import { readFileSync } from "node:fs"; const D = "/root/burst/data/", mint = process.argv.find((x) => x.length > 30 && /^[1-9A-HJ-NP-Za-km-z]+$/.test(x)), usd = 54.9;
+const rows = (f) => readFileSync(D + f, "utf8").split("\n").filter((l) => l.includes(mint)).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+const P = rows("path.jsonl").map((r) => ({ t: r.t ?? r.recv, p: r.price ?? r.p, buy: r.buy, sol: r.sol })).filter((r) => r.t && r.p).sort((a, b) => a.t - b.t);
+console.log(`path rows ${P.length}` + (P.length ? ` from ${new Date(P[0].t).toISOString().slice(11, 19)} to ${new Date(P.at(-1).t).toISOString().slice(11, 19)} · sample ${JSON.stringify(rows("path.jsonl")[0]).slice(0, 300)}` : ""));
+const at = (t) => { const w = P.filter((x) => x.t <= t).slice(-5).map((x) => x.p).sort((a, b) => a - b); return w.length ? w[w.length >> 1] : null; }, K = (v) => (v == null ? "?" : "$" + (v * usd / 1e3).toFixed(1) + "K");
+const T = rows("trades.jsonl")[0], sell = T ? (T.exitPrice ?? T.exitRef ?? null) : null; console.log("trade fields: " + (T ? Object.keys(T).join(",") : "none"));
+const ev = [...rows("engine.jsonl").map((e) => ({ t: e.t ?? e.recv ?? e.time, k: e.kind, why: e.why || "", book: e.book, price: e.price ?? e.signal?.price })), ...rows("orders.jsonl").filter((o) => o.action === "buy").map((o) => ({ t: o.t, k: "order " + o.result, why: o.why || "", book: o.book }))].filter((e) => e.t).sort((a, b) => a.t - b.t);
+const hi = P.length ? Math.max(...P.map((x) => x.p)) : null; console.log(`highest recorded ${K(hi)}`);
+for (const e of ev) { const p = e.price ?? at(e.t); console.log(`${new Date(e.t).toISOString().slice(11, 19)} ${String(e.k).padEnd(18)} ${String(e.book || "").padEnd(10)} mcap ${K(p).padStart(8)} ${p && sell ? "· sold where we did → " + (sell / p).toFixed(2) + "x" : ""} ${p && hi ? "· top " + (hi / p).toFixed(2) + "x" : ""} · ${e.why.slice(0, 70)}`); }
