@@ -1,1 +1,1 @@
-kq0889v burst_wallets.mjs DB status
+kq0890v burst_log.mjs DB signal
