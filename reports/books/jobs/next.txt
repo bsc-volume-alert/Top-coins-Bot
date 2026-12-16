@@ -1,1 +1,1 @@
-kq0887v burst_flag.mjs DB on cac2fc98969bf6106b270adb6fb3c5ddd0189291 carry-all
+bnb0570 bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 6 6 detail
