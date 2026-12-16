@@ -1,6 +1,6 @@
 // Read-only: what did the 30-minute age rule cost / save? Every coin whose buy signal was refused ONLY because it was under 30 minutes old:
 // price at its first such signal, highest price in the next 6 hours, price now. Counts how many ran (2x / 5x / 10x+) and how many died.
-// Caveat: "highest" is the best possible exit, not what our exit rules would have got. usage: node age30.mjs
+// Caveat: "highest" is the best possible exit, not what our exit rules would have got. usage: node agerule.mjs
 import { readFileSync } from "node:fs"; import { DatabaseSync } from "node:sqlite"; import { DATA } from "./config.mjs";
 const db = new DatabaseSync(DATA + "/bnb.db", { readOnly: true }), now = Date.now();
 const eng = readFileSync(DATA + "/engine.jsonl", "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
