@@ -1,1 +1,1 @@
-bnb0470 bnb_remote.mjs DB deploy 159.223.121.179 bot
+bnb0471 bnb_remote.mjs DB deploy 159.223.121.179 view
