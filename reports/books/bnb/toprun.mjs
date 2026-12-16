@@ -1,0 +1,18 @@
+// Read-only: the TOP RUNNERS of the last <hours> h across everything the bot sees (Flap curve + PancakeSwap V2 pairs with WBNB): biggest rise from the first
+// real trade in the window to the highest, among coins with $5K+ volume and 20+ different buyers in the window; then: did we BUY it, and if not, why not.
+// usage: node toprun.mjs [hours] [count]
+import { readFileSync } from "node:fs"; import { DatabaseSync } from "node:sqlite"; import { DATA } from "./config.mjs";
+const H = Number(process.argv[2]) || 1, N = Number(process.argv[3]) || 3, now = Date.now(), from = now - H * 3600e3, db = new DatabaseSync(DATA + "/bnb.db", { readOnly: true });
+const rd = (f, max = 200000) => { try { return readFileSync(DATA + "/" + f, "utf8").split("\n").filter(Boolean).slice(-max).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return []; } };
+const uk = (t) => new Date(t).toLocaleTimeString("en-GB", { timeZone: "Europe/London", hour12: false, hour: "2-digit", minute: "2-digit" });
+const rows = db.prepare(`SELECT token, SUM(usd) vol, COUNT(DISTINCT CASE WHEN side='buy' THEN trader END) buyers, MAX(price_usd) hi FROM trades WHERE ts_ms>? AND price_usd>0 AND usd>=1 GROUP BY token HAVING vol>=5000 AND buyers>=20`).all(from);
+const first = db.prepare("SELECT price_usd p, ts_ms t FROM trades WHERE token=? AND ts_ms>? AND price_usd>0 AND usd>=2.85 ORDER BY ts_ms LIMIT 1"), hiT = db.prepare("SELECT ts_ms t FROM trades WHERE token=? AND ts_ms>? AND price_usd>=? ORDER BY ts_ms LIMIT 1");
+const lastP = db.prepare("SELECT price_usd p FROM trades WHERE token=? AND price_usd>0 AND usd>=1 ORDER BY ts_ms DESC LIMIT 1"), tok = db.prepare("SELECT symbol, created_ts, graduated, quote FROM tokens WHERE token=?"), ven = db.prepare("SELECT venue FROM trades WHERE token=? AND ts_ms>? ORDER BY ts_ms DESC LIMIT 1");
+const orders = rd("orders.jsonl", 20000), eng = rd("engine.jsonl", 80000), trades = rd("trades.jsonl");
+const reason = (t) => { if (trades.some((r) => r.mint === t && (r.fillT || r.t) >= from - 1800e3)) return "BOUGHT"; const o = orders.filter((z) => z.mint === t && z.t >= from - 1800e3).at(-1); if (o) return o.kind === "buy" ? "BOUGHT" : "refused at the buy checks — " + o.why;
+  const e = eng.filter((z) => z.mint === t && /signal/.test(z.kind || "") && (z.recv || z.t) >= from - 1800e3).at(-1); if (e) return "signal refused — " + (e.why || e.skipped || "signal");
+  return "no buy signal — never met a book's rule (buyers / net buying / price rise in the windows)"; };
+const list = rows.map((r) => { const f = first.get(r.token, from); return f ? { ...r, p0: f.p, t0: f.t, x: r.hi / f.p } : null; }).filter(Boolean).sort((a, b) => b.x - a.x).slice(0, N);
+console.log(`TOP ${N} RUNNERS · last ${H} h to ${uk(now)} UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: ${rows.length}`);
+list.forEach((r, i) => { const k = tok.get(r.token) || {}, ht = hiT.get(r.token, from, r.hi)?.t, lp = lastP.get(r.token)?.p, age = k.created_ts ? (now - k.created_ts * 1000) / 3600e3 : null, why = reason(r.token);
+  console.log(`${i + 1}. ${k.symbol || r.token.slice(0, 8)} · ${r.x.toFixed(2)}x (${uk(r.t0)} → high ${ht ? uk(ht) : "?"}) · mc $${Math.round(r.p0 * 1e6)}K → $${Math.round(r.hi * 1e6)}K · now ${lp ? (lp / r.p0).toFixed(2) + "x" : "?"} · vol $${Math.round(r.vol / 1000)}K · ${r.buyers} buyers · ${age != null ? (age < 1 ? Math.round(age * 60) + " min" : age.toFixed(1) + " h") + " old" : "age ?"} · ${ven.get(r.token, from)?.venue || "?"} · CAUGHT: ${why === "BOUGHT" ? "YES" : "NO — " + why} · ${r.token}`); });
