@@ -1,1 +1,1 @@
-kq0830v burst_view.mjs DB start
+kq0831v burst_capband.mjs DB
