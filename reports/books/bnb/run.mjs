@@ -24,6 +24,18 @@ engine.suspended = SUSPENDED; /* Classic: real buying suspended (Solana owner de
 const DAY_LOSS_USD = Number(env.BNB_DAY_LOSS_USD || 6), PER_HOUR = Number(env.BNB_MAX_PER_HOUR || 3);
 for (const e of engine.engines) Object.assign(e.cfg, LIVE_EXIT, { dayLoss: DAY_LOSS_USD / SOL_USD, maxPerHour: PER_HOUR, staleMs: 2500 }); /* staleMs: BSC blocks arrive in bursts (p99 0.75 s) — 2.5 s of silence = feed stale (Solana: 1 s of its much denser stream) */
 const HSTART = Number(db.prepare("SELECT MIN(created_ts) m FROM tokens WHERE created_ts > 1600000000").get().m || 0) * 1000; /* history start: a Flap coin whose creation we never saw is older than this */
+/* EARLY book (owner 16 Dec 13:17: "a strict criteria for the first 30 minutes… just in case there's a super run in the beginning").
+   A coin under 30 min old may be bought when a signal fires AND, counting every trade since launch: sells < 10% of buys (USD), the creator's own buys < $150,
+   and 8+ different wallets have bought. GMGN is skipped (its data isn't ready on coins this new); tax ≤ 3% and the sale test still apply; same $3 and exits.
+   Backtest on 102 under-30-min coins (15–16 Dec): bought 26 — 11 reached 3x+ (incl. YZai, STEALTH, 恩皮西, CANCERCOIN, 金符, QRM), 5 middling, 10 rugs. */
+const EARLY = { on: env.BNB_EARLY !== "off", maxSellPct: 0.10, maxCreatorUsd: 150, minBuyers: 8 };
+const earlyQ = db.prepare("SELECT side, trader, usd FROM trades WHERE token=? AND ts_ms>=? AND ts_ms<=?");
+engine.earlyOk = (sig, cr) => { if (!EARLY.on) return false; try { const k = tokenRow(sig.mint), cre = (k?.creator || "").toLowerCase(); let b = 0, s = 0, cb = 0; const buyers = new Set();
+  for (const r of earlyQ.all(sig.mint, cr - 60e3, sig.recv)) { const u = Number(r.usd) || 0; if (r.side === "buy" || r.side === 1 || r.side === "1") { b += u; buyers.add(String(r.trader).toLowerCase()); if (String(r.trader).toLowerCase() === cre) cb += u; } else s += u; }
+  const f = { sellPct: b > 0 ? s / b : 1, creatorUsd: cb, buyers: buyers.size, ageMin: (sig.recv - cr) / 60e3 };
+  const ok = f.sellPct < EARLY.maxSellPct && f.creatorUsd < EARLY.maxCreatorUsd && f.buyers >= EARLY.minBuyers;
+  if (ok) sig.early = { sellPct: +(f.sellPct * 100).toFixed(1), creatorUsd: +cb.toFixed(0), buyers: f.buyers, ageMin: +f.ageMin.toFixed(1) };
+  return ok; } catch (e) { log("[early] check error: " + e.message); return false; } };
 engine.ageOf = (m) => { const r = tokenRow(m); if (r?.created_ts > 0) return r.created_ts * 1000; return HSTART > 0 ? HSTART : undefined; };
 const XW = new XWatch({ key: env.TWITTERAPI_KEY || "", dir: DATA, log, capUsd: Number(env.BNB_X_CAP_USD || 5), everyMs: 30000 /* live stream does the fast work; search every 30 s is the backup (≈ $0.40/day) */ }).start(); /* CZ / Binance posts → linked coins, RECORD ONLY (owner 16 Dec 00:24) */
 const GM = new Gmgn({ key: env.GMGN_API_KEY || "", file: DATA + "/gmgn.jsonl", log });

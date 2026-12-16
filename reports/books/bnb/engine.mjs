@@ -111,7 +111,7 @@ export class Burst {
     sig.created = Number.isFinite(cr) ? cr : null;
     const why = this.gate || (recv < this.freshFrom ? "feed just started or recovered"
       : cr === undefined || (cr !== null && (!Number.isFinite(cr) || cr <= 0)) || (sig.book && cr === null) ? "coin's age not known yet"
-      : cr != null && recv - cr < c.minAgeMs ? `coin under ${Math.round(c.minAgeMs / 60000)} min old`
+      : cr != null && recv - cr < c.minAgeMs && !this.earlyOk?.(sig, cr) ? `coin under ${Math.round(c.minAgeMs / 60000)} min old`
       : (this.perDay.get(mint) || 0) >= c.maxPerCoinDay ? `already bought ${c.maxPerCoinDay} times today`
       : this.sh.claims.has(mint) && this.pos?.mint !== mint ? "held by another slot"
       : this.pos ? "position open"

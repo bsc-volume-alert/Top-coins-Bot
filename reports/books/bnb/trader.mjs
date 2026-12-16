@@ -82,12 +82,12 @@ export class Trader {
     if (this.p) return this.engine.buyFailed("slot busy");
     if (this.paused || this.tx.stuck) return this.engine.buyFailed("wallet paused: " + (this.paused || this.tx.stuck));
     this.p = { mint, state: "checking", signal: sg, t0: now, created: sg.created ?? null, stakeUsd: this.cfg.stakeUsd }; const p = this.p;
-    const fail = (why, extra = {}) => { this.rec("orders.jsonl", { kind: "buy-refused", mint, t: Date.now(), why, book: sg.book, ...extra }); if (this.p === p) this.p = null; this.engine.buyFailed("not sent: " + why); return null; };
+    const fail = (why, extra = {}) => { this.rec("orders.jsonl", { kind: "buy-refused", mint, t: Date.now(), why, book: sg.early ? sg.book + "+early" : sg.book, early: sg.early ? sg.early : undefined, ...extra }); if (this.p === p) this.p = null; this.engine.buyFailed("not sent: " + why); return null; };
     const rt = await this.routeOf(mint, true); if (!rt.route) return fail(rt.why); p.route = rt.route; p.pool = rt.pool ?? null; p.spender = rt.spender;
     if (!(px.bnb > 0)) return fail("BNB price unknown"); const stakeWei = BigInt(Math.round((this.cfg.stakeUsd / px.bnb) * 1e18)); const armed = this.armed(); await this.refreshBal();
     if (armed && !(this.balWei >= stakeWei + BigInt(Math.round(this.cfg.reserveBnb * 1e18)))) return fail(`wallet too low (${this.bal?.toFixed(4)} BNB; needs stake + ${this.cfg.reserveBnb} BNB for fees)`);
     const ageH = sg.created ? (now - sg.created) / 3600e3 : 999; const t1 = Date.now();
-    const [gm, sim] = await Promise.all([sg.manual ? null : this.gmgn.check(mint, ageH), sellCheck({ route: rt.route, token: mint, wallet: this.address, stakeWei })]); p.simMs = Date.now() - t1;
+    const [gm, sim] = await Promise.all([sg.manual || sg.early ? null : this.gmgn.check(mint, ageH), sellCheck({ route: rt.route, token: mint, wallet: this.address, stakeWei })]); p.simMs = Date.now() - t1;
     if (gm) return fail("GMGN: " + gm, { gmgn: true, simOk: !!sim?.ok, simLossPct: sim?.lossPct ?? null, simReason: sim?.reason ?? null, route: rt.route }); if (!sim?.ok) return fail("sale test failed: " + (sim?.reason || "no answer"), { sim });
     if (sim.lossPct > this.cfg.maxLossPct) return fail(`sale test: buy+sell would lose ${sim.lossPct.toFixed(1)}% (max ${this.cfg.maxLossPct}%)`, { sim });
     if (Date.now() - (sg.recv ?? now) > this.cfg.entryDeadlineMs) return fail(`checks took too long (${Date.now() - (sg.recv ?? now)} ms; max ${this.cfg.entryDeadlineMs})`);
@@ -102,7 +102,7 @@ export class Trader {
       this.engine.cost((bnbOf(res.gasWei) * px.bnb) / 57, "failed buy fees"); this.p = null; this.persist(); this.engine.buyFailed(res.cancelled ? "buy too slow — cancelled" : "buy reverted on chain"); return; }
     const got = this.fromReceipt(res.receipt, mint); p.tokensRaw = got.tokensRaw; p.tokens = Number(got.tokensRaw) / 1e18; p.spentWei = stakeWei; p.entry = got.price ?? (p.tokens > 0 ? (bnbOf(stakeWei) * px.bnb) / p.tokens : null);
     p.fillT = Date.now(); p.state = "open"; p.sym = this.tokenRow(mint)?.symbol || null; this.persist();
-    this.rec("orders.jsonl", { kind: "buy", mint, t: p.fillT, hash: res.hash, route: p.route, tokens: p.tokens, entry: p.entry, spentBnb: bnbOf(stakeWei), gasBnb: bnbOf(res.gasWei), landMs: p.fillT - (sg.recv ?? p.t0), simMs: p.simMs, book: sg.book });
+    this.rec("orders.jsonl", { kind: "buy", mint, t: p.fillT, hash: res.hash, route: p.route, tokens: p.tokens, entry: p.entry, spentBnb: bnbOf(stakeWei), gasBnb: bnbOf(res.gasWei), landMs: p.fillT - (sg.recv ?? p.t0), simMs: p.simMs, book: sg.early ? sg.book + "+early" : sg.book, early: sg.early ? sg.early : undefined });
     this.log(`[bnb] BOUGHT ${p.sym || mint.slice(0, 8)} via ${p.route} · ${p.tokens.toFixed(0)} tokens · $${(bnbOf(stakeWei) * px.bnb).toFixed(2)} · ${p.fillT - (sg.recv ?? p.t0)} ms from signal`);
     this.engine.filled(p.entry, p.fillT, { buySlot: p.buySlot }); this.approve(p).catch(() => {}); }
   /** tokens we received (Transfer logs to us) and the trade price, computed the same way as the feed's prints */
