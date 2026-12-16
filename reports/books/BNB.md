@@ -240,3 +240,10 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - Coins 30–120 min old: 11 trades −$4.76; over 2 h old: 10 trades +$0.39.
 - Selling-pressure rule closed 18 of 21; 8 coins rose higher after the sale (金符 4.83x after a sale at break-even).
 - EARLY Strict (5% / $100 / 10 buyers, owner go 14:22, live 15:00). 喜羊羊 (57x, $495K) would NOT have passed: creator bought $6,915, sells 22–32% after the first minute.
+
+## 16 Dec 17:55 UK — existing holders vs new wallets in the burst (owner 17:48; tool returning.mjs, job bnb0530)
+- 60 signals on 30-min+ coins (last 24 h, one per coin per 10 min), outcome = highest price in the next hour and price at +1 h.
+- Mostly NEW money (<34% of the burst's buying from wallets that traded the coin before): 19 — 21% reached 1.5x, 47% were down 20%+ after 1 h.
+- Mixed: 17 — 29% / 35%. Mostly RETURNING (≥66%): 24 — 29% / 46%. Returning ≥90%: 10 — 40% / 50%.
+- With 1 h+ of history before the signal: mostly NEW 13 — 15% reached 1.5x; mostly RETURNING 18 — 28%.
+- Verdict: no sign that bursts driven by existing holders do worse — if anything slightly better (金符 4.95x was 100% returning wallets). Solana said the same: "new buyer wallets did NOT help" and Independent Growth (new holders who stay) lost in both halves. Not used as a filter. Caveats: 60 signals, the bot's history starts 15 Dec, so "returning" can only see trades since then.
