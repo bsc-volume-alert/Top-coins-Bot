@@ -1,1 +1,1 @@
-bnb0059 bnb_remote.mjs DB bnbrun 159.223.121.179 namestat.mjs
+bnb0060 bnb_remote.mjs DB pushenv 159.223.121.179
