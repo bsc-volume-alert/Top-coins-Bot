@@ -1,1 +1,1 @@
-bnb0451 bnb_remote.mjs DB botstatus 159.223.121.179
+kq0841v burst_deploy.mjs DB 2126e60abcf13ed828613c30bf55a060334c9520 9efa9e3ec8db carry-all
