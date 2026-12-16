@@ -1,1 +1,1 @@
-bnb0510 bnb_remote.mjs DB deploy 159.223.121.179 bot
+kq0867v burst_view.mjs DB start
