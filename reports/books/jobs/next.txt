@@ -1,1 +1,1 @@
-bnb0290 bnb_remote.mjs DB botstatus 159.223.121.179
+bnb0291 bnb_remote.mjs DB bnbrun 159.223.121.179 report.mjs 1
