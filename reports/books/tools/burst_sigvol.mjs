@@ -1,0 +1,8 @@
+// READ-ONLY (owner 16 Dec 18:00): how many signals / buyers per hour (sizing the wallet-lookup recorder) + which RPC host the bot uses (host name only, never the key).
+import { readFileSync, statSync } from "node:fs"; const D = "/root/burst/data/";
+const now = Date.now(), hrs = {}; let n = 0, b = 0, coins = new Set();
+const txt = readFileSync(D + "engine.jsonl", "utf8"); const lines = txt.split("\n");
+for (let i = lines.length - 1; i >= 0; i--) { const l = lines[i]; if (!l.includes('"kind":"signal')) continue; let r; try { r = JSON.parse(l); } catch { continue; } const t = r.recv ?? r.t; if (now - t > 24 * 3600e3) break; n++; b += r.evidence?.buyers ?? r.buyers ?? 0; coins.add(r.mint); const h = new Date(t).toISOString().slice(11, 13); hrs[h] = (hrs[h] || 0) + 1; }
+console.log(`last 24 h: ${n} signals (bought + skipped) · ${coins.size} coins · ${b} buyer-slots · avg ${(b / Math.max(1, n)).toFixed(1)} buyers/signal`); console.log("signals by UTC hour: " + Object.entries(hrs).sort().map(([h, c]) => `${h}:${c}`).join(" "));
+for (const f of ["/root/burst/.env", "/root/jd/.env"]) { try { const e = readFileSync(f, "utf8"); for (const k of ["BURST_RPC_URL", "HELIUS_API_KEY", "ALCHEMY", "RPC"]) { const m = e.split("\n").filter((x) => x.startsWith(k)); for (const x of m) { const v = x.split("=").slice(1).join("="); let host = ""; try { host = new URL(v.trim().replace(/^["']|["']$/g, "")).hostname; } catch { host = v ? "(not a URL — value hidden)" : "(empty)"; } console.log(`${f} ${x.split("=")[0]} → ${host}`); } } } catch {} }
+try { console.log("engine.jsonl " + (statSync(D + "engine.jsonl").size / 1e6).toFixed(0) + " MB"); } catch {}
