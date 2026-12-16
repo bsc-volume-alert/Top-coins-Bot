@@ -1,1 +1,1 @@
-kq0824v burst_log.mjs DB burst
+kq0825v burst_rcpt.mjs DB position-2.json
