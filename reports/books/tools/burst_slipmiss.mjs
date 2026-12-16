@@ -1,0 +1,17 @@
+// READ-ONLY (owner 16 Dec 03:34): every coin whose buy was refused for slippage (6004) or the cost check — price at the refusal, whether we bought later and where,
+// and how high it went afterwards (highest price the bot saw at any later signal for it, and the confirmed after-sale high if we traded it).
+import { readFileSync } from "node:fs"; const D = "/root/burst/data/", usd = 54.9, K = (v) => (v == null ? "?" : "$" + (v * usd / 1e3).toFixed(1) + "K"), hm = (t) => new Date(t).toISOString().slice(5, 16).replace("T", " ");
+const rd = (f) => readFileSync(D + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+const FROM = Date.parse(process.argv.find((x) => /^\d{4}-\d\d-\d\dT\d\dh\d\d$/.test(x))?.replace("h", ":") + ":00Z") || Date.now() - 864e5;
+const O = rd("orders.jsonl").filter((o) => o.action === "buy" && o.t >= FROM), E = rd("engine.jsonl").filter((e) => (e.t ?? 0) >= FROM - 36e5 && e.mint), sym = new Map();
+for (const t of rd("trades.jsonl")) if (t.sym) sym.set(t.mint, t.sym);
+const am = new Map(); try { for (const r of JSON.parse(readFileSync(D + "aftermath-live.json", "utf8")).records || []) am.set(r.mint, Math.max(am.get(r.mint) || 0, r.after?.confHigh || 0, r.hold?.confHigh || 0)); } catch {}
+const kinds = {}; for (const o of O) if (o.result === "not sent") { const k = /6004/.test(o.why) ? "slippage 6004" : /wallet paying/.test(o.why) ? "cost over 0.057 SOL" : /6063|6024|6002|6003/.test(o.why) ? "other program error " + (o.why.match(/Custom":(\d+)/) || [])[1] : String(o.why).slice(0, 50); kinds[k] = (kinds[k] || 0) + 1; }
+console.log(`since ${hm(FROM)}: buy orders ${O.length} · confirmed ${O.filter((o) => o.result === "confirmed").length} · not sent ${O.filter((o) => o.result === "not sent").length}`); console.log("not-sent reasons: " + JSON.stringify(kinds));
+const by = new Map(); for (const o of O) { if (!(o.result === "not sent" && /6004|wallet paying/.test(o.why))) continue; (by.get(o.mint) || by.set(o.mint, []).get(o.mint)).push(o); }
+const rows = []; for (const [mint, L] of by) { const t0 = L[0].t, sigs = E.filter((e) => e.mint === mint && e.price), near = (t) => sigs.reduce((b, e) => (Math.abs(e.t - t) < Math.abs((b?.t ?? 1e15) - t) ? e : b), null)?.price;
+  const p0 = near(t0), conf = O.find((o) => o.mint === mint && o.result === "confirmed" && o.t >= t0), pb = conf ? near(conf.t) : null, later = sigs.filter((e) => e.t >= t0).map((e) => e.price), hiSig = later.length ? Math.max(...later) : null, hi = Math.max(hiSig || 0, am.get(mint) || 0) || null;
+  rows.push({ mint, s: sym.get(mint) || E.find((e) => e.mint === mint && e.sym)?.sym || mint.slice(0, 6), t0, n: L.length, p0, pb, delay: conf ? (conf.t - t0) / 60e3 : null, hi, x: hi && p0 ? hi / p0 : null }); }
+rows.sort((a, b) => (b.x || 0) - (a.x || 0)); console.log(`\ncoins refused at least once for slippage/cost: ${rows.length} · later bought ${rows.filter((r) => r.pb).length} · never bought ${rows.filter((r) => !r.pb).length}`);
+console.log(`went 2x+ from the first refused price: ${rows.filter((r) => r.x >= 2).length} · 3x+: ${rows.filter((r) => r.x >= 3).length} · 5x+: ${rows.filter((r) => r.x >= 5).length}`);
+for (const r of rows) console.log(`${r.s.padEnd(12)} first refused ${hm(r.t0)} at ${K(r.p0)} (${r.n}x) | ${r.pb ? `bought ${r.delay.toFixed(0)} min later at ${K(r.pb)} (${(r.pb / r.p0).toFixed(2)}x higher)` : "never bought"} | highest seen after ${K(r.hi)} = ${r.x ? r.x.toFixed(2) + "x" : "?"} from the refused price`);
