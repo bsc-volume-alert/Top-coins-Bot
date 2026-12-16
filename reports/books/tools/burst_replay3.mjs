@@ -10,7 +10,7 @@
 //  7. Portfolio limits: 10 slots — a trade is dropped if the replay still holds 10 coins at its buy time; a coin still held by the replay blocks its re-buy.
 //  8. 5 vs 10 min time exit with the 25% trail starting at 1.5x and at 2x.
 // usage: node burst_replay3.mjs DB calib | run
-import { readFileSync, existsSync } from "node:fs"; const D = "/root/burst/data/", WALLET = "4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2", MODE = process.argv.find((x) => /^(calib|run|filters|flow|coin|shadow)$/.test(x)) || "run";
+import { readFileSync, existsSync } from "node:fs"; const D = "/root/burst/data/", WALLET = "4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2", MODE = process.argv.find((x) => /^(calib|run|filters|flow|coin|shadow|percoin)$/.test(x)) || "run";
 const FROM = Date.parse("2026-12-14T00:00:00Z"), BOOKS_FROM = Date.parse("2026-12-14T12:30:00Z"), NEWRULE_T = Date.parse("2026-12-15T15:18:00Z"), SLOTS = 10, LAG = 250;
 const rd = (f) => readFileSync(D + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
 const med = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; }, q = (a, p) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; };
@@ -118,3 +118,13 @@ if (MODE === "shadow") { // 16 Dec (owner + ChatGPT): score A live / B safer / C
   for (const [nm, Rr] of Object.entries(R)) { const v = S.map((t) => ({ t, z: sim(t, Rr) })), tot = v.reduce((a, x) => a + x.z.pnl, 0), srt = [...v].sort((a, b) => b.z.pnl - a.z.pnl), hi = (x) => { const L = (byMint.get(x.t.mint) || []).filter((y) => y.t > x.t.fillT && y.t <= x.z.t); let m = 0; const px = []; for (const y of L) { px.push(y.price); if (px.length > 5) px.shift(); if (px.length >= 3) m = Math.max(m, med(px)); } return m / x.t.entry; };
     const r2 = v.filter((x) => hi(x) >= 2), lost2 = r2.filter((x) => x.z.pnl < 0).length, runs = [3, 5, 10].map((k) => v.filter((x) => x.z.p / x.t.entry >= k).length);
     console.log(`${tot.toFixed(4).padStart(8)} | w/o best ${(tot - (srt[0]?.z.pnl ?? 0)).toFixed(4)} | w/o best 2 ${(tot - (srt[0]?.z.pnl ?? 0) - (srt[1]?.z.pnl ?? 0)).toFixed(4)} | reached 2x ${r2.length}, of those sold at a loss ${lost2} | sold at 3x/5x/10x+ ${runs.join("/")} | exits ${JSON.stringify(v.reduce((o, x) => ((o[x.z.why] = (o[x.z.why] || 0) + 1), o), {}))} | ${nm}`); } }
+
+if (MODE === "percoin") { // 16 Dec 00:20 owner: per trade since 23:20 — how high did each coin go after we sold, and what would each exit have done
+  const FROM2 = Date.parse("2026-12-15T23:20:00Z"), base = { floor: 0.65, quiet: 60e3, flow: 0.3, flowWin: 120e3 };
+  const R = { "A live": { ...base, trail: 0.35, arm: 3 }, "A no flow": { ...base, flow: 0, trail: 0.35, arm: 3 }, "B 25%@1.5x": { ...base, trail: 0.25, arm: 1.5 }, "B no flow": { ...base, flow: 0, trail: 0.25, arm: 1.5 }, "C 50%@2x→35%@3x": { ...base, trail: 0.35, arm: 3, trail2: 0.5, arm2: 2 }, "floor only, no flow, no quiet": { floor: 0.65, quiet: 864e5, trail: 0.35, arm: 3 } };
+  const tot = {}; for (const t of T.filter((t) => t.t >= FROM2)) { const L = (byMint.get(t.mint) || []).filter((y) => y.t > t.fillT && y.t <= coverEnd(t)), px = []; let hi = 0, hiT = 0, loBefore = Infinity, lo = Infinity, sellT = t.fillT + (t.exitDecidedMs ?? 0);
+    for (const y of L) { px.push(y.price); if (px.length > 5) px.shift(); if (px.length < 3) continue; const m = med(px); if (m > hi) { hi = m; hiT = y.t; loBefore = lo; } lo = Math.min(lo, m); }
+    let after = 0, lowAfterHi = Infinity; for (const y of L) { if (y.t > hiT) lowAfterHi = Math.min(lowAfterHi, y.price); }
+    console.log(`\n${(t.symbol || t.mint.slice(0, 6)).padEnd(10)} ${t.mint} | book ${t.book} | REAL ${t.pnl.toFixed(4)} (${t.why?.slice(0, 40)}) | sold after ${((sellT - t.fillT) / 1e3).toFixed(0)} s | best after buy ${(hi / t.entry).toFixed(2)}x of OUR BUY at +${((hiT - t.fillT) / 60e3).toFixed(1)} min, lowest before it ${(loBefore / t.entry).toFixed(2)}x, then fell to ${(lowAfterHi / t.entry).toFixed(2)}x | data until +${((coverEnd(t) - t.fillT) / 60e3).toFixed(0)} min`);
+    for (const [nm, Rr] of Object.entries(R)) { const z = sim(t, Rr); tot[nm] = (tot[nm] || 0) + z.pnl; console.log(`   ${nm.padEnd(30)} ${z.pnl.toFixed(4).padStart(8)}  sold at ${(z.p / t.entry).toFixed(2)}x after ${((z.t - t.fillT) / 60e3).toFixed(1)} min by ${z.why}`); } }
+  console.log("\nTOTALS:"); for (const [k, v] of Object.entries(tot)) console.log(`   ${k.padEnd(30)} ${v.toFixed(4)}`); }
