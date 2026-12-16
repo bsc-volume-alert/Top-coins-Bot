@@ -215,3 +215,15 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - WALLET: keys.mjs create on the droplet → /root/bnb-burst/vault/wallet.json (700/600), address only ever printed.
 - WEBSITE: page.mjs + view.mjs, pm2 "bnb-view" port 8795, separate from the bot (bot writes data/live.json every 1 s; buttons → data/cmd/*.json). Site key BNB_SITE_KEY via the encrypted key-drop (keys3.json), never printed.
 - OPEN: GMGN key (owner: reuse Solana's or a separate one), funding (~$30), arming (LIVE=on), hourly update, HTTPS (needs a domain), four.meme / V3 later.
+
+## 16 Dec 00:27 UK — owner: "any coin linked to anything BNB/CZ is going to be a runner" — 7-day check (namestat.mjs, 71,034 Flap coins)
+| Name theme | Coins | Graduated | Rate |
+|---|---|---|---|
+| Binance (币安/binance/bnb…) | 2,061 | 16 | 0.78% |
+| CZ (cz/赵长鹏…) | 318 | 3 | 0.94% |
+| He Yi | 48 | 0 | 0% |
+| "不打羊"/羊 (the current Binance meme) | 7,944 | 68 | 0.86% |
+| Any theme | 10,080 | 82 | **0.81%** |
+| No theme | 60,954 | 237 | **0.39%** |
+- $100K+ market cap seen since 15 Dec 15:00: 21 coins, 6 themed (29%) vs 14% of launches themed.
+- Verdict: themed coins do about 2x better than the rest, but 99.2% of them still never graduate — "linked to BNB" is a tilt, not a runner signal on its own. Built the CZ/Binance post watcher (xwatch.mjs, record only) to measure the sharper version: coins launched within 60 min of a post whose name is a word from that post.
