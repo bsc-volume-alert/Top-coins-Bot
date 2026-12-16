@@ -1,1 +1,1 @@
-jl091421 jd_deploy_creates.mjs DB cc098866
+bnb0290 bnb_remote.mjs DB botstatus 159.223.121.179
