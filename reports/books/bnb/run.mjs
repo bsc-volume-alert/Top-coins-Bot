@@ -30,14 +30,16 @@ const GM = new Gmgn({ key: env.GMGN_API_KEY || "", file: DATA + "/gmgn.jsonl", l
 let wallet = null, sender = null; try { if (existsSync(WALLET_FILE)) { wallet = loadWallet(); sender = new Sender(wallet, log); } } catch (e) { alert("wallet file unreadable — no trading: " + e.message.slice(0, 80)); }
 if (wallet) { engine.addTraders((e, k) => new Trader({ wallet, sender, engine: e, dir: DATA, flag: DIR + "/LIVE", log, gmgn: GM, tokenRow: freshRow, cfg: { posFile: k ? `position-${k + 1}.json` : "position.json" } })); log("[bnb] positions: " + (await engine.init())); }
 else for (const e of engine.engines) e.onBuy = () => e.buyFailed("no wallet on the server yet — signal recorded only");
+/* CZ day limit counts only buys actually sent (16 Dec 07:38: refusals were counted and used up the 10) */
+for (const e of engine.engines) { const ob = e.bought.bind(e); e.bought = (m, t) => { if (e.pos?.sig?.book === "cz") { const d = new Date().toISOString().slice(0, 10); if (CZ.day !== d) { CZ.day = d; CZ.n = 0; } CZ.n++; CZ.bought++; } return ob(m, t); }; }
 /* CZ BOOK (owner 16 Dec 01:56–01:57): a Flap coin launched within 15 min of a post by CZ, He Yi, Binance, BNB Chain, Flap, Four.meme or Genius,
    named after a word in that post, is bought even if under 30 min old — EVERY matching coin ("vamps are part of the game"), then the normal exit.
    Default trigger (mode buyers3): once 3+ different wallets have bought it with net buying (seconds after launch); BNB_CZ_MODE=now buys at launch.
    Kept: tax ≤ 3% and the full buy → sell test from our wallet. Skipped: GMGN (no data on a seconds-old coin) and the 30-minute age rule.
    Limits: $3 a buy, at most BNB_CZ_MAX_DAY (10) buys a UTC day, a free slot needed. */
-const CZ = { mode: env.BNB_CZ_MODE === "now" ? "now" : "buyers3", maxDay: Number(env.BNB_CZ_MAX_DAY || 10), windowS: 900, cands: new Map(), day: null, n: 0, bought: 0, skipped: {} };
+const CZ = { pending: [], mode: env.BNB_CZ_MODE === "now" ? "now" : "buyers3", maxDay: Number(env.BNB_CZ_MAX_DAY || 10), windowS: 900, cands: new Map(), day: null, n: 0, bought: 0, skipped: {} };
 function czSkip(token, why) { CZ.skipped[why] = (CZ.skipped[why] || 0) + 1; rec("orders.jsonl", { kind: "buy-refused", mint: token, t: Date.now(), why: "CZ book: " + why, book: "cz" }); }
-function czCandidate(token, lk, t) { CZ.cands.set(token, { lk, t, buyers: new Set(), net: 0, done: false }); log(`[cz] candidate ${lk.symbol || lk.name} ← @${lk.user} (+${lk.secsAfterPost} s)`); if (CZ.mode === "now") czBuy(token); }
+function czCandidate(token, lk, t, inBlock = true) { CZ.cands.set(token, { lk, t, buyers: new Set(), net: 0, done: false }); log(`[cz] candidate ${lk.symbol || lk.name} ← @${lk.user} (+${lk.secsAfterPost} s)`); if (CZ.mode === "now") { if (inBlock) CZ.pending.push(token); else czBuy(token); } } /* in a block: bought once the WHOLE block is applied — the coin's migrator / tax / quote events come after its create event (16 Dec 07:38 fix) */
 function czTrade(tr) { const c = CZ.cands.get(tr.mint); if (!c || c.done) return; if (tr.t - c.t > 300e3) { c.done = true; return czSkip(tr.mint, "no 3 buyers within 5 min of launch"); }
   if (tr.buy) c.buyers.add(tr.owner); c.net += tr.buy ? tr.usd : -tr.usd; if (c.buyers.size >= 3 && c.net > 0) czBuy(tr.mint); }
 function czBuy(token) { const c = CZ.cands.get(token); if (!c || c.done) return; c.done = true; const day = new Date().toISOString().slice(0, 10); if (CZ.day !== day) { CZ.day = day; CZ.n = 0; }
@@ -46,17 +48,18 @@ function czBuy(token) { const c = CZ.cands.get(token); if (!c || c.done) return;
   const k = engine.engines.findIndex((e, i) => i < SLOTS && !e.pos && !engine.traders[i]?.p); if (k < 0) return czSkip(token, "all slots busy");
   const e = engine.engines[k], now = Date.now(), lk = c.lk;
   const sig = { mint: token, t: now, recv: now, price: null, book: "cz", matches: ["cz"], manual: true, buyers: c.buyers.size, net: c.net / SOL_USD, move: 0, windowS: Math.round((now - c.t) / 1000), trigger: "cz:" + lk.post, created: c.t, czPost: { user: lk.user, post: lk.post, term: lk.term, secsAfterPost: lk.secsAfterPost } };
-  CZ.n++; CZ.bought++; e.syncDay(now); engine.shared.claims.add(token); e.pos = { mint: token, sig, entry: null, last: null, px: [], sinceFill: 0, opened: now }; e.onLog({ kind: "signal", ...sig }); log(`[cz] BUY → ${lk.symbol || lk.name} (@${lk.user} post, ${c.buyers.size} buyers)`); e.onBuy(e.pos); }
+  e.syncDay(now); engine.shared.claims.add(token); e.pos = { mint: token, sig, entry: null, last: null, px: [], sinceFill: 0, opened: now }; e.onLog({ kind: "signal", ...sig }); log(`[cz] BUY → ${lk.symbol || lk.name} (@${lk.user} post, ${c.buyers.size} buyers)`); e.onBuy(e.pos); }
 setInterval(() => { const now = Date.now(); for (const [k, c] of CZ.cands) if (now - c.t > 900e3) CZ.cands.delete(k); }, 60000);
 /* a post that reaches us AFTER coins named after it were already launched (search delay): check every Flap coin created since the post, at once */
 const recentCreates = db.prepare("SELECT token, name, symbol, created_ts FROM tokens WHERE created_ts >= ? AND created_ts IS NOT NULL");
-XW.onPost = (p) => { try { for (const r of recentCreates.all(Math.floor(p.t / 1000) - 2)) { if (CZ.cands.has(r.token)) continue; const ms = r.created_ts * 1000; const lk = XW.created(r.token, r.name, r.symbol, Math.max(ms, p.t)); if (lk && lk.post === p.id) czCandidate(r.token, lk, ms); } } catch (e) { log("[cz] post check error: " + e.message); } };
+XW.onPost = (p) => { try { for (const r of recentCreates.all(Math.floor(p.t / 1000) - 2)) { if (CZ.cands.has(r.token)) continue; const ms = r.created_ts * 1000; const lk = XW.created(r.token, r.name, r.symbol, Math.max(ms, p.t)); if (lk && lk.post === p.id) czCandidate(r.token, lk, ms, false); } } catch (e) { log("[cz] post check error: " + e.message); } };
 const feedState = { lastLive: 0 }, applyErr = { n: 0, last: null }; /* one bad event never drops the rest of its block */
 const feed = startFeed((blk) => { queue = queue.then(async () => { const now = Date.now();
     if (blk.live) { feedState.lastLive = now; engine.heartbeat(now, true); }
     for (const l of blk.logs) { const ev = decode(l); if (!ev) continue; let tr; try { tr = await apply(ev, blk); } catch (e) { applyErr.n++; applyErr.last = e.message; continue; } if (ev.k === "create" && blk.live) { try { const lk = XW.created(ev.token, ev.name, ev.symbol, blk.ms || now); if (lk && lk.secsAfterPost <= CZ.windowS) czCandidate(ev.token, lk, blk.ms || now); } catch {} }
       if (tr && CZ.cands.has(tr.mint)) czTrade(tr); if (!tr || !tr.bnbQuote) continue;
-      engine.swap({ mint: tr.mint, sig: tr.tx, idx: tr.li, slot: tr.n, index: tr.li, t: Math.min(tr.t || now, now), owner: tr.owner, buy: tr.buy, sol: tr.usd / SOL_USD, price: tr.price, change: null, late: !blk.live }, now); } })
+      engine.swap({ mint: tr.mint, sig: tr.tx, idx: tr.li, slot: tr.n, index: tr.li, t: Math.min(tr.t || now, now), owner: tr.owner, buy: tr.buy, sol: tr.usd / SOL_USD, price: tr.price, change: null, late: !blk.live }, now); }
+    while (CZ.pending.length) czBuy(CZ.pending.shift()); })
     .catch((e) => console.error("[apply]", e.message)); },
   (n) => { reorgs.push({ n, at: Date.now() }); if (reorgs.length > 50) reorgs.shift(); strategy.reset(); });
 setInterval(() => { const now = Date.now(); engine.gate = now - feedState.lastLive > 2000 ? "feed behind or silent (over 2 s) — no new buys" : null; engine.tick(now); }, 200);
