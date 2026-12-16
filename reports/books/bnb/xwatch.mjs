@@ -5,7 +5,7 @@
 // trade history, so the page can show what linked coins did (5 / 15 / 60 min, highest market cap) and the hit rate can be measured before any buying.
 // Cost: twitterapi.io bills at least $0.00015 per search, so one search every 4 s ≈ $3.2 a day; daily cap BNB_X_CAP_USD (default $5) → it pauses.
 import { appendFileSync, readFileSync, writeFileSync, renameSync } from "node:fs";
-export const WATCH = ["cz_binance", "heyibinance", "binance", "BNBCHAIN", "yzilabs", "BinanceWallet", "Four_FORM_"];
+export const WATCH = ["cz_binance", "heyibinance", "binance", "BNBCHAIN", "flap_sh", "four_meme_", "yzilabs", "BinanceWallet"]; /* owner 16 Dec 01:56: CZ, He Yi, Binance, BNB Chain, Flap, Four.meme, Genius (handle to confirm) */
 const STOP = new Set(["bnb", "bsc", "binance", "crypto", "coin", "token", "the", "and", "for", "you", "this", "that", "with", "are", "not", "but", "all", "new", "web3", "币安", "代币", "加密"]);
 export const norm = (s) => String(s || "").toLowerCase().normalize("NFKC").replace(/[\s​$#@._\-'"“”‘’!?,:;()\[\]{}|/\\]+/g, "");
 const cjk = (s) => /[㐀-鿿぀-ヿ가-힯]/.test(s);

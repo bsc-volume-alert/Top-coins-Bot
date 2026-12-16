@@ -30,10 +30,29 @@ const GM = new Gmgn({ key: env.GMGN_API_KEY || "", file: DATA + "/gmgn.jsonl", l
 let wallet = null, sender = null; try { if (existsSync(WALLET_FILE)) { wallet = loadWallet(); sender = new Sender(wallet, log); } } catch (e) { alert("wallet file unreadable — no trading: " + e.message.slice(0, 80)); }
 if (wallet) { engine.addTraders((e, k) => new Trader({ wallet, sender, engine: e, dir: DATA, flag: DIR + "/LIVE", log, gmgn: GM, tokenRow: freshRow, cfg: { posFile: k ? `position-${k + 1}.json` : "position.json" } })); log("[bnb] positions: " + (await engine.init())); }
 else for (const e of engine.engines) e.onBuy = () => e.buyFailed("no wallet on the server yet — signal recorded only");
+/* CZ BOOK (owner 16 Dec 01:56–01:57): a Flap coin launched within 15 min of a post by CZ, He Yi, Binance, BNB Chain, Flap, Four.meme or Genius,
+   named after a word in that post, is bought even if under 30 min old — EVERY matching coin ("vamps are part of the game"), then the normal exit.
+   Default trigger (mode buyers3): once 3+ different wallets have bought it with net buying (seconds after launch); BNB_CZ_MODE=now buys at launch.
+   Kept: tax ≤ 3% and the full buy → sell test from our wallet. Skipped: GMGN (no data on a seconds-old coin) and the 30-minute age rule.
+   Limits: $3 a buy, at most BNB_CZ_MAX_DAY (10) buys a UTC day, a free slot needed. */
+const CZ = { mode: env.BNB_CZ_MODE === "now" ? "now" : "buyers3", maxDay: Number(env.BNB_CZ_MAX_DAY || 10), windowS: 900, cands: new Map(), day: null, n: 0, bought: 0, skipped: {} };
+function czSkip(token, why) { CZ.skipped[why] = (CZ.skipped[why] || 0) + 1; rec("orders.jsonl", { kind: "buy-refused", mint: token, t: Date.now(), why: "CZ book: " + why, book: "cz" }); }
+function czCandidate(token, lk, t) { CZ.cands.set(token, { lk, t, buyers: new Set(), net: 0, done: false }); log(`[cz] candidate ${lk.symbol || lk.name} ← @${lk.user} (+${lk.secsAfterPost} s)`); if (CZ.mode === "now") czBuy(token); }
+function czTrade(tr) { const c = CZ.cands.get(tr.mint); if (!c || c.done) return; if (tr.t - c.t > 300e3) { c.done = true; return czSkip(tr.mint, "no 3 buyers within 5 min of launch"); }
+  if (tr.buy) c.buyers.add(tr.owner); c.net += tr.buy ? tr.usd : -tr.usd; if (c.buyers.size >= 3 && c.net > 0) czBuy(tr.mint); }
+function czBuy(token) { const c = CZ.cands.get(token); if (!c || c.done) return; c.done = true; const day = new Date().toISOString().slice(0, 10); if (CZ.day !== day) { CZ.day = day; CZ.n = 0; }
+  if (!wallet) return czSkip(token, "no wallet"); if (CZ.n >= CZ.maxDay) return czSkip(token, `day limit (${CZ.maxDay} CZ buys)`);
+  if (engine.shared.claims.has(token)) return czSkip(token, "already held");
+  const k = engine.engines.findIndex((e, i) => i < SLOTS && !e.pos && !engine.traders[i]?.p); if (k < 0) return czSkip(token, "all slots busy");
+  const e = engine.engines[k], now = Date.now(), lk = c.lk;
+  const sig = { mint: token, t: now, recv: now, price: null, book: "cz", matches: ["cz"], manual: true, buyers: c.buyers.size, net: c.net / SOL_USD, move: 0, windowS: Math.round((now - c.t) / 1000), trigger: "cz:" + lk.post, created: c.t, czPost: { user: lk.user, post: lk.post, term: lk.term, secsAfterPost: lk.secsAfterPost } };
+  CZ.n++; CZ.bought++; e.syncDay(now); engine.shared.claims.add(token); e.pos = { mint: token, sig, entry: null, last: null, px: [], sinceFill: 0, opened: now }; e.onLog({ kind: "signal", ...sig }); log(`[cz] BUY → ${lk.symbol || lk.name} (@${lk.user} post, ${c.buyers.size} buyers)`); e.onBuy(e.pos); }
+setInterval(() => { const now = Date.now(); for (const [k, c] of CZ.cands) if (now - c.t > 900e3) CZ.cands.delete(k); }, 60000);
 const feedState = { lastLive: 0 }, applyErr = { n: 0, last: null }; /* one bad event never drops the rest of its block */
 const feed = startFeed((blk) => { queue = queue.then(async () => { const now = Date.now();
     if (blk.live) { feedState.lastLive = now; engine.heartbeat(now, true); }
-    for (const l of blk.logs) { const ev = decode(l); if (!ev) continue; let tr; try { tr = await apply(ev, blk); } catch (e) { applyErr.n++; applyErr.last = e.message; continue; } if (ev.k === "create" && blk.live) { try { XW.created(ev.token, ev.name, ev.symbol, blk.ms || now); } catch {} } if (!tr || !tr.bnbQuote) continue;
+    for (const l of blk.logs) { const ev = decode(l); if (!ev) continue; let tr; try { tr = await apply(ev, blk); } catch (e) { applyErr.n++; applyErr.last = e.message; continue; } if (ev.k === "create" && blk.live) { try { const lk = XW.created(ev.token, ev.name, ev.symbol, blk.ms || now); if (lk && lk.secsAfterPost <= CZ.windowS) czCandidate(ev.token, lk, blk.ms || now); } catch {} }
+      if (tr && CZ.cands.has(tr.mint)) czTrade(tr); if (!tr || !tr.bnbQuote) continue;
       engine.swap({ mint: tr.mint, sig: tr.tx, idx: tr.li, slot: tr.n, index: tr.li, t: Math.min(tr.t || now, now), owner: tr.owner, buy: tr.buy, sol: tr.usd / SOL_USD, price: tr.price, change: null, late: !blk.live }, now); } })
     .catch((e) => console.error("[apply]", e.message)); },
   (n) => { reorgs.push({ n, at: Date.now() }); if (reorgs.length > 50) reorgs.shift(); strategy.reset(); });
@@ -57,7 +76,7 @@ const LIVE = DATA + "/live.json";
 setInterval(() => { try { const now = Date.now(), f = feed.stats(), st = wallet ? engine.status() : { armed: false, paused: "no wallet yet", bal: null, opens: [] };
   const live = { now, version: VERSION, bnbUsd: px.bnb, wallet: wallet?.address || null, armed: !!st.armed, paused: st.paused || null, bal: st.bal ?? null, dayPnlUsd: engine.dayPnl * SOL_USD, opens: st.opens || [], slots: SLOTS,
     feed: { lastLiveAgo: now - feedState.lastLive, p95: f.p95, behind: f.behind, csHealthy: f.csHealthy, fallbackOn: f.fallbackOn, lastBlock: f.lastBlock }, fast: fastCoins(10).map((c) => ({ ...c, created: tokenRow(c.token)?.created_ts ? tokenRow(c.token).created_ts * 1000 : null, graduated: !!tokenRow(c.token)?.graduated, tax: tokenRow(c.token)?.tax_bps ?? null })),
-    signals: signals.slice(-80), alerts: alerts.slice(-20), gmgn: GM.status(), x: XW.status(), xlinks: GM.xlinks(), strategy: strategy.status([]), engine: { signals: engine.st.signals, eligible: engine.st.eligible, blocked: engine.st.blocked, ready: strategy.since != null, gate: engine.gate },
+    signals: signals.slice(-80), alerts: alerts.slice(-20), gmgn: GM.status(), x: XW.status(), xlinks: GM.xlinks(), cz: { mode: CZ.mode, maxDay: CZ.maxDay, today: CZ.n, bought: CZ.bought, skipped: CZ.skipped, candidates: CZ.cands.size }, strategy: strategy.status([]), engine: { signals: engine.st.signals, eligible: engine.st.eligible, blocked: engine.st.blocked, ready: strategy.since != null, gate: engine.gate },
     cfg: { stakeUsd: TCFG.stakeUsd, maxTaxBps: TCFG.maxTaxBps, maxLossPct: TCFG.maxLossPct, buySlip: TCFG.buySlip, sellSlips: TCFG.sellSlips, dayLossUsd: DAY_LOSS_USD, perHour: PER_HOUR, slots: SLOTS, solUsd: SOL_USD, exit: LIVE_EXIT, quietS: BCFG.quietMs / 1000, minAgeMin: BCFG.minAgeMs / 60000, perCoinDay: BCFG.maxPerCoinDay, suspended: [...SUSPENDED] } };
   writeFileSync(LIVE + ".tmp", JSON.stringify(live)); renameSync(LIVE + ".tmp", LIVE); } catch (e) { console.error("[live]", e.message); } }, 1000);
 setInterval(() => { const f = feed.stats(); console.log(`[1m] blocks ${f.blocks} live ${f.live} hist ${f.history} p95 ${f.p95}ms behind ${f.behind} trades ${ss.trades} usd ${Math.round(ss.usd)} creates ${ss.creates} grads ${ss.grads}`); }, 60000);
