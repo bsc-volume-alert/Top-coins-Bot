@@ -16,3 +16,12 @@ test("price path: confirmed (median of last 5) high per minute, dropped after 6 
   assert.equal(row.raw, 500); assert.ok(row.hi < 500 && row.hi >= 12); assert.equal(row.n, 6);
   W.tick(6 * 3600e3 + 1); assert.equal(W.status().watching, 0);
 });
+test("money split: new buyers vs repeat, old holders selling vs in-and-out", () => {
+  const out = []; const W = new SigWatch({ write: (f, o) => out.push([f, o]), now: () => 0 });
+  const ev = { buyers: 1 }; Object.defineProperty(ev, "members", { enumerable: false, value: [{ w: "B1", sol: 1 }] });
+  W.signal({ kind: "signal-skipped", why: "wallet paused", mint: "M", recv: 0, evidence: ev });
+  W.trade({ mint: "M", price: 10, owner: "N1", buy: true, sol: 2 }); W.trade({ mint: "M", price: 10, owner: "B1", buy: true, sol: 1 });
+  W.trade({ mint: "M", price: 10, owner: "OLD", buy: false, sol: 3 }); W.trade({ mint: "M", price: 10, owner: "N1", buy: false, sol: 0.5 });
+  W.tick(60e3); const r = out.find((x) => x[0] === "sigpath.jsonl")[1];
+  assert.deepEqual([r.bNew, r.bAgain, r.sOld, r.sRound, r.nNew, r.nAgain, r.nOld], [2, 1, 3, 0.5, 1, 1, 1]);
+});
