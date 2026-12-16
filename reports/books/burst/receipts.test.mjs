@@ -121,7 +121,7 @@ test("actual failed fees, partial fills and retries count once per signature", a
   w.p.sellSigs = ["part"];
   assert.ok((await w.read()).error);
   w.p.sellSigs = ["sell"];
-  assert.ok((await w.read()).error);
+  { const r2 = await w.read(); assert.ok(!r2.error && r2.tokenChainGap === true, "16 Dec: a gap in the sale chain is accepted only because the last confirmed sale leaves the wallet flat — and it is flagged"); }
 });
 
 test("a costly liquidation may legitimately have negative net proceeds", async () => {

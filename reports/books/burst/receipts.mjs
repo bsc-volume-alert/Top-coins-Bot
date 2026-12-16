@@ -101,9 +101,10 @@ async function collect(p, address, rpc, failedBuy) {
   const fills = attempts.filter(r => !r.failed && !r.expired)
     .sort((a, b) => a.slot - b.slot || (a.before === b.before ? 0 : a.before > b.before ? -1 : 1));
   check(fills.length > 0, "no confirmed sale");
-  let held = buy.after;
+  let held = buy.after, gap = false;
   for (const fill of fills) {
-    check(fill.slot >= buy.slot && fill.decimals === buy.decimals && fill.before === held, "incomplete token history");
+    check(fill.slot >= buy.slot && fill.decimals === buy.decimals, "incomplete token history");
+    if (fill.before !== held) gap = true; /* 16 Dec 13:07 (TwEp1d stuck 30 min, all buys blocked): a sale retried after a partial landing can leave a gap in the chain — accepted ONLY when the last confirmed sale leaves the wallet flat (checked below); profit still comes from the confirmed transactions' own lamports */
     held = fill.after;
   }
   // Same 0.001-token ceiling as Trader.flatProof, checked in raw units.
@@ -114,7 +115,7 @@ async function collect(p, address, rpc, failedBuy) {
   const failedFees = attempts.filter(r => r.failed).reduce((sum, r) => sum - BigInt(r.lamports), 0n);
   check(Number.isSafeInteger(Number(pnlLamports)) && amount(Number(failedFees)), "lamport total out of range");
   return {
-    pnl: Number(pnlLamports) / 1e9, pnlLamports: Number(pnlLamports), failedFeesLamports: Number(failedFees),
+    pnl: Number(pnlLamports) / 1e9, pnlLamports: Number(pnlLamports), tokenChainGap: gap, failedFeesLamports: Number(failedFees),
     spent: -buy.lamports / 1e9, buySlot: buy.slot, sellSig: last.sig, sellSlot: last.slot, sellPrice: last.price,
     sellTime: last.time, expiredSigs: attempts.filter(r => r.expired).map(r => r.sig)
   };
