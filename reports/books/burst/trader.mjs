@@ -20,7 +20,7 @@
 import { receipts, failedBuyReceipt } from "./receipts.mjs";
 import { readFileSync, writeFileSync, appendFileSync, existsSync, renameSync } from "node:fs"; import { signTx, b58 } from "./jdlive.mjs"; import { checkOrder, blockhashOf } from "./tx.mjs"; import { own, fromRpc } from "./decode.mjs";
 export const DUST = 0.001; /* coins left after a sale below this count as none (13 Dec 2026: the router can leave a raw unit or two behind) */
-export const TCFG = { stake: 0.05, buySlip: 25, sellSlips: [15, 25, 40], retrySlips: [40, 60], prio: 0.0005, maxPrio: 1_500_000, minSol: 0.2, entryDeadlineMs: 1500, slotMs: 200, buyWaitMs: 20000, buyMaxMs: 180000, sellWaitMs: 6000, pollMs: 400, sellLooseCap: 10_000_000, pool: "auto", dec: 6, paper: false, paperFeeSol: 0.0016, posFile: "position.json", primary: true, multi: false, failFeeSol: 0.000505 };
+export const TCFG = { stake: 0.05, buySlip: 25, buyRetrySlips: [40, 60], maxCost: 0.065, /* 16 Dec 08:42 owner: instant buy retry after a slippage (6004) refusal; buy cost limit 0.057 → 0.065 SOL (Achi refused 4× at 0.0573–0.0600) */ sellSlips: [15, 25, 40], retrySlips: [40, 60], prio: 0.0005, maxPrio: 1_500_000, minSol: 0.2, entryDeadlineMs: 1500, slotMs: 200, buyWaitMs: 20000, buyMaxMs: 180000, sellWaitMs: 6000, pollMs: 400, sellLooseCap: 10_000_000, pool: "auto", dec: 6, paper: false, paperFeeSol: 0.0016, posFile: "position.json", primary: true, multi: false, failFeeSol: 0.000505 };
 const SALE_PAUSE = "a sale did not go through — coin still held";
 /* 14 Dec 23:40 — root cause of every failed sale today (22 of 22): pump.fun error 6005 = "bonding curve complete". The coin graduated to PumpSwap
    while we held it, but PumpPortal's pool "auto" kept building curve sells for ~4–7 minutes. On that error the sale now switches to PumpSwap at once. */
@@ -128,7 +128,7 @@ export class Trader {
       if (check.lamports !== before.lamports || (v.preBalances && v.preBalances[0] !== before.lamports))
         throw new Error("refused: wallet changed during simulation");
       const cost = before.lamports - after;
-      if (cost <= 0 || cost > Math.round((c.stake * 1.02 + 0.006) * 1e9)) throw new Error(`refused: simulation shows the wallet paying ${(cost / 1e9).toFixed(4)} SOL`);
+      if (cost <= 0 || cost > Math.round((c.maxCost ?? TCFG.maxCost ?? c.stake * 1.02 + 0.006) * 1e9)) throw new Error(`refused: simulation shows the wallet paying ${(cost / 1e9).toFixed(4)} SOL`);
       if (after < floor) throw new Error("refused: simulated wallet below reserve");
     } else { const ref = Number.isSafeInteger(sellRef?.lamports) ? sellRef.lamports : this.bal * 1e9; if (ref - after > 2_000_000) throw new Error("refused: simulation shows the sale costing SOL");
       if (venue === "amm") { /* 15 Dec (ChatGPT 4th review): the signed minimum must protect the sale. Expected proceeds come from (a) THIS simulation's own wallet pre/post balance when the RPC gives it (immune to other coins' sales landing meanwhile), else (b) an independent estimate: coins held × the live feed's last price for this coin. Checked at every size above dust. */
@@ -228,7 +228,12 @@ export class Trader {
         const reason = gate();
         if (reason) throw new Error("abandoned: " + reason);
       }
-      p.stake = sg.stake ?? c.stake; b = await this.build("buy", p.mint, p.stake, c.buySlip, { gate, entry: p });
+      p.stake = sg.stake ?? c.stake; const slipsB = [c.buySlip, ...(c.buyRetrySlips ?? TCFG.buyRetrySlips ?? [])];
+      for (let i = 0; ; i++) { /* 16 Dec 08:42 owner: a slippage refusal (6004) is retried at once at the next slippage instead of waiting minutes for the next signal; each try is simulated first (free if refused) */
+        try { b = await this.build("buy", p.mint, p.stake, slipsB[i], { gate, entry: p }); if (i) p.buySlipUsed = slipsB[i]; break; }
+        catch (e) { if (i + 1 >= slipsB.length || !/6004/.test(String(e.message))) throw e;
+          this.rec("orders.jsonl", { t: this.now(), mint: p.mint, action: "buy", result: "retry", why: `slippage ${slipsB[i]}% refused (6004) — retrying at once at ${slipsB[i + 1]}%` });
+          p.buildStart = this.now(); const r = gate(); if (r) throw new Error("abandoned: " + r); } }
       Object.assign(p, { state: "buying", venue: b.venue, buildMs: b.builtMs, simMs: b.simMs, buySig: b.sig, blockhash: b.blockhash, sentSlot: this.head?.() ?? null, sentT: this.now() });
       if (!this.persist()) throw new Error("the position file could not be written");
       const reason = gate();

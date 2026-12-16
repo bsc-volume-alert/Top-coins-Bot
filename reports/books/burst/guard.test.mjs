@@ -112,7 +112,7 @@ for (const [label, change] of [
   ["feed reconnect", w => w.pool.recover(w.now, "reconnected")],
   ["silent feed", w => { w.now += 1000; }],
   ["feed gate", w => { w.pool.gate = "clock"; }],
-  ["simulated cost over limit", w => { w.cost = 57_000_001; }],
+  ["simulated cost over limit", w => { w.cost = 65_000_001; }] /* limit 0.065 since 16 Dec (owner) */,
   ["old simulation", w => { w.simSlot = 99; }],
   ["concurrent proceeds mask excess spend", w => { w.balance += 20_000_000; w.cost = 61_000_000; }]
 ]) {
