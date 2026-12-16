@@ -14,7 +14,7 @@ if (cmd === "init") {
   else say("key pair already exists (kept)");
   const pub = readFileSync(K + "/public.pem", "utf8"); say("fingerprint " + createHash("sha256").update(pub).digest("hex").slice(0, 16)); say(pub);
 } else if (cmd === "apply") { // all values must decrypt and pass checks, else NOTHING is written; then an atomic replace of .env
-  const ALLOW = { BNB_SITE_KEY: /^[A-Za-z0-9]{24,64}$/, BNB_ALCHEMY_KEY: /^[A-Za-z0-9_-]{16,64}$/, CHAINSTACK_BSC_HTTPS: /^https:\/\/[A-Za-z0-9.-]+\.(?:chainstack\.com|p2pify\.com|core\.chainstack\.com)\/[A-Za-z0-9\/_-]+$/, CHAINSTACK_BSC_WSS: /^wss:\/\/[A-Za-z0-9.-]+\.(?:chainstack\.com|p2pify\.com|core\.chainstack\.com)\/[A-Za-z0-9\/_-]+$/ };
+  const ALLOW = { TWITTERAPI_KEY: /^[A-Za-z0-9_-]{16,128}$/, BNB_SITE_KEY: /^[A-Za-z0-9]{24,64}$/, BNB_ALCHEMY_KEY: /^[A-Za-z0-9_-]{16,64}$/, CHAINSTACK_BSC_HTTPS: /^https:\/\/[A-Za-z0-9.-]+\.(?:chainstack\.com|p2pify\.com|core\.chainstack\.com)\/[A-Za-z0-9\/_-]+$/, CHAINSTACK_BSC_WSS: /^wss:\/\/[A-Za-z0-9.-]+\.(?:chainstack\.com|p2pify\.com|core\.chainstack\.com)\/[A-Za-z0-9\/_-]+$/ };
   const nm = basename(process.argv[4] || ""); let raw = null; try { raw = execFileSync("git", ["-C", join(dirname(process.argv[2] || "."), "jobs", "repo"), "show", "coins:reports/books/bnb-keys/" + nm], { encoding: "utf8" }); } catch {}
   if (!raw) { say("no such file " + nm); process.exit(0); }
   const j = JSON.parse(raw), priv = readFileSync(K + "/private.pem", "utf8"), got = {}, bad = [];

@@ -29,7 +29,7 @@ const fileEnv = (f) => { const o = {}; try { for (const l of readFileSync(f, "ut
    TWITTERAPI_KEY), copied to /root/bnb-burst/.env by pushenv, never printed. */
 /* owner 16 Dec 02:03: "can you access my API keys from the other channel" — look for the owner's twitterapi.io key in his other bots' key files on
    this server (x.key files or TWITTERAPI_KEY in the bots' .env files under /root, two levels deep). Only the file NAME is ever reported, never the value. */
-let XSRC = null; const XKEY = () => { const ok = (k) => /^[A-Za-z0-9_-]{16,128}$/.test(k || "");
+let XSRC = null; const XKEY = () => { const ok = (k) => /^[A-Za-z0-9_-]{16,128}$/.test(k || ""); if (ok(env.TWITTERAPI_KEY)) { XSRC = "owner's key-drop (16 Dec 02:07)"; return env.TWITTERAPI_KEY; }
   const files = []; try { files.push(...execFileSync("bash", ["-c", "ls -1 /root/*/x.key /root/*/*/x.key /root/*/.env /root/*/*/.env 2>/dev/null | head -60"], { encoding: "utf8" }).split("\n").filter(Boolean)); } catch {}
   for (const f of files) { let k = ""; if (f.endsWith("x.key")) { try { k = readFileSync(f, "utf8").trim(); } catch {} } else k = fileEnv(f).TWITTERAPI_KEY || ""; if (ok(k)) { XSRC = f; return k; } } return ""; };
 const GMGN = () => ({ ...fileEnv("/root/jd/.env"), ...fileEnv("/root/burst/.env") }).GMGN_API_KEY || fileEnv("/root/older/.env").GMGN_API_KEY || "";
