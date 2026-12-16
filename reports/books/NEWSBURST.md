@@ -414,3 +414,12 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
 ## 15 Dec 23:21 — RUNNER EXIT live (7149536), owner's choice ("we cannot miss the big runners")
 - All books: 65% below buy · NO 5-min exit · FLOW exit: from 2 min after the buy, sell when the last 2 minutes' sell SOL > buy SOL × 1.3 (trades ≥0.05 SOL, not ours) · trailing only once 3x, then 35% from the high · quiet 60 s · 1 buy per coin per UTC day. HOLD switches stops+flow off; "35% trailing" button = 35% from now. Paths now recorded 2 h after each sale (was 30 min) so the safer 25%-from-1.5x rule can be scored on the same fresh trades. Page box "RUNNER EXIT since 15 Dec 23:20".
 - Why (kq0649v/kq0650v): 35% from 3x first buys +0.391 (halves +0.173 / +0.218, P>0 85%), without BYLL +0.227; 25% from 1.5x +0.307, without BYLL +0.303; any trail starting at 1.5x (25–50%) sells BYLL within 1 min; only a 3x start keeps it (≈7.8x). Known weak spot: coins reaching 2–2.9x then collapsing have only flow/quiet/65% protection — track them.
+
+## 16 Dec 17:13–17:44 — who is buying: fresh vs first-time vs topping-up vs connected (owner theory)
+- 1.7.8 live 17:18 UK: skip signals with 0–1 "newly seen" wallets. NOTE: "newly seen" = first seen by OUR FEED <5 min ago (any coin), not a freshly created wallet; resets on every restart. Established = first seen ≥30 min ago + ≥2 other coins. Feed memory 6 h.
+- Owner theory (17:37): winners are bought by wallets that never held the token and aren't connected; topping-up or linked buying = pump and dump.
+- 430 real trades (burst_clean): 100% clean buying (no top-ups, no connected) = only profitable group, 39 trades +0.248. Clean-wallet COUNT is monotonic: 0–2 avg −0.0094 (no 2x), 20+ avg −0.0007. Clean SHARE does not predict win rate (23–28% flat); demanding ≥50% clean skips 22 runners (PEARL 4.9x…).
+- Connected ≥50%: 30 trades, won 3, −0.320, 1 runner (ZAZU 2.6x).
+- Proposal (not live): skip if clean <3 OR connected ≥50% OR (≥$100K and clean <50%): skips 76, −0.555, 1 runner lost. Live 1.7.8 skips 111, −0.685, 7 runners lost.
+- SAKURA 13:24 $52K: 5 buyers, 1 newly seen, 2 connected, one group 83% — skipped then for "wallet paused" (stuck MEMEVIRUS sale); 1.7.8 would skip it; top 3.49x.
+- Data for outside review: research/newsburst_wallet_mix_2026-12-16.csv (no keys, no wallet addresses).
