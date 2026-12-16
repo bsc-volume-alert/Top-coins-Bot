@@ -1,1 +1,1 @@
-bnb0342 bnb_remote.mjs DB export 159.223.121.179 tape 0 35
+bnb0343 bnb_remote.mjs DB export 159.223.121.179 tape 0 20
