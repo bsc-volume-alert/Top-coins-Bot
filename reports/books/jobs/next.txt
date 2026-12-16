@@ -1,1 +1,1 @@
-kq0675v jd_status.mjs DB
+bnb0066 bnb_remote.mjs DB arm 159.223.121.179
