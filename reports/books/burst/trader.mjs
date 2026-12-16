@@ -20,7 +20,7 @@
 import { receipts, failedBuyReceipt } from "./receipts.mjs";
 import { readFileSync, writeFileSync, appendFileSync, existsSync, renameSync } from "node:fs"; import { signTx, b58 } from "./jdlive.mjs"; import { checkOrder, blockhashOf } from "./tx.mjs"; import { own, fromRpc } from "./decode.mjs";
 export const DUST = 0.001; /* coins left after a sale below this count as none (13 Dec 2026: the router can leave a raw unit or two behind) */
-export const TCFG = { stake: 0.05, buySlip: 25, buyRetrySlips: [40, 60], maxCost: 0.065, /* 16 Dec 08:42 owner: instant buy retry after a slippage (6004) refusal; buy cost limit 0.057 → 0.065 SOL (Achi refused 4× at 0.0573–0.0600) */ sellSlips: [15, 25, 40], retrySlips: [40, 60], prio: 0.0005, maxPrio: 1_500_000, minSol: 0.2, entryDeadlineMs: 1500, slotMs: 200, buyWaitMs: 20000, buyMaxMs: 180000, sellWaitMs: 6000, pollMs: 400, sellLooseCap: 10_000_000, pool: "auto", dec: 6, paper: false, paperFeeSol: 0.0016, posFile: "position.json", primary: true, multi: false, failFeeSol: 0.000505 };
+export const TCFG = { stake: 0.05, buySlip: 25, buyRetrySlips: [50, 75], retryExtraMs: 1500, costExtra: 0.004, /* 16 Dec 09:22 OWNER: "buy the coin under all conditions… I'd rather lose on one coin than lose on a big runner" → after a slippage or cost refusal the buy is retried at once at 50%, then 75% (each simulated first, free if refused), whatever the price has done; retries get 1.5 s extra; the cost limit follows the slippage used (max 0.0915 SOL at 75%) */ /* cost limit = stake × (1 + slippage) — the most the signed PumpSwap order may swap (tx.mjs) — plus 0.004 SOL for PumpPortal 0.5% + priority + base fee + token-account rent (ChatGPT 09:17: total possible debit 0.0653 at a flat 0.065) → 0.0665 for 0.05 at 25%, scales for hand buys. */ /* 16 Dec 08:42 owner + 09:00 ChatGPT review: cost limit = 1.3× the stake (0.065 for 0.05; scales for hand buys) — with slippage kept at 25% the signed maximum swap spend (1.25×) + fees stays inside it; ONE immediate fresh-quote retry at the same 25% after a genuine slippage refusal (PumpSwap 6004 / bonding-curve 6002, read from the failing program), inside the same 1.5 s entry deadline — NO widening to 40/60% */ sellSlips: [15, 25, 40], retrySlips: [40, 60], prio: 0.0005, maxPrio: 1_500_000, minSol: 0.2, entryDeadlineMs: 1500, slotMs: 200, buyWaitMs: 20000, buyMaxMs: 180000, sellWaitMs: 6000, pollMs: 400, sellLooseCap: 10_000_000, pool: "auto", dec: 6, paper: false, paperFeeSol: 0.0016, posFile: "position.json", primary: true, multi: false, failFeeSol: 0.000505 };
 const SALE_PAUSE = "a sale did not go through — coin still held";
 /* 14 Dec 23:40 — root cause of every failed sale today (22 of 22): pump.fun error 6005 = "bonding curve complete". The coin graduated to PumpSwap
    while we held it, but PumpPortal's pool "auto" kept building curve sells for ~4–7 minutes. On that error the sale now switches to PumpSwap at once. */
@@ -30,6 +30,9 @@ export const MIG_PAUSE = "a sale is waiting for PumpSwap (pump.fun curve finishe
 export { PUMP_PROGRAM } from "./pda.mjs"; import { PUMP_PROGRAM as PUMP_ID, canonicalPool, bondingCurve } from "./pda.mjs";
 export const PUMPPORTAL_ROUTER = "FAdo9NCw1ssek6Z6yeWzWjhLVsr8uiCwcWNUnKgzTnHe";
 /* 15 Dec (ChatGPT 4th review): a PRICE failure is only a slippage error from the program that failed — PumpSwap 6004 (0x1774, ExceededSlippage) or pump.fun 6003 (0x1773, TooLittleSolReceived) — read from the structured error plus the runtime failure line. Error numbers mean different things in each program, and HTTP text never counts. */
+export function buySlipError(err, logs) { /* 16 Dec (ChatGPT review): error numbers belong to each program — a BUY slippage refusal is PumpSwap 6004 (ExceededSlippage, 0x1774) or the bonding curve's 6002 (TooMuchSolRequired, 0x1772); bonding-curve 6004 means something else. Read from the failing program's log line; without logs, never retry. */
+  const code = err?.InstructionError?.[1]?.Custom; if (code !== 6002 && code !== 6004) return false; const L = (logs || []).map((l) => String(l).trim());
+  return (code === 6004 && L.includes("Program pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA failed: custom program error: 0x1774")) || (code === 6002 && L.includes(`Program ${PUMP_ID} failed: custom program error: 0x1772`)); }
 export function priceError(err, logs) { const code = err?.InstructionError?.[1]?.Custom; if (code !== 6003 && code !== 6004) return false;
   const L = (logs || []).map((l) => String(l).trim()); if (!L.length) return code === 6004 && Array.isArray(err?.InstructionError) && err.InstructionError[0] <= 1; /* on-chain result without logs: PumpSwap's instruction index (0–1 in PumpPortal's PumpSwap orders) */
   return L.includes("Program pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA failed: custom program error: 0x1774") || L.includes(`Program ${PUMP_ID} failed: custom program error: 0x1773`); }
@@ -128,7 +131,7 @@ export class Trader {
       if (check.lamports !== before.lamports || (v.preBalances && v.preBalances[0] !== before.lamports))
         throw new Error("refused: wallet changed during simulation");
       const cost = before.lamports - after;
-      if (cost <= 0 || cost > Math.round((c.maxCost ?? TCFG.maxCost ?? c.stake * 1.02 + 0.006) * 1e9)) throw new Error(`refused: simulation shows the wallet paying ${(cost / 1e9).toFixed(4)} SOL`);
+      if (cost <= 0 || cost > Math.round((amount * (1 + slip / 100) + (c.costExtra ?? TCFG.costExtra)) * 1e9)) throw new Error(`refused: simulation shows the wallet paying ${(cost / 1e9).toFixed(4)} SOL`);
       if (after < floor) throw new Error("refused: simulated wallet below reserve");
     } else { const ref = Number.isSafeInteger(sellRef?.lamports) ? sellRef.lamports : this.bal * 1e9; if (ref - after > 2_000_000) throw new Error("refused: simulation shows the sale costing SOL");
       if (venue === "amm") { /* 15 Dec (ChatGPT 4th review): the signed minimum must protect the sale. Expected proceeds come from (a) THIS simulation's own wallet pre/post balance when the RPC gives it (immune to other coins' sales landing meanwhile), else (b) an independent estimate: coins held × the live feed's last price for this coin. Checked at every size above dust. */
@@ -191,7 +194,7 @@ export class Trader {
     if (E.gate) return E.gate;
     if (E.silent(now)) return "the feed went silent while the order was being built";
     if (now < E.freshFrom) return "the feed is recovering (ten clean seconds)";
-    if (now - (p?.buildStart ?? sg.recv ?? p?.t0 ?? now) > c.entryDeadlineMs) return "entry deadline exceeded";
+    if (now - (p?.buildStart ?? sg.recv ?? p?.t0 ?? now) > c.entryDeadlineMs + (p?.retrying ? (c.retryExtraMs ?? TCFG.retryExtraMs) : 0)) return "entry deadline exceeded";
     if (sg.book) {
       const mode = this.pool?.strategy?.mode;
       if (mode && mode !== "all" && !(mode === "both" && ["momentum", "independent"].includes(sg.book)) && mode !== sg.book) return "book disabled";
@@ -228,22 +231,23 @@ export class Trader {
         const reason = gate();
         if (reason) throw new Error("abandoned: " + reason);
       }
-      p.stake = sg.stake ?? c.stake; const slipsB = [c.buySlip, ...(c.buyRetrySlips ?? TCFG.buyRetrySlips ?? [])];
+      p.stake = sg.stake ?? c.stake; const slipsB = [c.buySlip, ...(c.buyRetrySlips ?? TCFG.buyRetrySlips ?? [])], tries = slipsB.length;
       for (let i = 0; ; i++) { /* 16 Dec 08:42 owner: a slippage refusal (6004) is retried at once at the next slippage instead of waiting minutes for the next signal; each try is simulated first (free if refused) */
-        try { b = await this.build("buy", p.mint, p.stake, slipsB[i], { gate, entry: p }); if (i) p.buySlipUsed = slipsB[i]; break; }
-        catch (e) { if (i + 1 >= slipsB.length || !/6004/.test(String(e.message))) throw e;
-          this.rec("orders.jsonl", { t: this.now(), mint: p.mint, action: "buy", result: "retry", why: `slippage ${slipsB[i]}% refused (6004) — retrying at once at ${slipsB[i + 1]}%` });
-          p.buildStart = this.now(); const r = gate(); if (r) throw new Error("abandoned: " + r); } }
+        try { b = await this.build("buy", p.mint, p.stake, slipsB[i], { gate, entry: p }); if (i) { p.buyRetried = i; p.buySlipUsed = slipsB[i]; } break; }
+        catch (e) { if (i + 1 >= tries || !(buySlipError(e.sim?.err, e.sim?.logs) || /wallet paying/.test(String(e.message)))) throw e;
+          p.retrying = i + 1;
+          this.rec("orders.jsonl", { t: this.now(), mint: p.mint, action: "buy", result: "retry", why: `${/wallet paying/.test(String(e.message)) ? "cost" : "slippage"} refusal at ${slipsB[i]}% — retrying at once at ${slipsB[i + 1]}%`, sigPrice: sg.price, lastPrice: pos.last ?? null });
+          const r = gate(); if (r) throw new Error("abandoned: " + r); } }
       Object.assign(p, { state: "buying", venue: b.venue, buildMs: b.builtMs, simMs: b.simMs, buySig: b.sig, blockhash: b.blockhash, sentSlot: this.head?.() ?? null, sentT: this.now() });
       if (!this.persist()) throw new Error("the position file could not be written");
       const reason = gate();
       if (reason) throw new Error("abandoned: " + reason);
-      this.rec("orders.jsonl", { t: p.sentT, mint: p.mint, action: "buy", sig: b.sig, result: "submitted" });
-      const finalBlock = gate();
+      const finalBlock = gate(); /* 16 Dec (ChatGPT 09:17): checked BEFORE writing "submitted" — a buy cancelled here was never sent and must not use up the coin's daily allowance after a restart */
       if (finalBlock) throw new Error("abandoned: " + finalBlock);
+      this.rec("orders.jsonl", { t: p.sentT, mint: p.mint, action: "buy", sig: b.sig, result: "submitted", sigPrice: sg.price, msFromSignal: p.sentT - (sg.recv ?? p.t0 ?? p.sentT), buildMs: b.builtMs, simMs: b.simMs, retried: p.buyRetried || 0 });
     } catch (e) {
       const why = String(e.message).slice(0, 160);
-      this.rec("orders.jsonl", { t: now, mint: p.mint, action: "buy", result: "not sent", why,
+      this.rec("orders.jsonl", { t: now, mint: p.mint, action: "buy", result: "not sent", why, sigPrice: sg.price, lastPrice: pos.last ?? null, msFromSignal: this.now() - (sg.recv ?? now), simErr: e.sim?.err ?? null, failLog: (e.sim?.logs || []).filter((l) => / failed: /.test(l)).slice(-1)[0] ?? null,
         ...(sg.gmgnMissing ? { gmgnMissing:sg.gmgnMissing } : {}) });
       if (this.p === p) { this.p = null; this.persist(); }
       if (E.pos === pos) E.buyFailed("buy not sent: " + why, this.now());

@@ -112,7 +112,7 @@ for (const [label, change] of [
   ["feed reconnect", w => w.pool.recover(w.now, "reconnected")],
   ["silent feed", w => { w.now += 1000; }],
   ["feed gate", w => { w.pool.gate = "clock"; }],
-  ["simulated cost over limit", w => { w.cost = 65_000_001; }] /* limit 0.065 since 16 Dec (owner) */,
+  ["simulated cost over limit", w => { w.cost = 92_000_000; }] /* limit stake×1.25+0.004 = 0.0665 since 16 Dec (owner + ChatGPT) */,
   ["old simulation", w => { w.simSlot = 99; }],
   ["concurrent proceeds mask excess spend", w => { w.balance += 20_000_000; w.cost = 61_000_000; }]
 ]) {
@@ -120,7 +120,7 @@ for (const [label, change] of [
     const w = setup(t);
     w.onSim = () => change(w);
     await w.buy(1);
-    assert.equal(w.builds, 1);
+    assert.equal(w.builds, label === "simulated cost over limit" ? 3 : 1); /* 16 Dec owner: a cost refusal is retried at 50% and 75% — still refused above 0.0915 */
     assert.equal(w.signs, 0);
     assert.equal(w.sends, 0);
     assert.equal(w.traders[1].p, null);
