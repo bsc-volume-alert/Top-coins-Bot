@@ -76,7 +76,7 @@ else if (cmd === "webcheck") { let ext = "no answer"; try { const r = await fetc
 else if (cmd === "arm" || cmd === "disarm") { /* owner's switch: real BNB orders only while /root/bnb-burst/LIVE holds "on" (armed by the owner 16 Dec 01:30) */
   say(ssh(`echo ${cmd === "arm" ? "on" : "off"} > /root/bnb-burst/LIVE.tmp && mv /root/bnb-burst/LIVE.tmp /root/bnb-burst/LIVE && echo "LIVE = $(cat /root/bnb-burst/LIVE)"; sleep 6; node -e 'const s=JSON.parse(require("fs").readFileSync("/root/bnb-burst/data/live.json","utf8"));console.log("bot sees armed:", s.armed, "· balance", s.bal, "BNB · paused:", s.paused)'`)); }
 else if (cmd === "export") { /* read-only data export for an independent review — full output (no 60-line tail) */
-  say(ssh(`cd /root/bnb-burst/repo && git fetch -q --depth 1 origin older-coins && git reset -q --hard origin/older-coins && cd reports/books/bnb && BNB_DIR=/root/bnb-burst timeout 300 node --no-warnings export.mjs 2>&1 | gzip -9 | base64 -w0`, null, 400000)); }
+  say(ssh(`cd /root/bnb-burst/repo && git fetch -q --depth 1 origin older-coins && git reset -q --hard origin/older-coins && cd reports/books/bnb && BNB_DIR=/root/bnb-burst timeout 300 node --no-warnings export.mjs ${process.argv.slice(5).join(" ").replace(/[^a-z0-9 ]/gi,"")} 2>&1 | gzip -9 | base64 -w0`, null, 400000)); }
 else if (cmd === "botstatus") say(ssh(`cd /root/bnb-burst/repo/reports/books/bnb && BNB_DIR=/root/bnb-burst node --no-warnings run.mjs status`));
 else if (cmd === "logs") say(ssh(`pm2 logs bnb-burst --lines 40 --nostream 2>&1 | tail -45`));
 else if (cmd === "report") say(ssh(`cd /root/bnb-burst/probe && node feedprobe.mjs DB report; echo; echo "--- last log lines"; tail -5 run.log 2>/dev/null`));
