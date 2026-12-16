@@ -659,3 +659,8 @@ Found while profiling unrelated wallets (reports/books/WATCHLIST.md): 5tzFkiKscX
 
 ## 13 Dec 2026 09:32 UK check
 - Wallet 0.559143 (+0.5 moved = 1.059143) → since 06:27: **+0.0582 SOL**; since start (1.164553): −0.105. Not paused, no failed sale. Since 06:27 book B: DJxU 16 s timeout −, 7LW8 cluster seen +, wFdN cluster seen +; 3 buys not sent (6063, coin not priced in SOL). Logger 342 launches/h, 0 gaps.
+
+## 16 Dec 2026 09:27 UK — launch logger restarted (hourly health check)
+- 16 Dec 09:13 UK: logger check said LOGGER PROBLEM — process `jd-creates` stopped, last coin 01:32:54 UK (7 h 40 min with nothing written), log tail normal up to 01:28 with no error line, 0 gap events.
+- 16 Dec 09:14 UK: restarted only `jd-creates` with jd_deploy_creates (commit cc098866, job jl091421). 09:27 UK re-check (job jl092708): LOGGER OK, 89 coins in 10 min, last coin 09:27:08. Launches 01:33–09:14 UK are missing from the log.
+- 16 Dec 09:14 UK: the same output shows the books process `jd` as stopped (health port not answering). Not touched; owner told.
