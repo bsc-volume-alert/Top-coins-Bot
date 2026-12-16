@@ -1,1 +1,1 @@
-kq0800v burst_sellfail.mjs DB
+bnb0420 bnb_remote.mjs DB deploy 159.223.121.179 bot
