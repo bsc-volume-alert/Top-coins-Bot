@@ -431,3 +431,9 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
 - Runners: 11/15 bought under $40K; peak median 7 min after our buy (0–50); coin age 31 min–140 days.
 - Conclusion so far: runners are made by older wallets NEW to the coin arriving AFTER the trigger; the burst's make-up does not predict it in this sample. Next test (recorded live since 19:31, sigpath bNew/sOld): does older-new money arriving in the first 30–60 s after the buy separate runners from deaths (hold vs quick exit)?
 - Files: research/newsburst_backfill_top15_runners_2026-12-16.txt, research/newsburst_backfill_15_dead_2026-12-16.txt
+
+## 16 Dec 21:58 — 1.8.0 LIVE: 2-minute check (owner go 21:51)
+- 2 min after our buy: sell unless 10+ different wallets AND 10+ SOL have bought (trades ≥0.05 SOL, not ours) since our buy. Skipped after a restart or feed gap (count incomplete). HOLD skips it.
+- Evidence (burst_aftermin, 507 trades with a trade log): runners median 66 wallets / 65 SOL by 2 min, price 1.19x, sell÷buy 0.85; died 15 / 15 SOL, 0.94x, 1.30. Rule keeps 62/66 runners (loses BRUCE 2.2x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x), drops 100/224 dead early, 36/217 middle.
+- Runners' dip before the peak: median 0.91x, 13/66 below 0.8, 2 below 0.35 (Tama 0.32, Popcat 0.25), none below 0.2 → keep the 80% stop. Popcat 16 Dec 03:53: 0.33x at 2 min but 118 wallets / 141 SOL → passes the check; today's rules would have held to 4.8x.
+- NOT measured before going live (owner chose to apply): the SOL effect (many dead coins are already sold by the 60-s quiet exit). Judge on the 1.8.0 website box (from 22:05).
