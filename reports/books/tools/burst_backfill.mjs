@@ -12,14 +12,14 @@
 import { readFileSync, writeFileSync, appendFileSync, mkdirSync, copyFileSync, existsSync } from "node:fs"; import { execFileSync } from "node:child_process"; import { fileURLToPath } from "node:url";
 const me = fileURLToPath(import.meta.url), cmd = process.argv[3], OUT = "/root/burst/data/backfill.txt", DATA = "/root/burst/data/";
 if (cmd === "start") { mkdirSync("/root/burst-backfill", { recursive: true }); copyFileSync(me, "/root/burst-backfill/bf.mjs"); try { execFileSync("pm2", ["delete", "burst-backfill"], { stdio: "ignore" }); } catch {}
-  console.log(execFileSync("pm2", ["start", "/root/burst-backfill/bf.mjs", "--name", "burst-backfill", "--no-autorestart", "--", "x", "run"], { encoding: "utf8" }).slice(-200)); process.exit(0); }
+  console.log(execFileSync("pm2", ["start", "/root/burst-backfill/bf.mjs", "--name", "burst-backfill", "--no-autorestart", "--", "x", "run", process.argv[4] || "runners"], { encoding: "utf8" }).slice(-200)); process.exit(0); }
 if (cmd === "show") { try { console.log(readFileSync(OUT, "utf8")); } catch { console.log("no output yet"); } try { console.log(execFileSync("pm2", ["logs", "burst-backfill", "--nostream", "--lines", "6"], { encoding: "utf8" }).replace(/api-key=[^\s&"]+/g, "api-key=…").slice(-800)); } catch {} process.exit(0); }
 if (cmd !== "run") { console.log("usage: start | show"); process.exit(0); }
 const { canonicalPool, bondingCurve } = await import("/root/burst/pda.mjs");
 const env = (f) => { const o = {}; try { for (const l of readFileSync(f, "utf8").split("\n")) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*["']?([^"'\s#]+)/); if (m) o[m[1]] = m[2]; } } catch {} return o; };
 const E = { ...env("/root/jd/.env"), ...env("/root/burst/.env") }, RPC = E.BURST_RPC_URL || (E.HELIUS_API_KEY ? "https://mainnet.helius-rpc.com/?api-key=" + E.HELIUS_API_KEY : null);
-const OURS = "4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2", RPS = 2, TOPN = Number(process.argv[4] || 15);
-const out = (s) => { appendFileSync(OUT, s + "\n"); }; writeFileSync(OUT, `BACKFILL started ${new Date().toISOString()} — top ${TOPN} runners\n`);
+const OURS = "4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2", RPS = 2, TOPN = 15, MODE = process.argv[4] === "losers" ? "losers" : "runners";
+const out = (s) => { appendFileSync(OUT, s + "\n"); }; writeFileSync(OUT, `BACKFILL started ${new Date().toISOString()} — ${MODE === "losers" ? "15 most recent coins that DIED (sold on no trades for 60 s, never above 1.2x)" : "top " + TOPN + " runners"}\n`);
 let next = 0, calls = 0; const rpc = async (method, params) => { for (let a = 0; a < 4; a++) { const w = next - Date.now(); if (w > 0) await new Promise((r) => setTimeout(r, w)); next = Date.now() + 1000 / RPS; calls++;
   try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(15000) });
     if (r.status === 429) { await new Promise((x) => setTimeout(x, 30e3)); continue; } const j = await r.json(); if (j.error) { if (/rate|limit/i.test(j.error.message || "")) { await new Promise((x) => setTimeout(x, 30e3)); continue; } return null; } return j.result; } catch { await new Promise((x) => setTimeout(x, 3e3)); } } return null; };
@@ -32,7 +32,7 @@ const usd = 54, money = (p) => "$" + (p * usd >= 1e6 ? (p * usd / 1e6).toFixed(2
 // ---- choose coins: best x while held, one row per coin
 const T = rd("trades.jsonl").filter((t) => !t.paper && t.entry > 0 && t.high > 0 && t.buySig);
 const best = new Map(); for (const t of T) { const x = t.high / t.entry; if (!best.has(t.mint) || x > best.get(t.mint).high / best.get(t.mint).entry) best.set(t.mint, t); }
-const picks = [...best.values()].sort((a, b) => b.high / b.entry - a.high / a.entry).slice(0, TOPN);
+const picks = MODE === "losers" ? [...new Map(T.filter((t) => /no trades/.test(t.why || "") && t.high / t.entry < 1.2 && t.pnl < 0).sort((a, b) => b.fillT - a.fillT).map((t) => [t.mint, t])).values()].slice(0, TOPN) : [...best.values()].sort((a, b) => b.high / b.entry - a.high / a.entry).slice(0, TOPN);
 out("coins: " + picks.map((t) => `${t.sym} ${(t.high / t.entry).toFixed(1)}x`).join(", "));
 const pathIds = new Set(picks.map((t) => t.buySig)), PATH = new Map(); { const txt = readFileSync(DATA + "path.jsonl", "utf8"); for (const l of txt.split("\n")) { if (!l) continue; const i = l.indexOf('"id":"'); if (i < 0) continue; const id = l.slice(i + 6, l.indexOf('"', i + 6)); if (!pathIds.has(id)) continue; try { const r = JSON.parse(l); if (!PATH.has(id)) PATH.set(id, []); PATH.get(id).push(r); } catch {} } }
 const parseTx = (tx, mint) => { if (!tx?.meta || tx.meta.err) return null; const keys = tx.transaction.message.accountKeys.map((k) => typeof k === "string" ? k : k.pubkey), who = keys[0];

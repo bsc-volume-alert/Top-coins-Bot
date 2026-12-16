@@ -1,0 +1,133 @@
+job kq0900v · burst_backfill.mjs DB show · started 2026-12-16 20:16:41 UTC
+BACKFILL started 2026-12-16T19:44:03.805Z — top 15 runners
+coins: Neo 9.5x, popferret 7.9x, PQC 5.6x, PEARL 4.9x, WEIGHTS 4.0x, Miipʉvʉchi 3.8x, ESLint 3.7x, Matrioshka 3.5x, Apple 3.5x, Win 3.4x, LOOKSMAX 3.3x, Steve 3.3x, POPCAT 3.2x, SOULJA 3.1x, ORIGAMI 2.8x
+
+=== Neo (HxKZ81JZepBDs56cfLZ5zJWyaqxAsbyRVB3qsHNiQHxf) · best 9.52x while held · result +0.0119 SOL · sold: fell 35% from its high
+TIMING: bought 14 Dec, 10:43 UK · coin age at our buy 37 min · market cap at our buy $14.1K · peak $134.2K at 14 Dec, 10:47 · 4 min from our buy to the peak
+BURST (2 min before our buy, 2 buyers, 1.3 SOL): existing 0 wallets 0% of SOL · older-new 2 wallets 100% of SOL · fresh 0 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 0 wallets 0% of SOL
+PUMP (our buy → peak, top 50 buyers by SOL of 80, 86.9 SOL; source: bot trade log): existing 14 wallets 31% of SOL · older-new 36 wallets 69% of SOL · fresh 0 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 3 wallets 3% of SOL
+SELLING INTO THE PUMP: 27.8 SOL by wallets that did not buy in the burst or pump (earlier holders exiting) · 57.1 SOL by burst/pump buyers taking profit
+(rpc calls so far 307)
+
+=== popferret (eEeceMfDqgeHUCo8AxaRTad3WUnRC4kY1rKDf7Hpump) · best 7.93x while held · result +0.3523 SOL · sold: no trades for 60 s
+TIMING: bought 14 Dec, 11:07 UK · coin age at our buy 122.5 days · market cap at our buy $240.9K · peak $1.91M at 14 Dec, 11:30 · 23 min from our buy to the peak
+BURST (2 min before our buy, 15 buyers, 238.5 SOL): existing 1 wallets 0% of SOL · older-new 14 wallets 100% of SOL · fresh 0 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 0 wallets 0% of SOL
+PUMP (our buy → peak, top 50 buyers by SOL of 110, 639.9 SOL; source: bot trade log): existing 0 wallets 0% of SOL · older-new 50 wallets 100% of SOL · fresh 0 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 0 wallets 0% of SOL
+SELLING INTO THE PUMP: 0.0 SOL by wallets that did not buy in the burst or pump (earlier holders exiting) · 295.2 SOL by burst/pump buyers taking profit
+(rpc calls so far 497)
+
+=== PQC (6BJPH8VNVP7PkUMExiiUS6pz6ZVC1pkse4pvU5gRpump) · best 5.58x while held · result +0.2635 SOL · sold: fell 35% from its high
+TIMING: bought 14 Dec, 21:25 UK · coin age at our buy 1.7 h · market cap at our buy $9.6K · peak $53.5K at 14 Dec, 21:37 · 12 min from our buy to the peak
+BURST (2 min before our buy, 2 buyers, 1.1 SOL): existing 0 wallets 0% of SOL · older-new 2 wallets 100% of SOL · fresh 0 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 0 wallets 0% of SOL
+PUMP (our buy → peak, top 50 buyers by SOL of 898, 573.2 SOL; source: bot trade log): existing 4 wallets 6% of SOL · older-new 45 wallets 93% of SOL · fresh 1 wallets 1% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 0 wallets 0% of SOL
+SELLING INTO THE PUMP: 139.9 SOL by wallets that did not buy in the burst or pump (earlier holders exiting) · 1196.7 SOL by burst/pump buyers taking profit
+(rpc calls so far 806)
+
+=== PEARL (ZEZr9GMaP65S7a4mYMmVgxJaQGtkdpxEW4hp3UQpump) · best 4.95x while held · result +0.1072 SOL · sold: fell 35% from its high
+TIMING: bought 14 Dec, 22:53 UK · coin age at our buy 31.3 days · market cap at our buy $88.0K · peak $435.8K at 14 Dec, 22:57 · 5 min from our buy to the peak
+BURST (2 min before our buy, 0 buyers, 0.0 SOL): existing 0 wallets 0% of SOL · older-new 0 wallets 0% of SOL · fresh 0 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 0 wallets 0% of SOL
+PUMP (our buy → peak, top 50 buyers by SOL of 188, 354.6 SOL; source: bot trade log): existing 0 wallets 0% of SOL · older-new 49 wallets 96% of SOL · fresh 1 wallets 4% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 13 wallets 15% of SOL
+SELLING INTO THE PUMP: 197.0 SOL by wallets that did not buy in the burst or pump (earlier holders exiting) · 245.9 SOL by burst/pump buyers taking profit
+(rpc calls so far 1108)
+
+=== WEIGHTS (4nTtT2y99Sm61ziBw3ZkXsQ5MXPsVNumbmuV75Pgpump) · best 3.96x while held · result +0.0633 SOL · sold: fell 35% from its high
+TIMING: bought 14 Dec, 03:44 UK · coin age at our buy 33 min · market cap at our buy $37.4K · peak $148.0K at 14 Dec, 03:44 · 0 min from our buy to the peak
+BURST (2 min before our buy, 12 buyers, 5.0 SOL): existing 10 wallets 96% of SOL · older-new 2 wallets 4% of SOL · fresh 0 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 0 wallets 0% of SOL
+PUMP (our buy → peak, top 50 buyers by SOL of 78, 211.4 SOL; source: bot trade log): existing 9 wallets 8% of SOL · older-new 41 wallets 92% of SOL · fresh 0 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 4 wallets 5% of SOL
+SELLING INTO THE PUMP: 59.2 SOL by wallets that did not buy in the burst or pump (earlier holders exiting) · 43.7 SOL by burst/pump buyers taking profit
+(rpc calls so far 1421)
+
+=== Miipʉvʉchi (CHaHb1HtUGo8C6rZFTfwbA8PT3J8QJauoTbDfk8JQWhH) · best 3.84x while held · result +0.0848 SOL · sold: fell 35% from its high
+TIMING: bought 16 Dec, 19:01 UK · coin age at our buy 1.2 days · market cap at our buy $25.0K · peak $96.0K at 16 Dec, 19:08 · 8 min from our buy to the peak
+BURST (2 min before our buy, 12 buyers, 11.0 SOL): existing 9 wallets 20% of SOL · older-new 2 wallets 55% of SOL · fresh 1 wallets 26% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 0 wallets 0% of SOL
+PUMP (our buy → peak, top 50 buyers by SOL of 99, 198.8 SOL; source: bot trade log): existing 11 wallets 21% of SOL · older-new 37 wallets 68% of SOL · fresh 2 wallets 11% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 3 wallets 3% of SOL
+SELLING INTO THE PUMP: 49.0 SOL by wallets that did not buy in the burst or pump (earlier holders exiting) · 93.2 SOL by burst/pump buyers taking profit
+(rpc calls so far 1647)
+
+=== ESLint (Doq1AFjvCAGMTUq448vebxQWktDmhrqSooawqZmipump) · best 3.65x while held · result +0.0900 SOL · sold: fell 35% from its high
+TIMING: bought 16 Dec, 19:02 UK · coin age at our buy 13.8 h · market cap at our buy $12.9K · peak $47.3K at 16 Dec, 19:09 · 7 min from our buy to the peak
+BURST (2 min before our buy, 5 buyers, 1.2 SOL): existing 4 wallets 99% of SOL · older-new 1 wallets 1% of SOL · fresh 0 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 0 wallets 0% of SOL
+PUMP (our buy → peak, top 41 buyers by SOL of 41, 63.7 SOL; source: bot trade log): existing 13 wallets 16% of SOL · older-new 27 wallets 84% of SOL · fresh 1 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 4 wallets 5% of SOL
+SELLING INTO THE PUMP: 34.8 SOL by wallets that did not buy in the burst or pump (earlier holders exiting) · 12.7 SOL by burst/pump buyers taking profit
+(rpc calls so far 1815)
+
+=== Matrioshka (9HPjA1uhgKdtGet6DRQaKX7LRNGRKpTEH7M9bcNEpump) · best 3.55x while held · result +0.0974 SOL · sold: selling +30% over buying for 3 min
+TIMING: bought 16 Dec, 02:59 UK · coin age at our buy 31 min · market cap at our buy $12.4K · peak $44.0K at 16 Dec, 03:03 · 4 min from our buy to the peak
+BURST (2 min before our buy, 4 buyers, 1.4 SOL): existing 1 wallets 22% of SOL · older-new 3 wallets 78% of SOL · fresh 0 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 0 wallets 0% of SOL
+PUMP (our buy → peak, top 50 buyers by SOL of 154, 170.7 SOL; source: bot trade log): existing 6 wallets 8% of SOL · older-new 42 wallets 90% of SOL · fresh 2 wallets 2% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 2 wallets 11% of SOL
+SELLING INTO THE PUMP: 61.9 SOL by wallets that did not buy in the burst or pump (earlier holders exiting) · 87.4 SOL by burst/pump buyers taking profit
+(rpc calls so far 2070)
+
+=== Apple (GCZ2nKLVLJcK4aqTS18EcpY6XAcpXWuDm8U8zsGupump) · best 3.51x while held · result +0.0591 SOL · sold: fell 25% from its high
+TIMING: bought 15 Dec, 23:12 UK · coin age at our buy 11.8 days · market cap at our buy $5.0K · peak $17.5K at 15 Dec, 23:13 · 0 min from our buy to the peak
+BURST (2 min before our buy, 7 buyers, 12.1 SOL): existing 1 wallets 2% of SOL · older-new 6 wallets 98% of SOL · fresh 0 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 1 wallets 0% of SOL
+PUMP (our buy → peak, top 50 buyers by SOL of 55, 83.2 SOL; source: bot trade log): existing 8 wallets 8% of SOL · older-new 40 wallets 90% of SOL · fresh 2 wallets 2% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 5 wallets 12% of SOL
+SELLING INTO THE PUMP: 13.9 SOL by wallets that did not buy in the burst or pump (earlier holders exiting) · 23.4 SOL by burst/pump buyers taking profit
+(rpc calls so far 2235)
+
+=== Win (BHnjTE8J5G415Bcj1tFjjLPGazqLj6xPCAz1dV8EMTx4) · best 3.40x while held · result +0.0583 SOL · sold: fell 35% from its high
+TIMING: bought 14 Dec, 02:44 UK · coin age at our buy 12.0 h · market cap at our buy $4.4K · peak $15.0K at 14 Dec, 03:13 · 29 min from our buy to the peak
+BURST (2 min before our buy, 20 buyers, 7.9 SOL): existing 9 wallets 63% of SOL · older-new 11 wallets 37% of SOL · fresh 0 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 0 wallets 0% of SOL
+PUMP (our buy → peak, top 50 buyers by SOL of 226, 231.3 SOL; source: bot trade log): existing 5 wallets 11% of SOL · older-new 42 wallets 77% of SOL · fresh 3 wallets 12% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 2 wallets 5% of SOL
+SELLING INTO THE PUMP: 23.4 SOL by wallets that did not buy in the burst or pump (earlier holders exiting) · 309.8 SOL by burst/pump buyers taking profit
+(rpc calls so far 2471)
+
+=== LOOKSMAX (GPzpoXpD74E2C4CJNayuoyBqPQJEsPtdse3nhntrpump) · best 3.34x while held · result +0.0538 SOL · sold: fell 35% from its high
+TIMING: bought 15 Dec, 17:08 UK · coin age at our buy 124.6 days · market cap at our buy $427.7K · peak $1.43M at 15 Dec, 17:58 · 50 min from our buy to the peak
+BURST (2 min before our buy, 4 buyers, 0.8 SOL): existing 3 wallets 88% of SOL · older-new 1 wallets 12% of SOL · fresh 0 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 0 wallets 0% of SOL
+PUMP (our buy → peak, top 50 buyers by SOL of 675, 1758.2 SOL; source: bot trade log): existing 15 wallets 39% of SOL · older-new 32 wallets 55% of SOL · fresh 3 wallets 6% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 7 wallets 11% of SOL
+SELLING INTO THE PUMP: 1223.3 SOL by wallets that did not buy in the burst or pump (earlier holders exiting) · 1443.2 SOL by burst/pump buyers taking profit
+(rpc calls so far 2658)
+
+=== Steve (Evk3fBN2LHdsSDj1mbufFsdavmnfXTzAyi7TrPNwtbpe) · best 3.33x while held · result +0.0549 SOL · sold: fell 35% from its high
+TIMING: bought 14 Dec, 15:31 UK · coin age at our buy 1.7 days · market cap at our buy $8.4K · peak $27.9K at 14 Dec, 15:41 · 10 min from our buy to the peak
+BURST (2 min before our buy, 17 buyers, 7.0 SOL): existing 0 wallets 0% of SOL · older-new 17 wallets 100% of SOL · fresh 0 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 1 wallets 14% of SOL
+PUMP (our buy → peak, top 50 buyers by SOL of 512, 424.5 SOL; source: bot trade log): existing 1 wallets 8% of SOL · older-new 45 wallets 82% of SOL · fresh 4 wallets 10% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 3 wallets 6% of SOL
+SELLING INTO THE PUMP: 105.7 SOL by wallets that did not buy in the burst or pump (earlier holders exiting) · 706.2 SOL by burst/pump buyers taking profit
+(rpc calls so far 2910)
+
+=== POPCAT (GWkbhtAjLQTommK3Wcc5sozmMsD31inYheGC7xgkpump) · best 3.19x while held · result +0.0450 SOL · sold: fell 35% from its high
+TIMING: bought 16 Dec, 06:12 UK · coin age at our buy 2.4 h · market cap at our buy $10.2K · peak $32.6K at 16 Dec, 06:15 · 3 min from our buy to the peak
+BURST (2 min before our buy, 5 buyers, 2.7 SOL): existing 3 wallets 24% of SOL · older-new 2 wallets 76% of SOL · fresh 0 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 0 wallets 0% of SOL
+PUMP (our buy → peak, top 50 buyers by SOL of 217, 127.8 SOL; source: bot trade log): existing 14 wallets 24% of SOL · older-new 36 wallets 76% of SOL · fresh 0 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 0 wallets 0% of SOL
+SELLING INTO THE PUMP: 51.6 SOL by wallets that did not buy in the burst or pump (earlier holders exiting) · 99.6 SOL by burst/pump buyers taking profit
+(rpc calls so far 3088)
+
+=== SOULJA (BSdj5Bh5QgZut5zmKEbLwATLpiwUpix9U6dNL6pzpump) · best 3.09x while held · result +0.0555 SOL · sold: fell 35% from its high
+TIMING: bought 16 Dec, 19:15 UK · coin age at our buy 140.2 days · market cap at our buy $65.6K · peak $202.4K at 16 Dec, 19:21 · 6 min from our buy to the peak
+BURST (2 min before our buy, 2 buyers, 0.4 SOL): existing 2 wallets 100% of SOL · older-new 0 wallets 0% of SOL · fresh 0 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 0 wallets 0% of SOL
+PUMP (our buy → peak, top 50 buyers by SOL of 277, 313.1 SOL; source: bot trade log): existing 11 wallets 12% of SOL · older-new 38 wallets 87% of SOL · fresh 1 wallets 2% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 0 wallets 0% of SOL
+SELLING INTO THE PUMP: 81.0 SOL by wallets that did not buy in the burst or pump (earlier holders exiting) · 226.2 SOL by burst/pump buyers taking profit
+(rpc calls so far 3345)
+
+=== ORIGAMI (Fz55586njM3aWzsBYa4k8F3Uzd7r22MM8HbbdCqHpump) · best 2.85x while held · result +0.0381 SOL · sold: fell 35% from its high
+TIMING: bought 15 Dec, 14:29 UK · coin age at our buy 36 min · market cap at our buy $18.3K · peak $52.1K at 15 Dec, 14:38 · 10 min from our buy to the peak
+BURST (2 min before our buy, 11 buyers, 9.5 SOL): existing 3 wallets 36% of SOL · older-new 8 wallets 64% of SOL · fresh 0 wallets 0% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 0 wallets 0% of SOL
+PUMP (our buy → peak, top 50 buyers by SOL of 600, 373.4 SOL; source: bot trade log): existing 5 wallets 9% of SOL · older-new 42 wallets 79% of SOL · fresh 3 wallets 12% of SOL · unknown 0 wallets 0% of SOL · CONNECTED 4 wallets 13% of SOL
+SELLING INTO THE PUMP: 180.7 SOL by wallets that did not buy in the burst or pump (earlier holders exiting) · 600.3 SOL by burst/pump buyers taking profit
+(rpc calls so far 3582)
+
+SUMMARY (share of buying SOL) — coin | x | bought UK | coin age | mcap at buy | min to peak | BURST existing/older-new/fresh/connected | PUMP existing/older-new/fresh/connected | sold by earlier holders | result
+Neo | 9.5x | 14 Dec, 10:43 | 37m | $14.1K | 4 | 0/100/0/0 | 31/69/0/3 | 27.8 SOL | +0.012
+popferret | 7.9x | 14 Dec, 11:07 | 122.5d | $240.9K | 23 | 0/100/0/0 | 0/100/0/0 | 0.0 SOL | +0.352
+PQC | 5.6x | 14 Dec, 21:25 | 1.7h | $9.6K | 12 | 0/100/0/0 | 6/93/1/0 | 139.9 SOL | +0.263
+PEARL | 4.9x | 14 Dec, 22:53 | 31.3d | $88.0K | 5 | 0/0/0/0 | 0/96/4/15 | 197.0 SOL | +0.107
+WEIGHTS | 4.0x | 14 Dec, 03:44 | 33m | $37.4K | 0 | 96/4/0/0 | 8/92/0/5 | 59.2 SOL | +0.063
+Miipʉvʉchi | 3.8x | 16 Dec, 19:01 | 1.2d | $25.0K | 8 | 20/55/26/0 | 21/68/11/3 | 49.0 SOL | +0.085
+ESLint | 3.7x | 16 Dec, 19:02 | 13.8h | $12.9K | 7 | 99/1/0/0 | 16/84/0/5 | 34.8 SOL | +0.090
+Matrioshka | 3.5x | 16 Dec, 02:59 | 31m | $12.4K | 4 | 22/78/0/0 | 8/90/2/11 | 61.9 SOL | +0.097
+Apple | 3.5x | 15 Dec, 23:12 | 11.8d | $5.0K | 0 | 2/98/0/0 | 8/90/2/12 | 13.9 SOL | +0.059
+Win | 3.4x | 14 Dec, 02:44 | 12.0h | $4.4K | 29 | 63/37/0/0 | 11/77/12/5 | 23.4 SOL | +0.058
+LOOKSMAX | 3.3x | 15 Dec, 17:08 | 124.6d | $427.7K | 50 | 88/12/0/0 | 39/55/6/11 | 1223.3 SOL | +0.054
+Steve | 3.3x | 14 Dec, 15:31 | 1.7d | $8.4K | 10 | 0/100/0/14 | 8/82/10/6 | 105.7 SOL | +0.055
+POPCAT | 3.2x | 16 Dec, 06:12 | 2.4h | $10.2K | 3 | 24/76/0/0 | 24/76/0/0 | 51.6 SOL | +0.045
+SOULJA | 3.1x | 16 Dec, 19:15 | 140.2d | $65.6K | 6 | 100/0/0/0 | 12/87/2/0 | 81.0 SOL | +0.055
+ORIGAMI | 2.8x | 15 Dec, 14:29 | 36m | $18.3K | 10 | 36/64/0/0 | 9/79/12/13 | 180.7 SOL | +0.038
+
+DONE 2026-12-16T20:13:58.081Z · rpc calls 3582
+
+[1m[90m[TAILING] Tailing last 6 lines for [burst-backfill] process (change the value with --lines option)[39m[22m
+[90m/root/.pm2/logs/burst-backfill-out.log last 6 lines:[39m
+[90m/root/.pm2/logs/burst-backfill-error.log last 6 lines:[39m
+
+finished 2026-12-16 20:16:41 UTC (exit 0)
