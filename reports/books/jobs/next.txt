@@ -1,1 +1,1 @@
-bnb0393 bnb_remote.mjs DB deploy 159.223.121.179 bot
+jl122625 jd_logger.mjs DB
