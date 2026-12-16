@@ -54,7 +54,7 @@ for (const e of engine.engines) { const ob = e.bought.bind(e); e.bought = (m, t)
    Default trigger (mode buyers3): once 3+ different wallets have bought it with net buying (seconds after launch); BNB_CZ_MODE=now buys at launch.
    Kept: tax ≤ 3% and the full buy → sell test from our wallet. Skipped: GMGN (no data on a seconds-old coin) and the 30-minute age rule.
    Limits: $3 a buy, at most BNB_CZ_MAX_DAY (10) buys a UTC day, a free slot needed. */
-const CZ = { pending: [], mode: env.BNB_CZ_MODE === "now" ? "now" : "buyers3", maxDay: Number(env.BNB_CZ_MAX_DAY || 10), windowS: 900, cands: new Map(), day: null, n: 0, bought: 0, skipped: {} };
+const CZ = { pending: [], mode: env.BNB_CZ_MODE === "now" ? "now" : "buyers3", maxDay: Number(env.BNB_CZ_MAX_DAY || 10), windowS: 900, cands: new Map(), day: null, n: 0, bought: 0, skipped: {}, off: true }; /* 16 Dec 15:49 owner: "remove the CZ book 100%" — 12 buys, 0 won, −$13.48; posts and coins still recorded, never bought */
 /* 16 Dec 12:26 fix: the day count survives restarts — rebuilt from today's real CZ buys in orders.jsonl */
 try { const d = new Date().toISOString().slice(0, 10); CZ.day = d; for (const l of readFileSync(DATA + "/orders.jsonl", "utf8").split("\n")) { if (!l.includes('"cz"') || !l.includes('"kind":"buy"')) continue; try { const o = JSON.parse(l); if (o.kind === "buy" && o.book === "cz" && new Date(o.t).toISOString().slice(0, 10) === d) CZ.n++; } catch {} } } catch {}
 function czSkip(token, why) { CZ.skipped[why] = (CZ.skipped[why] || 0) + 1; rec("orders.jsonl", { kind: "buy-refused", mint: token, t: Date.now(), why: "CZ book: " + why, book: "cz" }); }
@@ -62,7 +62,7 @@ function czCandidate(token, lk, t, inBlock = true) { CZ.cands.set(token, { lk, t
 function czTrade(tr) { const c = CZ.cands.get(tr.mint); if (!c || c.done) return; if (tr.t - c.t > 300e3) { c.done = true; return czSkip(tr.mint, "no 3 buyers within 5 min of launch"); }
   if (tr.buy) c.buyers.add(tr.owner); c.net += tr.buy ? tr.usd : -tr.usd; if (c.buyers.size >= 3 && c.net > 0) czBuy(tr.mint); }
 function czBuy(token) { const c = CZ.cands.get(token); if (!c || c.done) return; c.done = true; const day = new Date().toISOString().slice(0, 10); if (CZ.day !== day) { CZ.day = day; CZ.n = 0; }
-  if (!wallet) return czSkip(token, "no wallet"); const czPend = engine.engines.filter((x) => x.pos?.sig?.book === "cz" && !x.pos.czCounted).length; if (CZ.n + czPend >= CZ.maxDay) return czSkip(token, `day limit (${CZ.maxDay} CZ buys)`); /* 16 Dec 12:22 fix: buys still in flight count too — 3 copies at once went past the limit */
+  if (CZ.off) return czSkip(token, "CZ book removed (owner 16 Dec 15:49) — recorded only"); if (!wallet) return czSkip(token, "no wallet"); const czPend = engine.engines.filter((x) => x.pos?.sig?.book === "cz" && !x.pos.czCounted).length; if (CZ.n + czPend >= CZ.maxDay) return czSkip(token, `day limit (${CZ.maxDay} CZ buys)`); /* 16 Dec 12:22 fix: buys still in flight count too — 3 copies at once went past the limit */
   if (engine.shared.claims.has(token)) return czSkip(token, "already held");
   const k = engine.engines.findIndex((e, i) => i < SLOTS && !e.pos && !engine.traders[i]?.p); if (k < 0) return czSkip(token, "all slots busy");
   const e = engine.engines[k], now = Date.now(), lk = c.lk;

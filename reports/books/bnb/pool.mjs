@@ -6,7 +6,7 @@
 import { Burst } from "./engine.mjs"; import { MIG_PAUSE, CHECK_PAUSE } from "./trader.mjs";
 /* 15 Dec 18:35 owner (ChatGPT review agreed): real buying suspended for these books. Their signals are still logged as skipped; a suspended book's
    signal is NOT re-assigned to another book it also matched (replay v3: rejecting beats falling through). */
-export const SUSPENDED = new Set(["classic"]); /* applied to the LIVE pool by run.mjs (pool.suspended); tests keep every book */
+export const SUSPENDED = new Set(["classic", "momentum5"]); /* 16 Dec 15:49 owner: momentum5 removed for now on BNB (8 trades −$4.20, 1 won) */ /* applied to the LIVE pool by run.mjs (pool.suspended); tests keep every book */
 export class Pool {
   constructor({ n, capacity = n, strategy = null, engineOpts = {}, onLog = () => {} }) { this.n = n; this.capacity = capacity; this.strategy = strategy; this.shared = { fired: new Map(), perDay: new Map(), buys: [], tally: { v: 0 }, claims: new Set() };
     this.engines = Array.from({ length: n }, (_, k) => new Burst({ ...engineOpts, shared: this.shared, onLog: (l) => this.logFrom(k, l, onLog) })); this.traders = []; this.isolate = () => false; this.suspended = new Set(); }
@@ -47,7 +47,7 @@ export class Pool {
     const occupied = this.engines.filter((e, k) => e.pos || this.traders[k]?.p).length;
     const free = occupied < this.capacity ? this.engines.find((e, k) => k < this.capacity && !e.pos && !this.traders[k]?.p) : null;
     const slot = free ?? this.engines.at(-1);
-    const blocked = this.suspended.has(sig.book) ? `book suspended: ${sig.book} (owner 15 Dec — signal recorded, not bought, not passed to another book)` : !free ? "all trading slots busy" : !sig.matches.includes(sig.book) ? "independence checks failed"
+    const blocked = this.suspended.has(sig.book) ? `book suspended: ${sig.book} (owner ${sig.book === "momentum5" ? "16 Dec 15:49" : "15 Dec"} — signal recorded, not bought, not passed to another book)` : !free ? "all trading slots busy" : !sig.matches.includes(sig.book) ? "independence checks failed"
       : this.paused ? "wallet paused" : this.busy() ? "wallet busy" : null;
     return slot.consider(sig, blocked);
   }
