@@ -1,1 +1,1 @@
-kq0888v burst_wallets.mjs DB start
+bnb0570 bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 6 6 detail
