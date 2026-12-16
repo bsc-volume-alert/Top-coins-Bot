@@ -25,7 +25,7 @@ const DAY_LOSS_USD = Number(env.BNB_DAY_LOSS_USD || 6), PER_HOUR = Number(env.BN
 for (const e of engine.engines) Object.assign(e.cfg, LIVE_EXIT, { dayLoss: DAY_LOSS_USD / SOL_USD, maxPerHour: PER_HOUR, staleMs: 2500 }); /* staleMs: BSC blocks arrive in bursts (p99 0.75 s) — 2.5 s of silence = feed stale (Solana: 1 s of its much denser stream) */
 const HSTART = Number(db.prepare("SELECT MIN(created_ts) m FROM tokens WHERE created_ts > 1600000000").get().m || 0) * 1000; /* history start: a Flap coin whose creation we never saw is older than this */
 engine.ageOf = (m) => { const r = tokenRow(m); if (r?.created_ts > 0) return r.created_ts * 1000; return HSTART > 0 ? HSTART : undefined; };
-const XW = new XWatch({ key: env.TWITTERAPI_KEY || "", dir: DATA, log, capUsd: Number(env.BNB_X_CAP_USD || 5) }).start(); /* CZ / Binance posts → linked coins, RECORD ONLY (owner 16 Dec 00:24) */
+const XW = new XWatch({ key: env.TWITTERAPI_KEY || "", dir: DATA, log, capUsd: Number(env.BNB_X_CAP_USD || 5), everyMs: 30000 /* live stream does the fast work; search every 30 s is the backup (≈ $0.40/day) */ }).start(); /* CZ / Binance posts → linked coins, RECORD ONLY (owner 16 Dec 00:24) */
 const GM = new Gmgn({ key: env.GMGN_API_KEY || "", file: DATA + "/gmgn.jsonl", log });
 let wallet = null, sender = null; try { if (existsSync(WALLET_FILE)) { wallet = loadWallet(); sender = new Sender(wallet, log); } } catch (e) { alert("wallet file unreadable — no trading: " + e.message.slice(0, 80)); }
 if (wallet) { engine.addTraders((e, k) => new Trader({ wallet, sender, engine: e, dir: DATA, flag: DIR + "/LIVE", log, gmgn: GM, tokenRow: freshRow, cfg: { posFile: k ? `position-${k + 1}.json` : "position.json" } })); log("[bnb] positions: " + (await engine.init())); }
