@@ -10,7 +10,7 @@
 //  7. Portfolio limits: 10 slots — a trade is dropped if the replay still holds 10 coins at its buy time; a coin still held by the replay blocks its re-buy.
 //  8. 5 vs 10 min time exit with the 25% trail starting at 1.5x and at 2x.
 // usage: node burst_replay3.mjs DB calib | run
-import { readFileSync, existsSync } from "node:fs"; const D = "/root/burst/data/", WALLET = "4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2", MODE = process.argv.find((x) => /^(calib|run|filters|flow|coin|shadow|percoin|flowgrid|floorgrid|rebuy)$/.test(x)) || "run";
+import { readFileSync, existsSync } from "node:fs"; const D = "/root/burst/data/", WALLET = "4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2", MODE = process.argv.find((x) => /^(calib|run|filters|flow|coin|shadow|percoin|flowgrid|floorgrid|rebuy|whatif)$/.test(x)) || "run";
 const FROM = Date.parse("2026-12-14T00:00:00Z"), BOOKS_FROM = Date.parse("2026-12-14T12:30:00Z"), NEWRULE_T = Date.parse("2026-12-15T15:18:00Z"), SLOTS = 10, LAG = 250;
 const rd = (f) => readFileSync(D + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
 const med = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; }, q = (a, p) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; };
@@ -162,3 +162,14 @@ if (MODE === "rebuy") { // 16 Dec 10:00 owner: allow a 2nd / 3rd buy of a coin w
     console.log("  best: " + srt.slice(0, 8).map((x) => `${x.s} #${x.n} ${x.x.toFixed(2)}x ${x.pnl >= 0 ? "+" : ""}${x.pnl.toFixed(3)}`).join(" · ")); console.log("  worst: " + srt.slice(-6).map((x) => `${x.s} #${x.n} ${x.x.toFixed(2)}x ${x.pnl.toFixed(3)}`).join(" · "));
     const ex = {}; for (const x of v) ex[x.why] = (ex[x.why] || 0) + 1; console.log("  sold by: " + JSON.stringify(ex)); }
   console.log(`\nre-buy signals with no price recording to replay (outside the 2 h after-sale window): ${unmeasured}`); }
+
+if (MODE === "whatif") { // 16 Dec 10:17 owner: if we had bought Achi / Popcat at the EARLY price, would our exits have let us ride the run? args: mint earlyMcapUSD
+  const mint = process.argv.find((x) => x.length > 30 && /^[1-9A-HJ-NP-Za-km-z]+$/.test(x)), usdK = Number(process.argv.find((x) => /^\d+$/.test(x))), USD = 55;
+  const t0 = T.find((t) => t.mint === mint); if (!t0) { console.log("no trade for " + mint); process.exit(0); }
+  const L = byMint.get(mint) || [], entry = usdK / USD, syn = { ...t0, entry, tokens: t0.spent * 1e9 * 0.975 / (KMED * entry), buySlot: null };
+  const base = { floor: 0.65, quiet: 60e3 }, R = { "LIVE (65% stop · 3-min selling rule · 35% trail from 3x · quiet 60 s)": { ...base, trail: 0.35, arm: 3, flow: 0.3, flowWin: 180e3 },
+    "live without the selling rule": { ...base, trail: 0.35, arm: 3 }, "no selling rule, 50% trail from 3x": { ...base, trail: 0.5, arm: 3 }, "no selling rule, 65% trail from 3x": { ...base, trail: 0.65, arm: 3 },
+    "no selling rule, no quiet exit, 50% trail from 3x": { floor: 0.65, quiet: 864e5, trail: 0.5, arm: 3 }, "no selling rule, no quiet exit, 65% trail from 3x": { floor: 0.65, quiet: 864e5, trail: 0.65, arm: 3 }, "hold everything (stop only)": { floor: 0.65, quiet: 864e5, trail: 0.99, arm: 1e9 } };
+  console.log(`COIN ${mint} · real buy ${new Date(t0.fillT).toISOString().slice(11, 19)} at $${(t0.entry * USD / 1e3).toFixed(1)}K · what-if entry $${usdK / 1e3}K · recording ${new Date(L[0]?.t).toISOString().slice(11, 19)}–${new Date(L.at(-1)?.t).toISOString().slice(11, 19)} (${L.length} trades)`);
+  for (const [nm, Rr] of Object.entries(R)) { const z = sim(syn, Rr); console.log(`RULE | ${nm} | sold ${z.t === Infinity ? "never (still held at end of recording)" : new Date(z.t).toISOString().slice(11, 19)} at $${(z.p * USD / 1e3).toFixed(1)}K = ${(z.p / entry).toFixed(2)}x | by ${z.why} | ${z.pnl >= 0 ? "+" : ""}${z.pnl.toFixed(4)} SOL`); }
+  const px = []; let nextT = 0; for (const x of L) { px.push(x.price); if (px.length > 5) px.shift(); if (x.t >= nextT && px.length >= 3) { console.log(`P ${x.t} ${med(px).toFixed(2)}`); nextT = x.t + 20e3; } } }
