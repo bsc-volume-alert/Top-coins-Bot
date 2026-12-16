@@ -150,7 +150,7 @@ if (MODE === "floorgrid") { // 16 Dec 04:49 owner (Popcat: 65% stop sold at 0.35
     console.log(`${tot.toFixed(4).padStart(8)} | sold by the stop ${fl.length} (they lost ${fl.reduce((a, x) => a + x.z.pnl, 0).toFixed(4)}) | sold at 2x+ ${big.length}: ${big.map((x) => (x.t.symbol || x.t.mint.slice(0, 5)) + " " + (x.z.p / x.t.entry).toFixed(1) + "x").join(", ")} | ${nm}`); } }
 
 if (MODE === "rebuy") { // 16 Dec 10:00 owner: allow a 2nd / 3rd buy of a coin we already sold when it signals again? Replays every "already bought today" signal through TODAY'S exits.
-  const R = { floor: 0.65, quiet: 60e3, trail: 0.35, arm: 3, flow: 0.3, flowWin: 180e3 }, SIG = rd("engine.jsonl").filter((e) => e.kind === "signal-skipped" && /already bought/.test(e.why || "") && e.book !== "classic" && e.mint && e.price && (e.t ?? 0) >= FROM).sort((a, b) => a.t - b.t);
+  const R = { floor: 0.65, quiet: 60e3, trail: 0.35, arm: 3, flow: 0.3, flowWin: 180e3 }, SIG = readFileSync(D + "engine.jsonl", "utf8").split("\n").filter((l) => l.includes("already bought")).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((e) => e && e.kind === "signal-skipped" && /already bought/.test(e.why || "") && e.book !== "classic" && e.mint && e.price && (e.t ?? 0) >= FROM).sort((a, b) => a.t - b.t);
   const FEE = 0.975; let unmeasured = 0; const out = { 2: [], 3: [] };
   const firstClose = new Map(); for (const t of T) { const c = t.exitT ?? t.settledT; if (c && !firstClose.has(t.mint + new Date(t.t).toISOString().slice(0, 10))) firstClose.set(t.mint + new Date(t.t).toISOString().slice(0, 10), { c, sym: t.symbol || t.sym, t }); }
   for (const cap of [2, 3]) { const busyUntil = new Map(), count = new Map();
