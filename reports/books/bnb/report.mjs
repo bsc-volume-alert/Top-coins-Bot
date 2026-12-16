@@ -17,7 +17,7 @@ if (trades.length) { const s = [...trades].sort((a, b) => b.pnlUsd - a.pnlUsd); 
 // missed runners in the last H hours: first and highest price in the window, highest market cap (Flap supply 1e9)
 const from = now - H * 3600e3, bought = new Set(trades.map((r) => r.mint));
 const cands = db.prepare(`SELECT token, MIN(ts_ms) t0, MAX(price_usd) hi FROM trades WHERE ts_ms>? AND price_usd>0 GROUP BY token HAVING MAX(price_usd)*1e9 >= 50000`).all(from);
-const first = db.prepare("SELECT price_usd p FROM trades WHERE token=? AND ts_ms>=? AND price_usd>0 ORDER BY ts_ms LIMIT 1");
+const first = db.prepare("SELECT price_usd p FROM trades WHERE token=? AND ts_ms>=? AND price_usd>0 AND usd>=2.85 ORDER BY ts_ms LIMIT 1"); /* ignore dust trades — a $0.0001 first print gave "175,663,789x" */
 const orders = rd("orders.jsonl", 20000), eng = rd("engine.jsonl", 60000);
 const reason = (t) => { const o = orders.filter((z) => z.mint === t && z.t >= from - 3600e3).at(-1); if (o) return o.kind === "buy" ? "BOUGHT" : o.why;
   const e = eng.filter((z) => z.mint === t && /signal/.test(z.kind || "") && (z.recv || z.t) >= from - 3600e3).at(-1); if (e) return e.why || e.skipped || (e.kind === "signal" ? "signal sent to buy checks" : "signal");
