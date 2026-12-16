@@ -13,10 +13,13 @@ function changes(tokens, now) { const d = q(), out = {}; if (!d) return out; let
   for (const t of new Set(tokens)) { const c = chCache.get(t); if (c && now - c.at < 10000) { out[t] = c.v; continue; }
     try { const cur = st.get(t, now)?.p, at = (ms) => st.get(t, now - ms)?.p; const v = {}; if (cur) for (const [k, ms] of [["h1", 3600e3], ["h24", 86400e3], ["d7", 7 * 86400e3]]) { const p = at(ms); v[k] = p ? (cur / p - 1) * 100 : null; } out[t] = v; chCache.set(t, { at: now, v }); } catch {} }
   if (chCache.size > 5000) chCache.clear(); return out; }
+// for each linked coin: highest market cap and market cap now, from the recorded trades (Flap supply 1e9)
+function linkPx(links) { const d = q(), out = {}; if (!d) return out; try { const st = d.prepare("SELECT MAX(price_usd) hi, (SELECT price_usd FROM trades WHERE token=? AND price_usd>0 ORDER BY ts_ms DESC LIMIT 1) now FROM trades WHERE token=? AND ts_ms>=? AND price_usd>0");
+  for (const l of links) { const r = st.get(l.token, l.token, l.t); out[l.token] = { hiMc: r?.hi ? r.hi * 1e9 : null, nowMc: r?.now ? r.now * 1e9 : null }; } } catch {} return out; }
 function state() { const now = Date.now(); let live = {}; try { live = JSON.parse(readFileSync(DATA + "/live.json", "utf8")); } catch {}
-  const trades = jsonl("trades.jsonl"), orders = jsonl("orders.jsonl", 2000);
-  const toks = [...(live.fast || []).slice(0, 5).map((c) => c.token), ...(live.opens || []).map((o) => o.mint), ...trades.slice(-60).map((r) => r.mint)];
-  return { now, live, trades, orders, changes: changes(toks, now) }; }
+  const trades = jsonl("trades.jsonl"), orders = jsonl("orders.jsonl", 2000), xlinks = jsonl("xlinks.jsonl", 300);
+  const toks = [...(live.fast || []).slice(0, 5).map((c) => c.token), ...(live.opens || []).map((o) => o.mint), ...trades.slice(-60).map((r) => r.mint), ...xlinks.slice(-30).map((l) => l.token)];
+  return { now, live, trades, orders, xlinks, xlinkPx: linkPx(xlinks.slice(-30)), changes: changes(toks, now) }; }
 http.createServer((req, res) => { const u = new URL(req.url, "http://x");
   if (u.pathname === "/health") { res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify({ ok: true })); }
   if (!KEY) { res.writeHead(503); return res.end("no site key on the server — page closed"); }

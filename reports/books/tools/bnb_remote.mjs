@@ -11,7 +11,7 @@ import { readFileSync, existsSync, mkdirSync } from "node:fs"; import { execFile
 const D = "/root/bnb-burst", S = D + "/.ssh", KEY = S + "/orch_ed25519", here = dirname(fileURLToPath(import.meta.url)), cmd = process.argv[3], ip = process.argv[4];
 const env = (() => { const o = {}; try { for (const l of readFileSync(D + "/.env", "utf8").split("\n")) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*["']?([^"'\s#]+)/); if (m) o[m[1]] = m[2]; } } catch {} return o; })();
 const redact = (s) => { s = String(s); for (const v of Object.values(env)) if (v.length >= 8) s = s.split(v).join("[secret]"); return s.replace(/(https?|wss?):\/\/[^\s"'`)]+/g, "[url]"); };
-const say = (s) => { let t = redact(s); try { const g = GMGN(); if (g && g.length >= 8) t = t.split(g).join("[secret]"); } catch {} console.log(t); };
+const say = (s) => { let t = redact(s); try { for (const g of [GMGN(), XKEY()]) if (g && g.length >= 8) t = t.split(g).join("[secret]"); } catch {} console.log(t); };
 mkdirSync(S, { recursive: true, mode: 0o700 });
 if (cmd === "sshkey") { if (!existsSync(KEY)) execFileSync("ssh-keygen", ["-t", "ed25519", "-N", "", "-C", "bnb-orchestrator", "-f", KEY], { stdio: "ignore" }); say("PUBLIC key for the temporary droplet (safe to share):\n" + readFileSync(KEY + ".pub", "utf8").trim()); process.exit(0); }
 if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip || "")) { say("give the droplet's IPv4 address"); process.exit(0); }
@@ -25,8 +25,11 @@ const probe = () => { // the job runner extracts only this tool; read the probe 
 /* GMGN: owner 16 Dec 00:23 (explicit go-ahead: "just use the same [Solana] key… we paid for it") — the BNB bot uses the Solana bot's GMGN key,
    read here on the main server, copied over SSH to /root/bnb-burst/.env, never printed. Same lookup order as burst/run.mjs. */
 const fileEnv = (f) => { const o = {}; try { for (const l of readFileSync(f, "utf8").split("\n")) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*["']?([^"'\s#]+)/); if (m) o[m[1]] = m[2]; } } catch {} return o; };
+/* X / Twitter: owner 16 Dec 00:24 ("use my Twitter APIs") — the same twitterapi.io key the Solana Hype recorder uses (/root/montra-data/x.key or
+   TWITTERAPI_KEY), copied to /root/bnb-burst/.env by pushenv, never printed. */
+const XKEY = () => { let k = ""; try { k = readFileSync("/root/montra-data/x.key", "utf8").trim(); } catch {} return /^[A-Za-z0-9_-]{16,128}$/.test(k) ? k : ({ ...fileEnv("/root/jd/.env"), ...fileEnv("/root/burst/.env") }).TWITTERAPI_KEY || ""; };
 const GMGN = () => ({ ...fileEnv("/root/jd/.env"), ...fileEnv("/root/burst/.env") }).GMGN_API_KEY || fileEnv("/root/older/.env").GMGN_API_KEY || "";
-const ENVOUT = () => ["BNB_ALCHEMY_KEY", "CHAINSTACK_BSC_HTTPS", "CHAINSTACK_BSC_WSS", "BNB_SITE_KEY"].filter((k) => env[k]).map((k) => `${k}=${env[k]}`).join("\n") + "\n" + (GMGN() ? "GMGN_API_KEY=" + GMGN() + "\n" : "");
+const ENVOUT = () => ["BNB_ALCHEMY_KEY", "CHAINSTACK_BSC_HTTPS", "CHAINSTACK_BSC_WSS", "BNB_SITE_KEY"].filter((k) => env[k]).map((k) => `${k}=${env[k]}`).join("\n") + "\n" + (GMGN() ? "GMGN_API_KEY=" + GMGN() + "\n" : "") + (XKEY() ? "TWITTERAPI_KEY=" + XKEY() + "\n" : "");
 if (cmd === "setup") {
   say(ssh(`set -e; export DEBIAN_FRONTEND=noninteractive
 if ! command -v node >/dev/null || [ "$(node -v | cut -c2-3)" -lt 22 ]; then curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null 2>&1; apt-get install -y nodejs >/dev/null 2>&1; fi
@@ -60,7 +63,7 @@ sleep 8; pm2 jlist | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end"
 else if (cmd === "bnbrun") { const f = process.argv[5] || ""; if (!/^[a-z]+\.mjs$/.test(f) || ["run.mjs", "history.mjs"].includes(f)) { say("file must be a bnb/*.mjs tool"); process.exit(0); }
   const extra = process.argv.slice(6).filter((a) => /^[a-zA-Z0-9_.-]+$/.test(a)).join(" ");
   say(ssh(`cd /root/bnb-burst/repo && git fetch -q --depth 1 origin older-coins && git reset -q --hard origin/older-coins && cd reports/books/bnb && BNB_DIR=/root/bnb-burst timeout 600 node --no-warnings ${f} ${extra} 2>&1 | tail -60`, null, 700000)); }
-else if (cmd === "pushenv") say("keys copied: " + put("/root/bnb-burst/.env", ENVOUT()) + " (names: " + ["BNB_ALCHEMY_KEY", "CHAINSTACK_BSC_HTTPS", "CHAINSTACK_BSC_WSS", "BNB_SITE_KEY"].filter((k) => env[k]).concat(GMGN() ? ["GMGN_API_KEY"] : []).join(", ") + ")");
+else if (cmd === "pushenv") say("keys copied: " + put("/root/bnb-burst/.env", ENVOUT()) + " (names: " + ["BNB_ALCHEMY_KEY", "CHAINSTACK_BSC_HTTPS", "CHAINSTACK_BSC_WSS", "BNB_SITE_KEY"].filter((k) => env[k]).concat(GMGN() ? ["GMGN_API_KEY"] : []).concat(XKEY() ? ["TWITTERAPI_KEY"] : []).join(", ") + ")");
 else if (cmd === "webcheck") { let ext = "no answer"; try { const r = await fetch("http://" + ip + ":8795/health", { signal: AbortSignal.timeout(6000) }); ext = r.status + " " + (await r.text()).slice(0, 40); } catch (e) { ext = "unreachable from outside: " + e.message.slice(0, 60); }
   say("from the main server (outside): " + ext); say(ssh(`K=$(grep -E '^BNB_SITE_KEY=' /root/bnb-burst/.env | cut -d= -f2); curl -s -m 8 "http://127.0.0.1:8795/?k=$K" -o /tmp/bnbpage.html -w "page http %{http_code} · %{size_download} bytes\n"; grep -o 'Top 5 fast coins\|Open positions · [0-9]*\|Completed trades · [0-9]*\|NOT ARMED · DRY RUN\|NO WALLET\|ARMED · REAL ORDERS' /tmp/bnbpage.html | tr '\n' '|'; echo; ufw status 2>/dev/null | head -3; rm -f /tmp/bnbpage.html`)); }
 else if (cmd === "botstatus") say(ssh(`cd /root/bnb-burst/repo/reports/books/bnb && BNB_DIR=/root/bnb-burst node --no-warnings run.mjs status`));
