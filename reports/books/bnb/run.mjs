@@ -48,6 +48,9 @@ function czBuy(token) { const c = CZ.cands.get(token); if (!c || c.done) return;
   const sig = { mint: token, t: now, recv: now, price: null, book: "cz", matches: ["cz"], manual: true, buyers: c.buyers.size, net: c.net / SOL_USD, move: 0, windowS: Math.round((now - c.t) / 1000), trigger: "cz:" + lk.post, created: c.t, czPost: { user: lk.user, post: lk.post, term: lk.term, secsAfterPost: lk.secsAfterPost } };
   CZ.n++; CZ.bought++; e.syncDay(now); engine.shared.claims.add(token); e.pos = { mint: token, sig, entry: null, last: null, px: [], sinceFill: 0, opened: now }; e.onLog({ kind: "signal", ...sig }); log(`[cz] BUY → ${lk.symbol || lk.name} (@${lk.user} post, ${c.buyers.size} buyers)`); e.onBuy(e.pos); }
 setInterval(() => { const now = Date.now(); for (const [k, c] of CZ.cands) if (now - c.t > 900e3) CZ.cands.delete(k); }, 60000);
+/* a post that reaches us AFTER coins named after it were already launched (search delay): check every Flap coin created since the post, at once */
+const recentCreates = db.prepare("SELECT token, name, symbol, created_ts FROM tokens WHERE created_ts >= ? AND created_ts IS NOT NULL");
+XW.onPost = (p) => { try { for (const r of recentCreates.all(Math.floor(p.t / 1000) - 2)) { if (CZ.cands.has(r.token)) continue; const ms = r.created_ts * 1000; const lk = XW.created(r.token, r.name, r.symbol, Math.max(ms, p.t)); if (lk && lk.post === p.id) czCandidate(r.token, lk, ms); } } catch (e) { log("[cz] post check error: " + e.message); } };
 const feedState = { lastLive: 0 }, applyErr = { n: 0, last: null }; /* one bad event never drops the rest of its block */
 const feed = startFeed((blk) => { queue = queue.then(async () => { const now = Date.now();
     if (blk.live) { feedState.lastLive = now; engine.heartbeat(now, true); }

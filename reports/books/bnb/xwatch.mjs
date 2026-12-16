@@ -22,13 +22,26 @@ export class XWatch {
     try { const r = await fetch("https://api.twitterapi.io/twitter/tweet/advanced_search?" + new URLSearchParams({ query, queryType: "Latest" }), { headers: { "X-API-Key": this.key }, signal: AbortSignal.timeout(8000) });
       this.st.calls++; if (r.status === 402) throw new Error("twitterapi.io has no credits left"); if (r.status === 429) throw new Error("twitterapi.io rate limit"); const j = await r.json(); const tw = Array.isArray(j?.tweets) ? j.tweets : [];
       this.st.usd += Math.max(0.00015, tw.length * 0.00015); this.st.lastOk = Date.now(); this.st.paused = null;
-      for (const x of tw) { if (!x?.id || this.seen.has(x.id)) continue; this.seen.add(x.id); const t = Date.parse(x.createdAt) || Date.now(), p = { id: String(x.id), t, seenAt: Date.now(), user: x.author?.userName || "?", text: String(x.text || "").slice(0, 1000) };
-        this.posts.push(p); this.st.posts++; this.rec("xposts.jsonl", p); this.log(`[x] @${p.user}: ${p.text.slice(0, 100).replace(/\s+/g, " ")}`); }
+      for (const x of tw) this.addPost({ id: x?.id, t: Date.parse(x?.createdAt), user: x?.author?.userName, text: x?.text, via: "search" });
       this.posts = this.posts.filter((p) => Date.now() - p.t < 3600e3); if (this.seen.size > 5000) this.seen = new Set(this.posts.map((p) => p.id)); }
     catch (e) { this.st.errors++; this.st.lastErr = String(e.message).slice(0, 80).split(this.key).join("[key]"); } }
+  /** one new post (from the live stream or the search) → kept 60 min, logged, and handed to onPost (the CZ book checks coins ALREADY launched since the post) */
+  addPost({ id, t, user, text, via }) { if (!id || this.seen.has(String(id))) return; this.seen.add(String(id)); const p = { id: String(id), t: Number.isFinite(t) ? t : Date.now(), seenAt: Date.now(), user: user || "?", text: String(text || "").slice(0, 1000), via };
+    this.posts.push(p); this.st.posts++; this.st.lastPostDelayMs = p.seenAt - p.t; this.rec("xposts.jsonl", p); this.log(`[x] @${p.user} (${via}, ${Math.round((p.seenAt - p.t) / 100) / 10} s after posting): ${p.text.slice(0, 100).replace(/\s+/g, " ")}`); try { this.onPost?.(p); } catch {} }
+  /** twitterapi.io live stream of the monitored accounts (Stream page): wss://ws.twitterapi.io/twitter/tweet/websocket, header x-api-key. One connection per key;
+   *  after a drop wait ≥ 90 s (their rule). The 4-s search keeps running as the backup. */
+  async stream() { if (!this.key) return; let WS; try { WS = (await import("ws")).default; } catch (e) { this.st.streamErr = "ws package missing"; return; }
+    const go = () => { const ws = new WS("wss://ws.twitterapi.io/twitter/tweet/websocket", { headers: { "x-api-key": this.key } }); let ping;
+      ws.on("open", () => { this.st.stream = "connected"; this.st.streamSince = Date.now(); ping = setInterval(() => { try { ws.ping(); } catch {} }, 40000); });
+      ws.on("message", (buf) => { let m; try { m = JSON.parse(String(buf)); } catch { return; } this.st.streamLast = Date.now();
+        if (m.event_type === "fast_tweet") { const x = m.tweet || m.data || m; this.addPost({ id: x.id, t: Number(x.created_ms) || Date.now(), user: x.screen_name, text: x.text, via: "stream" }); }
+        else if (m.event_type === "tweet") for (const x of m.tweets || []) this.addPost({ id: x.id, t: Date.parse(x.createdAt), user: x.author?.username || x.author?.userName, text: x.text, via: "stream" }); });
+      ws.on("close", (code) => { clearInterval(ping); this.st.stream = "closed " + code; this.st.streamDrops = (this.st.streamDrops || 0) + 1; setTimeout(go, code === 1008 ? 300e3 : code === 1013 ? 65e3 : 95e3); });
+      ws.on("error", (e) => { this.st.streamErr = String(e.message || e).slice(0, 80).split(this.key).join("[key]"); }); };
+    go(); }
   /** called for every Flap coin created: is it named after a recent watched post? */
   created(token, name, symbol, ms) { for (const p of this.posts) { if (ms < p.t || ms - p.t > 3600e3) continue; const term = matchTerm(p.text, name, symbol); if (!term) continue;
       const l = { t: ms, token, name, symbol, term, post: p.id, user: p.user, secsAfterPost: Math.round((ms - p.t) / 1000), text: p.text.slice(0, 200) }; this.st.links++; this.rec("xlinks.jsonl", l); this.log(`[x] LINKED ${symbol || name} ← @${p.user} post (+${l.secsAfterPost} s, "${term}")`); return l; } return null; }
-  start() { this.timer = setInterval(() => this.poll().catch(() => {}), this.everyMs); setInterval(() => this.save(), 30000); return this; }
+  start() { this.stream().catch(() => {}); this.timer = setInterval(() => this.poll().catch(() => {}), this.everyMs); setInterval(() => this.save(), 30000); return this; }
   status() { return { ...this.st, watching: WATCH, recentPosts: this.posts.slice(-10).map((p) => ({ t: p.t, user: p.user, text: p.text.slice(0, 160) })) }; }
 }

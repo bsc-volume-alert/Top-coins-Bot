@@ -1,1 +1,1 @@
-{"name":"bnb-burst","private":true,"type":"module","dependencies":{"ethers":"6.17.0"}}
+{"name":"bnb-burst","private":true,"type":"module","dependencies":{"ethers":"6.17.0","ws":"8.18.0"}}
