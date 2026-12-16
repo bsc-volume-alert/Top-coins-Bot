@@ -31,7 +31,7 @@ let wallet = null, sender = null; try { if (existsSync(WALLET_FILE)) { wallet = 
 if (wallet) { engine.addTraders((e, k) => new Trader({ wallet, sender, engine: e, dir: DATA, flag: DIR + "/LIVE", log, gmgn: GM, tokenRow: freshRow, cfg: { posFile: k ? `position-${k + 1}.json` : "position.json" } })); log("[bnb] positions: " + (await engine.init())); }
 else for (const e of engine.engines) e.onBuy = () => e.buyFailed("no wallet on the server yet — signal recorded only");
 /* CZ day limit counts only buys actually sent (16 Dec 07:38: refusals were counted and used up the 10) */
-for (const e of engine.engines) { const ob = e.bought.bind(e); e.bought = (m, t) => { if (e.pos?.sig?.book === "cz") { const d = new Date().toISOString().slice(0, 10); if (CZ.day !== d) { CZ.day = d; CZ.n = 0; } CZ.n++; CZ.bought++; } return ob(m, t); }; }
+for (const e of engine.engines) { const ob = e.bought.bind(e); e.bought = (m, t) => { if (e.pos?.sig?.book === "cz" && !e.pos.czCounted) { e.pos.czCounted = true; const d = new Date().toISOString().slice(0, 10); if (CZ.day !== d) { CZ.day = d; CZ.n = 0; } CZ.n++; CZ.bought++; } return ob(m, t); }; }
 /* CZ BOOK (owner 16 Dec 01:56–01:57): a Flap coin launched within 15 min of a post by CZ, He Yi, Binance, BNB Chain, Flap, Four.meme or Genius,
    named after a word in that post, is bought even if under 30 min old — EVERY matching coin ("vamps are part of the game"), then the normal exit.
    Default trigger (mode buyers3): once 3+ different wallets have bought it with net buying (seconds after launch); BNB_CZ_MODE=now buys at launch.
@@ -43,7 +43,7 @@ function czCandidate(token, lk, t, inBlock = true) { CZ.cands.set(token, { lk, t
 function czTrade(tr) { const c = CZ.cands.get(tr.mint); if (!c || c.done) return; if (tr.t - c.t > 300e3) { c.done = true; return czSkip(tr.mint, "no 3 buyers within 5 min of launch"); }
   if (tr.buy) c.buyers.add(tr.owner); c.net += tr.buy ? tr.usd : -tr.usd; if (c.buyers.size >= 3 && c.net > 0) czBuy(tr.mint); }
 function czBuy(token) { const c = CZ.cands.get(token); if (!c || c.done) return; c.done = true; const day = new Date().toISOString().slice(0, 10); if (CZ.day !== day) { CZ.day = day; CZ.n = 0; }
-  if (!wallet) return czSkip(token, "no wallet"); if (CZ.n >= CZ.maxDay) return czSkip(token, `day limit (${CZ.maxDay} CZ buys)`);
+  if (!wallet) return czSkip(token, "no wallet"); const czPend = engine.engines.filter((x) => x.pos?.sig?.book === "cz" && !x.pos.czCounted).length; if (CZ.n + czPend >= CZ.maxDay) return czSkip(token, `day limit (${CZ.maxDay} CZ buys)`); /* 16 Dec 12:22 fix: buys still in flight count too — 3 copies at once went past the limit */
   if (engine.shared.claims.has(token)) return czSkip(token, "already held");
   const k = engine.engines.findIndex((e, i) => i < SLOTS && !e.pos && !engine.traders[i]?.p); if (k < 0) return czSkip(token, "all slots busy");
   const e = engine.engines[k], now = Date.now(), lk = c.lk;
