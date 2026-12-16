@@ -76,7 +76,7 @@ export class Trader {
       if (r.tax_bps == null) return { why: "coin tax not known" }; if (r.tax_bps > this.cfg.maxTaxBps) return { why: `coin tax ${(r.tax_bps / 100).toFixed(1)}% (max ${this.cfg.maxTaxBps / 100}%)` }; }
     return { route: "flap", spender: A.FLAP }; }
   status() { const p = this.p, ep = this.engine.pos; return { armed: this.armed(), paused: this.paused || this.tx.stuck, bal: this.bal, address: this.address, dayPnl: this.engine.dayPnl,
-    open: p ? { mint: p.mint, sym: p.sym, state: p.state, route: p.route, entry: ep?.entry ?? p.entry, last: ep?.last ?? null, high: ep?.high ?? null, fillT: p.fillT, stakeBnb: p.spentWei ? bnbOf(p.spentWei) : null, stakeUsd: p.stakeUsd, tokens: p.tokens, book: p.signal?.book, exitWhy: ep?.exitWhy || p.exitWhy || null, created: p.created, buyHash: p.buyHash } : null }; }
+    open: p ? { mint: p.mint, sym: p.sym, state: p.state, route: p.route, entry: ep?.entry ?? p.entry, last: ep?.last ?? null, high: ep?.high ?? null, fillT: p.fillT, stakeBnb: p.spentWei ? bnbOf(p.spentWei) : null, stakeUsd: p.stakeUsd, tokens: p.tokens, book: p.signal?.early ? p.signal.book + "+early" : p.signal?.book, exitWhy: ep?.exitWhy || p.exitWhy || null, created: p.created, buyHash: p.buyHash } : null }; }
 
   async onBuy(pos) { const sg = pos.sig, now = Date.now(), mint = pos.mint;
     if (this.p) return this.engine.buyFailed("slot busy");
