@@ -1,1 +1,1 @@
-bnb0564 bnb_remote.mjs DB bnbrun 159.223.121.179 orders.mjs 80
+kq0887v burst_flag.mjs DB on cac2fc98969bf6106b270adb6fb3c5ddd0189291 carry-all
