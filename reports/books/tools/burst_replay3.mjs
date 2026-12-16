@@ -10,7 +10,7 @@
 //  7. Portfolio limits: 10 slots — a trade is dropped if the replay still holds 10 coins at its buy time; a coin still held by the replay blocks its re-buy.
 //  8. 5 vs 10 min time exit with the 25% trail starting at 1.5x and at 2x.
 // usage: node burst_replay3.mjs DB calib | run
-import { readFileSync, existsSync } from "node:fs"; const D = "/root/burst/data/", WALLET = "4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2", MODE = process.argv.find((x) => /^(calib|run|filters|flow|coin|shadow|percoin|flowgrid|floorgrid)$/.test(x)) || "run";
+import { readFileSync, existsSync } from "node:fs"; const D = "/root/burst/data/", WALLET = "4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2", MODE = process.argv.find((x) => /^(calib|run|filters|flow|coin|shadow|percoin|flowgrid|floorgrid|rebuy)$/.test(x)) || "run";
 const FROM = Date.parse("2026-12-14T00:00:00Z"), BOOKS_FROM = Date.parse("2026-12-14T12:30:00Z"), NEWRULE_T = Date.parse("2026-12-15T15:18:00Z"), SLOTS = 10, LAG = 250;
 const rd = (f) => readFileSync(D + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
 const med = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; }, q = (a, p) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; };
@@ -148,3 +148,17 @@ if (MODE === "floorgrid") { // 16 Dec 04:49 owner (Popcat: 65% stop sold at 0.35
   const S = T.filter((t) => t.t >= FROM2 && !manual(t)); console.log(`trades since ${new Date(FROM2).toISOString().slice(5, 16)} UTC: ${S.length} (all run with the 3-min selling rule)`);
   for (const [nm, Rr] of Object.entries(R)) { const v = S.map((t) => ({ t, z: sim(t, Rr) })), tot = v.reduce((a, x) => a + x.z.pnl, 0), fl = v.filter((x) => x.z.why === "floor"), big = v.filter((x) => x.z.p / x.t.entry >= 2);
     console.log(`${tot.toFixed(4).padStart(8)} | sold by the stop ${fl.length} (they lost ${fl.reduce((a, x) => a + x.z.pnl, 0).toFixed(4)}) | sold at 2x+ ${big.length}: ${big.map((x) => (x.t.symbol || x.t.mint.slice(0, 5)) + " " + (x.z.p / x.t.entry).toFixed(1) + "x").join(", ")} | ${nm}`); } }
+
+if (MODE === "rebuy") { // 16 Dec 10:00 owner: allow a 2nd / 3rd buy of a coin we already sold when it signals again? Replays every "already bought today" signal through TODAY'S exits.
+  const R = { floor: 0.65, quiet: 60e3, trail: 0.35, arm: 3, flow: 0.3, flowWin: 180e3 }, SIG = rd("engine.jsonl").filter((e) => e.kind === "signal-skipped" && /already bought/.test(e.why || "") && e.book !== "classic" && e.mint && e.price && (e.t ?? 0) >= FROM).sort((a, b) => a.t - b.t);
+  const FEE = 0.975; let unmeasured = 0; const out = { 2: [], 3: [] };
+  const firstClose = new Map(); for (const t of T) { const c = t.exitT ?? t.settledT; if (c && !firstClose.has(t.mint + new Date(t.t).toISOString().slice(0, 10))) firstClose.set(t.mint + new Date(t.t).toISOString().slice(0, 10), { c, sym: t.symbol || t.sym, t }); }
+  for (const cap of [2, 3]) { const busyUntil = new Map(), count = new Map();
+    for (const e of SIG) { const day = new Date(e.t).toISOString().slice(0, 10), key = e.mint + day, fc = firstClose.get(key); if (!fc || e.t < fc.c) continue; const n = count.get(key) || 1; if (n >= cap) continue; if (e.t < (busyUntil.get(key) || 0)) continue;
+      const L = byMint.get(e.mint) || [], fillT = e.t + 1000, entry = rawAt(L, fillT) ?? e.price, syn = { mint: e.mint, t: e.t, fillT, entry, spent: 0.05, tokens: 0.05 * 1e9 * FEE / (KMED * entry), buySlot: null };
+      const end = coverEnd(syn); if (!(end > fillT + 60e3)) { if (cap === 3) unmeasured++; continue; }
+      const z = sim(syn, R); count.set(key, n + 1); busyUntil.set(key, z.t === Infinity ? Infinity : z.t); out[cap].push({ s: fc.sym || e.mint.slice(0, 6), n: n + 1, t: e.t, mc: e.price, x: z.p / entry, pnl: z.pnl, why: z.why, book: e.book }); } }
+  for (const cap of [2, 3]) { const v = out[cap], tot = v.reduce((a, x) => a + x.pnl, 0), srt = [...v].sort((a, b) => b.pnl - a.pnl); console.log(`\nMAX ${cap} BUYS PER COIN PER DAY → extra re-buys ${v.length} · total ${tot.toFixed(4)} SOL · won ${v.filter((x) => x.pnl > 0).length} · sold at 2x+ ${v.filter((x) => x.x >= 2).length} · without the best one ${(tot - (srt[0]?.pnl ?? 0)).toFixed(4)}`);
+    console.log("  best: " + srt.slice(0, 8).map((x) => `${x.s} #${x.n} ${x.x.toFixed(2)}x ${x.pnl >= 0 ? "+" : ""}${x.pnl.toFixed(3)}`).join(" · ")); console.log("  worst: " + srt.slice(-6).map((x) => `${x.s} #${x.n} ${x.x.toFixed(2)}x ${x.pnl.toFixed(3)}`).join(" · "));
+    const ex = {}; for (const x of v) ex[x.why] = (ex[x.why] || 0) + 1; console.log("  sold by: " + JSON.stringify(ex)); }
+  console.log(`\nre-buy signals with no price recording to replay (outside the 2 h after-sale window): ${unmeasured}`); }
