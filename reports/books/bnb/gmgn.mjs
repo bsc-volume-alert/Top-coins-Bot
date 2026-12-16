@@ -37,6 +37,13 @@ export class Gmgn {
     const missing = []; if (vals.top10 == null) missing.push("top 10 holder share"); if (lim.bundle != null && vals.bundle == null) missing.push("bundler share");
     if (missing.length) return done("GMGN gave no " + missing.join(" / "), "partial_data");
     return done(null); }
+  /** the coin's X link as GMGN has it (a post, an account or a community) → full URL, or null. Background only, at most one call every 2 s. */
+  async xlink(token) { if (!this.key) return null; this.xmap ??= new Map(); const h = this.xmap.get(token); if (h && (h.url || Date.now() - h.at < 600e3)) return h.url;
+    if (Date.now() < (this.nextX || 0) || Date.now() < this.pausedUntil) return h?.url ?? null; this.nextX = Date.now() + 2000;
+    try { const v = this.cache.get(token)?.v || (await this.get(token, AbortSignal.timeout(4000))); const raw = String(v?.link?.twitter_username ?? "").trim();
+      const url = !raw ? null : /^https?:\/\//i.test(raw) ? raw.replace(/^https?:\/\/(www\.)?twitter\.com/i, "https://x.com") : /^@?[A-Za-z0-9_]{1,15}$/.test(raw) ? "https://x.com/" + raw.replace(/^@/, "") : null;
+      this.xmap.set(token, { at: Date.now(), url }); if (this.xmap.size > 3000) this.xmap.delete(this.xmap.keys().next().value); return url; } catch { this.xmap.set(token, { at: Date.now() - 540e3, url: null }); return null; } }
+  xlinks() { return Object.fromEntries([...(this.xmap || new Map())].filter(([, v]) => v.url).map(([k, v]) => [k, v.url])); }
   info(token) { const v = this.cache.get(token)?.v; return v ? { sym: v.symbol || null, twitter: String(v.link?.twitter_username ?? "").trim() || null } : null; }
   status() { return { ...this.st, key: !!this.key }; }
 }

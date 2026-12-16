@@ -34,5 +34,5 @@ http.createServer((req, res) => { const u = new URL(req.url, "http://x");
       mkdirSync(DATA + "/cmd", { recursive: true }); const f = DATA + "/cmd/" + Date.now() + "-" + randomUUID().slice(0, 8) + ".json"; writeFileSync(f + ".tmp", JSON.stringify({ action: "sell", mint, frac, t: Date.now() })); renameSync(f + ".tmp", f);
       return res.end(JSON.stringify({ ok: true, why: (frac === 1 ? "SELL 100%" : "SELL 50%") + " sent to the bot — it sells within a few seconds" })); }
     if (u.pathname === "/api") { res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" }); const s = state(); return res.end(JSON.stringify({ ...s, orders: s.orders.slice(-200) })); }
-    res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }); res.end(render(state())); }
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }); const st = state(); st.stake = u.searchParams.get("stake") || "real"; st.key = KEY; res.end(render(st)); }
   catch (e) { res.writeHead(500); res.end("page error"); console.error("[view]", e.message); } }).listen(PORT, "0.0.0.0", () => console.log("bnb-view on port " + PORT + (KEY ? "" : " — NO SITE KEY: page closed")));

@@ -24,8 +24,9 @@ const sgn = (v, d = 2) => (v == null || !Number.isFinite(v) ? "–" : (v >= 0 ? 
 const mc = (v) => (v == null || !Number.isFinite(v) ? "–" : v >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : v >= 1e3 ? "$" + (v / 1e3).toFixed(1) + "K" : "$" + v.toFixed(0));
 const pct = (v) => (v == null || !Number.isFinite(v) ? '<span class="mut">–</span>' : `<span class="${v >= 0 ? "up" : "dn"}">${v >= 0 ? "+" : ""}${v.toFixed(v > 999 ? 0 : 1)}%</span>`);
 const age = (created, t) => { if (!created) return "–"; const h = (t - created) / 3600e3; return h < 1 ? Math.round(h * 60) + " min" : h < 48 ? h.toFixed(1) + " h" : (h / 24).toFixed(1) + " d"; };
-const links = (a) => `<span class="lk"><a href="https://gmgn.ai/bsc/token/${a}" target=_blank rel=noopener>GMGN</a><a href="https://dexscreener.com/bsc/${a}" target=_blank rel=noopener>DEX</a><a href="https://bscscan.com/token/${a}" target=_blank rel=noopener>BscScan</a></span>`;
-const coin = (a, sym) => `<a class=coin href="https://gmgn.ai/bsc/token/${a}" target=_blank rel=noopener>${esc(sym || a.slice(0, 6) + "…" + a.slice(-4))}</a>`;
+let XL = {}; /* coin → its X post/account from GMGN (set by render) */
+const links = (a) => `<span class="lk"><a href="https://axiom.trade/t/${a}?chain=bnb" target=_blank rel=noopener>Axiom</a><a href="https://fomo.family/tokens/bsc/${a}" target=_blank rel=noopener>FOMO</a>${XL[a] ? `<a class=x href="${esc(XL[a])}" target=_blank rel=noopener>X post</a>` : `<a href="https://x.com/search?q=${a}&amp;f=live" target=_blank rel=noopener>X search</a>`}<a href="https://bscscan.com/token/${a}" target=_blank rel=noopener>BscScan</a></span>`;
+const coin = (a, sym) => `<a class=coin href="https://axiom.trade/t/${a}?chain=bnb" target=_blank rel=noopener>${esc(sym || a.slice(0, 6) + "…" + a.slice(-4))}</a>`;
 const table = (head, rows, empty) => rows.length ? `<div class="tbl scroll"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>` : `<p class="mut">${empty}</p>`;
 export const BOOKS = {
   independent: ["INDEPENDENT GROWTH", ["Everything Momentum needs, plus wallet checks: 80%+ unconnected buyer groups, no group over 25% of buying, 3+ established groups holding, 60%+ of buyers still holding, net holder growth ≥ 50% of buyers", "Needs 30 min of wallet history first — on BNB the holder checks are not available yet, so this book rarely qualifies (the coin falls to Momentum)"]],
@@ -37,7 +38,13 @@ const ALL = ["coin 30 min old or more · ONE buy of a coin a day · trades under
   "EXIT = Solana 1.7.2 (16 Dec 01:42): sell if 65% below our buy · from 3 min after the buy, sell when the last 3 minutes' selling is 30%+ above buying · once 3x, sell 35% off the high · no trades for 60 s → sell · no time exit"];
 const bookOf = (r) => r.signal?.book || "momentum";
 export function render(s) {
-  const now = s.now || Date.now(), L = s.live || {}, trades = s.trades || [], won = (r) => r.pnlUsd > 0, ch = s.changes || {};
+  const now = s.now || Date.now(), L = s.live || {}, ch = s.changes || {}; XL = L.xlinks || {};
+  /* owner 16 Dec 01:53: what-if stake buttons — show every result as if each buy had been 0.05 / 0.15 / 0.25 BNB (profit % × that stake).
+     Scaling is approximate: a bigger buy moves a small coin's price more, so real results at bigger stakes would be somewhat worse. */
+  const STAKES = [["real", "Real ($3)"], ["0.05", "0.05 BNB"], ["0.15", "0.15 BNB"], ["0.25", "0.25 BNB"]], sk = STAKES.some(([k]) => k === s.stake) ? s.stake : "real";
+  const scale = (r) => (sk === "real" ? r.pnlUsd : r.pct != null ? (r.pct / 100) * Number(sk) * (L.bnbUsd || r.bnbUsd || 0) : null);
+  const trades = (s.trades || []).map((r) => ({ ...r, pnlUsd: scale(r) })), won = (r) => r.pnlUsd > 0;
+  const stakeBar = `<div class=kp style="margin-bottom:8px"><span class=lab>Show results as if each buy were:</span>${STAKES.map(([k, lab]) => `<a href="?k=${encodeURIComponent(s.key || "")}&amp;stake=${k}" class="pill ${k === sk ? "win" : "na"}" style="text-decoration:none">${lab}${k !== "real" && L.bnbUsd ? " ≈ $" + Math.round(Number(k) * L.bnbUsd) : ""}</a>`).join(" ")}${sk !== "real" ? ' <span class=dn>WHAT-IF — not real money</span>' : ""}</div>`;
   const armed = !!L.armed, mode = !L.wallet ? '<span class="mode warn">NO WALLET</span>' : armed ? '<span class="mode live">ARMED · REAL ORDERS</span>' : '<span class="mode sim">NOT ARMED · DRY RUN</span>';
   const stale = !L.now || now - L.now > 5000;
   const head = `<header><div><h1>BNB NEWS-BURST</h1><div id=sub>Flap + PancakeSwap V2 · real $${L.cfg?.stakeUsd ?? 3} buys · BNB ${usd(L.bnbUsd)} · UK ${ukT(now)}${stale ? ' · <b class="dn">BOT DATA STALE</b>' : ""}</div></div><div>${mode}</div></header>`;
@@ -64,7 +71,7 @@ export function render(s) {
     <div class="kp mut" style="margin-top:6px">${Object.entries(b).sort((x, y) => y[1] - x[1]).slice(0, 8).map(([k, v]) => `<span>${esc(k)}: ${v}</span>`).join("")}</div></section>`;
   const alerts = (L.alerts || []).slice(-8).reverse().map((a) => `<div class=small>${ukT(a.t)} · ${esc(a.text)}</div>`).join("");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>BNB news-burst</title><style>${CSS}</style></head><body>${head}<main>
-    <section class=card id=pnl><h2>Profit after all fees (real money)</h2><div class=grid4>${strip}</div></section>
+    <section class=card id=pnl><h2>Profit after all fees ${sk === "real" ? "(real money)" : "(what-if at " + sk + " BNB a buy)"}</h2>${stakeBar}<div class=grid4>${strip}</div></section>
     <section class=card id=exit><h2>Exit rule (every book · same as Solana 1.7.2, 16 Dec 01:42)</h2><div class=grid4><div><div class=lab>Floor</div><div class=big>−65%</div><div class=small>sell if 65% below our buy</div></div><div><div class=lab>Selling pressure</div><div class=big>+30% / 3 min</div><div class=small>from 3 min after the buy: sell when the last 3 minutes' selling is 30%+ above buying</div></div><div><div class=lab>Runner</div><div class=big>3x → 35%</div><div class=small>once the coin reaches 3x, sell 35% off its high</div></div><div><div class=lab>Quiet</div><div class=big>60 s</div><div class=small>no trades for 60 s → sell</div></div></div><div class=small>No time exit. One buy per coin a day. Stop price = middle of the last five trades, at least three trades after our buy.</div></section>
     ${fast}${open}${completed}
     <section class=card><h2>Rules for every book</h2><ul class=rule>${ALL.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>

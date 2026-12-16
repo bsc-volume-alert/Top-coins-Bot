@@ -39,6 +39,8 @@ const feed = startFeed((blk) => { queue = queue.then(async () => { const now = D
   (n) => { reorgs.push({ n, at: Date.now() }); if (reorgs.length > 50) reorgs.shift(); strategy.reset(); });
 setInterval(() => { const now = Date.now(); engine.gate = now - feedState.lastLive > 2000 ? "feed behind or silent (over 2 s) — no new buys" : null; engine.tick(now); }, 200);
 setInterval(() => { for (const t of engine.traders) t.refreshBal().catch(() => {}); }, 15000);
+/* website X links (owner 16 Dec 01:53): the coin's X post/account from GMGN for coins on the page — background, one GMGN call every 2 s at most */
+setInterval(() => { const want = [...fastCoins(5).map((c) => c.token), ...(wallet ? (engine.status().opens || []).map((o) => o.mint) : []), ...signals.slice(-10).map((x) => x.mint)]; for (const t of want) if (!GM.xmap?.has(t)) { GM.xlink(t).catch(() => {}); break; } }, 2500);
 // website buttons → data/cmd/<id>.json  { action: "sell", mint, frac: 1 | 0.5 }  (the website writes them; only the bot trades)
 mkdirSync(DATA + "/cmd", { recursive: true });
 setInterval(() => { let files = []; try { files = readdirSync(DATA + "/cmd").filter((f) => f.endsWith(".json")); } catch {} for (const f of files) { let c = null; try { c = JSON.parse(readFileSync(DATA + "/cmd/" + f, "utf8")); } catch {} try { unlinkSync(DATA + "/cmd/" + f); } catch {}
@@ -55,7 +57,7 @@ const LIVE = DATA + "/live.json";
 setInterval(() => { try { const now = Date.now(), f = feed.stats(), st = wallet ? engine.status() : { armed: false, paused: "no wallet yet", bal: null, opens: [] };
   const live = { now, version: VERSION, bnbUsd: px.bnb, wallet: wallet?.address || null, armed: !!st.armed, paused: st.paused || null, bal: st.bal ?? null, dayPnlUsd: engine.dayPnl * SOL_USD, opens: st.opens || [], slots: SLOTS,
     feed: { lastLiveAgo: now - feedState.lastLive, p95: f.p95, behind: f.behind, csHealthy: f.csHealthy, fallbackOn: f.fallbackOn, lastBlock: f.lastBlock }, fast: fastCoins(10).map((c) => ({ ...c, created: tokenRow(c.token)?.created_ts ? tokenRow(c.token).created_ts * 1000 : null, graduated: !!tokenRow(c.token)?.graduated, tax: tokenRow(c.token)?.tax_bps ?? null })),
-    signals: signals.slice(-80), alerts: alerts.slice(-20), gmgn: GM.status(), x: XW.status(), strategy: strategy.status([]), engine: { signals: engine.st.signals, eligible: engine.st.eligible, blocked: engine.st.blocked, ready: strategy.since != null, gate: engine.gate },
+    signals: signals.slice(-80), alerts: alerts.slice(-20), gmgn: GM.status(), x: XW.status(), xlinks: GM.xlinks(), strategy: strategy.status([]), engine: { signals: engine.st.signals, eligible: engine.st.eligible, blocked: engine.st.blocked, ready: strategy.since != null, gate: engine.gate },
     cfg: { stakeUsd: TCFG.stakeUsd, maxTaxBps: TCFG.maxTaxBps, maxLossPct: TCFG.maxLossPct, buySlip: TCFG.buySlip, sellSlips: TCFG.sellSlips, dayLossUsd: DAY_LOSS_USD, perHour: PER_HOUR, slots: SLOTS, solUsd: SOL_USD, exit: LIVE_EXIT, quietS: BCFG.quietMs / 1000, minAgeMin: BCFG.minAgeMs / 60000, perCoinDay: BCFG.maxPerCoinDay, suspended: [...SUSPENDED] } };
   writeFileSync(LIVE + ".tmp", JSON.stringify(live)); renameSync(LIVE + ".tmp", LIVE); } catch (e) { console.error("[live]", e.message); } }, 1000);
 setInterval(() => { const f = feed.stats(); console.log(`[1m] blocks ${f.blocks} live ${f.live} hist ${f.history} p95 ${f.p95}ms behind ${f.behind} trades ${ss.trades} usd ${Math.round(ss.usd)} creates ${ss.creates} grads ${ss.grads}`); }, 60000);
