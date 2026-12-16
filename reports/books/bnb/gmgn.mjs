@@ -1,10 +1,10 @@
 // GMGN filter for BNB buys — the Solana bot's check624 (burst/record.mjs) with chain "bsc". Same limits as Solana, by the coin's age:
-//   under 6 h and 6–24 h: top 10 holders ≥ 14%, bundlers ≥ 5%, Twitter/X link on GMGN · 24 h+: top 10 ≥ 9%, Twitter/X link.
+//   under 6 h and 6–24 h: top 10 holders ≥ 14%, bundlers ≥ 5% · 24 h+: top 10 ≥ 9%. (Twitter-link rule dropped 16 Dec, as Solana.)
 // Solana's "total fees" limit is NOT copied (GMGN reports fees very differently on BNB) — the value is recorded only.
 // Same failure rules: 1.5 s budget, one retry, a reading under 10 minutes old is used if GMGN fails; no reading → no buy (reason recorded).
 // The GMGN key is read from /root/bnb-burst/.env (GMGN_API_KEY), never printed.
 import { appendFileSync } from "node:fs"; import { randomUUID } from "node:crypto";
-export const LIM06 = { top10: 0.14, bundle: 0.05, twitter: true }, LIM624 = { top10: 0.14, bundle: 0.05, twitter: true }, LIM24 = { top10: 0.09, bundle: null, twitter: true };
+export const LIM06 = { top10: 0.14, bundle: 0.05, twitter: false }, LIM624 = { top10: 0.14, bundle: 0.05, twitter: false }, LIM24 = { top10: 0.09, bundle: null, twitter: false }; /* 16 Dec 01:51 owner: copy Solana 1.7.2 — "no Twitter link" rule dropped (Solana 15 Dec 20:40) */
 export const limFor = (ageH) => (ageH < 6 ? LIM06 : ageH < 24 ? LIM624 : LIM24);
 const fig = (v) => { const n = Number(v); return v == null || v === "" || !Number.isFinite(n) ? null : n; };
 export class Gmgn {

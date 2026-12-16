@@ -1,4 +1,4 @@
-/* COPIED UNCHANGED from reports/books/burst/strategy.mjs (Solana news-burst, commit 171e1a71, 15 Dec 2026) so BNB runs the identical rules. BNB feeds it amounts in SOL-equivalent (USD ÷ 57, the agreed fixed rate). Re-copy to follow Solana changes. */
+/* COPIED UNCHANGED from reports/books/burst/strategy.mjs (Solana news-burst 1.7.2, commit 21ddba53, 16 Dec 2026 01:51 — owner: "go copy that") so BNB runs the identical rules. BNB feeds it amounts in SOL-equivalent (USD ÷ 57, the agreed fixed rate). */
 // One five-minute tape per mint shared by all live slots. Timestamps are milliseconds.
 // Only use facts available at the decision. No network requests or trading in this file.
 import { BCFG, LIVE_EXIT } from "./engine.mjs";
@@ -17,7 +17,7 @@ export const BOOK_RULES = Object.freeze({
 export const WINDOWS = [3, 10, 30, 60, 300].map(seconds => ({
   seconds, books: Object.entries(BOOK_RULES).filter(([, r]) => r.windows.includes(seconds)).map(([k]) => k)
 }));
-export const EXIT = { stop: BCFG.stop, trail: BCFG.trail, quietMs: BCFG.quietMs, floorStop: LIVE_EXIT.floorStop, trailFrom: LIVE_EXIT.trailFrom, timeMs: LIVE_EXIT.timeMs, timeArm: LIVE_EXIT.timeArm, liveStop: LIVE_EXIT.stop }; /* display + records; the live engines take LIVE_EXIT directly (run.mjs) — exit.stop stays the base value so tests/paper keep their settings */ /* 15 Dec 15:11 owner: universal exit (display + records) */
+export const EXIT = { stop: BCFG.stop, trail: BCFG.trail, quietMs: BCFG.quietMs, floorStop: LIVE_EXIT.floorStop, trailFrom: LIVE_EXIT.trailFrom, timeMs: LIVE_EXIT.timeMs, timeArm: LIVE_EXIT.timeArm, flowRatio: LIVE_EXIT.flowRatio, liveStop: LIVE_EXIT.stop }; /* display + records; the live engines take LIVE_EXIT directly (run.mjs) — exit.stop stays the base value so tests/paper keep their settings */ /* 15 Dec 15:11 owner: universal exit (display + records) */
 export const exitFor = () => ({ ...EXIT }); /* 15 Dec 15:11 owner: one exit for every book — book-specific stops retired */
 export const LEVELS = [1.5, 2, 3, 4];
 const MAX_MS = 300_000, MAX_MINTS = 15_000, MAX_ROWS = 100_000, MAX_PER_MINT = 6000;

@@ -16,10 +16,14 @@ function changes(tokens, now) { const d = q(), out = {}; if (!d) return out; let
 // for each linked coin: highest market cap and market cap now, from the recorded trades (Flap supply 1e9)
 function linkPx(links) { const d = q(), out = {}; if (!d) return out; try { const st = d.prepare("SELECT MAX(price_usd) hi, (SELECT price_usd FROM trades WHERE token=? AND price_usd>0 ORDER BY ts_ms DESC LIMIT 1) now FROM trades WHERE token=? AND ts_ms>=? AND price_usd>0");
   for (const l of links) { const r = st.get(l.token, l.token, l.t); out[l.token] = { hiMc: r?.hi ? r.hi * 1e9 : null, nowMc: r?.now ? r.now * 1e9 : null }; } } catch {} return out; }
+// owner 16 Dec 01:47: follow every sold coin for 6 hours — highest price after our sale and the price now (from the bot's own trade record)
+const aCache = new Map(); function afterSale(trades, now) { const d = q(), out = {}; if (!d) return out; let st; try { st = d.prepare("SELECT MAX(price_usd) hi, (SELECT price_usd FROM trades WHERE token=? AND price_usd>0 AND ts_ms<=? ORDER BY ts_ms DESC LIMIT 1) last FROM trades WHERE token=? AND ts_ms>? AND ts_ms<=? AND price_usd>0"); } catch { return out; }
+  for (const r of trades) { const id = r.id || r.buyHash; if (!id || !r.exitT) continue; const c = aCache.get(id); if (c && (c.final || now - c.at < 15000)) { out[id] = c.v; continue; } const end = Math.min(now, r.exitT + 6 * 3600e3);
+    try { const x = st.get(r.mint, end, r.mint, r.exitT, end); const v = { hi: x?.hi || null, now: x?.last || null }; out[id] = v; aCache.set(id, { at: now, v, final: now - r.exitT > 6 * 3600e3 + 60e3 }); } catch {} } return out; }
 function state() { const now = Date.now(); let live = {}; try { live = JSON.parse(readFileSync(DATA + "/live.json", "utf8")); } catch {}
   const trades = jsonl("trades.jsonl"), orders = jsonl("orders.jsonl", 2000), xlinks = jsonl("xlinks.jsonl", 300);
   const toks = [...(live.fast || []).slice(0, 5).map((c) => c.token), ...(live.opens || []).map((o) => o.mint), ...trades.slice(-60).map((r) => r.mint), ...xlinks.slice(-30).map((l) => l.token)];
-  return { now, live, trades, orders, xlinks, xlinkPx: linkPx(xlinks.slice(-30)), changes: changes(toks, now) }; }
+  return { now, live, trades, orders, after: afterSale(trades.slice(-200), now), xlinks, xlinkPx: linkPx(xlinks.slice(-30)), changes: changes(toks, now) }; }
 http.createServer((req, res) => { const u = new URL(req.url, "http://x");
   if (u.pathname === "/health") { res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify({ ok: true })); }
   if (!KEY) { res.writeHead(503); return res.end("no site key on the server — page closed"); }

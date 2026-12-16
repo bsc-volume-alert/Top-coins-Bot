@@ -1,4 +1,4 @@
-/* COPIED UNCHANGED from reports/books/burst/engine.mjs (Solana news-burst, commit 171e1a71, 15 Dec 2026) so BNB runs the identical rules. BNB feeds it amounts in SOL-equivalent (USD ÷ 57, the agreed fixed rate). Re-copy to follow Solana changes. */
+/* COPIED UNCHANGED from reports/books/burst/engine.mjs (Solana news-burst 1.7.2, commit 21ddba53, 16 Dec 2026 01:51 — owner: "go copy that") so BNB runs the identical rules. BNB feeds it amounts in SOL-equivalent (USD ÷ 57, the agreed fixed rate). */
 // The runner uses shared LiveBooks detections via Pool and consider(). Standalone
 // swap() retains the historical 10 s rule for comparisons and replay.
 // REVISED 13 Dec 2026 03:05 UK after 11 minutes live (7 trades, −0.182 SOL: six were coins in their first minute) and the GPT-6.3 Astra review:
@@ -33,7 +33,10 @@
    stop from its high takes over. Quiet exit stays 60 s. Applied to the live engines by run.mjs (tests keep their own settings). */
 /* 15 Dec 19:15 OWNER (+ ChatGPT, replay v3: −0.422 → +0.205 SOL on 152 trades): fixed stop 65% below our buy; once the coin reaches 1.5x, a 25%
    trailing stop from its high; if it has not reached 2x within 5 minutes of the buy, sell. Quiet exit stays 60 s. HOLD switches all of these off. */
-export const LIVE_EXIT = Object.freeze({ floorStop: 0.65, trailFrom: 1.5, stop: 0.25, timeMs: 300e3, timeArm: 2 });
+/* 15 Dec 23:18 OWNER ("we cannot miss the big runners"; replay v3 + ChatGPT): fixed stop 65% below our buy · NO time exit · FLOW exit: from 2 min
+   after the buy, sell when the last 2 minutes' sell SOL is more than 30% above buy SOL (trades ≥0.05 SOL, not ours) · trailing stop only once the coin
+   reaches 3x, then 35% from its high · quiet exit 60 s · ONE buy per coin per UTC day. HOLD switches the stops off; the "35% trailing" button = 35% from now. */
+export const LIVE_EXIT = Object.freeze({ floorStop: 0.65, trailFrom: 3, stop: 0.35, timeMs: 0, timeArm: 2, flowRatio: 0.3, flowWinMs: 180e3, maxPerCoinDay: 1 }); /* 16 Dec 01:42 owner: flow window 2 → 3 min (GOAT: 2-min rule sold a shake-out at 0.84x, it went 2.8x; replay 22 trades: 3 min −0.005 vs 2 min −0.114); 2/4/5 min measured alongside in the replay */
 export const BCFG = { windowMs: 10000, buyers: 10, netSol: 15, move: 0.1, holdMs: 0, stop: 0.35, trail: true, minAgeMs: 1800e3, quietMs: 60000, maxPerCoinDay: 2, minSol: 0.05, cooldownMs: 1800e3, staleMs: 1000, lateMs: 2000, idleMs: 60000, dayLoss: 1000 /* owner 14 Dec 09:43: "get rid of the daily loss limit" — 1000 SOL = off in practice */, maxPerHour: 20, retrySellMs: 20000, dedupeMs: 120000 };
 const med = (v) => { const a = [...v].sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; };
 export class Burst {
@@ -45,7 +48,7 @@ export class Burst {
   /** call on every TRANSACTION message only (block updates and pings do not prove trades are arriving) */
   heartbeat(t = this.now()) { if (this.lastMsg && t - this.lastMsg >= this.cfg.staleMs) { this.freshFrom = Math.max(this.freshFrom, t + this.cfg.windowMs); this.onLog({ kind: "stale", gapMs: t - this.lastMsg, t }); } this.lastMsg = t; }
   /** the runner calls this on every reconnect or restart of the stream: ten clean seconds before any buy */
-  recover(t = this.now(), why = "reconnected") { this.freshFrom = Math.max(this.freshFrom, t + this.cfg.windowMs); this.onLog({ kind: "recover", why, t }); }
+  recover(t = this.now(), why = "reconnected") { this.freshFrom = Math.max(this.freshFrom, t + this.cfg.windowMs); if (this.pos) { this.pos.flow = []; this.pos.flowFrom = t; } /* 16 Dec (ChatGPT): after a feed gap the 2-min flow window is incomplete — flow exit waits for 2 fresh minutes */ this.onLog({ kind: "recover", why, t }); }
   silent(t = this.now()) { return !this.lastMsg || t - this.lastMsg >= this.cfg.staleMs; }
   // swap: { mint, sig, idx, slot, t (ms the trade happened), late (bool, from the runner; if absent: recv − t ≥ lateMs), owner, buy, sol (SOL/WSOL leg), price }
   swap(s, recv = this.now()) { const id = s.sig + ":" + (s.idx ?? 0); if (this.seen.has(id)) { this.st.dup++; return null; } this.seen.set(id, recv); if (++this.nSeen % 1000 === 0) for (const [k, at] of this.seen) { if (at >= recv - this.cfg.dedupeMs) break; this.seen.delete(k); }
@@ -75,6 +78,7 @@ export class Burst {
     }
     p.lastPrintT = recv;
     p.lastRaw = s.price;
+    if (cfg.flowRatio > 0) { (p.flow ||= []).push({ t: recv, buy: !!s.buy, sol: Number(s.sol) || 0 }); while (p.flow.length && p.flow[0].t < recv - cfg.flowWinMs) p.flow.shift(); } /* rolling 2-min buy/sell SOL for the flow exit */
     p.px.push(s.price);
     if (p.px.length > 5) p.px.shift();
     p.last = med(p.px);
@@ -83,6 +87,7 @@ export class Burst {
     p.trailHigh = Math.max(p.trailHigh ?? p.high, p.last); /* 14 Dec 17:06 owner: HOLD switches auto-selling off; switching it back on restarts the trail from that moment */
     if (p.hold) return;
     const on = cfg.trail && (p.stopMode === "35" || cfg.floorStop == null || !(cfg.trailFrom > 0) || p.high >= p.entry * cfg.trailFrom), /* 15 Dec 15:16 owner: per-coin choice — "35" = 35% trailing from the high now; default = 65% below buy, 35% trailing once 2x */ ref = on ? p.trailHigh : p.entry, st = p.stopMode === "35" ? 0.35 : on ? cfg.stop : (cfg.floorStop ?? cfg.stop); /* the "35% trailing" button keeps meaning 35% */
+    if (cfg.flowRatio > 0 && !p.hold && recv - Math.max(p.fillT || 0, p.flowFrom || 0) >= cfg.flowWinMs && p.flow?.length) { let b = 0, sv = 0; for (const f of p.flow) f.buy ? (b += f.sol) : (sv += f.sol); if (sv > b * (1 + cfg.flowRatio)) { this.exit(`selling ${b > 0 ? "+" + Math.round((sv / b - 1) * 100) + "%" : "only"} over buying for ${Math.round(cfg.flowWinMs / 60000)} min`, p.last, recv); return; } } /* 15 Dec 23:18 owner: flow exit */
     if (p.last <= ref * (1 - st)) {
       const pct = Math.round(st * 100);
       this.exit(on && ref > p.entry ? `fell ${pct}% from its high` : `stop ${pct}%` + (cfg.floorStop != null ? " below our buy" : ""), p.last, recv);
@@ -144,6 +149,6 @@ export class Burst {
   cost(sol, why, t = this.now()) { this.syncDay(t); this.dayPnl -= Math.abs(sol); this.onLog({ kind: "cost", sol: -Math.abs(sol), why, dayPnl: this.dayPnl, t }); }
   /** after a restart: put back a position that is still held. The 30 s timer keeps running from the ORIGINAL fill; an exit that had already been
    *  decided (a stop, or the timer) is asked again at once instead of being forgotten. */
-  restore(p) { this.sh.claims.add(p.mint); this.pos = { mint: p.mint, sig: p.sig || null, entry: p.entry, fillT: p.fillT, buySlot: p.buySlot, sinceFill: 0, last: p.entry, high: p.high ?? p.entry, hold: !!p.hold, stopMode: p.stopMode ?? null, trailHigh: p.trailHigh ?? undefined, lastPrintT: this.now(), px: [], opened: p.opened || p.fillT, restored: true }; this.fired.set(p.mint, p.opened || p.fillT); if (p.exitWhy) this.exit(p.exitWhy, p.exitRef ?? p.entry, this.now()); }
+  restore(p) { this.sh.claims.add(p.mint); this.pos = { mint: p.mint, sig: p.sig || null, entry: p.entry, fillT: p.fillT, buySlot: p.buySlot, sinceFill: 0, last: p.entry, high: p.high ?? p.entry, hold: !!p.hold, stopMode: p.stopMode ?? null, trailHigh: p.trailHigh ?? undefined, lastPrintT: this.now(), px: [], opened: p.opened || p.fillT, restored: true, flow: [], flowFrom: this.now() }; /* 16 Dec (ChatGPT, reproduced): after a restart the flow history is gone — the flow exit waits for 2 minutes of fresh trades (all other stops stay on) */ this.fired.set(p.mint, p.opened || p.fillT); if (p.exitWhy) this.exit(p.exitWhy, p.exitRef ?? p.entry, this.now()); }
   newDay() { this.dayPnl = 0; this.perDay.clear(); }
 }
