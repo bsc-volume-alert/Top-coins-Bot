@@ -679,3 +679,20 @@ Found while profiling unrelated wallets (reports/books/WATCHLIST.md): 5tzFkiKscX
 - Not on the list this run: Dy19…8h81, Cq3S…Y1kQ, 3iCD…gkox, and our own wallet 5oyK…P31h (the 09:27 entry today found the books process `jd` stopped).
 - Not visible to this job: coins not priced in SOL; launches 01:33–09:14 UK are missing from the create logger (09:27 entry), which does not affect this job (it reads the chain).
 - Run notes: queue was free (bnb0398 finished); queued 12:37:08, ran at 12:38:06 in 13 s, first try.
+
+## 16 Dec 2026 18:36–18:42 UK — 6-hourly tracker (job jt183729, jd_daily.mjs, last 24 h = 15 Dec 18:38 → 16 Dec 18:38 UK)
+- **NO CHANGE lines; no new wallet in the chain and no new launcher. But JACK AND THE BUNDLE HAVE NOT BOUGHT SINCE 03:28 UK — about 15 hours, 12.5 of them inside the 00:00–16:00 hours.** Every figure below is the 12:38 run (jt123708) less the one coin of 15 Dec 13:14 that left the window; nothing has been added since. The tool prints no CHANGE line for this (Jack still has 14 coins in the window); the silence is read from the times. The map is UNCONFIRMED since 03:28, not shown wrong.
+- How unusual: since the team came back on 11 Dec its sessions have been irregular (11 Dec 21:25 → 12 Dec 09:48, then 22:08 → 23:37; in this window 00:25 → 03:28 only), so a 15-hour gap is not new by itself — the 10–11 Dec gap was 27 hours and the map was the same afterwards. This job only follows the known addresses: if the team has moved wallets it cannot see it.
+- Jack (BAr5…ZXPh): first-bought 14 coins, 65.2 SOL in → 22.6 out; 97 signed transactions; active 00:25–03:28 UK on 16 Dec. Coin age at his buy: median 25 s.
+- Bundle (3+ of the 7) ahead of him on 9 of 14 coins (64%; 67% at 12:38; threshold under 30%). All 7 present: A3 ENGk…w8CT 10, A1 HSeC…1ENB / A2 6QGR…HcYx / B1 HUVg…1qV4 / B2 ENmP…ynHS / B3 BUNC…rsEP 9 each, A4 5m1G…kW7a 8; in one block on 8–9; 2.3–2.6 SOL each.
+- Creators of Jack's 14 coins (launch seen on 12): known launcher DHr6…1qRr ×6 (50% of 12; 54% at 12:38), then one coin each from 6 creators: BN2S…rfFu, GKjU…d9rD, 4E7b…cqhM, 9UYZ…FFdF and two the tool does not name — the same as at 12:38.
+- Bundle's own coins (B1 HUVg…1qV4): 13 coins, 45.6 SOL in → 87.2 out, Jack also bought 11 (85%). Made by DHr6: 8 of 13 (62%; 64% at 12:38, 88% on 12 Dec; again the lowest tracker figure; threshold under 30%). Others, one coin each from the same 5 creators as at 12:38: BYjF…RXdH, 5KhM…a1WV, 9UYZ…FFdF (made 16 Dec 01:47), GKjU…d9rD, BN2S…rfFu. No creator with 3 or more coins; no funder shared by two or more. → no new launcher by the rule.
+- Unchanged from 12:38: the money is on the other creators' coins — B1 −7.4 SOL on the launcher's 8 coins, +49.1 SOL on the 5 others (GKjU +27.0, 5KhM +14.3, 9UYZ +6.7, BN2S +1.9, BYjF −0.9); Jack bought all 5. Still the thing to watch: DHr6 falling further, or one of these creators repeating.
+- Wallets marked NEW ahead of Jack on half or more of his coins (3), all tagged "looks like a sniper" by the tool, none in the bundle's block on any coin:
+  - nnnF…rKti — ahead on 9, 0.60 SOL; 1,563 coins in 24 h, 9 Jack's (1%). Known mass sniper.
+  - 4E7b…cqhM — ahead on 8, median 2.01 SOL; 313 coins in 24 h, 12 Jack's (4%). Listed at 12:38 as TO WATCH (bundle-like size, and creator of one of Jack's coins); counts unchanged, age and funder still unchecked.
+  - ARYd…5Foi (`ARYdwdWpRGXhsAfDVRnL7KaZtfCcSa7X6pTzZHVy5Foi`) — ahead on 7, 0.04 SOL; 396 coins in 24 h, 7 Jack's (2%). First time listed, only because Jack's coin count fell from 15 to 14 and 7 is now half. Sniper, not a chain change.
+- haqq…qqqq (known sniper): ahead on 10, 0.50 SOL, never in the bundle's block.
+- Not visible to this job: coins not priced in SOL; whether launcher DHr6 or any other creator has launched since 03:28; whether the books process `jd` (found stopped at 09:14 today) is running.
+- To check at the 00:36 run: whether Jack and the bundle are back, and on whose coins.
+- Run notes: waited for another chat's job (bnb0562) to finish; queued 18:37:29, ran at 18:38:21 in 17 s, first try.
