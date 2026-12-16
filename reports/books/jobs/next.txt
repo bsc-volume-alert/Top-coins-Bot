@@ -1,1 +1,1 @@
-bnb0310 bnb_remote.mjs DB bnbrun 159.223.121.179 age30.mjs
+bnb0311 bnb_remote.mjs DB bnbrun 159.223.121.179 agerule.mjs
