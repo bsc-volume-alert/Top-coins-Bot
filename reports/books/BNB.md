@@ -227,3 +227,8 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 | No theme | 60,954 | 237 | **0.39%** |
 - $100K+ market cap seen since 15 Dec 15:00: 21 coins, 6 themed (29%) vs 14% of launches themed.
 - Verdict: themed coins do about 2x better than the rest, but 99.2% of them still never graduate — "linked to BNB" is a tilt, not a runner signal on its own. Built the CZ/Binance post watcher (xwatch.mjs, record only) to measure the sharper version: coins launched within 60 min of a post whose name is a word from that post.
+
+## 16 Dec 01:31 UK — ARMED by the owner ("arm it, please") · funded 0.1734 BNB (~$75) at ~00:50
+- GMGN: the Solana bot's key (owner's explicit go-ahead 00:23). twitterapi.io key: not on the main server — waiting for the owner to paste it (CZ watcher built, record only, idle).
+- 01:33 limits raised by the owner ("more than one coin… just run this and collect data"): 5 coins at once, 20 buys/hour, day-loss $20, $3 a buy.
+- FIRST REAL TRADE: 圣诞帽 (Slow Climb, PancakeSwap V2) bought 01:33:09 (mc ≈ $23K; sale test 1.8%), held through a bot restart (01:36), sold 01:38:09 "5 min without reaching 2x" → **+$0.32 (+11%) after all fees**. Whole real-money path proven once: signal → GMGN → sale test → buy → restart restore → exit → record.
