@@ -247,3 +247,11 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - Mixed: 17 — 29% / 35%. Mostly RETURNING (≥66%): 24 — 29% / 46%. Returning ≥90%: 10 — 40% / 50%.
 - With 1 h+ of history before the signal: mostly NEW 13 — 15% reached 1.5x; mostly RETURNING 18 — 28%.
 - Verdict: no sign that bursts driven by existing holders do worse — if anything slightly better (金符 4.95x was 100% returning wallets). Solana said the same: "new buyer wallets did NOT help" and Independent Growth (new holders who stay) lost in both halves. Not used as a filter. Caveats: 60 signals, the bot's history starts 15 Dec, so "returning" can only see trades since then.
+
+## 16 Dec 18:50 UK — what the top runners had in common (toprun.mjs 6 6 detail, job bnb0570; owner 18:43 "the factors that push them to rise")
+- 6 biggest runners of 12:50–18:50: 骑士小猫 (to ~$915K, still 149x its start; WE BOUGHT it at $300K at 13:41, −$0.55), 喜羊羊 ×2 (57x/12x, now 0.16x), ONE "ONE PIECE" (to $117K, still 7.5x; we bought at $59K, −$0.52 after it hit 1.96x of our buy), NIUNIU (18x, now 1.8x), ONE #2 (9x, now 0.57x).
+- The three that HELD UP (骑士小猫, ONE, NIUNIU) all had an X account/post on GMGN (KnightCat_BSC + site + Telegram; an X post; getniuniu + site), small creator buys ($0 / $384 / $143), and for ONE and NIUNIU 75–85% of the run's money came from FRESH wallets (≤5 transactions ever).
+- The ones that CRASHED: 喜羊羊 ×2 — no X link, creator bought $6.9K and had 3 earlier launches, 26 sniper wallets put ~$8K in during the first 3 blocks, fresh-wallet money under 10%. ONE #2 — creator with 2,552 earlier launches (a serial launcher), 9x then 0.57x.
+- Returning wallets: 0 on all six (they were all under 6 h old, so everyone was new to them).
+- Early snipers alone don't decide it: 骑士小猫 also had 28 sniper wallets ($9.5K) and still ran to $900K.
+- Lead for the rules (6 coins, not yet tested): X account/post + creator buy under ~$500 + most of the money from fresh wallets = held; no X + big creator buy + snipers dominating = dumped.
