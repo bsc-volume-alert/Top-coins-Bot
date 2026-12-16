@@ -423,3 +423,11 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
 - Proposal (not live): skip if clean <3 OR connected ≥50% OR (≥$100K and clean <50%): skips 76, −0.555, 1 runner lost. Live 1.7.8 skips 111, −0.685, 7 runners lost.
 - SAKURA 13:24 $52K: 5 buyers, 1 newly seen, 2 connected, one group 83% — skipped then for "wallet paused" (stuck MEMEVIRUS sale); 1.7.8 would skip it; top 3.49x.
 - Data for outside review: research/newsburst_wallet_mix_2026-12-16.csv (no keys, no wallet addresses).
+
+## 16 Dec 19:41–20:55 — Helius backfill: who bought our top 15 runners vs 15 coins that died (owner's 3 groups)
+- Groups (on-chain, at the pump start): EXISTING = token account active before the pump; FRESH = first tx <1 day before; OLDER-NEW = 1 day+ old, never touched the coin; CONNECTED = shared non-hub first funder / funded each other.
+- Medians, runners vs died: BURST (2 min before our buy) existing 22% vs 38% of SOL, older-new 64% vs 38%, fresh 0 vs 0, connected 0 vs 0 — burst capture is sampled/patchy (several coins 0–2 buyers found), and 5 runners vs 4 dead had ≥60% existing → NO clean separation at trigger time.
+- AFTER our buy (buy → peak): runners median 188 buying wallets, 231 SOL, 84% older-new, 9% existing, 2% fresh, 5% connected; died median 6 wallets, 8 SOL (52% older-new). Runners: 15/15 got ≥50 SOL after our buy; died: 2/15.
+- Runners: 11/15 bought under $40K; peak median 7 min after our buy (0–50); coin age 31 min–140 days.
+- Conclusion so far: runners are made by older wallets NEW to the coin arriving AFTER the trigger; the burst's make-up does not predict it in this sample. Next test (recorded live since 19:31, sigpath bNew/sOld): does older-new money arriving in the first 30–60 s after the buy separate runners from deaths (hold vs quick exit)?
+- Files: research/newsburst_backfill_top15_runners_2026-12-16.txt, research/newsburst_backfill_15_dead_2026-12-16.txt
