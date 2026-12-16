@@ -1,1 +1,1 @@
-kq0811v burst_log.mjs DB proof
+kq0812v burst_log.mjs DB receipt
