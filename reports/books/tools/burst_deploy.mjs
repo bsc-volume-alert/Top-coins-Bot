@@ -150,7 +150,7 @@ async function waitForExits() {
 
 // Recheck after every slow operation and capture the most recent trailing high.
 function recheck(hold) {
-  if (carryAll) { const list = positions(); requireCheck(list.every(p => p?.state === "open" && (carryExiting || !p.exitWhy) && !p.sellSigs?.length), "a held coin started selling before restart"); return list.length ? list : null; }
+  if (carryAll) { const list = positions(); requireCheck(list.every(p => (carrySettling && p?.state === "settling" && p.sellSigs?.length) || (p?.state === "open" && (carryExiting || !p.exitWhy) && !p.sellSigs?.length)), "a held coin started selling before restart"); return list.length ? list : null; }
   const list = positions(), latest = hold && eligible(list);
   requireCheck(hold ? same(latest, hold) : !list.length, "position changed before restart");
   return latest;
@@ -162,7 +162,7 @@ function restored(pid, hold, at) {
     const s = JSON.parse(read(D + "/data/readiness.json")), now = Date.now();
     return s.pid === pid && s.commit === sha && Number.isSafeInteger(s.t) && s.t >= at && now - s.t <= 10_000 && s.paused === false &&
       s.armed === false && s.healthy === true && Array.isArray(s.held) && s.held.length === list.length && s.active === list.length &&
-      list.every(p => s.held.some(h => h.entry === p.entry && h.fillT === p.fillT && (h.state === "open" || h.state === "selling")));
+      list.every(p => (carrySettling && p.state === "settling") || s.held.some(h => h.entry === p.entry && h.fillT === p.fillT && (h.state === "open" || h.state === "selling")));
   }
   if (!hold) return !list.length;
   const s = JSON.parse(read(D + "/data/readiness.json")), now = Date.now();
