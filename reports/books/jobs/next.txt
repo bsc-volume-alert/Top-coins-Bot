@@ -1,1 +1,1 @@
-bnb0073 bnb_remote.mjs DB bnbrun 159.223.121.179 orders.mjs 12
+bnb0085 bnb_remote.mjs DB deploy 159.223.121.179
