@@ -1,1 +1,1 @@
-kq0701v burst_gmgn429.mjs DB 2026-12-16T03h05
+kq0702v burst_bookhour.mjs DB 2026-12-16T01h50
