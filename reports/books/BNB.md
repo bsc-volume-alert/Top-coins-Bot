@@ -232,3 +232,11 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - GMGN: the Solana bot's key (owner's explicit go-ahead 00:23). twitterapi.io key: not on the main server — waiting for the owner to paste it (CZ watcher built, record only, idle).
 - 01:33 limits raised by the owner ("more than one coin… just run this and collect data"): 5 coins at once, 20 buys/hour, day-loss $20, $3 a buy.
 - FIRST REAL TRADE: 圣诞帽 (Slow Climb, PancakeSwap V2) bought 01:33:09 (mc ≈ $23K; sale test 1.8%), held through a bot restart (01:36), sold 01:38:09 "5 min without reaching 2x" → **+$0.32 (+11%) after all fees**. Whole real-money path proven once: signal → GMGN → sale test → buy → restart restore → exit → record.
+
+## 16 Dec 15:40 UK — first day of real trades, where the money went
+- 35 real trades, −$18.66. CZ book −$13.48 (12 buys, 0 won, all "no trades 60 s"); EARLY book (live 15:00) −$0.81 (CC +$0.65, 三羊开泰 −$1.46); normal books on 30-min+ coins −$4.37 (21 trades, 7 won).
+- momentum5: 8 trades −$4.20, 1 won. slow: 12 trades −$0.25, 5 won.
+- 10 of 21 never rose above 1.1x after our buy — bought at the top of the burst. Fill averages 1.3% above the signal price; tax + slippage (sale test) averages 4.8% a round trip.
+- Coins 30–120 min old: 11 trades −$4.76; over 2 h old: 10 trades +$0.39.
+- Selling-pressure rule closed 18 of 21; 8 coins rose higher after the sale (金符 4.83x after a sale at break-even).
+- EARLY Strict (5% / $100 / 10 buyers, owner go 14:22, live 15:00). 喜羊羊 (57x, $495K) would NOT have passed: creator bought $6,915, sells 22–32% after the first minute.
