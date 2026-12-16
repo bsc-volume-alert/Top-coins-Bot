@@ -1,1 +1,1 @@
-kq0905v burst_aftermin.mjs DB sym=popcat
+kq0906v burst_aftermin.mjs DB sym_popcat
