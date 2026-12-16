@@ -86,6 +86,9 @@ function assess(wallets, window, s) {
   const e = wallets.assess(window.buys, s.recv, s.mint, window.retained);
   const evidence = { ...e, holderNet: window.holderNet, retained: window.retained.size,
     holderUnknown: window.unknown };
+  // 16 Dec 18:00 OWNER (record-only): per-wallet list — address, SOL bought in the window, entered from zero (first: 1) — hidden from JSON.
+  Object.defineProperty(evidence, "members", { enumerable: false, value: (e.members || [...window.buys.keys()].map(w => ({ w })))
+    .map(m => ({ ...m, sol: Math.round((window.buys.get(m.w) ?? 0) * 1e4) / 1e4, first: window.retained.has(m.w) ? 1 : 0 })) });
   // These are tunable hypotheses. A group is NOT a verified person. Require
   // positive history in addition to the absence of known links.
   const reasons = [];

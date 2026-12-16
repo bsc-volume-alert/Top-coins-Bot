@@ -196,12 +196,12 @@ export class WalletEvidence {
     };
     const established = new Set(), fundingLinked = new Set(), coBuyLinked = new Set();
     const bySource = new Map(), byEvent = new Map();
-    let newlySeen = 0, fundingObserved = 0;
+    let newlySeen = 0, fundingObserved = 0; const seenNew = new Set();
     for (const [i, owner] of owners.entries()) {
       const p = this.wallets.get(owner);
       if (p && active(p.last, now)) {
         const age = now - p.first;
-        if (age < HISTORY_RULE.priorMinutes * MINUTE) newlySeen++;
+        if (age < HISTORY_RULE.priorMinutes * MINUTE) { newlySeen++; seenNew.add(i); }
         else if (age >= HISTORY_RULE.establishedMinutes * MINUTE && p.coins.filter(c =>
           c.mint !== mint && now - c.t >= HISTORY_RULE.priorMinutes * MINUTE).length >= (mint ? HISTORY_RULE.otherMints : HISTORY_RULE.otherMints + 1)) {
           established.add(i);
@@ -246,10 +246,14 @@ export class WalletEvidence {
         if (retained?.has(owner)) holding.add(group);
       }
     }
-    return { buyers, groups: totals.size, establishedGroups: strong.size, establishedRetainedGroups: holding.size,
+    const out = { buyers, groups: totals.size, establishedGroups: strong.size, establishedRetainedGroups: holding.size,
       largestShare: gross > 0 ? Math.min(1, largest / gross) : 0, established: established.size,
       newlySeen, unknown: buyers - newlySeen - established.size,
       linked: new Set([...fundingLinked, ...coBuyLinked]).size, fundingObserved,
       fundingLinked: fundingLinked.size, coBuyLinked: coBuyLinked.size, truncated: false };
+    // 16 Dec 18:00 OWNER (record-only): the same flags per wallet, so each buyer can be studied one by one. Hidden from JSON (not enumerable).
+    Object.defineProperty(out, "members", { enumerable: false, value: owners.map((w, i) => ({ w, est: established.has(i) ? 1 : 0, ns: seenNew.has(i) ? 1 : 0,
+      cob: coBuyLinked.has(i) ? 1 : 0, fund: fundingLinked.has(i) ? 1 : 0, g: root(i) })) });
+    return out;
   }
 }
