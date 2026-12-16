@@ -1,1 +1,1 @@
-kq0705v burst_afterhigh.mjs DB
+bnb0150 bnb_remote.mjs DB botstatus 159.223.121.179
