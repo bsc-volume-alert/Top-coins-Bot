@@ -17,7 +17,7 @@
 //        stop blocks new buys but cannot cap losses on positions already open.
 //  RESTART: the day's tally, the last hour's buys and each coin's cooldown are rebuilt from the saved history (unreadable history pauses the
 //        bot). A buy in flight is reconciled. A held coin is put back with its ORIGINAL fill time and any exit already decided is asked again.
-import { receipts, failedBuyReceipt } from "./receipts.mjs";
+import { receipts, receiptsFlat, failedBuyReceipt } from "./receipts.mjs";
 import { readFileSync, writeFileSync, appendFileSync, existsSync, renameSync } from "node:fs"; import { signTx, b58 } from "./jdlive.mjs"; import { checkOrder, blockhashOf } from "./tx.mjs"; import { own, fromRpc } from "./decode.mjs";
 export const DUST = 0.001; /* coins left after a sale below this count as none (13 Dec 2026: the router can leave a raw unit or two behind) */
 export const TCFG = { stake: 0.05, buySlip: 25, buyRetrySlips: [50, 75], retryExtraMs: 1500, costExtra: 0.004, /* 16 Dec 09:22 OWNER: "buy the coin under all conditions… I'd rather lose on one coin than lose on a big runner" → after a slippage or cost refusal the buy is retried at once at 50%, then 75% (each simulated first, free if refused), whatever the price has done; retries get 1.5 s extra; the cost limit follows the slippage used (max 0.0915 SOL at 75%) */ /* cost limit = stake × (1 + slippage) — the most the signed PumpSwap order may swap (tx.mjs) — plus 0.004 SOL for PumpPortal 0.5% + priority + base fee + token-account rent (ChatGPT 09:17: total possible debit 0.0653 at a flat 0.065) → 0.0665 for 0.05 at 25%, scales for hand buys. */ /* 16 Dec 08:42 owner + 09:00 ChatGPT review: cost limit = 1.3× the stake (0.065 for 0.05; scales for hand buys) — with slippage kept at 25% the signed maximum swap spend (1.25×) + fees stays inside it; ONE immediate fresh-quote retry at the same 25% after a genuine slippage refusal (PumpSwap 6004 / bonding-curve 6002, read from the failing program), inside the same 1.5 s entry deadline — NO widening to 40/60% */ sellSlips: [15, 25, 40], retrySlips: [40, 60], prio: 0.0005, maxPrio: 1_500_000, minSol: 0.2, entryDeadlineMs: 1500, slotMs: 200, buyWaitMs: 20000, buyMaxMs: 180000, sellWaitMs: 6000, pollMs: 400, sellLooseCap: 10_000_000, pool: "auto", dec: 6, paper: false, paperFeeSol: 0.0016, posFile: "position.json", primary: true, multi: false, failFeeSol: 0.000505 };
@@ -351,6 +351,8 @@ export class Trader {
           fillT: p.fillT, opened: p.t0, sig: p.signal, exitWhy: p.exitWhy || "retry", exitRef: p.exitRef });
         return;
       }
+      if (/incomplete token history|unexplained starting or remaining inventory/.test(proof.error) && await this.flatProof(p)) { /* 16 Dec 13:07–14:30 TwEp1d: wallet proved empty, receipt chain could not be matched — settle from the confirmed transactions' own SOL, flagged */
+        const flat = await receiptsFlat(p, this.address, this.rpc); if (!flat.error && this.p === p) { p.spent = flat.spent; p.buySlot = flat.buySlot; return this.close(p, { sig: flat.sellSig, slot: flat.sellSlot, price: flat.sellPrice, at: p.saleSeenAt }, bal, (note ? note + " · " : "") + "settled from confirmed SOL (wallet proved flat; token history incomplete)", flat); } }
       return this.deferProof(p, proof.error, () => this.settle(p, sold, bal, note));
     }
     if (this.p !== p) return;
@@ -382,6 +384,7 @@ export class Trader {
     for (const o of orders) if (o.action === "buy" && o.result === "submitted") { if (now - o.t < 3600e3) E.buys.push(o.t); if (now - o.t < E.cfg.cooldownMs) E.fired.set(o.mint, o.t); if (new Date(o.t).toISOString().slice(0, 10) === day) E.perDay.set(o.mint, (E.perDay.get(o.mint) || 0) + 1); } for (const r of trades) {
       const closed = r.settledT ?? r.exitT;
       if (closed && now - closed < E.cfg.cooldownMs && (E.fired.get(r.mint) || 0) < closed) E.fired.set(r.mint, closed);
+      if (closed) { const sa = (E.soldAt ||= new Map()); sa.set(r.mint, Math.max(sa.get(r.mint) || 0, closed)); } /* 1.7.6: the 10-min re-buy wait survives a restart */
     } } /* with several slots only the first rebuilds the shared counters */
     let p = null, raw = null; try { raw = readFileSync(this.dir + "/" + this.cfg.posFile, "utf8"); } catch (e) { if (e.code !== "ENOENT") return this.paused = "cannot read the saved position"; } if (raw != null) { try { p = JSON.parse(raw); } catch { this.paused = "the position file is unreadable — check the wallet by hand before trading"; return this.paused; } } if (p && p.partBusy) { delete p.partBusy; this.log("[burst] restart: cleared a stale half-sale lock from the saved position"); } /* 15 Dec: legacy files may carry partBusy:true — it is never a real state after a restart */ if (p == null) return "no open position";
     if (!p.mint || !["buying", "building", "open", "selling", "settling"].includes(p.state) ||

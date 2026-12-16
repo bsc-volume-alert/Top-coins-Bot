@@ -82,7 +82,7 @@ async function read(call, p, address, sig, status) {
 
 async function collect(p, address, rpc, failedBuy) {
   check(text(address) && text(p?.mint) && text(p.buySig), "missing order identity");
-  check(failedBuy ? !p.sellSigs?.length && !p.partSigs?.length : (Array.isArray(p.sellSigs) && p.sellSigs.length > 0) || (Array.isArray(p.partSigs) && p.partSigs.length > 0), "invalid sell journal");
+  check(failedBuy === true ? !p.sellSigs?.length && !p.partSigs?.length : (Array.isArray(p.sellSigs) && p.sellSigs.length > 0) || (Array.isArray(p.partSigs) && p.partSigs.length > 0), "invalid sell journal");
   // 15 Dec (ChatGPT review): half sales (SELL 50%) are journalled in partSigs — settlement must count them, or a half-then-full exit never settles.
   const sells = [...new Set([...(p.partSigs ?? []), ...(p.sellSigs ?? [])])], signatures = [p.buySig, ...sells];
   check(sells.every(s => text(s) && s !== p.buySig) && signatures.length <= 128, "invalid or oversized signature journal");
@@ -93,7 +93,7 @@ async function collect(p, address, rpc, failedBuy) {
     rows.push(...await Promise.all(signatures.slice(i, i + 4).map((s, j) => read(rpc, p, address, s, statuses.value[i + j]))));
   }
   const [buy, ...attempts] = rows;
-  if (failedBuy) {
+  if (failedBuy === true) {
     check(buy.failed || buy.expired, "buy actually filled");
     return { cost: buy.expired ? 0 : -buy.lamports / 1e9, expired: !!buy.expired };
   }
@@ -109,7 +109,7 @@ async function collect(p, address, rpc, failedBuy) {
   }
   // Same 0.001-token ceiling as Trader.flatProof, checked in raw units.
   const unit = 10n ** BigInt(buy.decimals);
-  check(buy.before * 1000n <= unit && held * 1000n <= unit, "unexplained starting or remaining inventory");
+  check(failedBuy === "lenient" || (buy.before * 1000n <= unit && held * 1000n <= unit), "unexplained starting or remaining inventory"); /* lenient: only used by the trader AFTER it has proved on-chain that the wallet holds none of the coin */
   const last = fills.at(-1);
   const pnlLamports = rows.reduce((sum, r) => sum + BigInt(r.lamports), 0n);
   const failedFees = attempts.filter(r => r.failed).reduce((sum, r) => sum - BigInt(r.lamports), 0n);
@@ -134,4 +134,5 @@ async function bounded(p, address, rpc, failedBuy) {
 }
 
 export const receipts = (p, address, rpc) => bounded(p, address, rpc, false);
+export const receiptsFlat = (p, address, rpc) => bounded(p, address, rpc, "lenient"); /* 16 Dec: settlement when the wallet is proved flat but the token history has a gap or leftover dust from an earlier buy */
 export const failedBuyReceipt = (p, address, rpc) => bounded(p, address, rpc, true);
