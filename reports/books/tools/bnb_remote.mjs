@@ -36,7 +36,7 @@ const GMGN = () => ({ ...fileEnv("/root/jd/.env"), ...fileEnv("/root/burst/.env"
 const ENVOUT = () => ["BNB_ALCHEMY_KEY", "CHAINSTACK_BSC_HTTPS", "CHAINSTACK_BSC_WSS", "BNB_SITE_KEY"].filter((k) => env[k]).map((k) => `${k}=${env[k]}`).join("\n") + "\n" + (GMGN() ? "GMGN_API_KEY=" + GMGN() + "\n" : "") + (XKEY() ? "TWITTERAPI_KEY=" + XKEY() + "\n" : "") + BNB_SETTINGS;
 /* owner 16 Dec 01:33: "we can do more than one coin at a time… just run this and see where it goes, collect data" → 5 coins at once,
    20 buys an hour (Solana's figure), day-loss stop $20 (top of the agreed $10–20 range); $3 a buy unchanged */
-const BNB_SETTINGS = "BNB_SLOTS=5\nBNB_MAX_PER_HOUR=20\nBNB_DAY_LOSS_USD=20\n";
+const BNB_SETTINGS = "BNB_SLOTS=5\nBNB_MAX_PER_HOUR=20\nBNB_DAY_LOSS_USD=20\nBNB_CZ_MODE=now\n"; /* 16 Dec 02:40 owner: CZ-book coins bought IMMEDIATELY at launch, every copy */
 if (cmd === "setup") {
   say(ssh(`set -e; export DEBIAN_FRONTEND=noninteractive
 if ! command -v node >/dev/null || [ "$(node -v | cut -c2-3)" -lt 22 ]; then curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null 2>&1; apt-get install -y nodejs >/dev/null 2>&1; fi
