@@ -114,7 +114,7 @@ async function waitForExits() {
     let since = null, last = null;
     while (performance.now() < deadline) {
       const list = positions(), now = Date.now(), orders = history("orders");
-      const settled = list.every(p => (carrySettling && p?.state === "settling" && typeof p.buySig === "string" && p.sellSigs?.length) || p?.state === "open" && typeof p.buySig === "string" && p.entry > 0 && (carryExiting || !p.exitWhy) && !p.sellSentT && !p.sellSigs?.length) &&
+      const settled = list.every(p => (carrySettling && p?.state === "settling" && typeof p.buySig === "string" && p.sellSigs?.length) || (carryExiting && p?.state === "selling" && typeof p.buySig === "string" && p.entry > 0 && !p.sellSentT && !p.sellSig && !p.sellSigs?.length) /* 16 Dec 18:25: a sale refused before ANY order was sent (nothing in flight) may be carried — restore() re-sells it */ || p?.state === "open" && typeof p.buySig === "string" && p.entry > 0 && (carryExiting || !p.exitWhy) && !p.sellSentT && !p.sellSigs?.length) &&
         !orders.some(o => o.result === "submitted" && now - o.t < 120_000);
       const k = settled ? key(list) : null;
       if (k != null && k === last) { if (performance.now() - since >= 4000) return list.length ? list : null; } else { last = k; since = performance.now(); }
@@ -150,7 +150,7 @@ async function waitForExits() {
 
 // Recheck after every slow operation and capture the most recent trailing high.
 function recheck(hold) {
-  if (carryAll) { const list = positions(); requireCheck(list.every(p => (carrySettling && p?.state === "settling" && p.sellSigs?.length) || (p?.state === "open" && (carryExiting || !p.exitWhy) && !p.sellSigs?.length)), "a held coin started selling before restart"); return list.length ? list : null; }
+  if (carryAll) { const list = positions(); requireCheck(list.every(p => (carrySettling && p?.state === "settling" && p.sellSigs?.length) || (carryExiting && p?.state === "selling" && !p.sellSentT && !p.sellSig && !p.sellSigs?.length) || (p?.state === "open" && (carryExiting || !p.exitWhy) && !p.sellSigs?.length)), "a held coin started selling before restart"); return list.length ? list : null; }
   const list = positions(), latest = hold && eligible(list);
   requireCheck(hold ? same(latest, hold) : !list.length, "position changed before restart");
   return latest;
