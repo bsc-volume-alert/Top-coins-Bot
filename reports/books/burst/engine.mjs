@@ -35,7 +35,7 @@
 /* 15 Dec 23:18 OWNER ("we cannot miss the big runners"; replay v3 + ChatGPT): fixed stop 65% below our buy · NO time exit · FLOW exit: from 2 min
    after the buy, sell when the last 2 minutes' sell SOL is more than 30% above buy SOL (trades ≥0.05 SOL, not ours) · trailing stop only once the coin
    reaches 3x, then 35% from its high · quiet exit 60 s · ONE buy per coin per UTC day. HOLD switches the stops off; the "35% trailing" button = 35% from now. */
-export const LIVE_EXIT = Object.freeze({ floorStop: 0.65, trailFrom: 3, stop: 0.35, timeMs: 0, timeArm: 2, flowRatio: 0.3, flowWinMs: 120e3, maxPerCoinDay: 1 });
+export const LIVE_EXIT = Object.freeze({ floorStop: 0.65, trailFrom: 3, stop: 0.35, timeMs: 0, timeArm: 2, flowRatio: 0.3, flowWinMs: 180e3, maxPerCoinDay: 1 }); /* 16 Dec 01:42 owner: flow window 2 → 3 min (GOAT: 2-min rule sold a shake-out at 0.84x, it went 2.8x; replay 22 trades: 3 min −0.005 vs 2 min −0.114); 2/4/5 min measured alongside in the replay */
 export const BCFG = { windowMs: 10000, buyers: 10, netSol: 15, move: 0.1, holdMs: 0, stop: 0.35, trail: true, minAgeMs: 1800e3, quietMs: 60000, maxPerCoinDay: 2, minSol: 0.05, cooldownMs: 1800e3, staleMs: 1000, lateMs: 2000, idleMs: 60000, dayLoss: 1000 /* owner 14 Dec 09:43: "get rid of the daily loss limit" — 1000 SOL = off in practice */, maxPerHour: 20, retrySellMs: 20000, dedupeMs: 120000 };
 const med = (v) => { const a = [...v].sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; };
 export class Burst {
@@ -86,7 +86,7 @@ export class Burst {
     p.trailHigh = Math.max(p.trailHigh ?? p.high, p.last); /* 14 Dec 17:06 owner: HOLD switches auto-selling off; switching it back on restarts the trail from that moment */
     if (p.hold) return;
     const on = cfg.trail && (p.stopMode === "35" || cfg.floorStop == null || !(cfg.trailFrom > 0) || p.high >= p.entry * cfg.trailFrom), /* 15 Dec 15:16 owner: per-coin choice — "35" = 35% trailing from the high now; default = 65% below buy, 35% trailing once 2x */ ref = on ? p.trailHigh : p.entry, st = p.stopMode === "35" ? 0.35 : on ? cfg.stop : (cfg.floorStop ?? cfg.stop); /* the "35% trailing" button keeps meaning 35% */
-    if (cfg.flowRatio > 0 && !p.hold && recv - Math.max(p.fillT || 0, p.flowFrom || 0) >= cfg.flowWinMs && p.flow?.length) { let b = 0, sv = 0; for (const f of p.flow) f.buy ? (b += f.sol) : (sv += f.sol); if (sv > b * (1 + cfg.flowRatio)) { this.exit(`selling ${b > 0 ? "+" + Math.round((sv / b - 1) * 100) + "%" : "only"} over buying for 2 min`, p.last, recv); return; } } /* 15 Dec 23:18 owner: flow exit */
+    if (cfg.flowRatio > 0 && !p.hold && recv - Math.max(p.fillT || 0, p.flowFrom || 0) >= cfg.flowWinMs && p.flow?.length) { let b = 0, sv = 0; for (const f of p.flow) f.buy ? (b += f.sol) : (sv += f.sol); if (sv > b * (1 + cfg.flowRatio)) { this.exit(`selling ${b > 0 ? "+" + Math.round((sv / b - 1) * 100) + "%" : "only"} over buying for ${Math.round(cfg.flowWinMs / 60000)} min`, p.last, recv); return; } } /* 15 Dec 23:18 owner: flow exit */
     if (p.last <= ref * (1 - st)) {
       const pct = Math.round(st * 100);
       this.exit(on && ref > p.entry ? `fell ${pct}% from its high` : `stop ${pct}%` + (cfg.floorStop != null ? " below our buy" : ""), p.last, recv);
