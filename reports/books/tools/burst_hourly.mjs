@@ -48,12 +48,13 @@ const NEED = { momentum: "6+ wallets in 3 s, then 10+ wallets, net +20 SOL, pric
 const HT = rd("hourtop.jsonl").find((r) => Date.parse(r.hour) === H0);
 say(`TOP SOLANA COINS · ${uk(H0)}–${uk(H1)} UK (${tag}h UTC) · pump.fun + PumpSwap, every age, trades of 0.05 SOL+`);
 if (!HT) { say("no hour-top record for this hour (the logger writes it when the hour ends)"); process.exit(0); }
-const all = HT.top, mints = new Set(all.map((x) => x.mint)), has = (l) => { for (const m of mints) if (l.includes(m)) return true; return false; };
+const broken = HT.top.filter((c) => c.rise > 200 || c.hi * USD > 50e6); /* 17 Dec 05:17: single bad price prints (e.g. 351,000,000x, $10.9K → $3.5M on several coins at once) — left out */
+const all = HT.top.filter((c) => !broken.includes(c)), mints = new Set(all.map((x) => x.mint)), has = (l) => { for (const m of mints) if (l.includes(m)) return true; return false; };
 const TR = rd("trades.jsonl", has), EN = rd("engine.jsonl", (l) => l.includes('"signal') && has(l)), RC = rd("record.jsonl", (l) => l.includes('"symbol"') && has(l)), SP = rd("sigpath.jsonl", has);
 const symOf = (m) => TR.find((t) => t.mint === m)?.sym || EN.find((e) => e.mint === m && e.sym)?.sym || (() => { for (const r of RC) if (r.mint === m) { const s = r.info?.symbol || r.info?.token?.symbol; if (s) return s; } return null; })() || m.slice(0, 6);
 const ours = (m) => TR.filter((t) => t.mint === m && !t.paper && (t.fillT || t.t) >= H0 - 1800e3 && (t.fillT || t.t) < H1);
 const caught = (c) => ours(c.mint).length ? "✅ bought" : "❌ no";
-say(`coins traded this hour: ${HT.coins}`);
+say(`coins traded this hour: ${HT.coins}${broken.length ? ` · ${broken.length} coins left out for impossible price jumps (bad prints)` : ""}`);
 for (const [k, lab] of [["buySol", "BUY VOLUME"], ["rise", "RISE (low → later high)"], ["buyers", "DIFFERENT BUYERS"], ["buyTx", "BUY TRANSACTIONS"]]) { say(`\nTOP 5 BY ${lab}:`);
   for (const c of [...all].sort((a, b) => b[k] - a[k]).slice(0, 5)) say(`  ${symOf(c.mint)} · ${c.buySol} SOL bought · ${c.rise.toFixed(2)}x · ${c.buyers} buyers · ${c.buyTx ?? "?"} buy txs · ${$(c.lo)}→${$(c.hi)} · age ${age(c.created ? c.loT - c.created : null)} · ${caught(c)}`); }
 const pick = []; for (const k of ["buySol", "rise", "buyers", "buyTx"]) for (const c of [...all].sort((a, b) => b[k] - a[k]).slice(0, 3)) if (!pick.includes(c)) pick.push(c);
