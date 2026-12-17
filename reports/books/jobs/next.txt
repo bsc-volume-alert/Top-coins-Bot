@@ -1,1 +1,1 @@
-bnb0880 bnb_remote.mjs DB bnbrun 159.223.121.179 orders.mjs 80
+kq0940v burst_deploy.mjs DB ae4004c318cbb89eec0bf48baa79b9c79d988b03 2c0fba236042 carry-all
