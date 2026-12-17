@@ -1,1 +1,1 @@
-kq0960v burst_hourly.mjs DB start 2026-12-17T06
+jl071304 jd_logger.mjs DB
