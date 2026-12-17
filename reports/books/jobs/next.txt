@@ -1,1 +1,1 @@
-jl081411 jd_logger.mjs DB
+kq0964v burst_hourly.mjs DB show 2026-12-17T07
