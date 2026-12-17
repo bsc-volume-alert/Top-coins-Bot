@@ -89,6 +89,10 @@ export class Trader {
     const ageH = sg.created ? (now - sg.created) / 3600e3 : 999; const t1 = Date.now();
     const [gm, sim] = await Promise.all([sg.manual || sg.early ? null : this.gmgn.check(mint, ageH), sellCheck({ route: rt.route, token: mint, wallet: this.address, stakeWei })]); p.simMs = Date.now() - t1;
     if (gm) return fail("GMGN: " + gm, { gmgn: true, simOk: !!sim?.ok, simLossPct: sim?.lossPct ?? null, simReason: sim?.reason ?? null, route: rt.route }); if (!sim?.ok) return fail("sale test failed: " + (sim?.reason || "no answer"), { sim });
+    /* 17 Dec 11:25 fault fix: 祥绵绵 was bought at 18.4x the signal price (the price jumped between signal and buy) and lost 73% in 8 s. Refuse when the price
+       our buy would actually get is more than 30% above the signal price. */
+    { const tok = Number(BigInt(sim.tokensOut ?? 0)) / 1e18, paid = tok > 0 ? this.cfg.stakeUsd / tok : null;
+      if (sg.price > 0 && paid && paid > sg.price * 1.3) return fail(`price already ${Math.round((paid / sg.price - 1) * 100)}% above the signal (max 30%)`, { sim, paidVsSignal: +(paid / sg.price).toFixed(2) }); }
     if (sim.lossPct > this.cfg.maxLossPct) return fail(`sale test: buy+sell would lose ${sim.lossPct.toFixed(1)}% (max ${this.cfg.maxLossPct}%)`, { sim });
     if (Date.now() - (sg.recv ?? now) > this.cfg.entryDeadlineMs) return fail(`checks took too long (${Date.now() - (sg.recv ?? now)} ms; max ${this.cfg.entryDeadlineMs})`);
     if (!armed) return fail("NOT ARMED — every check passed; would have bought (dry run)", { dry: true, route: rt.route, simLossPct: sim.lossPct, simMs: p.simMs });
