@@ -20,7 +20,7 @@ if (cmd === "pilot" || cmd === "start") { mkdirSync(EV, { recursive: true }); co
 if (cmd !== "run") { console.log("usage: pilot N | start | status | stop"); process.exit(1); }
 
 const E = { ...env("/root/jd/.env"), ...env("/root/older/.env") }; if (!E.HELIUS_API_KEY) { console.log("no research Helius key"); process.exit(1); }
-const RPC = "https://mainnet.helius-rpc.com/?api-key=" + E.HELIUS_API_KEY, RPS = 3, MAXTX = 300000, BUDGET = 3_000_000 /* hard stop: protects the account cap the live bot shares */, PRE = 60 * 60e3, POST = 6 * 3600e3;
+const RPC = "https://mainnet.helius-rpc.com/?api-key=" + E.HELIUS_API_KEY, RPS = 3, MAXTX = 150000, BUDGET = 3_000_000 /* hard stop: protects the account cap the live bot shares */, PRE = 60 * 60e3, POST = 6 * 3600e3;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); let lastCall = 0;
 async function rpc(method, params) { for (let a = 0; a < 6; a++) { const w = lastCall + 1000 / RPS - Date.now(); if (w > 0) await sleep(w); lastCall = Date.now();
     try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }); const j = await r.json(); if (j.error) throw new Error(j.error.message || JSON.stringify(j.error).slice(0, 120)); return j.result; }
@@ -31,9 +31,9 @@ const firstSig = new Map(); for (const l of readFileSync("/root/burst/data/signa
 const coins = new Map(); for (const t of T.sort((a, b) => a.fillT - b.fillT)) { const c = coins.get(t.mint) || { mint: t.mint, sym: t.sym, first: t.fillT, last: t.fillT }; c.last = Math.max(c.last, t.fillT); coins.set(t.mint, c); }
 let list = [...coins.values()]; const LA = process.argv.at(-1), N = Number(LA); if (Number.isFinite(N)) list = list.slice(-N); else if (LA && LA !== "all") { const want = (LA === "set1" ? "Neo-popferret-TRUMPEDO-MIMI-Raissa-HOS-walter-Saberspark-skydive-alex.store-Jmail-George" : LA).split("-"); list = want.map((w) => list.find((c) => c.sym === w)).filter(Boolean); } // pilot: N most recent, or a dash-separated list of tickers (exact case)
 const S = state(); S.total = list.length; const save = () => writeFileSync(ST, JSON.stringify(S));
-for (const c of list) { if (S.done[c.mint]) continue; if (S.credits >= BUDGET) { S.last = `stopped at credit budget ${BUDGET}`; save(); break; }
-  const from = FULL ? 0 : Math.min(c.first, firstSig.get(c.mint) ?? c.first) - PRE, to = Math.min(Date.now() - 120e3, c.last + POST), out = `${EV}/${c.mint}.jsonl`; writeFileSync(out, "");
-  let tok = null, n = 0, capped = false, dec = null;
+for (const c of list) { if (S.done[c.mint] && !(S.done[c.mint].capped && !S.done[c.mint].jumped)) continue; if (S.credits >= BUDGET) { S.last = `stopped at credit budget ${BUDGET}`; save(); break; }
+  const winFrom = Math.min(c.first, firstSig.get(c.mint) ?? c.first) - PRE; let from = FULL ? 0 : winFrom; const to = Math.min(Date.now() - 120e3, c.last + POST), out = `${EV}/${c.mint}.jsonl`; writeFileSync(out, "");
+  let tok = null, n = 0, capped = false, dec = null, jumped = false, lastT = 0;
   try { while (true) {
       const r = await rpc("getTransactionsForAddress", [c.mint, { transactionDetails: "full", sortOrder: "asc", limit: 1000, encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "confirmed", filters: { blockTime: { gte: Math.floor(from / 1000), lte: Math.ceil(to / 1000) }, status: "succeeded" }, ...(tok ? { paginationToken: tok } : {}) }]);
       const data = r?.data || []; S.calls++; S.tx += data.length; S.credits += Math.max(10, Math.ceil(data.length / 100) * 10); let buf = "";
@@ -43,8 +43,8 @@ for (const c of list) { if (S.done[c.mint]) continue; if (S.credits >= BUDGET) {
         const ev = []; for (const [o, v] of own) { if (v.pre === v.post) continue; const i = keys.findIndex((k) => (k.pubkey || k) === o); const signer = i >= 0 ? !!keys[i].signer : false;
           ev.push([o, v.pre, v.post, i >= 0 ? (m.postBalances[i] - m.preBalances[i]) / 1e9 : null, signer ? 1 : 0]); }
         if (ev.length) buf += JSON.stringify({ t: (x.blockTime || 0) * 1000, s: x.slot, i: x.transactionIndex, sig: x.transaction?.signatures?.[0], ev }) + "\n"; }
-      if (buf) appendFileSync(out, buf); n += data.length; tok = r?.paginationToken; S.last = `${c.sym} ${n} tx`; save();
-      if (!tok || !data.length) break; if (n >= MAXTX) { capped = true; break; } } }
+      for (const x of data) lastT = Math.max(lastT, (x.blockTime || 0) * 1000); if (buf) appendFileSync(out, buf); n += data.length; tok = r?.paginationToken; S.last = `${c.sym} ${n} tx`; save();
+      if (!tok || !data.length) break; if (n >= MAXTX && !jumped) { capped = true; if (FULL && lastT < winFrom) { jumped = true; tok = null; from = winFrom; continue; } break; } if (n >= MAXTX * 2) break; } } /* full mode: past the cap, jump to the window around our buys (history between is a gap) */
   catch (e) { S.errors++; S.done[c.mint] = { sym: c.sym, tx: n, err: String(e.message || e).slice(0, 120) }; save(); continue; }
-  S.done[c.mint] = { sym: c.sym, tx: n, capped, dec, from, to }; save(); }
+  S.done[c.mint] = { sym: c.sym, tx: n, capped, jumped, gapFrom: jumped ? lastT : null, dec, from: FULL ? 0 : from, winFrom, to }; save(); }
 S.last = "finished " + new Date().toISOString().slice(0, 16); save(); console.log("done", JSON.stringify({ coins: Object.keys(S.done).length, tx: S.tx, credits: S.credits }));
