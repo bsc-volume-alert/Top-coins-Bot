@@ -462,3 +462,8 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
 - Page new-rules box reset to 10:50 UK. Recorders unchanged (sigwatch, afterbuy, wallet ages, hourtop) — older first-time vs existing-holder money before and after every buy.
 
 - 17 Dec 11:25 UK — "Rising newcomer share" test (afterbuy 60→300 s, trades 03:00–08:50; first-time buyers of ANY age). Runners (high incl. after-sale ≥2x, 7) vs dead (<1.3x, 24): first-time SOL added between 1 and 5 min median +46 vs +12; ≥40 SOL added → 5/7 runners, 2/24 dead. The SHARE (%) barely moves (+4 pts vs −2) and is high on dead coins too (LILBOO 08:28 100% but flow stopped at 34→40 SOL). Conclusion: measure the continuing FLOW of first-time money, not the percentage. Small sample (7 runners). Owner wants it recorded through the whole hold.
+
+## 17 Dec 12:29 UK — hold-flow recorder live (sha 5fed9c4f, record-only, owner go 12:25)
+- data/holdflow.jsonl: one row per minute from 5 min before our buy, every minute held, 30 min after sale. First-time buyers split 7+ days / under 7 days / age unknown (wallets + SOL), existing holders buying, unmarked buyers, sellers, price ×our buy (close/high/low), first-time share, sell÷buy.
+- 1.9.2 first 1.7 h (10:50–12:29): 6 trades, +0.0052 (Intismeran 3.4x, sold 1.96x by trail, +0.0555).
+- Proposed 2.0 (not built, needs ~1–2 days of holdflow data): hold while first-time money keeps flowing each minute; sell when it stops for 2 minutes in a row.
