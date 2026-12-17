@@ -483,3 +483,9 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
   BUYS are: by book — slow 34 trades −0.288, 1 runner; momentum 26 −0.289, 5; momentum5 38 −0.045, 6; independent 3 −0.030. By mcap: under $10K 16 −0.259. 2nd buys 21 −0.250.
   What-if (hindsight, one day): $10K+ & max 2 −0.351 · + slow off −0.138 · + no re-buys −0.059 · $10K+ momentum5 only +0.046 (36 trades, 6 runners).
   Older first-time money (holdflow, 37 buys since 12:29): pre-buy and 0–2 min older-wallet SOL does NOT separate the 4 runners from the 8 crashers (runners 11–44 SOL pre, crashers 20–101). Nearly all first-time buyers are 7+ days old, so age adds little on these coins.
+
+## 17 Dec 19:41 UK — 2.1 deployed (package B: slow off, 1 buy/coin/day, 80% stop kept), sha 1a4ca137 — NOT ARMED: wallet 0.250 SOL < 0.269 reserve (0.2 + one buy). Needs owner top-up.
+- 17 Dec 20:00 UK — top 15 vs worst 15 since 02:00 (afterbuy 5-min mark, 86 trades with ages, 10 runners ≥2x held-or-after). Medians top/worst: first-time wallets 78/80, first-time SOL 80/73, 7d+ wallets 64/54, 7d+ share 59%/61% — SAME. Differences: price at 5 min 1.18x/0.52x; sell÷buy 1.01/1.29; existing holders still buying 23/13 SOL (share 28%/17%).
+  Necessary-not-sufficient: ALL 10 runners had 7d+ first-time share ≥40% of buying; the 21 coins under 40% had 0 runners, −0.177. First-time wallets ≥30 in 5 min: 9 of 10 runners; under 30: 31 coins, 1 runner, −0.343. Sell÷buy <1.1 at 5 min: 39 coins +0.228 (7 runners) vs 47 coins −0.795 (3) — partly circular (crashers are sold into).
+  Worst 15 = two types: (a) thin/fresh pumps — ≤25 first-time wallets, low 7d+ share (skydive, SIXDRAW, UNCLEMILO, alex.store, PINA, UAV); (b) heavy older new money (95–204 SOL) dumped into by sellers (walter, Raul, Saberspark, SWARMFINANCE 04:24, George ×2, Binu).
+  Correction to 18:00 note: older first-time share does matter as a FILTER (no runner below 40%), it just doesn't pick runners among coins above it.
