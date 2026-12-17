@@ -1,1 +1,1 @@
-kq1065v burst_holders.mjs DB full start
+kq1066v burst_holders.mjs DB full status
