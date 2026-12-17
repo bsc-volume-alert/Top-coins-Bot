@@ -1,0 +1,202 @@
+job bnb1230 · bnb_remote.mjs DB botstatus 159.223.121.179 · started 2026-12-17 19:21:09 UTC
+{
+ "version": "bnb-0.1.0",
+ "mode": "ARMED — real orders",
+ "at": "2026-12-17T19:21:08.075Z",
+ "upMin": 292.9,
+ "bnbUsd": 445.27,
+ "feed": {
+  "blocks": 39041,
+  "live": 39041,
+  "history": 0,
+  "liveAgeMs": {
+   "p50": 200,
+   "p95": 450,
+   "p99": 700
+  },
+  "behind": 0,
+  "reorgs": 0,
+  "retries": 1088,
+  "errors": {
+   "notready": 1075,
+   "rate": 9,
+   "http429": 4
+  },
+  "csHealthy": true,
+  "csDrops": 0,
+  "csStalls": 0,
+  "alcBlocks": 1,
+  "fallbackOn": false,
+  "fallbackMs": 0,
+  "lastBlock": 139928254,
+  "lastEmitAgoMs": 442
+ },
+ "usage": {
+  "chainstackRequests": 50909,
+  "alchemyCU": 380,
+  "publicnode": 0,
+  "errors": {
+   "cs": 5
+  }
+ },
+ "decoded": {
+  "flap": {
+   "buy": 57746,
+   "sell": 23932,
+   "create": 1810,
+   "curve": 1810,
+   "thresh": 1810,
+   "version": 1810,
+   "quote": 1810,
+   "migrator": 1810,
+   "tax": 1806,
+   "grad": 9
+  },
+  "v2": 533003,
+  "bad": 0,
+  "unknownFlap": {}
+ },
+ "trades": {
+  "trades": 81678,
+  "usd": 2796182.736329849,
+  "unpriced": 4109,
+  "untrusted": 2470,
+  "unknownQuote": 1639,
+  "creates": 1810,
+  "grads": 9,
+  "v2tracked": 154765,
+  "perMin": []
+ },
+ "tokens": {
+  "known": 90208,
+  "seenCreated": 88366,
+  "quoteKnown": 88366,
+  "graduated": 431
+ },
+ "fastCoins": [
+  {
+   "token": "0xcc9ae2dc3154c1eb6b5660e191e9db497b7d7777",
+   "sym": "CLAUDIA",
+   "vol5m": 1672,
+   "buyers5m": 8,
+   "mcUsd": 3396
+  },
+  {
+   "token": "0x20b9547b025821c9ca54fec17b5716296f9b7777",
+   "sym": "PRVI",
+   "vol5m": 1257,
+   "buyers5m": 5,
+   "mcUsd": 2423
+  },
+  {
+   "token": "0xce86a962c26521ae637e2e6f3a08837ee6f27777",
+   "sym": "SFG",
+   "vol5m": 955,
+   "buyers5m": 3,
+   "mcUsd": 195857
+  },
+  {
+   "token": "0xa972b54d70dd704727087801cfe95b7ebeb07777",
+   "sym": "狗哥",
+   "vol5m": 647,
+   "buyers5m": 1,
+   "mcUsd": 83778
+  },
+  {
+   "token": "0x3296adf790b028998a1c5db2f0a16b177a637777",
+   "sym": "BABY善绵绵",
+   "vol5m": 643,
+   "buyers5m": 7,
+   "mcUsd": 4091
+  }
+ ],
+ "reorgs": [],
+ "engine": {
+  "signals": 182,
+  "eligible": 0,
+  "blocked": {
+   "coin under 30 min old": 144,
+   "day-loss limit": 38
+  },
+  "coins": 72,
+  "ready": true
+ },
+ "applyErrors": {
+  "n": 0,
+  "last": null
+ },
+ "trader": {
+  "armed": true,
+  "paused": null,
+  "bal": 0.058532754234635914,
+  "address": "0xab915b2c2d13aeffe568be36b4171ecf65ac3916",
+  "dayPnl": -0.4308406776805146,
+  "open": null,
+  "isolated": null,
+  "isolateOn": false,
+  "opens": [],
+  "slots": 5
+ },
+ "gmgn": {
+  "ok": 0,
+  "fail": 0,
+  "lastErr": null,
+  "lastMs": null,
+  "lastAt": null,
+  "key": true
+ },
+ "x": {
+  "calls": 581,
+  "posts": 9,
+  "links": 13,
+  "errors": 4,
+  "lastErr": "The operation was aborted due to timeout",
+  "lastOk": 1797535246681,
+  "day": "2026-12-17",
+  "usd": 0.3521999999999959,
+  "paused": null,
+  "stream": "connected",
+  "streamSince": 1797526867270,
+  "streamLast": 1797535260705,
+  "lastPostDelayMs": 158,
+  "streamDrops": 3,
+  "watching": [
+   "cz_binance",
+   "heyibinance",
+   "binance",
+   "BNBCHAIN",
+   "_RichardTeng",
+   "fourdotmemezh",
+   "four_meme_",
+   "flap_sh",
+   "yzilabs",
+   "BinanceWallet"
+  ]
+ }
+}
+
+finished 2026-12-17 19:21:11 UTC (exit 0)
+job bnb1231 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-17 19:22:23 UTC
+Auto packing the repository in background for optimum performance.
+See "git help gc" for manual housekeeping.
+TOP 3 RUNNERS · last 1 h to 19:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 3
+1. KAIGUO · 4.00x (18:39 → high 18:40) · mc $3K → $11K · now 0.93x · vol $17K · 42 buyers · 42 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xb3829bc06022de61fba77f322698175341047777
+   GMGN now: top 10 1.6% · bundlers 0.0% · snipers hold 0.0% · bots 0.1% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 9
+   creator 0x03698952: bought $0 · sold $0 · other launches 1 · name/ticker "Kaiguo" / KAIGUO
+   buyers in the run (40 checked, $8876): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 23 · $8332 | EXPERIENCED wallets new to this coin 17 · $544
+   X/Twitter: GMGN link kaiguofun/status/2133633216116400149 · site [url]
+   early snipers (first 3 blocks) 14 wallets $2119
+2. 币圈不打羊 · 1.01x (18:26 → high 19:11) · mc $67K → $68K · now 0.99x · vol $5K · 25 buyers · 41.3 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xd905eecd197349d92695504b7b70955b6e217777
+   GMGN now: top 10 12.9% · bundlers 1.1% · snipers hold 0.0% · bots 0.7% · trap 19.7% · insiders/rats 0.9% · dev holds 0.0% · fresh 3.2% · holders 686357
+   creator 0x90497450: bought $431 · sold $0 · other launches 40 · name/ticker "币圈不打烊" / 币圈不打羊
+   buyers in the run (25 checked, $3066): RETURNING (bought this coin before) 19 · $2859 — of them EXISTING HOLDERS adding while still holding 19 · $2859 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 6 · $207
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 8 wallets $1613
+3. FAIR · 1.00x (18:22 → high 18:22) · mc $48K → $48K · now 0.90x · vol $5K · 27 buyers · 125.2 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xbcff5be89cb1ee282e74d9350dfc803300bc7777
+   GMGN now: top 10 26.7% · bundlers 3.6% · snipers hold 0.0% · bots 45.8% · trap 43.6% · insiders/rats 0.0% · dev holds 0.0% · fresh 12.8% · holders 394
+   creator 0x90497450: bought $0 · sold $0 · other launches 2 · name/ticker "Fair" / FAIR
+   buyers in the run (27 checked, $2153): RETURNING (bought this coin before) 18 · $1931 — of them EXISTING HOLDERS adding while still holding 17 · $1861 | FRESH new wallets 4 · $124 | EXPERIENCED wallets new to this coin 5 · $98
+   X/Twitter: GMGN link FairOnBNB · site [url]
+   early snipers (first 3 blocks) 0 wallets $0
+
+finished 2026-12-17 19:22:43 UTC (exit 0)
