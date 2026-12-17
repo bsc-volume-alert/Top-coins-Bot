@@ -13,6 +13,7 @@ const state = () => { try { return JSON.parse(readFileSync(ST, "utf8")); } catch
 if (cmd === "status") { const s = state(), n = Object.keys(s.done).length; let pm = ""; try { pm = execFileSync("pm2", ["jlist"], { encoding: "utf8" }); pm = (JSON.parse(pm).find((p) => p.name === "burst-holders")?.pm2_env?.status) || "not running"; } catch { pm = "?"; }
   console.log(`process: ${pm} · coins done ${n}/${s.total ?? "?"} · tx ${s.tx} · calls ${s.calls} · credits ~${s.credits} (≈ $${(s.credits / 1e6 * 5).toFixed(2)} at $5/M) · errors ${s.errors} · last ${s.last || "-"}`);
   const big = Object.entries(s.done).sort((a, b) => b[1].tx - a[1].tx).slice(0, 5).map(([m, v]) => `${v.sym}:${v.tx}${v.capped ? "(capped)" : ""}`).join(" "); console.log("largest coins: " + big); for (const [m, v] of Object.entries(s.done)) if (v.err) { console.log("error example: " + v.sym + " → " + v.err.replace(/api-key=[^&\s"]+/g, "api-key=***")); break; } process.exit(0); }
+if (cmd === "reset") { try { execFileSync("pm2", ["delete", "burst-holders"], { stdio: "ignore" }); } catch {} try { execFileSync("rm", ["-rf", EV, ST]); } catch {} console.log("reset"); process.exit(0); }
 if (cmd === "stop") { try { execFileSync("pm2", ["delete", "burst-holders"], { stdio: "ignore" }); } catch {} console.log("stopped"); process.exit(0); }
 if (cmd === "pilot" || cmd === "start") { mkdirSync(EV, { recursive: true }); copyFileSync(me, HOME + "/h.mjs"); try { execFileSync("pm2", ["delete", "burst-holders"], { stdio: "ignore" }); } catch {}
   console.log(execFileSync("pm2", ["start", HOME + "/h.mjs", "--name", "burst-holders", "--no-autorestart", "--max-memory-restart", "1500M", "--", "x", "run", cmd === "pilot" ? String(arg || 10) : "all"], { encoding: "utf8" }).slice(-200)); process.exit(0); }
@@ -28,13 +29,13 @@ const rd = (f) => readFileSync("/root/burst/data/" + f, "utf8").split("\n").map(
 const T = rd("trades.jsonl").filter((t) => !t.paper && t.fillT && t.mint);
 const firstSig = new Map(); for (const l of readFileSync("/root/burst/data/signals.jsonl", "utf8").split("\n")) { if (!l) continue; try { const s = JSON.parse(l); const v = firstSig.get(s.mint); if (s.t && (!v || s.t < v)) firstSig.set(s.mint, s.t); } catch {} }
 const coins = new Map(); for (const t of T.sort((a, b) => a.fillT - b.fillT)) { const c = coins.get(t.mint) || { mint: t.mint, sym: t.sym, first: t.fillT, last: t.fillT }; c.last = Math.max(c.last, t.fillT); coins.set(t.mint, c); }
-let list = [...coins.values()]; const N = Number(process.argv.at(-1)); if (Number.isFinite(N)) list = list.slice(-N); // pilot: the most recent coins
+let list = [...coins.values()]; const LA = process.argv.at(-1), N = Number(LA); if (Number.isFinite(N)) list = list.slice(-N); else if (LA && LA !== "all") { const want = LA.split("-"); list = want.map((w) => list.find((c) => c.sym === w)).filter(Boolean); } // pilot: N most recent, or a dash-separated list of tickers (exact case)
 const S = state(); S.total = list.length; const save = () => writeFileSync(ST, JSON.stringify(S));
 for (const c of list) { if (S.done[c.mint]) continue;
   const from = Math.min(c.first, firstSig.get(c.mint) ?? c.first) - PRE, to = Math.min(Date.now() - 120e3, c.last + POST), out = `${EV}/${c.mint}.jsonl`; writeFileSync(out, "");
   let tok = null, n = 0, capped = false, dec = null;
   try { while (true) {
-      const r = await rpc("getTransactionsForAddress", [c.mint, { transactionDetails: "full", sortOrder: "asc", limit: 1000, encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "confirmed", filters: { blockTime: { gte: Math.floor(from / 1000), lte: Math.ceil(to / 1000) }, status: "succeeded" }, ...(tok ? { paginationToken: tok } : {}) }]);
+      const r = await rpc("getTransactionsForAddress", [c.mint, { transactionDetails: "full", sortOrder: "asc", limit: 1000, encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "confirmed", filters: { blockTime: { gte: Math.floor(from / 1000), lte: Math.ceil(to / 1000) }, status: "succeeded" }, ...(tok ? { paginationToken: tok } : {}) }]);
       const data = r?.data || []; S.calls++; S.tx += data.length; S.credits += Math.max(10, Math.ceil(data.length / 100) * 10); let buf = "";
       for (const x of data) { const m = x.meta, keys = x.transaction?.message?.accountKeys || []; if (!m) continue;
         const own = new Map(); const add = (b, k) => { if (b.mint !== c.mint || !b.owner) return; const o = own.get(b.owner) || { pre: 0, post: 0 }; const amt = Number(b.uiTokenAmount?.amount || 0); dec ??= b.uiTokenAmount?.decimals; o[k] += amt; own.set(b.owner, o); };
