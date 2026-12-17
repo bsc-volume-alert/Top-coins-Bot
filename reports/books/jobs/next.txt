@@ -1,1 +1,1 @@
-bnb1102 bnb_remote.mjs DB bnbrun 159.223.121.179 orders.mjs 80
+kq1001v burst_deploy.mjs DB 78c17c6bdf9cc031247bef5c26a85df899276357 de5453663aa9 carry-exiting
