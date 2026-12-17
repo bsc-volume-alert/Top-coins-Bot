@@ -17,7 +17,7 @@ import { Missed } from "./missed.mjs";
 import { Outcomes } from "./outcomes.mjs";
 import { LiveBooks } from "./strategy.mjs";
 import { holderChange } from "./evidence.mjs";
-import { Hype } from "./hype.mjs"; import { Aftermath } from "./aftermath.mjs"; import { SigWatch } from "./sigwatch.mjs";
+import { Hype } from "./hype.mjs"; import { Aftermath } from "./aftermath.mjs"; import { SigWatch } from "./sigwatch.mjs"; import { HourTop } from "./hourtop.mjs"; import { AfterBuy } from "./afterbuy.mjs";
 import { readdirSync, readFileSync, appendFileSync, writeFileSync, mkdirSync, existsSync, statSync, renameSync } from "node:fs"; import http from "node:http"; import { render } from "./page.mjs"; import { Recorder } from "./record.mjs"; import { Burst, BCFG, LIVE_EXIT } from "./engine.mjs"; import { Trader, TCFG } from "./trader.mjs"; import { Pool, SUSPENDED } from "./pool.mjs"; import { fromGrpc, swaps, creations, CURVE, AMM } from "./decode.mjs"; import { loadWallet } from "./jdlive.mjs"; import { Fresh } from "./fresh.mjs"; import { Board } from "./board.mjs";
 const DIR = process.env.BURST_DIR || "/root/burst", DATA = DIR + "/data"; mkdirSync(DATA, { recursive: true });
 const env = (f) => { const o = {}; try { for (const l of readFileSync(f, "utf8").split("\n")) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*["']?([^"'\s#]+)/); if (m) o[m[1]] = m[2]; } } catch {} return o; }; const E = { ...env("/root/jd/.env"), ...env(DIR + "/.env") }; const F624_LIM = { top10: 0.14, bundle: 0.05, fees: 3, twitter: false /* 15 Dec 20:40 owner: "ditch the no Twitter link" rule — 63hc4n ran ~5x (42 signals refused only for no X link) */ }, F06_LIM = { top10: 0.14, bundle: 0.05, fees: 5, twitter: false }; const F24_LIM = { top10: 0.09, bundle: null, fees: null, twitter: false }; /* owner 14 Dec 10:05: coins 24 h+ old — top 10 must hold over 9%, every book */
@@ -96,7 +96,7 @@ const observeFill = (p, restored = false) => {
 };
 const engine = new Pool({ n: SLOTS, capacity, strategy, onLog: (l) => { rec("engine.jsonl", l); try { SW.signal(l); } catch {} if (l.kind === "closed" && l.mint) { if (!l.paper) amTry(() => AM.sold({ mint: l.mint, t: l.t || Date.now(), exitRef: l.exitRef ?? null, why: l.why ?? null })); const pp = paths.get(l.mint); if (pp) { pp.closedT = l.t || Date.now(); pp.until = Math.max(pp.fillT + 1800e3, pp.closedT + 7200e3); /* 15 Dec 23:18: record 2 h after each sale so other exits can be scored on fresh trades */ } const h = held.get(l.mint) || {}; held.delete(l.mint); after.set(l.mint, { mint: l.mint, paper: !!l.paper, closedT: l.t, entry: l.entry, exitRef: l.exitRef, why: l.why, holdMax: h.max ?? null, holdMin: h.min ?? null, max: null, min: null, at5: null, at15: null, at30: null, last: null }); } if (l.kind === "signal" || l.kind === "signal-skipped") { noteSignal(l); try { RECORD.signal(l); } catch {} } if (l.kind === "buy-failed") { const x = recent.findLast((r) => r.mint === l.mint); if (x) x.skipped = l.why; } if (l.kind !== "signal-skipped" || !/slots full|position open/.test(l.why || "")) log("[engine] " + l.kind + (l.why ? " · " + l.why : "") + (l.mint ? " · " + l.mint.slice(0, 6) : "") + (l.gapMs ? " · gap " + l.gapMs + " ms" : "")); } });
 engine.suspended = SUSPENDED; /* 15 Dec 18:35 owner: Classic real buying suspended */ for (const e of engine.engines) Object.assign(e.cfg, LIVE_EXIT); /* 15 Dec 15:11 owner: −65% from our buy, 35% trailing once 2x — every book */
-const fresh = new Fresh({ slotMs: 200 }), board = new Board({ mins: 30 });
+const fresh = new Fresh({ slotMs: 200 }), board = new Board({ mins: 30 }); /* 16 Dec 23:37 OWNER — RECORD-ONLY hourly top risers (hourtop.mjs) */ const AB = new AfterBuy({ dir: DATA }); setInterval(() => { try { AB.tick(); } catch {} }, 5e3); const HT = new HourTop({ dir: DATA, ageOf: (m) => { try { return engine.ageOf(m); } catch { return undefined; } } });
 /* 14 Dec 2026 20:39 owner: every coin we hold gets its X/Twitter watched (Stage 1: record and show only, no effect on buying or selling) */
 const HYPE = new Hype({ dir: DATA, envKey: E.TWITTERAPI_KEY || "", cap: Number(E.BURST_X_CAP || 1e6), log, held: () => engine.positions().filter((p) => p && p.entry != null),
   getCoin: (mint) => { const v = RECORD.icache?.get(mint)?.v, f = facts.get(mint); if (!f) info(mint).catch(() => {}); return { sym: v?.symbol || f?.sym || null, twitter: String(v?.link?.twitter_username || "").trim() || f?.twitter || null }; } }).start();
@@ -160,6 +160,7 @@ function onData(u) { const now = Date.now(); S.msgs++; S.lastMsg = now; if (U.da
         checkedFunding = true;
       }
       board.add(x, now);
+      try { HT.add(x, now); } catch {}
       const created = engine.ageOf(x.mint);
       if (x.buy && created === undefined && !asked.has(x.mint) && strategy.building(accepted.c, t)) {
         asked.add(x.mint);
@@ -176,6 +177,7 @@ function follow(s) {
   outcomes.trade(s);
   missed.trade(s);
   try { SW.trade(s); } catch {}
+  try { AB.self ??= engine.engines[0]?.cfg?.self ?? null; for (const p of engine.positions()) if (p.mint === s.mint && !p.paper) AB.watch(p); AB.trade(s); } catch {} /* 17 Dec 03:07 owner: record-only after-buy new-holder vs existing (afterbuy.mjs) */
   const { mint, recv: now } = s, ep = engine.posOf(mint);
   const holding = ep?.entry != null && s.t >= ep.fillT && (ep.buySlot == null || s.slot > ep.buySlot);
   if (holding) {

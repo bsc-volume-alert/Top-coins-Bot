@@ -258,8 +258,8 @@ async function stage(FILES, tests) {
 async function upgrade() {
   const previous = current(), original = service();
   settings();
-  const modules = ["engine", "decode", "tx", "trader", "run", "page", "fresh", "board", "pool", "record", "strategy", "evidence", "receipts", "release", "outcomes", "missed", "hype", "pda", "aftermath", "sigwatch", "test"];
-  const tests = ["strategy", "evidence", "receipts", "guard", "page", "release", "outcomes", "missed", "gmgn", "hype", "aftermath", "sigwatch"].map(name => name + ".test.mjs");
+  const modules = ["engine", "decode", "tx", "trader", "run", "page", "fresh", "board", "pool", "record", "strategy", "evidence", "receipts", "release", "outcomes", "missed", "hype", "pda", "aftermath", "sigwatch", "hourtop", "afterbuy", "test"];
+  const tests = ["strategy", "evidence", "receipts", "guard", "page", "release", "outcomes", "missed", "gmgn", "hype", "aftermath", "sigwatch", "hourtop", "afterbuy"].map(name => name + ".test.mjs");
   const FILES = [
     ...[...modules.map(name => name + ".mjs"), ...tests, "fixtures.jsonl", "orders.json"].map(f => ["burst/" + f, f]),
     ["jd/live.mjs", "jdlive.mjs"],
