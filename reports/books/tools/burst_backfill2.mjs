@@ -12,7 +12,7 @@
 //   one another) · SAME-SLOT (bundle sign) — as wallet counts and % of SOL; plus SOL sold in those 5 min by wallets not seen buying (earlier holders).
 // usage: node burst_backfill2.mjs <db> start | show | csv          output: /root/burst/data/backfill2.jsonl
 import { readFileSync, appendFileSync, existsSync, mkdirSync, copyFileSync, writeFileSync } from "node:fs"; import { execFileSync } from "node:child_process"; import { fileURLToPath } from "node:url";
-const me = fileURLToPath(import.meta.url), cmd = process.argv[3], DATA = "/root/burst/data/", OUT = DATA + "backfill2b.jsonl", LOG = DATA + "backfill2b.log", OURS = "4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2";
+const me = fileURLToPath(import.meta.url), cmd = process.argv[3], DATA = "/root/burst/data/", OUT = DATA + "backfill2c.jsonl", LOG = DATA + "backfill2c.log", OURS = "4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2";
 const rdj = (f) => { if (!existsSync(f)) return []; return readFileSync(f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); };
 const med = (a) => { const v = a.filter(Number.isFinite).sort((x, y) => x - y); return v.length ? v[v.length >> 1] : NaN; };
 if (cmd === "start") { mkdirSync("/root/burst-backfill2", { recursive: true }); copyFileSync(me, "/root/burst-backfill2/bf.mjs"); try { execFileSync("pm2", ["delete", "burst-backfill2"], { stdio: "ignore" }); } catch {}
@@ -60,10 +60,19 @@ const parseTx = (tx, mint, slot) => { if (!tx?.meta || tx.meta.err) return null;
   let who = null, dTok = 0; for (const [o, v] of d) { if (!v || isPda(o)) continue; if (Math.abs(v) > Math.abs(dTok)) { who = o; dTok = v; } } if (!who) return null;
   const i = keys.indexOf(who), j = i >= 0 ? i : 0, sol = Math.abs((tx.meta.postBalances[j] - tx.meta.preBalances[j]) / 1e9);
   return { owner: who, buy: dTok > 0, sol: sol > 0.0005 ? sol : Math.abs((tx.meta.postBalances[0] - tx.meta.preBalances[0]) / 1e9), t: (tx.blockTime || 0) * 1000, slot }; };
-async function chain(mint, before, until, fromT, toT, maxTx) { const sigs = []; let b = before; for (let p = 0; p < 4; p++) { const pg = await rpc("getSignaturesForAddress", [mint, { limit: 1000, ...(b ? { before: b } : {}), ...(until ? { until } : {}) }]); if (!pg?.length) break;
-    for (const s of pg) { const t = (s.blockTime || 0) * 1000; if (!s.err && t >= fromT && t <= toT) sigs.push(s); } b = pg.at(-1).signature; if ((pg.at(-1).blockTime || 0) * 1000 < fromT || pg.length < 1000) break; }
-  const step = Math.max(1, Math.ceil(sigs.length / maxTx)), rows = []; for (const s of sigs.filter((_, i) => i % step === 0)) { const r = parseTx(await rpc("getTransaction", [s.signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }]), mint, s.slot); if (r && r.owner !== OURS) rows.push(r); }
-  return { rows, total: sigs.length, sampled: Math.ceil(sigs.length / step) }; }
+/* 17 Dec 00:12: real swaps only — Helius parsed history (type SWAP); the raw history is flooded with bot transactions that trade nothing */
+const HKEY = E.HELIUS_API_KEY || null;
+async function chain(mint, before, until, fromT, toT) { const rows = []; let b = before, total = 0;
+  for (let p = 0; p < 8 && HKEY; p++) { const w = next - Date.now(); if (w > 0) await new Promise((r) => setTimeout(r, w)); next = Date.now() + 1000 / RPS; calls++;
+    let pg = null; try { const r = await fetch(`https://api.helius.xyz/v0/addresses/${mint}/transactions?api-key=${HKEY}&type=SWAP&limit=100${b ? "&before=" + b : ""}${until ? "&until=" + until : ""}`, { signal: AbortSignal.timeout(20000) }); if (r.status === 429) { await new Promise((x) => setTimeout(x, 30e3)); p--; continue; } pg = await r.json(); } catch { pg = null; }
+    if (!Array.isArray(pg) || !pg.length) break;
+    for (const tx of pg) { const t = (tx.timestamp || 0) * 1000; if (t < fromT || t > toT || tx.transactionError) continue; total++;
+      const d = new Map(); for (const tt of tx.tokenTransfers || []) if (tt.mint === mint) { if (tt.toUserAccount && !isPda(tt.toUserAccount)) d.set(tt.toUserAccount, (d.get(tt.toUserAccount) || 0) + Number(tt.tokenAmount || 0)); if (tt.fromUserAccount && !isPda(tt.fromUserAccount)) d.set(tt.fromUserAccount, (d.get(tt.fromUserAccount) || 0) - Number(tt.tokenAmount || 0)); }
+      let who = null, dt = 0; for (const [o, v] of d) if (Math.abs(v) > Math.abs(dt)) { who = o; dt = v; } if (!who || who === OURS) continue;
+      const nb = (tx.accountData || []).find((a) => a.account === who)?.nativeBalanceChange, wsol = (tx.tokenTransfers || []).filter((x) => x.mint === "So11111111111111111111111111111111111111112" && (x.fromUserAccount === who || x.toUserAccount === who)).reduce((s, x) => s + Number(x.tokenAmount || 0), 0);
+      rows.push({ owner: who, buy: dt > 0, sol: Math.max(Math.abs((nb || 0) / 1e9), wsol), t, slot: tx.slot }); }
+    b = pg.at(-1).signature; if ((pg.at(-1).timestamp || 0) * 1000 < fromT) break; }
+  return { rows, total, sampled: total }; }
 const WC = new Map(); async function wallet(w) { if (WC.has(w)) return WC.get(w); let before, oldest = null, exact = false;
   for (let p = 0; p < 2; p++) { const pg = await rpc("getSignaturesForAddress", [w, { limit: 1000, ...(before ? { before } : {}) }]); if (!pg?.length) { exact = true; break; } oldest = pg.at(-1); before = oldest.signature; if (pg.length < 1000) { exact = true; break; } }
   let funder = null; if (exact && oldest) { const tx = await rpc("getTransaction", [oldest.signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }]); const ixs = [...(tx?.transaction?.message?.instructions || []), ...(tx?.meta?.innerInstructions || []).flatMap((x) => x.instructions || [])];
@@ -80,9 +89,9 @@ const summarise = (rows, all) => { const fan = new Map(); for (const o of all) i
 const asian = (s) => /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]/.test(s || "");
 for (const [group, t] of plan) { try {
   const mint = t.mint, fill = t.fillT || t.t, prog = (await rpc("getAccountInfo", [mint, { encoding: "base64", dataSlice: { offset: 0, length: 0 } }]))?.value?.owner; if (!prog) { log(`${t.sym}: no mint info, skipped`); continue; }
-  const pre = await chain(mint, t.buySig, null, fill - 120e3, fill, 100);
+  const pre = await chain(mint, t.buySig, null, fill - 120e3, fill + 2e3);
   let post = (PATH.get(t.buySig) || []).filter((r) => r.owner && r.owner !== OURS && (r.t ?? r.ev) >= fill && (r.t ?? r.ev) <= fill + 300e3).map((r) => ({ owner: r.owner, buy: r.buy, sol: r.sol, t: r.t ?? r.ev, slot: r.slot ?? null })), src = "log";
-  if (post.length < 5 && t.sellSig) { const c = await chain(mint, t.sellSig, t.buySig, fill, fill + 300e3, 100); post = c.rows; src = "chain"; }
+  if (post.length < 5 && t.sellSig) { const c = await chain(mint, t.sellSig, t.buySig, fill, fill + 300e3); post = c.rows; src = "chain"; }
   const agg = (rows) => { const m = new Map(); for (const r of rows) if (r.buy) { const o = m.get(r.owner) || { owner: r.owner, sol: 0, slot: r.slot, t: r.t }; o.sol += r.sol; m.set(r.owner, o); } return [...m.values()]; };
   const preB = agg(pre.rows), postB = agg(post), refT = fill - 120e3;
   const cb = await classify(preB, mint, prog, refT), ck = await classify(postB, mint, prog, refT), allC = [...cb, ...ck];
