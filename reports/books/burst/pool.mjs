@@ -5,7 +5,7 @@
 import { Burst } from "./engine.mjs"; import { MIG_PAUSE, CHECK_PAUSE } from "./trader.mjs";
 /* 15 Dec 18:35 owner (ChatGPT review agreed): real buying suspended for these books. Their signals are still logged as skipped; a suspended book's
    signal is NOT re-assigned to another book it also matched (replay v3: rejecting beats falling through). */
-export const SUSPENDED = new Set(["classic"]); /* applied to the LIVE pool by run.mjs (pool.suspended); tests keep every book */
+export const SUSPENDED = new Set(["classic", "slow"]); /* 2.1 OWNER 17 Dec 19:37: slow book off (02:00–17:45: 34 trades −0.288, 1 runner) */ /* applied to the LIVE pool by run.mjs (pool.suspended); tests keep every book */
 export class Pool {
   constructor({ n, capacity = n, strategy = null, engineOpts = {}, onLog = () => {} }) { this.n = n; this.capacity = capacity; this.strategy = strategy; this.shared = { fired: new Map(), perDay: new Map(), buys: [], tally: { v: 0 }, claims: new Set() };
     this.engines = Array.from({ length: n }, (_, k) => new Burst({ ...engineOpts, shared: this.shared, onLog: (l) => this.logFrom(k, l, onLog) })); this.traders = []; this.isolate = () => false; this.suspended = new Set(); }
