@@ -460,3 +460,5 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
 - Tiny-sale exception raised 0.01 → 0.03 SOL: 52QJ (0.0109 SOL) was refused 3,000+ times 08:52–10:47 (PumpPortal minimum 0.17x quote) and paused every buy for ~2 h. Sold on restart.
 - Profit brake: proposed, owner rejected ("pointless").
 - Page new-rules box reset to 10:50 UK. Recorders unchanged (sigwatch, afterbuy, wallet ages, hourtop) — older first-time vs existing-holder money before and after every buy.
+
+- 17 Dec 11:25 UK — "Rising newcomer share" test (afterbuy 60→300 s, trades 03:00–08:50; first-time buyers of ANY age). Runners (high incl. after-sale ≥2x, 7) vs dead (<1.3x, 24): first-time SOL added between 1 and 5 min median +46 vs +12; ≥40 SOL added → 5/7 runners, 2/24 dead. The SHARE (%) barely moves (+4 pts vs −2) and is high on dead coins too (LILBOO 08:28 100% but flow stopped at 34→40 SOL). Conclusion: measure the continuing FLOW of first-time money, not the percentage. Small sample (7 runners). Owner wants it recorded through the whole hold.
