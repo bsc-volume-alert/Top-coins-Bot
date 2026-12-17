@@ -1,1 +1,1 @@
-bnb1231 bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail
+tl192258 montra_tlog.mjs DB 30
