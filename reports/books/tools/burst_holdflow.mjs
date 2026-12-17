@@ -5,7 +5,7 @@ const F = "/root/burst/data/holdflow.jsonl", A = process.argv.find((x) => /^\d{4
 if (!existsSync(F)) { console.log("no holdflow.jsonl yet"); process.exit(0); }
 const by = new Map();
 for (const l of readFileSync(F, "utf8").split("\n")) { if (!l) continue; let r; try { r = JSON.parse(l); } catch { continue; } if (r.fillT < FROM) continue; const k = r.mint + "|" + r.fillT; (by.get(k) || by.set(k, []).get(k)).push(r); }
-const f = (v) => (v == null ? "-" : Math.round(v * 10) / 10);
+const f = (v) => (v == null ? "-" : Math.round(v * 1000) / 1000);
 console.log(`buys recorded since ${new Date(FROM).toISOString().slice(0, 16)} UTC: ${by.size}`);
 console.log("each minute: min x hi lo | f7 wallets/SOL | fy (under 7d) | fu (age unknown) | ex holders buying SOL | uk SOL | sells wallets/SOL");
 for (const [k, R] of [...by].sort((a, b) => a[1][0].fillT - b[1][0].fillT)) {
