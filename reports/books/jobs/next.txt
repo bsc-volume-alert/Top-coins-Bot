@@ -1,1 +1,1 @@
-jl141302 jd_logger.mjs DB
+bnb1180 bnb_remote.mjs DB bnbrun 159.223.121.179 coinlog.mjs 0x4fd661c094
