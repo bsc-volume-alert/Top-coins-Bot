@@ -1,1 +1,1 @@
-kq0966v burst_since.mjs DB 2026-12-17T02h00
+kq0967v burst_demand.mjs DB
