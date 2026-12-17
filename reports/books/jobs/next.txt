@@ -1,1 +1,1 @@
-kq1052v burst_holders.mjs DB status
+kq1053v burst_holders.mjs DB reset
