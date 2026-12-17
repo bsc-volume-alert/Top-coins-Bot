@@ -102,6 +102,7 @@ export class Pool {
   newDay() { this.engines[0].newDay(); }
   set gate(v) { for (const e of this.engines) e.gate = v; } get gate() { return this.engines[0].gate; }
   set paperMode(v) { for (const e of this.engines) e.paperMode = v; }
+  set walletAge(f) { for (const e of this.engines) e.walletAge = f; } /* 1.9.0 */
   set ageOf(f) { for (const e of this.engines) e.ageOf = f; } get ageOf() { return this.engines[0].ageOf; }
   get m() { return this.strategy?.coins ?? this.engines[0].m; } get freshFrom() { return this.engines[0].freshFrom; } get dayPnl() { return this.shared.tally.v; } set dayPnl(v) { this.shared.tally.v = v; }
   get st() {
