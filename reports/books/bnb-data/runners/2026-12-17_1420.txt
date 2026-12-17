@@ -1,0 +1,247 @@
+job bnb1180 · bnb_remote.mjs DB bnbrun 159.223.121.179 coinlog.mjs 0x4fd661c094 · started 2026-12-17 14:22:03 UTC
+orders.jsonl {"kind":"buy-failed","mint":"0x4fd661c094cee5fdbf461f814c2344ce17357777","t":1797510787344,"hash":"0x991718702b5b38c3015c8ec775d3b7d20a5821508124c66f6fe71acd105fd10e","cancelled":false,"gasBnb":0.0000083723}
+engine.jsonl {"kind":"signal","mint":"0x4fd661c094cee5fdbf461f814c2344ce17357777","t":1797510786811,"recv":1797510786811,"price":null,"book":"cz","matches":["cz"],"manual":true,"buyers":10,"net":9.217359465789476,"move":0,"windowS":1,"trigger":"cz:2133539288377942489","created":1797510786200,"czPost":{"user":"BNBCHAIN","post":"2133539288377942489","term":"Quantum","secsAfterPost":406},"engineSlot":1}
+engine.jsonl {"kind":"buy-failed","why":"buy reverted on chain","mint":"0x4fd661c094cee5fdbf461f814c2344ce17357777","t":1797510787345,"engineSlot":1}
+xlinks.jsonl {"t":1797510786200,"token":"0x4fd661c094cee5fdbf461f814c2344ce17357777","name":"Quantum","symbol":"量子","term":"Quantum","post":"2133539288377942489","user":"BNBCHAIN","secsAfterPost":406,"text":"The Hooke hardfork brings post-quantum signature verification to BNB Smart Chain, giving developers new tools to build smart accounts with quantum-resistant authorization. \n\nTestnet activation is sche"}
+
+finished 2026-12-17 14:22:05 UTC (exit 0)
+job bnb1181 · bnb_remote.mjs DB botstatus 159.223.121.179 · started 2026-12-17 14:23:16 UTC
+{
+ "version": "bnb-0.1.0",
+ "mode": "ARMED — real orders",
+ "at": "2026-12-17T14:23:13.588Z",
+ "upMin": 175.8,
+ "bnbUsd": 436.43,
+ "feed": {
+  "blocks": 23421,
+  "live": 23362,
+  "history": 59,
+  "liveAgeMs": {
+   "p50": 200,
+   "p95": 400,
+   "p99": 750
+  },
+  "behind": 0,
+  "reorgs": 0,
+  "retries": 913,
+  "errors": {
+   "notready": 900,
+   "rate": 12,
+   "http429": 1
+  },
+  "csHealthy": true,
+  "csDrops": 37,
+  "csStalls": 19,
+  "alcBlocks": 221,
+  "fallbackOn": false,
+  "fallbackMs": 67710,
+  "lastBlock": 139888545,
+  "lastEmitAgoMs": 324
+ },
+ "usage": {
+  "chainstackRequests": 31491,
+  "alchemyCU": 21108,
+  "publicnode": 0,
+  "errors": {
+   "cs": 9
+  }
+ },
+ "decoded": {
+  "flap": {
+   "create": 1655,
+   "curve": 1655,
+   "thresh": 1655,
+   "version": 1655,
+   "quote": 1655,
+   "migrator": 1655,
+   "tax": 1653,
+   "buy": 39779,
+   "sell": 25640,
+   "grad": 8
+  },
+  "v2": 371374,
+  "bad": 0,
+  "unknownFlap": {
+   "0x115c78ad17c4763fb97bca94f3e59dc8cb2e59c9d3862f24a694ec401200f562": 10,
+   "0xb4aa5d6b2390b2b8892ff84cb0ef9a64e969e1af22d049fa61cc2cf66c6ab7bd": 6,
+   "0x4c35e20d1e9bce377c7d9ec1572d934e46d62961f4da8af5beb8002d5906742d": 10
+  }
+ },
+ "trades": {
+  "trades": 65409,
+  "usd": 1972330.7950567654,
+  "unpriced": 12550,
+  "untrusted": 11186,
+  "unknownQuote": 1364,
+  "creates": 1655,
+  "grads": 8,
+  "v2tracked": 99227,
+  "perMin": []
+ },
+ "tokens": {
+  "known": 88210,
+  "seenCreated": 86512,
+  "quoteKnown": 86512,
+  "graduated": 422
+ },
+ "fastCoins": [
+  {
+   "token": "0x95530c28f0b5df68dcc7cadbee0620204c4e7777",
+   "sym": "太空交警",
+   "vol5m": 5334,
+   "buyers5m": 10,
+   "mcUsd": 2367
+  },
+  {
+   "token": "0xf36eaafe8d5150d2f3d3bdeb6a92ceebc1637777",
+   "sym": "K线上羊",
+   "vol5m": 3867,
+   "buyers5m": 43,
+   "mcUsd": 37387
+  },
+  {
+   "token": "0xbb2b4847b2922b449908a2b70be9a7e4fa027777",
+   "sym": "Anoncoin",
+   "vol5m": 3528,
+   "buyers5m": 13,
+   "mcUsd": 3625
+  },
+  {
+   "token": "0x0e4a0da525dad4b6f4c7d2b843caf48c37ae7777",
+   "sym": "Paul",
+   "vol5m": 2467,
+   "buyers5m": 10,
+   "mcUsd": 6407
+  },
+  {
+   "token": "0x8ce3688ad59835c11b879e1477c4feb300687777",
+   "sym": "领头羊",
+   "vol5m": 2036,
+   "buyers5m": 24,
+   "mcUsd": 123245
+  }
+ ],
+ "reorgs": [],
+ "engine": {
+  "signals": 145,
+  "eligible": 8,
+  "blocked": {
+   "coin under 30 min old": 98,
+   "book suspended: classic (owner 15 Dec — signal recorded, not bought, not passed to another book)": 1,
+   "book suspended: momentum5 (owner 16 Dec 15:49 — signal recorded, not bought, not passed to another book)": 2,
+   "day-loss limit": 36
+  },
+  "coins": 121,
+  "ready": true
+ },
+ "applyErrors": {
+  "n": 0,
+  "last": null
+ },
+ "trader": {
+  "armed": true,
+  "paused": null,
+  "bal": 0.058532754234635914,
+  "address": "0xab915b2c2d13aeffe568be36b4171ecf65ac3916",
+  "dayPnl": -0.4309048010380852,
+  "open": null,
+  "isolated": null,
+  "isolateOn": false,
+  "opens": [],
+  "slots": 5
+ },
+ "gmgn": {
+  "ok": 2,
+  "fail": 0,
+  "lastErr": null,
+  "lastMs": 146,
+  "lastAt": 1797508829249,
+  "key": true
+ },
+ "x": {
+  "calls": 351,
+  "posts": 19,
+  "links": 111,
+  "errors": 0,
+  "lastErr": null,
+  "lastOk": 1797517377914,
+  "day": "2026-12-17",
+  "usd": 0.26370000000000565,
+  "paused": null,
+  "stream": "connected",
+  "streamSince": 1797514344107,
+  "streamLast": 1797517375158,
+  "lastPostDelayMs": 178,
+  "streamDrops": 1,
+  "watching": [
+   "cz_binance",
+   "heyibinance",
+   "binance",
+   "BNBCHAIN",
+   "_RichardTeng",
+   "fourdotmemezh",
+   "four_meme_",
+   "flap_sh",
+   "yzilabs",
+   "BinanceWallet"
+  ]
+ }
+}
+
+finished 2026-12-17 14:23:18 UTC (exit 0)
+job bnb1182 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-17 14:24:27 UTC
+TOP 3 RUNNERS · last 1 h to 14:24 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 19
+1. CbGoat · 33.99x (13:55 → high 13:56) · mc $9K → $309K · now 15.46x · vol $40K · 131 buyers · 29 min old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x50cd92949f08371e5399c1faaec39b9e2d277777
+   GMGN now: top 10 85.9% · bundlers 85.3% · snipers hold 95.6% · bots 1.1% · trap 0.6% · insiders/rats 0.0% · dev holds 80.0% · fresh 87.8% · holders 79
+   creator 0x90497450: bought $7275 · sold $0 · other launches 2 · name/ticker "赛博羊" / CbGoat
+   buyers in the run (40 checked, $11714): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 12 · $9503 | EXPERIENCED wallets new to this coin 28 · $2211
+   X/Twitter: GMGN link CbGoat
+   early snipers (first 3 blocks) 28 wallets $8617
+2. K线上羊 · 18.19x (13:56 → high 14:02) · mc $3K → $57K · now 11.38x · vol $37K · 214 buyers · 28 min old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0xf36eaafe8d5150d2f3d3bdeb6a92ceebc1637777
+   GMGN now: top 10 47.0% · bundlers 66.2% · snipers hold 66.4% · bots 4.1% · trap 0.7% · insiders/rats 0.1% · dev holds 21.0% · fresh 30.2% · holders 128
+   creator 0x90497450: bought $655 · sold $0 · other launches 1 · name/ticker "K线上扬" / K线上羊
+   buyers in the run (40 checked, $7718): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 30 · $6978 | EXPERIENCED wallets new to this coin 10 · $741
+   X/Twitter: GMGN link cz_binance/status/2132417765940314564 · site [url]
+   early snipers (first 3 blocks) 27 wallets $6167
+3. Qguy · 6.39x (13:35 → high 13:36) · mc $3K → $16K · now 0.95x · vol $8K · 101 buyers · 49 min old · flap · CAUGHT: NO — signal refused — day-loss limit · 0x359263fb7cc415134f986cdaba1b4008c5b77777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 6.3% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 1
+   creator 0xf3fc2bbe: bought $44 · sold $174 · other launches 1 · name/ticker "Qguy" / Qguy
+   buyers in the run (40 checked, $1142): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 2 · $13 | EXPERIENCED wallets new to this coin 38 · $1129
+   X/Twitter: GMGN link Qguybnb/status/2133556342224719995 · site [url]
+   early snipers (first 3 blocks) 1 wallets $44
+
+finished 2026-12-17 14:24:32 UTC (exit 0)
+job bnb1183 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-17 14:25:41 UTC
+TOP 5 RUNNERS · last 4 h to 14:25 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 73
+1. CST · 164.42x (11:22 → high 12:02) · mc $9K → $1493K · now 103.00x · vol $144K · 188 buyers · 3.1 h old · v2 · CAUGHT: YES · 0x52d129d6cfdf877ad207f811992f83894b827777
+   GMGN now: top 10 90.7% · bundlers 54.5% · snipers hold 58.2% · bots 1.8% · trap 36.0% · insiders/rats 0.0% · dev holds 53.5% · fresh 0.3% · holders 131
+   creator 0x099cd230: bought $26058 · sold $0 · other launches 2 · name/ticker "CoinSight" / CST
+   buyers in the run (40 checked, $32659): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 2 · $123 | EXPERIENCED wallets new to this coin 38 · $32536
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 5 wallets $7427
+2. 祥绵绵 · 35.66x (11:21 → high 11:21) · mc $2K → $88K · now 0.70x · vol $79K · 1004 buyers · 3.1 h old · v2 · CAUGHT: YES · 0x05a78aadc4293564db8af5afc9a3ad40f9037777
+   GMGN now: top 10 9.8% · bundlers 0.0% · snipers hold 90.0% · bots 2.5% · trap 0.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.1% · holders 29
+   creator 0xa02a948c: bought $9 · sold $0 · other launches 1 · name/ticker "祥绵绵" / 祥绵绵
+   buyers in the run (40 checked, $8253): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 11 · $477 | EXPERIENCED wallets new to this coin 29 · $7776
+   X/Twitter: GMGN link sheepcoinbnb · site [url]
+   early snipers (first 3 blocks) 30 wallets $7225
+3. CbGoat · 33.99x (13:55 → high 13:56) · mc $9K → $309K · now 15.46x · vol $40K · 131 buyers · 30 min old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x50cd92949f08371e5399c1faaec39b9e2d277777
+   GMGN now: top 10 85.9% · bundlers 85.3% · snipers hold 95.6% · bots 1.1% · trap 0.6% · insiders/rats 0.0% · dev holds 80.0% · fresh 87.8% · holders 79
+   creator 0x90497450: bought $7275 · sold $0 · other launches 2 · name/ticker "赛博羊" / CbGoat
+   buyers in the run (40 checked, $11714): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 12 · $9503 | EXPERIENCED wallets new to this coin 28 · $2211
+   X/Twitter: GMGN link CbGoat
+   early snipers (first 3 blocks) 28 wallets $8617
+4. 美绵绵 · 30.52x (11:25 → high 11:25) · mc $9K → $277K · now 25.87x · vol $80K · 303 buyers · 3.0 h old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x3aa39b08e6e3f68466e1a0dea585c3ba75ad7777
+   GMGN now: top 10 3.0% · bundlers 0.0% · snipers hold 7.9% · bots 3.1% · trap 58.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.7% · holders 9359
+   creator 0x64e2c48f: bought $7271 · sold $0 · other launches 1 · name/ticker "美绵绵" / 美绵绵
+   buyers in the run (40 checked, $12651): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 10 · $4297 | EXPERIENCED wallets new to this coin 30 · $8354
+   X/Twitter: no X link on GMGN · telegram yes
+   early snipers (first 3 blocks) 18 wallets $9891
+5. 币安未来 · 23.23x (12:48 → high 12:48) · mc $4K → $99K · now 3.90x · vol $29K · 159 buyers · 1.6 h old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x9ca329b99cf570a20812f79c40bcfa82ac887777
+   GMGN now: top 10 67.6% · bundlers 66.4% · snipers hold 95.8% · bots 1.5% · trap 0.1% · insiders/rats 0.0% · dev holds 45.1% · fresh 45.2% · holders 583
+   creator 0xddd879a9: bought $1923 · sold $0 · other launches 1 · name/ticker "币安未来" / 币安未来
+   buyers in the run (40 checked, $8790): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 10 · $5198 | EXPERIENCED wallets new to this coin 30 · $3592
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 31 wallets $8308
+
+finished 2026-12-17 14:25:48 UTC (exit 0)
