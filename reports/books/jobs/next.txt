@@ -1,1 +1,1 @@
-bnb1180 bnb_remote.mjs DB bnbrun 159.223.121.179 coinlog.mjs 0x4fd661c094
+bnb1181 bnb_remote.mjs DB botstatus 159.223.121.179
