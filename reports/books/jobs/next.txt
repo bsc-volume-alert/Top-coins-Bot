@@ -1,1 +1,1 @@
-kq1071v burst_holders.mjs DB full status
+bnb1270 bnb_remote.mjs DB botstatus 159.223.121.179
