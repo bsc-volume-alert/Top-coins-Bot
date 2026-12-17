@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, copyFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 const FULL = process.argv.includes("full"), HOME = FULL ? "/root/burst-holders-full" : "/root/burst-holders", EV = HOME + "/ev", ST = HOME + "/state.json", me = new URL(import.meta.url).pathname;
-const [cmd = "status", arg] = process.argv.slice(2).filter((x) => x !== "DB" && x !== "x" && !x.includes("/"));
+const [cmd = "status", arg] = process.argv.slice(2).filter((x) => x !== "DB" && x !== "x" && x !== "full" && !x.includes("/"));
 const env = (f) => { try { return Object.fromEntries(readFileSync(f, "utf8").split("\n").map((l) => l.match(/^\s*([A-Z0-9_]+)\s*=\s*["']?([^"'\s#]+)/)).filter(Boolean).map((m) => [m[1], m[2]])); } catch { return {}; } };
 const state = () => { try { return JSON.parse(readFileSync(ST, "utf8")); } catch { return { done: {}, credits: 0, tx: 0, calls: 0, errors: 0 }; } };
 if (cmd === "status") { const s = state(), n = Object.keys(s.done).length; let pm = ""; try { pm = execFileSync("pm2", ["jlist"], { encoding: "utf8" }); pm = (JSON.parse(pm).find((p) => p.name === (FULL ? "burst-holders-full" : "burst-holders"))?.pm2_env?.status) || "not running"; } catch { pm = "?"; }
