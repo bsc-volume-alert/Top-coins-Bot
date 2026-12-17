@@ -1,1 +1,1 @@
-kq0924v burst_backfill2.mjs DB show
+kq0925v burst_wallets.mjs DB status
