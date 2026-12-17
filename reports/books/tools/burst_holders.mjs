@@ -29,7 +29,7 @@ const rd = (f) => readFileSync("/root/burst/data/" + f, "utf8").split("\n").map(
 const T = rd("trades.jsonl").filter((t) => !t.paper && t.fillT && t.mint);
 const firstSig = new Map(); for (const l of readFileSync("/root/burst/data/signals.jsonl", "utf8").split("\n")) { if (!l) continue; try { const s = JSON.parse(l); const v = firstSig.get(s.mint); if (s.t && (!v || s.t < v)) firstSig.set(s.mint, s.t); } catch {} }
 const coins = new Map(); for (const t of T.sort((a, b) => a.fillT - b.fillT)) { const c = coins.get(t.mint) || { mint: t.mint, sym: t.sym, first: t.fillT, last: t.fillT }; c.last = Math.max(c.last, t.fillT); coins.set(t.mint, c); }
-let list = [...coins.values()]; const LA = process.argv.at(-1), N = Number(LA); if (Number.isFinite(N)) list = list.slice(-N); else if (LA && LA !== "all") { const want = LA.split("-"); list = want.map((w) => list.find((c) => c.sym === w)).filter(Boolean); } // pilot: N most recent, or a dash-separated list of tickers (exact case)
+let list = [...coins.values()]; const LA = process.argv.at(-1), N = Number(LA); if (Number.isFinite(N)) list = list.slice(-N); else if (LA && LA !== "all") { const want = (LA === "set1" ? "Neo-popferret-TRUMPEDO-MIMI-Raissa-HOS-walter-Saberspark-skydive-alex.store-Jmail-George" : LA).split("-"); list = want.map((w) => list.find((c) => c.sym === w)).filter(Boolean); } // pilot: N most recent, or a dash-separated list of tickers (exact case)
 const S = state(); S.total = list.length; const save = () => writeFileSync(ST, JSON.stringify(S));
 for (const c of list) { if (S.done[c.mint]) continue;
   const from = Math.min(c.first, firstSig.get(c.mint) ?? c.first) - PRE, to = Math.min(Date.now() - 120e3, c.last + POST), out = `${EV}/${c.mint}.jsonl`; writeFileSync(out, "");
