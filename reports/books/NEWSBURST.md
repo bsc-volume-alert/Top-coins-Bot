@@ -437,3 +437,11 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
 - Evidence (burst_aftermin, 507 trades with a trade log): runners median 66 wallets / 65 SOL by 2 min, price 1.19x, sell÷buy 0.85; died 15 / 15 SOL, 0.94x, 1.30. Rule keeps 62/66 runners (loses BRUCE 2.2x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x), drops 100/224 dead early, 36/217 middle.
 - Runners' dip before the peak: median 0.91x, 13/66 below 0.8, 2 below 0.35 (Tama 0.32, Popcat 0.25), none below 0.2 → keep the 80% stop. Popcat 16 Dec 03:53: 0.33x at 2 min but 118 wallets / 141 SOL → passes the check; today's rules would have held to 4.8x.
 - NOT measured before going live (owner chose to apply): the SOL effect (many dead coins are already sold by the 60-s quiet exit). Judge on the 1.8.0 website box (from 22:05).
+
+## 17 Dec 02:06 — FULL Helius backfill: 49 runners (≥2x) vs 66 middle (1.2–2x) vs 66 dead (<1.2x) — 16,442 lookups
+- Medians RUNNER | MIDDLE | DEAD — coin age 7.2 h | 18.3 | 43.1 · mcap at buy $13K | $15K | $17K · GMGN holders 107 | 138 | 180
+- BURST (2 min before our buy, 30 biggest): existing holders 9% | 24% | 27% of SOL · older-new 88% | 73% | 65% · fresh 0 · connected 0 · burst existing ≥50%: 16% | 26% | 29% of coins
+- KEPT (5 min after our buy): all buy SOL 161 | 85 | 27 · all buyers 133 | 59 | 30 · existing 15% | 26% | 30% · older-new 82% | 69% | 61% · older-new ≥60%: 90% | 59% | 53% of coins · existing ≥50%: 4% | 21% | 30% · connected ≥25%: 2% | 8% | 14%
+- Old holders sold MORE into runners (43 SOL | 30 | 19) — selling happens anyway; new money size decides.
+- GMGN top 10 >14%: 96% | 89% | 74% of coins; bundlers >3%: 98% | 86% | 70% → NOT usable as blockers (would block nearly every runner). Asian tokens 0 | 2 | 2. Fresh wallets and connected wallets are small everywhere; same-slot share 11–42% everywhere (not discriminating).
+- Files: research/newsburst_backfill_full_181coins_2026-12-17.csv + _summary.txt
