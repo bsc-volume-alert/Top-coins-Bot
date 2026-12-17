@@ -20,7 +20,7 @@ if (cmd === "pilot" || cmd === "start") { mkdirSync(EV, { recursive: true }); co
 if (cmd !== "run") { console.log("usage: pilot N | start | status | stop"); process.exit(1); }
 
 const E = { ...env("/root/jd/.env"), ...env("/root/older/.env") }; if (!E.HELIUS_API_KEY) { console.log("no research Helius key"); process.exit(1); }
-const RPC = "https://mainnet.helius-rpc.com/?api-key=" + E.HELIUS_API_KEY, RPS = 3, MAXTX = 300000, PRE = 60 * 60e3, POST = 6 * 3600e3;
+const RPC = "https://mainnet.helius-rpc.com/?api-key=" + E.HELIUS_API_KEY, RPS = 3, MAXTX = 300000, BUDGET = 3_000_000 /* hard stop: protects the account cap the live bot shares */, PRE = 60 * 60e3, POST = 6 * 3600e3;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); let lastCall = 0;
 async function rpc(method, params) { for (let a = 0; a < 6; a++) { const w = lastCall + 1000 / RPS - Date.now(); if (w > 0) await sleep(w); lastCall = Date.now();
     try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }); const j = await r.json(); if (j.error) throw new Error(j.error.message || JSON.stringify(j.error).slice(0, 120)); return j.result; }
@@ -31,7 +31,7 @@ const firstSig = new Map(); for (const l of readFileSync("/root/burst/data/signa
 const coins = new Map(); for (const t of T.sort((a, b) => a.fillT - b.fillT)) { const c = coins.get(t.mint) || { mint: t.mint, sym: t.sym, first: t.fillT, last: t.fillT }; c.last = Math.max(c.last, t.fillT); coins.set(t.mint, c); }
 let list = [...coins.values()]; const LA = process.argv.at(-1), N = Number(LA); if (Number.isFinite(N)) list = list.slice(-N); else if (LA && LA !== "all") { const want = (LA === "set1" ? "Neo-popferret-TRUMPEDO-MIMI-Raissa-HOS-walter-Saberspark-skydive-alex.store-Jmail-George" : LA).split("-"); list = want.map((w) => list.find((c) => c.sym === w)).filter(Boolean); } // pilot: N most recent, or a dash-separated list of tickers (exact case)
 const S = state(); S.total = list.length; const save = () => writeFileSync(ST, JSON.stringify(S));
-for (const c of list) { if (S.done[c.mint]) continue;
+for (const c of list) { if (S.done[c.mint]) continue; if (S.credits >= BUDGET) { S.last = `stopped at credit budget ${BUDGET}`; save(); break; }
   const from = FULL ? 0 : Math.min(c.first, firstSig.get(c.mint) ?? c.first) - PRE, to = Math.min(Date.now() - 120e3, c.last + POST), out = `${EV}/${c.mint}.jsonl`; writeFileSync(out, "");
   let tok = null, n = 0, capped = false, dec = null;
   try { while (true) {
