@@ -1,1 +1,1 @@
-bnb0900 bnb_remote.mjs DB botstatus 159.223.121.179
+kq0953v burst_demand.mjs DB
