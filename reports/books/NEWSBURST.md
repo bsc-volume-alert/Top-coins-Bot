@@ -469,3 +469,9 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
 - Proposed 2.0 (not built, needs ~1–2 days of holdflow data): hold while first-time money keeps flowing each minute; sell when it stops for 2 minutes in a row.
 
 - 17 Dec 13:11 UK — owner's 2.0 direction: judge a held coin on a ROLLING 3-MINUTE window of new buyers (first-time wallets + their SOL), irrespective of price dips (bundles/profit-taking are normal); drop the 3-min sells-over-buys rule; still "chart holds" as second test; be selective (3–4 runners per 100). Counter-case to test: SWARMFINANCE 04:24 took ~128 SOL of first-time money in min 1–5 yet never rose (best 1.00x, −0.041) — flow into heavy holder selling. Proposal: flow test over 3 min + price floor (no new low below ~0.6x) + take half at 2x.
+
+## 17 Dec 13:23 UK — 2.0 LIVE (owner go 13:17), sha 5dde392e
+- NEW BUYERS RULE: from 2 min, on every trade, count first-time buyers (wallets + SOL) over the last 3 min. Alive = 8+ wallets AND 15+ SOL → hold whatever the price does. Dried up → sold if price below our buy; if in profit, sold once 20% off its high.
+- 3-min selling-over-buying rule OFF. Quiet exit 60 s → 3 min. Unchanged: 2-min check (10 wallets / 10 SOL), 1.9.2 weak/strong demand, 80%/65% stops, 35% trail from 3x, $10K–$1M buys, max 2 per coin, holdflow recorder.
+- NOT built: sell half at 2x (needs part-sale support in trader + receipts; separate step).
+- Starting thresholds from 7 runners (runners ~10 SOL/min of first-time money in min 1–5, dead ~3). Review against 1.9.2 on the same coins with holdflow data after ~1 day. Page box reset 13:23.
