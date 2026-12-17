@@ -1,1 +1,1 @@
-bnb1170 bnb_remote.mjs DB botstatus 159.223.121.179
+kq1022v burst_view.mjs DB start
