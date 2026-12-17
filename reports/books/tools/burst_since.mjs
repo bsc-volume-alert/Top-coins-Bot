@@ -1,0 +1,19 @@
+// READ-ONLY (owner 17 Dec 02:30): every real trade since a time (default 1.8.0 = 16 Dec 22:05 UTC) — result, exit reason, best while held, what the coin
+// did after our sale (bot's 2-h post-sale trade log), concentration of profit, results by exit reason; and the same for the equal-length period before.
+import { readFileSync } from "node:fs"; const D = "/root/burst/data/";
+const arg = process.argv.find((x) => /^\d{4}-\d\d-\d\dT\d\dh\d\d$/.test(x)), FROM = arg ? Date.parse(arg.replace("h", ":") + ":00Z") : Date.parse("2026-12-16T22:05:00Z"), NOW = Date.now(), LEN = NOW - FROM;
+const T = readFileSync(D + "trades.jsonl", "utf8").split("\n").map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((t) => t && !t.paper && Number.isFinite(t.pnl) && t.entry > 0);
+const uk = (t) => new Date(t).toLocaleTimeString("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" });
+const ids = new Set(T.filter((t) => (t.fillT || t.t) >= FROM - LEN).map((t) => t.buySig)), P = new Map();
+for (const l of readFileSync(D + "path.jsonl", "utf8").split("\n")) { const i = l.indexOf('"id":"'); if (i < 0) continue; const id = l.slice(i + 6, l.indexOf('"', i + 6)); if (!ids.has(id)) continue; try { const r = JSON.parse(l); (P.get(id) || P.set(id, []).get(id)).push(r); } catch {} }
+const after = (t) => { const ps = (P.get(t.buySig) || []).filter((r) => (r.t ?? r.ev) > (t.exitT || t.t)).sort((a, b) => (a.t ?? a.ev) - (b.t ?? b.ev)); const px = []; let hi = 0; for (const r of ps) { px.push(r.price); if (px.length > 5) px.shift(); const m = [...px].sort((a, b) => a - b)[px.length >> 1]; hi = Math.max(hi, m); } return hi ? hi / t.entry : null; };
+const report = (lab, A) => { const tot = A.reduce((s, t) => s + t.pnl, 0), w = A.filter((t) => t.pnl > 0), sorted = [...A].sort((a, b) => b.pnl - a.pnl);
+  console.log(`\n${lab}: ${A.length} trades · won ${w.length} (${A.length ? Math.round(100 * w.length / A.length) : 0}%) · total ${tot >= 0 ? "+" : ""}${tot.toFixed(4)} SOL · best 3 ${sorted.slice(0, 3).reduce((s, t) => s + t.pnl, 0).toFixed(4)} · without best 3 ${(tot - sorted.slice(0, 3).reduce((s, t) => s + t.pnl, 0)).toFixed(4)} · 2x+ while held ${A.filter((t) => t.high / t.entry >= 2).length}`);
+  const by = new Map(); for (const t of A) { const k = (t.why || "?").replace(/\d+(\.\d+)?/g, "N").replace(/only N wallets \/ N SOL/, "only N wallets / N SOL"); const o = by.get(k) || { n: 0, p: 0, w: 0 }; o.n++; o.p += t.pnl; if (t.pnl > 0) o.w++; by.set(k, o); }
+  for (const [k, o] of [...by].sort((a, b) => b[1].n - a[1].n)) console.log(`   ${o.n}× ${k} · won ${o.w} · ${o.p >= 0 ? "+" : ""}${o.p.toFixed(4)}`); };
+const NOWA = T.filter((t) => (t.fillT || t.t) >= FROM).sort((a, b) => (a.fillT || a.t) - (b.fillT || b.t)), BEF = T.filter((t) => (t.fillT || t.t) >= FROM - LEN && (t.fillT || t.t) < FROM);
+console.log(`since ${new Date(FROM).toISOString().slice(5, 16)} UTC (${(LEN / 3600e3).toFixed(1)} h)`);
+report("1.8.0 PERIOD", NOWA); report("EQUAL PERIOD BEFORE", BEF);
+console.log("\nEACH TRADE (1.8.0): time UK · coin · book · mcap at buy · best while held · sold at · result · reason · highest after our sale (× our buy, ≤2 h)");
+for (const t of NOWA) { const a = after(t), s = (t.sellPrice ?? t.exit) / t.entry; console.log(`${uk(t.fillT || t.t)} ${t.sym} · ${t.signal?.book} · $${(t.entry * 54 / 1e3).toFixed(0)}K · best ${(t.high / t.entry).toFixed(2)}x · sold ${Number.isFinite(s) ? s.toFixed(2) + "x" : "?"} · ${t.pnl >= 0 ? "+" : ""}${t.pnl.toFixed(4)} · ${t.why} · after: ${a ? a.toFixed(2) + "x" : "-"}`); }
+const ck = NOWA.filter((t) => /2-min check/.test(t.why || "")); console.log(`\n2-MIN CHECK sells: ${ck.length} · total ${ck.reduce((s, t) => s + t.pnl, 0).toFixed(4)} · later went 2x+ of our buy: ${ck.filter((t) => after(t) >= 2).map((t) => t.sym + " " + after(t).toFixed(1) + "x").join(", ") || "none"} · later 1.5x+: ${ck.filter((t) => after(t) >= 1.5).length}`);
