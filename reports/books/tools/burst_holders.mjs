@@ -20,7 +20,7 @@ if (cmd === "pilot" || cmd === "start") { mkdirSync(EV, { recursive: true }); co
 if (cmd !== "run") { console.log("usage: pilot N | start | status | stop"); process.exit(1); }
 
 const E = { ...env("/root/jd/.env"), ...env("/root/older/.env") }; if (!E.HELIUS_API_KEY) { console.log("no research Helius key"); process.exit(1); }
-const RPC = "https://mainnet.helius-rpc.com/?api-key=" + E.HELIUS_API_KEY, RPS = 15 /* owner 17 Dec 23:15: as fast as possible; Developer plan allows 50/s, leave room for the bot */, MAXTX = 150000, BUDGET = 3_000_000 /* hard stop: protects the account cap the live bot shares */, PRE = 60 * 60e3, POST = 6 * 3600e3;
+const RPC = "https://mainnet.helius-rpc.com/?api-key=" + E.HELIUS_API_KEY, RPS = 35 /* owner 17 Dec 23:15: as fast as possible; Developer plan allows 50/s, leave room for the bot */, MAXTX = 150000, BUDGET = 20_000_000 /* hard stop: protects the account cap the live bot shares */, PRE = 60 * 60e3, POST = 6 * 3600e3;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); let lastCall = 0;
 async function rpc(method, params) { for (let a = 0; a < 6; a++) { const slot = Math.max(Date.now(), lastCall + 1000 / RPS); lastCall = slot; if (slot > Date.now()) await sleep(slot - Date.now()); /* reserve a slot: safe with parallel workers */
     try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }); const j = await r.json(); if (j.error) throw new Error(j.error.message || JSON.stringify(j.error).slice(0, 120)); return j.result; }
@@ -47,5 +47,5 @@ async function doCoin(c) { if (S.done[c.mint] && !(S.done[c.mint].capped && !S.d
       if (!tok || !data.length) break; if (n >= MAXTX && !jumped) { capped = true; if (FULL && lastT < winFrom) { jumped = true; tok = null; from = winFrom; continue; } break; } if (n >= MAXTX * 2) break; } } /* full mode: past the cap, jump to the window around our buys (history between is a gap) */
   catch (e) { S.errors++; S.done[c.mint] = { sym: c.sym, tx: n, err: String(e.message || e).slice(0, 120) }; save(); return; }
   S.done[c.mint] = { sym: c.sym, tx: n, capped, jumped, gapFrom: jumped ? lastT : null, dec, from: FULL ? 0 : from, winFrom, to }; save(); }
-let qi = 0; await Promise.all(Array.from({ length: 6 }, async () => { while (qi < list.length) { const c = list[qi++]; await doCoin(c); } }));
+let qi = 0; await Promise.all(Array.from({ length: 10 }, async () => { while (qi < list.length) { const c = list[qi++]; await doCoin(c); } }));
 S.last = "finished " + new Date().toISOString().slice(0, 16); save(); console.log("done", JSON.stringify({ coins: Object.keys(S.done).length, tx: S.tx, credits: S.credits }));
