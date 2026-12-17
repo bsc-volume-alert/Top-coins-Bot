@@ -6,17 +6,17 @@
 // usage: burst_holders.mjs DB pilot 10 | start | status | stop
 import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, copyFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-const HOME = "/root/burst-holders", EV = HOME + "/ev", ST = HOME + "/state.json", me = new URL(import.meta.url).pathname;
+const FULL = process.argv.includes("full"), HOME = FULL ? "/root/burst-holders-full" : "/root/burst-holders", EV = HOME + "/ev", ST = HOME + "/state.json", me = new URL(import.meta.url).pathname;
 const [cmd = "status", arg] = process.argv.slice(2).filter((x) => x !== "DB" && x !== "x" && !x.includes("/"));
 const env = (f) => { try { return Object.fromEntries(readFileSync(f, "utf8").split("\n").map((l) => l.match(/^\s*([A-Z0-9_]+)\s*=\s*["']?([^"'\s#]+)/)).filter(Boolean).map((m) => [m[1], m[2]])); } catch { return {}; } };
 const state = () => { try { return JSON.parse(readFileSync(ST, "utf8")); } catch { return { done: {}, credits: 0, tx: 0, calls: 0, errors: 0 }; } };
-if (cmd === "status") { const s = state(), n = Object.keys(s.done).length; let pm = ""; try { pm = execFileSync("pm2", ["jlist"], { encoding: "utf8" }); pm = (JSON.parse(pm).find((p) => p.name === "burst-holders")?.pm2_env?.status) || "not running"; } catch { pm = "?"; }
+if (cmd === "status") { const s = state(), n = Object.keys(s.done).length; let pm = ""; try { pm = execFileSync("pm2", ["jlist"], { encoding: "utf8" }); pm = (JSON.parse(pm).find((p) => p.name === (FULL ? "burst-holders-full" : "burst-holders"))?.pm2_env?.status) || "not running"; } catch { pm = "?"; }
   console.log(`process: ${pm} · coins done ${n}/${s.total ?? "?"} · tx ${s.tx} · calls ${s.calls} · credits ~${s.credits} (≈ $${(s.credits / 1e6 * 5).toFixed(2)} at $5/M) · errors ${s.errors} · last ${s.last || "-"}`);
   const big = Object.entries(s.done).sort((a, b) => b[1].tx - a[1].tx).slice(0, 5).map(([m, v]) => `${v.sym}:${v.tx}${v.capped ? "(capped)" : ""}`).join(" "); console.log("largest coins: " + big); for (const [m, v] of Object.entries(s.done)) if (v.err) { console.log("error example: " + v.sym + " → " + v.err.replace(/api-key=[^&\s"]+/g, "api-key=***")); break; } process.exit(0); }
 if (cmd === "reset") { try { execFileSync("pm2", ["delete", "burst-holders"], { stdio: "ignore" }); } catch {} try { execFileSync("rm", ["-rf", EV, ST]); } catch {} console.log("reset"); process.exit(0); }
 if (cmd === "stop") { try { execFileSync("pm2", ["delete", "burst-holders"], { stdio: "ignore" }); } catch {} console.log("stopped"); process.exit(0); }
-if (cmd === "pilot" || cmd === "start") { mkdirSync(EV, { recursive: true }); copyFileSync(me, HOME + "/h.mjs"); try { execFileSync("pm2", ["delete", "burst-holders"], { stdio: "ignore" }); } catch {}
-  console.log(execFileSync("pm2", ["start", HOME + "/h.mjs", "--name", "burst-holders", "--no-autorestart", "--max-memory-restart", "1500M", "--", "x", "run", cmd === "pilot" ? String(arg || 10) : "all"], { encoding: "utf8" }).slice(-200)); process.exit(0); }
+if (cmd === "pilot" || cmd === "start") { mkdirSync(EV, { recursive: true }); copyFileSync(me, HOME + "/h.mjs"); try { execFileSync("pm2", ["delete", FULL ? "burst-holders-full" : "burst-holders"], { stdio: "ignore" }); } catch {}
+  console.log(execFileSync("pm2", ["start", HOME + "/h.mjs", "--name", FULL ? "burst-holders-full" : "burst-holders", "--no-autorestart", "--max-memory-restart", "1500M", "--", "x", ...(FULL ? ["full"] : []), "run", cmd === "pilot" ? String(process.argv.at(-1) || 10) : "all"], { encoding: "utf8" }).slice(-200)); process.exit(0); }
 if (cmd !== "run") { console.log("usage: pilot N | start | status | stop"); process.exit(1); }
 
 const E = { ...env("/root/jd/.env"), ...env("/root/older/.env") }; if (!E.HELIUS_API_KEY) { console.log("no research Helius key"); process.exit(1); }
@@ -32,7 +32,7 @@ const coins = new Map(); for (const t of T.sort((a, b) => a.fillT - b.fillT)) { 
 let list = [...coins.values()]; const LA = process.argv.at(-1), N = Number(LA); if (Number.isFinite(N)) list = list.slice(-N); else if (LA && LA !== "all") { const want = (LA === "set1" ? "Neo-popferret-TRUMPEDO-MIMI-Raissa-HOS-walter-Saberspark-skydive-alex.store-Jmail-George" : LA).split("-"); list = want.map((w) => list.find((c) => c.sym === w)).filter(Boolean); } // pilot: N most recent, or a dash-separated list of tickers (exact case)
 const S = state(); S.total = list.length; const save = () => writeFileSync(ST, JSON.stringify(S));
 for (const c of list) { if (S.done[c.mint]) continue;
-  const from = Math.min(c.first, firstSig.get(c.mint) ?? c.first) - PRE, to = Math.min(Date.now() - 120e3, c.last + POST), out = `${EV}/${c.mint}.jsonl`; writeFileSync(out, "");
+  const from = FULL ? 0 : Math.min(c.first, firstSig.get(c.mint) ?? c.first) - PRE, to = Math.min(Date.now() - 120e3, c.last + POST), out = `${EV}/${c.mint}.jsonl`; writeFileSync(out, "");
   let tok = null, n = 0, capped = false, dec = null;
   try { while (true) {
       const r = await rpc("getTransactionsForAddress", [c.mint, { transactionDetails: "full", sortOrder: "asc", limit: 1000, encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "confirmed", filters: { blockTime: { gte: Math.floor(from / 1000), lte: Math.ceil(to / 1000) }, status: "succeeded" }, ...(tok ? { paginationToken: tok } : {}) }]);
