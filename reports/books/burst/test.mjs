@@ -404,7 +404,7 @@ console.log("\n14. PERMANENT SALE FIX 15 Dec 12:48 (owner + ChatGPT) — fast re
 { const real = [[15, 0.00913, 0.01947], [25, 0.00805, 0.01947], [40, 0.00621, 0.01895]], pass05 = real.every(([sl, mn, ex]) => mn >= ex * (1 - sl / 100) * 0.5), pass95 = real.some(([sl, mn, ex]) => mn >= ex * (1 - sl / 100) * 0.95);
   ok(pass05 && !pass95, "REAL DEFIB numbers: the current rule (50% of expected × (1 − slippage)) accepts all three slippages; the 0.95 rule that froze the bot refused all three", real.map(([sl, mn, ex]) => `${sl}%: min ${mn} vs floor ${(ex * (1 - sl / 100) * 0.5).toFixed(5)}`).join(" · ")); }
 // a crash where the extra dominates even more than DEFIB: our check may keep refusing — it is NEVER loosened over time, but it retries every few seconds and is marked coin-specific
-{ const W = world(); W.cfg = { holdMs: 0, stop: 0.35, trail: true }; await W.mk(); W.simExtra = 12_000_000; W.withPre = true; await W.burst(); await W.advance(500);
+{ const W = world(); W.cfg = { holdMs: 0, stop: 0.35, trail: true }; W.tcfg = { paper: false, dustSellLamports: 10_000_000 } /* 17 Dec: this crash is worth ~0.014 SOL; keep the old 0.01 limit so the 'never loosened' check still applies */; await W.mk(); W.simExtra = 12_000_000; W.withPre = true; await W.burst(); await W.advance(500);
   for (const px of [15000, 15000]) { W.print(px); await W.flush(); } W.price = 1500; const t0 = W.clock; for (const px of [9000, 5000, 1500]) { W.print(px); await W.flush(); }
   for (let i = 0; i < 120 && W.raw !== 0n; i++) { W.print(1500); await W.advance(1_000); }
   const slips = W.builds.filter((b) => b.action === "sell").map((b) => b.slippage), o = W.rd("orders.jsonl"), gaps = o.filter((x) => /SALE FAILED/.test(x.result || "")).map((x) => x.t), maxGap = gaps.slice(1).reduce((m, x, i) => Math.max(m, x - gaps[i]), 0), sentSells = W.sends.length - 1;
@@ -414,6 +414,10 @@ console.log("\n14. PERMANENT SALE FIX 15 Dec 12:48 (owner + ChatGPT) — fast re
   ok(W.raw === 0n || (W.T.p?.coinStuck === true && /our own price check/.test(W.T.paused || "") && JSON.parse(readFileSync(W.dir + "/position.json", "utf8")).coinStuck === true), "…marked as a COIN-SPECIFIC stuck sale (saved in the position file)", W.T.paused || "");
   if (W.raw !== 0n) { const exitT = W.T.p.exitT; W.clock += 5_000; await W.restart(); for (let i = 0; i < 10; i++) { W.print(1500); await W.advance(1_000); }
     ok(W.T.p?.exitT === exitT && W.T.pauseSince === exitT, "RESTART keeps the stuck sale and its original 'stuck since' time", `${W.T.pauseSince} vs ${exitT}`); } }
+{ const W = world(); W.cfg = { holdMs: 0, stop: 0.35, trail: true }; await W.mk(); W.simExtra = 12_000_000; W.withPre = true; await W.burst(); await W.advance(500);
+  for (const px of [15000, 15000]) { W.print(px); await W.flush(); } W.price = 1500; for (const px of [9000, 5000, 1500]) { W.print(px); await W.flush(); }
+  for (let i = 0; i < 120 && W.raw !== 0n; i++) { W.print(1500); await W.advance(1_000); }
+  ok(W.raw === 0n, "17 Dec (52QJ stuck 08:52→10:40, all buys paused): the same ~0.014 SOL crashed sale now goes through — the tiny-sale exception covers sales worth under 0.03 SOL", `raw ${W.raw}`); }
 // a sale guaranteeing almost nothing is refused, at every attempt
 { const W = await world().mk(); W.minFactor = 1e-9; await W.burst(); await W.advance(500); await W.advance(31_500); for (let i = 0; i < 90; i++) await W.advance(1_000); ok(W.raw > 0n && W.sends.length === 1, "a sale guaranteeing almost nothing back is refused at every attempt (90 s)"); }
 { const W = await world().mk(); W.simExtra = 400_000_000; await W.burst(); await W.advance(500); await W.advance(31_500); await W.advance(20_000); ok(W.T.pauseSince === W.T.p?.exitT && W.T.p?.exitT > 0, "'stuck since' is the original sell decision and does not reset on each retry", `${W.T.pauseSince} vs ${W.T.p?.exitT}`); }
