@@ -453,3 +453,10 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
 - 17 Dec 10:10 UK — Popcat (3oVKsx…) 16 Dec, the owner's "missed because no re-buy" case: bought 03:53 UK at $14.1K (independent), dipped to 0.25x, sold by the old 65% stop (before 04:03). Then ~40 bought-book signals were skipped "already bought 1 times today" from 04:03 ($20.6K) to 07:24, incl. momentum5 05:16 $27.2K and momentum/momentum5 at $97–180K 05:29–06:52. Under today's rules: (a) first buy would likely have been held — 80% stop for first buys under $100K (low 0.25x > 0.2x), 2-min check passed (118 wallets / 141 SOL); (b) if still sold, a re-buy was allowed (10 min after sale, max 3/day) → at the latest the 05:16 $27.2K signal. A max-2-per-day cap still allows that re-buy. Same coin's 17 Dec 04:48 $31K buy did not run.
 
 - 17 Dec 10:20 UK — What-if on actual trades 02:12–10:12 UK (53 trades, real −0.297; no buys after 08:47): max 2 buys/coin/day −0.244 (44 trades); skip under $10K −0.102 (38); both −0.041 (31 trades, 8 won). Hindsight on one quiet night: in the 181-coin study the $5–10K band was net +0.14 and under $5K −0.05.
+
+## 17 Dec 10:50 UK — 1.9.2 LIVE (owner go 10:22 / 10:46), sha 78c17c6b
+- Strong at 2 min = 10+ older (7+ day) first-time wallets, 10+ SOL, 60%+ share, coverage 90%+, selling under 1.3x buying; runner mode off only on 2+ bad signs, incomplete coverage, or selling ≥ 2x buying + 1.
+- Buys only at ~$10K+ market cap (minEntrySol 185); max 2 buys per coin per day (was 3).
+- Tiny-sale exception raised 0.01 → 0.03 SOL: 52QJ (0.0109 SOL) was refused 3,000+ times 08:52–10:47 (PumpPortal minimum 0.17x quote) and paused every buy for ~2 h. Sold on restart.
+- Profit brake: proposed, owner rejected ("pointless").
+- Page new-rules box reset to 10:50 UK. Recorders unchanged (sigwatch, afterbuy, wallet ages, hourtop) — older first-time vs existing-holder money before and after every buy.
