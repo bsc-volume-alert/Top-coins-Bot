@@ -752,3 +752,20 @@ Found while profiling unrelated wallets (reports/books/WATCHLIST.md): 5tzFkiKscX
 - Not visible to this job: coins not priced in SOL; the times of individual buys; which 2 coins had only A1 and A2 ahead; wGiq's full address, age and funder; whether the books process `jd` (found stopped 16 Dec 09:14) is running.
 - To check at the 18:36 run: whether Jack has traded since 07:50 (18:36 is in his usual quiet hours, so silence then is not a change); whether 3Rbv's share keeps rising; whether wGiq repeats.
 - Run notes: waited for another chat's job (box123633) to finish; queued 12:37:47, ran at 12:38:31 in 21 s, first try.
+
+## 17 Dec 2026 18:36–18:42 UK — 6-hourly tracker (job jt183700, jd_daily.mjs, last 24 h = 16 Dec 18:37 → 17 Dec 18:37 UK)
+- **NO CHANGE lines. Map holds, and the figures are the same as at the 12:38 run (jt123747) because neither Jack nor the bundle has bought a coin since 07:50 UK.** No new wallet in the chain, no new launcher.
+- Jack (BAr5…ZXPh): first-bought 21 coins, 71.1 SOL in → 27.0 out; 88 signed transactions; active 20:15 (16 Dec) → 07:50 UK (17 Dec) — identical to 12:38. Nothing signed for 10 h 47 min (07:50 → 18:37), about 8 h of it before 16:00. Not read as a change: since the team came back on 11 Dec its sessions have started in the evening and stopped in the morning (12 Dec stopped 09:48, restarted 22:08; 16 Dec stopped 03:28, restarted 20:15), and 16:00–24:00 was always its quiet stretch. Coin age at his buy: median 20 s.
+- Bundle (3+ of the 7) ahead of him on 17 of 21 coins (81%; same as 12:38; threshold under 30%). All 7 present: A1 HSeC…1ENB and A2 6QGR…HcYx 19 each, A3 ENGk…w8CT / A4 5m1G…kW7a / B1 HUVg…1qV4 / B2 ENmP…ynHS / B3 BUNC…rsEP 17 each; in one block on 17; 2.32–2.53 SOL each.
+- Creators of Jack's 21 coins (launch seen on 20): known launcher DHr6…1qRr ×19 (95% of 20), wGiq…8zTj ×1 (the same single coin as at 12:38; it has not repeated). The launcher (6.14 SOL) and its 5 launch wallets (1.84–1.88 SOL) were in 19 of his 21.
+- Bundle's own coins (B1 HUVg…1qV4): 19 coins, 53.4 SOL in → 47.0 out, Jack also bought 17 (89%). Made by DHr6: 18 of 19 (95%; same as 12:38; threshold under 30%). One other creator, one coin: bwam…fSXa (same coin as at 06:38 and 12:38; Jack did not buy it; B1 −0.5 SOL). No creator with 3 or more coins; no shared funder. → no new launcher.
+- Money: B1 −5.9 SOL on the launcher's 18 coins, −0.5 on the other one; Jack −44.1 SOL in the window. Unchanged.
+- Wallets marked NEW ahead of Jack on half or more of his coins: 8, the same eight as at 12:38, no first-time wallet:
+  - 3Rbv…bKYS (`3RbvZRJCKD2Pf6wki1JW89mYpWX2GVQmkQ8GbnghbKYS`) — ahead on 13 of 21, 0.25 SOL; 27 coins in 24 h, 13 Jack's (48%) — exactly as at 12:38, so it has bought no coin at all since then. Buys at the launch (87 slots ahead of Jack; launcher 88), never in the bundle's block. Still TO WATCH (launcher-dedicated sniper by the rule; age and funder unchecked), not a chain change.
+  - AGM3…k28u — ahead on 12, 0.29 SOL; 42 coins in 24 h, 12 Jack's (29%; 41 coins at 12:38); in the bundle's block on 1. TO WATCH, weaker.
+  - Mass snipers, as before: 8n8o…ymLn (1,755 coins, 1%), nnnF…rKti (1,749, 1%), HK3J…KHrT (2,444, 1%; in the bundle's block on 1), J4kC…8ZeR (3,036+, 0%).
+  - No sniper line, counts not printed, neither in the bundle's block: ESGf…Xvvj (11, 0.30 SOL), 78eA…wh9c (11, 0.01 SOL).
+- haqq…qqqq (known sniper): ahead on 16, 0.30 SOL, never in the bundle's block.
+- Not visible to this job: coins not priced in SOL; the times of individual buys; whether launcher DHr6 has launched since 07:50; whether the books process `jd` (found stopped 16 Dec 09:14) is running.
+- To check at the 00:36 run: whether Jack and the bundle are back (the last two restarts were 22:08 and 20:15), and on whose coins.
+- Run notes: queue was free (box182521 finished); queued 18:37:00, ran at 18:37:34 in 30 s, first try.
