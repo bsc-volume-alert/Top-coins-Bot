@@ -640,3 +640,13 @@ Open: funding as of EACH buy (still as of earliest observed buy); 20,699 funder 
 - Losers are mostly an EXIT problem: of 80, only 15 coins never reached 1.2×; 48 reached 1.2–2×, 12 reached 2–5×, 5 reached 5×+ (SWARMFINANCE 17×, 0772 8.6×, Starknet 7.8×, Hotd0g 6.1×, DEFIB 5.6×). Several were ~2× while held then closed at a loss (MAGNUS high 2.15× → sell decision 0.74×; MEMEGHANISTAN 2.26× → 1.00×): spike then collapse faster than the trail could react.
 - Execution: sale fill ÷ decision price median 0.98 (worst 10% 0.925); two stuck sells (DEFIB 6.5 h, 0.45× vs decision 1.50×; views 5 min, 1.03× vs 1.27×). Costs: P&L-implied return median 0.930 vs sale/entry 0.967.
 - Next: fix simulator (crash rejection, entry window, full paths), then test a "2-minute fork" exit: weak flow → current fast exits; strong flow (pressure > 0, price ≥ 1.1×) → runner mode.
+
+### 18 Dec 2026 20:45 UK — exit simulator v1 (jobs kq1215v 2 s delay, kq1216v 5 s delay) + confirmed-price v2
+- Price fix: confirmPath v2 accepts genuine crashes (v1 rejected < 0.2× forever), keeps bad-print protection (isolated print, 3-print bad cluster), needs 6 prints for a >20× jump; regression tests test_hlib.mjs (5/5 pass). Embedded in hgrowth3, hconn, hcobuy, sim. mfollow still has its own v1 copy (market data must be re-fetched anyway).
+- ChatGPT confirmed algebraically: newcomer net − existing net selling = total bought − total sold. Simulator uses plain net buying.
+- Like-for-like from our REAL sale decision (exitT − sellMs), same model, 2 s execution delay, 392 first buys, real total −1.271:
+  hold while 30/60/120 s net buying > 0 (trail 35%, stop 0.35×): −0.014 / +0.045 / −0.036; + price must stay above entry: +0.033 / +0.111 / +0.033; without top 3: −0.003 to −0.180. 5 s delay: same picture (best +0.118, +0.015 without top 3).
+  Reason: at our real sale, net buying over the prior 60 s was ≤ 0 on 302 of 392 trades — the current exits already sell when buying stops.
+- Re-entry once on a fresh second burst (5 buyers/30 s, 5 quiet min, ≥25% below first high, pressure > 0): −0.283 (2 s) / −0.405 (5 s); 253 re-entries, 74 winners, median 42 min after our sale, held 1.5 min; even on 5×+ coins only +0.061.
+- Test 8: newcomer net buying adds nothing over price + total net buying (cross-validated AUC profitable 0.797 → 0.790; 2× 0.746 → 0.742; 5× 0.660 → 0.688, within noise).
+- Conclusion: no tested hold-longer or re-entry rule improves on our real exits; the late peaks of big runners come after lulls the flow rules correctly sell into.
