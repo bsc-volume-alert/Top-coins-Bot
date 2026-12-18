@@ -19,9 +19,10 @@ for (const [mint, info] of Object.entries(ST.done)) {
   const pools = new Set([...cnt].filter(([, c]) => c > R.length * 0.2).map(([o]) => o));
   // prices from signer swaps of 0.05 SOL+
   const px = []; for (const r of R) for (const [o, pre, post, sol, sg] of r.ev) { if (pools.has(o) || !sg || sol == null) continue; const dt = post - pre; if (!dt || Math.abs(sol) < 0.05) continue; if ((dt > 0) !== (sol < 0)) continue; px.push([r.t, Math.abs(sol) / Math.abs(dt)]); }
-  const before = px.filter((p) => p[0] < fill).slice(-5).map((p) => p[1]), p0 = med(before); if (!p0) continue;
+  const before = px.filter((p) => p[0] < fill).slice(-7).map((p) => p[1]), p0 = med(before); if (!p0) continue; /* sanity vs our own fill price is checked in the CSV (ourX) */
   const after = px.filter((p) => p[0] >= fill && p[0] <= fill + 6 * 3600e3); let peak = 0, low = Infinity, lastP = p0;
-  for (let i = 2; i < after.length; i++) { const c = med([after[i - 2][1], after[i - 1][1], after[i][1]]); peak = Math.max(peak, c); low = Math.min(low, c); }
+  /* confirmed = 3 consecutive swaps within ±25% of their median AND within 0.2x–20x of the previous confirmed price (kills bundle/multi-coin prints) */
+  let prevC = p0; for (let i = 2; i < after.length; i++) { const tri = [after[i - 2][1], after[i - 1][1], after[i][1]], c = med(tri); if (tri.some((v) => v < c * 0.75 || v > c * 1.25)) continue; if (c > prevC * 20 || c < prevC * 0.2) continue; prevC = c; peak = Math.max(peak, c); low = Math.min(low, c); }
   const reach = peak ? peak / p0 : 1, worst = low < Infinity ? low / p0 : 1;
   const ref = fill - 300e3, bal = new Map(), firstSeen = new Map(); for (const r of R) for (const [o, pre, post] of r.ev) { if (!firstSeen.has(o)) firstSeen.set(o, [r.t, pre]); if (r.t < ref) bal.set(o, post); }
   const old = (o) => (bal.has(o) ? bal.get(o) > 0 : (firstSeen.get(o)?.[0] >= ref && firstSeen.get(o)[1] > 0));
