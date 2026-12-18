@@ -35,6 +35,17 @@ for (const [mint, info] of Object.entries(SF)) {
   const win = (a, b) => { const w = E.filter((e) => e.t >= fill + a * 1000 && e.t < fill + b * 1000), u = new Map(); for (const e of w) if (!u.has(e.o)) u.set(e.o, e); const L = [...u.values()];
     const old = L.filter((e) => AGES[e.o] && e.t - AGES[e.o] >= 7 * D), unk = L.filter((e) => !AGES[e.o]); return { n: L.length, sol: L.reduce((s, e) => s + e.sol, 0), n7: old.length, sol7: old.reduce((s, e) => s + e.sol, 0), unk: unk.length, ret: L.filter((e) => e.ret).length, fresh: L.filter((e) => AGES[e.o] && e.t - AGES[e.o] < D).length }; };
   const w0 = win(-300, -60), wl = win(-60, 0), a1 = win(0, 60), a2 = win(60, 120), a12 = win(0, 120);
+
+  // FROZEN TOP-20 holders at fill−5 min (non-pool, not us) and what they did next; absorption = new-holder buying − top-20 selling
+  const bal5 = new Map(); for (const r of R) { if (r.t >= fill - 300e3) break; for (const [o, , post] of r.ev) if (!pools.has(o) && o !== ME) bal5.set(o, post); }
+  const top20 = [...bal5].filter(([, b]) => b > 0).sort((a, b) => b[1] - a[1]).slice(0, 20), topSet = new Set(top20.map(([o]) => o)), topTok = top20.reduce((s, [, b]) => s + b, 0);
+  const topFlow = (a, b) => { let sold = 0, solOut = 0, solIn = 0; for (const r of R) { if (r.t < fill + a * 1000 || r.t >= fill + b * 1000) continue; for (const [o, pre, post, sol] of r.ev) { if (!topSet.has(o)) continue; if (post < pre) { sold += pre - post; solOut += Math.max(0, sol || 0); } else solIn += Math.max(0, -(sol || 0)); } } return { soldPct: topTok ? sold / topTok : null, solOut, solIn }; };
+  const tf2 = topFlow(-300, 120), tf10 = topFlow(-300, 600), newBuy2 = win(0, 120).sol;
+  // EARLIER ENTRY: cumulative unique new holders (≥0.05 SOL) counted from fill−10 min; price when 5/10/15/20 reached vs our fill price
+  const early = {}; { const u = new Set(); let k = 0; for (const e of E) { if (e.t < fill - 600e3 || e.t > fill) continue; if (u.has(e.o)) continue; u.add(e.o); k++; for (const N of [5, 10, 15, 20]) if (k === N) { const pp = med(px.filter((p) => p[0] <= e.t && p[0] >= e.t - 20e3).map((p) => p[1])); early[N] = pp ? { secBefore: Math.round((fill - e.t) / 1000), adv: p0 / pp } : { secBefore: Math.round((fill - e.t) / 1000), adv: null }; } } }
+  // CREATOR = signer whose balance rises in the coin's first transaction (full-history coins only)
+  let creator = null; if (!meta.capped && R[0]) { const c0 = R[0].ev.find((e) => e[4] && e[2] > e[1] && !pools.has(e[0])); creator = c0?.[0] ?? null; }
+  const crHeld5 = creator ? (bal5.get(creator) || 0) > 0 : null; let crSellSol10 = 0; if (creator) for (const r of R) { if (r.t < fill - 300e3 || r.t >= fill + 600e3) continue; for (const [o, pre, post, sol] of r.ev) if (o === creator && post < pre) crSellSol10 += Math.max(0, sol || 0); }
   const heldAt120 = t.exitT ? t.exitT > fill + 120e3 : true;
   rows.push({ sym: t.sym, mint6: mint.slice(0, 6), coverage: "ok", fillUTC: new Date(fill).toISOString().slice(0, 16), book: t.signal?.book ?? "", pnl: +t.pnl.toFixed(4), reach: +reach.toFixed(2), minToPeak: tPeak ? +((tPeak - fill) / 60e3).toFixed(1) : null,
     heldSec: t.exitT ? Math.round((t.exitT - fill) / 1000) : null, heldAt120, why: (t.why || "").slice(0, 60), soldX: t.exit && t.entry ? +(t.exit / t.entry).toFixed(2) : null, heldHighX: t.high && t.entry ? +(t.high / t.entry).toFixed(2) : null,
@@ -42,7 +53,8 @@ for (const [mint, info] of Object.entries(SF)) {
     pre5_new: w0.n, pre5_new7: w0.n7, pre5_sol: +w0.sol.toFixed(2), pre5_ret: w0.ret, last60_new: wl.n, last60_new7: wl.n7,
     m1_new: a1.n, m1_new7: a1.n7, m1_sol: +a1.sol.toFixed(2), m1_sol7: +a1.sol7.toFixed(2), m1_exits: exitsIn(0, 60), m1_net: a1.n - exitsIn(0, 60), m1_unk: a1.unk, m1_fresh: a1.fresh,
     m2_new: a2.n, m2_new7: a2.n7, m2_sol: +a2.sol.toFixed(2), m2_sol7: +a2.sol7.toFixed(2), m2_exits: exitsIn(60, 120), m2_net: a2.n - exitsIn(60, 120),
-    m12_new: a12.n, m12_new7: a12.n7, m12_sol7: +a12.sol7.toFixed(2), m12_net: a12.n - exitsIn(0, 120), m12_unk: a12.unk, m12_fresh: a12.fresh, m12_ret: a12.ret, path });
+    m12_new: a12.n, m12_new7: a12.n7, m12_sol7: +a12.sol7.toFixed(2), m12_net: a12.n - exitsIn(0, 120), m12_unk: a12.unk, m12_fresh: a12.fresh, m12_ret: a12.ret, path, top20SoldPct2: tf2.soldPct, top20SolOut2: +tf2.solOut.toFixed(2), top20SoldPct10: tf10.soldPct, top20SolOut10: +tf10.solOut.toFixed(2), absorb2: +(newBuy2 - tf2.solOut).toFixed(2), absorbRatio2: newBuy2 ? +(tf2.solOut / newBuy2).toFixed(2) : null,
+    e5sec: early[5]?.secBefore ?? null, e5adv: early[5]?.adv ?? null, e10sec: early[10]?.secBefore ?? null, e10adv: early[10]?.adv ?? null, e15sec: early[15]?.secBefore ?? null, e15adv: early[15]?.adv ?? null, e20sec: early[20]?.secBefore ?? null, e20adv: early[20]?.adv ?? null, crKnown: creator ? 1 : 0, crHeld5: crHeld5 == null ? null : crHeld5 ? 1 : 0, crSellSol10: creator ? +crSellSol10.toFixed(2) : null });
 }
 const ok = rows.filter((r) => r.coverage === "ok"), cov = {}; for (const r of rows) cov[r.coverage] = (cov[r.coverage] || 0) + 1;
 console.log(`coins ${rows.length} · coverage ${JSON.stringify(cov)} · analysed ${ok.length} · runners ≥2x ${ok.filter((r) => r.reach >= 2).length} · 5x+ ${ok.filter((r) => r.reach >= 5).length}`);
@@ -74,6 +86,13 @@ for (const [lab, f] of rules) { const s = sim(f); let extra = ""; if (!lab.inclu
   console.log(`\n== EXIT STRATEGIES on ${ok.length} first buys (real total ${base.toFixed(3)}); calibrated sale model; entry = market price at our fill`);
   for (const [lab, [maxT, stop, arm, tr]] of Object.entries(strat)) { let tot = 0, won = 0, big = 0; for (const r of ok) { const P = r.path || []; let hi = 1, out = null; for (const [dt, x] of P) { if (dt > maxT) break; if (x <= stop) { out = stop * 0.9; break; } hi = Math.max(hi, x); if (arm && hi >= arm && x <= hi * (1 - tr)) { out = x; break; } out = x; } if (out == null) out = 1; tot += val(out); won += out > 1.03; big += out >= 5; }
     console.log(`  ${lab}: total ${tot.toFixed(3)} · winners ${won} · exits at 5x+ ${big}`); } }
+
+
+console.log("\n== TOP-20 HOLDERS (frozen 5 min before our buy) and ABSORPTION; AUC runner vs not (below 0.5 = lower goes with runners)");
+for (const k of ["top20SoldPct2", "top20SolOut2", "top20SoldPct10", "top20SolOut10", "absorb2", "absorbRatio2", "crHeld5", "crSellSol10"]) console.log(`${(auc(ok, k, (r) => r.reach >= 2) ?? NaN).toFixed(3)}  ${k}`);
+console.log("medians by group: " + ["a dead", "b 1.2-1.5", "c 1.5-2", "d 2-3", "e 3-5", "f 5x+"].map((g) => { const v = ok.filter((r) => grp(r.reach) === g); return `${g}: top20 sold ${(100 * (med(v.map((r) => r.top20SoldPct2)) ?? 0)).toFixed(1)}% / ${med(v.map((r) => r.top20SolOut2))} SOL by +2 min, absorption ${med(v.map((r) => r.absorb2))} SOL, ratio ${med(v.map((r) => r.absorbRatio2))}, creator still holding ${(100 * (v.filter((r) => r.crHeld5 === 1).length / Math.max(1, v.filter((r) => r.crKnown).length))).toFixed(0)}%`; }).join(" | "));
+console.log("\n== EARLIER ENTRY (only coins we bought — false starts on coins we never bought are NOT counted): when did N unique new holders (≥0.05 SOL, from fill−10 min) arrive, and how much cheaper was the price then?");
+for (const N of [5, 10, 15, 20]) { const v = ok.filter((r) => r["e" + N + "sec"] != null && r["e" + N + "adv"]); const g = (f) => v.filter(f); console.log(`  ${N} holders: reached before our fill on ${v.length} coins · median ${med(v.map((r) => r["e" + N + "sec"]))} s earlier · our fill price ÷ price then: median ${(med(v.map((r) => r["e" + N + "adv"])) ?? 0).toFixed(2)}x (runners ${(med(g((r) => r.reach >= 2).map((r) => r["e" + N + "adv"])) ?? 0).toFixed(2)}x, dead ${(med(g((r) => r.reach < 1.2).map((r) => r["e" + N + "adv"])) ?? 0).toFixed(2)}x)`); }
 
 // monetisation of 5x+
 console.log("\n== 5x+ COINS: did we monetise them?"); for (const r of ok.filter((r) => r.reach >= 5).sort((a, b) => b.reach - a.reach)) console.log(`  ${r.sym} ${r.fillUTC} ${r.book} · peak ${r.reach}x at ${r.minToPeak} min · held ${r.heldSec}s · high while held ${r.heldHighX}x · sold ${r.soldX}x · pnl ${r.pnl} · ${r.why} · 0–2 min older new ${r.m12_new7}, net ${r.m12_net}`);
