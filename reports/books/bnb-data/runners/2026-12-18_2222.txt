@@ -1,0 +1,16 @@
+job bnb1487 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-18 22:22:12 UTC
+TOP 3 RUNNERS · last 1 h to 22:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 2
+1. Capybara · 1.58x (21:23 → high 22:12) · mc $17K → $26K · now 1.26x · vol $8K · 36 buyers · 7.4 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x77e59957efa4509639726bc7c4865994fbc57777
+   GMGN now: top 10 45.3% · bundlers 4.8% · snipers hold 7.2% · bots 11.4% · trap 3.0% · insiders/rats 0.3% · dev holds 0.0% · fresh 6.9% · holders 269
+   creator 0x06c5b714: bought $427 · sold $0 · other launches 655 · name/ticker "Capybaracoin" / Capybara
+   buyers in the run (36 checked, $4377): RETURNING (bought this coin before) 21 · $3521 — of them EXISTING HOLDERS adding while still holding 20 · $3495 | FRESH new wallets 3 · $7 | EXPERIENCED wallets new to this coin 12 · $850
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 5 wallets $833
+2. 币安不打羊 · 1.08x (21:23 → high 22:14) · mc $645K → $697K · now 1.05x · vol $16K · 53 buyers · 86.5 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xc1712b695b8db171207735beea4f9896f03a7777
+   GMGN now: top 10 13.9% · bundlers 0.3% · snipers hold 0.0% · bots 1.4% · trap 27.3% · insiders/rats 4.4% · dev holds 0.0% · fresh 12.0% · holders 1532605
+   creator 0x90497450: bought $0 · sold $0 · other launches 1 · name/ticker "币安不打烊" / 币安不打羊
+   buyers in the run (40 checked, $8110): RETURNING (bought this coin before) 32 · $7989 — of them EXISTING HOLDERS adding while still holding 26 · $7404 | FRESH new wallets 1 · $44 | EXPERIENCED wallets new to this coin 7 · $77
+   X/Twitter: GMGN link cz_binance/status/2131973487019589902
+   early snipers (first 3 blocks) 0 wallets $0
+
+finished 2026-12-18 22:22:58 UTC (exit 0)
