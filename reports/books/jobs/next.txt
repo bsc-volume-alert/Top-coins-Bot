@@ -1,1 +1,1 @@
-bnb1485 bnb_remote.mjs DB bnbrun 159.223.121.179 tradedump.mjs
+tl220632 montra_tlog.mjs DB 30
