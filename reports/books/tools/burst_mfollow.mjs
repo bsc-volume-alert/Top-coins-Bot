@@ -19,12 +19,12 @@ const T = readFileSync("/root/burst/data/trades.jsonl", "utf8").split("\n").map(
 const ours = new Map(); for (const t of T) { if (!ours.has(t.mint)) ours.set(t.mint, []); ours.get(t.mint).push(t); }
 if (cmd === "run") {
   const env = (f) => { try { return Object.fromEntries(readFileSync(f, "utf8").split("\n").map((l) => l.match(/^\s*([A-Z0-9_]+)\s*=\s*["']?([^"'\s#]+)/)).filter(Boolean).map((m) => [m[1], m[2]])); } catch { return {}; } };
-  const E = { ...env("/root/jd/.env"), ...env("/root/older/.env") }, RPC = "https://mainnet.helius-rpc.com/?api-key=" + E.HELIUS_API_KEY, RPS = Number(process.env.MF_RPS || 20);
+  const E = { ...env("/root/jd/.env"), ...env("/root/older/.env") }, RPC = "https://mainnet.helius-rpc.com/?api-key=" + E.HELIUS_API_KEY, RPS = Number(process.env.MF_RPS || 30);
   const F = load(FJ); F._s ??= { credits: 0, errors: 0 }; let last = 0; const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   async function rpc(params) { for (let a = 0; a < 4; a++) { const slot = Math.max(Date.now(), last + 1000 / RPS); last = slot; if (slot > Date.now()) await sleep(slot - Date.now());
       try { const r = await (await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getTransactionsForAddress", params }) })).json(); if (r.error) throw new Error("rpc"); return r.result; } catch { F._s.errors++; await sleep(1000 * (a + 1)); } } return undefined; }
   let idle = 0; while (idle < 3) { const todo = cands().filter((c) => !F[c.mint + "|" + c.t] && c.t + 6 * 3600e3 < Date.now()); if (!todo.length) { idle++; await sleep(10 * 60e3); continue; } idle = 0;
-    let qi = 0; await Promise.all(Array.from({ length: 6 }, async () => { while (qi < todo.length) { const c = todo[qi++], key = c.mint + "|" + c.t; const sw = []; let tok = null, n = 0, capped = false, bad = false;
+    let qi = 0; await Promise.all(Array.from({ length: 12 }, async () => { while (qi < todo.length) { const c = todo[qi++], key = c.mint + "|" + c.t; const sw = []; let tok = null, n = 0, capped = false, bad = false;
       while (true) { const r = await rpc([c.mint, { transactionDetails: "full", sortOrder: "asc", limit: 1000, encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "confirmed", filters: { blockTime: { gte: Math.floor((c.t - 300e3) / 1000), lte: Math.ceil((c.t + 6 * 3600e3) / 1000) }, status: "succeeded" }, ...(tok ? { paginationToken: tok } : {}) }]);
         if (r === undefined) { bad = true; break; } const data = r?.data || []; F._s.credits += Math.max(10, Math.ceil(data.length / 100) * 10); n += data.length;
         for (const x of data) { const m = x.meta, keys = x.transaction?.message?.accountKeys || []; if (!m) continue; const own = new Map(); const add = (q, k) => { if (q.mint !== c.mint || !q.owner) return; const o = own.get(q.owner) || { pre: 0, post: 0 }; o[k] += Number(q.uiTokenAmount?.amount || 0); own.set(q.owner, o); };
