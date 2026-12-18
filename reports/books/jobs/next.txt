@@ -1,1 +1,1 @@
-kq1158v burst_hconn.mjs DB hub100
+kq1159v burst_hconn.mjs DB hub50 retro
