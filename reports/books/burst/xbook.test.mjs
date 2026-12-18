@@ -1,5 +1,6 @@
 // EXIT BOOKS A/B/C — tests (18 Dec 2026). Run: node xbook.test.mjs
-import { Burst, LIVE_EXIT } from "./engine.mjs"; import { Trader } from "./trader.mjs"; import { XBook, XBOOKS } from "./xbook.mjs"; import { Pool } from "./pool.mjs";
+import { Burst, LIVE_EXIT } from "./engine.mjs"; import { Trader } from "./trader.mjs"; import { XBook, XBOOKS, XB_ON } from "./xbook.mjs"; import { writeFileSync } from "node:fs";
+XB_ON.C = true; /* Book C is postponed (OFF in every release); its code stays covered here — section 8 tests it OFF */ import { Pool } from "./pool.mjs";
 import { mkdtempSync, readFileSync } from "node:fs"; import { tmpdir } from "node:os";
 let pass = 0, fail = 0; const ok = (c, name) => { if (c) pass++; else fail++; console.log(`${c ? "  ok " : "FAIL"} ${name}`); };
 // engine with the live 2.1 exits; demand/new-buyer checks isolated off unless a test turns them on; the 2-minute wallet check passes
@@ -9,7 +10,10 @@ const mk = (xb, extra = {}) => { const sells = [], parts = []; const e = new Bur
   return { e, sells, parts, at }; };
 console.log("\n1. BOOK A — one decision AS OF exactly 2 minutes after the fill");
 { const W = mk("A"); W.at(10e3, 1.05); W.at(119e3, 0.9); ok(W.sells.length === 0, "below 1.10x before 2 minutes → no sale (not a permanent floor)"); W.at(121e3, 1.2); ok(/Book A 2-min price check/.test(W.sells[0] || ""), "0.90x as of 120 s, then a 1.20x print at 121 s → still sells (the later print is never used)"); }
-{ const W = mk("A"); W.e.pos.entry = 200; W.at(30e3, 200, 2); W.at(60e3, 200, 2); W.at(119e3, 200, 1); W.at(121e3, 240); ok(/Book A/.test(W.sells[0] || ""), "ChatGPT case: buy 200, 200 at 119/120 s, 240 at 121 s → sells (1.00x as of 2 minutes)"); }
+{ const W = mk("A"); W.e.pos.entry = 200; W.at(30e3, 200, 2); W.at(60e3, 200, 2); W.at(119e3, 200, 3); W.at(121e3, 240); ok(/Book A/.test(W.sells[0] || ""), "ChatGPT case: buy 200, 200 at 119/120 s, 240 at 121 s → sells (1.00x as of 2 minutes)"); }
+{ const W = mk("A"); W.e.pos.entry = 200; W.at(30e3, 200, 3); W.at(60e3, 180, 3); W.at(110e3, 180, 2); W.at(121e3, 180); ok(!W.sells.some((x) => /Book A/.test(x)) && /only 2 prices/.test(W.e.pos.aWhy || ""), "ChatGPT review 3: only 2 prices in the final 30 s → no Book A decision (normal protection kept)"); }
+{ const W = mk("A"); W.at(30e3, 0.9, 3); W.at(100e3, 0.9, 3); W.e.lastMsg = 100e3; W.e.tick(121e3); ok(!W.sells.some((x) => /Book A/.test(x)) && /feed interrupted/.test(W.e.pos.aWhy || ""), "ChatGPT review 3: feed silent at the 2-minute mark → no Book A decision"); }
+{ const W = mk("A"); W.at(30e3, 0.9, 3); W.e.recover(105e3); W.at(110e3, 0.9, 3); W.at(119e3, 0.9, 3); W.at(121e3, 0.9); ok(!W.sells.some((x) => /Book A/.test(x)), "ChatGPT review 3: feed recovering (gap at 105 s) at the deadline → no Book A decision"); }
 { const W = mk("A"); W.e.pos.entry = 200; W.at(30e3, 220); W.at(121e3, 220); ok(W.sells.length === 0, "ChatGPT case: buy 200, price exactly 220 → 1.10x passes (no rounding failure)"); }
 { const W = mk("A"); W.at(10e3, 1.2); W.at(121e3, 1.1); W.at(200e3, 1.0); ok(W.sells.length === 0, "1.20x as of 2 minutes → keep; a later dip below 1.10x does not sell (one-time check)"); }
 { const W = mk("A"); W.at(10e3, 0.9); W.at(100e3, 0.9); W.e.tick(119e3); ok(W.sells.length === 0, "timer before 2 minutes → nothing"); W.e.tick(120e3); ok(/Book A/.test(W.sells[0] || ""), "no trade after 2 minutes: the engine timer still decides at 120 s on a 20-s-old price (0.90x → sell)"); }
@@ -42,12 +46,16 @@ for (const xb of [null, "A", "B", "C"]) { const W = mk(xb); W.at(30e3, 1.2); W.a
 { const W = mk("C"); W.at(20e3, 1.0); W.e.mark({ mint: "M", sol: 1, price: 50, owner: "bad", buy: true, t: 21e3, slot: 999, index: 0 }, 21e3); ok(W.parts.length === 0, "C: one bad 50x print (middle of 5) → no partial"); }
 console.log("\n5. ALLOCATION — balanced, saved, restart-safe, given back");
 { const dir = mkdtempSync(tmpdir() + "/xb-"), f = dir + "/xbook.json"; let s = 1; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-  const X = new XBook(f, rnd), got = Array.from({ length: 30 }, () => X.next()); const n = Object.fromEntries(XBOOKS.map((b) => [b, got.filter((x) => x === b).length]));
-  ok(n.A === 10 && n.B === 10 && n.C === 10, "30 buys → exactly 10 A, 10 B, 10 C"); ok([0, 3, 6, 9].every((i) => new Set(got.slice(i, i + 3)).size === 3), "every block of three has one of each");
+  const X = new XBook(f, rnd), got = Array.from({ length: 30 }, () => X.next()); const n = Object.fromEntries(["A", "B", "C"].map((b) => [b, got.filter((x) => x === b).length]));
+  ok(n.A === 15 && n.B === 15 && n.C === 0, "30 buys → exactly 15 A, 15 B, 0 C (Book C postponed)"); ok(Array.from({ length: 15 }, (_, i) => i * 2).every((i) => new Set(got.slice(i, i + 2)).size === 2), "every pair has one A and one B, in random order");
+  ok(new Set(got.filter((_, i) => i % 2 === 0)).size === 2, "the pair order is random (both A-first and B-first pairs occur)");
   const X2 = new XBook(f, rnd); X2.next(); const mid = X2.s.block.slice(); const X3 = new XBook(f, rnd); ok(JSON.stringify(X3.s.block) === JSON.stringify(mid), "allocation state survives a restart (read back from disk)");
   const a = X3.next(); X3.giveBack(a); ok(new XBook(f).next() === a, "a buy that was never sent gives its book back to the next buy");
   ok(JSON.parse(readFileSync(f, "utf8")).n >= 1, "allocation saved to disk"); }
 { const X = new XBook("/nonexistent-dir/x.json"); let threw = false; try { X.next(); } catch { threw = true; } ok(threw, "if the allocation cannot be saved, next() refuses (the buy is not sent)"); }
+{ const dir = mkdtempSync(tmpdir() + "/xb-"), f = dir + "/xbook.json"; writeFileSync(f, JSON.stringify({ block: ["C", "A"], back: ["C", "B"], n: 7 })); const X = new XBook(f), got = Array.from({ length: 6 }, () => X.next());
+  ok(!got.includes("C"), "ChatGPT review 3: an old saved queue (back C,B · block C,A) never brings C back"); ok(got[0] === "B", "…valid given-back books are kept (B first)"); }
+{ const X = new XBook(null); X.giveBack("C"); ok(X.next() !== "C", "giving back C is ignored"); }
 console.log("\n6. TRADER — the 25% sale");
 { const rec = [], order = []; const p = { state: "open", mint: "M", xb: "C", got: 0, rawBought: "1000000000", sellPool: "pump-amm" }; const me = { p, cfg: { dec: 6, sellSlips: [15], sellWaitMs: 10 }, now: () => 5, wait: async () => {}, rec: (f, o) => rec.push(o), persist: () => { order.push("persist:" + p.partState); return true; }, refreshBal: async () => 1,
     tokens: async () => ({ ui: 1000, raw: "1000000000" }), build: async (a, m, amount, slip, o) => { order.push("build:" + o.expectRaw); return { sig: "S1", raw: "x", venue: "amm" }; }, send: () => order.push("send"), confirm: async () => ({ lamports: 12e6, tokensAfter: 750, rawAfter: "750000000" }), engine: { pos: { mint: "M", exiting: false } } };
@@ -65,7 +73,7 @@ console.log("\n6. TRADER — the 25% sale");
 console.log("\n7. TRADER — 25% of THIS buy, unresolved sales, cancel, busy");
 const meC = (over0 = {}) => { const { p: pOver, ...over } = over0, log = []; const p = { state: "open", mint: "M", xb: "C", got: 0, rawBought: "1000000000", sellHashes: {}, sellSlots: {}, sellSigs: [], sellPool: "pump-amm", ...pOver }; const me = { p, cfg: { dec: 6, sellSlips: [15], sellWaitMs: 10 }, now: () => 5, wait: async () => {}, rec: (f, o) => log.push(o), persist: () => { log.push("persist"); return true; }, refreshBal: async () => 1, engine: { pos: { mint: "M", exiting: false }, exitFailed: () => log.push("exitFailed") },
     tokens: async () => ({ ui: 1200, raw: "1200000000" }), build: async (a, m, amount, slip, o) => { log.push("build:" + o.expectRaw); return { sig: "S1", raw: "x", blockhash: "H", venue: "amm" }; }, send: () => log.push("send"), confirm: async () => ({ lamports: 12e6, tokensAfter: 950, rawAfter: "950000000" }), canLand: async () => true, ...over };
-  me.sellPart = Trader.prototype.sellPart; me.resolvePart = Trader.prototype.resolvePart; return { me, p, log }; };
+  me.sellPart = Trader.prototype.sellPart; me.resolvePart = Trader.prototype.resolvePart; me.dust = Trader.prototype.dust; me.quarantine = (m, w) => log.push("quarantine:" + m); me.watchPart = () => {}; return { me, p, log }; };
 { const { me, p, log } = meC(); await Trader.prototype.onPart.call(me, { mint: "M", entry: 1, last: 2 }); ok(log.includes("build:250000000") && p.partState === "done", "ChatGPT case: bought 1,000 but 1,200 held → sells exactly 250 (25% of THIS buy)"); }
 { const { me, p, log } = meC({ p: { rawBought: null } }); await Trader.prototype.onPart.call(me, { mint: "M", entry: 1, last: 2 }); ok(!log.some((x) => String(x).startsWith("build")) && p.partState === "failed", "amount this buy received unknown → no 25% sale (never sized from the wallet balance)"); }
 { const { me, p, log } = meC({ confirm: async () => null, tokens: async () => ({ ui: 1000, raw: "1000000000" }) }); await Trader.prototype.onPart.call(me, { mint: "M", entry: 1, last: 2 });
@@ -89,4 +97,20 @@ const rpcX = (head, valid, first = 0, tx = null, st = null) => async (m) => m ==
 { const { me, p } = meC({ confirm: async () => ({ err: "6003" }), p: { partUnresolved: "S8" } }); ok((await Trader.prototype.resolvePart.call(me, p)) === "failed" && !p.partUnresolved, "unresolved 25% that failed on-chain → cleared"); }
 { const { me, p, log } = meC(); me.engine.pos.exiting = true; await Trader.prototype.onPart.call(me, { mint: "M", entry: 1, last: 2, exiting: false }); ok(!log.includes("send") && p.partState === "cancelled", "a full exit decided before the 25% is sent → the 25% sale is cancelled, nothing sent"); }
 ok(Pool.prototype.busy.call({ isolated: () => null, traders: [{ p: { state: "open", partUnresolved: "S" } }] }) === true && Pool.prototype.busy.call({ isolated: () => null, traders: [{ p: { state: "open", partBusy: true } }] }) === true, "a 25% sale in flight or unresolved holds new buys (pool busy)");
-console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
+
+console.log("\n8. A/B ONLY — Book C switched off, surplus coins, demand history after restart");
+XB_ON.C = false;
+{ const W = mk("C"); W.at(5e3, 1.0, 3); W.at(10e3, 2.5); ok(W.parts.length === 0, "Book C OFF: a 2.5x never asks for a 25% sale"); }
+{ const { me, p, log } = meC(); await Trader.prototype.onPart.call(me, { mint: "M", entry: 1, last: 2 }); ok(!log.some((x) => String(x).startsWith("build")) && !p.partState, "Book C OFF: the trader never builds a 25% order"); }
+{ const { me, p, log } = meC({ p: { xb: "A", rawBought: "1000000000", raw: "1200000000", tokens: 1200, partUnresolved: null }, tokens: async () => ({ ui: 1200, raw: "1200000000" }), flatProof: async () => false, sellGaveUp: () => log.push("gaveUp"), confirm: async () => ({ lamports: 50e6, tokensAfter: 200, rawAfter: "200000000" }) });
+  await Trader.prototype.onSell.call(me, { mint: "M" }, "stop 65% below our buy");
+  ok(log.some((x) => String(x) === "build:1000000000") && !log.some((x) => String(x) === "build:1200000000"), "ChatGPT review 3: bought 1,000 + 200 deposited → full sale builds 1,000, never 1,200");
+  ok(log.includes("quarantine:M") && p.keepRaw === "200000000", "…the 200 surplus is quarantined and left alone");
+  ok(!log.includes("gaveUp"), "…and 200 left in the wallet counts as 'all of ours sold'"); }
+{ const W = mk("A", { nb: true, nbWinMs: 180e3, nbWallets: 8, nbSol: 15, nbTrail: 0.2, checkMs: 120e3 }); const e = W.e; e.pos = null; e.restore({ mint: "M", entry: 1, fillT: 0, high: 2, opened: 0, xb: "A" });
+  let k = 0; const pr = (t, price) => e.mark({ mint: "M", sol: 0.1, price, owner: "q" + k++, buy: true, t, slot: 100 + k, index: 0 }, t); const T0 = e.now();
+  for (let i = 0; i < 6; i++) pr(T0 + 1e3 * i, 1.5); ok(!W.sells.some((x) => /new buyers dried up/.test(x)), "ChatGPT review 3: right after a restart (empty buyer history) the new-buyer exit does NOT fire");
+  for (let i = 0; i < 6; i++) pr(T0 + 200e3 + 1e3 * i, 1.5); ok(W.sells.some((x) => /new buyers dried up/.test(x)), "…once a full fresh 3-minute window exists, it judges normally"); }
+{ const W = mk("A", { nb: true }); const e = W.e; e.pos = null; e.restore({ mint: "M", entry: 1, fillT: 0, high: 1, opened: 0, xb: "A" }); const T0 = e.now();
+  for (let i = 0; i < 6; i++) e.mark({ mint: "M", sol: 0.1, price: 0.3, owner: "z" + i, buy: false, t: T0 + i * 1e3, slot: 900 + i, index: 0 }, T0 + i * 1e3); ok(W.sells.some((x) => /stop|below/.test(x)), "…price stops stay ON straight after a restart"); }
+console.log(`\n${pass} passed, ${fail} failed`); if (fail) process.exit(1);
