@@ -19,6 +19,7 @@ for (const [mint, info] of Object.entries(ST.done)) {
   const after = px.filter((p) => p[0] >= fill && p[0] <= fill + 6 * 3600e3); let peak = 0, prevC = p0;
   for (let i = 2; i < after.length; i++) { const tri = [after[i - 2][1], after[i - 1][1], after[i][1]], c = med(tri); if (tri.some((v) => v < c * 0.75 || v > c * 1.25) || c > prevC * 20 || c < prevC * 0.2) continue; prevC = c; peak = Math.max(peak, c); }
   const reach = peak ? peak / p0 : 1;
+  const xAt = (sec) => { const w = px.filter((p) => p[0] >= fill + (sec - 15) * 1000 && p[0] <= fill + (sec + 15) * 1000).map((p) => p[1]); const m = med(w); return m ? +(m / p0).toFixed(3) : null; };
   // entry position: baseline = median swap price in [fill-60m, fill-5m] (else the last 7 swaps before fill-5m)
   let base = med(px.filter((p) => p[0] >= fill - 3600e3 && p[0] < fill - 300e3).map((p) => p[1])); if (!base) base = med(px.filter((p) => p[0] < fill - 300e3).slice(-7).map((p) => p[1]));
   // dormancy: signer, non-pool token changes before the burst window
@@ -37,7 +38,7 @@ for (const [mint, info] of Object.entries(ST.done)) {
   const ret = (E, after) => { let got = 0, kept = 0, wallets = 0, still = 0; for (const e of E) { if (e.t + after * 1000 > fill + 600e3) continue; const b = balAt(e.o, e.t + after * 1000); got += e.got; kept += Math.min(b, e.got); wallets++; if (b >= e.got * 0.1) still++; } return { tok: got ? kept / got : null, wal: wallets ? still / wallets : null }; };
   const pre = ageSplit(win(-300, 0)), a60 = ageSplit(win(0, 60)), a120 = ageSplit(win(60, 120)), Ept = win(-60, 30);
   const firstT = R[0]?.t;
-  rows.push({ sym: t.sym, mint6: mint.slice(0, 6), fillUTC: new Date(fill).toISOString().slice(0, 16), book: t.signal?.book, pnl: +t.pnl.toFixed(4), reach: +reach.toFixed(2),
+  rows.push({ sym: t.sym, mint6: mint.slice(0, 6), fillUTC: new Date(fill).toISOString().slice(0, 16), book: t.signal?.book, pnl: +t.pnl.toFixed(4), reach: +reach.toFixed(2), x60: xAt(60), x120: xAt(120),
     coinAgeH: !info.capped && firstT ? +((fill - firstT) / 3600e3).toFixed(1) : null, riseAtFill: base ? +(p0 / base).toFixed(2) : null,
     act30m: act(1800e3, 300e3), act1h: act(3600e3, 300e3), act6h: act(6 * 3600e3, 300e3), act24h: act(24 * 3600e3, 300e3), quietMinBefore: lastBefore ? +((fill - 300e3 - lastBefore) / 60e3).toFixed(1) : null,
     poolSol: poolSol != null ? +poolSol.toFixed(1) : null,
@@ -47,10 +48,10 @@ for (const [mint, info] of Object.entries(ST.done)) {
 }
 const y = rows.map((r) => r.reach >= 2), auc = (k, lowerBetter) => { const P = [], N = []; rows.forEach((r, i) => { const v = r[k]; if (v == null || !Number.isFinite(v)) return; (y[i] ? P : N).push(lowerBetter ? -v : v); }); if (!P.length || !N.length) return null; let s = 0; for (const p of P) for (const n of N) s += p > n ? 1 : p === n ? 0.5 : 0; return { a: s / (P.length * N.length), np: P.length, nn: N.length }; };
 console.log(`coins ${rows.length}, runners ≥2x ${y.filter(Boolean).length}, wallet ages known for ${Object.keys(AGES).length} wallets`);
-const K = Object.keys(rows[0]).filter((k) => !["sym", "mint6", "fillUTC", "book", "pnl", "reach"].includes(k));
+const K = Object.keys(rows[0]).filter((k) => !["sym", "mint6", "fillUTC", "book", "pnl", "reach", "x60", "x120"].includes(k));
 const res = K.map((k) => [k, auc(k)]).filter((x) => x[1]).sort((a, b) => Math.abs(b[1].a - 0.5) - Math.abs(a[1].a - 0.5));
 console.log("\nAUC runner vs not (0.5 = no signal; below 0.5 = LOWER values go with runners)"); for (const [k, v] of res) console.log(`${v.a.toFixed(3)}  ${k}  (runners ${v.np}, others ${v.nn})`);
 const grp = (x) => (x < 1.2 ? "a dead" : x < 1.5 ? "b 1.2-1.5" : x < 2 ? "c 1.5-2" : x < 3 ? "d 2-3" : x < 5 ? "e 3-5" : "f 5x+");
 console.log("\nMEDIANS by group"); console.log(["group", "n", ...K].join(" | "));
 for (const g of ["a dead", "b 1.2-1.5", "c 1.5-2", "d 2-3", "e 3-5", "f 5x+"]) { const v = rows.filter((r) => grp(r.reach) === g); console.log([g, v.length, ...K.map((k) => { const m = med(v.map((r) => r[k])); return m == null ? "-" : +(+m).toFixed(2); })].join(" | ")); }
-if (CSV) { const C = Object.keys(rows[0]); console.log("\nCSV"); console.log(C.join(",")); for (const r of rows) console.log(C.map((k) => r[k] ?? "").join(",")); }
+if (CSV) { const C = Object.keys(rows[0]); console.log("\nCSV"); console.log(C.join(",")); const q = (v) => (typeof v === "string" ? '"' + v.replace(/"/g, '""') + '"' : v ?? ""); for (const r of rows) console.log(C.map((k) => q(r[k])).join(",")); }
