@@ -1,1 +1,1 @@
-kq1192v burst_mfollow.mjs DB status
+kq1193v burst_mfollow.mjs DB stop
