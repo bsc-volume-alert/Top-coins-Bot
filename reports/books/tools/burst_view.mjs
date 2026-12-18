@@ -14,6 +14,28 @@ import { fileURLToPath } from "node:url";
      4. Latest trades                                             (id latest)
    Everything else (strategy figures, books, alerts) comes below. The server checks this order on every page build. ===== */
 export const PAGE_ORDER = ["pstrip", "top5", "active", "latest"];
+/* 18 Dec 21:27 OWNER: "same info, but thinner — all in one line, one page", page LAYOUT like the BNB tracker, Solana colours kept. Pure CSS +
+   folding of the lower sections: no figure is removed. Every table row stays on one line (extra detail lines sit inline after a dot), tables
+   scroll sideways inside their card; the sealed four at the top are unchanged in order. */
+const SLIM = `<style>
+body{font:13px/1.4 ui-monospace,'SF Mono',Menlo,Consolas,'JetBrains Mono',monospace!important}
+main{max-width:1500px!important;margin:0 auto!important;padding:10px 12px!important}
+.card,section.card{border-radius:12px!important;padding:12px 14px!important;margin-bottom:10px!important;box-shadow:0 0 0 1px rgba(255,62,165,.08),0 10px 30px rgba(0,0,0,.35)!important}
+h2{font-size:15px!important;margin:0 0 6px!important;letter-spacing:.02em}
+#pstrip{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))!important;gap:8px!important}
+#pstrip .pc{padding:8px 10px!important;border-radius:10px!important}#pstrip .pv{font-size:22px!important;font-weight:800!important;line-height:1.15!important}#pstrip .pl,#pstrip .ps{font-size:11px!important}
+#top5 table,#active table,#latest table{font-size:12.5px!important}
+#top5 td,#active td,#latest td,#top5 th,#active th,#latest th{white-space:nowrap!important;padding:5px 8px!important;vertical-align:middle!important}
+#top5 td div,#active td div,#latest td div{display:inline!important;margin:0 0 0 6px!important;font-size:11px!important;opacity:.85}
+#top5 td div::before,#active td div::before,#latest td div::before{content:"· ";opacity:.6}
+#top5 td br,#active td br,#latest td br{display:none!important}
+#top5 td button,#active td button{padding:3px 7px!important;font-size:11px!important;margin:0 3px 0 0!important}
+#latest .tbl,#latest .tscroll{max-height:60vh!important;overflow:auto!important}
+#top5 .tbl,#active .tbl,#latest .tbl{overflow-x:auto!important}
+details.more{margin:6px 0 12px}details.more>summary{cursor:pointer;padding:10px 14px;border:1px solid #3a2a6a;border-radius:12px;background:rgba(14,10,40,.72);font-weight:700;color:#4ad8ff;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}details.more>summary::before{content:"▸ "}details.more[open]>summary::before{content:"▾ "}
+</style>`;
+
 const me = fileURLToPath(import.meta.url), cmd = process.argv[3];
 if (cmd === "check") { const k = readFileSync("/root/jd/.key", "utf8").trim(); for (let i = 0; i < 3; i++) { const j = await (await fetch("http://127.0.0.1:8790/live.json?k=" + encodeURIComponent(k))).json(); console.log("gmgn " + JSON.stringify(j.gmgn) + " TOP5: " + String(j.top5 || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 1200)); await new Promise((r) => setTimeout(r, 8000)); } { const j2 = await (await fetch("http://127.0.0.1:8790/live.json?k=" + encodeURIComponent(k))).json(); console.log("PROFIT STRIP: " + String(j2.pstrip || "missing").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")); } const a = await (await fetch("http://127.0.0.1:8791/api?k=" + encodeURIComponent(k))).json(); console.log("hot list from bot: " + (a.hot || []).length + " coins"); process.exit(0); }
 if (cmd === "start" || cmd === "stop") {
@@ -159,7 +181,7 @@ a{color:#ff9f43!important}
       { /* owner 01:43: wallet at the top in green when at/above the money put in, red when below */
         const dm = b.match(/([\d.]+) SOL deposited/), wi = b.indexOf("Wallet SOL"); if (dm && wi > 0) { const vi = b.indexOf('class="amount', wi), ve = b.indexOf("</div>", vi); const val = b.slice(b.indexOf(">", vi) + 1, ve).replace(/<[^>]+>/g, "").trim(), w = parseFloat(val), d = parseFloat(dm[1]);
           if (vi > 0 && Number.isFinite(w)) { const col = w >= d ? "#39ff9c" : "#ff5c7a"; b = b.slice(0, vi) + `style="color:${col}!important;text-shadow:0 0 12px ${col}55" ` + b.slice(vi); } } }
-      b = b.replace("</head>", FONTS + FIX + "</head>").replace(/Refreshes in place every 1\.5 seconds\.|Page updates itself every 1\.5 s\./g, "Viewer copy · press reload for fresh figures.");
+      b = b.replace("</head>", FONTS + FIX + SLIM + "</head>").replace(/Refreshes in place every 1\.5 seconds\.|Page updates itself every 1\.5 s\./g, "Viewer copy · press reload for fresh figures.");
       let PSTRIP = ""; /* see PAGE_ORDER at the top of this file — SEALED by the owner 15 Dec 20:52 */
       { /* owner 14 Dec 13:34: total profit for the last 1 / 4 / 8 / 12 / 24 h across the top — green profit, red loss */
         let TR = []; try { TR = readFileSync("/root/burst/data/trades.jsonl", "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((t) => t && !t.paper && Number.isFinite(Number(t.pnl))); } catch {}
@@ -173,7 +195,9 @@ a{color:#ff9f43!important}
         PSTRIP = (`<div class="pscale" id="pscale"><span>What-if stake per buy:</span>${[0.05, 0.1, 1, 3, 5].map((x) => `<button type="button" data-s="${x}" onclick="window.__setStake(${x})">${x} SOL${x === 0.05 ? " · now" : ""}</button>`).join("")}<span class="pnote">0.05 = real results; the others multiply them (bigger buys would get worse prices)</span></div><section id="pstrip" class="pstrip">${[1, 4, 8, 12, 24].map(cell).join("")}${newExit()}</section>`); }
       { /* 15 Dec 01:40 owner: order at the top must be Fast coins → open positions (live trades) → all trades; alerts and strategy figures go below */
         const cut = (id) => { const i = b.indexOf(`id="${id}"`); if (i < 0) return ""; const s0 = b.lastIndexOf("<section", i), s1 = b.indexOf("</section>", i) + 10; const sec = b.slice(s0, s1); b = b.slice(0, s0) + b.slice(s1); return sec; };
-        const t5 = cut("top5"), ac = cut("active"), la = cut("latest"), mi = b.indexOf(">", b.indexOf("<main")) + 1; if (mi > 0) b = b.slice(0, mi) + PSTRIP + t5 + ac + la + b.slice(mi); else b = b.replace("</body>", PSTRIP + t5 + ac + la + "</body>");
+        const t5 = cut("top5"), ac = cut("active"), la = cut("latest"), mi = b.indexOf(">", b.indexOf("<main")) + 1; if (mi > 0) { const rest = b.slice(mi), me = rest.lastIndexOf("</main>"), body = me >= 0 ? rest.slice(0, me) : rest, tail = me >= 0 ? rest.slice(me) : ""; /* 18 Dec 21:27 owner: one page — everything below the sealed four folds away until tapped */
+          b = b.slice(0, mi) + PSTRIP + t5 + ac + la + (body.trim() ? `<details class="more"><summary>More — alerts, strategies, results by release and book, signals (tap to open)</summary>${body}</details>` : "") + tail; }
+        else b = b.replace("</body>", PSTRIP + t5 + ac + la + "</body>");
         { const o = PAGE_ORDER.map((id) => b.indexOf(`id="${id}"`)); if (o.some((x, i) => i > 0 && o[i - 1] >= 0 && x >= 0 && x < o[i - 1])) console.error("[view] ORDER CHECK FAILED " + o.join(",")); } }
       { const msg = u.searchParams.get("msg"); if (msg) b = b.replace("<main", `<div style="margin:10px 16px;padding:10px 14px;border-radius:10px;background:#2a1640;color:#a99bff;font-weight:700">${msg.replace(/[<>&"']/g, "")}</div><main`); }
       if (u.pathname === "/live.json") { /* owner 01:49: live figures every second without rebuilding the page */
