@@ -1,1 +1,1 @@
-bnb1320 bnb_remote.mjs DB bnbrun 159.223.121.179 earlysigns.mjs 36 0 40 deep
+bnb1321 bnb_remote.mjs DB bnbrun 159.223.121.179 earlysigns.mjs 36 40 40 deep
