@@ -552,3 +552,13 @@ Results (jobs kq1145v, kq1146v; funders 32,500/43,983 at run time):
 - Pump types: A independent 287 coins (102 ≥2×, 30 5×+); B connected→independent 16 (3, 1); C connected only 14 (2, 0); D dev-linked 7 (2, 0; creator sold median 19 SOL within 10 min); low coverage 69. B is not especially profitable on this sample.
 - ~40 measures examined → treat p 0.003–0.02 as leads for an untouched sample, not rules.
 Open: funding as of EACH buy (still as of earliest observed buy); 20,699 funder addresses no longer exist (emptied wallets OR closed WSOL accounts = swap proceeds) — needs a transaction sample check; two hops; co-buy graph; whole-market sample; execution-realistic quotes. Final rerun when funders finish.
+
+### 18 Dec 2026 08:15 UK — connected wallets v3 FINAL on complete funders2 (43,983 wallets, 0 errors, ~0.88M credits)
+- Vanished funder accounts (20,620): sample of 300 → 296 ordinary signing wallets later emptied, 4 never signed, 0 temporary wrapped-SOL accounts. Funding links are real wallet transfers, not swap proceeds (job kq1149v).
+- Usable funding now 96% of buyers (pre5 private 10,799 / hub 3,252 / program 44 / unknown 1 / failed 576). 362 coins ≥70% traced.
+- Hub threshold 20/50/100 and as-of vs retrospective change AUCs by ≤0.01–0.02 (jobs kq1156v–kq1159v).
+- Earlier buyer funded a later buyer, 0–2 min AFTER fill: 5×+ 16/34 (47%) vs dead 16/119 (13%). Buyer-count strata: 5×+ OR 3.37, permutation p 0.004; ≥2× OR 1.50, p 0.11. Coincident window.
+- Same, BEFORE our buy (−5→0 min): ≥2× OR 2.05, p 0.009; 5×+ OR 1.43, p 0.28. Final minute alone: n.s. Flagged 62 coins real P&L −0.329 vs 330 others −0.922.
+- ≥3 hub-funded buyers before our buy: ≥2× OR 3.16, p 0.0001 — but 261 of 392 coins carry the flag, upper strata have 7–8 coins without it, 5×+ OR 0.82 (no), and real P&L is the same (flagged −0.637 on 261, unflagged −0.615 on 131). Post-hoc: skipping the 131 would have saved ~0.6 SOL but lost 26 ≥2× and 8 5×+ runners. Lead only.
+- Pump types on full data: A independent 344 (114 ≥2×, 33 5×+), B connected→independent 20 (4, 1), C connected only 15 (2, 0), D dev-linked 7 (2, 0), low coverage 7. B shows no special profitability.
+- Next: funders3 (latest funder as of EACH wallet-coin buy, 36,207 pairs, started 07:58) → v4 rerun.
