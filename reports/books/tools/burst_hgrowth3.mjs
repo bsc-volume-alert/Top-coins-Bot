@@ -25,6 +25,7 @@ for (const [mint, info] of Object.entries(SF)) {
   if (!p0 || !complete) { rows.push({ sym: t.sym, mint6: mint.slice(0, 6), coverage: !complete ? "incomplete" : "no-price" }); continue; }
   const after = px.filter((p) => p[0] >= fill && p[0] <= fill + 6 * 3600e3); let peak = 0, prevC = p0, tPeak = null;
   for (let i = 2; i < after.length; i++) { const tri = [after[i - 2][1], after[i - 1][1], after[i][1]], c = med(tri); if (tri.some((v) => v < c * 0.75 || v > c * 1.25) || c > prevC * 20 || c < prevC * 0.2) continue; prevC = c; if (c > peak) { peak = c; tPeak = after[i][0]; } }
+  const path = []; { let pc = p0; for (let i = 2; i < after.length; i++) { const tri = [after[i - 2][1], after[i - 1][1], after[i][1]], c = med(tri); if (tri.some((v) => v < c * 0.75 || v > c * 1.25) || c > pc * 20 || c < pc * 0.2) continue; pc = c; path.push([after[i][0] - fill, c / p0]); } }
   const reach = peak ? peak / p0 : 1; const xIn = (a, b) => { const m = med(px.filter((p) => p[0] >= fill + a * 1000 && p[0] <= fill + b * 1000).map((p) => p[1])); return m ? m / p0 : null; };
   // unique new holders: first entry only, ≥0.05 SOL, signed, not pool, not us; returning = held this coin before
   const seen = new Set(), held = new Set(), E = [];
@@ -41,7 +42,7 @@ for (const [mint, info] of Object.entries(SF)) {
     pre5_new: w0.n, pre5_new7: w0.n7, pre5_sol: +w0.sol.toFixed(2), pre5_ret: w0.ret, last60_new: wl.n, last60_new7: wl.n7,
     m1_new: a1.n, m1_new7: a1.n7, m1_sol: +a1.sol.toFixed(2), m1_sol7: +a1.sol7.toFixed(2), m1_exits: exitsIn(0, 60), m1_net: a1.n - exitsIn(0, 60), m1_unk: a1.unk, m1_fresh: a1.fresh,
     m2_new: a2.n, m2_new7: a2.n7, m2_sol: +a2.sol.toFixed(2), m2_sol7: +a2.sol7.toFixed(2), m2_exits: exitsIn(60, 120), m2_net: a2.n - exitsIn(60, 120),
-    m12_new: a12.n, m12_new7: a12.n7, m12_sol7: +a12.sol7.toFixed(2), m12_net: a12.n - exitsIn(0, 120), m12_unk: a12.unk, m12_fresh: a12.fresh, m12_ret: a12.ret });
+    m12_new: a12.n, m12_new7: a12.n7, m12_sol7: +a12.sol7.toFixed(2), m12_net: a12.n - exitsIn(0, 120), m12_unk: a12.unk, m12_fresh: a12.fresh, m12_ret: a12.ret, path });
 }
 const ok = rows.filter((r) => r.coverage === "ok"), cov = {}; for (const r of rows) cov[r.coverage] = (cov[r.coverage] || 0) + 1;
 console.log(`coins ${rows.length} · coverage ${JSON.stringify(cov)} · analysed ${ok.length} · runners ≥2x ${ok.filter((r) => r.reach >= 2).length} · 5x+ ${ok.filter((r) => r.reach >= 5).length}`);
@@ -64,6 +65,16 @@ const rnd = (n, iters = 20000) => { let ge = 0, target = 0; const out = []; for 
 const rules = [["sell ALL held at 120 s (control)", () => true]]; for (const N of [5, 8, 10, 15]) rules.push([`older new holders 0–2 min < ${N}`, (r) => r.m12_new7 < N]); for (const N of [5, 10]) rules.push([`ALL new holders 0–2 min < ${N}`, (r) => r.m12_new < N]); rules.push(["net holders 0–2 min ≤ 0", (r) => r.m12_net <= 0]); rules.push(["older new-holder SOL 0–2 min < 8", (r) => r.m12_sol7 < 8]); rules.push(["LOW-QUALITY: ≥10 new but <10 older (0–2 min)", (r) => r.m12_new >= 10 && r.m12_new7 < 10]);
 for (const [lab, f] of rules) { const s = sim(f); let extra = ""; if (!lab.includes("control") && s.n) { const R = rnd(s.n, 5000); const better = R.filter((x) => x >= s.tot).length / R.length; extra = ` · random ${s.n} picks beat it ${(100 * better).toFixed(1)}%`; }
   console.log(`  ${lab}: sells ${s.n} · total ${s.tot.toFixed(3)} (${(s.tot - base >= 0 ? "+" : "")}${(s.tot - base).toFixed(3)}) · cut 2x runners ${s.r2} · cut 5x+ ${s.r5}${extra}`); }
+
+// EXIT STRATEGIES on the confirmed price path (6 h), first buys. Sale value = 0.05 × (x − 1) − cost; CALIBRATION: model sale prices were
+// optimistic by ~0.0065 SOL/trade vs real sales at 100–140 s, so every simulated trade is charged 0.0065 on top of 3%.
+{ const CAL = 0.0065, val = (x) => 0.05 * (x - 1 - 0.03) - CAL;
+  const strat = { "hold to 10 min (stop 0.2x)": [600e3, 0.2, null, null], "hold to 30 min (stop 0.2x)": [1800e3, 0.2, null, null], "hold to 60 min (stop 0.2x)": [3600e3, 0.2, null, null], "hold to 6 h (stop 0.2x)": [6 * 3600e3, 0.2, null, null],
+    "hold to 30 min (stop 0.5x)": [1800e3, 0.5, null, null], "trail 35% from 2x, stop 0.2x, max 6 h": [6 * 3600e3, 0.2, 2, 0.35], "trail 50% from 2x, stop 0.2x, max 6 h": [6 * 3600e3, 0.2, 2, 0.5], "trail 50% from 3x, stop 0.2x, max 6 h": [6 * 3600e3, 0.2, 3, 0.5], "trail 60% from 2x, stop 0.5x, max 6 h": [6 * 3600e3, 0.5, 2, 0.6] };
+  console.log(`\n== EXIT STRATEGIES on ${ok.length} first buys (real total ${base.toFixed(3)}); calibrated sale model; entry = market price at our fill`);
+  for (const [lab, [maxT, stop, arm, tr]] of Object.entries(strat)) { let tot = 0, won = 0, big = 0; for (const r of ok) { const P = r.path || []; let hi = 1, out = null; for (const [dt, x] of P) { if (dt > maxT) break; if (x <= stop) { out = stop * 0.9; break; } hi = Math.max(hi, x); if (arm && hi >= arm && x <= hi * (1 - tr)) { out = x; break; } out = x; } if (out == null) out = 1; tot += val(out); won += out > 1.03; big += out >= 5; }
+    console.log(`  ${lab}: total ${tot.toFixed(3)} · winners ${won} · exits at 5x+ ${big}`); } }
+
 // monetisation of 5x+
 console.log("\n== 5x+ COINS: did we monetise them?"); for (const r of ok.filter((r) => r.reach >= 5).sort((a, b) => b.reach - a.reach)) console.log(`  ${r.sym} ${r.fillUTC} ${r.book} · peak ${r.reach}x at ${r.minToPeak} min · held ${r.heldSec}s · high while held ${r.heldHighX}x · sold ${r.soldX}x · pnl ${r.pnl} · ${r.why} · 0–2 min older new ${r.m12_new7}, net ${r.m12_net}`);
-if (CSV) { const C = [...new Set(rows.flatMap((r) => Object.keys(r)))]; const q = (v) => (typeof v === "string" ? '"' + v.replace(/"/g, '""') + '"' : v ?? ""); console.log("\nCSV"); console.log(C.join(",")); for (const r of rows) console.log(C.map((k) => q(r[k])).join(",")); }
+if (CSV) { const C = [...new Set(rows.flatMap((r) => Object.keys(r)))]; const q = (v) => (typeof v === "string" ? '"' + v.replace(/"/g, '""') + '"' : v ?? ""); console.log("\nCSV"); console.log(C.filter((k) => k !== "path").join(",")); for (const r of rows) console.log(C.filter((k) => k !== "path").map((k) => q(r[k])).join(",")); }
