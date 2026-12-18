@@ -1,1 +1,1 @@
-kq1206v burst_mfollow.mjs DB status
+kq1207v burst_mfollow.mjs DB holdout
