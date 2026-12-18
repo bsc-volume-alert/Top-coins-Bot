@@ -38,12 +38,15 @@ export async function loadCoin(mint, t) {
 }
 // FUNDING as of an event time. funders2.json gives, per wallet, first-ever inflow (f0,t0) and latest inflow before its earliest observed
 // buy (fr,tr). Fan-out is counted AS OF the event (only fundings dated ≤ event); retro=true uses the whole dataset (kept separately).
-export function funding(FU, HUB, retro = false) {
-  const times = new Map(); for (const [w, v] of Object.entries(FU)) for (const [f, t] of [[v.f0, v.t0], [v.fr, v.tr]]) if (f && t) { if (!times.has(f)) times.set(f, new Map()); const m = times.get(f); m.set(w, Math.min(m.get(w) ?? Infinity, t)); }
+// F3 (optional, funders3.json "wallet|mint" → latest funder as of THAT buy) replaces the latest-funder pair when present.
+export const fundOf = (FU, F3, w, mint) => { const v = FU[w], x = F3 && mint ? F3[w + "|" + mint] : null; if (!v && !x) return null; if (!x || !x.ok) return v; return { ...(v || { ok: true }), fr: x.fr, tr: x.tr, ok: (v ? v.ok : true) && x.ok }; };
+export function funding(FU, HUB, retro = false, F3 = null) {
+  const times = new Map(), addT = (w, f, t) => { if (!f || !t) return; if (!times.has(f)) times.set(f, new Map()); const m = times.get(f); m.set(w, Math.min(m.get(w) ?? Infinity, t)); };
+  for (const [w, v] of Object.entries(FU)) { addT(w, v.f0, v.t0); addT(w, v.fr, v.tr); } if (F3) for (const [k, x] of Object.entries(F3)) addT(k.split("|")[0], x.fr, x.tr);
   const sorted = new Map([...times].map(([f, m]) => [f, [...m.values()].sort((a, b) => a - b)]));
   const fanAt = (f, t) => { const a = sorted.get(f); if (!a) return 0; if (retro) return a.length; let lo = 0, hi = a.length; while (lo < hi) { const m = (lo + hi) >> 1; if (a[m] <= t) lo = m + 1; else hi = m; } return lo; };
   // class: private | hub | program-only | unknown | failed ; key = private funder used for grouping (null otherwise)
-  return (w, t) => { const v = FU[w]; if (!v || !v.ok) return { cls: "failed", keys: [] };
+  return (w, t, mint) => { const v = fundOf(FU, F3, w, mint); if (!v || !v.ok) return { cls: "failed", keys: [] };
     const cand = [[v.fr, v.tr], [v.f0, v.t0]].filter(([f, ft]) => f && ft && ft <= t); if (!cand.length) return { cls: "unknown", keys: [] };
     const wal = cand.filter(([f]) => !isProgram(f)); if (!wal.length) return { cls: "program-only", keys: [] };
     const priv = wal.filter(([f]) => fanAt(f, t) <= HUB).map(([f]) => f); return priv.length ? { cls: "private", keys: [...new Set(priv)] } : { cls: "hub", keys: [] }; }; }
