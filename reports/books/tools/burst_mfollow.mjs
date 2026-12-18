@@ -4,7 +4,7 @@
 // fill, never a prior trade); confirmed-price path (3 swaps within ±25%, no 20× jump); 6 h reach; x at 2/5/10/30 min; minutes to peak;
 // low before peak; buyers before the trigger (−5 min); and whether OUR bot bought the coin within −10…+60 min (trades.jsonl), with our
 // fill delay and our fill price ÷ trigger entry. Resumable; server-only cache /root/burst-market/follow.json. No addresses printed.
-// usage: burst_mfollow.mjs DB start | status | stop | run | report
+// usage: burst_mfollow.mjs DB start | status | stop | run | report | holdout
 import { readFileSync, writeFileSync, existsSync, readdirSync, copyFileSync } from "node:fs"; import { execFileSync } from "node:child_process";
 const DIR = "/root/burst-market", BD = DIR + "/blocks", FJ = DIR + "/follow.json", NAME = "burst-mfollow", me = new URL(import.meta.url).pathname;
 const cmd = process.argv.slice(2).filter((x) => x !== "DB" && x !== "x" && !x.includes("/"))[0] || "status";
@@ -81,3 +81,14 @@ if (cmd === "report") { const F = load(FJ), V = Object.entries(F).filter(([k]) =
     const rep = all.filter((v) => !firstDay.has(v.mint6 + new Date(v.t).toISOString().slice(0, 10)) || firstDay.get(v.mint6 + new Date(v.t).toISOString().slice(0, 10)) !== v).filter((v) => !v.capped && v.reach != null); console.log(`  later same-day repeat starts (would be blocked by a one-buy-per-day rule): ${rep.length} · ≥2x ${rep.filter((r) => r.reach >= 2).length} · 5x+ ${rep.filter((r) => r.reach >= 5).length}`); }
   console.log("\nCSV (no path, no address)"); const cols = ["mint6", "kind", "t", "ageH", "stratum", "inclusionProb", "n", "capped", "reach", "minToPeak", "lowBeforePeak", "x2", "x5", "x10", "x30", "buyersBefore5", "oursDelay", "oursPnl", "oursBook", "oursFillVsTrigger"]; console.log(cols.join(","));
   for (const r of V) console.log([r.mint6, r.kind, new Date(r.t).toISOString(), r.ageH, `"${r.stratum}"`, r.inclusionProb?.toFixed(4), r.n, r.capped ? 1 : 0, r.reach ?? "", r.minToPeak ?? "", r.lowBeforePeak ?? "", r.x2 ?? "", r.x5 ?? "", r.x10 ?? "", r.x30 ?? "", r.buyersBefore5, r.ours?.delaySec ?? "", r.ours?.pnl ?? "", r.ours?.book ?? "", r.ours?.fillVsTrigger ?? ""].join(",")); }
+if (cmd === "holdout") { // PRE-REGISTERED 18 Dec 14:30 UK (NEWSBURST_research_conclusion_2026-12-18.md §3.2) — do not change after seeing 17 Dec.
+  // Rule: slower trigger 5in30s, coin age 0.5–6 h, entry first 10 s, trail 35% from 2x, stop 0.2x, 6 h max, first start per coin per UTC day.
+  // Pass iff on 17 Dec UTC: calibrated per-trade > 0 AND > 0 without the 3 best trades AND > 0 at a +15 s entry delay.
+  const F = load(FJ), V = Object.entries(F).filter(([k]) => k !== "_s").map(([, v]) => v).filter((v) => v.kind === "5in30s" && new Date(v.t).toISOString().startsWith("2026-12-17"));
+  const fd = new Map(); for (const v of V.sort((a, b) => a.t - b.t)) { const k = v.mint6; if (!fd.has(k)) fd.set(k, v); } const all = [...fd.values()].filter((v) => v.ageH >= 0.5 && v.ageH < 6), ok = all.filter((v) => !v.capped && v.reach != null);
+  const avail = cands().filter((c) => c.kind === "5in30s" && new Date(c.t).toISOString().startsWith("2026-12-17")).length;
+  const tv = (r, d) => { const P = r.path || []; let xe = null; for (const [t, x] of P) { if (t >= d * 1000) { xe = x; break; } } if (xe == null) return null; let hi = 1, out = null; for (const [t, x0] of P) { if (t < d * 1000) continue; const x = x0 / xe; if (x <= 0.2) { out = 0.18; break; } hi = Math.max(hi, x); if (hi >= 2 && x <= hi * 0.65) { out = x; break; } out = x; } return 0.05 * ((out ?? 1) - 1 - 0.03) - 0.0041; };
+  const a0 = ok.map((r) => tv(r, 0)).filter((x) => x != null), a15 = ok.map((r) => tv(r, 15)).filter((x) => x != null), m = (a) => a.reduce((p, q) => p + q, 0) / Math.max(1, a.length), s3 = [...a0].sort((x, y) => y - x).slice(3);
+  const c1 = m(a0) > 0, c2 = m(s3) > 0, c3 = m(a15) > 0;
+  console.log(`HOLDOUT 17 Dec · 5in30s starts available that day ${avail} · followed in rule ${all.length} · scored ${ok.length} (capped ${all.filter((v) => v.capped).length}) · ≥2x ${ok.filter((r) => r.reach >= 2).length} · 5x+ ${ok.filter((r) => r.reach >= 5).length}`);
+  console.log(`per trade calibrated ${m(a0).toFixed(4)} (${c1 ? "PASS" : "FAIL"}) · without top 3 ${m(s3).toFixed(4)} (${c2 ? "PASS" : "FAIL"}) · +15 s entry ${m(a15).toFixed(4)} (${c3 ? "PASS" : "FAIL"}) · total ${a0.reduce((p, q) => p + q, 0).toFixed(3)} SOL · VERDICT ${c1 && c2 && c3 ? "PASS" : "FAIL"}${ok.length < 60 ? " (PROVISIONAL: fewer than 60 scored)" : ""}`); }
