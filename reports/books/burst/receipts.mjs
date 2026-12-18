@@ -12,7 +12,7 @@ function check(ok, reason) { if (!ok) throw new Error(reason); }
 // A finalized bank can also reject a blockhash that is too NEW. Require it
 // to be past submission and the normal hash lifetime, then search history
 // again at a sufficiently recent head. A failed RPC is not a null status.
-async function expired(call, sig, hash, sentSlot) {
+export async function expired(call, sig, hash, sentSlot) { /* exported 18 Dec: Book C uses the same proof for an unresolved 25% sale */
   check(text(hash) && slot(sentSlot), "missing submission slot or blockhash");
   const floor = sentSlot + 160;
   const h = await call("isBlockhashValid", [hash, { commitment: "finalized", minContextSlot: floor }]);
