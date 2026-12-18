@@ -533,3 +533,22 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
 - After our buy (post2): buyers with no private shared funder (exchange/hub-funded or solo) AUC 0.61 (≥2×) / 0.67 (5×+) — strongest so far but coincident window, and correlated with buyer count; recheck when lookups finish.
 - Later buyers funded by an earlier buyer of the same coin: rare in every group (dead 2/24 … 5×+ 3/11) — no "insiders funding the crowd" pattern yet.
 - Job kq1137v. Final run when funders2 completes.
+
+### 18 Dec 2026 07:35 UK — v3.1 after ChatGPT review 3 (all six code problems reproduced and fixed)
+Fixes (tools burst_hlib.mjs shared loader, embedded in hgrowth3/hconn by hlib_embed.py; burst_hverify.mjs new):
+- Pools by owning program (getMultipleAccounts on 28,406 addresses: pump.fun, PumpSwap, Meteora, Raydium, Orca, fee programs…), never by frequency.
+- Coverage needs start AND end proof (query to ≥ fill+6 h, pagination exhausted); no confirmed peak = unknown. 393 coins ok, 6 start-unproven, 1 no peak. Recap finished 94/94 (26.7M tx, ~2.68M credits).
+- Creator = fee payer of the verified pump.fun Create tx (393/400 verified).
+- Top-20 selling vs newcomer buying on the SAME window (0→120 s); pre-buy selling separate; lifetime-only features null for window-only (recap) coins.
+- Funding: fan-out/hub counted as of each buy (retro separate); classes private / hub / program-only / unknown / failed; unknown never counted independent.
+- Exit replay like-for-like: our ACTUAL exits run through the same price model as the alternatives; calibration from all 393 sales (mean gap 0.0041 SOL/trade, median 0.0024), not 21.
+Results (jobs kq1145v, kq1146v; funders 32,500/43,983 at run time):
+- Exits, same model: model-of-actual +0.351 raw; hold 10 min −0.575 worse, trail 35% from 2× −0.778, 30 min −1.71, 6 h −6.05. Every alternative tested is worse than our exits under identical assumptions. ChatGPT's sensitivity table compared raw-model alternatives with the REAL total — not like-for-like.
+- 2-min holder rules, like-for-like: sell-all-at-120 s control −0.214 (no longer the artefact +1.4); best "older new-holder SOL 0–2 min < 8" +0.307 but random picks beat it 12.3% and it cuts 5 of 34 5×+; ten rules tried → not significant. Keep record-only.
+- AUC before our buy now 0.57–0.58 (pre5 new holders), minute 2 after 0.68–0.71; leading test still 0.47–0.50 (not predictive).
+- Same-window absorption: runners' top-20 sell MORE after our buy (5×+ 7.2% vs dead 0.5% by +2 min). Creator holding/selling: no signal (0.48–0.49).
+- Earlier buyer funded a later buyer (0–2 min after fill): 5×+ 14/34 (41%) vs dead 14/119 (12%); controlling for buyer count (quintile strata) 5×+ OR 2.76, permutation p 0.013; ≥2× OR 1.49, p 0.12. Before our buy (−5→0 min): ≥2× OR 1.92, p 0.021.
+- Before our buy, ≥3 hub-funded (high fan-out, mostly exchange-type) buyers: ≥2× OR 2.75, p 0.003, but top strata have only 6–8 coins without the flag.
+- Pump types: A independent 287 coins (102 ≥2×, 30 5×+); B connected→independent 16 (3, 1); C connected only 14 (2, 0); D dev-linked 7 (2, 0; creator sold median 19 SOL within 10 min); low coverage 69. B is not especially profitable on this sample.
+- ~40 measures examined → treat p 0.003–0.02 as leads for an untouched sample, not rules.
+Open: funding as of EACH buy (still as of earliest observed buy); 20,699 funder addresses no longer exist (emptied wallets OR closed WSOL accounts = swap proceeds) — needs a transaction sample check; two hops; co-buy graph; whole-market sample; execution-realistic quotes. Final rerun when funders finish.
