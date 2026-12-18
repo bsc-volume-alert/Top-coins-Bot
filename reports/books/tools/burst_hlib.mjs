@@ -20,6 +20,13 @@ export function fisher(a, b, c, d) { // two-sided Fisher exact p for [[a,b],[c,d
   for (let x = Math.max(0, r1 + c1 - n); x <= Math.min(r1, c1); x++) { const q = p(x); if (q <= p0 * (1 + 1e-9)) s += q; } return Math.min(1, s); }
 export function trades() { const T = readFileSync("/root/burst/data/trades.jsonl", "utf8").split("\n").map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((t) => t && !t.paper && t.fillT && Number.isFinite(t.pnl));
   const fb = new Map(); for (const t of T.sort((a, b) => a.fillT - b.fillT)) if (!fb.has(t.mint)) fb.set(t.mint, t); return fb; }
+// CONFIRMED PRICE v2 (18 Dec 20:30, ChatGPT review 4 fix): a level is confirmed by 3 CONSECUTIVE prints within ±25% of their median.
+// Falls of any size are accepted once confirmed (v1 rejected anything below 0.2× the last level for ever, hiding genuine 90% crashes).
+// A rise of more than 20× in one step needs 6 consecutive consistent prints (protection against clusters of bad prints, e.g. AgenC).
+export function confirmPath(after, p0) { const out = []; let pc = p0; const ok = (a) => { const c = med(a); return a.every((v) => v >= c * 0.75 && v <= c * 1.25) ? c : null; };
+  for (let i = 2; i < after.length; i++) { const c = ok([after[i - 2][1], after[i - 1][1], after[i][1]]); if (c == null) continue;
+    if (pc && c > pc * 20) { if (i < 5) continue; const c6 = ok(after.slice(i - 5, i + 1).map((x) => x[1])); if (c6 == null) continue; }
+    pc = c; out.push([after[i][0], c]); } return out; }
 export async function loadCoin(mint, t) {
   const info = SF[mint]; if (!info || info.err) return { coverage: "error" }; let src = HF, meta = info, lifetime = !info.capped;
   if (info.capped) { if (SR[mint] && !SR[mint].err) { src = HR; meta = SR[mint]; } else return { coverage: "capped-no-recap" } }
@@ -31,7 +38,7 @@ export async function loadCoin(mint, t) {
   const px = []; for (const r of R) for (const [o, pre, post, sol, sg] of r.ev) { if (pool(o) || o === ME || !sg || sol == null) continue; const dt = post - pre; if (!dt || Math.abs(sol) < 0.05 || (dt > 0) !== (sol < 0)) continue; px.push([r.t, Math.abs(sol) / Math.abs(dt)]); }
   const p0 = med(px.filter((p) => p[0] < fill).slice(-7).map((p) => p[1]));
   const path = []; let peak = 0, tPeak = null; if (p0) { let pc = p0; const after = px.filter((p) => p[0] >= fill && p[0] <= fill + SIXH);
-    for (let i = 2; i < after.length; i++) { const tri = [after[i - 2][1], after[i - 1][1], after[i][1]], c = med(tri); if (tri.some((v) => v < c * 0.75 || v > c * 1.25) || c > pc * 20 || c < pc * 0.2) continue; pc = c; path.push([after[i][0] - fill, c / p0]); if (c > peak) { peak = c; tPeak = after[i][0]; } } }
+    for (const [tt, c] of confirmPath(after, p0)) { path.push([tt - fill, c / p0]); if (c > peak) { peak = c; tPeak = tt; } } }
   const coverage = !startOK ? "start-unproven" : !endOK ? "end-unproven" : !p0 ? "no-price" : !peak ? "no-confirmed-peak" : "ok";
   const cr = CRE[mint]; const creator = cr && !cr.err ? cr.payer : null;
   return { R, fill, meta, lifetime, src, pool, px, p0, path, coverage, reach: coverage === "ok" ? peak / p0 : null, tPeak, creator, creatorVerified: !!cr?.verified };
