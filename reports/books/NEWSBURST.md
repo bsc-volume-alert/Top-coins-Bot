@@ -524,3 +524,12 @@ Evidence: tools/burst_why.mjs + tools/burst_filterstats.mjs (job outputs kq0210w
   REPLAY: sale model optimistic by ~0.0065 SOL/trade (21 real sales at 100–140 s: model −0.091 vs real −0.227). Uncorrected "sell all held at 120 s" +1.395 ≈ bias × 228 sales. Holder rules beaten by random picks 44–72% of the time. After calibration NO holder-based 2-min exit rule shows a gain.
   EXIT STRATEGIES on confirmed 6 h paths (calibrated): real −1.518 vs hold-to-10 min −2.98, 30 min −4.14, 60 min −4.73, 6 h −7.81; trail 35% from 2x −2.75; trail 50% from 2x −4.21 — our real exits beat every simple "hold longer" variant. 5x+ coins (26): peaks mostly 20–360 min after our buy, after deep dips; current trailing/selling exits took them at 1–2.6x highs. Holding longer would have lost far more on the other coins.
   ⇒ The losses come from WHAT we buy, not how we sell; holder growth after the buy is coincident, not predictive. Funders (connected-wallet) and recap still running.
+
+### 18 Dec 2026 06:56 UK — connected wallets v2 (PRELIMINARY, funding lookups 21,500 / 43,983)
+- burst_hconn.mjs v2: reads funders2.json (transfer-history lookup), ignores a first funder dated after the scored buy, adds effective buyer count (1/Σ group SOL share²), windows pre5 / last1 / post2, scores outcome itself with the confirmed-price rule; a coin with no confirmed peak is excluded, not scored 1×. Same treatment for losers and winners.
+- Coverage: 385 coins scored; only 83 have ≥70% of window buyers traced so far (24 runners ≥2×, 11 at 5×+). Partial set is ordered by lookup queue, so it is not a random sample yet.
+- Before our buy (pre5, last1): groups, effective buyers, group share — AUC 0.37–0.56, no signal; last-minute buyer count leans the wrong way (0.37).
+- Grouping adds nothing over the raw count: effN ÷ n AUC 0.43 / 0.50 / 0.52.
+- After our buy (post2): buyers with no private shared funder (exchange/hub-funded or solo) AUC 0.61 (≥2×) / 0.67 (5×+) — strongest so far but coincident window, and correlated with buyer count; recheck when lookups finish.
+- Later buyers funded by an earlier buyer of the same coin: rare in every group (dead 2/24 … 5×+ 3/11) — no "insiders funding the crowd" pattern yet.
+- Job kq1137v. Final run when funders2 completes.
