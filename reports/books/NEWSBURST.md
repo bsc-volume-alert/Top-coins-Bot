@@ -593,3 +593,11 @@ Open: funding as of EACH buy (still as of earliest observed buy); 20,699 funder 
 - Second hop adds only 3–10 flagged coins; it does not change the picture.
 - Pump types with two hops: A independent 343 (108 ≥2×, 29 5×+), B connected→independent 25 (10, 4), C 18 (3, 1), D dev-linked 7 (2, 0). B vs A Fisher p 0.38 (≥2×) / 0.26 (5×+) — not significant.
 - Real P&L: coins flagged before our buy (2 hops) −0.303 on 73 vs −0.949 on 320.
+
+### 18 Dec 2026 10:40 UK — whole-market sample INTERIM (blocks 16/60; 311 older-coin starts scored; job kq1183v)
+- Market base rate for a start (3 buyers ≥0.05 SOL in 3 s after 5 quiet min, coin ≥30 min old): 56.9% never reach 1.2×, 11.6% reach 2×, 2.3% reach 5×+ within 6 h (confirmed price, entry = median of swaps in the first 10 s after the trigger).
+- Our bot bought 4 of 311 such starts (median 38 min after the start, fill 1.09× the start price); it caught 2 of 36 ≥2× and 0 of 7 5×+. The bot trades a different, much narrower set than "every start".
+- Buy every start, identical exits: trail 35% from 2× (stop 0.2×) +0.548 raw / −0.727 calibrated (−0.0041/trade from our sales); hold 10 min −0.035 / −1.310; hold 2 min −0.349 / −1.624. Result straddles zero → no edge shown; per brief, the unchanged baseline stands when conservative and optimistic disagree.
+- By coin age: 0.5–6 h 16.9% reach 2×, 6–24 h 10.2%, 1–7 d 13.2%, 7 d+ 7.1%.
+- Buyers in the 5 min before the start do not separate outcomes (11–16% reach 2× in every band).
+- Interim only: ~1/5 of the planned sample.
