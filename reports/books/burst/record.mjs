@@ -103,6 +103,7 @@ export class Recorder {
     const vals = { top10: null, bundle: null, fees: null, src: null };
     const finish = (why, code = null) => {
       try { this.write({ kind: "filter", mint, t: this.now(), ...vals, pass: why === null, why, code }); } catch {}
+      this.lastFilter = { mint, t: this.now(), ...vals, pass: why === null, why }; /* 18 Dec: the runner attaches the reading to the trade's signal */
       if (code) {
         // Report exactly once, before resolving. An observer cannot change a decision.
         try { onUnavailable?.({ code, reason: why }); } catch {}

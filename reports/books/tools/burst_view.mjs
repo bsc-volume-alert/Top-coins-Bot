@@ -4,7 +4,7 @@
 // It never talks to the bot in any other way and changes nothing in it. Press reload for fresh figures.
 // usage as a job: node burst_view.mjs <db> start   → copies itself to /root/burst-view/ and (re)starts pm2 app "burst-view"
 //                 node burst_view.mjs <db> stop
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs"; import { execFileSync } from "node:child_process"; import http from "node:http";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from "node:fs"; import { execFileSync } from "node:child_process"; import http from "node:http";
 import { fileURLToPath } from "node:url";
 /* ===== PAGE ORDER — SEALED BY THE OWNER (15 Dec 2026 20:52: "a sealed thing that's forever… the chronological order in the code should be always fixed").
    Top of the page, in this order, on every load, update and restart — never change it without the owner asking:
@@ -14,6 +14,42 @@ import { fileURLToPath } from "node:url";
      4. Latest trades                                             (id latest)
    Everything else (strategy figures, books, alerts) comes below. The server checks this order on every page build. ===== */
 export const PAGE_ORDER = ["pstrip", "top5", "active", "latest"];
+/* 18 Dec 2026 EXIT BOOKS (owner + ChatGPT 20:59): three real-money selling strategies on the same 2.1 buys. Only trades carrying an exit book
+   (field xb) count, so the experiment never mixes with earlier results. Estimated "what the other books would have done" comes from the research
+   simulator (shadow file) and is always labelled ESTIMATED. Built from /root/burst/data/trades.jsonl and the open position files. */
+export function xbSection(dataDir = "/root/burst/data", now = Date.now()) {
+  const rd = (f) => { try { return readFileSync(dataDir + "/" + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return []; } };
+  const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const T = rd("trades.jsonl").filter((t) => t && !t.paper && t.xb && Number.isFinite(Number(t.pnl))), A6 = new Map(); for (const x of rd("after6h.jsonl")) A6.set(x.mint, Math.max(A6.get(x.mint) || 0, x.max || 0));
+  let open = []; try { open = readdirSync(dataDir).filter((f) => /^position(-\d+)?\.json$/.test(f)).map((f) => { try { return JSON.parse(readFileSync(dataDir + "/" + f, "utf8")); } catch { return null; } }).filter((p) => p && p.xb && p.mint); } catch {}
+  const shadow = new Map(); for (const x of rd("xb_shadow.jsonl")) shadow.set(x.id, x);
+  const hm = (t) => t ? new Date(t).toLocaleString("en-GB", { timeZone: "Europe/London", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "—", f4 = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(4);
+  const peakX = (t) => { const e = Number(t.entry); if (!(e > 0)) return null; return Math.max(Number(t.high) || 0, A6.get(t.mint) || 0) / e; };
+  const start = T.length ? Math.min(...T.map((t) => t.t || t.fillT || now)) : null;
+  const RULES = { A: "2.1 selling unchanged + ONE check 2 minutes after our buy: if the price is below 1.10× our buy, sell everything; at 1.10× or more, keep holding on the normal 2.1 rules (not a permanent floor). Trailing stop 35% from 3×.",
+    B: "2.1 selling unchanged, except the 35% trailing stop switches on at 2× (instead of 3×) and stays on. Example: peak 2× → sells near 1.30×; peak 5× → near 3.25×.",
+    C: "2.1 selling unchanged + the first time the price reaches 2× our buy, sell 25% of the coins once (about half our stake back); the other 75% stays on the 2.1 rules (35% trail from 3×, stops, demand exits)." };
+  const NAMES = { A: "A — PROTECT CAPITAL", B: "B — PROTECT PROFITS", C: "C — BIG RUNNERS" };
+  const card = (k) => { const a = T.filter((t) => t.xb === k), v = a.map((t) => Number(t.pnl)), tot = v.reduce((x, y) => x + y, 0), W = v.filter((x) => x > 0), L = v.filter((x) => x <= 0), srt = [...v].sort((x, y) => y - x);
+    let cum = 0, pk = 0, dd = 0; for (const t of [...a].sort((x, y) => (x.exitT || 0) - (y.exitT || 0))) { cum += Number(t.pnl); pk = Math.max(pk, cum); dd = Math.max(dd, pk - cum); }
+    const per = (h) => { const z = a.filter((t) => now - (t.settledT || t.exitT || t.t) < h * 3600e3).reduce((x, t) => x + Number(t.pnl), 0); return `<span class="${z > 0 ? "g" : z < 0 ? "r" : ""}">${h} h ${f4(z)}</span>`; };
+    const run = (m) => a.filter((t) => (peakX(t) || 0) >= m).length, R2 = a.filter((t) => (peakX(t) || 0) >= 2), cap = R2.length ? R2.reduce((x, t) => x + Math.max(0, (1 + Number(t.pct) / 100) - 1) / Math.max(1e-9, peakX(t) - 1), 0) / R2.length : null;
+    const fees = a.reduce((x, t) => x + (Number(t.failedFeesLamports) || 0) / 1e9, 0), op = open.filter((p) => p.xb === k);
+    const best = a.length ? a.reduce((x, t) => (Number(t.pnl) > Number(x.pnl) ? t : x)) : null, worst = a.length ? a.reduce((x, t) => (Number(t.pnl) < Number(x.pnl) ? t : x)) : null;
+    return `<div class="pc ${tot > 0 ? "pg" : tot < 0 ? "pr" : ""}" style="text-align:left"><div class="pl"><b>${NAMES[k]}</b> · v2.2-xb · 0.05 SOL per buy${start ? ` · since ${hm(start)} UK` : " · not started"}</div><div class="ps" style="margin:4px 0 8px">${esc(RULES[k])}</div>
+      <div class="pv" data-v="${tot}">${f4(tot)} SOL realised</div><div class="ps">unrealised: shown on open positions above · combined = realised + open</div>
+      <div class="ps">${a.length} completed · ${op.length} open · ${W.length} won / ${L.length} lost (${a.length ? Math.round((100 * W.length) / a.length) : 0}%) · avg win ${W.length ? f4(W.reduce((x, y) => x + y, 0) / W.length) : "—"} · avg loss ${L.length ? f4(L.reduce((x, y) => x + y, 0) / L.length) : "—"}</div>
+      <div class="ps">biggest winner ${best ? esc(best.sym || best.mint.slice(0, 6)) + " " + f4(Number(best.pnl)) : "—"} · biggest loser ${worst ? esc(worst.sym || worst.mint.slice(0, 6)) + " " + f4(Number(worst.pnl)) : "—"} · max drawdown ${dd.toFixed(4)} · failed-tx fees ${fees.toFixed(4)} · without best 3 ${f4(srt.slice(3).reduce((x, y) => x + y, 0))}</div>
+      <div class="ps">runners (coin's high vs our buy): 2× ${run(2)} · 3× ${run(3)} · 5× ${run(5)} · 10× ${run(10)} · share of runner moves captured ${cap == null ? "—" : Math.round(cap * 100) + "%"}</div>
+      <div class="ps">${[1, 4, 8, 12, 24].map(per).join(" · ")} · all ${f4(tot)}</div></div>`; };
+  const rows = [...T].sort((x, y) => (y.exitT || 0) - (x.exitT || 0)).slice(0, 150).map((t) => { const sh = shadow.get(t.id), age = t.created && t.fillT ? (t.fillT - t.created) / 3600e3 : null, cp2 = t.cp?.[120], px = peakX(t);
+    const est = sh ? ["A", "B", "C", "v21"].map((b) => `${b === "v21" ? "2.1" : b} ${f4(Number(sh[b]))}`).join(" · ") : "pending";
+    return `<tr><td>${esc(t.sym || t.mint.slice(0, 6))}<div class="tb">${hm(t.fillT || t.t)}</div></td><td>${esc(t.signal?.book || "—")}</td><td><b>${esc(t.xb)}</b></td><td>${age == null ? "—" : age < 24 ? age.toFixed(1) + " h" : (age / 24).toFixed(1) + " d"}</td><td>${t.entry ? Math.round(t.entry) + " SOL" : "—"}</td><td>${cp2 == null ? "—" : Number(cp2).toFixed(2) + "×"}</td><td>${t.high && t.entry ? (t.high / t.entry).toFixed(2) + "×" : "—"}</td><td>${t.part ? esc(t.part.state) + (t.part.x ? " at " + t.part.x + "×" : "") : "—"}</td><td>${esc((t.why || "").slice(0, 60))}</td><td>${px ? px.toFixed(2) + "×" : "—"}</td><td class="${t.pnl > 0 ? "g" : "r"}">${f4(Number(t.pnl))}</td><td class="tm">${est}</td></tr>`; }).join("");
+  return `<section class="card" id="xbooks"><h2>Exit books — real-money test of three selling strategies (same 2.1 buying)</h2><div class="pstrip">${["A", "B", "C"].map(card).join("")}</div>
+    <h2 style="margin-top:14px">Every exit-book trade · the other books' results are ESTIMATED (research simulator) — real result is the P&L column</h2>
+    <div class="tbl tscroll"><table><thead><tr><th>Coin</th><th>Buy book</th><th>Exit book</th><th>Coin age</th><th>Mcap at buy</th><th>Price at 2 min</th><th>High while held</th><th>25% sale</th><th>Why sold</th><th>Coin high (vs buy)</th><th>Real P&L</th><th>ESTIMATED A · B · C · 2.1</th></tr></thead><tbody>${rows || `<tr><td colspan="12">No exit-book trades yet</td></tr>`}</tbody></table></div></section>`;
+}
+
 const me = fileURLToPath(import.meta.url), cmd = process.argv[3];
 if (cmd === "check") { const k = readFileSync("/root/jd/.key", "utf8").trim(); for (let i = 0; i < 3; i++) { const j = await (await fetch("http://127.0.0.1:8790/live.json?k=" + encodeURIComponent(k))).json(); console.log("gmgn " + JSON.stringify(j.gmgn) + " TOP5: " + String(j.top5 || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 1200)); await new Promise((r) => setTimeout(r, 8000)); } { const j2 = await (await fetch("http://127.0.0.1:8790/live.json?k=" + encodeURIComponent(k))).json(); console.log("PROFIT STRIP: " + String(j2.pstrip || "missing").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")); } const a = await (await fetch("http://127.0.0.1:8791/api?k=" + encodeURIComponent(k))).json(); console.log("hot list from bot: " + (a.hot || []).length + " coins"); process.exit(0); }
 if (cmd === "start" || cmd === "stop") {
@@ -173,7 +209,8 @@ a{color:#ff9f43!important}
         PSTRIP = (`<div class="pscale" id="pscale"><span>What-if stake per buy:</span>${[0.05, 0.1, 1, 3, 5].map((x) => `<button type="button" data-s="${x}" onclick="window.__setStake(${x})">${x} SOL${x === 0.05 ? " · now" : ""}</button>`).join("")}<span class="pnote">0.05 = real results; the others multiply them (bigger buys would get worse prices)</span></div><section id="pstrip" class="pstrip">${[1, 4, 8, 12, 24].map(cell).join("")}${newExit()}</section>`); }
       { /* 15 Dec 01:40 owner: order at the top must be Fast coins → open positions (live trades) → all trades; alerts and strategy figures go below */
         const cut = (id) => { const i = b.indexOf(`id="${id}"`); if (i < 0) return ""; const s0 = b.lastIndexOf("<section", i), s1 = b.indexOf("</section>", i) + 10; const sec = b.slice(s0, s1); b = b.slice(0, s0) + b.slice(s1); return sec; };
-        const t5 = cut("top5"), ac = cut("active"), la = cut("latest"), mi = b.indexOf(">", b.indexOf("<main")) + 1; if (mi > 0) b = b.slice(0, mi) + PSTRIP + t5 + ac + la + b.slice(mi); else b = b.replace("</body>", PSTRIP + t5 + ac + la + "</body>");
+        const t5 = cut("top5"), ac = cut("active"), la = cut("latest"), mi = b.indexOf(">", b.indexOf("<main")) + 1; let XBS = ""; try { XBS = xbSection(); } catch (e) { XBS = `<section class="card" id="xbooks"><h2>Exit books A / B / C</h2><p>could not build: ${String(e.message).slice(0, 80)}</p></section>`; } /* 18 Dec: exit-book experiment — always BELOW the sealed four */
+        if (mi > 0) b = b.slice(0, mi) + PSTRIP + t5 + ac + la + XBS + b.slice(mi); else b = b.replace("</body>", PSTRIP + t5 + ac + la + XBS + "</body>");
         { const o = PAGE_ORDER.map((id) => b.indexOf(`id="${id}"`)); if (o.some((x, i) => i > 0 && o[i - 1] >= 0 && x >= 0 && x < o[i - 1])) console.error("[view] ORDER CHECK FAILED " + o.join(",")); } }
       { const msg = u.searchParams.get("msg"); if (msg) b = b.replace("<main", `<div style="margin:10px 16px;padding:10px 14px;border-radius:10px;background:#2a1640;color:#a99bff;font-weight:700">${msg.replace(/[<>&"']/g, "")}</div><main`); }
       if (u.pathname === "/live.json") { /* owner 01:49: live figures every second without rebuilding the page */
