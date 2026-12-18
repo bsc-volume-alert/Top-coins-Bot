@@ -1,1 +1,1 @@
-kq1240w burst_keys.mjs DB
+kq1241w burst_cpaper.mjs DB install
