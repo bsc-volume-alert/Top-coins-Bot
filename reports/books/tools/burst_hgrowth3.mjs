@@ -5,7 +5,8 @@
 // (4) replay only acts on coins we still HELD at 120 s (trades exitT); controls: sell-all-held-at-120 s, and random picks of the same size.
 // Also: leading test (first-minute measures vs price change 60→120 s), low-quality-buying flag, 5x+ monetisation table, per-coin (not pooled).
 import { readFileSync, existsSync, createReadStream } from "node:fs"; import { createInterface } from "node:readline";
-import { ME, D, SF, med, trades, loadCoin } from "./burst_hlib.mjs"; // v3.1: shared loader — program-based pools, start AND end coverage, no-peak = unknown, verified creator
+const LIB = await (async () => { const { existsSync: ex } = await import("node:fs"); for (const u of ["./burst_hlib.mjs", "../../reports/books/tools/burst_hlib.mjs", "../reports/books/tools/burst_hlib.mjs", "/root/older-review/reports/books/tools/burst_hlib.mjs"]) { const f = u.startsWith("/") ? u : new URL(u, import.meta.url).pathname; if (ex(f)) return import(f); } throw new Error("burst_hlib.mjs not found"); })();
+const { ME, D, SF, med, trades, loadCoin } = LIB; // v3.1: shared loader — program-based pools, start AND end coverage, no-peak = unknown, verified creator
 const MIN = 0.05, CSV = process.argv.includes("csv"); let AGES = {}; try { AGES = JSON.parse(readFileSync("/root/burst-holders-full/ages.json", "utf8")); } catch {}
 const firstBuy = trades(), rows = [];
 for (const mint of Object.keys(SF)) {

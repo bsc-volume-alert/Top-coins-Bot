@@ -10,7 +10,8 @@
 //    (one hop, union of first and latest funder) or was funded by an earlier buyer of the coin.
 // Limitations still open: latest funder is as of the wallet's earliest observed buy (re-query per buy pending); one hop; no co-buy graph.
 // usage: burst_hconn.mjs DB [hub20|hub50|hub100] [retro] [csv]
-import { readFileSync } from "node:fs"; import { ME, med, auc, fisher, trades, loadCoin, funding, SF } from "./burst_hlib.mjs";
+import { readFileSync } from "node:fs"; const LIB = await (async () => { const { existsSync: ex } = await import("node:fs"); for (const u of ["./burst_hlib.mjs", "../../reports/books/tools/burst_hlib.mjs", "../reports/books/tools/burst_hlib.mjs", "/root/older-review/reports/books/tools/burst_hlib.mjs"]) { const f = u.startsWith("/") ? u : new URL(u, import.meta.url).pathname; if (ex(f)) return import(f); } throw new Error("burst_hlib.mjs not found"); })();
+const { ME, med, auc, fisher, trades, loadCoin, funding, SF } = LIB;
 const HUB = Number((process.argv.find((a) => /^hub\d+$/.test(a)) || "hub50").slice(3)), RETRO = process.argv.includes("retro"), CSV = process.argv.includes("csv");
 const FU = JSON.parse(readFileSync("/root/burst-holders-full/funders2.json", "utf8")), cls = funding(FU, HUB, RETRO), fb = trades();
 console.log(`CONNECTED WALLETS v3 · hub = fan-out > ${HUB} ${RETRO ? "(RETROSPECTIVE, whole dataset)" : "(as of each buy)"} · funding lookups ${Object.keys(FU).length}`);
