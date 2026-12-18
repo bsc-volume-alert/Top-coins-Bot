@@ -659,3 +659,9 @@ Open: funding as of EACH buy (still as of earliest observed buy); 20,699 funder 
 - B runner mode for strong coins (hold while 60 s buying > 0): +0.111 (−0.003 without top 3) — no edge.
 - Runners sold at ≥ 2× under real exits (model price): 2× 21/123, 3× 17/66, 5× 10/35, 10× 4/10.
 - CAVEATS: most historical trades ran under pre-2.0 exits; 2.1's new-buyers exit (from 2 min: 8+ first-time wallets and 15+ SOL in 3 min, else sell if below buy or 20% off high) already does a version of W, so the gain over 2.1 is smaller than shown. Research price at 2 min ≠ engine price (popferret flips); engine prices at 2 min were not logged before 17 Dec (holdflow). Thresholds chosen retrospectively → fresh days needed.
+
+### 18 Dec 2026 21:10 UK — re-buy and retracement (owner 20:41), exit simulator v1c (jobs kq1219v, kq1220v; 2 s delay)
+- RETRACEMENT before the 6 h peak (model path from our fill): 5×+ coins median deepest pullback 60%, 86% pulled back ≥35%, 66% ≥50%, lowest median 0.83× entry, peak median 35 min; 2–5×: 46% / 70% / 36%; 1.2–2×: 21%; <1.2×: 8% (peak in the first minute). A 35% trail sells 86% of big runners before their peak.
+- RE-BUY every fresh burst after our sale (≤3 per coin, normal exits: stop 0.65×, trail 35% from 1.3×, quiet 180 s): −2.066 SOL (888 re-buys on 349 coins; +0.244 on 5×+ coins, −2.153 on coins never reaching 2×). Only coins strong at 2 min: −0.347.
+- WIDE trail for strong coins (price ≥1.1× at 2 min) from our real decision: 50%/0.5× −0.793, 60%/0.4× −1.339, 70%/0.3× −1.491 (5×+ coins +0.33…+0.65, others lose more).
+- Conclusion: at the moment of a pullback, runners and failures look alike; every rule that sits through pullbacks or buys them back loses more on the many failures than it gains on the few runners. Current exits stay.
