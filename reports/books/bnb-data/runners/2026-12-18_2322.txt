@@ -1,0 +1,22 @@
+job bnb1489 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-18 23:22:09 UTC
+TOP 3 RUNNERS · last 1 h to 23:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 5
+1. EMPEROR · 5.24x (23:07 → high 23:07) · mc $4K → $23K · now 0.94x · vol $38K · 26 buyers · 14 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xae3b3ae25c7ae097d795f5b0603c84d99ada7777
+   GMGN now: top 10 2.6% · bundlers 0.0% · snipers hold 47.6% · bots 0.8% · trap 0.9% · insiders/rats 0.9% · dev holds 0.0% · fresh 0.0% · holders 11
+   creator 0xdf223711: bought $437 · sold $0 · other launches 3600 · name/ticker "Emperor Elon" / EMPEROR
+   buyers in the run (26 checked, $19565): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 16 · $18396 | EXPERIENCED wallets new to this coin 10 · $1169
+   X/Twitter: GMGN link elonmusk/status/2134063058825711980
+   early snipers (first 3 blocks) 4 wallets $3504
+2. QF · 3.17x (22:57 → high 23:14) · mc $3K → $8K · now 2.21x · vol $10K · 29 buyers · 25 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x872c99c1716a44ea306ae9ff6334d38e48ec7777
+   GMGN now: top 10 19.3% · bundlers 4.6% · snipers hold 4.8% · bots 34.8% · trap 0.0% · insiders/rats 0.0% · dev holds 0.1% · fresh 23.4% · holders 30
+   creator 0x90497450: bought $4 · sold $0 · other launches 1 · name/ticker "Quantum Flap" / QF
+   buyers in the run (29 checked, $5709): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 19 · $5078 | EXPERIENCED wallets new to this coin 10 · $631
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 6 wallets $834
+3. 币安不打烊 · 2.08x (22:22 → high 23:19) · mc $23K → $48K · now 1.98x · vol $21K · 138 buyers · 6.5 h old · v2 · CAUGHT: NO — signal refused — day-loss limit · 0x3b2b0439b755faf88e10d8c96ecbbf2dfc147777
+   GMGN now: top 10 15.0% · bundlers 1.1% · snipers hold 0.0% · bots 7.9% · trap 7.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 13.4% · holders 56896
+   creator 0x90497450: bought $0 · sold $0 · other launches 3 · name/ticker "分红龙头带销毁本币" / 币安不打烊
+   buyers in the run (40 checked, $7411): RETURNING (bought this coin before) 9 · $4293 — of them EXISTING HOLDERS adding while still holding 9 · $4293 | FRESH new wallets 5 · $531 | EXPERIENCED wallets new to this coin 26 · $2587
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 2 wallets $16
+
+finished 2026-12-18 23:22:15 UTC (exit 0)
