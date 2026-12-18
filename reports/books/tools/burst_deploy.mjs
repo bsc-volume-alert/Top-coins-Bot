@@ -258,8 +258,8 @@ async function stage(FILES, tests) {
 async function upgrade() {
   const previous = current(), original = service();
   settings();
-  const modules = ["engine", "decode", "tx", "trader", "run", "page", "fresh", "board", "pool", "record", "strategy", "evidence", "receipts", "release", "outcomes", "missed", "hype", "pda", "aftermath", "sigwatch", "hourtop", "afterbuy", "walletage", "holdflow", "test"];
-  const tests = ["strategy", "evidence", "receipts", "guard", "page", "release", "outcomes", "missed", "gmgn", "hype", "aftermath", "sigwatch", "hourtop", "afterbuy", "holdflow"].map(name => name + ".test.mjs");
+  const modules = ["engine", "decode", "tx", "trader", "run", "page", "fresh", "board", "pool", "record", "strategy", "evidence", "receipts", "release", "outcomes", "missed", "hype", "pda", "aftermath", "sigwatch", "hourtop", "afterbuy", "walletage", "holdflow", "xbook", "test"]; /* 18 Dec 2.2: xbook (ChatGPT review: was missing) */
+  const tests = ["strategy", "evidence", "receipts", "guard", "page", "release", "outcomes", "missed", "gmgn", "hype", "aftermath", "sigwatch", "hourtop", "afterbuy", "holdflow", "xbook"].map(name => name + ".test.mjs");
   const FILES = [
     ...[...modules.map(name => name + ".mjs"), ...tests, "fixtures.jsonl", "orders.json"].map(f => ["burst/" + f, f]),
     ["jd/live.mjs", "jdlive.mjs"],

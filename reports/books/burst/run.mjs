@@ -299,7 +299,7 @@ setInterval(() => {
     renameSync(DATA + "/readiness.json.tmp", DATA + "/readiness.json");
   } catch {}
 }, 3000);
-http.createServer((q, r) => { const u = new URL(q.url, "http://x"); if (u.pathname === "/health") { r.writeHead(200, { "content-type": "application/json" }); return r.end(JSON.stringify({ ok: !!release && feedOK(Date.now()) })); } if (!KEY) { r.writeHead(503); return r.end("no site key on the server — page closed"); } if (u.searchParams.get("k") !== KEY) { r.writeHead(403); return r.end("key needed"); } try {
+http.createServer((q, r) => { const u = new URL(q.url, "http://x"); if (u.pathname === "/health") { r.writeHead(200, { "content-type": "application/json" }); return r.end(JSON.stringify({ ok: !!release && feedOK(Date.now()) })); } if (!KEY) { r.writeHead(503); return r.end("no site key on the server — page closed"); } if (u.searchParams.get("k") !== KEY) { r.writeHead(403); return r.end("key needed"); } if (["/buy", "/sell", "/hold", "/stopmode"].includes(u.pathname)) { let CTRL = ""; try { CTRL = readFileSync("/root/jd/.ctrlkey", "utf8").trim(); } catch {} if (CTRL && u.searchParams.get("c") !== CTRL) { r.writeHead(403, { "content-type": "application/json" }); return r.end(JSON.stringify({ ok: false, why: "control key needed (view-only link)" })); } } /* 18 Dec (ChatGPT review): optional separate CONTROL key for trading actions; no file = unchanged */ try {
     if (u.pathname === "/buy") { /* 14 Dec 02:37 owner: Buy 0.1 / 0.5 / 1 SOL by hand — POST only, page key required */
       r.writeHead(q.method === "POST" ? 200 : 405, { "content-type": "application/json", "cache-control": "no-store" });
       if (q.method !== "POST") return r.end(JSON.stringify({ ok: false, why: "POST only" }));
