@@ -586,3 +586,10 @@ Open: funding as of EACH buy (still as of earliest observed buy); 20,699 funder 
 - Pilot (job kq1171v): 14 Dec 19:00 UTC block 380k tx, 1,555 coins with buys, 232 starts (79 on coins >30 min old); 16 Dec 05:00 UTC block 400k tx, 991 coins, 144 starts (58 older); ~41k credits and ~3.7 min per block. Quiet block hit the 400-page pilot cap → cap raised to 1,500 pages per program.
 - Full run (pm2 burst-market, 09:33): 60 blocks = 13–17 Dec × four 6-h UTC bands × 3 random 10-min starts; inclusion probability 3/36 per band-day; est. ~2.5M credits, ~4 h. Next stage: follow every older-coin start 6 h (confirmed price), mark which our bot bought, and run the earlier-entry test with false starts counted.
 - Two-hop funding (pm2 burst-hop2, 35,466 private funders, latest inflow before each funder's first payment to our buyers); hconn option hop2 ready.
+
+### 18 Dec 2026 10:00 UK — connected wallets v5: two hops (35,466 private funders' own funders, 0 errors, ~0.35M credits; job kq1177v)
+- Earlier-buyer link within 2 hops (buyer's funder, or funder's funder, is an earlier buyer; or funders share a second-hop source):
+  after fill 5×+ OR 3.01 p 0.004 (1 hop: 2.79 / 0.013); before fill ≥2× OR 2.00 p 0.010 (1 hop 1.99 / 0.012); final minute alone n.s.
+- Second hop adds only 3–10 flagged coins; it does not change the picture.
+- Pump types with two hops: A independent 343 (108 ≥2×, 29 5×+), B connected→independent 25 (10, 4), C 18 (3, 1), D dev-linked 7 (2, 0). B vs A Fisher p 0.38 (≥2×) / 0.26 (5×+) — not significant.
+- Real P&L: coins flagged before our buy (2 hops) −0.303 on 73 vs −0.949 on 320.
