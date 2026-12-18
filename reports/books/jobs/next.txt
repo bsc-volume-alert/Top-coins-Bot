@@ -1,1 +1,1 @@
-kq1156v burst_hconn.mjs DB hub50 csv
+kq1157v burst_hconn.mjs DB hub20
