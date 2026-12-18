@@ -1,1 +1,1 @@
-bnb1372 bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail
+bnb1373 bnb_remote.mjs DB bnbrun 159.223.121.179 tradedump.mjs
