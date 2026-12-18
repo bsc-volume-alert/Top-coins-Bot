@@ -1,1 +1,1 @@
-kq1168v burst_hconn.mjs DB hub50 asof csv
+jl091249 jd_logger.mjs DB
