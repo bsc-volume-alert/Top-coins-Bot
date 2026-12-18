@@ -135,7 +135,7 @@ export class Pool {
   isolated() { if (!this.isolate()) return null; const st = this.traders.filter((t) => t.paused); if (st.length !== 1) return null; const t = st[0], p = t.p;
     if (!p || !p.coinStuck || t.pauseKind !== "migration" || (t.paused !== MIG_PAUSE && t.paused !== CHECK_PAUSE) || p.sellSigs?.length || p.partSigs?.length || p.partBusy) return null;
     if (this.traders.some((x) => x.fatal) || this.bal == null) return null; return t; }
-  busy() { const iso = this.isolated(); return this.traders.some((t) => t.p && t.p.state !== "open" && t !== iso); } /* an isolated coin retrying its sale does not hold up buys; anything it SENDS ends the isolation */
+  busy() { const iso = this.isolated(); return this.traders.some((t) => t.p && (t.p.state !== "open" || t.p.partBusy || t.p.partUnresolved) && t !== iso); } /* 18 Dec (ChatGPT review): a 25% sale in flight or unresolved also holds new buys */ /* an isolated coin retrying its sale does not hold up buys; anything it SENDS ends the isolation */
   get p() { return this.traders.map((t) => t.p).find(Boolean) || null; }
   open() { return this.traders.filter((t) => t.p) }
   set info(f) { for (const t of this.traders) t.info = f; } set head(f) { for (const t of this.traders) t.head = f; } set venue(f) { for (const t of this.traders) t.venue = f; }
