@@ -1,1 +1,1 @@
-bnb1323 bnb_remote.mjs DB bnbrun 159.223.121.179 earlysigns.mjs 36 120 40 deep
+bnb1340 bnb_remote.mjs DB botstatus 159.223.121.179
