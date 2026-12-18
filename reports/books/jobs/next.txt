@@ -1,1 +1,1 @@
-box063028 montra_box.mjs DB
+jt063658 jd_daily.mjs DB 24
