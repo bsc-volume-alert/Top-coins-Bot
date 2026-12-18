@@ -613,3 +613,9 @@ Open: funding as of EACH buy (still as of earliest observed buy); 20,699 funder 
 ### 18 Dec 2026 12:10 UK — whole-market interim 3 (blocks 35/60; follow-up has reached 13–14 Dec only; job kq1190v)
 - Coin-cluster bootstrap 95% CI per trade, buy every start + trail 35% from 2× (stop 0.2×, entry +0 s, calibrated −0.0041): primary all starts mean −0.0005 [−0.0043, +0.0093] (966 starts, 699 coins), without top 3 trades −0.0033; first per coin per day −0.0000 [−0.0033, +0.0032]; slower trigger +0.0004 [−0.0043, +0.0054], first per coin per day +0.0011 [−0.0028, +0.0084]. Every interval spans zero and every variant turns negative without its 3 best trades → no shown edge; outcome depends on a handful of runners.
 - Day-cluster interval not yet meaningful (2 days so far).
+
+### 18 Dec 2026 14:30 UK — whole-market FINAL for 13–16 Dec (60/60 blocks, 23.6M tx, ~2.46M credits; follow-up ~4.6M credits; job kq1204v) + CONCLUSION
+- Full write-up: NEWSBURST_research_conclusion_2026-12-18.md. Live rules unchanged; bot not armed.
+- Primary starts scored 1,724 (13–16 Dec; 128 capped excluded): day-weighted 11.9% reach 2×, 2.4% 5×+. Buy every start + trail 35% from 2× calibrated −0.0022/trade day-weighted, CI by coin [−0.0048, +0.0044], by day [−0.0042, −0.0002]; negative at entry +0…+120 s. Our bot bought 30, caught 6/210 ≥2×.
+- Momentum-confirmed entry at +2 min (price 1.1–1.5×): −0.0088/trade. 7 d+ coins: +0.0015/trade but −0.0033 without top 3.
+- Only positive cell after removing top 3: slower trigger (5 in 30 s) on coins 0.5–6 h old: +0.0058/trade (406), first-per-coin-per-day +0.0067 (350), without top 3 +0.0025/+0.0029. Post-hoc (≈24 cells) → PRE-REGISTERED for 17 Dec (untouched): pass only if calibrated per-trade > 0, > 0 without top 3, and > 0 at +15 s entry.
