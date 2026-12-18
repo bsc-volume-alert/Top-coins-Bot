@@ -5,7 +5,7 @@
 //             stop swap proceeds being counted as "funding". Incremental (only addresses not cached).
 //  creators — the coin's first transaction (getTransactionsForAddress asc, limit 1): fee payer, signers, programs called, and whether the
 //             pump.fun Create instruction appears in the logs. creator = fee payer of a verified create; otherwise "unverified".
-// Server-only caches (addresses): /root/burst-holders-full/owners.json, creators.json. usage: burst_hverify.mjs DB owners|creators|status
+// Server-only caches (addresses): /root/burst-holders-full/owners.json, creators.json. usage: burst_hverify.mjs DB owners|creators|nonesample|status
 import { readFileSync, writeFileSync, existsSync, createReadStream } from "node:fs"; import { createInterface } from "node:readline";
 const H = "/root/burst-holders-full", HR = "/root/burst-holders-recap", OJ = H + "/owners.json", CJ = H + "/creators.json";
 const cmd = process.argv.slice(2).filter((x) => x !== "DB" && !x.includes("/"))[0] || "status";
@@ -38,3 +38,16 @@ if (cmd === "creators") { const SF = load(H + "/state.json").done || {}; const L
     C[mint] = { t: (x.blockTime || 0) * 1000, payer: keys[0]?.pubkey || keys[0] || null, signers: keys.filter((k) => k.signer).map((k) => k.pubkey), progs: progs.slice(0, 6), verified, ok: !x.meta?.err }; } }));
   writeFileSync(CJ, JSON.stringify(C)); const c = Object.values(C); console.log(`done · calls ${calls} · errors ${errors} · verified pump.fun create ${c.filter((x) => x.verified).length} · other ${c.filter((x) => !x.verified && !x.err).length} · failed ${c.filter((x) => x.err).length}`);
   const pc = {}; for (const x of c) if (!x.verified && x.progs) { const k = x.progs.filter((p) => p !== "system" && !p.startsWith("Compute")).join("+").slice(0, 60); pc[k] = (pc[k] || 0) + 1; } console.log("unverified first-tx programs: " + JSON.stringify(pc).slice(0, 400)); }
+
+if (cmd === "nonesample") { // 300 random funders whose account no longer exists: emptied wallet, or temporary wrapped-SOL token account (= swap proceeds)?
+  let FU = {}; try { FU = JSON.parse(readFileSync(H + "/funders2.json", "utf8")); } catch {} const fset = new Set(); for (const v of Object.values(FU)) for (const f of [v.f0, v.fr]) if (f && O[f] === "none") fset.add(f);
+  const all = [...fset]; for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; } const L = all.slice(0, 300), out = { wsolTemp: 0, otherTokenAcct: 0, signerWallet: 0, neverSigned: 0, noTx: 0, failed: 0 };
+  // weight by how many wallets each funder funded, to see the share of FUNDING LINKS affected
+  const fanAll = new Map(); for (const v of Object.values(FU)) for (const f of new Set([v.f0, v.fr].filter(Boolean))) fanAll.set(f, (fanAll.get(f) || 0) + 1); const wt = { ...out };
+  await Promise.all(Array.from({ length: 3 }, async () => { while (L.length) { const a = L.shift();
+    const r = await rpc("getTransactionsForAddress", [a, { transactionDetails: "full", sortOrder: "asc", limit: 5, encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "confirmed" }]);
+    let k; if (r === undefined) k = "failed"; else if (!r?.data?.length) k = "noTx"; else { k = "neverSigned";
+      for (const x of r.data) { const keys = x.transaction?.message?.accountKeys || [], i = keys.findIndex((q) => (q.pubkey || q) === a); const tb = [...(x.meta?.preTokenBalances || []), ...(x.meta?.postTokenBalances || [])].filter((b) => b.accountIndex === i);
+        if (tb.some((b) => b.mint === "So11111111111111111111111111111111111111112")) { k = "wsolTemp"; break; } if (tb.length) { k = "otherTokenAcct"; break; } if (i >= 0 && keys[i].signer) k = "signerWallet"; } }
+    out[k]++; wt[k] += fanAll.get(a) || 1; } }));
+  console.log(`"none"-owner funders ${fset.size} · sample 300 · by address ${JSON.stringify(out)} · weighted by wallets funded ${JSON.stringify(wt)} · calls ${calls} · errors ${errors}`); }
