@@ -609,3 +609,7 @@ Open: funding as of EACH buy (still as of earliest observed buy); 20,699 funder 
 - Price 2 min after the start (point-in-time): 1.1–1.5× → 29% reach 2× vs 11% flat; momentum, coincident.
 - Coin age 0.5–6 h: 21% reach 2× vs 7% for 7 d+; buyers before the start 3–24 → 17–25% vs 11% for 0–2, 25+ → 3%.
 - Later same-day repeat starts (blocked by one-buy-per-day): 138, of which 17 reached 2× and 2 reached 5×+.
+
+### 18 Dec 2026 12:10 UK — whole-market interim 3 (blocks 35/60; follow-up has reached 13–14 Dec only; job kq1190v)
+- Coin-cluster bootstrap 95% CI per trade, buy every start + trail 35% from 2× (stop 0.2×, entry +0 s, calibrated −0.0041): primary all starts mean −0.0005 [−0.0043, +0.0093] (966 starts, 699 coins), without top 3 trades −0.0033; first per coin per day −0.0000 [−0.0033, +0.0032]; slower trigger +0.0004 [−0.0043, +0.0054], first per coin per day +0.0011 [−0.0028, +0.0084]. Every interval spans zero and every variant turns negative without its 3 best trades → no shown edge; outcome depends on a handful of runners.
+- Day-cluster interval not yet meaningful (2 days so far).
