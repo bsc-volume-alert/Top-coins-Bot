@@ -570,3 +570,13 @@ Open: funding as of EACH buy (still as of earliest observed buy); 20,699 funder 
 - Pairs linked by BOTH funding and co-buy (definition C) before our buy: AUC 0.56/0.59 — no better than buyer count.
 - Real P&L: coins with a co-buy pair before our buy −1.046 on 339 vs −0.229 on 54 without.
 - Verdict: co-buying adds nothing beyond buyer count on this sample.
+
+### 18 Dec 2026 09:00 UK — connected wallets v4: latest funder as of EACH wallet-coin buy (funders3, 36,207 pairs, 0 errors, ~0.36M credits; job kq1168v)
+- Funding usable for 100% of window buyers (failed 0); program-only (swap proceeds as latest inflow) rises to 295 pre / 148 post — kept out of "funding".
+- Buyer-count-stratified tests (5 quintiles, 10k permutations):
+  - earlier buyer funded a later buyer, 0–2 min AFTER fill: 5×+ OR 2.79 p 0.013; ≥2× OR 1.42 p 0.15. Flagged 73 coins real P&L +0.396 vs rest −1.648.
+  - same, −5→0 min BEFORE fill: ≥2× OR 1.99 p 0.013; 5×+ OR 1.40 p 0.31. Flagged 63 coins real P&L −0.351 vs rest −0.901.
+  - ≥3 hub-funded buyers before fill: ≥2× OR 1.74 p 0.04 (was 3.16 / 0.0001 with stale funding); 5×+ OR 0.56. Real P&L flagged −0.751 vs rest −0.501. LEAD DROPPED — it was partly an artefact of funding dated at the wrong buy.
+  - pump type B (connected start → independent follow-on), 22 coins: ≥2× OR 1.03, 5×+ OR 1.31, n.s.
+- AUC before our buy, all funding measures: 0.45–0.55 for ≥2×; 5×+ measures 0.56–0.64 move with buyer count (pre5_n 0.62).
+- Conclusion so far: the only connected-wallet pattern that survives every correction is "a buyer funded by an earlier buyer of the same coin". It is strongest AFTER our fill (5×+), weaker before (≥2× only), and ~45 tests have now been run → needs an untouched sample before any rule.
