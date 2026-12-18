@@ -1,1 +1,1 @@
-kq1232w burst_wallet.mjs DB
+kq1233w burst_deploy.mjs DB 25edfbdc589512478b3073e662d8f927847bf6da 1a4ca13
