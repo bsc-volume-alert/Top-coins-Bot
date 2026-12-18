@@ -1,1 +1,1 @@
-kq1226w burst_wallet.mjs DB
+bnb1480 bnb_remote.mjs DB botstatus 159.223.121.179
