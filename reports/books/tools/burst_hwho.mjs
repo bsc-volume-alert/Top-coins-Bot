@@ -7,7 +7,7 @@
 // Aggregated by outcome group (confirmed 6 h high, as burst_hgrowth). No addresses printed. usage: burst_hwho.mjs DB [w-300--60]
 import { readFileSync, existsSync, createReadStream } from "node:fs"; import { createInterface } from "node:readline";
 const H = "/root/burst-holders-full", ST = JSON.parse(readFileSync(H + "/state.json", "utf8")), D = 864e5;
-const wa = process.argv.find((x) => /^w-?\d+--?\d+$/.test(x)); const [WA, WB] = wa ? wa.slice(1).match(/-?\d+/g).map(Number) : [-300, -60];
+const wa = process.argv.find((x) => /^w-?\d+--?\d+$/.test(x)); const m = wa && wa.match(/^w(-?\d+)-(-?\d+)$/), [WA, WB] = m ? [Number(m[1]), Number(m[2])] : [-300, -60];
 let AGES = {}; try { AGES = JSON.parse(readFileSync(H + "/ages.json", "utf8")); } catch {}
 const T = readFileSync("/root/burst/data/trades.jsonl", "utf8").split("\n").map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((t) => t && !t.paper && t.fillT && Number.isFinite(t.pnl));
 const firstBuy = new Map(); for (const t of T.sort((a, b) => a.fillT - b.fillT)) if (!firstBuy.has(t.mint)) firstBuy.set(t.mint, t);
