@@ -97,6 +97,19 @@ for (const mint of Object.keys(SF)) { const t = fb.get(mint); if (!t) continue; 
   const row = { sym: t.sym, mint6: mint.slice(0, 6), day: new Date(fill).toISOString().slice(0, 10), pnl: t.pnl, reach: c.reach, xDec, heldSec: Math.round((dec - fill) / 1000),
     ageH: CRE[mint] && !CRE[mint].err && CRE[mint].t ? (fill - CRE[mint].t) / 3600e3 : null, mcSol: t.spent && t.tokens ? (t.spent / t.tokens) * 1e9 : null, pressDec60: press(dec, 60) };
   for (const W of [30, 60, 120]) { const h2 = hold(W, false), h3 = hold(W, true); row[`H2_${W}`] = STK * (h2.x - xDec); row[`H2_${W}_ext`] = h2.ext ? 1 : 0; row[`H2_${W}_min`] = h2.ext ? (h2.t - dec) / 60e3 : 0; row[`H3_${W}`] = STK * (h3.x - xDec); row[`H3_${W}_ext`] = h3.ext ? 1 : 0; }
+  // 2-MINUTE FORK (ChatGPT 20:31): strong = price ≥ 1.1× at fill+120 s (research model level) [and net buying over 0→120 s > 0]
+  { const x120 = levelAt(fill + 120e3), p120 = press(fill + 120e3, 120), heldAt120 = dec > fill + 120e3; row.x120 = x120; row.p120 = p120; row.heldAt120 = heldAt120 ? 1 : 0;
+    row.strongP = x120 != null && x120 >= 1.1 && p120 > 0 ? 1 : 0; row.strongX = x120 != null && x120 >= 1.1 ? 1 : 0;
+    // W: sell WEAK positions at 120 s (not strong under price+pressure), else real exit
+    row.W = heldAt120 && x120 != null && !row.strongP ? STK * ((levelAt(fill + 120e3 + LAT) ?? xDec) - xDec) : 0;
+    row.Wx = heldAt120 && x120 != null && !row.strongX ? STK * ((levelAt(fill + 120e3 + LAT) ?? xDec) - xDec) : 0;
+    // C: profit protection for STRONG coins: after 120 s, once the high reaches 1.3×, sell at break-even (1.0×) if touched before our real decision
+    const prot = (strong) => { if (!heldAt120 || !strong) return 0; let hi = 0; for (const [a, v] of path) { if (a <= fill + 120e3) continue; if (a >= dec) break; hi = Math.max(hi, v); if (hi >= 1.3 && v <= 1.0) return STK * ((levelAt(a + LAT) ?? v) - xDec); } return 0; };
+    row.CP = prot(row.strongP); row.CX = prot(row.strongX);
+    // D: partial — sell 25% the first time the level reaches 2× before our real decision, the other 75% as really sold
+    { let d = 0; for (const [a, v] of path) { if (a <= fill) continue; if (a >= dec) break; if (v >= 2) { d = 0.25 * STK * ((levelAt(a + LAT) ?? v) - xDec); break; } } row.D = d; }
+    // B: runner mode only for STRONG coins = H2 (60 s) restricted to strongP
+    row.B = row.strongP ? row.H2_60 : 0; row.B3 = row.strongP ? row.H3_60 : 0; }
   // re-entry on a fresh second burst
   { let hiFirst = 0; for (const [a, v] of path) { if (a > dec) break; hiFirst = Math.max(hiFirst, v); } let lastTrig = -Infinity, re = null; const B = P.filter((p) => p[2]);
     for (let k = 0; k < B.length && !re; k++) { const now = B[k][0]; if (now <= dec + LAT || now > fill + SIXH) continue; const buyers = new Set(); for (let j = k; j >= 0 && B[j][0] > now - 30e3; j--) buyers.add(B[j][2]);
@@ -111,6 +124,13 @@ const show = (lab, k, extK) => { const d = rows.map((r) => r[k] ?? 0), srt = [..
   console.log(`${lab.padEnd(58)} extra ${(sum(d) >= 0 ? "+" : "")}${sum(d).toFixed(3)} · total ${(base + sum(d)).toFixed(3)} · trades changed ${ext} · without top 3 extra ${sum(srt.slice(3)).toFixed(3)} · days ${days.join(", ")}`); };
 console.log("\n== HOLDING LONGER from our real sale decision (extra SOL vs our real exits; control = 0)");
 for (const W of [30, 60, 120]) { show(`H2 hold while ${W}s net buying > 0 (trail 35%, stop 0.35x)`, `H2_${W}`, `H2_${W}_ext`); show(`H3 same + price must stay above our entry (${W}s)`, `H3_${W}`, `H3_${W}_ext`); }
+console.log("\n== 2-MINUTE FORK (strong = price ≥ 1.1× at 2 min [+ net buying 0–2 min > 0]); extra SOL vs real exits");
+{ const h = rows.filter((r) => r.heldAt120 && r.x120 != null); for (const [lab, k] of [["strong by price + buying", "strongP"], ["strong by price alone", "strongX"]]) { const a = h.filter((r) => r[k]), b = h.filter((r) => !r[k]);
+    console.log(`  ${lab}: strong ${a.length} trades (${a.filter((r) => r.pnl > 0).length} profitable, real ${sum(a.map((r) => r.pnl)).toFixed(3)}) · weak ${b.length} (${b.filter((r) => r.pnl > 0).length} profitable, real ${sum(b.map((r) => r.pnl)).toFixed(3)})`); } }
+show("W  sell WEAK positions at 2 min (price+buying)", "W"); show("Wx sell WEAK positions at 2 min (price alone)", "Wx");
+show("C  STRONG (price+buying): break-even stop once high ≥ 1.3x", "CP"); show("Cx STRONG (price alone): break-even stop once high ≥ 1.3x", "CX");
+show("D  sell 25% at first 2x, rest as really sold", "D"); show("B  runner mode (hold while 60 s buying > 0) only for STRONG", "B"); show("B3 runner mode + must stay above entry, only STRONG", "B3");
+{ const cap = (k) => [2, 3, 5, 10].map((m) => `${m}x ${rows.filter((r) => r.reach >= m && (r.xDec + (r[k] ?? 0) / STK) >= Math.min(m, 2)).length}/${rows.filter((r) => r.reach >= m).length}`).join(" "); console.log(`  runners where we sold at ≥ 2× (real exits, model price): ${cap("_none")}`); }
 console.log("\n== RE-ENTRY on a fresh second burst after our sale (separate from holding)"); show("R re-enter once (5 buyers/30 s, quiet 5 min, ≥25% below first high, pressure>0)", "R");
 { const v = rows.filter((r) => r.R); console.log(`   re-entries ${v.length} · winners ${v.filter((r) => r.R > 0).length} · median minutes after our sale ${med(v.map((r) => r.R_afterMin))?.toFixed(1)} · median held ${med(v.map((r) => r.R_heldMin))?.toFixed(1)} min · best ${Math.max(...v.map((r) => r.R_x)).toFixed(2)}x · 5x+ coins re-entered ${v.filter((r) => r.reach >= 5).length}/${rows.filter((r) => r.reach >= 5).length}`); }
 const band = (lab, f, groups) => { console.log(`\n== by ${lab} (extra SOL: H2-60 | H3-60 | R)`); for (const [g, a, b] of groups) { const v = rows.filter((r) => f(r) != null && f(r) >= a && f(r) < b); console.log(`  ${g}: ${v.length} trades · real ${sum(v.map((r) => r.pnl)).toFixed(3)} · H2 ${sum(v.map((r) => r.H2_60)).toFixed(3)} · H3 ${sum(v.map((r) => r.H3_60)).toFixed(3)} · R ${sum(v.map((r) => r.R)).toFixed(3)}`); } };
