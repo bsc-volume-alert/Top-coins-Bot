@@ -562,3 +562,11 @@ Open: funding as of EACH buy (still as of earliest observed buy); 20,699 funder 
 - ≥3 hub-funded buyers before our buy: ≥2× OR 3.16, p 0.0001 — but 261 of 392 coins carry the flag, upper strata have 7–8 coins without it, 5×+ OR 0.82 (no), and real P&L is the same (flagged −0.637 on 261, unflagged −0.615 on 131). Post-hoc: skipping the 131 would have saved ~0.6 SOL but lost 26 ≥2× and 8 5×+ runners. Lead only.
 - Pump types on full data: A independent 344 (114 ≥2×, 33 5×+), B connected→independent 20 (4, 1), C connected only 15 (2, 0), D dev-linked 7 (2, 0), low coverage 7. B shows no special profitability.
 - Next: funders3 (latest funder as of EACH wallet-coin buy, 36,207 pairs, started 07:58) → v4 rerun.
+
+### 18 Dec 2026 08:45 UK — co-buying network (brief §7C definition B/C), tool burst_hcobuy.mjs, job kq1164v
+- Link = two wallets bought in the same slot (≤5 buyers, not crowded) on ≥2 OTHER of our 400 coins before the moment scored. Universe is our 400 coins only (not whole market).
+- Uncrowded same-slot pairs 74,604; on ≥2 coins 12,685. Chance control (buys exactly 3 slots apart) 6,257 on ≥2 coins → real links ≈ 2× chance; about half could be luck or shared bot timing.
+- Co-buy pairs appear on 86% of coins before our buy (dead 98/119, 5×+ 30/34); ≥2× vs <2× Fisher p 0.155. Share of buyers co-buy-linked: AUC 0.55–0.56 (no signal); raw pair counts track buyer count (pre5_n 0.56/0.67).
+- Pairs linked by BOTH funding and co-buy (definition C) before our buy: AUC 0.56/0.59 — no better than buyer count.
+- Real P&L: coins with a co-buy pair before our buy −1.046 on 339 vs −0.229 on 54 without.
+- Verdict: co-buying adds nothing beyond buyer count on this sample.
