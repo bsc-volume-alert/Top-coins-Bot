@@ -7,6 +7,7 @@
 import { readFileSync, existsSync } from "node:fs"; import { createReadStream } from "node:fs"; import { createInterface } from "node:readline";
 const H = "/root/burst-holders-full", ST = JSON.parse(readFileSync(H + "/state.json", "utf8")), CSV = process.argv.includes("csv");
 const T = readFileSync("/root/burst/data/trades.jsonl", "utf8").split("\n").map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((t) => t && !t.paper && t.fillT && Number.isFinite(t.pnl));
+const A6 = new Map(); for (const l of readFileSync("/root/burst/data/after6h.jsonl", "utf8").split("\n")) { try { const o = JSON.parse(l); if (o.mint && o.max > 0) A6.set(o.mint, Math.max(A6.get(o.mint) || 0, o.max)); } catch {} }
 const firstBuy = new Map(); for (const t of T.sort((a, b) => a.fillT - b.fillT)) if (!firstBuy.has(t.mint)) firstBuy.set(t.mint, t);
 const IV = [[-300, -60], [-60, -30], [-30, -10], [-10, 0], [0, 10], [10, 30], [30, 60], [60, 120], [120, 180], [180, 300]];
 const lab = (a, b) => `${a}..${b}s`;
@@ -27,7 +28,7 @@ for (const [mint, info] of Object.entries(ST.done)) {
   const ref = fill - 300e3, bal = new Map(), firstSeen = new Map(); for (const r of R) for (const [o, pre, post] of r.ev) { if (!firstSeen.has(o)) firstSeen.set(o, [r.t, pre]); if (r.t < ref) bal.set(o, post); }
   const old = (o) => (bal.has(o) ? bal.get(o) > 0 : (firstSeen.get(o)?.[0] >= ref && firstSeen.get(o)[1] > 0));
   const holdersAtRef = [...bal.values()].filter((v) => v > 0).length;
-  const row = { sym: t.sym, mint6: mint.slice(0, 6), fillUTC: new Date(fill).toISOString().slice(0, 16), book: t.signal?.book, pnl: t.pnl, reach: +reach.toFixed(2), worst: +worst.toFixed(2), holdersAtRef, tx: info.tx, capped: !!info.capped };
+  const row = { sym: t.sym, mint6: mint.slice(0, 6), fillUTC: new Date(fill).toISOString().slice(0, 16), book: t.signal?.book, pnl: t.pnl, reach: +reach.toFixed(2), worst: +worst.toFixed(2), holdersAtRef, tx: info.tx, capped: !!info.capped, botHeldX: t.high && t.entry ? +(t.high / t.entry).toFixed(2) : null, botAfterX: A6.get(mint) && t.entry ? +(A6.get(mint) / t.entry).toFixed(2) : null };
   for (const [a, b] of IV) { let ne = 0, ex = 0, nSol = 0, oSell = 0, oBuy = 0; for (const r of R) { if (r.t < fill + a * 1000 || r.t >= fill + b * 1000) continue;
       for (const [o, pre, post, sol, sg] of r.ev) { if (pools.has(o) || !sg) continue; const isOld = old(o);
         if (pre === 0 && post > 0) { ne++; nSol += Math.max(0, -(sol || 0)); } else if (post === 0 && pre > 0) { ex++; if (isOld) oSell += Math.max(0, sol || 0); } else if (post > pre) { if (isOld) oBuy += Math.max(0, -(sol || 0)); } else if (isOld) oSell += Math.max(0, sol || 0); } }
