@@ -1,1 +1,1 @@
-kq1177v burst_hconn.mjs DB hub50 asof hop2 csv
+kq1178v burst_mfollow.mjs DB start
