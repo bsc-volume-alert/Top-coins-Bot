@@ -1,4 +1,4 @@
-job kq1098v · burst_hgrowth2.mjs DB csv · started 2026-12-18 02:45:15 UTC
+job kq1099v · burst_hgrowth2.mjs DB csv · started 2026-12-18 03:55:59 UTC
 coins 400, runners ≥2x 115, wallet ages known for 46177 wallets
 
 AUC runner vs not (0.5 = no signal; below 0.5 = LOWER values go with runners)
