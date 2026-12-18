@@ -580,3 +580,9 @@ Open: funding as of EACH buy (still as of earliest observed buy); 20,699 funder 
   - pump type B (connected start → independent follow-on), 22 coins: ≥2× OR 1.03, 5×+ OR 1.31, n.s.
 - AUC before our buy, all funding measures: 0.45–0.55 for ≥2×; 5×+ measures 0.56–0.64 move with buyer count (pre5_n 0.62).
 - Conclusion so far: the only connected-wallet pattern that survives every correction is "a buyer funded by an earlier buyer of the same coin". It is strongest AFTER our fill (5×+), weaker before (≥2× only), and ~45 tests have now been run → needs an untouched sample before any rule.
+
+### 18 Dec 2026 09:40 UK — whole-market sample (brief §2) pilot + full run started; two-hop funding running
+- Tool burst_market.mjs: random UTC 10-min blocks, all pump.fun + PumpSwap program transactions (getTransactionsForAddress on the program ids, from block −5 min), decoded like our holder data. Candidate start = 3rd distinct ≥0.05 SOL buyer within 3 s after 5 quiet min (slow variant 5 in 30 s); coin age from its first transaction.
+- Pilot (job kq1171v): 14 Dec 19:00 UTC block 380k tx, 1,555 coins with buys, 232 starts (79 on coins >30 min old); 16 Dec 05:00 UTC block 400k tx, 991 coins, 144 starts (58 older); ~41k credits and ~3.7 min per block. Quiet block hit the 400-page pilot cap → cap raised to 1,500 pages per program.
+- Full run (pm2 burst-market, 09:33): 60 blocks = 13–17 Dec × four 6-h UTC bands × 3 random 10-min starts; inclusion probability 3/36 per band-day; est. ~2.5M credits, ~4 h. Next stage: follow every older-coin start 6 h (confirmed price), mark which our bot bought, and run the earlier-entry test with false starts counted.
+- Two-hop funding (pm2 burst-hop2, 35,466 private funders, latest inflow before each funder's first payment to our buyers); hconn option hop2 ready.
