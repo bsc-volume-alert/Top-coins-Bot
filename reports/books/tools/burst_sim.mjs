@@ -126,6 +126,9 @@ for (const mint of Object.keys(SF)) { const t = fb.get(mint); if (!t) continue; 
         if (y <= 0.65 || (hi >= 1.3 && y <= hi * 0.65) || a - tHi > 180e3 && y < hi) { out = (levelAt(a + LAT) ?? v) / xe; tOut = a; break; } }
       if (out == null) { out = (path.at(-1)?.[1] ?? xe) / xe; tOut = fill + SIXH; } tot += STK * (out - 1) - STK * FEE; best = Math.max(best, out); tFree = tOut; }
     row.RB = tot; row.RB_n = nre; row.RB_best = best; row.RBs = row.strongX ? tot : 0; }
+  // BOOK B (ChatGPT 20:59): 35% trail armed at 2× instead of 3× — sells EARLIER than our real exit when, before the real decision, the level
+  // has reached 2× and then falls 35% below its high; otherwise identical to the real exit.
+  { let hi = 0, x = null; for (const [a, v] of path) { if (a <= fill) continue; if (a >= dec) break; hi = Math.max(hi, v); if (hi >= 2 && v <= hi * 0.65) { x = levelAt(a + LAT) ?? v; break; } } row.BK = x == null ? 0 : STK * (x - xDec); }
   // WIDE for strong coins (owner 20:41 "good coins go up and down"): from our real decision, only coins strong at 2 min (price ≥1.1×), hold
   // with a trail of TR from the high since fill, hard stop STP× entry, max 6 h. Variants 50%/0.5×, 60%/0.4×, 70%/0.3×.
   for (const [tag, TR, STP] of [["WIDE50", 0.5, 0.5], ["WIDE60", 0.6, 0.4], ["WIDE70", 0.7, 0.3]]) { if (!row.strongX || !(row.heldAt120)) { row[tag] = 0; continue; }
@@ -146,7 +149,7 @@ console.log("\n== 2-MINUTE FORK (strong = price ≥ 1.1× at 2 min [+ net buying
     console.log(`  ${lab}: strong ${a.length} trades (${a.filter((r) => r.pnl > 0).length} profitable, real ${sum(a.map((r) => r.pnl)).toFixed(3)}) · weak ${b.length} (${b.filter((r) => r.pnl > 0).length} profitable, real ${sum(b.map((r) => r.pnl)).toFixed(3)})`); } }
 show("W  sell WEAK positions at 2 min (price+buying)", "W"); show("Wx sell WEAK positions at 2 min (price alone)", "Wx");
 show("C  STRONG (price+buying): break-even stop once high ≥ 1.3x", "CP"); show("Cx STRONG (price alone): break-even stop once high ≥ 1.3x", "CX");
-show("D  sell 25% at first 2x, rest as really sold", "D"); show("B  runner mode (hold while 60 s buying > 0) only for STRONG", "B"); show("B3 runner mode + must stay above entry, only STRONG", "B3");
+show("D  sell 25% at first 2x, rest as really sold", "D"); show("BK Book B: 35% trail armed at 2x (not 3x)", "BK"); show("B  runner mode (hold while 60 s buying > 0) only for STRONG", "B"); show("B3 runner mode + must stay above entry, only STRONG", "B3");
 { const cap = (k) => [2, 3, 5, 10].map((m) => `${m}x ${rows.filter((r) => r.reach >= m && (r.xDec + (r[k] ?? 0) / STK) >= Math.min(m, 2)).length}/${rows.filter((r) => r.reach >= m).length}`).join(" "); console.log(`  runners where we sold at ≥ 2× (real exits, model price): ${cap("_none")}`); }
 show("RB re-buy every fresh burst after our sale (≤3, normal exits), ALL coins", "RB"); show("RBs same, only coins strong at 2 min (price ≥1.1x)", "RBs");
 { const v = rows.filter((r) => r.RB_n); console.log(`   re-buys ${sum(v.map((r) => r.RB_n))} on ${v.length} coins · coins with profitable re-buying ${v.filter((r) => r.RB > 0).length} · best re-buy ${Math.max(...v.map((r) => r.RB_best)).toFixed(2)}x · 5x+ coins re-bought ${v.filter((r) => r.reach >= 5).length}/${rows.filter((r) => r.reach >= 5).length} → extra on them ${sum(v.filter((r) => r.reach >= 5).map((r) => r.RB)).toFixed(3)} · on coins that never reached 2x ${sum(v.filter((r) => r.reach < 2).map((r) => r.RB)).toFixed(3)}`); }
