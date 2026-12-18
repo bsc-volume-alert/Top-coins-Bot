@@ -601,3 +601,11 @@ Open: funding as of EACH buy (still as of earliest observed buy); 20,699 funder 
 - By coin age: 0.5–6 h 16.9% reach 2×, 6–24 h 10.2%, 1–7 d 13.2%, 7 d+ 7.1%.
 - Buyers in the 5 min before the start do not separate outcomes (11–16% reach 2× in every band).
 - Interim only: ~1/5 of the planned sample.
+
+### 18 Dec 2026 11:20 UK — whole-market sample INTERIM 2 (blocks 23/60; 609 primary starts, 502 slower; job kq1187v)
+- Base rate (primary, all starts): 53% never 1.2×, 12.7% reach 2×, 2.6% reach 5×+ (6 h, confirmed price). 5×+ peaks median ~2 h after the start.
+- Our bot bought 12 of 609 primary starts (caught 3 of 77 ≥2×, 1 of 16 5×+); 13 of 502 slower starts (5/77, 2/16).
+- Buy every start, trail 35% from 2× (stop 0.2×), calibrated −0.0041/trade, entry delay 0/5/15/30/60/120 s: primary +0.147/+0.048/−0.065/+0.038/−1.246/+0.253 SOL on ~600 (≈0 per trade, one delay swings >1 SOL); first-per-coin-per-day +0.24…−1.05; slower trigger (5 in 30 s) +0.71…+1.30 on ~500 (+0.0014…+0.0026 per trade). Break-even range; needs bootstrap CI on the full sample before any claim.
+- Price 2 min after the start (point-in-time): 1.1–1.5× → 29% reach 2× vs 11% flat; momentum, coincident.
+- Coin age 0.5–6 h: 21% reach 2× vs 7% for 7 d+; buyers before the start 3–24 → 17–25% vs 11% for 0–2, 25+ → 3%.
+- Later same-day repeat starts (blocked by one-buy-per-day): 138, of which 17 reached 2× and 2 reached 5×+.
