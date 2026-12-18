@@ -1,1 +1,1 @@
-kq1216v burst_sim.mjs DB lat5
+kq1217v burst_sim.mjs DB lat2
