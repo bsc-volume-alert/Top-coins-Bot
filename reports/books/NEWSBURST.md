@@ -650,3 +650,12 @@ Open: funding as of EACH buy (still as of earliest observed buy); 20,699 funder 
 - Re-entry once on a fresh second burst (5 buyers/30 s, 5 quiet min, ≥25% below first high, pressure > 0): −0.283 (2 s) / −0.405 (5 s); 253 re-entries, 74 winners, median 42 min after our sale, held 1.5 min; even on 5×+ coins only +0.061.
 - Test 8: newcomer net buying adds nothing over price + total net buying (cross-validated AUC profitable 0.797 → 0.790; 2× 0.746 → 0.742; 5× 0.660 → 0.688, within noise).
 - Conclusion: no tested hold-longer or re-entry rule improves on our real exits; the late peaks of big runners come after lulls the flow rules correctly sell into.
+
+### 18 Dec 2026 20:55 UK — 2-minute fork tests (ChatGPT 20:31), exit simulator v1b (job kq1217v, 2 s delay; CSV kq1218v)
+- Classification at 2 min (research model): price ≥1.1× + net buying > 0 → 84 strong (49 profitable, real +1.870) / 241 weak (35, −2.313). Price ≥1.1× alone → 99 strong (57, +2.016) / 226 weak (27, −2.458). Buying adds nothing over price.
+- W sell weak positions at 2 min: price+buying +0.423 (without top 3 +0.310; 4 of 5 days positive); price alone +0.466 (+0.367; 5 of 5 days ≥ 0). Price alone: 205 trades changed, 135 helped +1.108, 70 hurt −0.642; 9 later-5× coins sold at 2 min (net −0.13 on those: Win −0.056, TITS −0.063, ZAZU −0.026…).
+- D sell 25% at the first 2×, rest as sold: +0.167 (+0.091 without top 3; 4 of 5 days positive).
+- C break-even stop for strong coins once high ≥1.3×: −0.334 / −0.321 (cuts a big winner on 14 Dec) — rejected.
+- B runner mode for strong coins (hold while 60 s buying > 0): +0.111 (−0.003 without top 3) — no edge.
+- Runners sold at ≥ 2× under real exits (model price): 2× 21/123, 3× 17/66, 5× 10/35, 10× 4/10.
+- CAVEATS: most historical trades ran under pre-2.0 exits; 2.1's new-buyers exit (from 2 min: 8+ first-time wallets and 15+ SOL in 3 min, else sell if below buy or 20% off high) already does a version of W, so the gain over 2.1 is smaller than shown. Research price at 2 min ≠ engine price (popferret flips); engine prices at 2 min were not logged before 17 Dec (holdflow). Thresholds chosen retrospectively → fresh days needed.
