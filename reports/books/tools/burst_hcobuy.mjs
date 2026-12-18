@@ -73,8 +73,9 @@ const coins = []; for (const mint of Object.keys(SF)) { const t = fb.get(mint); 
   c.R = c.R.filter((r) => r.t >= t.fillT - 300e3 && r.t < t.fillT + 120e3); c.px = null; c.path = null; coins.push({ mint, t, c, bySlot }); }
 // memory guard (the bot shares this server): only wallets that were new buyers in some coin's −5…+2 min window can matter
 const CAND = new Set(); for (const { c } of coins) for (const r of c.R) for (const [o, pre, post, sol, sg] of r.ev) if (sg && pre === 0 && post > 0 && -(sol || 0) >= 0.05) CAND.add(o);
+for (const x of coins) x.sz = new Map([...x.bySlot].map(([s, m]) => [s, m.size])); /* crowding judged on ALL buyers in the slot */
 for (const x of coins) for (const [s, m] of x.bySlot) { for (const o of [...m.keys()]) if (!CAND.has(o)) m.delete(o); if (!m.size) x.bySlot.delete(s); }
-const pairsAt = (d) => { const P = new Map(); for (const { mint, bySlot } of coins) for (const [s, m] of bySlot) { const o = bySlot.get(s + d); if (!o) continue; if (m.size > CROWD || o.size > CROWD) continue; if (P.size > 6e6) throw new Error("pair map over 6M — stopping to protect server memory");
+const pairsAt = (d) => { const P = new Map(); for (const { mint, bySlot, sz } of coins) for (const [s, m] of bySlot) { const o = bySlot.get(s + d); if (!o) continue; if (sz.get(s) > CROWD || sz.get(s + d) > CROWD) continue; if (P.size > 6e6) throw new Error("pair map over 6M — stopping to protect server memory");
     const A = [...m], B = d ? [...o] : A; for (let i = 0; i < A.length; i++) for (let j = d ? 0 : i + 1; j < B.length; j++) { const [a, ta] = A[i], [b, tb] = B[j]; if (a === b) continue; const k = a < b ? a + "|" + b : b + "|" + a; if (!P.has(k)) P.set(k, []); P.get(k).push([mint, Math.max(ta, tb)]); } } return P; };
 const P0 = pairsAt(0), P3 = pairsAt(3); const multi = (P) => [...P.values()].filter((v) => new Set(v.map((x) => x[0])).size >= 2).length;
 console.log(`CO-BUYING · coins ${coins.length} · uncrowded same-slot pairs ${P0.size} (on ≥2 different coins ${multi(P0)}) · CHANCE control Δ=3 slots: pairs ${P3.size} (on ≥2 coins ${multi(P3)})`);
