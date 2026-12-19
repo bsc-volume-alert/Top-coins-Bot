@@ -1,0 +1,22 @@
+job bnb1571 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-19 03:22:24 UTC
+TOP 3 RUNNERS · last 1 h to 03:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 9
+1. 羊羴羴 · 3.02x (02:43 → high 03:18) · mc $3K → $9K · now 3.01x · vol $12K · 40 buyers · 39 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xdaf9372000f3324fbda55a75e087d094e55b7777
+   GMGN now: top 10 18.8% · bundlers 2.5% · snipers hold 2.5% · bots 10.9% · trap 3.5% · insiders/rats 1.6% · dev holds 0.0% · fresh 7.0% · holders 11631
+   creator 0x90497450: bought $543 · sold $0 · other launches 2 · name/ticker "三阳开泰祥瑞齐聚1125630427" / 羊羴羴
+   buyers in the run (40 checked, $7505): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 19 · $6907 | EXPERIENCED wallets new to this coin 21 · $598
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 11 wallets $1778
+2. 不打羊矿机 · 2.52x (02:35 → high 02:45) · mc $3K → $7K · now 0.98x · vol $6K · 26 buyers · 47 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x33941fcd1bbb2187f979e5e8b9af2cc44c2a7777
+   GMGN now: top 10 6.4% · bundlers 0.0% · snipers hold 0.0% · bots 4.0% · trap 0.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 2383
+   creator 0x90497450: bought $156 · sold $0 · other launches 29 · name/ticker "暴力分红不打羊1106066022" / 不打羊矿机
+   buyers in the run (26 checked, $3381): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 15 · $2837 | EXPERIENCED wallets new to this coin 11 · $545
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 5 wallets $312
+3. 恶魔小猫 · 2.18x (02:22 → high 03:00) · mc $9K → $19K · now 1.67x · vol $27K · 26 buyers · 2.4 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xb47c50e7a2b125daa7d6a4c464fa306a75967777
+   GMGN now: top 10 21.6% · bundlers 11.8% · snipers hold 0.0% · bots 34.5% · trap 3.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 9.8% · holders 112
+   creator 0x511ff3ae: bought $45 · sold $0 · other launches 624 · name/ticker "Well Well Well 恶魔小猫" / 恶魔小猫
+   buyers in the run (26 checked, $14716): RETURNING (bought this coin before) 17 · $13526 — of them EXISTING HOLDERS adding while still holding 12 · $10214 | FRESH new wallets 5 · $775 | EXPERIENCED wallets new to this coin 4 · $415
+   X/Twitter: GMGN link Devilkittenbnb · site [url]
+   early snipers (first 3 blocks) 2 wallets $182
+
+finished 2026-12-19 03:22:28 UTC (exit 0)
