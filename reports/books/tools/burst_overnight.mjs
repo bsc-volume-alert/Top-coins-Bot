@@ -11,7 +11,8 @@
 // MINUTE BARS ARE COARSE: within a minute we can't tell which came first, so stops/trails are checked on the minute LOW (pessimistic).
 import { readFileSync } from "node:fs";
 const D = "/root/burst/data/", rd = (f) => { try { return readFileSync(D + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return []; } };
-const FROM = Date.parse(process.argv[3] || "2026-12-19T02:34:00Z"), TO = Date.parse(process.argv[4] || "2026-12-19T09:00:00Z");
+const pd = (x, d) => { if (!x) return Date.parse(d); const m = /^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)$/.exec(x); return m ? Date.parse(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00Z`) : x === "now" ? Date.now() : Date.parse(x); }; /* job args can't carry ":" — 20261219T1249 or now */
+const FROM = pd(process.argv[3], "2026-12-19T02:34:00Z"), TO = pd(process.argv[4], "2026-12-19T09:00:00Z");
 const R = rd("trades.jsonl").filter((t) => !t.paper && t.xb && Number(t.entry) > 0 && Number(t.sellPrice ?? t.sold ?? t.exit) > 0);
 const spent = R.length ? R.reduce((s, t) => s + (Number(t.spent) || 0.055), 0) / R.length : 0.055, k = R.length ? R.reduce((s, t) => s + (Number(t.pnl) + (Number(t.spent) || 0.055)) / (Number(t.sellPrice ?? t.sold ?? t.exit) / Number(t.entry)), 0) / R.length : 0.048;
 const S = rd("signals.jsonl").filter((s) => s.armed === false && s.book && (s.recv ?? s.t) >= FROM && (s.recv ?? s.t) < TO).sort((a, b) => (a.recv ?? a.t) - (b.recv ?? b.t));
