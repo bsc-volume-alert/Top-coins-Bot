@@ -1,1 +1,1 @@
-jl161241 jd_logger.mjs DB
+bnb1970 bnb_remote.mjs DB botstatus 159.223.121.179
