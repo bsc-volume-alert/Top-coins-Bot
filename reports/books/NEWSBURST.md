@@ -671,3 +671,11 @@ Open: funding as of EACH buy (still as of earliest observed buy); 20,699 funder 
 - Live 2.1 confirmed from code (GitHub = deployed 1a4ca13 for burst/). Max debit per 0.05 SOL buy: 0.0665 (25% slip) → 0.079 (50% retry) → 0.0915 SOL (75% retry), incl. 0.004 fees/rent. PumpSwap order itself capped at stake × (1 + slip); bonding-curve router amounts unreadable — simulation spend check is the only guard there (known gap).
 - Built locally (patch saved; push to a separate branch blocked by auto mode pending owner approval): xbook.mjs allocator (shuffled blocks of 3, saved before each buy, given back if never sent); engine A/B/C; trader one-time 25% sale (request saved before build, never repeated after restart, full exit priority, failure not retried); GMGN reading + price checkpoints 10 s–60 min saved per trade; website exit-book cards below the sealed four. Tests 330/330 + 42/42.
 - Still to build: per-trade ESTIMATED shadow results (xb_shadow.jsonl) — record-only research job, page shows "pending" until then.
+
+## 19 Dec 2026 22:15 UK — ChatGPT follow-up: "how far into the pump are we when we buy?"
+- Idea (owner + ChatGPT): measure profit against where the CURRENT pump began, not only our buy; the age of the pump matters more than the age of the coin.
+- ChatGPT's evidence is thin: 30-s paths from 13–15 Dec (old releases, only coins we bought, partly after our sale). 1-min doubles n=6 (median −14.3% five minutes later) vs 5-min doubles n=21 (median +13.5%). Samples too small to tell apart; one example (Steve: 2.67× → 2.35× → 6.90×) cuts both ways.
+- Its Books A/B/C ("cut failures fast / ride demand / sell into strength") are our current A/B/C under new names.
+- Not yet answered: whether any rule has a real edge, and its exact parameters. The full review is still to come.
+- Our own evidence on timing: hourly reports show runners' first signals often came after most of the rise (avdQwM: first signal at $1.74M after a 171× run). Coins under 30 min are the biggest runners but are blocked by the age rule.
+- Next cheap test (proposed, not run): for each buy since 16 Dec 18:00, the rise already made before our buy (from the lowest price of the previous 5/15/30/60 min, past data only), grouped against the real result. Run this before the costly per-wallet buy-price reconstruction.
