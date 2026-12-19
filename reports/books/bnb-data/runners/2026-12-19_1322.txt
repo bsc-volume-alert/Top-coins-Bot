@@ -1,0 +1,23 @@
+error: cannot lock ref 'refs/remotes/origin/older-data': is at 1b0720fa6afe938ce5420ef20147dbe1abb54fac but expected 121baae9db598e6fcd109a19cdedf7e6bd87c4bc
+job bnb1881 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-19 13:22:17 UTC
+TOP 3 RUNNERS · last 1 h to 13:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 21
+1. SORAJIRO · 6.10x (12:45 → high 13:00) · mc $3K → $16K · now 3.46x · vol $32K · 65 buyers · 37 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x05118b255fc27c377d365717ff1c4cd11d237777
+   GMGN now: top 10 20.7% · bundlers 0.1% · snipers hold 0.0% · bots 45.9% · trap 0.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 7.6% · holders 69
+   creator 0x07f8d454: bought $146 · sold $361 · other launches 1 · name/ticker "天空次郎" / SORAJIRO
+   buyers in the run (40 checked, $11368): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 17 · $6902 | EXPERIENCED wallets new to this coin 23 · $4466
+   X/Twitter: GMGN link joinsorajiro/status/2134267495410475419 · site [url]
+   early snipers (first 3 blocks) 7 wallets $1110
+2. 羊仙人 · 4.91x (12:27 → high 12:28) · mc $3K → $17K · now 2.76x · vol $60K · 47 buyers · 55 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x9254a3cd4bd46a739489b29865e0fb70ee4f7777
+   GMGN now: top 10 22.8% · bundlers 17.3% · snipers hold 1.5% · bots 18.0% · trap 0.5% · insiders/rats 0.1% · dev holds 0.0% · fresh 5.7% · holders 115
+   creator 0x2956834f: bought $249 · sold $0 · other launches 1543 · name/ticker "Mehao" / 羊仙人
+   buyers in the run (40 checked, $31041): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 29 · $28599 | EXPERIENCED wallets new to this coin 11 · $2442
+   X/Twitter: GMGN link i/web/status/2134264405034762540 · site [url]
+   early snipers (first 3 blocks) 5 wallets $1425
+3. 羊年大吉 · 3.68x (12:22 → high 13:00) · mc $3K → $10K · now 1.51x · vol $18K · 36 buyers · 59 min old · flap · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0x56e43903937c725402db7b63fb1eec50122f7777
+   GMGN now: top 10 15.0% · bundlers 0.0% · snipers hold 0.0% · bots 2.0% · trap 1.7% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.3% · holders 10624
+   creator 0x90497450: bought $0 · sold $0 · other launches 3 · name/ticker "AVE群：@TGS#_38925784" / 羊年大吉
+   buyers in the run (36 checked, $9794): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 20 · $8669 | EXPERIENCED wallets new to this coin 16 · $1125
+   X/Twitter: GMGN link czbinanceprd
+   early snipers (first 3 blocks) 1 wallets $34
+
+finished 2026-12-19 13:22:22 UTC (exit 0)
