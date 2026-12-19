@@ -1,1 +1,1 @@
-kq1250w burst_view.mjs DB start
+kq1251w burst_jscheck.mjs DB
