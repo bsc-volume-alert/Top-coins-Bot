@@ -1,0 +1,36 @@
+HIT50-NOW + HIT100-NOW (to 06:06 UK): 329 buys · runners (peak ≥3×) 41 · rugs (lost >80%) 38
+reading                  RUNNERS: middle half        RUGS: middle half
+top10 %                    18.8 – 32.7              31.5 – 44.5      
+bundlers %                 13.1 – 42.2              19.2 – 42.9      
+snipers %                     0 – 15.1             0.119 – 18        
+insiders %                    0 – 0.72                 0 – 0         
+phishing %                  0.8 – 9.53               8.8 – 12        
+dev holding %                 0 – 14.1                 0 – 18        
+fresh wallets %            1.33 – 16.6              0.46 – 2.06      
+bot wallets %              2.91 – 63                 6.8 – 16.9      
+total fees SOL            0.824 – 6.36                 1 – 1.34      
+trade fees SOL            0.205 – 4.41             0.191 – 0.494     
+holders                     202 – 1.98e+03      1.12e+03 – 2.55e+03  
+sells 1h                    331 – 2.53e+03      3.36e+03 – 5.1e+03   
+bundler wallets #            39 – 169                 25 – 34        
+
+everything                                                 buys 329 | runners 41/41 rugs 38/38 | -24.66 SOL (halves -14.69/-9.97) w/o best3 -27.01
+NORMAL (sells<2500 & top10<35%)                            buys 187 | runners 25/41 rugs  3/38 |  -1.83 SOL (halves -0.95/-0.88) w/o best3  -4.17
+RUG SCREEN: at most 0 red flag(s) of 7                     buys  81 | runners 12/41 rugs  3/38 |  -2.55 SOL (halves -0.08/-2.47) w/o best3  -3.47
+RUG SCREEN: at most 1 red flag(s) of 7                     buys 136 | runners 19/41 rugs  3/38 |  -1.72 SOL (halves -0.60/-1.11) w/o best3  -3.37
+RUG SCREEN: at most 2 red flag(s) of 7                     buys 210 | runners 25/41 rugs  4/38 |  -4.06 SOL (halves -1.85/-2.21) w/o best3  -6.10
+RUG SCREEN: at most 3 red flag(s) of 7                     buys 248 | runners 31/41 rugs  8/38 |  -7.18 SOL (halves -3.52/-3.66) w/o best3  -9.53
+  single flag removed: sells                               buys 214 | runners 30/41 rugs  5/38 |  -3.39 SOL (halves -1.60/-1.79) w/o best3  -5.74
+  single flag removed: top10                               buys 245 | runners 32/41 rugs 13/38 |  -9.46 SOL (halves -5.97/-3.49) w/o best3 -11.81
+  single flag removed: snipers                             buys 187 | runners 25/41 rugs 14/38 |  -8.74 SOL (halves -3.81/-4.93) w/o best3 -10.77
+  single flag removed: phishing                            buys 236 | runners 32/41 rugs 11/38 | -10.43 SOL (halves -3.20/-7.22) w/o best3 -12.18
+  single flag removed: dev                                 buys 187 | runners 24/41 rugs 13/38 |  -7.33 SOL (halves -3.17/-4.16) w/o best3  -9.68
+  single flag removed: tradefee                            buys 227 | runners 21/41 rugs 15/38 | -11.91 SOL (halves -8.50/-3.40) w/o best3 -13.68
+  single flag removed: holders                             buys 233 | runners 29/41 rugs 12/38 | -10.26 SOL (halves -4.26/-5.99) w/o best3 -12.32
+
+sells<2500 only                                            buys 214 | runners 30/41 rugs  5/38 |  -3.39 SOL (halves -1.60/-1.79) w/o best3  -5.74
+sells<2500 & top10<40%                                     buys 189 | runners 25/41 rugs  3/38 |  -2.26 SOL (halves -0.95/-1.32) w/o best3  -4.61
+sells<2500 & phishing<12%                                  buys 192 | runners 25/41 rugs  4/38 |  -4.36 SOL (halves -0.72/-3.64) w/o best3  -6.11
+sells<2500 & NOT(fresh<2% & phishing>=9%)                  buys 202 | runners 28/41 rugs  4/38 |  -2.34 SOL (halves -0.87/-1.47) w/o best3  -4.69
+sells<2500 & NOT(top10>=35% & phishing>=9%)                buys 205 | runners 28/41 rugs  4/38 |  -2.31 SOL (halves -0.87/-1.44) w/o best3  -4.65
+sells<3000 & top10<35%                                     buys 207 | runners 26/41 rugs  4/38 |  -3.00 SOL (halves -1.36/-1.65) w/o best3  -5.35

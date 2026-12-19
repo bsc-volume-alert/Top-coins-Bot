@@ -1,0 +1,96 @@
+job latemig0849 · late_mig.mjs DB 3 · started 2026-12-04 08:47:23 UTC
+bars columns: mint,m,o,h,l,c,v,nb,ns,buyers,src
+sample coins: [{"mint":"4NtAymZoHS95Az2iU81Ac7qBnuJeaeS2zX4PkjaAgXBq","create_ts":1796372858,"first_seen":1796373768,"pump_origin":"unknown","create_src":"jupiter firstPool","i":"{\"symbol\":\"TERMINUS\",\"decimals\":6,\"circ_supply\":1000000000,\"origin\":\"unknown\",\"origin_evidence\":\"none\",\"token_program\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"discovery_source\":\"jupiter recent (first pool)\",\"risk\":{\"status\":\"clean\",\"program\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"exte"},{"mint":"zcHx7r3cMU4Y9KB5JJQfbR87Ss33Sd1NFGD3ecdpump","create_ts":1796373192,"first_seen":1796373735,"pump_origin":"pump.fun","create_src":"jupiter curve","i":"{\"symbol\":\"WFB\",\"create_src\":\"jupiter firstPool = pump.fun bonding curve (token creation)\",\"token_program\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"risk\":{\"status\":\"clean\",\"program\":\"TokenzQdBNbLqP5VEhdkAS6EPFL
+sample bars: [{"mint":"zcHx7r3cMU4Y9KB5JJQfbR87Ss33Sd1NFGD3ecdpump","m":29939566,"o":0.000031954714241980344,"h":0.00003715562779310959,"l":0.000030456186119669804,"c":0.00003420937022385269,"v":4961.395439248657,"nb":57,"ns":194,"buyers":56,"src":"live"},{"mint":"xYhVk2d5EAWrYJhrL8Aq2wjoezyozN4wZSCTNMupump","m":29939566,"o":0.007750036317086795,"h":0.007755863541751075,"l":0.00774948895535494,"c":0.00774948895535494,"v":57.470827937635,"nb":2,"ns":2,"buyers":2,"src":"live"}]
+== MIGRATIONS, last 3 days (01 Dec, 08:47 → 04 Dec, 08:47 UK) ==
+LATE (curve > 1 h): 268 migrations (89 a day), with price bars 268 · peak within 6 h ≥$50K 97 · ≥$100K 30 · ≥$250K 9 · ≥$1M 0 · rate ≥$100K 11.2%
+  of which curve > 24 h: 82 migrations (27 a day), with price bars 82 · peak within 6 h ≥$50K 15 · ≥$100K 6 · ≥$250K 3 · ≥$1M 0 · rate ≥$100K 7.3%
+ORDINARY (curve ≤ 1 h): 1990 migrations (663 a day), with price bars 1699 · peak within 6 h ≥$50K 645 · ≥$100K 367 · ≥$250K 215 · ≥$1M 130 · rate ≥$100K 21.6%
+
+== LATE MIGRATIONS that peaked ≥ $50K (highest first) ==
+coin | mint | migrated UK | curve age | MC at migration | +2m | +5m | +10m | 6-h peak | peak after
+BIBBLOOP | Gma2G6Uc6ciGzbHPeQLuXakeQv7ZDCpb8bHjU1cKpump | 02 Dec, 04:41 | 5.1 d | $32.1K | $31.7K | $32.8K | $42.5K | $475.6K | 249 min
+RIP.BUFFETT | ASieCKyfyH9c3fCBj4RxvvnVeZJx27uNPPzuYwtXpump | 02 Dec, 03:58 | 1.1 h | $35.0K | $35.3K | $37.9K | $44.4K | $470.5K | 65 min
+RIP.BUFFETT | CKMnqSHcKPya18jhPJ1HxUGCfZ2aTgZqun4SHgXRpump | 02 Dec, 05:56 | 2.3 h | $33.5K | $34.5K | $36.1K | $51.3K | $370.3K | 162 min
+? | GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump | 01 Dec, 14:40 | 7.2 h | $32.6K | $36.0K | $42.1K | $67.0K | $365.2K | 143 min
+QRL | 8ehhvGzbc7N7eFa5MnrqdYQWBMBe4ttfSVMsK6JNpump | 03 Dec, 10:05 | 271.1 d | $59.1K | $60.6K | $73.7K | $62.5K | $304.2K | 270 min
+BOOBILLIONS | 37ntazWnP7hRZAAe43McVzSqGv9WaEoGgTyDDNh5pump | 01 Dec, 17:38 | 20.4 h | $239.7K | $183.7K | $121.8K | $123.4K | $286.4K | 30 min
+BUFF | ByumUQV5H2JZ1dAqHc42wgF6JKv56fJVUXSmoJ1ipump | 03 Dec, 06:14 | 9.7 h | $28.0K | $36.9K | $49.6K | $73.2K | $274.6K | 40 min
+MoonMan | 2NKSnoNPoysEdBop4xpYZtkXTWXhPJYaVaRmKuRapump | 02 Dec, 23:08 | 2.7 d | $34.0K | $115.0K | $106.0K | $138.0K | $270.9K | 9 min
+GATEBREAKE | CiPW8uAEpCjModvotGtEJ3fLLVfY5RQBEcUnT4Kcpump | 01 Dec, 09:33 | 1.1 h | $43.9K | $33.0K | $47.5K | $71.3K | $253.7K | 61 min
+BUFFVAULT | AXprSUbByX6KNqa647ugbyRoYnaKCYKJHtCYL1mwpump | 03 Dec, 23:04 | 19.7 h | $31.0K | $35.3K | $40.7K | $47.2K | $239.1K | 99 min
+MALDJAK | HN4xEHCbRF3SVbcxYH8R7A823VrojJgy5V2P4xW7pump | 04 Dec, 04:29 | 5.5 h | $28.9K | $30.6K | $29.1K | $56.8K | $228.6K | 37 min
+BUFFVAULT | F2DGmBK9LjENLgKL5G8ChyzqF9z6X6ZRQWVeKebbpump | 03 Dec, 19:35 | 16.2 h | $30.9K | $32.5K | $35.8K | $42.6K | $225.2K | 79 min
+Tesla Throne | xJigz831dQ32DHWWwB1hcXMgYrHDbzSRUN2D6nBpump | 04 Dec, 01:16 | 2.5 h | $30.3K | $27.6K | $44.3K | $43.1K | $222.3K | 121 min
+McRekt | J5jHz3UYqGvf3SdTBs48QPBbwcAmHpsSbnULyS4Apump | 04 Dec, 06:39 | 7.5 h | $23.9K | $26.6K | $15.6K | $131.7K | $204.4K | 11 min
+? | DDLgQGL6RffzriJkvaCWSzY7FypoiHx84ZaLHqe8pump | 01 Dec, 16:38 | 24.0 h | $28.8K | $83.9K | $80.8K | $92.9K | $186.6K | 8 min
+? | 5Bca3oUBDCawrf5WCShW25d2jLJ6hVLXXTn9kpLspump | 01 Dec, 10:35 | 4.6 h | $28.5K | $25.9K | $29.7K | $17.2K | $186.2K | 315 min
+TIMMY | 3jfkfmwdd7e9pqZWkgEFGoWX3NXbvEBFbxkBBVbgpump | 03 Dec, 20:54 | 5.2 d | $92.5K | $105.4K | $89.1K | $56.5K | $185.7K | 72 min
+work | 2FYLj5b435bNerTZAmHG5GXVhBohweZWEmNLtj8npump | 03 Dec, 13:25 | 881.7 d | $27.7K | $26.2K | $2.6K | $2.6K | $177.7K | 25 min
+Ibex | DYxYsFH17cSfyNyxmQjo8hgZiLrYmrkeEzC1mX6Mpump | 04 Dec, 00:20 | 8.1 d | $24.7K | $34.9K | $44.6K | $117.3K | $175.9K | 14 min
+Epstein Files | GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump | 03 Dec, 03:40 | 1.2 h | $33.6K | $29.0K | $34.2K | $47.4K | $170.9K | 323 min
+RIPWB | CLQqVrdewPFBUFyxnZcqfNihTHaQo88FgawsARbSpump | 02 Dec, 18:22 | 1.0 h | $133.6K | $143.3K | $156.0K | $157.4K | $164.9K | 56 min
+TikTok US | ZV3Z1UnzL865X85MHo9tQP9cGVrRc9mR55noEycpump | 03 Dec, 02:12 | 1.6 h | $33.1K | $33.2K | $33.9K | $33.9K | $157.0K | 50 min
+BUFFETT | dynx9By6aoA4ugaAwKm6NdvAuUkTAgp2GouQ7FWpump | 03 Dec, 11:25 | 5.8 h | $28.3K | $31.8K | $33.0K | $33.9K | $155.9K | 71 min
+CR7 | HxXuZKei1rsC3TMG9f8F7PqnzV1a36rncDdn18Bpump | 04 Dec, 03:36 | 8.8 h | $31.5K | $32.1K | $32.6K | $38.7K | $143.3K | 70 min
+MUSKCLAW | EHvkGqRkuxhF4TQVeCF1rZEkNXhbXbsYWJVgXLJqpump | 03 Dec, 11:33 | 11.5 h | $27.4K | $40.9K | $46.8K | $68.2K | $129.6K | 35 min
+Anthropic | tSzi6YEStPDPE2bFK4JeWfXD9vh8Rb2cdC2LPV5pump | 03 Dec, 12:02 | 10.9 h | $30.0K | $29.2K | $31.6K | $32.6K | $127.9K | 67 min
+WRAPPED | 7MdsoQPNZ6WjwAGcyuwsha2JEzTGfuyveRxRZc83uACQ | 02 Dec, 13:35 | 1.3 h | $33.2K | $53.8K | $50.0K | $54.8K | $124.8K | 23 min
+FLOXEN | 5feGcGvfE8PdeboigSwGTMCZuPcwf2HGtEKEMKdxpump | 03 Dec, 05:08 | 1.6 h | $32.1K | $38.2K | $41.2K | $49.2K | $115.3K | 97 min
+? | WBdBk8hRBcDSSgyvmiwi4F1aSJCdgoCnCcX7ikypump | 03 Dec, 20:05 | 13.8 h | $31.0K | $30.6K | $30.5K | $33.9K | $107.8K | 105 min
+Gemini | 3UqJMSGgS9VHWEiArfFaFTob9u73L1J9AyXFZPnypump | 02 Dec, 18:47 | 1.3 h | $30.9K | $34.6K | $37.3K | $48.0K | $102.9K | 60 min
+Suzy | F3741WScS6TEpJNeMru887hWR8d4cwYxXQBwdcEdAbLP | 04 Dec, 03:36 | 1.0 h | $23.3K | $24.2K | $25.4K | $16.9K | $99.9K | 187 min
+GTA6 Coin | CcdubwKjXt7YnLKUq8d2mAgqtVzEoPQ5J4Fq2YBupump | 02 Dec, 20:11 | 1.5 h | $32.1K | $32.6K | $33.2K | $34.2K | $97.2K | 72 min
+X | GEFzPH3zjwgsM6qtBLcXr1bC48iSy9hQdJzFg7jpump | 03 Dec, 07:36 | 2.9 h | $30.6K | $29.9K | $31.3K | $34.7K | $97.1K | 39 min
+BUFFETT | 44FvAWS2n581eK12aro2QyXfkeF93CVvuuXTJ9vRpump | 03 Dec, 08:04 | 2.3 h | $29.2K | $32.9K | $34.1K | $35.0K | $95.4K | 49 min
+? | 3cXEKk8EttXq5jnbM5nMfjjsUoRTUophTxQpNE4vpump | 03 Dec, 20:53 | 5.5 h | $31.5K | $31.8K | $33.6K | $36.4K | $95.3K | 68 min
+Grok AI | 4oGvX43UPuzs1HQgKAJSfQUn2KmonHApvkoC3vnRpump | 03 Dec, 09:38 | 1.5 h | $30.9K | $30.7K | $24.3K | $34.2K | $94.5K | 38 min
+Suzy | 2ZaJsU6NfzjQjB5kfjrhUvxnHq59CgznAJ6xZ95Hpump | 04 Dec, 05:59 | 1.2 h | $29.8K | $31.5K | $33.5K | $33.8K | $94.3K | 43 min
+? | 4uELySf2J2RWzPVTFFMxiqgoqeMqh6gWLhYzoaZ9pump | 01 Dec, 18:51 | 1.3 h | $30.2K | $37.6K | $43.3K | $34.9K | $93.3K | 19 min
+Coca-Cola | eF1B85zKyGdb2sz2cCwMEexEdyGyYbY8AB3LSD1pump | 03 Dec, 14:39 | 6.2 h | $31.3K | $30.7K | $29.3K | $34.4K | $92.8K | 37 min
+? | DskEVSg8fUfeZz5dHzfNJHXRoGzsXDRB7uJmyakbpump | 02 Dec, 23:27 | 4.6 h | $50.6K | $36.6K | $42.0K | $47.2K | $92.7K | 51 min
+postq | 3W8yKeJM2pnGbyzuncpcC6JkMfvxfbbUSTHADPBpostq | 04 Dec, 03:42 | 4.7 h | $29.3K | $27.7K | $31.9K | $35.0K | $91.9K | 63 min
+MrBeast | GoWG4dtiCN19WuHhRc89s5cN7kVvwGsEcSxUm21bpump | 03 Dec, 10:07 | 2.5 h | $32.0K | $31.7K | $32.0K | $37.4K | $91.6K | 48 min
+NORESTOCK | BUccpN4nr6HJwW8TT7myRE2d6k8ConoU2npS3aNApump | 04 Dec, 02:02 | 3.2 h | $31.6K | $33.1K | $36.7K | $40.8K | $88.4K | 142 min
+DD | GgVeJehA6qdN6cVrZSS4NfvAAYTmTausrthiyA4Spump | 02 Dec, 14:51 | 27.1 d | $30.0K | $68.3K | $61.4K | $69.6K | $85.5K | 3 min
+Twin | B4SgZ7e7ZYUemKjj66gX6c3JUauHmR4ucknYh3YaPbzU | 02 Dec, 18:40 | 3.9 h | $33.3K | $25.6K | $24.0K | $16.0K | $85.4K | 35 min
+BUFFVAULT | 4pYdJxnff6zUyhf68hafopAGqeVwBVMySZMzwaxhpump | 03 Dec, 01:12 | 1.3 h | $34.6K | $35.1K | $39.3K | $48.8K | $85.1K | 83 min
+HERMES | eBMbCr7BaU2kSV7Y95R6ayVhvycLSLRqKvUamGepump | 03 Dec, 09:06 | 4.2 h | $28.6K | $30.1K | $31.1K | $33.7K | $83.6K | 44 min
+CATACLYSM | 7j2U6CRPMCPPVQShsS1mVb1RQbc82g9fKNtVg6cLpump | 03 Dec, 05:23 | 5.4 h | $33.2K | $41.7K | $29.4K | $47.1K | $83.5K | 14 min
+? | AC5wyK4kKg4RxzaYa1jt1fgLhH7xNiHA9PJ67QJkpump | 03 Dec, 23:36 | 2.4 h | $28.2K | $29.9K | $33.0K | $23.8K | $81.6K | 132 min
+BONECAT | 4uSfQvUjAy9zQ5zrtjEGXNzcGwPfUe9igsgJvqfbpump | 03 Dec, 04:26 | 7.8 h | $28.3K | $35.0K | $40.1K | $59.7K | $79.6K | 13 min
+JELLYKIT | 6fZGmytn9TRPUwMYAxehRNpbo7AFDsKGT7dsGBpupump | 02 Dec, 10:40 | 41.5 h | $32.1K | $49.9K | $48.1K | $37.7K | $79.3K | 9 min
+PeFloor | 8CUGS3dN8g9WBY3QVsh6DwSXThdksYgJWpQ1XiYVpump | 04 Dec, 06:02 | 8.0 h | $30.7K | $34.3K | $40.6K | $33.9K | $78.9K | 19 min
+fomo | qosBcHiXzcpUvuKAvwTrib9YZ8VhNcNcwtLfxoHpump | 03 Dec, 10:13 | 5.3 h | $29.7K | $30.4K | $30.0K | $33.8K | $78.0K | 72 min
+SUZY | AUjM4bZpYBCSzsT4gLJUHfh61PJ4HnJXhCTenc15pump | 04 Dec, 02:28 | 8.8 h | $24.9K | $41.1K | $28.1K | $24.1K | $75.8K | 36 min
+SAFEBTC | 91Xo3cipjtJYinUhouLPZ5ijhG1uodZVWWvhWT97pump | 03 Dec, 15:11 | 7.0 h | $24.9K | $40.4K | $46.2K | $52.3K | $74.9K | 11 min
+MOOCHASU | DMkZu3avAR7Pbxp1Mu9SXZXs7ibxfMJuK1c58buHpump | 04 Dec, 02:28 | 8.6 h | $29.2K | $16.6K | $25.2K | $20.3K | $73.7K | 22 min
+FAIL | 92w19gtucgLnU1F697msVBVhFr4fnJ3FKHNWSut9EJwF | 02 Dec, 19:12 | 3.3 h | $32.9K | $39.8K | $18.7K | $43.6K | $72.5K | 13 min
+MEGACHUD | vzg24y29oHqfxJAGZWzhEThqC8z923TPK9rQJcJpump | 01 Dec, 12:11 | 1.0 h | $8.7K | $11.4K | $11.3K | $45.6K | $72.2K | 7 min
+Rockstar | 8eH4wZUbpL2gaS7pcwaeC7q85okTtX3Q6mmNghDjpump | 03 Dec, 06:24 | 2.8 h | $29.4K | $31.0K | $31.8K | $36.6K | $71.3K | 53 min
+GTA 6 | 2bGMg5hmEzEF1qQwBK6yb8m4ZtArBk8SxUmMKUfYpump | 04 Dec, 04:44 | 2.7 h | $30.5K | $33.2K | $32.1K | $34.2K | $71.1K | 31 min
+BUFFETT | 4gNFAoYRHHnUoUFscYBcCw15dtV6wfm31yJ1Nbqbpump | 03 Dec, 03:21 | 1.6 h | $30.0K | $34.2K | $25.6K | $43.7K | $70.4K | 15 min
+SBC | 3htCqLo5Yj1oRBsyei2jFc1AXB6wswdj9KaSEeeEpump | 02 Dec, 11:55 | 15.7 h | $30.2K | $38.9K | $45.6K | $1.5K | $69.3K | 8 min
+? | h649hRTwuLGWh68BzEq8EZqburVdLoiX8ckRcV3pump | 03 Dec, 01:07 | 2.0 h | $28.3K | $36.3K | $24.5K | $42.7K | $69.0K | 63 min
+TikTok US | dzyN1xKs2uqxUNKGuXbHwj5aQa8QSjSdEKQS79Epump | 03 Dec, 15:38 | 15.1 h | $30.0K | $30.5K | $31.0K | $35.4K | $68.5K | 39 min
+AIFIRED | AugyNydFTxNcHh2LHXxDahkvwLpas6UvXFoZqKtppump | 03 Dec, 14:36 | 30.8 h | $40.3K | $31.0K | $33.4K | $2.4K | $67.7K | 8 min
+SI | 4CojtjxHuk2eCeokxPYkteyNHMnc8hpnEhLRUeRepump | 02 Dec, 12:33 | 1.1 h | $30.6K | $47.9K | $52.9K | $28.3K | $67.0K | 4 min
+MrBeast | 3FXGSe9rN7JDfoMP5ksxbKjNZNh4kc1HoSeh1KYypump | 03 Dec, 14:35 | 1.6 h | $31.3K | $33.6K | $33.2K | $43.3K | $66.1K | 28 min
+米娅 | Br4QcT2XfmacEEvdxVE1CupJyU868HjPE7qfw7fDpump | 02 Dec, 17:24 | 25.4 h | $32.8K | $39.4K | $40.2K | $45.1K | $65.4K | 14 min
+SpaceX | DhpTiau7ZZWCaEvpuuGBJFqkXyDPxmY7dWhxBViLpump | 02 Dec, 22:14 | 3.5 h | $32.0K | $32.6K | $34.4K | $33.2K | $65.3K | 30 min
+Tesla | 5iF1T2EQPwC7xyCuYZp2LnRnMtLP2qXxXTPE56cKpump | 03 Dec, 19:50 | 5.4 h | $31.7K | $31.4K | $32.1K | $36.9K | $64.5K | 40 min
+ClownFlare | US89L73nrFbfssorTF8Yon9ZxKh5dzBY1WSwgMopump | 03 Dec, 20:27 | 3.2 h | $32.0K | $28.5K | $26.2K | $29.8K | $64.3K | 7 min
+Rockstar | 5tMKb4Pzd7QZp9pTasuH1xzQehrJgdgBuDB6U623pump | 03 Dec, 19:40 | 6.1 h | $30.3K | $31.6K | $31.7K | $31.7K | $63.6K | 60 min
+? | e5ZLydt8SXJBic3EVVkWxa2vh9Su6vc2dnJU61jpump | 03 Dec, 13:43 | 9.3 h | $29.2K | $29.5K | $29.2K | $31.4K | $63.1K | 43 min
+? | 8kVvtv5eiKsKXHMaVwHS7o5EDS1kexVjWVKXArPwpump | 01 Dec, 17:36 | 2.0 h | $43.1K | $57.6K | $19.6K | $20.7K | $62.6K | 2 min
+John | 6xPgth5SLHh9sAkrxMNZn3CdkgDCfV1ukdT5KVPkpump | 03 Dec, 03:46 | 2.6 d | $35.9K | $51.8K | $43.8K | $42.4K | $62.6K | 2 min
+PQB | 54JFD3gVokTwG8RQ4UoownHtGxv9MHFpt5jwxeyngmUD | 02 Dec, 01:42 | 9.3 h | $46.2K | $36.7K | $31.9K | $31.9K | $62.2K | 8 min
+? | HuCQrRhgYHAFGzRmJdf4GgqPs2mK7ucS7fkAgQQuxY6s | 02 Dec, 01:03 | 2.4 h | $47.5K | $41.0K | $40.7K | $41.1K | $62.0K | 0 min
+Samsung | pCuLoKcEkn9i19M2Sni4yr9dH5KdvC3zJ11E3N4pump | 03 Dec, 06:38 | 2.3 h | $31.4K | $31.7K | $31.6K | $37.6K | $60.8K | 21 min
+? | 147zMnzU9pzRtzUMBDuDoh1gTNpYESh6HKfALxLApump | 03 Dec, 18:09 | 10.2 h | $30.8K | $31.3K | $30.1K | $40.5K | $60.6K | 32 min
+? | 5brMMZ46BWUyFWmkvLowTfvfUG7m6vZ9ZP1PaKkdpump | 02 Dec, 13:49 | 4.2 h | $33.6K | $34.7K | $45.1K | $37.3K | $59.8K | 4 min
+
+late curve-age median 8.4 h
+check CraShG "not in coins"
+check 3hNCDP "not in coins"
+finished 2026-12-04 08:47:26 UTC (exit 0)

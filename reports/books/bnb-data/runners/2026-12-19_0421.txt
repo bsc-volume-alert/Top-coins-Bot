@@ -1,0 +1,22 @@
+job bnb1591 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-19 04:21:58 UTC
+TOP 3 RUNNERS · last 1 h to 04:21 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 13
+1. TOKENKEYS · 4.87x (04:17 → high 04:18) · mc $3K → $13K · now 2.20x · vol $12K · 37 buyers · 4 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x68a6b52991a8632fb15a6d5cf3470e515d457777
+   GMGN now: top 10 14.6% · bundlers 13.3% · snipers hold 13.9% · bots 26.4% · trap 0.4% · insiders/rats 0.4% · dev holds 3.4% · fresh 15.3% · holders 56
+   creator 0x0362a1bb: bought $91 · sold $0 · other launches 1 · name/ticker "TOKENKEYS" / TOKENKEYS
+   buyers in the run (37 checked, $6779): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 17 · $6041 | EXPERIENCED wallets new to this coin 20 · $737
+   X/Twitter: GMGN link TOKENKEYS_ · site [url]
+   early snipers (first 3 blocks) 15 wallets $914
+2. 问号小猫 · 4.10x (03:30 → high 04:02) · mc $3K → $13K · now 2.36x · vol $26K · 34 buyers · 51 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xbc5b26ddefe4c9cd019072cfc4a9f75a32fb7777
+   GMGN now: top 10 20.5% · bundlers 16.1% · snipers hold 11.8% · bots 29.2% · trap 2.5% · insiders/rats 0.0% · dev holds 1.4% · fresh 10.1% · holders 59
+   creator 0x724b060d: bought $45 · sold $0 · other launches 1 · name/ticker "问号小猫" / 问号小猫
+   buyers in the run (34 checked, $14083): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 23 · $12829 | EXPERIENCED wallets new to this coin 11 · $1254
+   X/Twitter: GMGN link i/web/status/2134129241377878402 · site [url]
+   early snipers (first 3 blocks) 4 wallets $824
+3. 老六 · 3.17x (03:47 → high 03:53) · mc $3K → $10K · now 1.63x · vol $30K · 32 buyers · 34 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xa80f089a936c9d659472cea6ac78009a163b7777
+   GMGN now: top 10 18.7% · bundlers 3.3% · snipers hold 0.0% · bots 11.0% · trap 2.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.1% · holders 54
+   creator 0x1f855e39: bought $49 · sold $0 · other launches 206 · name/ticker "柴犬老六" / 老六
+   buyers in the run (32 checked, $15869): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $14950 | EXPERIENCED wallets new to this coin 7 · $919
+   X/Twitter: GMGN link i/web/status/2134133562815524907 · site [url]
+   early snipers (first 3 blocks) 2 wallets $349
+
+finished 2026-12-19 04:22:03 UTC (exit 0)

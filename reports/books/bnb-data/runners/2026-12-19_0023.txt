@@ -1,0 +1,22 @@
+job bnb1492 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-19 00:23:27 UTC
+TOP 3 RUNNERS · last 1 h to 00:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 13
+1. Plink · 11.63x (00:11 → high 00:15) · mc $3K → $30K · now 1.29x · vol $52K · 187 buyers · 12 min old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0xc423edb39a6ca119d747b0ed5174e532dc2e7777
+   GMGN now: top 10 21.4% · bundlers 1.6% · snipers hold 0.0% · bots 17.5% · trap 2.1% · insiders/rats 0.7% · dev holds 0.0% · fresh 0.3% · holders 87
+   creator 0xabf2f388: bought $77 · sold $0 · other launches 1 · name/ticker "Plink" / Plink
+   buyers in the run (40 checked, $16600): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $14091 | EXPERIENCED wallets new to this coin 22 · $2509
+   X/Twitter: GMGN link Plinkdotfun · site [url]
+   early snipers (first 3 blocks) 9 wallets $1031
+2. goat · 9.40x (00:01 → high 00:20) · mc $3K → $24K · now 7.75x · vol $45K · 85 buyers · 22 min old · flap · CAUGHT: NO — refused at the buy checks — price already 199% above the signal (max 30%) · 0x91acc7cf552ca9b435c166bda41d81a3a2e37777
+   GMGN now: top 10 24.4% · bundlers 24.2% · snipers hold 14.5% · bots 41.5% · trap 5.3% · insiders/rats 0.0% · dev holds 1.9% · fresh 12.8% · holders 178
+   creator 0x90497450: bought $50 · sold $0 · other launches 1 · name/ticker "goat" / goat
+   buyers in the run (40 checked, $16703): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 10 · $14605 | EXPERIENCED wallets new to this coin 30 · $2098
+   X/Twitter: GMGN link goataifun/status/2134076511422726261 · site [url]
+   early snipers (first 3 blocks) 27 wallets $4444
+3. 黄邵玲 · 6.43x (23:54 → high 00:04) · mc $3K → $21K · now 2.02x · vol $45K · 26 buyers · 235.7 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x2d5846f25a79bdd7e46062f5c3c511640c877777
+   GMGN now: top 10 26.0% · bundlers 3.4% · snipers hold 0.0% · bots 24.9% · trap 1.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.3% · holders 2108
+   creator 0x90497450: bought $0 · sold $0 · other launches 1 · name/ticker "为黄邵玲发声" / 黄邵玲
+   buyers in the run (26 checked, $23765): RETURNING (bought this coin before) 1 · $8 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 20 · $22598 | EXPERIENCED wallets new to this coin 5 · $1159
+   X/Twitter: GMGN link CrissenaBurdine/status/2130519288515858689 · site [url]
+   early snipers (first 3 blocks) 0 wallets $0
+
+finished 2026-12-19 00:23:31 UTC (exit 0)

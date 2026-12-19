@@ -1,0 +1,197 @@
+job bnb1200 · bnb_remote.mjs DB botstatus 159.223.121.179 · started 2026-12-17 16:20:53 UTC
+{
+ "version": "bnb-0.1.0",
+ "mode": "ARMED — real orders",
+ "at": "2026-12-17T16:20:51.897Z",
+ "upMin": 112.6,
+ "bnbUsd": 439.92,
+ "feed": {
+  "blocks": 15014,
+  "live": 15014,
+  "history": 0,
+  "liveAgeMs": {
+   "p50": 200,
+   "p95": 400,
+   "p99": 700
+  },
+  "behind": 0,
+  "reorgs": 0,
+  "retries": 493,
+  "errors": {
+   "notready": 490,
+   "rate": 3
+  },
+  "csHealthy": true,
+  "csDrops": 0,
+  "csStalls": 0,
+  "alcBlocks": 0,
+  "fallbackOn": false,
+  "fallbackMs": 0,
+  "lastBlock": 139904227,
+  "lastEmitAgoMs": 133
+ },
+ "usage": {
+  "chainstackRequests": 19995,
+  "alchemyCU": 120,
+  "publicnode": 0,
+  "errors": {}
+ },
+ "decoded": {
+  "flap": {
+   "buy": 38060,
+   "sell": 15014,
+   "create": 852,
+   "curve": 852,
+   "thresh": 852,
+   "version": 852,
+   "quote": 852,
+   "migrator": 852,
+   "tax": 850,
+   "grad": 7
+  },
+  "v2": 273950,
+  "bad": 0,
+  "unknownFlap": {}
+ },
+ "trades": {
+  "trades": 53074,
+  "usd": 1916548.706397881,
+  "unpriced": 1858,
+  "untrusted": 1058,
+  "unknownQuote": 800,
+  "creates": 852,
+  "grads": 7,
+  "v2tracked": 83160,
+  "perMin": []
+ },
+ "tokens": {
+  "known": 89186,
+  "seenCreated": 87408,
+  "quoteKnown": 87408,
+  "graduated": 429
+ },
+ "fastCoins": [
+  {
+   "token": "0xf15e27d17351a1817fef895e6675b6bab1b07777",
+   "sym": "BRRRRR",
+   "vol5m": 32812,
+   "buyers5m": 127,
+   "mcUsd": 14987
+  },
+  {
+   "token": "0x94208c80368e2c43e5b35ce29e8f54b8cbe27777",
+   "sym": "羊百万",
+   "vol5m": 4402,
+   "buyers5m": 20,
+   "mcUsd": 325294
+  },
+  {
+   "token": "0xf1c0fb0671791f4469ce22e512349650a9117777",
+   "sym": "山山与 Punch",
+   "vol5m": 2980,
+   "buyers5m": 9,
+   "mcUsd": 3012
+  },
+  {
+   "token": "0x7533293b6f8ab7e38b017742e20c4e03911d7777",
+   "sym": "羊你一生",
+   "vol5m": 2611,
+   "buyers5m": 18,
+   "mcUsd": 40316
+  },
+  {
+   "token": "0x6b32d3d78e6dc5645b340f56de240efead457777",
+   "sym": "BRRRRR",
+   "vol5m": 2415,
+   "buyers5m": 4,
+   "mcUsd": 3121
+  }
+ ],
+ "reorgs": [],
+ "engine": {
+  "signals": 111,
+  "eligible": 0,
+  "blocked": {
+   "coin under 30 min old": 93,
+   "day-loss limit": 18
+  },
+  "coins": 135,
+  "ready": true
+ },
+ "applyErrors": {
+  "n": 0,
+  "last": null
+ },
+ "trader": {
+  "armed": true,
+  "paused": null,
+  "bal": 0.058532754234635914,
+  "address": "0xab915b2c2d13aeffe568be36b4171ecf65ac3916",
+  "dayPnl": -0.4308406776805146,
+  "open": null,
+  "isolated": null,
+  "isolateOn": false,
+  "opens": [],
+  "slots": 5
+ },
+ "gmgn": {
+  "ok": 0,
+  "fail": 0,
+  "lastErr": null,
+  "lastMs": null,
+  "lastAt": null,
+  "key": true
+ },
+ "x": {
+  "calls": 222,
+  "posts": 5,
+  "links": 1,
+  "errors": 3,
+  "lastErr": "The operation was aborted due to timeout",
+  "lastOk": 1797524446560,
+  "day": "2026-12-17",
+  "usd": 0.29835000000000184,
+  "paused": null,
+  "stream": "connected",
+  "streamSince": 1797523371887,
+  "streamLast": 1797524445861,
+  "lastPostDelayMs": 225,
+  "streamDrops": 2,
+  "watching": [
+   "cz_binance",
+   "heyibinance",
+   "binance",
+   "BNBCHAIN",
+   "_RichardTeng",
+   "fourdotmemezh",
+   "four_meme_",
+   "flap_sh",
+   "yzilabs",
+   "BinanceWallet"
+  ]
+ }
+}
+
+finished 2026-12-17 16:20:54 UTC (exit 0)
+job bnb1201 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-17 16:22:07 UTC
+TOP 3 RUNNERS · last 1 h to 16:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 20
+1. YZ · 17.87x (15:47 → high 15:47) · mc $3K → $48K · now 0.54x · vol $18K · 142 buyers · 35 min old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x8b03369ced70662b26b06cbf5f771e00b2e67777
+   GMGN now: top 10 1.2% · bundlers 0.0% · snipers hold 0.6% · bots 1.2% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.2% · holders 12
+   creator 0x588e21cb: bought $0 · sold $0 · other launches 1 · name/ticker "YZai Labs" / YZ
+   buyers in the run (40 checked, $3442): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 40 · $3442 | EXPERIENCED wallets new to this coin 0 · $0
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 61 wallets $4172
+2. 你放羊过来 · 11.40x (15:48 → high 15:51) · mc $3K → $36K · now 11.40x · vol $30K · 29 buyers · 34 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xce257a2d3af5b854c918781309bb57e1bff47777
+   GMGN now: top 10 14.4% · bundlers 10.7% · snipers hold 0.0% · bots 35.6% · trap 1.5% · insiders/rats 0.3% · dev holds 0.0% · fresh 6.8% · holders 323
+   creator 0x1f855e39: bought $40 · sold $0 · other launches 163 · name/ticker "你放羊过来" / 你放羊过来
+   buyers in the run (29 checked, $19713): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $18481 | EXPERIENCED wallets new to this coin 11 · $1232
+   X/Twitter: GMGN link i/web/status/2133590035354300833
+   early snipers (first 3 blocks) 2 wallets $189
+3. BRRRRR · 11.00x (16:18 → high 16:20) · mc $3K → $28K · now 6.43x · vol $38K · 155 buyers · 4 min old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0xf15e27d17351a1817fef895e6675b6bab1b07777
+   GMGN now: top 10 21.6% · bundlers 33.4% · snipers hold 20.1% · bots 43.3% · trap 0.6% · insiders/rats 0.6% · dev holds 0.0% · fresh 12.6% · holders 168
+   creator 0x3ea5952d: bought $0 · sold $0 · other launches 6 · name/ticker "Haha Money Printer Go Brrrrr" / BRRRRR
+   buyers in the run (40 checked, $13579): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $11634 | EXPERIENCED wallets new to this coin 18 · $1945
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 20 wallets $1219
+
+finished 2026-12-17 16:22:12 UTC (exit 0)

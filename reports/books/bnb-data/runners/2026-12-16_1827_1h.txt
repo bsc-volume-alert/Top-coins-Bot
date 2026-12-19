@@ -1,0 +1,13 @@
+job bnb0554 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-16 18:27:01 UTC
+TOP 3 RUNNERS · last 1 h to 18:27 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 8
+1. 恩皮西 · 1.71x (17:27 → high 17:37) · mc $58K → $99K · now 1.42x · vol $24K · 69 buyers · 10.2 h old · v2 · CAUGHT: NO — signal refused — already bought 1 times today · 0xb4230d77bc9b3c520e7fe7dbf6144832c19a7777
+   GMGN now: top 10 27.2% · bundlers 1.3% · snipers hold 0.0% · bots 56.4% · trap 17.7% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.5% · holders 416
+   window buyers checked 40: fresh wallets (≤5 tx ever) 14/40 · returning (traded it before the window) 15/40 · early snipers (first 3 blocks) 3 wallets $65
+2. STEALTH · 1.66x (17:34 → high 17:52) · mc $94K → $156K · now 1.43x · vol $9K · 24 buyers · 19.7 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xdd7c7e365709b68f0223347298a2f2623bff7777
+   GMGN now: top 10 24.5% · bundlers 3.0% · snipers hold 0.0% · bots 26.2% · trap 72.4% · insiders/rats 25.5% · dev holds 0.0% · fresh 9.0% · holders 224
+   window buyers checked 24: fresh wallets (≤5 tx ever) 19/24 · returning (traded it before the window) 10/24 · early snipers (first 3 blocks) 54 wallets $4626
+3. 币安不打羊 · 1.25x (17:27 → high 18:05) · mc $185K → $231K · now 1.11x · vol $10K · 34 buyers · 34.6 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xc1712b695b8db171207735beea4f9896f03a7777
+   GMGN now: top 10 15.1% · bundlers 0.3% · snipers hold 0.0% · bots 2.4% · trap 24.4% · insiders/rats 4.5% · dev holds 0.0% · fresh 7.9% · holders 613279
+   window buyers checked 34: fresh wallets (≤5 tx ever) 7/34 · returning (traded it before the window) 25/34 · early snipers (first 3 blocks) 0 wallets $0
+
+finished 2026-12-16 18:27:09 UTC (exit 0)

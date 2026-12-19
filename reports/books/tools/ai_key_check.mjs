@@ -1,0 +1,9 @@
+// READ-ONLY check (owner 9 Dec 2026 19:31 UK: "saved"): is an AI model key on the server and does it work? Prints ONLY: present yes/no, the
+// key's length, and the result of one tiny test request (a few tokens). The key itself is never printed, logged or returned.
+import { readFileSync } from "node:fs";
+let key = null, lines = 0; try { const t = readFileSync("/root/older/.env", "utf8"); const all = t.match(/^\s*(?:export\s+)?ANTHROPIC_API_KEY\s*=.*$/gm) || []; lines = all.length; const m = t.match(/^\s*(?:export\s+)?ANTHROPIC_API_KEY\s*=\s*["']?([^"'\s#]+)/m); if (m) key = m[1]; } catch (e) { console.log("settings file not readable:", e.code || "error"); }
+console.log("AI key line in the server settings:", lines ? "present (" + lines + " line" + (lines > 1 ? "s" : "") + ")" : "NOT FOUND"); if (!key) process.exit(0);
+console.log("key length:", key.length, "· starts with the expected sk-ant- prefix:", key.startsWith("sk-ant-") ? "yes" : "NO");
+for (const model of ["claude-haiku-5-5", "claude-sonnet-5-5"]) { const t0 = Date.now();
+  try { const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", signal: AbortSignal.timeout(20000), headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" }, body: JSON.stringify({ model, max_tokens: 8, messages: [{ role: "user", content: "Reply with the single word: ok" }] }) });
+    const j = await r.json().catch(() => ({})); console.log(`test request (${model}): HTTP ${r.status} in ${Date.now() - t0} ms ·`, r.ok ? "answer: " + JSON.stringify(j.content?.[0]?.text || "").slice(0, 30) + " · tokens in/out " + j.usage?.input_tokens + "/" + j.usage?.output_tokens : "error: " + String(j.error?.type || "") + " — " + String(j.error?.message || "").replace(/sk-ant-\S+/g, "[key]").slice(0, 160)); if (r.ok) break; } catch (e) { console.log(`test request (${model}): failed — ${String(e.name)} ${String(e.message).slice(0, 80)}`); } }

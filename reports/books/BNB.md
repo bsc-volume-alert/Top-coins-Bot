@@ -1,0 +1,257 @@
+# BNB — the BNB Chain CONFIRM bot (paper first)
+
+Owner's brief: 4 Dec 2026 19:42 UK (same CONFIRM cards/page/books as Solana, paper record of every book, no wallet until reviewed).
+
+## 5 Dec 2026 16:19–16:29 UK — first probes (jobs bnb1205a = tools/bnb_probe.mjs, bnb1205b = tools/bnb_pads.mjs; printouts on older-data jobs/)
+- **GMGN answers for chain=bsc on our existing key**: 18 calls, 0 errors, 0 refusals, token info in ~110 ms. Same blocks as Solana: stat (top_10_holder_rate, top_bundler_trader_percentage, top_rat_trader_percentage, fresh_wallet_rate, top70_sniper_hold_rate, dev_team_hold_rate), wallet_tags_stat (sniper/bundler/fresh/rat wallets), total_fee + trade_fee, holder_count, launchpad, launchpad_status, launchpad_progress. Security adds is_honeypot, buy_tax, sell_tax (2–3% seen on Four.meme coins), blacklist.
+- **Fees are in BNB and small**: an 18-min coin 0.0007, a 56-min coin with 3,657 holders 0.0103, a 12-hour coin with 23,275 holders 0.0191. Solana's "fees ≥ 2" style bars cannot be copied — set BNB fee bars from recorded data.
+- **Empty-looking readings exist here too**: the 18-min coin (37 holders) read top 10 0.67%, bundlers 0, snipers 0 — treat as "not read yet" as on Solana.
+- **Launchpad share (GMGN labels)**: newest 60 coins: flap 42 (70%), fourmeme 18 (30%), ≈7,800 new coins a day at that pace. Graduated list: flap 58 of 60. Coins under 24 h old in the top 100 by 24h volume: flap 15, fourmeme 1, stoxes_tax 1. Top 100 by 1h volume, all ages: flap 43 + flap_pool_launch 6, fourmeme 12, geniusfun 1, brew 1, openfour 1, gang 1, pangea 1, stoxes_tax 1 (rest are ordinary PancakeSwap/Uniswap pools). **Flap is the main launchpad now; Four.meme second; the others are 1 coin each.**
+- **Four.meme contract load** (0x5c95…762b, 15-min window Sat 16:18 UTC): 270 logs → ~26,000 a day, 853 bytes each → ~27M NodeReal units a month by websocket. Far below the 0.5–2M events/day guessed on 4 Dec. One window only; other Four.meme contracts (OpenFour, tax tokens) not counted.
+- **Free RPCs from the droplet**: bsc-rpc.publicnode.com and bsc.drpc.org answer eth_getLogs for a named contract (not chain-wide); bsc-dataseed refuses logs; 1rpc, llamarpc, ankr no.
+- **GMGN /v1/trenches chain=bsc** (2 units) lists the newest coins of every launchpad with holders, bundler rate, fresh rate, taxes, launchpad — a discovery route that needs no node.
+- Old BNB droplet 165.227.169.96: not checked (no DigitalOcean access from the session).
+
+## Open
+- Owner to confirm scope: Flap + Four.meme (recommended 5 Dec) and same droplet.
+- Flap contract address and events to be read from chain before the recorder is written.
+
+## 5 Dec 2026 17:22–17:25 UK — same check on Robinhood Chain and Ethereum (tools/chain_pads.mjs; jobs pads1205rh, pads1205eth)
+- **Robinhood Chain (GMGN chain name `robinhood`)**: GMGN answers with the same fields (top 10, bundlers, snipers, insiders, fresh, total_fee, launchpad, progress, honeypot, taxes); 10 calls, 0 errors. Launchpad labels seen: longxyz, pons / pons_v2 / pons_v3, flap, clanker, bankr, o1, noxa, lift, pangea. GMGN's new-coin list held only 60 coins over 16 h (longxyz 41, flap 12, clanker 4, bankr 2, o1 1) and **no Pons coin at all**, while pons_v2 is the biggest launchpad label in the top 100 by 1h volume (20, + pons_v3 3, pons 2; longxyz 7). So GMGN's new-coin list cannot be the discovery route for Pons — Pons needs its own contract events. Some clanker rows carry nonsense market caps (up to $6e15): market cap must come from our own maths.
+- **Ethereum (`eth`)**: fields answer, but there is no launchpad market: 14 new coins in 14 h on GMGN's list (8 Uniswap v2 pools, 5 clanker, 1 v3); one of the two coins read was a honeypot with a 5.3% sell tax. 3 of 8 list calls were refused ("rate limited") while the Solana bot was using the shared key — the shared free allowance is not enough for a second chain.
+
+## 6 Dec 2026 13:24–13:32 UK — owner's idea: "dev invests big → better chance; enter in the first 1–2 minutes; out at a loss, sell at 2x"
+Tools: bnb_devstudy.mjs (Four.meme, job bnbdev1206a), flap_find.mjs (job flapfind1206), flap_devstudy.mjs (Flap, job flapdev1206a). Chain events only, free RPC.
+- **Flap portal confirmed**: 0xe2ce6ab80874fa9fa2aae65d277dd6b8e65c9de0. Events matched by name: TokenCreated(uint256,address,uint256,address,string,string,string), TokenBought / TokenSold(uint256 ts,address token,address who,uint256 amount,uint256 eth,uint256 fee,uint256 postPrice), LaunchedToDEX(address,address,uint256,uint256), FlapTokenTaxSet(address,uint256). Load ≈ 905,000 logs a day (685 MB a day as websocket messages ≈ 820M NodeReal units a month → poll logs instead). ≈ 7,100–11,600 coins a day.
+- **Four.meme events matched by name**: TokenCreate(address,address,uint256,string,string,uint256,uint256,uint256), TokenPurchase / TokenSale(address token,address account,uint256 price,uint256 amount,uint256 cost,uint256 fee,uint256 offers,uint256 funds). 24 h: 1,377 coins, only 15 had 5+ buyers at 60 s, 15 had a dev buy of 3%+ — too few to test anything. Four.meme (this contract) is nearly dead for first-minute trading.
+- **Flap, 1,788 coins created 05:30–11:30 UTC Sun 6 Dec, each followed 2 h. Entry at 60 s if 5+ buyers; sell at 2x; stop −30% filled at the crossing trade; price only, before costs:**
+  - dev 3%+: 313 coins, 116 entered, 11 hit 2x (9%), 30 stopped (26%), 75 neither; average −5.9% (−10.6% after an assumed 5% round trip).
+  - dev under 3%: 1,475 coins, 53 entered, 4 hit 2x (8%), 11 stopped (21%); average −7.5%.
+  - By size (entered / 2x): 1–3% 40 / 3; 3–6% 57 / 5; 6–10% 32 / 3; 10–20% 16 / 2; 20%+ 11 / 1. No bucket is positive at 60 s with the −30% stop. Entry at 120 s is worse (dev 3%+: 134 entered, 5 hit 2x = 4%, average −8.5%).
+  - **Where dev size does matter**: getting any action (5+ buyers at 60 s: 37% of dev-3%+ coins vs 3.6% of the rest) and launching to DEX (11 of 313 = 3.5% vs 3 of 1,475 = 0.2%; dev 20%+: 6 of 21).
+  - Dev sold before the 60 s entry: 6 entered, 0 hit 2x. Buyers at 60 s: 5–9 → 4% hit 2x (89 coins); 10–24 → 12% (78 coins).
+  - Stop fills median 0.69x; median 179 s from entry to the stop, 214 s to the 2x. Median best multiple of an entered coin: 1.01x — most coins simply die flat.
+- Verdict so far (one 8-hour Sunday window, 116 entries): dev size alone does not make a 2x-or-stop trade pay on Flap; it does mark the coins that reach the DEX. Not yet tested: holding dev-10%+ coins to the DEX launch, earlier entry (10–30 s), buyers-at-60-s bars of 10+, weekday hours.
+
+## 6 Dec 2026 14:55 UK — JOB CHANNEL STUCK (caused by this work)
+- Job flap2_1206a (tools/flap_study2.mjs, 576000 blocks = 72 h of Flap logs, ~3.3M logs) started 14:55:09 UTC and never returned: older-data still shows jobs/flap2_1206a.txt.tmp with only the start line 40 minutes later, past the 15-minute limit. The follow-up job flap2_1206b (192000 blocks) queued at 15:28 UTC was not picked up. The bot itself kept running and publishing (state 15:12:53 UTC, log lines 15:13 UTC, publishes 15:17 and 15:25 UTC).
+- Cause not established (no shell on the droplet from the session). Lesson: keep chain-scan jobs to about 64000 blocks (the 8-hour Flap run finished in 42 s) and split longer windows into several jobs.
+- No results from flap_study2 yet. Nothing in it has been verified beyond the syntax check.
+
+## 6 Dec 2026 15:51 UK — CORRECTION + first grid results (job flap2_1206c, tools/flap_study2.mjs, 24 h)
+- **The job channel was never jammed.** The 72 h job died without a result (cause unknown; only its start line was published) and the re-run line was replaced 15 s later by another chat's job (box1527), so it never ran. Lesson: after pushing a job line, confirm it was picked up; several chats share next.txt. The 24 h run took 94 s and 158 MB.
+- Window Sat 5 Dec 15:48 → Sun 6 Dec 15:49 UTC; 3,631 Flap coins with 6 h to follow; 23 launched to DEX. Tax values (hundredths of a percent, unit not confirmed against Flap's docs): 10% × 1,211 coins, 9% × 818, 1% × 721, 4% × 372, 2% × 299; every big runner had 1–4%. "Net" = own tax both ways + an ASSUMED 1% fee both ways; price impact of our own buy NOT included.
+- **Exit A (2x or −30% stop, 2 h)**: negative in almost every cell (−3% to −9% net on the large cells). Best: 60 s · 10+ buyers · dev 3–10% not sold: 46 trades, 28% hit 2x, 37% stopped, +7% net.
+- **Exit C (hold; −50% stop; else last curve price in 6 h)** — the only place a clear positive average shows, and only for big dev buys: 5+ buyers · dev 10%+ not sold: entry 20 s 31 trades +53% net (median −18%); 30 s 34 trades +46% (median −25%); 60 s 39 trades +38% (median −12%); 120 s 44 trades +35% (median −6%). 15–19% of them launched to DEX, 9–13% reached 5x+. Dev 3–10%: −2% to −9%. These cells are largely the SAME ~40 coins; the average rests on about 4–6 winners in 18 hours.
+- **Exit D (half at 2x, rest 50% trail, 6 h)**: dev 10%+ not sold · 5+ buyers: +9% to +14% net.
+- **Does a big dev buy mark runners?** Of the 18 coins that reached 5x+ after a 30 s entry: 44% had dev 3%+ (13% of all coins), 17% had dev 10%+ (3% of all coins), none had the dev sell inside 30 s. But 56% had a dev buy under 3%, including the four biggest ($FINE, QXM, 小鼠航天员, GrokBot: 1–4 buyers at 30 s).
+- **Twitter link**: launch details readable for only 115 of 262 coins (public IPFS gateways); 100 of the 115 had a Twitter link, so the link alone does not separate anything (the 15 without are too few to judge). Details are often copied from Solana coins (first file read said createdOn pump.fun). Follower count of the linked account is the untested part.
+- By day: Sat pm 16 trades, Sun am 142 — no weekday data yet.
+- Verdict: nothing proven profitable. Candidate to test on more days: dev 10%+ not sold · 5+ buyers · entry 20–60 s · hold with a 50% stop (or half at 2x + trail).
+
+## 6 Dec 2026 16:11–16:40 UK — owner: "find a profitable strategy within the first 60 seconds, with a 20% stop loss"
+Tool tools/flap_rows.mjs (one row per coin and entry time, 30 s and 60 s, with first-minute features and six exits). Rows saved in reports/books/bnb-data/ with the analysis scripts (an.js, search.js, final.js — they read ./out/fr0.txt and fr1.txt).
+- **Free history is about 2 days.** Jobs for windows older than ~Fri 4 Dec 03:00 UTC returned 0 logs (the free public nodes do not keep older logs). Data used: Fri 4 Dec 03:00–10:00 UTC (403 rows, partial day) and Sat 5 Dec 10:12 → Sun 6 Dec 10:13 UTC (1,156 rows). More days need either a daily collection going forward (free) or an archive-node key.
+- Net = own tax both ways + ASSUMED 1% fee both ways; price impact of our own buy NOT included. A 20% stop fills at a median 0.79x.
+- **20% stop + a fixed target (1.5x / 2x / 3x): nothing works.** Every coin with 5+ buyers at 60 s: −8% to −10% (519 trades). About 7% of entered coins double inside 2 h, 32% hit the stop, the rest fade. ~25,000 rule × exit combinations searched (up to three conditions from 36): the best 40 found on Saturday averaged −3% on Friday (11 of 33 positive); the best 40 found on Friday averaged −6% on Saturday (0 of 40 positive).
+- **Dev size with a 20% stop does not hold over the two days.** Dev 10%+ not sold · 5+ buyers · 30 s (94 trades): 2x target −12%; hold +0% (−7% without its best trade). 60 s (106 trades): hold −1%; 50% stop hold +4% (−4% without the best). Saturday's +38–53% (50% stop) was one day; Friday was negative.
+- **One candidate is positive on both days** (found with both days in view, so NOT an independent test): entry 30 s · no other buys in the creation block · price already ≥ 1.2x the first trade · at least 2 sells so far · exit: 20% stop, otherwise hold to the DEX launch / 6 h. 79 trades: +41% net average, +30% without the best trade, +12% without the best three; Fri 22 trades +54%, Sat 57 trades +35%. The stop is hit in 85% of trades (typical loss −24% after costs); 10 winners of 79, 11 reached the DEX. Same rule at 60 s: 84 trades, +26%, −0% without the best three. With dev 3%+ added: 56 trades +40% (0% without the best three); with dev under 3%: 23 trades +41% (−24% without the best three).
+- Next: forward test on days the rule has never seen (collect one day of rows per day), then decide on a paper book.
+
+## 6 Dec 2026 22:21–22:30 UK — Twitter link on the candidate rule + first look at unseen hours (job fr_tw1; rows in bnb-data/flap_rows_2026-12-06_sun_tw.txt)
+- Window: coins created Sat 5 Dec 16:21 → Sun 6 Dec 16:22 UTC. Candidate rule (30 s · no same-block buys · price ≥ 1.2x first · sells ≥ 2 · 20% stop, else hold): 68 trades, +16% net, 4 winners (ALM 8.6x, QUANTUM 8.3x, Mousetronauts 7.8x, 金铲子 6.1x).
+- **UNSEEN hours (Sun 11:00–16:00 UTC, not used to build the rule): 26 trades, 0 winners, −26% average** (50% stop: −38%). Hours already used: 40 trades, +45%. With a true 13% win rate, 26 straight losers has about a 3% chance — first out-of-sample evidence is against the rule. Five hours only.
+- **Twitter link**: launch details could be read for only 24 of the 68 coins (public IPFS gateways fail about two times in three). Of the 24: 19 link to a single tweet, 3 to an account, 2 have no link. Too few to judge (1 winner among the 22 with a link). The link is usually a tweet, so a follower rule would apply to the tweet's author. Reliable reading needs GMGN's token info (link block) or reading the details at launch time in a live recorder.
+
+## 14 Dec 2026 17:20 UK — BNB NEWS-BURST COPY: plan + ChatGPT review checked (owner's brief 16:52 UK; nothing built, nothing pushed to the bot)
+- Plan sent 16:5x UK: copy the Solana news-burst bot (release 891a153, books/exits/limits/website c812973) to BNB at the same USD values (0.05 SOL = $2.85; +15 SOL = $855; +20 SOL = $1,140), own wallet/folder /root/bnb-burst/pm2 apps/ports 8795–8796, Alchemy feed cost test first. Owner added: hourly health update (Alchemy, GMGN, rates/limits, release, top 3 / bottom 3, website link).
+- ChatGPT review (pasted 17:15 UK) checked against the data:
+  - Solana ledger kq0369v (16:08 UTC): recounted 156 trades, 38 won, −0.098 SOL — matches. Data that day 169.8 GB ≈ $12.74. No proven edge yet.
+  - Flap rows 5 Dec (flap_rows_2026-12-05_sat.txt), coins with 5+ buyers at 60 s: 390 rows, quote flag non-BNB 251 (64%), BNB 139. Matches. Same fault as the Oct BSC tracker ($395T market cap). Decoder must carry quote token + decimals + USD per trade; unknown quote → no entry.
+  - CORRECTION: tax on those 390 active coins: 1% 326, 2% 26, 3% 16, 1.5% 3, 4% 8, 5% 10, 0% 1, 10% 0. The "10% × 1,211 coins" line of 6 Dec (flap_study2, all launches) is not supported by these rows and is probably a unit misread — do not quote it again until re-measured.
+  - Accepted as correct: PancakeSwap V3/Infinity standard routers do not support fee-on-transfer tokens (route check per coin + migration-while-held test); V3 Swap event has two extra protocol-fee fields; buyer ≠ tx sender in general (four.meme buys for a recipient); one wallet = sequential nonces (persistent nonce/tx manager; start with few slots); honeypot/adjustable-tax checks and a stateful buy→approve→sell simulation; per-bot GMGN budget; fully-loaded P&L (data + gas + failed orders) on the page; 35% trail loses money on a 1.5x peak (0.975x gross).
+  - Cost (Alchemy PAYG $0.50/M CU first 300M): getLogs once a second ≈ $78/month, websocket logs ≈ $385–504/month; getLogs adds ~0.5 s average wait. To be measured, not assumed.
+- Open for the owner: tax limit, slots at start, loss limit for the first days, BNB withdrawal address, same server vs separate.
+
+## 15 Dec 2026 00:02–00:35 UK — PHASE 1 (feed testing) — owner's brief 00:02 UK; status: tools ready, WAITING FOR CREDENTIALS
+Rules kept: Solana bot untouched (no code/config/restart); BNB only in /root/bnb-burst; probes run as their own niced pm2 app "bnb-probe"
+(memory-capped, no auto-restart) so the shared job queue is used only for short start/report jobs; job ids "bnb…", queue checked free first.
+**MEASURED — server baseline (job bnb0001, 00:04–00:05 UTC, 64 s sample)**
+- DigitalOcean NYC1, 2 cores, 3.9 GB RAM (1.44 GB available), disk 17% used. CPU busy 52% of both cores: `older` 47% avg (peaks >100%), 1.2 GB;
+  Solana `burst` 31% avg (peak 54%), 533 MB; `burst-view` 13%. Network in 2.9 MB/s (Solana gRPC feed).
+- Solana bot: armed, feed delay p50/p95/p99 0 ms, 0 reconnects. Its RPC is Helius; Alchemy is used only for its gRPC feed.
+- Ports 8795–8797 free; /root/bnb-burst did not exist; no BNB credentials on the server. Node 22.23.3 (built-in WebSocket), pm2 7.0.4.
+- Headroom ≈ 1 core and 1.4 GB. A full-receipt feed or chain-wide websocket could compete with `older` + `burst` → probe guard stops heavy
+  feeds at >75% host CPU, >380 MB own memory, >2 s event-loop delay, or Solana feed p95 above max(2×baseline, baseline+150 ms) for 30 s.
+**BUILT (not yet run on BSC — no credentials)**
+- tools/bnb_feedprobe.mjs — six feeds side by side over the same blocks: A Alchemy websocket logs (own cap 2.5M CU), B Alchemy 1-s getLogs
+  polling, C1 Alchemy newHeads→getLogs(blockHash), C2 Alchemy newHeads→getBlockReceipts (5-min window), D1 Chainstack newHeads→getLogs,
+  D2 Chainstack newHeads→getBlockReceipts (5-min window). Per feed: logs, missing, duplicates, late, back-filled, delay vs the first feed and vs
+  block time (BEP-520 ms from header), launchpad-trade delay and count >1.5 s, busiest-5-minute p95, call latency, bytes. Forced BNB-only websocket
+  interruption at 30 min with automatic gap back-fill (back-filled logs are marked and can never be treated as live). Rolling REFERENCE ~60
+  blocks behind the head (inside Chainstack's 127-block non-archive window): Alchemy + Chainstack topic getLogs + publicnode address getLogs for
+  Flap/Four.meme — union = reference; logs seen by only one reference source are counted, so two providers agreeing is not taken as proof.
+  Spend caps: Alchemy 8M CU total (~$4), Chainstack 150K RU. Tested end-to-end on a local mock chain (3 mock providers, one lossy): caught the
+  28 deliberately dropped logs (14 launchpad trades), measured the forced drop (~1 s down, 96 logs back-filled), 0 false misses.
+- Topics: Flap TokenCreated/Bought/Sold/LaunchedToDEX/QuoteSet/TaxSet, Four.meme TokenCreate/Purchase/Sale/LiquidityAdded, Pancake V2 Swap +
+  PairCreated, Pancake V3 Swap (with the 2 protocol-fee fields, 0x19b47279…) + PoolCreated — all match the prefixes of our earlier working tools.
+  Infinity CL Swap 0x04206ad2… / Initialize 0x426cc62f… / Bin Swap 0xeb86ab4f… computed from the published interfaces, NOT yet seen live.
+- tools/bnb_keydrop.mjs + bnb-keys/: server-side RSA-3072 key pair (job bnb0002, fingerprint 3eb8f5a7a9bf6625; private half only in
+  /root/bnb-burst/.keydrop). Keys are encrypted with bnb-keys/server_public.pem and only ciphertext is committed; "apply" writes /root/bnb-burst/.env.
+**VERIFIED TERMS (vendor pages, 15 Dec 2026 — vendor claims, not measurements)**
+- Chainstack: Developer free 3M RU/month, 25 RPS, no archive, WebSockets included, getLogs range 100 blocks; Growth $49/month, 20M RU, 250 RPS,
+  archive included, getLogs range 10,000 blocks, extra $15 per 1M RU (extra usage can be switched off). 1 RU per full call regardless of
+  response size; 2 RU if the block is ≥127 behind the tip (archive); every websocket notification = 1 RU. eth_getBlockReceipts listed;
+  eth_simulateV1 NOT listed for BSC.
+- Alchemy: pay-as-you-go $0.50 per 1M CU first 300M, $0.45 after (pricing page from 1 Dec 2026; docs still say flat $0.525). eth_getLogs 60 CU,
+  eth_blockNumber 10, eth_getBlockReceipts 20, eth_subscribe 10 + 0.04 CU per delivered byte. BSC lists eth_simulateV1 and eth_getBlockReceipts.
+**ESTIMATES (to be replaced by the probe's measurements; assume 450 ms blocks = 192,000/day, 5.76M per 30 days)**
+- Chainstack Growth, newHeads + 1 getLogs per block: 5.76M + 5.76M = 11.5M RU; + recovery/reference ~0.3M; + one-off history of all
+  graduated pools (archive getLogs, 10,000-block ranges, ~6,000 calls ×2) ~0.012M; + buyer lookups only for coins near a trigger (unknown —
+  50,000/day would be 1.5M). ≈ 13–14M of 20M → fits IF one filtered getLogs per block covers everything (to be measured: chain-wide Pancake
+  swaps make each response larger — free on Chainstack's meter, but CPU/network on our server).
+- Alchemy: 1-s polling ≈ (10+60) CU × 2.59M = 181M CU ≈ $91/month (+~0.5 s average wait); newHeads + getLogs per block ≈ 346M CU for logs +
+  header bytes (~1 KB × 0.04 × 5.76M ≈ 230M) ≈ $260–300/month; websocket logs = bytes-driven, measured in the probe.
+**NEEDED FROM THE OWNER** (no purchase): (1) an Alchemy app with BNB Smart Chain mainnet enabled → its API key; (2) a Chainstack free Developer
+account with one BSC mainnet Global Node → its HTTPS and WSS endpoints. Pasted in chat → Claude encrypts → job "apply" → job "check" →
+1-hour probe.
+
+## 15 Dec 2026 01:02–01:25 UK — ChatGPT code review of the Phase 1 probe (7308a7c) checked; probe rewritten (v2); nothing run on BSC yet
+Checked against the code / by recomputing: ALL of these were true and are fixed in v2:
+- Infinity Bin Swap hash was WRONG (now 0x3e8aae37… = Swap(bytes32,address,int128,int128,uint24,uint24,uint16)); Bin Initialize 0xddfde590… added.
+  Added Flap FlapTokenCLPoolCreated 0xb1acc4d0… and TokenDexSupplyThreshSet 0x6f10bbe1… (both recompute AND match hashes our Oct tracker saw live),
+  TokenCurveSetV2 0x71a10912… (matches Oct), TokenDexPreferenceSet 0xfaffa086… / TokenMigratorSet 0xcf2372b9… / TokenVersionSet 0x37502bf2… (taken
+  from Oct live hashes — the obvious signatures do NOT reproduce them, exact types unknown), FlapTokenAsymmetricTaxSet and Four.meme TradeStop
+  (computed from docs, unverified live). The reference now keeps RAW Flap/Four.meme logs and reports any topic not in our list.
+- Back-filled logs were credited as live → v2 keeps LIVE vs RECOVERED per feed; recovered never counts as on time.
+- ">1.5 s" was relative to the fastest feed → v2 measures ABSOLUTE age (arrival − block ms time) and on-time % at 250/500/750/1000/1500 ms over ALL
+  reference logs (missing stay in the denominator); launchpad trades reported separately.
+- Feeds were never all on together → v2 schedule: 0–5 min all six; 5–60 min B, C1, D1; stats grouped by the exact set of feeds active on each block
+  (identical blocks only); outage periods reported as their own group.
+- Cursor advanced before success / unbounded recovery → per-feed worker: live queue first, recovery queue, max 3 concurrent, 5 tries with back-off,
+  null answers retried, unresolved blocks counted; polling is an awaited loop (no overlap). Subscriptions must be acknowledged; 4-s silence watchdog.
+  Outage tests: 10 s close (20 min), 45 s close (30 min), 15 s connected-but-silent (40 min).
+- Reference could skip blocks on errors → per-block coverage status, retried up to 5 times; any unresolved block makes its group INCONCLUSIVE.
+- Reorgs: record key is blockHash+txHash+logIndex; Alchemy vs Chainstack hash disagreements counted.
+- Budgets checked BEFORE every request incl. reference; websocket bytes metered as they arrive; a capped provider's feeds leave the comparison.
+- Output redacted (no keys, no URLs; error CODES only). Key drop: names allow-listed + format-checked, all-or-nothing atomic write, 48-h expiry.
+- BEP-520 ms timing confirmed correct by the review; v2 keeps the best header per height and counts negative ages instead of hiding them.
+Mock-chain test of v2 (3 min, three mock providers, one lossy, three outages): lossy provider caught (30 missing, 15 launchpad trades), 1,371
+back-filled logs marked recovered (on-time 39% in the outage group, as it should be), silent socket detected, 1-s polling shows 50% on time at
+500 ms, budget cap stopped Chainstack at 201/200 RU.
+**Accepted: run the probe on a TEMPORARY separate NYC1 droplet (2 cores/4 GB, ~$0.04/hour, destroyed afterwards), not on the live server.**
+Verified by the review from Alchemy's billing docs: Solana gRPC usage does not count toward Alchemy usage limits, so BNB use reaching the 50M CU cap
+cannot stop the Solana feed (other metered Alchemy services could stop).
+New tool tools/bnb_remote.mjs: the main server drives the droplet over SSH with its own dedicated key (/root/bnb-burst/.ssh/orch_ed25519); refuses the
+live server's IP; keys go main server → droplet over SSH, never through GitHub.
+Not yet done (should-fix, next): graduated-pool identification for Pancake swaps (factory/manager + token checks), real buyer-lookup timing, replaying
+the BNB book rules per feed (signals missed per provider), 24-hour run of the winner, historical pool registry.
+
+## 15 Dec 2026 03:45 UK — PHASE 1 RESULT: 1-hour feed comparison (probe v2 on temporary droplet bnb-test, NYC1, 02:36–03:36 UK)
+Setup: droplet 159.223.121.179 (2 vCPU/4 GB, no Solana files) driven from the main server over SSH (jobs bnb0004–0021); keys via encrypted drop.
+Capability check (bnb0012): 21/21 PASS on Alchemy + Chainstack + publicnode — chain 56, ms block time (header milliTimestamp), getLogs by
+blockHash topic-only, getBlockReceipts, eth_simulateV1 on BOTH Alchemy and Chainstack (Chainstack docs did not confirm it), identical block hashes.
+MEASURED (8,031 blocks, avg 450 ms; reference = Alchemy + Chainstack + publicnode, every block resolved, 0 single-source logs, 0 hash disagreements):
+- Main window (B, C1, D1 on the SAME 7,141 blocks; 217,953 logs; 15,660 Flap/Four.meme trades):
+  | feed | on time ≤250 / 500 / 1000 ms (launchpad trades) | age p50/p95/p99 | missing |
+  | Chainstack newHeads → getLogs per block (D1) | 89.6% / 99.67% / 99.97% | 200 / 300 / 450 ms | 0 |
+  | Alchemy newHeads → getLogs per block (C1) | 83.3% / 99.99% / 99.99% | 250 / 300 / 350 ms | 17 (0 launchpad) |
+  | Alchemy 1-s polling (B) | 4.5% / 26.7% / 74.9% | 750 / 1200 / 1250 ms | 0 |
+- All-six window (653 blocks, 954 launchpad trades): Alchemy websocket logs p50 350 ms; Alchemy receipts p50 250; Chainstack receipts p50 200;
+  every feed 0 missing.
+- Chainstack per-block: 209 "block not yet available" answers right after the head + 55 other errors + 40 rate refusals (free plan 25 rps,
+  incl. our reference load) — all retried within ~100–400 ms; this is its tail (99.67% vs 99.99% at 500 ms).
+- Outages: 10-s close → full recovery. 45-s close → both feeds reconnected at 45.0 s and back-filled ~100 blocks, but 1,510 logs (111 launchpad
+  trades) arrived after the probe had already scored those blocks ("late" 1,510/1,527 ≈ "missing" 1,510) and 13 blocks stayed unresolved in the
+  probe — a PROBE scoring flaw (blocks scored ~20 s behind the head, before recovery finished) plus 13 blocks to investigate. 15-s silent socket →
+  watchdog reconnected after 4 s on both. Recovered trades are never counted as on time.
+- Droplet load for SIX feeds: CPU 3.7% avg (10% max), 236 MB max, event loop ≤40 ms; 1.8 GB downloaded in the hour (receipts alone 293 MB per 5 min).
+- Volumes per hour: Flap trades 15,473; Four.meme TokenManager2 trades 187 (very low — check other Four.meme contracts); Pancake swaps ≈198,000
+  chain-wide (V2 94,790 · V3 73,168 · Infinity CL 30,632 · Bin 295). Unknown topics on the Flap portal: 0x115c78ad (CirculatingSupplyChanged, per
+  trade), 0xb4aa5d6b… and 0x4c35e20d… (per trade), 0xb8cee91d…/0x445abee5…/0x6b3125ac… (365 each ≈ per launch); 2 unknown on Four.meme.
+COST — measured for the hour, extrapolated ×720 for 30 days (production = one feed only):
+- Chainstack D1 = heads 7,846 + getLogs 8,300 RU/h → **11.6M RU/month → fits Growth's 20M ($49)**; the free 3M lasts ~7.7 days.
+- Alchemy C1 = heads 748K CU/h (headers ~2.3 KB each, not 1 KB) + getLogs 480K → 884M CU/month ≈ **$413/month**.
+- Alchemy 1-s polling 252K CU/h → 181M → ≈ $91/month (but 750 ms median).  Alchemy websocket logs 750,848 CU in 5 min → ≈ **$2,900/month**.
+- Test spend: Alchemy ≈ $1.36 (our meter), Chainstack 24,882 of 3M free RU, droplet ≈ $0.05.
+RANKING (measured): 1 Chainstack newHeads+getLogs per block — fastest median, 0 missing, $49; 2 Alchemy per-block — best tail, $413;
+3 Chainstack receipts (fast, heavy download); 4 Alchemy receipts; 5 Alchemy polling (slow); 6 Alchemy websocket logs (too expensive).
+NOT YET ESTABLISHED: 24-hour reliability; graduated-pool identification (the 2.3M/day "buyer lookup" figure is chain-wide, meaningless until
+restricted to Flap/Four.meme pools); Four.meme coverage; the 13 unresolved outage blocks; trading-signal replay.
+
+## 15 Dec 2026 12:35 UK — Which BNB launchpads matter now? (owner 12:17 UK) — tools/bnb_padscan.mjs on the test droplet (jobs bnb0022/0024)
+On-chain, 30 min (blocks 139486148–139490148, 12:03–12:33 UTC): 513 new tokens (mint ≥100M units from zero):
+- Flap-style …7777: 383 (75%) — 131 created straight through the Flap Portal, the rest through helper/bot contracts calling it (0x9049…4c06 50,
+  many …6666 bot contracts); four.meme TokenManager2: 94 (18%; tokens now end …ffff, one …4444); plain deployments 25; nothing else >1.
+  (An earlier 30-min window at 12:19 also showed 11 tokens ending …cccc from an unknown creator; absent in this window — negligible.)
+- Activity: Flap Portal 13,128 tx/hour (51,014 logs per 30 min); four.meme TokenManager2 1,590 tx/hour; four.meme V1 0; next contract 100 tx/hour.
+- four.meme is ~8× busier at UK midday than at 3 am (187 trades/hour in the night test) — far behind Flap, not dead.
+DefiLlama BSC launchpads (fees 24 h, 15 Dec 06:04 UTC copy): Flap $731,296 · Binance Alpha $12,007 (Binance listing service, not a meme launchpad) ·
+four.meme $4,527 · o1 Launchpad $223 · PinkSale $422 · Genius.fun $122 · everything else ≈ $0.
+CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches and ~8× four.meme's trades); no third launchpad worth covering now.
+
+## 15 Dec 16:30 UK — step 2 status (handover point)
+- Bot `bnb-burst` (pm2) live on droplet bnb-test, WATCH-ONLY, no wallet. Code 226f085, redeployed 16:21 UTC. Feed: median 0.20 s, p95 0.45 s, 0 behind, 0 reorgs over 3,767 blocks; Chainstack primary, Alchemy fallback worked (14 blocks, 3 s).
+- 7-day history scan done (4.8 min, ~54K Alchemy CU): 68,605 Flap coins, 333 graduated (all with a recorded pool, DEX not yet verified).
+- Quote mix: BNB (address 0) 78%; 0x9b8e987e… 10%; BTCB and others ~12%. Non-BNB/non-stable quotes need a ≥20 BNB V2 WBNB pool to be priced, else untrusted → never bought.
+- Tax mix (tax_bps): 1000:49% · 100:23% · 200:12% · 900:8% · 250:5% · 300:2% · ≥400:<1%. Rule tax ≤3% each way excludes ~58% of coins.
+- sellCheck (eth_simulateV1, throwaway address, $3): 6/6 Flap curve coins sellable; round-trip loss 7.83% (5 coins) and 5.9% (1) ≈ 4%/3% each way — split between Flap fee and coin tax still to confirm (simtest now prints tax_bps). V2 graduated route NOT yet tested (no recent graduation had a V2 WBNB pair).
+- Fixed: live bot cached token rows, so coins filled by the history scan stayed unpriced → re-read rows with unknown quote every 30 s.
+- Open: graduation-destination verification (owner's condition), V3/Infinity routes, books+exits (Solana 14 Dec rules), order/nonce manager, website (BNB colours — owner to send), hourly health, fixtures/failover tests, evidence report before funding.
+- 16:33 UK simtest by tax (8/8 sellable): tax 1% → 3.95% round trip · 2% → 5.9% · 3% → 7.83% · 10% → 20.78% · non-BNB quote (0x26e32d…, 1%) → 3.48%. Fits exactly (1 − 1% Flap fee − tax)² → Flap curve fee = 1% each way, on top of the coin tax. Gas 0.61–1.32M units per buy+approve+sell simulation (pennies at BSC gas prices). Open question for owner: keep tax ≤3% (round trip up to 7.8%) or tighten to ≤1% (3.95%, 23% of coins).
+
+## 15 Dec 2026 18:15 UK — BNB droplet checks, disarmed
+
+- GitHub job bnb1215check1810 on older-data read 42 priced coins from the recorder. Three curve simulations passed but all three V2 checks failed. The configured WBNB address was incorrect. Earlier negative pair lookups and prices relying on that address need rechecking.
+- bnb1215dest1813 found 337 recorded graduations, 336 distinct pools. The eight most recent pools all matched PancakeSwap V2 factory getPair using the actual quote, WBNB. All eight recorded migrator 1. This does not prove that future destinations are fixed.
+- bnb1215fix1815 ran review code 8a2e8c9 on Node 22.24.0 in an isolated checkout. Router WETH() and factory() matched. Three V2 pairs verified. Both same-block and next-block simulations passed for all six tokens. Estimated round-trip losses including estimated gas for ~$3 stakes were 美股不打羊 6.6775%, WAWA 2.8001%, 币安金羊 6.6791% on V2 and 蝴蝶永不打羊 8.3174%, 蝴蝶金羊 8.3447%, 币安永不打羊 8.3174% on Flap. No real orders. Recorder healthy with zero blocks behind, 41 priced coins at block 139535693. The data reader was tested, no public site deployed.
+- PR #2 contains the fix and regression test. The active recorder checkout remains unchanged. Still require pre-graduation destination proof, migration with a held balance, safe execution and recovery tests before real trading. No wallet creation, funding or arming.
+
+## 15 Dec 20:15 UK — Claude takes the build back from ChatGPT (owner: "please correct it and work on this")
+- ChatGPT branch `bnb-platform-review-ba55a0d` (PR #2) reviewed. KEPT: WBNB address fix (my config had …bd8cbaebf… — wrong; correct …bd1cbaebf…; this is why no graduated coin showed a V2 pair), stricter sim.mjs (same-block + next-block sale, block-hash pinned), grad.mjs + tests (49 pass on Node 22), ethers 6.17.0. NOT USED: books.mjs/ledger.mjs/market.mjs/web.mjs/app.js (offline re-implementations / demo), wallet.mjs (needs an interactive root TTY — owner does not use Termius).
+- ENGINE = the Solana files copied unchanged (engine.mjs, strategy.mjs, pool.mjs, evidence.mjs; only evidence's Solana funding parser stubbed). Amounts fed in SOL-equivalent = USD ÷ 57, so every threshold is the agreed USD figure ($2.85 min trade, $855 / $1,140 net buying). Exit = Solana LIVE_EXIT of 15 Dec 19:15 (−65% from buy; after 1.5x, 25% trailing from high; not 2x in 5 min → sell; 60 s no trades → sell). Classic suspended (as Solana). BNB-only settings: staleMs 2.5 s (BSC blocks arrive in bursts), 1 slot, 3 buys/hour, day-loss $6.
+- FEED → ENGINE: Flap TokenBought/Sold on BNB-quoted coins + PancakeSwap V2 swaps on graduated Flap coins whose pool = factory getPair(token, WBNB) (verified once, stored in pools.verified). Owner of a V2 router sale is weak (router) — affects only Independent Growth evidence. Holder-change (pre/post balance) not available on BNB → Independent Growth effectively never qualifies (falls to Momentum), stated on the page.
+- TRADER (trader.mjs): routes Flap curve (Portal swapExactInput) / V2 (fee-on-transfer router fns). Pre-buy: route checks (curve: BNB quote, migrator ∈ {1} = verified V2 graduation, tax ≤3%; graduated: V2 WBNB pair from the factory), GMGN (bsc; Solana limits, fees not used), sale test FROM OUR WALLET (sim.mjs, loss ≤ 9%), 3 s entry deadline. Buy slip 20%; sells 15/25/40/60% off a fresh simulated quote. One sender per wallet: same-nonce replacement ×1.3 gas (max 3 gwei), buy cancelled (0-value to self) on the last replacement. Graduation while held: next sale try routes to V2 (approval first). Positions in data/position.json; restart restores into the engine. NOT ARMED = full dry run of all checks ("would have bought" in orders.jsonl).
+- WALLET: keys.mjs create on the droplet → /root/bnb-burst/vault/wallet.json (700/600), address only ever printed.
+- WEBSITE: page.mjs + view.mjs, pm2 "bnb-view" port 8795, separate from the bot (bot writes data/live.json every 1 s; buttons → data/cmd/*.json). Site key BNB_SITE_KEY via the encrypted key-drop (keys3.json), never printed.
+- OPEN: GMGN key (owner: reuse Solana's or a separate one), funding (~$30), arming (LIVE=on), hourly update, HTTPS (needs a domain), four.meme / V3 later.
+
+## 16 Dec 00:27 UK — owner: "any coin linked to anything BNB/CZ is going to be a runner" — 7-day check (namestat.mjs, 71,034 Flap coins)
+| Name theme | Coins | Graduated | Rate |
+|---|---|---|---|
+| Binance (币安/binance/bnb…) | 2,061 | 16 | 0.78% |
+| CZ (cz/赵长鹏…) | 318 | 3 | 0.94% |
+| He Yi | 48 | 0 | 0% |
+| "不打羊"/羊 (the current Binance meme) | 7,944 | 68 | 0.86% |
+| Any theme | 10,080 | 82 | **0.81%** |
+| No theme | 60,954 | 237 | **0.39%** |
+- $100K+ market cap seen since 15 Dec 15:00: 21 coins, 6 themed (29%) vs 14% of launches themed.
+- Verdict: themed coins do about 2x better than the rest, but 99.2% of them still never graduate — "linked to BNB" is a tilt, not a runner signal on its own. Built the CZ/Binance post watcher (xwatch.mjs, record only) to measure the sharper version: coins launched within 60 min of a post whose name is a word from that post.
+
+## 16 Dec 01:31 UK — ARMED by the owner ("arm it, please") · funded 0.1734 BNB (~$75) at ~00:50
+- GMGN: the Solana bot's key (owner's explicit go-ahead 00:23). twitterapi.io key: not on the main server — waiting for the owner to paste it (CZ watcher built, record only, idle).
+- 01:33 limits raised by the owner ("more than one coin… just run this and collect data"): 5 coins at once, 20 buys/hour, day-loss $20, $3 a buy.
+- FIRST REAL TRADE: 圣诞帽 (Slow Climb, PancakeSwap V2) bought 01:33:09 (mc ≈ $23K; sale test 1.8%), held through a bot restart (01:36), sold 01:38:09 "5 min without reaching 2x" → **+$0.32 (+11%) after all fees**. Whole real-money path proven once: signal → GMGN → sale test → buy → restart restore → exit → record.
+
+## 16 Dec 15:40 UK — first day of real trades, where the money went
+- 35 real trades, −$18.66. CZ book −$13.48 (12 buys, 0 won, all "no trades 60 s"); EARLY book (live 15:00) −$0.81 (CC +$0.65, 三羊开泰 −$1.46); normal books on 30-min+ coins −$4.37 (21 trades, 7 won).
+- momentum5: 8 trades −$4.20, 1 won. slow: 12 trades −$0.25, 5 won.
+- 10 of 21 never rose above 1.1x after our buy — bought at the top of the burst. Fill averages 1.3% above the signal price; tax + slippage (sale test) averages 4.8% a round trip.
+- Coins 30–120 min old: 11 trades −$4.76; over 2 h old: 10 trades +$0.39.
+- Selling-pressure rule closed 18 of 21; 8 coins rose higher after the sale (金符 4.83x after a sale at break-even).
+- EARLY Strict (5% / $100 / 10 buyers, owner go 14:22, live 15:00). 喜羊羊 (57x, $495K) would NOT have passed: creator bought $6,915, sells 22–32% after the first minute.
+
+## 16 Dec 17:55 UK — existing holders vs new wallets in the burst (owner 17:48; tool returning.mjs, job bnb0530)
+- 60 signals on 30-min+ coins (last 24 h, one per coin per 10 min), outcome = highest price in the next hour and price at +1 h.
+- Mostly NEW money (<34% of the burst's buying from wallets that traded the coin before): 19 — 21% reached 1.5x, 47% were down 20%+ after 1 h.
+- Mixed: 17 — 29% / 35%. Mostly RETURNING (≥66%): 24 — 29% / 46%. Returning ≥90%: 10 — 40% / 50%.
+- With 1 h+ of history before the signal: mostly NEW 13 — 15% reached 1.5x; mostly RETURNING 18 — 28%.
+- Verdict: no sign that bursts driven by existing holders do worse — if anything slightly better (金符 4.95x was 100% returning wallets). Solana said the same: "new buyer wallets did NOT help" and Independent Growth (new holders who stay) lost in both halves. Not used as a filter. Caveats: 60 signals, the bot's history starts 15 Dec, so "returning" can only see trades since then.
+
+## 16 Dec 18:50 UK — what the top runners had in common (toprun.mjs 6 6 detail, job bnb0570; owner 18:43 "the factors that push them to rise")
+- 6 biggest runners of 12:50–18:50: 骑士小猫 (to ~$915K, still 149x its start; WE BOUGHT it at $300K at 13:41, −$0.55), 喜羊羊 ×2 (57x/12x, now 0.16x), ONE "ONE PIECE" (to $117K, still 7.5x; we bought at $59K, −$0.52 after it hit 1.96x of our buy), NIUNIU (18x, now 1.8x), ONE #2 (9x, now 0.57x).
+- The three that HELD UP (骑士小猫, ONE, NIUNIU) all had an X account/post on GMGN (KnightCat_BSC + site + Telegram; an X post; getniuniu + site), small creator buys ($0 / $384 / $143), and for ONE and NIUNIU 75–85% of the run's money came from FRESH wallets (≤5 transactions ever).
+- The ones that CRASHED: 喜羊羊 ×2 — no X link, creator bought $6.9K and had 3 earlier launches, 26 sniper wallets put ~$8K in during the first 3 blocks, fresh-wallet money under 10%. ONE #2 — creator with 2,552 earlier launches (a serial launcher), 9x then 0.57x.
+- Returning wallets: 0 on all six (they were all under 6 h old, so everyone was new to them).
+- Early snipers alone don't decide it: 骑士小猫 also had 28 sniper wallets ($9.5K) and still ran to $900K.
+- Lead for the rules (6 coins, not yet tested): X account/post + creator buy under ~$500 + most of the money from fresh wallets = held; no X + big creator buy + snipers dominating = dumped.

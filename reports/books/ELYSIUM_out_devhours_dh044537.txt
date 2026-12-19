@@ -1,0 +1,35 @@
+job dh044537 · montra_devhours.mjs DB 10 · started 2026-12-08 04:45:39 UTC
+recorder saved 08 Dec, 04:45 UK · window: last 10 h (from 07 Dec, 18:45 UK) · 1 HYPE a buy · paper
+
+== DEV20-NOW
+  exit X2       last 10 h: 12 buys (0 open) · 8 won · net +4.17 HYPE   |   all time: 31 buys · 20 won · +10.55 · since 06 Dec, 15:03
+  exit TRAIL40  last 10 h: 12 buys (1 open) · 1 won · net -5.64 HYPE   |   all time: 31 buys · 6 won · -4.07 · since 06 Dec, 15:03
+  exit X15      last 10 h: 12 buys (0 open) · 11 won · net +4.53 HYPE   |   all time: 24 buys · 22 won · +9.93 · since 06 Dec, 23:04
+  exit D3       last 10 h: 4 buys (0 open) · 1 won · net -0.25 HYPE   |   all time: 4 buys · 1 won · -0.25 · since 07 Dec, 23:25
+  exit D4       last 10 h: 4 buys (0 open) · 1 won · net +0.65 HYPE   |   all time: 4 buys · 1 won · +0.65 · since 07 Dec, 23:25
+  exit D5       last 10 h: 4 buys (0 open) · 0 won · net -2.72 HYPE   |   all time: 4 buys · 0 won · -2.72 · since 07 Dec, 23:25
+  exit D25      last 10 h: 3 buys (0 open) · 1 won · net -0.04 HYPE   |   all time: 3 buys · 1 won · -0.04 · since 07 Dec, 23:47
+  coin by coin (time UK · result per exit):
+   07 Dec, 20:01  STATER       X2 +0.24 · X15 +0.42 · TRAIL40 -0.05
+   07 Dec, 20:32  MONARA       X2 +0.67 · X15 +0.34 · TRAIL40 open
+   07 Dec, 21:10  aeco         X2 +0.95 · X15 +0.45 · TRAIL40 -0.68
+   07 Dec, 21:12  aeco         X2 -0.67 · X15 +0.38 · TRAIL40 -0.67
+   07 Dec, 21:23  -hypepill-   X2 +0.83 · X15 +0.38 · TRAIL40 -0.69
+   07 Dec, 21:32  VECTIS       X2 -0.69 · X15 +0.37 · TRAIL40 -0.69
+   07 Dec, 21:32  MACHINE      X2 -0.13 · X15 -0.13 · TRAIL40 -0.43
+   07 Dec, 21:40  aeco         X2 +0.93 · X15 +0.52 · TRAIL40 -0.68
+   07 Dec, 23:25  ZENITH       X2 -0.69 · X15 +0.50 · TRAIL40 -0.68 · D3 -0.69 · D4 -0.69 · D5 -0.69
+   07 Dec, 23:47  SPDL         X2 +0.91 · X15 +0.42 · TRAIL40 -0.63 · D25 -0.64 · D3 -0.64 · D4 -0.64 · D5 -0.64
+   08 Dec, 00:17  FULCRUM      X2 +0.84 · X15 +0.44 · TRAIL40 -0.70 · D25 +1.29 · D3 +1.78 · D4 +2.68 · D5 -0.70
+   08 Dec, 00:26  GAMMA        X2 +0.98 · X15 +0.43 · TRAIL40 +0.28 · D25 -0.70 · D3 -0.70 · D4 -0.70 · D5 -0.70
+
+== DEV10-NOW
+  exit X2       last 10 h: 39 buys (0 open) · 12 won · net -5.21 HYPE   |   all time: 72 buys · 21 won · -9.16 · since 06 Dec, 15:02
+  exit TRAIL40  last 10 h: 39 buys (0 open) · 6 won · net -12.23 HYPE   |   all time: 72 buys · 10 won · -22.91 · since 06 Dec, 15:02
+  exit X15      last 10 h: 39 buys (0 open) · 23 won · net +2.21 HYPE   |   all time: 61 buys · 37 won · +3.89 · since 07 Dec, 00:39
+
+== DEV4-NOW
+  exit X2       last 10 h: 60 buys (1 open) · 1 won · net -12.48 HYPE   |   all time: 104 buys · 10 won · -14.78 · since 06 Dec, 16:39
+  exit TRAIL40  last 10 h: 60 buys (16 open) · 1 won · net -8.67 HYPE   |   all time: 104 buys · 3 won · -17.38 · since 06 Dec, 16:39
+  exit X15      last 10 h: 60 buys (1 open) · 4 won · net -11.00 HYPE   |   all time: 100 buys · 12 won · -17.16 · since 06 Dec, 22:00
+finished 2026-12-08 04:45:39 UTC (exit 0)

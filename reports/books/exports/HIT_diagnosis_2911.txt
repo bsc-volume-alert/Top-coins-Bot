@@ -1,0 +1,111 @@
+ALL HIT BUYS (bot alone, half at 2x + 20%, 0.5 SOL): 605 -57.56
+HIT50-NOW    286 buys  -24.41 SOL  runners  38 rugs  41 duds 108 won 79
+HIT50-5M     122 buys  -14.10 SOL  runners  16 rugs  18 duds  54 won 27
+HIT50-10M     74 buys   -7.28 SOL  runners  10 rugs   7 duds  37 won 16
+HIT100-NOW    77 buys   -6.13 SOL  runners   8 rugs   6 duds  43 won 11
+HIT100-5M     28 buys   -2.78 SOL  runners   4 rugs   5 duds  13 won 8
+HIT100-10M    18 buys   -2.85 SOL  runners   4 rugs   3 duds   7 won 2
+
+MEDIAN READING AT THE BUY: runners (peak >=3x) vs rugs (lost >80%) vs the rest — all HIT buys
+top10                runner     0.253 | rug     0.387 | dud     0.171
+bundlers             runner     0.324 | rug     0.327 | dud     0.224
+snipers              runner    0.0223 | rug    0.0823 | dud   0.00582
+insiders             runner         0 | rug         0 | dud         0
+phishing             runner    0.0397 | rug     0.106 | dud    0.0503
+bot wallets          runner     0.133 | rug    0.0895 | dud     0.589
+fresh wallets        runner    0.0864 | rug    0.0061 | dud    0.0766
+fees SOL             runner      1.26 | rug      1.14 | dud      2.15
+holders              runner       625 | rug  2.34e+03 | dud       859
+GMGN liq $           runner  1.46e+04 | rug  1.49e+04 | dud  1.57e+04
+sells 1h             runner  1.86e+03 | rug     5e+03 | dud  2.23e+03
+buys 1h              runner  2.72e+03 | rug  5.74e+03 | dud   3.3e+03
+traders 1h           runner       438 | rug       342 | dud  1.05e+03
+net buyers 1h        runner       276 | rug       265 | dud       594
+vol 1h $             runner  5.57e+04 | rug  2.65e+04 | dud  1.12e+05
+min since migration  runner      9.85 | rug      14.8 | dud      6.68
+vol since mig $      runner  1.96e+04 | rug   1.3e+04 | dud  5.14e+04
+buyers 5m            runner       165 | rug       219 | dud       341
+top5 share           runner    0.0918 | rug     0.101 | dud    0.0416
+twitter              runner         1 | rug         1 | dud         1
+
+SPLITS — HIT50-NOW (286 buys, halves -12.54 / -11.87); line = first-half median; SOL / runners / rugs per side
+top10                line 0.254     low:  -1.29/ -3.97 run 15 rug  8 n158 | high: -11.25/ -7.90 run 23 rug 33 n128
+bundlers             line 0.312     low:  -2.90/ -4.17 run 18 rug 12 n158 | high:  -9.64/ -7.70 run 20 rug 29 n128
+snipers              line 0.0326    low:  -1.44/ -5.74 run 19 rug 12 n142 | high: -11.10/ -6.13 run 19 rug 29 n144
+insiders             line 0         low:   0.00/  0.00 run  0 rug  0 n  0 | high: -12.54/-11.87 run 38 rug 41 n286
+phishing             line 0.0666    low:  -0.80/ -5.33 run 22 rug 11 n153 | high: -11.74/ -6.54 run 16 rug 30 n133
+bot wallets          line 0.471     low: -12.00/ -8.95 run 24 rug 37 n133 | high:  -0.54/ -2.91 run 14 rug  4 n153
+fresh wallets        line 0.0629    low: -12.90/ -9.96 run 18 rug 36 n140 | high:   0.37/ -1.91 run 20 rug  5 n146
+fees SOL             line 1.46      low:  -9.53/-10.58 run 20 rug 37 n155 | high:  -3.01/ -1.29 run 18 rug  4 n131
+holders              line 862       low:  -2.35/ -3.74 run 25 rug  8 n146 | high: -10.19/ -8.12 run 13 rug 33 n140
+GMGN liq $           line 1.34e+04  low:  -1.87/ -2.95 run 22 rug  8 n152 | high: -10.67/ -8.92 run 16 rug 33 n134
+sells 1h             line 1.7e+03   low:  -0.47/ -0.89 run 20 rug  3 n145 | high: -12.07/-10.90 run 18 rug 38 n140
+buys 1h              line 2.43e+03  low:  -1.05/ -2.80 run 22 rug  4 n145 | high: -11.49/ -9.07 run 16 rug 37 n141
+traders 1h           line 602       low: -10.20/ -6.46 run 23 rug 29 n133 | high:  -2.34/ -5.33 run 15 rug 12 n152
+net buyers 1h        line 278       low: -10.53/ -6.09 run 23 rug 29 n127 | high:  -2.01/ -5.70 run 15 rug 12 n158
+vol 1h $             line 6.49e+04  low: -11.01/ -9.63 run 24 rug 35 n147 | high:  -1.53/ -2.24 run 14 rug  6 n139
+min since migration  line 6.85      low:  -2.20/ -3.07 run 17 rug  5 n148 | high: -10.34/ -8.80 run 21 rug 36 n138
+vol since mig $      line 1.99e+04  low: -11.48/ -8.89 run 25 rug 36 n147 | high:  -1.06/ -2.97 run 13 rug  5 n139
+buyers 5m            line 155       low:  -2.82/ -0.49 run  7 rug  8 n 35 | high:  -6.86/ -3.07 run  7 rug 19 n 44
+top5 share           line 0.118     low:  -5.99/ -3.20 run  7 rug 17 n 43 | high:  -3.69/ -0.35 run  7 rug 10 n 36
+twitter              line 1         low:  -0.82/ -2.12 run  5 rug  7 n 25 | high: -11.72/ -9.75 run 33 rug 34 n261
+
+SPLITS — ALL HIT books (605 buys, halves -29.14 / -28.42); line = first-half median; SOL / runners / rugs per side
+top10                line 0.219     low:  -4.33/ -9.76 run 34 rug 15 n305 | high: -24.81/-18.66 run 46 rug 65 n300
+bundlers             line 0.28      low:  -6.44/-14.51 run 35 rug 29 n325 | high: -22.70/-13.91 run 45 rug 51 n280
+snipers              line 0.0145    low:  -6.45/-15.12 run 39 rug 30 n302 | high: -22.69/-13.30 run 41 rug 50 n303
+insiders             line 0         low:   0.00/  0.00 run  0 rug  0 n  0 | high: -29.14/-28.42 run 80 rug 80 n605
+phishing             line 0.0636    low:  -3.17/-13.72 run 47 rug 21 n315 | high: -25.97/-14.70 run 33 rug 59 n290
+bot wallets          line 0.389     low: -25.14/-21.46 run 45 rug 74 n289 | high:  -4.01/ -6.96 run 35 rug  6 n316
+fresh wallets        line 0.0634    low: -23.59/-20.65 run 38 rug 61 n301 | high:  -5.55/ -7.77 run 42 rug 19 n304
+fees SOL             line 1.61      low: -22.65/-19.80 run 49 rug 72 n312 | high:  -6.49/ -8.62 run 31 rug  8 n293
+holders              line 1.04e+03  low:  -4.27/ -8.98 run 52 rug 12 n315 | high: -24.87/-19.44 run 28 rug 68 n290
+GMGN liq $           line 1.49e+04  low: -11.61/-13.09 run 44 rug 40 n318 | high: -17.53/-15.33 run 36 rug 40 n287
+sells 1h             line 2.67e+03  low:  -2.28/ -4.81 run 52 rug  8 n328 | high: -26.86/-23.53 run 28 rug 72 n276
+buys 1h              line 3.63e+03  low:  -2.81/ -6.88 run 50 rug 11 n318 | high: -26.34/-21.54 run 30 rug 69 n287
+traders 1h           line 817       low: -20.44/-12.48 run 51 rug 44 n286 | high:  -8.70/-15.86 run 29 rug 36 n318
+net buyers 1h        line 408       low: -20.53/-12.22 run 49 rug 44 n284 | high:  -8.62/-16.12 run 31 rug 36 n320
+vol 1h $             line 8.39e+04  low: -21.47/-22.30 run 53 rug 70 n313 | high:  -7.68/ -6.12 run 27 rug 10 n292
+min since migration  line 8.44      low:  -3.79/ -9.30 run 39 rug 12 n308 | high: -25.35/-19.12 run 41 rug 68 n297
+vol since mig $      line 3.27e+04  low: -20.56/-22.22 run 52 rug 64 n322 | high:  -8.59/ -6.20 run 28 rug 16 n283
+buyers 5m            line 213       low: -12.85/ -6.15 run 21 rug 29 n123 | high:  -9.76/ -9.87 run 16 rug 32 n145
+top5 share           line 0.093     low:  -7.26/ -8.59 run 19 rug 27 n139 | high: -15.36/ -7.43 run 18 rug 34 n129
+twitter              line 1         low:  -0.37/ -5.14 run 10 rug 12 n 44 | high: -28.77/-23.28 run 70 rug 68 n561
+
+BEST 12:
+  KarenBench   HIT50-NOW   +167% peak 5.21x top10 0.152 snip 0 bund 0.0631 fees 1.6 sells 1672
+  ATTN         HIT50-NOW   +159% peak 3.64x top10 0.2931 snip 0.1514483986 bund 0.2919 fees 0.8 sells 21
+  ZOFF         HIT50-NOW   +143% peak 4.64x top10 0.2674 snip 0 bund 0.1913 fees 0.2 sells 126
+  STAYB        HIT50-NOW   +111% peak 2.85x top10 0.7104 snip 0.6652791515 bund 0.7052 fees 0.1 sells 63
+  ZOFF         HIT50-5M    +110% peak 3.52x top10 0.2674 snip 0 bund 0.2149 fees 0.2 sells 134
+  ELON         HIT50-NOW    +97% peak 2.21x top10 0.1926 snip 0.0002119543 bund 0.2244 fees 1.4 sells 1149
+  KarenBench   HIT50-5M     +92% peak 2.89x top10 0.1536 snip 0 bund 0.0631 fees 1.9 sells 2321
+  ZCAT         HIT100-NOW   +92% peak 3.11x top10 0.1161 snip 0.0002869145 bund 0.1496 fees 0.9 sells 931
+  FINGART      HIT50-NOW    +87% peak 3.84x top10 0.1558 snip 0.0004606004 bund 0.1053 fees 0.9 sells 578
+  Grok         HIT50-NOW    +86% peak 5.10x top10 0.1036 snip 0.0312998131 bund 0.0796 fees 1.7 sells 2196
+  Suki         HIT50-NOW    +81% peak 2.23x top10 0.4041 snip 0.2032217493 bund 0.535 fees 1.1 sells 4396
+  FINGART      HIT50-5M     +76% peak 3.38x top10 0.1208 snip 0 bund 0.0909 fees 1.2 sells 712
+WORST 12:
+  X            HIT100-NOW   -98% peak 1.38x top10 0.4384 snip 0.1950115424 bund 0.3975 fees 1.4 sells 6877
+  Solflare     HIT50-NOW    -98% peak 1.50x top10 0.3173 snip 0.0008700488 bund 0.3809 fees 1.2 sells 2969
+  Solflare     HIT50-5M     -98% peak 1.47x top10 0.3252 snip 0.0008700488 bund 0.3964 fees 1.5 sells 3994
+  Samsung      HIT50-5M     -98% peak 1.15x top10 0.4824 snip 0.168603046 bund 0.3467 fees 1.7 sells 6388
+  Solflare     HIT50-10M    -98% peak 1.22x top10 0.3304 snip 0.0008700488 bund 0.4062 fees 1.7 sells 5079
+  X            HIT100-5M    -98% peak 1.01x top10 0.442 snip 0.1950115424 bund 0.4119 fees 1.5 sells 7752
+  NVIDIA       HIT100-NOW   -99% peak 1.85x top10 0.3015 snip 0.0530999377 bund 0.3064 fees 1.4 sells 15939
+  JENSEN       HIT100-NOW   -99% peak 1.78x top10 0.4109 snip 0.1631889124 bund 0.5468 fees 1.7 sells 9450
+  NVIDIA       HIT100-5M    -99% peak 1.57x top10 0.3015 snip 0.0530999377 bund 0.3064 fees 1.4 sells 17337
+  JENSEN       HIT100-5M    -99% peak 1.50x top10 0.4131 snip 0.1631889124 bund 0.5577 fees 1.9 sells 10482
+  NVIDIA       HIT100-10M   -99% peak 1.36x top10 0.3015 snip 0.0530999377 bund 0.3064 fees 1.5 sells 17809
+  JENSEN       HIT100-10M   -99% peak 1.23x top10 0.4174 snip 0.1631889124 bund 0.5638 fees 2.0 sells 11542
+
+COMBINATIONS on HIT50-NOW (both halves, runners kept of 38, rugs kept of 41, without best 3)
+everything                           n 286  -24.41 SOL  halves -12.54/-11.87  runners 38/38 rugs 41/41  w/o best3 -26.75  per buy -0.085
+NORMAL (sells<2500 & top10<35%)      n 172   -2.00 SOL  halves   0.45/ -2.45  runners 23/38 rugs  3/41  w/o best3  -4.35  per buy -0.012
+NORMAL & snipers<0.58%               n  78    0.94 SOL  halves   0.85/  0.09  runners 14/38 rugs  1/41  w/o best3  -1.09  per buy +0.012
+sells<1700                           n 145   -1.36 SOL  halves  -0.47/ -0.89  runners 20/38 rugs  3/41  w/o best3  -3.70  per buy -0.009
+fresh>=6.3%                          n 145   -1.52 SOL  halves   0.39/ -1.91  runners 20/38 rugs  5/41  w/o best3  -3.87  per buy -0.010
+NORMAL & fresh>=6.3%                 n 123   -0.53 SOL  halves   0.27/ -0.80  runners 16/38 rugs  2/41  w/o best3  -2.88  per buy -0.004
+NORMAL & fees>=1.46                  n 120   -2.60 SOL  halves  -1.37/ -1.23  runners 17/38 rugs  1/41  w/o best3  -4.09  per buy -0.022
+NORMAL & bot wallets>=47%            n 144   -3.13 SOL  halves  -0.48/ -2.65  runners 13/38 rugs  3/41  w/o best3  -4.88  per buy -0.022
+sells<2500 & phishing<6.7%           n 134   -1.56 SOL  halves   0.58/ -2.14  runners 20/38 rugs  3/41  w/o best3  -3.31  per buy -0.012

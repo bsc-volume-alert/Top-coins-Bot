@@ -1,0 +1,164 @@
+job xm070401 · montra_xmine.mjs DB BlueSki37345263 60 · started 2026-12-09 07:04:03 UTC
+owner @BlueSki37345263: 1423 followed accounts read
+of those, on the bot's watch list already: 8 — @Kinetiq_xyz, @KinetiqFND, @0xOmnia, @chiefkeith1000, @0xgregthedev, @mektigboy, @CyrusAbrahimX, @Hydraze420
+top list saved 07:03 UTC · coins with their own X account: 46
+
+ICE          $2.83M · ascend           · age  10d · @Icebergdotcash    5473 followers read · you follow 23 of them: @gem_detecter (128K, #89), @0xOmnia (29K, watched, #493), @frizzaud (6K, #546), @Hydraze420 (125K, watched, #606), @MaisonGhost (242K, #925), @Yourpop8 (251K, #941), @STRYED0R (2K, #949), @BluntCap (33K, #981), @KingWabi (20K, #1555), @0xHeme (6K, #1683), @xbrazilzz (11K, #1788), @Degen_Hardy (76K, #1832), @mr_pschmitt (38K, #1956), @CyrusAbrahimX (44K, watched, #2042), @pangboygg (17K, #2101), @stitchdegen (33K, #2144), @CryptoGorilla (193K, #2361), @Corey_Ape (26K, #2497), @duckingnator (12K, #2945), @gnarlyNHK (19K, #4513), @0xcarnation (23K, #4535), @pear_protocol (21K, #4999), @hufhaus9 (27K, #5349)
+POCKET       $1.87M · ascend           · age  28d · @pocketcoded        973 followers read · you follow 11 of them: @Hydraze420 (125K, watched, #82), @CyrusAbrahimX (44K, watched, #235), @Degen_Hardy (76K, #330), @frizzaud (6K, #398), @pangboygg (17K, #521), @chiefkeith1000 (2K, watched, #555), @0xHeme (6K, #743), @deg_ape (85K, #754), @iruletrenches (45K, #798), @0xuberM (23K, #924), @xcurveth (15K, #962)
+LiquidV      $1.36M · montra           · age  29d · @liquidvxyz        1795 followers read · you follow 15 of them: @RookieXBT (496K, #489), @Corey_Ape (26K, #503), @Drallio (97K, #540), @Hydraze420 (125K, watched, #797), @Degen_Hardy (76K, #824), @CryptoThannos (78K, #870), @roboPBOC (46K, #962), @frizzaud (6K, #1173), @pangboygg (17K, #1187), @not_eric (5K, #1290), @chiefkeith1000 (2K, watched, #1345), @BluntCap (33K, #1480), @0xOmnia (29K, watched, #1599), @CyrusAbrahimX (44K, watched, #1609), @xbrazilzz (11K, #1733)
+HI            $936K · ascend           · age  28d · @HyperFlow_fun     1583 followers read · you follow 5 of them: @Degen_Hardy (76K, #47), @pangboygg (17K, #145), @duckingnator (12K, #300), @ChrisyFrmBLOCKS (11K, #349), @CyrusAbrahimX (44K, watched, #372)
+BLOB          $931K · montra           · age  29d · @blobthemascot      124 followers read · you follow 1 of them: @Drallio (97K, #31)
+UNSEEN        $664K · montra           · age  11d · @unseendotmoney    1494 followers read · you follow 17 of them: @UAEsoltrading (25K, #416), @I4NFTS (23K, #682), @iruletrenches (45K, #694), @cozypront (207K, #711), @Hydraze420 (125K, watched, #723), @lex_node (79K, #741), @mlunghi2000 (7K, #831), @frizzaud (6K, #904), @kikcharts (16K, #975), @MoneyLord (100K, #999), @Degen_Hardy (76K, #1159), @CyrusAbrahimX (44K, watched, #1262), @Corey_Ape (26K, #1270), @lateniteonchain (15K, #1322), @stitchdegen (33K, #1374), @Bullrun_Gravano (149K, #1452), @deg_ape (85K, #1469)
+YTR           $512K · montra           · age  11d · @yutori_trade      1177 followers read · you follow 12 of them: @I4NFTS (23K, #100), @xcurveth (15K, #201), @game_for_one (47K, #226), @MaisonGhost (242K, #483), @Hydraze420 (125K, watched, #522), @RookieXBT (496K, #794), @mrbcma (4K, #811), @pangboygg (17K, #831), @CyrusAbrahimX (44K, watched, #839), @Degen_Hardy (76K, #928), @iruletrenches (45K, #1038), @Bullrun_Gravano (149K, #1140)
+EACCAT        $502K · montra           · age  33d · @e_accat            618 followers read · you follow 3 of them: @bon_g (47K, #108), @Degen_Hardy (76K, #244), @pangboygg (17K, #498)
+Troy          $304K · montra           · age  11d · @troy_protocol      698 followers read · you follow 5 of them: @Degen_Hardy (76K, #206), @Hydraze420 (125K, watched, #300), @CyrusAbrahimX (44K, watched, #412), @BluntCap (33K, #555), @CryptoThannos (78K, #581)
+TAIL          $267K · montra           · age  13d · @tailtradesxyz      368 followers read · you follow 3 of them: @deg_ape (85K, #108), @Degen_Hardy (76K, #231), @CyrusAbrahimX (44K, watched, #255)
+Samuel        $255K · eleos            · age   0d · @10xETHx             96 followers read · you follow 0 of them
+SOLVE         $221K · montra           · age   1d · @ResolveCash        248 followers read · you follow 5 of them: @deg_ape (85K, #29), @Degen_Hardy (76K, #81), @I4NFTS (23K, #210), @InfoSpace_OG (91K, #235), @Flowslikeosmo (93K, #238)
+LEASH         $218K · montra           · age  14d · @getleash_app       743 followers read · you follow 6 of them: @Bullrun_Gravano (149K, #319), @Howling__Husky (4K, #356), @Degen_Hardy (76K, #362), @CyrusAbrahimX (44K, watched, #383), @Altsteinn (81K, #573), @deg_ape (85K, #622)
+PORTED        $192K · montra           · age   8d · @PortedFi           541 followers read · you follow 9 of them: @I4NFTS (23K, #54), @deg_ape (85K, #64), @iruletrenches (45K, #120), @CryptoShlug (26K, #222), @xbrazilzz (11K, #305), @ChadCaff (130K, #314), @CyrusAbrahimX (44K, watched, #354), @Flowslikeosmo (93K, #414), @Degen_Hardy (76K, #426)
+IMG           $173K · montra           · age   8d · @IMGonElysium       447 followers read · you follow 2 of them: @CyrusAbrahimX (44K, watched, #223), @Bullrun_Gravano (149K, #337)
+HYDE          $165K · montra           · age   8d · @hydelayer          323 followers read · you follow 3 of them: @I4NFTS (23K, #117), @Degen_Hardy (76K, #156), @xbrazilzz (11K, #284)
+CORPUS        $145K · montra           · age   8d · @corpus_protocol    725 followers read · you follow 5 of them: @pangboygg (17K, #314), @CyrusAbrahimX (44K, watched, #342), @orenjiweb3 (21K, #389), @Degen_Hardy (76K, #497), @Corey_Ape (26K, #675)
+ISOB          $139K · montra           · age   6d · @useisobath         708 followers read · you follow 3 of them: @Bullrun_Gravano (149K, #131), @game_for_one (47K, #258), @Degen_Hardy (76K, #282)
+LONGCAT       $128K · montra           · age   8d · @thelongcatmeme     983 followers read · you follow 4 of them: @stitchdegen (33K, #99), @Hydraze420 (125K, watched, #150), @DexGemsReal (32K, #876), @BluntCap (33K, #980)
+HERMES        $127K · montra           · age   2d · @hermesliquid       478 followers read · you follow 6 of them: @Ga__ke (188K, #51), @Degen_Hardy (76K, #92), @Bullrun_Gravano (149K, #249), @DipWheeler (102K, #390), @IcedKnife (364K, #401), @iruletrenches (45K, #406)
+Dogecast      $124K · eleos            · age   0d · @epded49559577        0 followers read · you follow 0 of them
+burn          $120K · montra           · age   7d · @BurnCoinEly        290 followers read · you follow 3 of them: @Degen_Hardy (76K, #104), @mickeymantled (22K, #171), @DipWheeler (102K, #262)
+TANGENT       $104K · montra           · age  10d · @Tangent_ely        547 followers read · you follow 2 of them: @deg_ape (85K, #126), @Degen_Hardy (76K, #199)
+HERON          $81K · montra           · age   0d · @HeronMarkets        23 followers read · you follow 0 of them
+SOTTO          $76K · ascend           · age   0d · @Sotto_Privacy       91 followers read · you follow 1 of them: @duckingnator (12K, #53)
+PAPR           $69K · montra           · age   1d · @paprelysium        220 followers read · you follow 2 of them: @Bullrun_Gravano (149K, #42), @coinsolmaxi (8K, #184)
+BALLAST        $63K · montra           · age  12d · @ballastperps       390 followers read · you follow 1 of them: @Degen_Hardy (76K, #234)
+ABLION         $61K · montra           · age   1d · @abliondotai        207 followers read · you follow 2 of them: @Degen_Hardy (76K, #55), @Bullrun_Gravano (149K, #79)
+HYDRA          $58K · montra           · age   8d · @HydraOnElysium     295 followers read · you follow 1 of them: @Degen_Hardy (76K, #2)
+AGI            $56K · montra           · age  25d · @AgorianAI          832 followers read · you follow 5 of them: @Degen_Hardy (76K, #83), @Hydraze420 (125K, watched, #249), @CyrusAbrahimX (44K, watched, #317), @Mrkcrypt0 (5K, #582), @0xMo0n (5K, #763)
+ELYT           $47K · montra           · age  12d · @ElyTrenches        341 followers read · you follow 0 of them
+INDEX          $42K · ascend           · age   6d · @ElysiumIndex       257 followers read · you follow 3 of them: @Degen_Hardy (76K, #155), @gem_detecter (128K, #169), @Bullrun_Gravano (149K, #225)
+KURVO          $39K · montra           · age   6d · @kurvoxyz           308 followers read · you follow 2 of them: @Bullrun_Gravano (149K, #50), @Degen_Hardy (76K, #117)
+MOTION         $39K · ascend           · age   1d · @motiondotxyz       331 followers read · you follow 1 of them: @duckingnator (12K, #218)
+MONETA         $33K · ascend           · age   2d · @monetastrade       214 followers read · you follow 1 of them: @Degen_Hardy (76K, #22)
+INTALIO        $31K · montra           · age   9d · @intaliospace       272 followers read · you follow 1 of them: @Tyler_Did_It (65K, #110)
+LXM            $26K · montra           · age   0d · @LexiumElysium      267 followers read · you follow 0 of them
+HOLDERS        $19K · montra           · age   8d · @mostholdertoken    112 followers read · you follow 0 of them
+OMBR           $19K · montra           · age   3d · @ombriqtrade        222 followers read · you follow 0 of them
+Latch          $19K · montra           · age   6d · @LatchedPad         206 followers read · you follow 1 of them: @Cryptowonderful (7K, #137)
+RETAIN         $19K · montra           · age   0d · @retaincountxyz     111 followers read · you follow 0 of them
+ARCA           $18K · montra           · age   1d · @ArcaIndex          159 followers read · you follow 0 of them
+Diogenes       $15K · montra           · age   1d · @DiogenesElysium    164 followers read · you follow 0 of them
+CoreAMM        $12K · montra           · age   0d · @CoreAMM_            48 followers read · you follow 0 of them
+BLYND          $11K · montra           · age   0d · @Blyndcrypto         28 followers read · you follow 0 of them
+COSM           $10K · montra           · age   0d · @cosmine_xyz         62 followers read · you follow 0 of them
+
+== COINS BY HOW MANY OF YOUR FOLLOWED ACCOUNTS FOLLOW THEM
+   23 · ICE          $2.83M · ascend · 5473 followers (0.4% are accounts you follow)
+   17 · UNSEEN        $664K · montra · 1494 followers (1.1% are accounts you follow)
+   15 · LiquidV      $1.36M · montra · 1795 followers (0.8% are accounts you follow)
+   12 · YTR           $512K · montra · 1177 followers (1.0% are accounts you follow)
+   11 · POCKET       $1.87M · ascend · 973 followers (1.1% are accounts you follow)
+    9 · PORTED        $192K · montra · 541 followers (1.7% are accounts you follow)
+    6 · LEASH         $218K · montra · 743 followers (0.8% are accounts you follow)
+    6 · HERMES        $127K · montra · 478 followers (1.3% are accounts you follow)
+    5 · HI            $936K · ascend · 1583 followers (0.3% are accounts you follow)
+    5 · Troy          $304K · montra · 698 followers (0.7% are accounts you follow)
+    5 · SOLVE         $221K · montra · 248 followers (2.0% are accounts you follow)
+    5 · CORPUS        $145K · montra · 725 followers (0.7% are accounts you follow)
+    5 · AGI            $56K · montra · 832 followers (0.6% are accounts you follow)
+    4 · LONGCAT       $128K · montra · 983 followers (0.4% are accounts you follow)
+    3 · EACCAT        $502K · montra · 618 followers (0.5% are accounts you follow)
+    3 · TAIL          $267K · montra · 368 followers (0.8% are accounts you follow)
+    3 · HYDE          $165K · montra · 323 followers (0.9% are accounts you follow)
+    3 · ISOB          $139K · montra · 708 followers (0.4% are accounts you follow)
+    3 · burn          $120K · montra · 290 followers (1.0% are accounts you follow)
+    3 · INDEX          $42K · ascend · 257 followers (1.2% are accounts you follow)
+    2 · IMG           $173K · montra · 447 followers (0.4% are accounts you follow)
+    2 · TANGENT       $104K · montra · 547 followers (0.4% are accounts you follow)
+    2 · PAPR           $69K · montra · 220 followers (0.9% are accounts you follow)
+    2 · ABLION         $61K · montra · 207 followers (1.0% are accounts you follow)
+    2 · KURVO          $39K · montra · 308 followers (0.6% are accounts you follow)
+    1 · BLOB          $931K · montra · 124 followers (0.8% are accounts you follow)
+    1 · SOTTO          $76K · ascend · 91 followers (1.1% are accounts you follow)
+    1 · BALLAST        $63K · montra · 390 followers (0.3% are accounts you follow)
+    1 · HYDRA          $58K · montra · 295 followers (0.3% are accounts you follow)
+    1 · MOTION         $39K · ascend · 331 followers (0.3% are accounts you follow)
+    1 · MONETA         $33K · ascend · 214 followers (0.5% are accounts you follow)
+    1 · INTALIO        $31K · montra · 272 followers (0.4% are accounts you follow)
+    1 · Latch          $19K · montra · 206 followers (0.5% are accounts you follow)
+    0 · Samuel        $255K · eleos · 96 followers (0.0% are accounts you follow)
+    0 · Dogecast      $124K · eleos · 0 followers (0% are accounts you follow)
+    0 · HERON          $81K · montra · 23 followers (0.0% are accounts you follow)
+    0 · ELYT           $47K · montra · 341 followers (0.0% are accounts you follow)
+    0 · LXM            $26K · montra · 267 followers (0.0% are accounts you follow)
+    0 · HOLDERS        $19K · montra · 112 followers (0.0% are accounts you follow)
+    0 · OMBR           $19K · montra · 222 followers (0.0% are accounts you follow)
+    0 · RETAIN         $19K · montra · 111 followers (0.0% are accounts you follow)
+    0 · ARCA           $18K · montra · 159 followers (0.0% are accounts you follow)
+    0 · Diogenes       $15K · montra · 164 followers (0.0% are accounts you follow)
+    0 · CoreAMM        $12K · montra · 48 followers (0.0% are accounts you follow)
+    0 · BLYND          $11K · montra · 28 followers (0.0% are accounts you follow)
+    0 · COSM           $10K · montra · 62 followers (0.0% are accounts you follow)
+
+== YOUR FOLLOWED ACCOUNTS THAT FOLLOW ANY OF THESE COINS: 63 of 1423
+  @Degen_Hardy         75557 followers · follows 25: ICE, POCKET, LiquidV, HI, UNSEEN, YTR, EACCAT, Troy, TAIL, SOLVE, LEASH, PORTED, HYDE, CORPUS, ISOB, HERMES, burn, TANGENT, BALLAST, ABLION, HYDRA, AGI, INDEX, KURVO, MONETA · "Trenching 24/7 https://t.co/raGaJuhXmH"
+  @CyrusAbrahimX       43636 followers · follows 13: ICE, POCKET, LiquidV, HI, UNSEEN, YTR, Troy, TAIL, LEASH, PORTED, IMG, CORPUS, AGI · WATCHED · "Deployer of narratives. HyperFomo. Valhalla FNF. @veilboundg"
+  @Bullrun_Gravano    148670 followers · follows 10: UNSEEN, YTR, LEASH, IMG, ISOB, HERMES, PAPR, ABLION, INDEX, KURVO · "Insomniac Eat - Lift - Trade https://t.co/MPLitvd6D7 https:/"
+  @Hydraze420         125128 followers · follows  8: ICE, POCKET, LiquidV, UNSEEN, YTR, Troy, LONGCAT, AGI · WATCHED · "Founder: @OCBalpha"
+  @deg_ape             85444 followers · follows  7: POCKET, UNSEEN, TAIL, SOLVE, LEASH, PORTED, TANGENT · "Making my followers rich from inception https://t.co/6aRRk5s"
+  @pangboygg           16814 followers · follows  7: ICE, POCKET, LiquidV, HI, YTR, EACCAT, CORPUS · "Building Hyperliquid ecosystem Lets have some fun Hyperliqui"
+  @iruletrenches       44963 followers · follows  5: POCKET, UNSEEN, YTR, PORTED, HERMES · "ex investment banker turned semi retarded trader"
+  @I4NFTS              23397 followers · follows  5: UNSEEN, YTR, SOLVE, PORTED, HYDE · "buying tops since 21'"
+  @BluntCap            33470 followers · follows  4: ICE, LiquidV, Troy, LONGCAT · "xMas arc | All glory to god | conviction capital | @Bluntcry"
+  @Corey_Ape           25895 followers · follows  4: ICE, LiquidV, UNSEEN, CORPUS · "follow me on pump https://t.co/opVxrgXQIm free public chat h"
+  @duckingnator        11505 followers · follows  4: ICE, HI, SOTTO, MOTION · ""This too shall pass.""
+  @xbrazilzz           11272 followers · follows  4: ICE, LiquidV, PORTED, HYDE · "Market Facilitator | Strategic Advisor | Investor"
+  @frizzaud             6118 followers · follows  4: ICE, POCKET, LiquidV, UNSEEN · "I shit post about everything because making light of situati"
+  @stitchdegen         33077 followers · follows  3: ICE, UNSEEN, LONGCAT · "Meme Research | https://t.co/iUi7dwNJXT | https://t.co/aouEc"
+  @RookieXBT          496402 followers · follows  2: LiquidV, YTR · ""
+  @MaisonGhost        241985 followers · follows  2: ICE, YTR · "professional degen // @polymarket @flapdotsh // dm for busin"
+  @gem_detecter       128267 followers · follows  2: ICE, INDEX · "$0 - $1m in public/ early $PEPE & $BONK caller/ not trading "
+  @DipWheeler         101804 followers · follows  2: HERMES, burn · "Son of Bum Farto | Fartcoin GCR"
+  @Drallio             96664 followers · follows  2: LiquidV, BLOB · "biggest crypto bull | building @JoinBidderz"
+  @Flowslikeosmo       92519 followers · follows  2: SOLVE, PORTED · "Data Maxi | Research | Meme Connoisseur | Prev: @osmosis @ar"
+  @CryptoThannos       77994 followers · follows  2: LiquidV, Troy · "4Yg9a27nmQeoX3HpvZt5XUYUMBZ7MmUxuvtRquwzCgJK"
+  @game_for_one        47214 followers · follows  2: YTR, ISOB · "be first, be smarter, or cheat."
+  @0xOmnia             28520 followers · follows  2: ICE, LiquidV · WATCHED · "@Kinetiq_xyz | @Markets_xyz | @Enter_Elysium"
+  @xcurveth            15004 followers · follows  2: POCKET, YTR · "CEO & Co-founder @pocketcoded Tail the trade, not the trader"
+  @0xHeme               5948 followers · follows  2: ICE, POCKET · ""
+  @chiefkeith1000       2382 followers · follows  2: POCKET, LiquidV · WATCHED · "@Kinetiq_xyz | @Enter_Elysium | @Markets_xyz"
+  @IcedKnife          364310 followers · follows  1: HERMES · "gambling addict @fundex"
+  @Yourpop8           250760 followers · follows  1: ICE · "Love discussing crypto and current events! Everything tweete"
+  @cozypront          207284 followers · follows  1: UNSEEN · "The Caller Himself - ex/Top 1 MEXC Leaderboard. Not financia"
+  @CryptoGorilla      192506 followers · follows  1: ICE · "Your #1 source for crypto, memecoin and NFT news Livestream "
+  @Ga__ke             187678 followers · follows  1: HERMES · "NOT Financial Advice | For Collabs (no token deals): https:/"
+  @ChadCaff           130101 followers · follows  1: PORTED · "Degen"
+  @MoneyLord          100216 followers · follows  1: UNSEEN · "I came, I saw, I conquered"
+  @InfoSpace_OG        91109 followers · follows  1: SOLVE · "Doctor | DeFi Researcher | Crypto Analyst Since '19 | Follow"
+  @Altsteinn           81040 followers · follows  1: LEASH · "BphrNDJALLD33Tk5NcBKe32L75CxFLjVJTC82s9243Gq"
+  @lex_node            79166 followers · follows  1: UNSEEN · "founder @MetaLeX_Labs form / manage your companies: https://"
+  @Tyler_Did_It        64587 followers · follows  1: INTALIO · "Crypto news & analysis + Prediction Markets | Fomo Hour Dail"
+  @bon_g               46755 followers · follows  1: EACCAT · "powered by @rainbetcom | trade https://t.co/anh14LXktx"
+  @roboPBOC            45564 followers · follows  1: LiquidV · "I put faith in my own convictions as to what I believe is ri"
+  @mr_pschmitt         38086 followers · follows  1: ICE · "Called ANSEM 2,549X 📈 Never paid. Never sponsored. Just the"
+  @DexGemsReal         32035 followers · follows  1: LONGCAT · ""
+  @hufhaus9            26770 followers · follows  1: ICE · "Building @pear_protocol 🍐 10+ yrs on the trading floor 📈"
+  @CryptoShlug         25973 followers · follows  1: PORTED · "Trade w/ unc Shlug: PF - https://t.co/TGf8uetWIp On-chain - "
+  @UAEsoltrading       24907 followers · follows  1: UNSEEN · "Ex Investment Banking M&A audited tech tokens, my free T: ht"
+  @0xuberM             23446 followers · follows  1: POCKET · "I genuinely thought we’d all make it"
+  @0xcarnation         22693 followers · follows  1: ICE · "There is no chart, i long you. Directing liquidity @shroom_n"
+  @mickeymantled       21871 followers · follows  1: burn · "@seasontraders | @firenze69 | @nba | akat | @blackrock"
+  @pear_protocol       21031 followers · follows  1: ICE · "The home of long-short trading. 🍐"
+  @orenjiweb3          20586 followers · follows  1: CORPUS · "this page is basically 69% shit posts & 31% opinions. Opinio"
+  @KingWabi            19995 followers · follows  1: ICE · "@YNSonchain| https://t.co/BFoFYrUcFU | Alpha - https://t.co/"
+  @gnarlyNHK           19071 followers · follows  1: ICE · "crypto & stocks"
+  @kikcharts           16275 followers · follows  1: UNSEEN · "Trade with me on fomo https://t.co/06XE5j1Xwm Telegram on my"
+  @lateniteonchain     15447 followers · follows  1: UNSEEN · "I interview people | Live Tues + Thurs 10AM PST| Building $L"
+  @ChrisyFrmBLOCKS     11139 followers · follows  1: HI · "A REAL girl who loves #Crypto 👸"
+  @coinsolmaxi          7803 followers · follows  1: PAPR · "my bags make me prince of the trenches | $ALON"
+  @Cryptowonderful      7473 followers · follows  1: Latch · "There is hope, all you have to do is believe in yourself"
+  @mlunghi2000          6594 followers · follows  1: UNSEEN · "founder @GTE_XYZ | prev. @PalantirTech @BrownUniversity"
+  @not_eric             5258 followers · follows  1: LiquidV · "protocol @uniswap, views my own"
+  @0xMo0n               4603 followers · follows  1: AGI · "Opportunist | Trading narratives & market inefficiencies | F"
+  @Mrkcrypt0            4505 followers · follows  1: AGI · "| Trencher | | Deployer | Founder @ondasignal https://t.co/V"
+
+credits used about 32754 ($0.328)
+finished 2026-12-09 07:07:18 UTC (exit 0)

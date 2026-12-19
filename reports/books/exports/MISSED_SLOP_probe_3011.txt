@@ -1,0 +1,71 @@
+job dko3 · coin_probe.mjs DB DKo57oeA89eD1YLZv6R8Cfee8CP17XnoL8kAC9AUpump · started 2026-11-30 15:46:53 UTC
+== GMGN NOW ==
+symbol SLOP · name SlopCoin · launchpad pump · created 2026-11-30 15:30:25 UTC · pool opened 2026-11-30 15:30:27 UTC
+price $0.00014905501 · market cap $145K · ATH $189.5K · holders 918 · liquidity $31.5K
+top 10 18.89% · bundlers 41.20% · snipers 9.77% · insiders 0.00% · phishing 7.90% · bots 67.72% · fresh 5.71% · dev holds 0.00% · creator holds 0.00% · creator status creator_close
+fees 63.430342216256804 SOL · twitter deebeeree/status/2127416488491700245 · vol 1h $436.1K · buys 1h 5419 · sells 1h 3975 · sniper wallets 5 · bundler wallets 474 · insider wallets 0
+
+== JUPITER NOW ==
+symbol SLOP · launchpad pump.fun · created 2026-11-30T15:30:25Z · first pool DKo57oeA89eD1YLZv6R8Cfee8CP17XnoL8kAC9AUpump at 2026-11-30T15:30:25Z · graduated 2026-11-30T15:30:28Z (pool GqC6zJsiivoLzpQEmebz9D1w3Fadvokpvc3NTuLfGSTb)
+market cap $144.2K · holders 918 · liquidity $20.8K · organic 0 (low) · top holders 19.64423814355614% · dev AufH68UFBGSVVRL9D7u5W6NySCrukL4fWfSRTxDcJC6u · dev mints - · mint/freeze off true/true · suspicious -
+  5 min: price change -2.6331430041804644% · buy vol $39.5K · sell vol $38.6K · buys 1040 · sells 596 · traders 587 · net buyers 334 · organic buyers -
+  1 hour: price change 324.4697550354277% · buy vol $211.3K · sell vol $195.2K · buys 5275 · sells 3898 · traders 1864 · net buyers 960 · organic buyers -
+  24 h: price change 324.4697550354277% · buy vol $211.3K · sell vol $195.2K · buys 5275 · sells 3898 · traders 1864 · net buyers 960 · organic buyers -
+
+== PRICE PATH FROM CREATION (GMGN 1-minute candles; market cap = price × 1,000,000,000) ==
+  first above $10K: 2026-11-30 15:30:00 UTC (0 min after creation)
+  first above $20K: 2026-11-30 15:30:00 UTC (0 min after creation)
+  first above $30K: 2026-11-30 15:30:00 UTC (0 min after creation)
+  first above $50K: 2026-11-30 15:30:00 UTC (0 min after creation)
+  first above $100K: 2026-11-30 15:32:00 UTC (2 min after creation)
+  first above $200K: not in the first 17 minutes
+  first above $500K: not in the first 17 minutes
+  first above $1000K: not in the first 17 minutes
+  at 5 min: market cap $81.7K · volume so far ~$0K (candle volume × price; approximate)
+  at 10 min: market cap $145.4K · volume so far ~$0K (candle volume × price; approximate)
+  at 15 min: market cap $160.1K · volume so far ~$0K (candle volume × price; approximate)
+  at 20 min: market cap $145K · volume so far ~$0K (candle volume × price; approximate)
+  at 30 min: market cap $145K · volume so far ~$0K (candle volume × price; approximate)
+  at 60 min: market cap $145K · volume so far ~$0K (candle volume × price; approximate)
+  peak in the window: $189.5K at 2026-11-30 15:39:00 UTC (9 min after creation)
+
+== WHAT THE BOT WAS DOING AT ITS CREATION ==
+  new-coin measurements in the 25 min after its creation: 2450 of 1171 other coins (2026-11-30 15:30:37 UTC → 2026-11-30 15:46:38 UTC) — the new-coin poll WAS running
+  coins the bot measured at their 5-minute look in that slot: 316
+  feed events (outages, reconnects) from 10 min before to 30 min after: 15:36:36 down · 15:36:38 up · 15:37:50 down · 15:37:52 up
+
+== THE BOT'S OWN RECORD OF THIS COIN == new-coin measurements 0 · notes 0 · buys 0 · pool bars 0 · coin row none
+finished 2026-11-30 15:46:54 UTC (exit 0)
+
+job ncm1 · nc_minute.mjs DB 1796052625 10 · started 2026-11-30 15:47:58 UTC
+minute created (UTC) | new coins the poll caught (measured at 5 min) | by launchpad
+15:20 | 24 | pump.fun 23, none 1
+15:21 | 38 | pump.fun 34, met-dbc 3, raydium-launchlab 1
+15:22 | 29 | pump.fun 26, none 2, stonkfun 1
+15:23 | 37 | pump.fun 34, none 1, raydium-launchlab 2
+15:24 | 35 | pump.fun 28, none 4, raydium-launchlab 3
+15:25 | 28 | pump.fun 22, none 4, met-dbc 1, raydium-launchlab 1
+15:26 | 36 | met-dbc 2, pump.fun 32, none 2
+15:27 | 36 | pump.fun 33, none 2, stonkfun 1
+15:28 | 47 | pump.fun 45, none 2
+15:29 | 44 | pump.fun 41, raydium-launchlab 2, met-dbc 1
+15:30 | 61 | pump.fun 56, none 4, met-dbc 1
+15:31 | 45 | pump.fun 41, raydium-launchlab 1, met-dbc 2, none 1
+15:32 | 38 | pump.fun 34, met-dbc 2, none 2
+15:33 | 34 | pump.fun 31, raydium-launchlab 2, none 1
+15:34 | 33 | pump.fun 24, none 7, met-dbc 1, raydium-launchlab 1
+15:35 | 30 | pump.fun 25, none 5
+15:36 | 33 | pump.fun 27, none 4, raydium-launchlab 1, met-dbc 1
+15:37 | 30 | pump.fun 29, none 1
+15:38 | 32 | pump.fun 29, none 2, met-dbc 1
+15:39 | 33 | pump.fun 33
+15:40 | 13 | pump.fun 13
+finished 2026-11-30 15:47:59 UTC (exit 0)
+
+job dko2 · coin_notes.mjs DB DKo57oeA89eD1YLZv6R8Cfee8CP17XnoL8kAC9AUpump · started 2026-11-30 15:42:45 UTC
+pool bars: 0 
+finished 2026-11-30 15:42:45 UTC (exit 0)
+
+== canonical-pool check (decoder.mjs canonicalPool) ==
+canonical PumpSwap pool of this mint: 6x8g4Hz3Dqped6ktiM9Cd6T3DcWZ4dZdrP7ZfQfUHJiA
+pool the coin actually graduated to (Jupiter graduatedPool): GqC6zJsiivoLzpQEmebz9D1w3Fadvokpvc3NTuLfGSTb  -> NOT the canonical pool

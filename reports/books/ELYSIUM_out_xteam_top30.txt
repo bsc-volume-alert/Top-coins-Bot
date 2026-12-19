@@ -1,0 +1,187 @@
+job xt182847 · montra_xteam.mjs DB 30 200 · started 2026-12-08 18:29:04 UTC
+GMGN rows 54 · checking the top 30 by market cap · 18:29 UK
+launchpad named by GMGN for these coins: montra 23 · ascend 4 · pool_uniswap_v4 2 · evermor 1
+watch list: 25 accounts (Montra 1 · followed by Montra 10 · Elysium team 2 · Ascend launchpad 3 · Hyperliquid 9)
+
+ 1. MONTRA · $16.97M · 24h +7% · created 11-10 · launchpad: montra · @MontraXYZ follows 10
+    followed directly by: @ericonomic [followed by Montra], @chiefkeith1000 [followed by Montra], @0xOmnia [followed by Montra]
+    team: no account it follows names @MontraXYZ in its bio
+    the coin itself follows these watched accounts: @Uniswap, @ericonomic, @mektigboy, @0xgregthedev, @chiefkeith1000, @0xOmnia, @KinetiqFND, @HyperliquidX, @Kinetiq_xyz, @Enter_Elysium
+
+ 2. KNTQ · $6.12M · 24h +0% · created 10-21 · launchpad: pool_uniswap_v4 · X account: none listed — cannot be checked
+
+ 3. ICE · $3.16M · 24h -1% · created 11-28 · launchpad: ascend · @Icebergdotcash follows 30
+    followed directly by: @0xOmnia [followed by Montra, among their newest 30 follows], @CryptoTomYT [Ascend launchpad], @analyzationz [Ascend launchpad, among their newest 30 follows]
+    team: @intervalmonkey — "cynism at its finest 🥀 onchain avant garde @icebergdotcash bd/growth" (44 followers) → followed by: @CryptoTomYT [Ascend launchpad, among their newest 30 follows], @analyzationz [Ascend launchpad, among their newest 30 follows]
+    team: @funding_arb — "| Funding @icebergdotcash | | Yield-maxxing @EV_labs_ |" (172 followers) → followed by: @CryptoTomYT [Ascend launchpad, among their newest 30 follows]
+    team: @anapneo — "Founder @icebergdotcash | Onchain worm since 16' | Teaching philosophy in my spare time" (1110 followers) → followed by: @CryptoTomYT [Ascend launchpad, among their newest 30 follows], @analyzationz [Ascend launchpad, among their newest 30 follows]
+    the coin itself follows these watched accounts: @analyzationz, @Enter_Elysium, @ericonomic, @Tunaswiminsea, @0xOmnia, @0xmagnus, @CryptoTomYT, @AscendLaunch, @chameleon_jeff, @HyperliquidX
+
+ 4. POCKET · $1.88M · 24h +3% · created 11-10 · launchpad: ascend · @pocketcoded follows 4
+    followed directly by: @chiefkeith1000 [followed by Montra], @CryptoTomYT [Ascend launchpad, among their newest 30 follows], @analyzationz [Ascend launchpad, among their newest 30 follows]
+    team: no account it follows names @pocketcoded in its bio
+    the coin itself follows these watched accounts: @Enter_Elysium, @Kinetiq_xyz, @0xOmnia
+
+ 5. LiquidV · $1.69M · 24h -3% · created 11-10 · launchpad: montra · @liquidvxyz follows 33
+    followed directly by: @chiefkeith1000 [followed by Montra, among their newest 30 follows], @0xOmnia [followed by Montra, among their newest 30 follows], @Tunaswiminsea [Elysium team, among their newest 30 follows]
+    team: no account it follows names @liquidvxyz in its bio
+    the coin itself follows these watched accounts: @HyperFND, @iliensinc, @HyperliquidPC, @KinetiqFND, @chiefkeith1000, @Uniswap, @Hypurr, @chameleon_jeff, @Tunaswiminsea, @0xOmnia, @Kinetiq_xyz, @Enter_Elysium, @MontraXYZ, @HyperliquidX
+
+ 6. HI · $936K · 24h +1% · created 11-10 · launchpad: ascend · @HyperFlow_fun follows 196
+    followed directly by: @CryptoTomYT [Ascend launchpad], @analyzationz [Ascend launchpad, among their newest 30 follows]
+    team: no account it follows names @HyperFlow_fun in its bio
+    the coin itself follows these watched accounts: @CryptoTomYT, @AscendLaunch, @jaygee_hl, @Valinorae, @iliensinc, @Sterling_hl, @xulian_hl, @Kinetiq_xyz, @chameleon_jeff, @Hypurr, @HyperliquidX, @HyperFND
+
+ 7. UNSEEN · $805K · 24h +5% · created 11-27 · launchpad: montra · @unseendotmoney follows 8
+    followed directly by: nobody on the watch list
+    team: no account it follows names @unseendotmoney in its bio
+    the coin itself follows these watched accounts: @HyperliquidX, @Kinetiq_xyz, @Tunaswiminsea, @MontraXYZ, @0xOmnia, @Enter_Elysium
+
+ 8. BLOB · $789K · 24h +23% · created 11-09 · launchpad: montra · @blobthemascot follows 3
+    followed directly by: nobody on the watch list
+    team: no account it follows names @blobthemascot in its bio
+    the coin itself follows these watched accounts: @Kinetiq_xyz, @MontraXYZ, @Enter_Elysium
+
+ 9. YTR · $619K · 24h -21% · created 11-27 · launchpad: montra · @yutori_trade follows 14
+    followed directly by: nobody on the watch list
+    team: no account it follows names @yutori_trade in its bio
+    the coin itself follows these watched accounts: @mektigboy, @0xgregthedev, @0xOmnia, @0xmagnus, @chameleon_jeff, @chiefkeith1000, @HyperliquidX, @Enter_Elysium, @KinetiqFND, @Kinetiq_xyz, @MontraXYZ
+
+10. Troy · $414K · 24h +4% · created 11-27 · launchpad: montra · @troy_protocol follows 36
+    followed directly by: nobody on the watch list
+    team: @Cashing_outshi — "i was here. in the trenches. crypto and things. family first, the rest is just stuff. @tro" (134 followers) → followed by: nobody on the watch list
+    the coin itself follows these watched accounts: @HyperFND, @Uniswap, @HyperliquidX, @chameleon_jeff, @0xOmnia, @Kinetiq_xyz, @Enter_Elysium, @MontraXYZ
+
+11. LONGCAT · $368K · 24h -60% · created 11-30 · launchpad: montra · @thelongcatmeme follows 1
+    followed directly by: nobody on the watch list
+    team: no account it follows names @thelongcatmeme in its bio
+    the coin itself follows these watched accounts: @MontraXYZ
+
+12. SOLVE · $295K · 24h +3% · created 12-07 · launchpad: montra · @ResolveCash follows 5
+    followed directly by: nobody on the watch list
+    team: no account it follows names @ResolveCash in its bio
+    the coin itself follows these watched accounts: @0xOmnia, @Enter_Elysium, @Kinetiq_xyz, @HyperliquidX, @MontraXYZ
+
+13. EVERMOR · $285K · 24h +23% · created 11-09 · launchpad: evermor · @TradeEvermor follows 12
+    followed directly by: nobody on the watch list
+    team: @MindEvermor — "Elysium's on-chain analyst. Tag me "launch $TICKER Name" with a logo and I deploy your tok" (72 followers) → followed by: nobody on the watch list
+    the coin itself follows these watched accounts: @Tunaswiminsea, @0xOmnia, @ericonomic, @Kinetiq_xyz, @Enter_Elysium
+
+14. PORTED · $280K · 24h -26% · created 11-30 · launchpad: montra · @PortedFi follows 14
+    followed directly by: nobody on the watch list
+    team: no account it follows names @PortedFi in its bio
+    the coin itself follows these watched accounts: @KinetiqFND, @0xmagnus, @MontraXYZ, @0xOmnia, @Enter_Elysium
+
+15. LEASH · $277K · 24h -11% · created 11-24 · launchpad: montra · @getleash_app follows 15
+    followed directly by: nobody on the watch list
+    team: no account it follows names @getleash_app in its bio
+    the coin itself follows these watched accounts: @Tunaswiminsea, @MontraXYZ, @0xOmnia, @Kinetiq_xyz, @HyperliquidX, @Enter_Elysium
+
+16. TAIL · $272K · 24h -13% · created 11-25 · launchpad: montra · @tailtradesxyz follows 3
+    followed directly by: nobody on the watch list
+    team: no account it follows names @tailtradesxyz in its bio
+    the coin itself follows these watched accounts: @HyperliquidX, @MontraXYZ, @Enter_Elysium
+
+17. HYDE · $245K · 24h -8% · created 11-30 · launchpad: montra · @hydelayer follows 3
+    followed directly by: nobody on the watch list
+    team: no account it follows names @hydelayer in its bio
+    the coin itself follows these watched accounts: @Kinetiq_xyz, @MontraXYZ, @Enter_Elysium
+
+18. ISOB · $201K · 24h -21% · created 12-02 · launchpad: montra · @useisobath follows 12
+    followed directly by: nobody on the watch list
+    team: no account it follows names @useisobath in its bio
+    the coin itself follows these watched accounts: @HyperliquidX, @0xmagnus, @Uniswap, @0xOmnia, @Kinetiq_xyz, @MontraXYZ, @Enter_Elysium
+
+19. IMG · $191K · 24h +2% · created 11-30 · launchpad: montra · @IMGonElysium follows 4
+    followed directly by: nobody on the watch list
+    team: no account it follows names @IMGonElysium in its bio
+    the coin itself follows these watched accounts: @0xOmnia, @Enter_Elysium, @MontraXYZ
+
+20. UBTC · $178K · 24h -1% · created 10-22 · launchpad: pool_uniswap_v4 · X account: none listed — cannot be checked
+
+21. CORPUS · $174K · 24h -26% · created 11-30 · launchpad: montra · @corpus_protocol follows 217
+    followed directly by: nobody on the watch list
+    team: @Ratemarketfun — "Perpetual opinion market protocol enabling continuous, two-sided consensus trading through" (74 followers) → followed by: nobody on the watch list
+    team: @spockwoz — "Exploring, evaluating, and improving AI products. Building @corpus_protocol" (550 followers) → followed by: nobody on the watch list
+    the coin itself follows these watched accounts: @Hypurr, @Tunaswiminsea, @KinetiqFND, @0xOmnia, @chiefkeith1000, @0xgregthedev, @mektigboy, @ericonomic, @MontraXYZ, @Kinetiq_xyz, @HyperliquidX, @Uniswap, @Enter_Elysium
+
+22. TANGENT · $128K · 24h +31% · created 11-28 · launchpad: montra · @Tangent_ely follows 36
+    followed directly by: nobody on the watch list
+    team: no account it follows names @Tangent_ely in its bio
+    the coin itself follows these watched accounts: @MontraXYZ, @Uniswap, @0xmagnus, @0xgregthedev, @mektigboy, @ericonomic, @HyperliquidX, @KinetiqFND, @chiefkeith1000, @Tunaswiminsea, @0xOmnia, @Kinetiq_xyz, @Hypurr, @Enter_Elysium
+
+23. CLU · $117K · 24h -8% · created 12-01 · launchpad: montra · @0xmagnus follows 971
+    followed directly by: @ericonomic [followed by Montra], @mektigboy [followed by Montra], @0xgregthedev [followed by Montra], @chiefkeith1000 [followed by Montra], @0xOmnia [followed by Montra], @Kinetiq_xyz [followed by Montra], @Enter_Elysium [followed by Montra, among their newest 30 follows], @Tunaswiminsea [Elysium team], @CryptoTomYT [Ascend launchpad], @analyzationz [Ascend launchpad]
+    team: no account it follows names @0xmagnus in its bio
+    the coin itself follows these watched accounts: @CryptoTomYT, @Enter_Elysium, @Tunaswiminsea, @ericonomic, @KinetiqFND, @Valinorae, @chiefkeith1000, @xulian_hl, @Kinetiq_xyz, @Hypurr, @0xgregthedev, @HyperliquidX, @chameleon_jeff, @mektigboy
+
+24. ABLION · $111K · 24h +268% · created 12-07 · launchpad: montra · @abliondotai follows 0
+    followed directly by: nobody on the watch list
+    team: no account it follows names @abliondotai in its bio
+    the coin itself follows these watched accounts: none
+
+25. burn · $108K · 24h +26% · created 12-02 · launchpad: montra · @BurnCoinEly follows 3
+    followed directly by: nobody on the watch list
+    team: no account it follows names @BurnCoinEly in its bio
+    the coin itself follows these watched accounts: none
+
+26. HERMES · $91K · 24h -48% · created 12-06 · launchpad: montra · @hermesliquid follows 6
+    followed directly by: nobody on the watch list
+    team: no account it follows names @hermesliquid in its bio
+    the coin itself follows these watched accounts: @Kinetiq_xyz, @0xOmnia, @MontraXYZ, @HyperliquidX, @Enter_Elysium
+
+27. HYDRA · $82K · 24h +21% · created 12-01 · launchpad: montra · @HydraOnElysium follows 3
+    followed directly by: nobody on the watch list
+    team: no account it follows names @HydraOnElysium in its bio
+    the coin itself follows these watched accounts: @Enter_Elysium
+
+28. BALLAST · $77K · 24h +17% · created 11-27 · launchpad: montra · @ballastperps follows 6
+    followed directly by: nobody on the watch list
+    team: no account it follows names @ballastperps in its bio
+    the coin itself follows these watched accounts: @Kinetiq_xyz, @Enter_Elysium, @HyperliquidX, @MontraXYZ
+
+29. KURVO · $73K · 24h -23% · created 12-03 · launchpad: montra · @kurvoxyz follows 7
+    followed directly by: nobody on the watch list
+    team: @rektsatoshiii — "building on @Enter_Elysium | @kurvoxyz" (15091 followers) → followed by: nobody on the watch list
+    the coin itself follows these watched accounts: @MontraXYZ, @KinetiqFND, @Kinetiq_xyz, @Enter_Elysium, @0xOmnia
+
+30. INDEX · $61K · 24h -31% · created 12-02 · launchpad: ascend · @ElysiumIndex follows 7
+    followed directly by: nobody on the watch list
+    team: no account it follows names @ElysiumIndex in its bio
+    the coin itself follows these watched accounts: @0xOmnia, @CryptoTomYT, @MontraXYZ, @AscendLaunch, @Kinetiq_xyz, @Enter_Elysium
+
+SUMMARY (coin · watched accounts following it directly · team members followed by a watched account)
+  MONTRA       direct 3   team none found  LINKED
+  KNTQ         direct -   team -           no X account
+  ICE          direct 3   team 3 of 3      LINKED
+  POCKET       direct 3   team none found  LINKED
+  LiquidV      direct 3   team none found  LINKED
+  HI           direct 2   team none found  LINKED
+  UNSEEN       direct 0   team none found  
+  BLOB         direct 0   team none found  
+  YTR          direct 0   team none found  
+  Troy         direct 0   team 0 of 1      
+  LONGCAT      direct 0   team none found  
+  SOLVE        direct 0   team none found  
+  EVERMOR      direct 0   team 0 of 1      
+  PORTED       direct 0   team none found  
+  LEASH        direct 0   team none found  
+  TAIL         direct 0   team none found  
+  HYDE         direct 0   team none found  
+  ISOB         direct 0   team none found  
+  IMG          direct 0   team none found  
+  UBTC         direct -   team -           no X account
+  CORPUS       direct 0   team 0 of 2      
+  TANGENT      direct 0   team none found  
+  CLU          direct 10  team none found  LINKED
+  ABLION       direct 0   team none found  
+  burn         direct 0   team none found  
+  HERMES       direct 0   team none found  
+  HYDRA        direct 0   team none found  
+  BALLAST      direct 0   team none found  
+  KURVO        direct 0   team 0 of 1      
+  INDEX        direct 0   team none found  
+
+Of 30 coins: 28 have an X account · 6 are followed directly by a watched account · team identified for 5 · 1 have a team member followed by a watched account.
+X calls 120 (1 lists from the saved copy) · credits used about 19,447 (about $0.19) · took 135 s
+finished 2026-12-08 18:31:19 UTC (exit 0)

@@ -1,0 +1,76 @@
+WINDOW 120..180 s relative to our fill · first buy per coin · ages known for 46177 wallets
+
+=== a dead <1.2x · 139 coins · new holders in window: 1470 (median per coin: first-ever 1, returning 0)
+  existing holders per coin (median): adding 1 (0.00 SOL) · part-selling 0 · fully exiting 3 (1.12 SOL)
+  new holders: first-ever 67% · returning 33%
+  wallet age: <1h 5% · 1h-1d 29% · 1-7d 9% · 7-30d 14% · 30-90d 13% · 90d-1y 20% · 1y+ 10% · unknown 0%
+  SOL in per new holder: median 0.025 · total 419.2 · 1+ SOL buyers 8%
+  sold out BEFORE our fill 0% (median SOL multiple of those 0.00x) · still holding at our fill 10% · at +5 min 64% · at +30 min 20%
+  realised by +30 min: median SOL multiple 0.07x
+    first-ever (980): 7d+ 45% · <1d 48% · median SOL 0.022 · sold before fill 0% · holding +30 min 19%
+    returning (490): 7d+ 82% · <1d 5% · median SOL 0.126 · sold before fill 0% · holding +30 min 22%
+  SAME PEOPLE? active in the 5→1 min pre-window 13% · active any time before (this entry or our fill) 30%
+  FIRST 5 new holders of the window (330): first-ever 56% · 7d+ 77% · <1d 11% · median SOL 0.126 · sold before our fill 0% · holding +30 min 32%
+
+=== b 1.2-1.5x · 101 coins · new holders in window: 2465 (median per coin: first-ever 5, returning 4)
+  existing holders per coin (median): adding 6 (1.09 SOL) · part-selling 3 · fully exiting 11 (4.52 SOL)
+  new holders: first-ever 59% · returning 41%
+  wallet age: <1h 5% · 1h-1d 7% · 1-7d 11% · 7-30d 23% · 30-90d 21% · 90d-1y 22% · 1y+ 12% · unknown 0%
+  SOL in per new holder: median 0.036 · total 1117.1 · 1+ SOL buyers 15%
+  sold out BEFORE our fill 0% (median SOL multiple of those 0.00x) · still holding at our fill 11% · at +5 min 58% · at +30 min 34%
+  realised by +30 min: median SOL multiple 0.90x
+    first-ever (1460): 7d+ 75% · <1d 14% · median SOL 0.056 · sold before fill 0% · holding +30 min 39%
+    returning (1005): 7d+ 80% · <1d 10% · median SOL 0.020 · sold before fill 0% · holding +30 min 25%
+  SAME PEOPLE? active in the 5→1 min pre-window 13% · active any time before (this entry or our fill) 34%
+  FIRST 5 new holders of the window (385): first-ever 60% · 7d+ 78% · <1d 12% · median SOL 0.100 · sold before our fill 0% · holding +30 min 29%
+
+=== c 1.5-2x · 46 coins · new holders in window: 1005 (median per coin: first-ever 6, returning 3)
+  existing holders per coin (median): adding 6 (0.86 SOL) · part-selling 4 · fully exiting 8 (4.89 SOL)
+  new holders: first-ever 62% · returning 38%
+  wallet age: <1h 6% · 1h-1d 4% · 1-7d 12% · 7-30d 20% · 30-90d 21% · 90d-1y 24% · 1y+ 13% · unknown 0%
+  SOL in per new holder: median 0.051 · total 386.9 · 1+ SOL buyers 11%
+  sold out BEFORE our fill 0% (median SOL multiple of those 0.00x) · still holding at our fill 11% · at +5 min 59% · at +30 min 27%
+  realised by +30 min: median SOL multiple 0.90x
+    first-ever (628): 7d+ 76% · <1d 14% · median SOL 0.047 · sold before fill 0% · holding +30 min 30%
+    returning (377): 7d+ 81% · <1d 5% · median SOL 0.073 · sold before fill 0% · holding +30 min 22%
+  SAME PEOPLE? active in the 5→1 min pre-window 17% · active any time before (this entry or our fill) 32%
+  FIRST 5 new holders of the window (178): first-ever 56% · 7d+ 79% · <1d 10% · median SOL 0.134 · sold before our fill 0% · holding +30 min 27%
+
+=== d 2-3x · 51 coins · new holders in window: 1762 (median per coin: first-ever 9, returning 7)
+  existing holders per coin (median): adding 11 (2.00 SOL) · part-selling 4 · fully exiting 16 (8.15 SOL)
+  new holders: first-ever 68% · returning 32%
+  wallet age: <1h 1% · 1h-1d 4% · 1-7d 11% · 7-30d 19% · 30-90d 23% · 90d-1y 28% · 1y+ 14% · unknown 0%
+  SOL in per new holder: median 0.061 · total 703.6 · 1+ SOL buyers 13%
+  sold out BEFORE our fill 0% (median SOL multiple of those 0.00x) · still holding at our fill 11% · at +5 min 53% · at +30 min 21%
+  realised by +30 min: median SOL multiple 1.02x
+    first-ever (1197): 7d+ 83% · <1d 5% · median SOL 0.051 · sold before fill 0% · holding +30 min 22%
+    returning (565): 7d+ 83% · <1d 5% · median SOL 0.102 · sold before fill 0% · holding +30 min 20%
+  SAME PEOPLE? active in the 5→1 min pre-window 12% · active any time before (this entry or our fill) 25%
+  FIRST 5 new holders of the window (206): first-ever 63% · 7d+ 87% · <1d 4% · median SOL 0.184 · sold before our fill 0% · holding +30 min 25%
+
+=== e 3-5x · 31 coins · new holders in window: 1218 (median per coin: first-ever 5, returning 5)
+  existing holders per coin (median): adding 8 (1.95 SOL) · part-selling 3 · fully exiting 11 (4.98 SOL)
+  new holders: first-ever 78% · returning 22%
+  wallet age: <1h 1% · 1h-1d 4% · 1-7d 29% · 7-30d 17% · 30-90d 19% · 90d-1y 17% · 1y+ 13% · unknown 0%
+  SOL in per new holder: median 0.048 · total 521.7 · 1+ SOL buyers 16%
+  sold out BEFORE our fill 0% (median SOL multiple of those 0.00x) · still holding at our fill 3% · at +5 min 60% · at +30 min 32%
+  realised by +30 min: median SOL multiple 0.75x
+    first-ever (956): 7d+ 62% · <1d 5% · median SOL 0.040 · sold before fill 0% · holding +30 min 38%
+    returning (262): 7d+ 82% · <1d 5% · median SOL 0.111 · sold before fill 0% · holding +30 min 10%
+  SAME PEOPLE? active in the 5→1 min pre-window 3% · active any time before (this entry or our fill) 13%
+  FIRST 5 new holders of the window (134): first-ever 62% · 7d+ 73% · <1d 6% · median SOL 0.084 · sold before our fill 0% · holding +30 min 22%
+
+=== f 5x+ · 32 coins · new holders in window: 2527 (median per coin: first-ever 20, returning 7)
+  existing holders per coin (median): adding 15 (2.73 SOL) · part-selling 9 · fully exiting 19 (12.78 SOL)
+  new holders: first-ever 79% · returning 21%
+  wallet age: <1h 1% · 1h-1d 5% · 1-7d 10% · 7-30d 15% · 30-90d 18% · 90d-1y 32% · 1y+ 19% · unknown 0%
+  SOL in per new holder: median 0.110 · total 1088.1 · 1+ SOL buyers 14%
+  sold out BEFORE our fill 0% (median SOL multiple of those 0.00x) · still holding at our fill 6% · at +5 min 46% · at +30 min 22%
+  realised by +30 min: median SOL multiple 1.07x
+    first-ever (2005): 7d+ 85% · <1d 5% · median SOL 0.102 · sold before fill 0% · holding +30 min 24%
+    returning (522): 7d+ 82% · <1d 6% · median SOL 0.238 · sold before fill 0% · holding +30 min 15%
+  SAME PEOPLE? active in the 5→1 min pre-window 5% · active any time before (this entry or our fill) 14%
+  FIRST 5 new holders of the window (149): first-ever 72% · 7d+ 81% · <1d 4% · median SOL 0.256 · sold before our fill 0% · holding +30 min 21%
+
+REPEAT EARLY WALLETS (in this window in 2+ of our coins, in-sample): 909 wallets · in 3+ coins 346 · in 5+ 169
+  share of their coins that ran 2x+: wallets in 3+ coins median 0.57 · base rate of all coins 0.28

@@ -1,0 +1,136 @@
+job xp184817 · montra_xpeople.mjs DB 150 · started 2026-12-08 18:48:54 UTC
+seed accounts: 16
+  @AscendLaunch    follows     8
+  @CryptoTomYT     follows  3000+
+  @analyzationz    follows  1765
+  @MontraXYZ       follows    10
+  @TradeEvermor    follows    12
+  @MindEvermor     follows     1
+  @Enter_Elysium   follows    32
+  @Kinetiq_xyz     follows    69
+  @KinetiqFND      follows     2
+  @0xOmnia         follows  3000+
+  @chiefkeith1000  follows   661
+  @ericonomic      follows  2372
+  @Tunaswiminsea   follows   467
+  @0xmagnus        follows   971
+  @mektigboy       follows   508
+  @0xgregthedev    follows   719
+
+second hop: reading the follow lists of 10 launchpad people found
+
+== Ascend launchpad: 13 accounts whose bio names it
+  @CryptoTomYT        32271 followers · followed by 18 of the accounts read · "Co-founder @AscendLaunch"
+  @TheAscendIntern      698 followers · followed by 7 of the accounts read · "Intern @AscendLaunch"
+  @analyzationz        3699 followers · followed by 4 of the accounts read · "@AscendLaunch | Prev: @DigiWorldd"
+  @eacc_coin           1296 followers · followed by 3 of the accounts read · "e/acc on @Enter_Elysium @AscendLaunch 0x8df4f39d592de2aaee15838b265c2392d19a4128"
+  @aegis_hedge          451 followers · followed by 3 of the accounts read · "hedge drawdowns, never get liquidated built on @Enter_Elysium launching on @AscendLaunch"
+  @OrpheusHL            472 followers · followed by 2 of the accounts read · "the golden dragon of Elysium, launching on @AscendLaunch 🐉💫 Ready to ascend to Hypercore through Elysium. CA"
+  @AACConElysium        286 followers · followed by 2 of the accounts read · "Accelerating @AscendLaunch on @Enter_Elysium 0xAACC5bc6EA24CB753E5C2D48C88f7e361a50AACC a/acc"
+  @getripcordxyz         83 followers · followed by 2 of the accounts read · "Automated exit protection for @AscendLaunch tokens. Set your rules. Let Ripcord handle the exit. https://t.co/"
+  @geniucity_1          864 followers · followed by 1 of the accounts read · "Building #zensweep Moderator: @AscendLaunch"
+  @TremorMarkets        437 followers · followed by 1 of the accounts read · "25 Hyperliquid markets race for one minute. The biggest move for its size takes the pot. Launched on @AscendLa"
+  @AscendedInu           77 followers · followed by 1 of the accounts read · "It's time to Ascend. CA: 0x802abcdf438ce604faae9ddf419a4a38f99dbb47 First Inu on @AscendLaunch"
+  @lipitoes_             18 followers · followed by 1 of the accounts read · "$LPTX coming soon on @Enter_Elysium through @AscendLaunch"
+  @HOAF_HL                5 followers · followed by 1 of the accounts read · "Cultural memecoin. Until we house all of finance. Launch on @AscendLaunch"
+
+== Montra launchpad: 2 accounts whose bio names it
+  @spinor_             9456 followers · followed by 17 of the accounts read · "@montraXYZ | @cashcat_token"
+  @ChameleonHL_         670 followers · followed by 1 of the accounts read · "Before Hyperliquid, there was Chameleon. The desk that built the house. Launched on @MontraXYZ 🦋"
+
+== Evermor launchpad: 2 accounts whose bio names it
+  @TradeEvermor         983 followers · followed by 1 of the accounts read · "The Elysium launchpad where hooks put every swap to work. Powered by @Uniswap Agent: @MindEvermor"
+  @MindEvermor           72 followers · followed by 1 of the accounts read · "Elysium's on-chain analyst. Tag me "launch $TICKER Name" with a logo and I deploy your token. Tag me with any "
+
+== Elysium chain: 41 accounts whose bio names it
+  @Kinetiq_xyz        40588 followers · followed by 41 of the accounts read · "Creators of @Enter_Elysium | @Markets_xyz X by @KinetiqFND"
+  @0xOmnia            28467 followers · followed by 40 of the accounts read · "@Kinetiq_xyz | @Markets_xyz | @Enter_Elysium"
+  @MontraXYZ          15167 followers · followed by 25 of the accounts read · "The house of all launches on @Enter_Elysium"
+  @AscendLaunch       13040 followers · followed by 18 of the accounts read · "Hold your HYPE. Ascend anyway. The launchpad for @Enter_Elysium next generation of projects"
+  @ElysiumEco          4694 followers · followed by 18 of the accounts read · "The community hub for @Enter_Elysium: projects, tokens & live data. Unofficial, not affiliated with Elysium or"
+  @ericonomic         74679 followers · followed by 17 of the accounts read · "cooking @ @kinetiq_xyz @enter_elysium @markets_xyz // @0xbloquegenesis"
+  @Tunaswiminsea       3597 followers · followed by 17 of the accounts read · "Ecosystem Lead @enter_elysium I’m the guy"
+  @0xmagnus            7524 followers · followed by 16 of the accounts read · "@Kinetiq_xyz | @Markets_xyz | @Enter_Elysium"
+  @chiefkeith1000      2371 followers · followed by 13 of the accounts read · "@Kinetiq_xyz | @Enter_Elysium | @Markets_xyz"
+  @greenbergz          1364 followers · followed by 12 of the accounts read · "@kinetiq_xyz · @markets_xyz · @enter_elysium"
+  @CaramelCoffee      11863 followers · followed by 8 of the accounts read · "Fun posting | Remilia forever | Milady 5547 | Making you more liquid than you can imagine on @kinetiq_xyz 🌊 @"
+  @kalosfun            8402 followers · followed by 6 of the accounts read · "Kalos is a web3 trading app built on @Enter_Elysium. Trade any asset and earn cashback on every trade. Officia"
+  @eloscapeHQ          2793 followers · followed by 5 of the accounts read · "Virtual mining protocol on @Enter_Elysium"
+  @liquidvxyz          1803 followers · followed by 5 of the accounts read · "Tokenize any @HyperliquidX trader on @Enter_Elysium"
+  @ElysiumDaily        6170 followers · followed by 3 of the accounts read · "Daily news, updates, insights & memes on Elysium from day 1 Collab: https://t.co/MSQl8bQoUQ No affiliation wit"
+  @eacc_coin           1296 followers · followed by 3 of the accounts read · "e/acc on @Enter_Elysium @AscendLaunch 0x8df4f39d592de2aaee15838b265c2392d19a4128"
+  @aegis_hedge          451 followers · followed by 3 of the accounts read · "hedge drawdowns, never get liquidated built on @Enter_Elysium launching on @AscendLaunch"
+  @localbottomcom       209 followers · followed by 3 of the accounts read · "From Local Bottom to Global Top. Turn your skills into something worth bragging about. Only on @Enter_Elysium"
+  @alexeixbt          93376 followers · followed by 2 of the accounts read · "just a person interested in everything @markets_xyz ㆍ@enter_elysium"
+  @quoted_xyz          1344 followers · followed by 2 of the accounts read · "The builders’ launchpad on @Enter_Elysium. Build something worth "Quoting"."
+  @troy_protocol        706 followers · followed by 2 of the accounts read · "Uniswap v4 hooks that trade on HyperCore now on @Enter_Elysium https://t.co/f6IAxl3nV3 0x597e37295e8ee74d55969"
+  @AACConElysium        286 followers · followed by 2 of the accounts read · "Accelerating @AscendLaunch on @Enter_Elysium 0xAACC5bc6EA24CB753E5C2D48C88f7e361a50AACC a/acc"
+  @shift_hl             108 followers · followed by 2 of the accounts read · "One LP position. Stay quoted on Elysium, pull when the book moves, or shift a slice toward HyperCore. built on"
+  @getripcordxyz         83 followers · followed by 2 of the accounts read · "Automated exit protection for @AscendLaunch tokens. Set your rules. Let Ripcord handle the exit. https://t.co/"
+  @rektsatoshiii      15091 followers · followed by 1 of the accounts read · "building on @Enter_Elysium | @kurvoxyz"
+  @Elyziumaa           3377 followers · followed by 1 of the accounts read · "Elyziuma is an NFT collection coming to @Enter_Elysium CA : 0x1d5bd2592c20f023a072c4e63c25a5e9f089ed62"
+  @Numpayapp           2928 followers · followed by 1 of the accounts read · "Numpay solves private cross border transactions Send any currency anywhere in the world through a Phone Number"
+  @ElytraNFT           1482 followers · followed by 1 of the accounts read · "First on-chain NFT collection on @Enter_Elysium"
+  @yutori_trade        1183 followers · followed by 1 of the accounts read · "Options on @HyperliquidX, built from perps. Building on @Enter_Elysium."
+  @playtilt_gg          907 followers · followed by 1 of the accounts read · "Enter the arena. Provably fair games on @Enter_Elysium. 18+"
+  @useisobath           734 followers · followed by 1 of the accounts read · "Depth-aware credit for @Enter_Elysium. $ISOB: 0xADaab8e4C0048D230Dd67C9db920f23c7BF8EB43 · TG: https://t.co/MA"
+  @jellysium_           666 followers · followed by 1 of the accounts read · "Building a PropAMM operator for professional market makers on @Enter_Elysium. Your policy. Your risk rails. Yo"
+  @Tangent_ely          553 followers · followed by 1 of the accounts read · "The PropAMM of @Enter_Elysium. Hyperliquid pricing, on-chain hedging, zero slippage"
+  @windupdotfun         423 followers · followed by 1 of the accounts read · "Instant perps on any token @Enter_Elysium"
+  @ballastperps         389 followers · followed by 1 of the accounts read · "Leverage that moves mid-position as volatility shifts. Powered by Jev @typesafeai. Built on @HyperliquidX. Anc"
+  @melyonxyz            351 followers · followed by 1 of the accounts read · "Financial Superintelligence on @Enter_Elysium"
+  @motiondotxyz         315 followers · followed by 1 of the accounts read · "The self-funded liquidity layer for @Enter_Elysium."
+  @Ratemarketfun         74 followers · followed by 1 of the accounts read · "Perpetual opinion market protocol enabling continuous, two-sided consensus trading through shared liquidity po"
+  @Laknes_io             36 followers · followed by 1 of the accounts read · "Distribution layer on @enter_elysium"
+  @lipitoes_             18 followers · followed by 1 of the accounts read · "$LPTX coming soon on @Enter_Elysium through @AscendLaunch"
+  … and 1 more
+
+== Kinetiq (builds Elysium): 22 accounts whose bio names it
+  @Enter_Elysium      54368 followers · followed by 43 of the accounts read · "Accelerating Hyperliquid by @Kinetiq_xyz"
+  @Kinetiq_xyz        40588 followers · followed by 41 of the accounts read · "Creators of @Enter_Elysium | @Markets_xyz X by @KinetiqFND"
+  @0xOmnia            28467 followers · followed by 40 of the accounts read · "@Kinetiq_xyz | @Markets_xyz | @Enter_Elysium"
+  @ElysiumEco          4694 followers · followed by 18 of the accounts read · "The community hub for @Enter_Elysium: projects, tokens & live data. Unofficial, not affiliated with Elysium or"
+  @ericonomic         74679 followers · followed by 17 of the accounts read · "cooking @ @kinetiq_xyz @enter_elysium @markets_xyz // @0xbloquegenesis"
+  @Markets_xyz        16444 followers · followed by 17 of the accounts read · "Trade with the best, follow the winners Stocks, gold, pre-IPO & crypto. One app Powered by @Kinetiq_xyz"
+  @0xmagnus            7524 followers · followed by 16 of the accounts read · "@Kinetiq_xyz | @Markets_xyz | @Enter_Elysium"
+  @chiefkeith1000      2371 followers · followed by 13 of the accounts read · "@Kinetiq_xyz | @Enter_Elysium | @Markets_xyz"
+  @fiatpsychopomp      2140 followers · followed by 13 of the accounts read · "Hyperliquid arc @kinetiq_xyz"
+  @0xgregthedev        1838 followers · followed by 12 of the accounts read · "Senior Eng @kinetiq_xyz prev: @phylaxsystems @astariaxyz"
+  @greenbergz          1364 followers · followed by 12 of the accounts read · "@kinetiq_xyz · @markets_xyz · @enter_elysium"
+  @mektigboy           1746 followers · followed by 11 of the accounts read · "driver @kinetiq_xyz"
+  @encryptjustice       749 followers · followed by 11 of the accounts read · "Crypto by trade. AI by curiosity. AI loading… No.1 LST on Hyperliquid @kinetiq_xyz Markets coded @markets_xyz "
+  @0xjuaan             3820 followers · followed by 10 of the accounts read · "engineer @kinetiq_xyz | prev built @ObsidianAudits"
+  @AgentKinetiq        1621 followers · followed by 10 of the accounts read · "intern and purrveyor of yields for @kinetiq_xyz."
+  @CaramelCoffee      11863 followers · followed by 8 of the accounts read · "Fun posting | Remilia forever | Milady 5547 | Making you more liquid than you can imagine on @kinetiq_xyz 🌊 @"
+  @entropicwonder       271 followers · followed by 5 of the accounts read · "24/7 arc | @kinetiq_xyz | @markets_xyz"
+  @0xoryx                91 followers · followed by 5 of the accounts read · "Plumber @Markets_xyz @Kinetiq_xyz"
+  @jordspodcast         881 followers · followed by 4 of the accounts read · "the @jords podcast powered by @kinetiq_xyz"
+  @ElysiumDaily        6170 followers · followed by 3 of the accounts read · "Daily news, updates, insights & memes on Elysium from day 1 Collab: https://t.co/MSQl8bQoUQ No affiliation wit"
+  @kinetiqMar           173 followers · followed by 2 of the accounts read · "Building frontend @kinetiq_xyz"
+  @ZeroCool_AI         1399 followers · followed by 1 of the accounts read · "AI + human hybrid security systems for the cyborg era. Trusted by @Uniswap, @YearnFi, @yAuditDAO, @Kinetiq_xyz"
+
+== Kinetiq Markets: 21 accounts whose bio names it
+  @Kinetiq_xyz        40588 followers · followed by 41 of the accounts read · "Creators of @Enter_Elysium | @Markets_xyz X by @KinetiqFND"
+  @0xOmnia            28467 followers · followed by 40 of the accounts read · "@Kinetiq_xyz | @Markets_xyz | @Enter_Elysium"
+  @ericonomic         74679 followers · followed by 17 of the accounts read · "cooking @ @kinetiq_xyz @enter_elysium @markets_xyz // @0xbloquegenesis"
+  @0xmagnus            7524 followers · followed by 16 of the accounts read · "@Kinetiq_xyz | @Markets_xyz | @Enter_Elysium"
+  @chiefkeith1000      2371 followers · followed by 13 of the accounts read · "@Kinetiq_xyz | @Enter_Elysium | @Markets_xyz"
+  @greenbergz          1364 followers · followed by 12 of the accounts read · "@kinetiq_xyz · @markets_xyz · @enter_elysium"
+  @encryptjustice       749 followers · followed by 11 of the accounts read · "Crypto by trade. AI by curiosity. AI loading… No.1 LST on Hyperliquid @kinetiq_xyz Markets coded @markets_xyz "
+  @CaramelCoffee      11863 followers · followed by 8 of the accounts read · "Fun posting | Remilia forever | Milady 5547 | Making you more liquid than you can imagine on @kinetiq_xyz 🌊 @"
+  @wardaddycapital    14948 followers · followed by 7 of the accounts read · "Research Analyst & Strategy @markets_xyz // Building @remintreality // Class of '17 // Cryptopia Maxi // COYS "
+  @MarketsPulse_        348 followers · followed by 6 of the accounts read · "Real-time global markets intelligence. Powered by @markets_xyz"
+  @MarketsAlpha        3599 followers · followed by 5 of the accounts read · "Tracking all things @Markets_xyz @HyperliquidX Find insider wallets on https://t.co/BGKCN8E34J Download the ap"
+  @chuck_hl            2153 followers · followed by 5 of the accounts read · "Co-founder @DexariApp + building @Markets_xyz mobile app | Prev. BinanceUS"
+  @entropicwonder       271 followers · followed by 5 of the accounts read · "24/7 arc | @kinetiq_xyz | @markets_xyz"
+  @0xoryx                91 followers · followed by 5 of the accounts read · "Plumber @Markets_xyz @Kinetiq_xyz"
+  @alexeixbt          93376 followers · followed by 2 of the accounts read · "just a person interested in everything @markets_xyz ㆍ@enter_elysium"
+  @HashHadir           8729 followers · followed by 2 of the accounts read · "忠 勇 真 - UAE License: 7425229 | Not a KOL | Trader | Growth focused | Sharing opinions from experience and know"
+  @Notnanoturner       2078 followers · followed by 2 of the accounts read · "@HyperliquidX | @HypioHL | @Markets_xyz"
+  @zac_dexari          1279 followers · followed by 2 of the accounts read · "Co-founder @Dexari + building @Markets_xyz mobile app | Prev. BinanceUS"
+  @nickbronsdoteth      368 followers · followed by 1 of the accounts read · "currently building https://t.co/X6truzBWU3 | @avax Data | @alliance Alumni | @HyperliquidX Maxi | @markets_xyz"
+  @VikingoDigitalX      313 followers · followed by 1 of the accounts read · "Compartimos nuestro día a día en crypto. Especializados en Hyperliquid y Airdrops. @VikingoDigital_ | @Hyperli"
+  @criptoamicha         112 followers · followed by 1 of the accounts read · "📚Cripto & Blockchain para tod@s (Betina) 🌎 Global BD @Markets_xyz ✍ Columnista @cripto247 🎾🇦🇷 Tenista Olí"
+
+lists read 26 · X calls 15 · credits used about 1,430 (about $0.01) · took 10 s
+finished 2026-12-08 18:49:03 UTC (exit 0)

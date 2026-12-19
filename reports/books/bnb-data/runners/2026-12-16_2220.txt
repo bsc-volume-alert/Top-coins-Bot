@@ -1,0 +1,242 @@
+error: cannot lock ref 'refs/remotes/origin/older-data': is at ef35867762b66ff3630074f65d645ef975006c1d but expected 914ab53b4ff72d15244dff54d2a44fff6c48db14
+job bnb0700 · bnb_remote.mjs DB botstatus 159.223.121.179 · started 2026-12-16 22:20:52 UTC
+{
+ "version": "bnb-0.1.0",
+ "mode": "ARMED — real orders",
+ "at": "2026-12-16T22:20:51.190Z",
+ "upMin": 300.4,
+ "bnbUsd": 428.55,
+ "feed": {
+  "blocks": 40039,
+  "live": 40039,
+  "history": 0,
+  "liveAgeMs": {
+   "p50": 200,
+   "p95": 550,
+   "p99": 700
+  },
+  "behind": 0,
+  "reorgs": 0,
+  "retries": 1338,
+  "errors": {
+   "notready": 1308,
+   "rate": 20,
+   "http429": 7,
+   "error": 3
+  },
+  "csHealthy": true,
+  "csDrops": 0,
+  "csStalls": 0,
+  "alcBlocks": 2,
+  "fallbackOn": false,
+  "fallbackMs": 0,
+  "lastBlock": 139760283,
+  "lastEmitAgoMs": 666
+ },
+ "usage": {
+  "chainstackRequests": 51775,
+  "alchemyCU": 3420,
+  "publicnode": 0,
+  "errors": {
+   "cs": 13
+  }
+ },
+ "decoded": {
+  "flap": {
+   "buy": 12302,
+   "sell": 8754,
+   "create": 1010,
+   "curve": 1010,
+   "thresh": 1010,
+   "version": 1010,
+   "quote": 1010,
+   "migrator": 1010,
+   "tax": 1005,
+   "grad": 2
+  },
+  "v2": 329369,
+  "bad": 0,
+  "unknownFlap": {
+   "0x115c78ad17c4763fb97bca94f3e59dc8cb2e59c9d3862f24a694ec401200f562": 6,
+   "0xb4aa5d6b2390b2b8892ff84cb0ef9a64e969e1af22d049fa61cc2cf66c6ab7bd": 4,
+   "0x4c35e20d1e9bce377c7d9ec1572d934e46d62961f4da8af5beb8002d5906742d": 6
+  }
+ },
+ "trades": {
+  "trades": 21050,
+  "usd": 843653.7924940712,
+  "unpriced": 2923,
+  "untrusted": 1830,
+  "unknownQuote": 1093,
+  "creates": 1010,
+  "grads": 2,
+  "v2tracked": 76075,
+  "perMin": []
+ },
+ "tokens": {
+  "known": 80849,
+  "seenCreated": 79568,
+  "quoteKnown": 79568,
+  "graduated": 384
+ },
+ "fastCoins": [
+  {
+   "token": "0x06b2af596ffdefd98c4292990244f2907b4f7777",
+   "sym": "SpaceChip",
+   "vol5m": 3234,
+   "buyers5m": 11,
+   "mcUsd": 26401
+  },
+  {
+   "token": "0x67ab7a7999d433590a1b457ef24123c05a6a7777",
+   "sym": "STC",
+   "vol5m": 1988,
+   "buyers5m": 11,
+   "mcUsd": 3033
+  },
+  {
+   "token": "0x3e4ae991ac1a0b9af5c7676a1774e6a96d037777",
+   "sym": "HOLD",
+   "vol5m": 1882,
+   "buyers5m": 11,
+   "mcUsd": 26815
+  },
+  {
+   "token": "0x0e3522f9ad1b92c9eca26935ccf141dfdef57777",
+   "sym": "碰面",
+   "vol5m": 1401,
+   "buyers5m": 8,
+   "mcUsd": 34176
+  },
+  {
+   "token": "0x2d6fa5128b24c2c97862a3ec07d93b774d5e7777",
+   "sym": "QP",
+   "vol5m": 1130,
+   "buyers5m": 7,
+   "mcUsd": 3186
+  }
+ ],
+ "reorgs": [],
+ "engine": {
+  "signals": 49,
+  "eligible": 8,
+  "blocked": {
+   "already bought 1 times today": 8,
+   "coin under 30 min old": 20,
+   "book suspended: classic (owner 15 Dec — signal recorded, not bought, not passed to another book)": 12,
+   "book suspended: momentum5 (owner 16 Dec 15:49 — signal recorded, not bought, not passed to another book)": 1
+  },
+  "coins": 101,
+  "ready": true
+ },
+ "applyErrors": {
+  "n": 0,
+  "last": null
+ },
+ "trader": {
+  "armed": true,
+  "paused": null,
+  "bal": 0.11493170143426655,
+  "address": "0xab915b2c2d13aeffe568be36b4171ecf65ac3916",
+  "dayPnl": -0.10621844976756187,
+  "open": null,
+  "isolated": null,
+  "isolateOn": false,
+  "opens": [],
+  "slots": 5
+ },
+ "gmgn": {
+  "ok": 1,
+  "fail": 0,
+  "lastErr": null,
+  "lastMs": 125,
+  "lastAt": 1797448043391,
+  "key": true
+ },
+ "x": {
+  "calls": 600,
+  "posts": 3,
+  "links": 3,
+  "errors": 0,
+  "lastErr": null,
+  "lastOk": 1797459630337,
+  "day": "2026-12-16",
+  "usd": 0.42179999999998885,
+  "paused": null,
+  "stream": "connected",
+  "streamSince": 1797441629691,
+  "streamLast": 1797459636811,
+  "lastPostDelayMs": 151,
+  "watching": [
+   "cz_binance",
+   "heyibinance",
+   "binance",
+   "BNBCHAIN",
+   "_RichardTeng",
+   "fourdotmemezh",
+   "four_meme_",
+   "flap_sh",
+   "yzilabs",
+   "BinanceWallet"
+  ]
+ }
+}
+
+finished 2026-12-16 22:20:54 UTC (exit 0)
+error: cannot lock ref 'refs/remotes/origin/older-data': is at 7a49dd2205cfdb50cd302ff3685ed7b835bf3f89 but expected ef35867762b66ff3630074f65d645ef975006c1d
+job bnb0701 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-16 22:23:11 UTC
+TOP 3 RUNNERS · last 1 h to 22:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 6
+1. HOLD · 12.68x (21:23 → high 22:12) · mc $3K → $35K · now 10.93x · vol $36K · 67 buyers · 60 min old · v2 · CAUGHT: NO — refused at the buy checks — coin tax 4.0% (max 3%) · 0x3e4ae991ac1a0b9af5c7676a1774e6a96d037777
+   GMGN now: top 10 23.4% · bundlers 40.1% · snipers hold 1.6% · bots 64.4% · trap 0.6% · insiders/rats 0.0% · dev holds 1.6% · fresh 21.5% · holders 127
+   creator 0x374dd269: bought $299 · sold $0 · other launches 19 · name/ticker "HOLD" / HOLD
+   buyers in the run (40 checked, $19405): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 23 · $17962 | EXPERIENCED wallets new to this coin 17 · $1443
+   X/Twitter: GMGN link cz_binance/status/1359529612024270851
+   early snipers (first 3 blocks) 3 wallets $326
+2. 未央央 · 3.60x (21:28 → high 22:05) · mc $3K → $12K · now 1.53x · vol $9K · 21 buyers · 13.6 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x53dc2ac4e05e2cbad13d1d710d1eaa1ae9407777
+   GMGN now: top 10 20.4% · bundlers 0.3% · snipers hold 23.9% · bots 8.4% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.2% · holders 26
+   creator 0x4b2b2046: bought $386 · sold $0 · other launches 1 · name/ticker "春晚吉祥物" / 未央央
+   buyers in the run (21 checked, $4879): RETURNING (bought this coin before) 7 · $2953 — of them EXISTING HOLDERS adding while still holding 4 · $644 | FRESH new wallets 4 · $948 | EXPERIENCED wallets new to this coin 10 · $978
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 4 wallets $2441
+3. 碰面 · 2.79x (21:25 → high 21:50) · mc $22K → $62K · now 1.55x · vol $45K · 83 buyers · 56.1 h old · v2 · CAUGHT: NO — signal refused — already bought 1 times today · 0x0e3522f9ad1b92c9eca26935ccf141dfdef57777
+   GMGN now: top 10 25.6% · bundlers 2.1% · snipers hold 0.0% · bots 52.9% · trap 17.3% · insiders/rats 0.1% · dev holds 0.0% · fresh 3.1% · holders 260
+   creator 0x90497450: bought $0 · sold $0 · other launches 5 · name/ticker "碰面" / 碰面
+   buyers in the run (40 checked, $17965): RETURNING (bought this coin before) 14 · $10168 — of them EXISTING HOLDERS adding while still holding 13 · $9915 | FRESH new wallets 5 · $1299 | EXPERIENCED wallets new to this coin 21 · $6499
+   X/Twitter: GMGN link RoguetraderNiko/status/2132479459798536310 · site [url]
+   early snipers (first 3 blocks) 0 wallets $0
+
+finished 2026-12-16 22:23:15 UTC (exit 0)
+job bnb0702 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-16 22:24:25 UTC
+TOP 5 RUNNERS · last 4 h to 22:24 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 25
+1. HOLD · 12.68x (21:23 → high 22:12) · mc $3K → $35K · now 8.38x · vol $37K · 69 buyers · 1.0 h old · v2 · CAUGHT: NO — refused at the buy checks — coin tax 4.0% (max 3%) · 0x3e4ae991ac1a0b9af5c7676a1774e6a96d037777
+   GMGN now: top 10 23.2% · bundlers 40.1% · snipers hold 1.6% · bots 64.0% · trap 0.6% · insiders/rats 0.0% · dev holds 1.6% · fresh 19.1% · holders 123
+   creator 0x374dd269: bought $299 · sold $0 · other launches 19 · name/ticker "HOLD" / HOLD
+   buyers in the run (40 checked, $19405): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 23 · $17962 | EXPERIENCED wallets new to this coin 17 · $1443
+   X/Twitter: GMGN link cz_binance/status/1359529612024270851
+   early snipers (first 3 blocks) 3 wallets $326
+2. SpaceChip · 8.24x (20:52 → high 21:48) · mc $4K → $32K · now 4.13x · vol $102K · 53 buyers · 1.5 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x06b2af596ffdefd98c4292990244f2907b4f7777
+   GMGN now: top 10 23.2% · bundlers 16.9% · snipers hold 0.0% · bots 35.9% · trap 4.7% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.3% · holders 160
+   creator 0xcb713821: bought $95 · sold $79 · other launches 363 · name/ticker "SpaceChip" / SpaceChip
+   buyers in the run (40 checked, $51596): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $46453 | EXPERIENCED wallets new to this coin 14 · $5143
+   X/Twitter: GMGN link tradfi/status/2133304340563857754
+   early snipers (first 3 blocks) 1 wallets $95
+3. MIND · 6.47x (19:07 → high 19:08) · mc $4K → $24K · now 1.43x · vol $20K · 100 buyers · 75.7 h old · v2 · CAUGHT: YES · 0x36d6062bf845585ae65e9c11d595ea7f34517777
+   GMGN now: top 10 20.6% · bundlers 7.6% · snipers hold 3.7% · bots 12.0% · trap 5.0% · insiders/rats 0.0% · dev holds 3.7% · fresh 4.8% · holders 110
+   creator 0x6e5f981a: bought $234 · sold $0 · other launches 1 · name/ticker "OpMind" / MIND
+   buyers in the run (40 checked, $4085): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 3 · $123 | EXPERIENCED wallets new to this coin 37 · $3963
+   X/Twitter: GMGN link opmindchat · site [url]
+   early snipers (first 3 blocks) 0 wallets $0
+4. HOLD · 4.00x (21:14 → high 21:18) · mc $3K → $11K · now 0.90x · vol $18K · 27 buyers · 1.2 h old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xbcd5f738afb52ba59b2404894baaf48da36e7777
+   GMGN now: top 10 4.4% · bundlers 0.9% · snipers hold 0.2% · bots 4.1% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.0% · holders 13
+   creator 0x374dd269: bought $256 · sold $0 · other launches 19 · name/ticker "HOLD" / HOLD
+   buyers in the run (27 checked, $9609): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 15 · $8893 | EXPERIENCED wallets new to this coin 12 · $716
+   X/Twitter: GMGN link cz_binance/status/1359529612024270851
+   early snipers (first 3 blocks) 2 wallets $256
+5. 未央央 · 3.60x (21:28 → high 22:05) · mc $3K → $12K · now 1.53x · vol $9K · 21 buyers · 13.7 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x53dc2ac4e05e2cbad13d1d710d1eaa1ae9407777
+   GMGN now: top 10 20.4% · bundlers 0.3% · snipers hold 23.9% · bots 8.4% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.2% · holders 26
+   creator 0x4b2b2046: bought $386 · sold $0 · other launches 1 · name/ticker "春晚吉祥物" / 未央央
+   buyers in the run (21 checked, $4879): RETURNING (bought this coin before) 7 · $2953 — of them EXISTING HOLDERS adding while still holding 4 · $644 | FRESH new wallets 4 · $948 | EXPERIENCED wallets new to this coin 10 · $978
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 4 wallets $2441
+
+finished 2026-12-16 22:24:30 UTC (exit 0)

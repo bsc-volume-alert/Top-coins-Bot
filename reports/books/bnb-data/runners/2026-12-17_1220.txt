@@ -1,0 +1,267 @@
+job bnb1160 · bnb_remote.mjs DB botstatus 159.223.121.179 · started 2026-12-17 12:21:08 UTC
+{
+ "version": "bnb-0.1.0",
+ "mode": "ARMED — real orders",
+ "at": "2026-12-17T12:21:07.610Z",
+ "upMin": 53.7,
+ "bnbUsd": 436.16,
+ "feed": {
+  "blocks": 7154,
+  "live": 7095,
+  "history": 59,
+  "liveAgeMs": {
+   "p50": 200,
+   "p95": 650,
+   "p99": 2100
+  },
+  "behind": 0,
+  "reorgs": 0,
+  "retries": 382,
+  "errors": {
+   "notready": 375,
+   "rate": 7
+  },
+  "csHealthy": true,
+  "csDrops": 37,
+  "csStalls": 19,
+  "alcBlocks": 221,
+  "fallbackOn": false,
+  "fallbackMs": 67710,
+  "lastBlock": 139872278,
+  "lastEmitAgoMs": 322
+ },
+ "usage": {
+  "chainstackRequests": 9788,
+  "alchemyCU": 20648,
+  "publicnode": 0,
+  "errors": {
+   "cs": 8
+  }
+ },
+ "decoded": {
+  "flap": {
+   "create": 583,
+   "curve": 583,
+   "thresh": 583,
+   "version": 583,
+   "quote": 583,
+   "migrator": 583,
+   "tax": 582,
+   "buy": 12522,
+   "sell": 10458,
+   "grad": 1
+  },
+  "v2": 126805,
+  "bad": 0,
+  "unknownFlap": {
+   "0x115c78ad17c4763fb97bca94f3e59dc8cb2e59c9d3862f24a694ec401200f562": 8,
+   "0xb4aa5d6b2390b2b8892ff84cb0ef9a64e969e1af22d049fa61cc2cf66c6ab7bd": 6,
+   "0x4c35e20d1e9bce377c7d9ec1572d934e46d62961f4da8af5beb8002d5906742d": 8
+  }
+ },
+ "trades": {
+  "trades": 22972,
+  "usd": 655540.1716994607,
+  "unpriced": 7239,
+  "untrusted": 6541,
+  "unknownQuote": 698,
+  "creates": 583,
+  "grads": 1,
+  "v2tracked": 34292,
+  "perMin": []
+ },
+ "tokens": {
+  "known": 87067,
+  "seenCreated": 85440,
+  "quoteKnown": 85440,
+  "graduated": 415
+ },
+ "fastCoins": [
+  {
+   "token": "0x7188ef1f0ba9af574e20669e6c86fcffa8627777",
+   "sym": "何一绵绵",
+   "vol5m": 14167,
+   "buyers5m": 24,
+   "mcUsd": 6288
+  },
+  {
+   "token": "0xf4ddd09951ee7280052e50093e70b7b9e4187777",
+   "sym": "何以绵绵",
+   "vol5m": 12766,
+   "buyers5m": 18,
+   "mcUsd": 4088
+  },
+  {
+   "token": "0x42a54d9b14c2ed1110fa794bafa05aea51e77777",
+   "sym": "发羊财",
+   "vol5m": 10390,
+   "buyers5m": 17,
+   "mcUsd": 3733
+  },
+  {
+   "token": "0x9e81e790138d4ab170429c511737e760585e7777",
+   "sym": "SAFU",
+   "vol5m": 8125,
+   "buyers5m": 96,
+   "mcUsd": 2364
+  },
+  {
+   "token": "0x24311c74b965d0be64b57bc4e9c0040d5eee7777",
+   "sym": "美善祥",
+   "vol5m": 4220,
+   "buyers5m": 8,
+   "mcUsd": 3011
+  }
+ ],
+ "reorgs": [],
+ "engine": {
+  "signals": 38,
+  "eligible": 8,
+  "blocked": {
+   "coin under 30 min old": 23,
+   "book suspended: classic (owner 15 Dec — signal recorded, not bought, not passed to another book)": 1,
+   "book suspended: momentum5 (owner 16 Dec 15:49 — signal recorded, not bought, not passed to another book)": 2,
+   "day-loss limit": 4
+  },
+  "coins": 68,
+  "ready": true
+ },
+ "applyErrors": {
+  "n": 0,
+  "last": null
+ },
+ "trader": {
+  "armed": true,
+  "paused": null,
+  "bal": 0.0647448994084477,
+  "address": "0xab915b2c2d13aeffe568be36b4171ecf65ac3916",
+  "dayPnl": -0.38327865503990927,
+  "open": null,
+  "isolated": null,
+  "isolateOn": false,
+  "opens": [],
+  "slots": 5
+ },
+ "gmgn": {
+  "ok": 2,
+  "fail": 0,
+  "lastErr": null,
+  "lastMs": 146,
+  "lastAt": 1797508829249,
+  "key": true
+ },
+ "x": {
+  "calls": 107,
+  "posts": 7,
+  "links": 40,
+  "errors": 0,
+  "lastErr": null,
+  "lastOk": 1797510057718,
+  "day": "2026-12-17",
+  "usd": 0.22665000000000549,
+  "paused": null,
+  "stream": "connected",
+  "streamSince": 1797506847341,
+  "streamLast": 1797510052653,
+  "lastPostDelayMs": 60000,
+  "watching": [
+   "cz_binance",
+   "heyibinance",
+   "binance",
+   "BNBCHAIN",
+   "_RichardTeng",
+   "fourdotmemezh",
+   "four_meme_",
+   "flap_sh",
+   "yzilabs",
+   "BinanceWallet"
+  ]
+ }
+}
+
+finished 2026-12-17 12:21:09 UTC (exit 0)
+job bnb1161 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-17 12:22:21 UTC
+TOP 3 RUNNERS · last 1 h to 12:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 21
+1. CST · 32.57x (11:22 → high 12:02) · mc $46K → $1493K · now 21.70x · vol $126K · 165 buyers · 1.0 h old · v2 · CAUGHT: YES · 0x52d129d6cfdf877ad207f811992f83894b827777
+   GMGN now: top 10 90.8% · bundlers 79.6% · snipers hold 83.2% · bots 2.1% · trap 10.6% · insiders/rats 0.0% · dev holds 78.6% · fresh 10.5% · holders 126
+   creator 0x099cd230: bought $26058 · sold $0 · other launches 2 · name/ticker "CoinSight" / CST
+   buyers in the run (40 checked, $26845): RETURNING (bought this coin before) 9 · $21640 — of them EXISTING HOLDERS adding while still holding 9 · $21640 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 31 · $5204
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 5 wallets $7427
+2. 美绵绵 · 30.52x (11:25 → high 11:25) · mc $9K → $277K · now 20.75x · vol $60K · 171 buyers · 57 min old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x3aa39b08e6e3f68466e1a0dea585c3ba75ad7777
+   GMGN now: top 10 2.7% · bundlers 0.0% · snipers hold 8.7% · bots 3.2% · trap 58.7% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.9% · holders 9222
+   creator 0x64e2c48f: bought $7271 · sold $0 · other launches 1 · name/ticker "美绵绵" / 美绵绵
+   buyers in the run (40 checked, $11834): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 10 · $3642 | EXPERIENCED wallets new to this coin 30 · $8192
+   X/Twitter: no X link on GMGN · telegram yes
+   early snipers (first 3 blocks) 18 wallets $9891
+3. Hams · 9.39x (12:14 → high 12:22) · mc $9K → $84K · now 8.75x · vol $23K · 88 buyers · 8 min old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0xc158615b5af2ee9e6a45514975e1a9078a837777
+   GMGN now: top 10 85.1% · bundlers 83.1% · snipers hold 97.0% · bots 3.0% · trap 0.0% · insiders/rats 0.0% · dev holds 83.0% · fresh 83.5% · holders 56
+   creator 0xb522056b: bought $12067 · sold $0 · other launches 1 · name/ticker "Hamster" / Hams
+   buyers in the run (40 checked, $13617): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 5 · $638 | EXPERIENCED wallets new to this coin 35 · $12979
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 25 wallets $8278
+
+finished 2026-12-17 12:22:25 UTC (exit 0)
+job bnb1162 · bnb_remote.mjs DB bnbrun 159.223.121.179 orders.mjs 60 · started 2026-12-17 12:23:34 UTC
+06:32:45 羊佩佩 +$0.38 · selling +97% over buying for 3 min
+07:17:40 AURA $-0.24 · selling +31% over buying for 3 min
+08:24:50 PI $-0.28 · selling +258% over buying for 3 min
+08:48:39 币安羊着你 +$0.20 · selling +57% over buying for 3 min
+08:51:42 恩皮西 +$0.14 · selling +30% over buying for 3 min
+08:52:27 jgs $-1.37 · no trades for 60 s
+08:56:47 NPC $-0.77 · selling +74% over buying for 3 min
+09:55:32 币安不打羊 $-0.52 · selling +84% over buying for 3 min
+09:56:22 KITTY $-0.24 · no trades for 60 s
+09:56:23 KITTY $-0.21 · no trades for 60 s
+09:56:40 BNBChain $-0.89 · no trades for 60 s
+09:56:43 KITTY $-1.02 · no trades for 60 s
+09:56:45 KTY $-0.70 · no trades for 60 s
+09:57:53 KITTY $-1.37 · no trades for 60 s
+09:58:06 kitty $-3.02 · no trades for 60 s
+11:45:06 AEGIS $-0.67 · no trades for 60 s
+11:49:52 Devbuy $-0.81 · selling +170% over buying for 3 min
+11:54:12 Privacymaxxing +$1.50 · selling +40% over buying for 3 min
+11:58:40 Skydive $-0.16 · selling +35% over buying for 3 min
+12:04:53 Merkletrees $-0.71 · no trades for 60 s
+12:05:01 QRT $-0.04 · selling +34% over buying for 3 min
+12:23:17 币安天使 $-1.72 · no trades for 60 s
+12:23:39 币安天使 $-0.54 · no trades for 60 s
+12:24:00 币安天使 $-1.69 · no trades for 60 s
+12:35:24 币安不打羊 +$0.08 · selling +45% over buying for 3 min
+12:37:43 Skydive $-1.41 · selling +32% over buying for 3 min
+12:53:40 羊年大吉 $-0.37 · selling +49% over buying for 3 min
+13:45:00 骑士小猫 $-0.55 · selling +117% over buying for 3 min
+14:29:55 ONE $-0.52 · selling +36% over buying for 3 min
+15:10:55 三羊开泰 $-1.46 · no trades for 60 s
+15:29:06 CC +$0.65 · selling +44% over buying for 3 min
+15:47:20 SNOOP $-0.24 · no trades for 60 s
+16:02:48 羊火了 $-2.01 · selling +215% over buying for 3 min
+19:06:28 SMELT $-1.78 · no trades for 60 s
+19:07:36 SMELT $-1.80 · no trades for 60 s
+19:10:09 SAFEMOON $-0.55 · no trades for 60 s
+19:11:04 MIND +$2.04 · selling +51% over buying for 3 min
+19:14:11 SAFEMOON $-1.73 · no trades for 60 s
+19:56:24 Brune $-1.69 · no trades for 60 s
+22:05:43 三阳开泰 $-0.55 · no trades for 60 s
+03:08:27 宝贝我养你 $-1.48 · selling +832% over buying for 3 min
+03:41:23 CAXERO $-1.55 · no trades for 60 s
+04:18:15 NANA $-0.93 · selling +34% over buying for 3 min
+04:30:10 BOUNTY $-1.49 · no trades for 60 s
+08:32:24 HOME $-1.35 · no trades for 60 s
+08:35:26 战壕宇宙 $-1.53 · no trades for 60 s
+09:36:13 CST +$4.40 · no trades for 60 s
+09:40:14 宮百萬 $-1.40 · no trades for 60 s
+10:00:01 羊团团 $-1.42 · fell 35% from its high
+11:01:48 福绵绵 $-2.05 · stop 65% below our buy
+11:21:26 祥绵绵 $-2.19 · stop 65% below our buy
+11:32:38 三羊开泰 $-2.21 · stop 65% below our buy
+11:50:05 善绵绵 $-1.58 · no trades for 60 s
+11:54:26 PISS $-1.61 · no trades for 60 s
+12:03:33 祥绵绵 $-1.41 · selling +260% over buying for 3 min
+12:05:39 CST +$1.43 · selling +140% over buying for 3 min
+12:06:28 羊善 $-1.43 · no trades for 60 s
+12:08:28 HUAHUA $-1.43 · no trades for 60 s
+12:09:47 HUAHUA $-1.62 · no trades for 60 s
+12:16:46 SAFU $-1.00 · no trades for 60 s
+
+finished 2026-12-17 12:23:35 UTC (exit 0)

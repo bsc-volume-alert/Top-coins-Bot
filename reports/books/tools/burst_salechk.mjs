@@ -1,0 +1,4 @@
+// READ-ONLY: our price-check refusals — minimum vs expected per coin and slippage (to see whether the gap is a fixed amount, e.g. account rent, or a %)
+import { readFileSync } from "node:fs"; const L = readFileSync("/root/burst/data/orders.jsonl", "utf8").split("\n"); const by = {};
+for (const l of L) { if (!l.includes("guaranteed minimum")) continue; let o; try { o = JSON.parse(l); } catch { continue; } const w = o.why || o.result || ""; const m = w.match(/minimum is ([\d.]+) SOL but it should return about ([\d.]+)/); if (!m) continue; const k = o.mint.slice(0, 6) + " slip " + o.slip; by[k] ??= []; by[k].push([+m[1], +m[2]]); }
+for (const [k, a] of Object.entries(by)) { const x = a[Math.floor(a.length / 2)], gap = x[1] - x[0] / (1 - parseInt(k.split("slip ")[1]) / 100); console.log(`${k}: n ${a.length} · min ${x[0]} · expected ${x[1]} · min/expected ${(x[0] / x[1]).toFixed(3)} · expected minus implied quote ${gap.toFixed(5)} SOL`); }

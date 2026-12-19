@@ -1,0 +1,81 @@
+job sv112832 · montra_sys2verify.mjs DB 0x865635ec9b0bf132033849c9c11f7715e4c9fc18 · started 2026-12-08 11:29:10 UTC
+coin STONK (StonkBrokers) · 0x865635ec9b0bf132033849c9c11f7715e4c9fc18 · chain 99901 · total supply 1,000,000,000 · decimals 18
+
+== 1. LAUNCH · 08 Dec, 10:59:36 UK · block 20004098 · about 0.115 s a block
+
+-- launch transaction · 0.0 s after launch (block 20004098, index 2) · tx 0x6144cd5e925810e6732969cdf6274515c25d9fecf1fc7c18c2071eb065dfcf40
+   from 0x21d8f090ef9f39470efc3098ac272858f5a2ff00 → factory · HYPE sent 61.000000 · method 0x8bb6bfea · status 0x1 · gas used 1903990 (0.00095199 HYPE) · calldata 27 words: 32 | 448 | 512 | 576 | 0 | 0 | 0 | 10000 | 0 | 0
+   Transfer TOKEN: zero → hook/vault · 1000000000.00 (100.00% of supply)
+   Initialize: pool 0x3109c773869314b1bde1e4a0c6d55eb214be6a4c4245eeb15c4a499f19bfd1c4 · currency0 zero · currency1 TOKEN · fee field 0 · tickSpacing 200 · hooks hook/vault · sqrtPriceX96 0x168509bc231e463ea153169ca1c3 · tick 173200
+   ModifyLiquidity: sender hook/vault · tickLower -887200 · tickUpper 173200 · liquidityDelta 173459393557747126646573 · salt 0x0
+   Transfer TOKEN: hook/vault → PoolManager2 · 1000000000.00 (100.00% of supply)
+   Swap: sender hook/vault · amount0 -61.000000 · amount1 669680880.45 · price(c1 per c0) 3.626367e+6 · liquidity 173459.394e18 · tick 151044 · fee field 0
+   Transfer TOKEN: PoolManager2 → 0x21d8f090ef9f39470efc3098ac272858f5a2ff00 · 669680880.45 (66.97% of supply)
+   Transfer TOKEN: hook/vault → 0x000000000000000000000000000000000000dead · 0.00 (0.00% of supply)
+   log hook/vault 0x2754e99ae6b9387f… topics[TOKEN, 0x3109c7738693…] data(10 words): 0x21d8f090ef9f39470efc3098ac272858f5a2ff00 | 0 | 0 | 10000 | 0 | 0 | 0 | 0
+   log hook/vault 0x84d429ed8af1c9cf… topics[TOKEN, 0x21d8f090ef9f39470efc3098ac272858f5a2ff00] data(2 words): 61.000000e18 | 669680880.450268e18
+   log factory 0x225333abc1c897df… topics[TOKEN, 0x21d8f090ef9f39470efc3098ac272858f5a2ff00, 0x3109c7738693…] data(28 words): 512 | 576 | 640 | 0x21d8f090ef9f39470efc3098ac272858f5a2ff00 | 0 | 0 | 10000 | 0
+   SETTLEMENT sender wallet: HYPE change -61.000952 (gas added back: -61.000000) · tokens in 669680880.45 · tokens out 0.00 · pool swap totals: amount0 -61.000000 · amount1 669680880.45
+   → BUY: wallet paid 61.000000 HYPE, pool took 61.000000 HYPE → -0.000% of the payment did not reach the pool · tokens received by wallet ÷ tokens out of pool = 100.000%
+   block HYPE change of PoolManager2: 61.000000 (whole block, all transactions)
+   token holders right after the launch transaction: PoolManager2 33.03% · 0x21d8f090ef9f39470efc3098ac272858f5a2ff00 (=creator wallet) 66.97% · 0x000000000000000000000000000000000000dead 0.00%
+   creator paid 61.000000 HYPE; the launch swap moved 61.000000 HYPE into the pool → 0.000000 HYPE (0.00%) of the payment is not the pool purchase
+
+== 2. THE POOL'S SWAPS, first 35 min: 876 (after the launch transaction) · price after launch = 275.76 HYPE market cap
+   swap "sender" (the contract that called the PoolManager): router ×871 · 0x5ea487f9191c1fcee8fdcd4ffd4d892c73f2a2de ×3 · 0x6c3c2efa01a8240c00a683e36502f656f0c15fd6 ×2
+   fee field values on swaps: 0 ×876 (hundredths of a basis point if this is the usual V4 field: 10000 = 1%)
+   pool liquidity values seen: 173459.39
+   0–10 s: 2 buys 1.87 HYPE / 0 sells 0.00 HYPE · 10–30 s: 12 buys 21.42 HYPE / 4 sells 5.96 HYPE · 30–60 s: 17 buys 36.44 HYPE / 6 sells 11.83 HYPE · 1–5 min: 475 buys 803.60 HYPE / 360 sells 906.53 HYPE · 5–30 min: 0 buys 0.00 HYPE / 0 sells 0.00 HYPE
+   price ÷ launch price: 10 s 1.04× · 30 s 1.42× · 60 s 2.13× · 5 min 0.11× · 15 min 0.11× · 30 min 0.11× · PEAK 16.70× at 279 s (4605.1 HYPE market cap)
+   largest sells: 220.10 HYPE at 285 s (66.97% of supply) · 71.34 HYPE at 285 s (1.93% of supply) · 41.65 HYPE at 285 s (1.62% of supply)
+
+== 3. SAMPLE TRADES TAKEN APART
+
+-- first outside BUY · 0.5 s after launch (block 20004102, index 4) · tx 0x4a8f55d8484f77e133850fa9cd34034dd56939cdb0a8f66e03c8c14d0ba59649
+   from 0x70e19027007531b5081a49c16eb69f8fccc3daec → router · HYPE sent 0.001500 · method 0xc727282f · status 0x1 · gas used 130835 (0.00006548 HYPE) · calldata 9 words: PoolManager2 | 0 | TOKEN | 0 | 200 | hook/vault | 1087.892243e18 | 0x70e19027007531b5081a49c16eb69f8fccc3daec | 1796727591
+   Swap: sender router · amount0 -0.001500 · amount1 5439.46 · price(c1 per c0) 3.626248e+6 · liquidity 173459.394e18 · tick 151044 · fee field 0
+   Transfer TOKEN: PoolManager2 → 0x70e19027007531b5081a49c16eb69f8fccc3daec · 5439.46 (0.00% of supply)
+   SETTLEMENT sender wallet: HYPE change -0.001565 (gas added back: -0.001500) · tokens in 5439.46 · tokens out 0.00 · pool swap totals: amount0 -0.001500 · amount1 5439.46
+   → BUY: wallet paid 0.001500 HYPE, pool took 0.001500 HYPE → 0.000% of the payment did not reach the pool · tokens received by wallet ÷ tokens out of pool = 100.000%
+   block HYPE change of PoolManager2: 0.001500 (whole block, all transactions)
+
+-- a later BUY · 18.5 s after launch (block 20004259, index 1) · tx 0x1353eba615b32698f6ca6d20ba4567c6d0658ce767ce3581e90862c04a5bfdf9
+   from 0x4c2ab70436b4ca824e9a3c9fe2f09c9156d1fc5c → router · HYPE sent 2.180000 · method 0xc727282f · status 0x1 · gas used 136276 (0.00006816 HYPE) · calldata 9 words: PoolManager2 | 0 | TOKEN | 0 | 200 | hook/vault | 4951683.978619e18 | 0x4c2ab70436b4ca824e9a3c9fe2f09c9156d1fc5c | 1796727715
+   Swap: sender router · amount0 -2.180000 · amount1 6348312.79 · price(c1 per c0) 2.850282e+6 · liquidity 173459.394e18 · tick 148636 · fee field 0
+   Transfer TOKEN: PoolManager2 → 0x4c2ab70436b4ca824e9a3c9fe2f09c9156d1fc5c · 6348312.79 (0.63% of supply)
+   SETTLEMENT sender wallet: HYPE change -2.180068 (gas added back: -2.180000) · tokens in 6348312.79 · tokens out 0.00 · pool swap totals: amount0 -2.180000 · amount1 6348312.79
+   → BUY: wallet paid 2.180000 HYPE, pool took 2.180000 HYPE → -0.000% of the payment did not reach the pool · tokens received by wallet ÷ tokens out of pool = 100.000%
+   block HYPE change of PoolManager2: 2.180000 (whole block, all transactions)
+
+-- first SELL · 15.5 s after launch (block 20004233, index 2) · tx 0x644dbc38368d17d68810d706e482d300dc4a35b3f9ace07fc7206ea865d8e146
+   from 0xad888b13d54ca25217464efc8cce40ca00d3bbe4 → router · HYPE sent 0.000000 · method 0xa7fee01b · status 0x1 · gas used 119527 (0.00005980 HYPE) · calldata 10 words: PoolManager2 | 0 | TOKEN | 0 | 200 | hook/vault | 5315738.665161e18 | 1.221611e18 | 0xad888b13d54ca25217464efc8cce40ca00d3bbe4 | 1796727712
+   Swap: sender router · amount0 1.566168 · amount1 -5315738.67 · price(c1 per c0) 3.451035e+6 · liquidity 173459.394e18 · tick 150549 · fee field 0
+   Transfer TOKEN: 0xad888b13d54ca25217464efc8cce40ca00d3bbe4 → PoolManager2 · 5315738.67 (0.53% of supply)
+   SETTLEMENT sender wallet: HYPE change 1.566108 (gas added back: 1.566168) · tokens in 0.00 · tokens out 5315738.67 · pool swap totals: amount0 1.566168 · amount1 -5315738.67
+   → SELL: pool paid 1.566168 HYPE, wallet received 1.566168 HYPE → 0.000% kept back · tokens into pool ÷ tokens sent by wallet = 100.000%
+   block HYPE change of PoolManager2: 3.563832 (whole block, all transactions)
+
+-- another SELL · 23.4 s after launch (block 20004301, index 1) · tx 0xf28978676f57d3eab998be732a187382607dc05645f3284bd5c8212bd7077263
+   from 0x0a63d7b74b328b769a014d7eacdd14f90f09beab → router · HYPE sent 0.000000 · method 0xa7fee01b · status 0x1 · gas used 119607 (0.00005988 HYPE) · calldata 10 words: PoolManager2 | 0 | TOKEN | 0 | 200 | hook/vault | 5220492.040062e18 | 1.443641e18 | 0x0a63d7b74b328b769a014d7eacdd14f90f09beab | 1796727720
+   Swap: sender router · amount0 1.926554 · amount1 -5220492.04 · price(c1 per c0) 2.759754e+6 · liquidity 173459.394e18 · tick 148313 · fee field 0
+   Transfer TOKEN: 0x0a63d7b74b328b769a014d7eacdd14f90f09beab → PoolManager2 · 5220492.04 (0.52% of supply)
+   SETTLEMENT sender wallet: HYPE change not readable (no historical state) (gas added back: –) · tokens in 0.00 · tokens out 5220492.04 · pool swap totals: amount0 1.926554 · amount1 -5220492.04
+   block HYPE change of PoolManager2: -1.926554 (whole block, all transactions)
+
+-- LARGEST SELL · 284.7 s after launch (block 20006570, index 1) · tx 0x2a9f2e33c8c1718ffdc5a233b50c53c73b7ca68f5712a3c5bf17ddd9e9a468ed
+   from 0x21d8f090ef9f39470efc3098ac272858f5a2ff00 → router · HYPE sent 0.000000 · method 0xa7fee01b · status 0x1 · gas used 115174 (0.00031432 HYPE) · calldata 10 words: PoolManager2 | 0 | TOKEN | 0 | 200 | hook/vault | 669680880.450268e18 | 1 | 0x21d8f090ef9f39470efc3098ac272858f5a2ff00 | 1796727984
+   Swap: sender router · amount0 220.098214 · amount1 -669680880.45 · price(c1 per c0) 2.053985e+7 · liquidity 173459.394e18 · tick 168387 · fee field 0
+   Transfer TOKEN: 0x21d8f090ef9f39470efc3098ac272858f5a2ff00 → PoolManager2 · 669680880.45 (66.97% of supply)
+   SETTLEMENT sender wallet: HYPE change 220.097900 (gas added back: 220.098214) · tokens in 0.00 · tokens out 669680880.45 · pool swap totals: amount0 220.098214 · amount1 -669680880.45
+   → SELL: pool paid 220.098214 HYPE, wallet received 220.098214 HYPE → 0.000% kept back · tokens into pool ÷ tokens sent by wallet = 100.000%
+   block HYPE change of PoolManager2: -222.943261 (whole block, all transactions)
+
+== 4. APPROVALS AND THE LARGEST SELLER
+   first SELL wallet 0xad888b13d54ca25217464efc8cce40ca00d3bbe4: approved router at 9.9 s
+   another SELL wallet 0x0a63d7b74b328b769a014d7eacdd14f90f09beab: approved router at 22.8 s
+   LARGEST SELL: approvals not readable
+   largest seller 0x21d8f090ef9f39470efc3098ac272858f5a2ff00 = the launch transaction's sender (the creator) · held after the launch tx 66.97% · balance just before the sell 66.97% · after 0.00%
+   creator wallet 0x21d8f090ef9f39470efc3098ac272858f5a2ff00: token balance 35 min after launch not readable · vault holds 0.00% · PoolManager2 holds 100.00%
+
+done · 92 requests
+finished 2026-12-08 11:29:45 UTC (exit 0)

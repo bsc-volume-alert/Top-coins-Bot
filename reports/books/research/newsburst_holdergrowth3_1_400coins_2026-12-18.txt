@@ -1,0 +1,125 @@
+job kq1145v · burst_hgrowth3.mjs DB · started 2026-12-18 07:21:13 UTC
+coins 400 · coverage {"ok":393,"start-unproven":6,"no-confirmed-peak":1} · analysed 393 · runners ≥2x 123 · 5x+ 34
+
+== AUC runner (≥2x) vs not, unique wallets ≥0.05 SOL, complete coverage only
+0.568  pre5_new
+0.578  pre5_new7
+0.565  pre5_sol
+0.506  pre5_ret
+0.474  last60_new
+0.514  last60_new7
+0.589  m1_new
+0.616  m1_new7
+0.587  m1_sol
+0.611  m1_sol7
+0.592  m1_net
+0.521  m1_exits
+0.682  m2_new
+0.705  m2_new7
+0.680  m2_sol
+0.705  m2_sol7
+0.571  m2_net
+0.644  m12_new
+0.672  m12_new7
+0.661  m12_sol7
+0.629  m12_net
+0.583  m12_fresh
+0.516  m12_ret
+
+== LEADING TEST (311 coins with 60 s and 120 s prices): does minute-1 activity predict price UP from 60 s to 120 s?
+0.482  m1_new
+0.485  m1_new7
+0.468  m1_sol7
+0.503  m1_net
+same-minute (minute-2 activity vs price change 60→120 s): m2_new7 0.599 · m2_sol7 0.646 · m2_net 0.655
+
+== MEDIAN per coin by group
+group | n | pre5_new | pre5_new7 | last60_new | m1_new | m1_new7 | m1_net | m2_new | m2_new7 | m2_net | m12_new7 | m12_sol7 | m12_fresh
+a dead | 119 | 3 | 2 | 11 | 6 | 5 | -7 | 2 | 1 | -7 | 6 | 4.88 | 0
+b 1.2-1.5 | 99 | 5 | 3 | 10 | 9 | 8 | -7 | 5 | 4 | -6 | 12 | 9.84 | 0
+c 1.5-2 | 52 | 9 | 6 | 12 | 14 | 9 | -6 | 8 | 4 | -8 | 14 | 12.67 | 1
+d 2-3 | 58 | 9 | 7 | 8 | 10 | 9 | -5 | 7 | 7 | -4 | 18 | 13.82 | 1
+e 3-5 | 31 | 6 | 4 | 10 | 12 | 7 | -4 | 7 | 6 | -4 | 15 | 12.85 | 1
+f 5x+ | 34 | 13 | 12 | 14 | 21 | 18 | -1 | 15 | 12 | -5 | 30 | 24.36 | 1
+
+== REPLAY (first buys, complete coverage). Real total -1.274 on 393 coins; eligible (still held at 120 s AND a 100–120 s price) 284; picked coin = real P&L + 0.05 × (x120 − model x at real sale)
+  sell ALL held at 120 s (control): sells 284 · total -1.488 (-0.214) · cut 2x runners 98 · cut 5x+ 28
+  older new holders 0–2 min < 5: sells 69 · total -1.036 (+0.238) · cut 2x runners 14 · cut 5x+ 3 · random 69 picks beat it 15.7%
+  older new holders 0–2 min < 8: sells 103 · total -1.142 (+0.132) · cut 2x runners 25 · cut 5x+ 5 · random 103 picks beat it 28.7%
+  older new holders 0–2 min < 10: sells 116 · total -1.209 (+0.065) · cut 2x runners 30 · cut 5x+ 6 · random 116 picks beat it 34.2%
+  older new holders 0–2 min < 15: sells 145 · total -1.676 (-0.401) · cut 2x runners 41 · cut 5x+ 8 · random 145 picks beat it 79.9%
+  ALL new holders 0–2 min < 5: sells 50 · total -1.118 (+0.156) · cut 2x runners 11 · cut 5x+ 1 · random 50 picks beat it 23.6%
+  ALL new holders 0–2 min < 10: sells 96 · total -1.218 (+0.057) · cut 2x runners 26 · cut 5x+ 5 · random 96 picks beat it 35.8%
+  net holders 0–2 min ≤ 0: sells 232 · total -1.202 (+0.073) · cut 2x runners 66 · cut 5x+ 14 · random 232 picks beat it 18.1%
+  older new-holder SOL 0–2 min < 8: sells 115 · total -0.967 (+0.307) · cut 2x runners 31 · cut 5x+ 5 · random 115 picks beat it 12.3%
+  LOW-QUALITY: ≥10 new but <10 older (0–2 min): sells 20 · total -1.266 (+0.008) · cut 2x runners 4 · cut 5x+ 1 · random 20 picks beat it 55.0%
+
+== EXIT STRATEGIES on 393 first buys · real total -1.274
+  calibration on 393 real sales: model-of-actual minus real P&L per trade — mean 0.0041 SOL, median 0.0024 SOL (old figure from 21 sales: 0.0065)
+  strategy | raw model | calibrated (full-sample mean gap) | old 0.0065 | vs model-of-actual (raw) | winners | exits at 5x+
+  MODEL OF OUR ACTUAL EXITS (same model) | 0.351 | -1.274 | -2.203 | +0.000 | 113 | 4
+  hold to 10 min (stop 0.2x) | -0.224 | -1.849 | -2.778 | -0.575 | 133 | 3
+  hold to 30 min (stop 0.2x) | -1.359 | -2.985 | -3.914 | -1.710 | 107 | 4
+  hold to 60 min (stop 0.2x) | -1.989 | -3.615 | -4.544 | -2.341 | 95 | 5
+  hold to 6 h (stop 0.2x) | -5.695 | -7.320 | -8.249 | -6.046 | 65 | 5
+  hold to 30 min (stop 0.5x) | -1.432 | -3.058 | -3.986 | -1.783 | 100 | 4
+  trail 35% from 2x, stop 0.2x, max 6 h | -0.427 | -2.053 | -2.982 | -0.778 | 145 | 4
+  trail 50% from 2x, stop 0.2x, max 6 h | -2.174 | -3.800 | -4.729 | -2.526 | 133 | 4
+  trail 50% from 3x, stop 0.2x, max 6 h | -2.122 | -3.748 | -4.676 | -2.473 | 97 | 5
+  trail 60% from 2x, stop 0.5x, max 6 h | -2.904 | -4.530 | -5.459 | -3.256 | 84 | 5
+
+== TOP-20 HOLDERS (frozen 5 min before our buy) and ABSORPTION; AUC runner vs not (below 0.5 = lower goes with runners)
+0.551  top20PreSellSol
+0.574  top20PreSoldPct
+0.574  top20SoldPct2
+0.524  top20SolOut2
+0.580  top20SoldPct10
+0.579  top20SolOut10
+0.629  absorb2
+0.491  absorbRatio2
+0.481  crHeld5
+0.488  crSellSol10
+medians by group: a dead: top20 sold 0.5% / 0 SOL by +2 min, absorption 2.86 SOL, ratio 0, creator still holding 20% | b 1.2-1.5: top20 sold 3.0% / 1.38 SOL by +2 min, absorption 9.78 SOL, ratio 0.15, creator still holding 21% | c 1.5-2: top20 sold 3.6% / 1.52 SOL by +2 min, absorption 12.18 SOL, ratio 0.12, creator still holding 15% | d 2-3: top20 sold 2.2% / 0.37 SOL by +2 min, absorption 22.07 SOL, ratio 0.03, creator still holding 19% | e 3-5: top20 sold 5.5% / 2 SOL by +2 min, absorption 11.04 SOL, ratio 0.16, creator still holding 26% | f 5x+: top20 sold 7.2% / 1.92 SOL by +2 min, absorption 13.09 SOL, ratio 0.18, creator still holding 12%
+
+== EARLIER ENTRY (only coins we bought — false starts on coins we never bought are NOT counted): when did N unique new holders (≥0.05 SOL, from fill−10 min) arrive, and how much cheaper was the price then?
+  5 holders: reached before our fill on 372 coins · median 206 s earlier · our fill price ÷ price then: median 1.49x (runners 1.60x, dead 1.37x)
+  10 holders: reached before our fill on 328 coins · median 127 s earlier · our fill price ÷ price then: median 1.41x (runners 1.51x, dead 1.32x)
+  15 holders: reached before our fill on 273 coins · median 123 s earlier · our fill price ÷ price then: median 1.42x (runners 1.55x, dead 1.28x)
+  20 holders: reached before our fill on 226 coins · median 126 s earlier · our fill price ÷ price then: median 1.37x (runners 1.48x, dead 1.25x)
+
+== 5x+ COINS: did we monetise them?
+  rock 2026-12-16T16:38 slow · peak 32.42x at 98.7 min · held 1645s · high while held 2.5x · sold nullx · pnl 0.0376 · selling +30% over buying for 3 min · 0–2 min older new 24, net -85
+  Meeko 2026-12-15T22:21 momentum · peak 26.39x at 6.7 min · held 60s · high while held 1.54x · sold nullx · pnl 0.0038 · fell 25% from its high · 0–2 min older new 114, net -3
+  SHIBU 2026-12-16T21:46 independent · peak 26.16x at 134.9 min · held 1041s · high while held 2.03x · sold nullx · pnl 0.0074 · no trades for 60 s · 0–2 min older new 33, net -32
+  SWARMFINANCE 2026-12-17T03:33 momentum · peak 17.1x at 97.5 min · held 239s · high while held 1.81x · sold nullx · pnl -0.0055 · selling +31% over buying for 3 min · 0–2 min older new 50, net -5
+  Maxing 2026-12-16T10:10 independent · peak 15.37x at 112.4 min · held 524s · high while held 1.87x · sold nullx · pnl 0.0472 · no trades for 60 s · 0–2 min older new 4, net 3
+  Steve 2026-12-14T15:31 momentum · peak 14.13x at 30.1 min · held 311s · high while held 3.33x · sold nullx · pnl 0.0549 · fell 35% from its high · 0–2 min older new 24, net 14
+  Popcat 2026-12-16T03:53 independent · peak 13.6x at 112.6 min · held 71s · high while held 1.28x · sold nullx · pnl -0.0356 · stop 65% below our buy · 0–2 min older new 69, net -63
+  Pablo 2026-12-17T01:53 momentum · peak 11.42x at 50 min · held 1711s · high while held 4.11x · sold nullx · pnl 0.106 · fell 35% from its high · 0–2 min older new 76, net 13
+  popferret 2026-12-14T11:07 momentum · peak 10.05x at 358 min · held 1750s · high while held 7.93x · sold nullx · pnl 0.3523 · no trades for 60 s · 0–2 min older new 48, net 42
+  NANA 2026-12-14T22:58 slow · peak 9.77x at 51.6 min · held 320s · high while held 1x · sold nullx · pnl -0.0191 · stop 35% · 0–2 min older new 2, net -12
+  Neo 2026-12-14T10:43 momentum · peak 9.63x at 3.5 min · held 216s · high while held 9.52x · sold nullx · pnl 0.0119 · fell 35% from its high · 0–2 min older new 12, net -13
+  TOKEN 2026-12-13T18:32  · peak 9.24x at 3.8 min · held 348s · high while held nullx · sold nullx · pnl 0.2872 · fell 35% from its high · 0–2 min older new 272, net 115
+  0772 2026-12-17T00:46 slow · peak 8.61x at 133.3 min · held 1231s · high while held 2.12x · sold nullx · pnl -0.0025 · selling +534% over buying for 3 min · 0–2 min older new 30, net 6
+  ZAZU 2026-12-15T18:54 momentum · peak 8.3x at 23.2 min · held 156s · high while held 2.58x · sold nullx · pnl 0.0187 · fell 35% from its high · 0–2 min older new 81, net 26
+  PQC 2026-12-14T21:25 slow · peak 8.27x at 19.9 min · held 668s · high while held 5.58x · sold nullx · pnl 0.2635 · fell 35% from its high · 0–2 min older new 131, net 51
+  SwarmControl 2026-12-16T23:05 momentum · peak 8.17x at 357.7 min · held 248s · high while held 1.17x · sold nullx · pnl -0.0089 · selling +31% over buying for 3 min · 0–2 min older new 29, net -22
+  Win 2026-12-14T02:44 momentum · peak 7.96x at 33.9 min · held 1520s · high while held 3.4x · sold nullx · pnl 0.0583 · fell 35% from its high · 0–2 min older new 8, net 2
+  Starknet 2026-12-13T15:52  · peak 7.78x at 61.2 min · held 165s · high while held nullx · sold nullx · pnl -0.0013 · fell 35% from its high · 0–2 min older new 18, net 11
+  FBI 2026-12-13T18:51  · peak 7.63x at 3.4 min · held 11s · high while held nullx · sold nullx · pnl -0.0196 · fell 35% from its high · 0–2 min older new 99, net -158
+  QUOTA 2026-12-16T19:08 momentum5 · peak 7.38x at 54.3 min · held 203s · high while held 1.39x · sold nullx · pnl -0.0071 · selling +30% over buying for 3 min · 0–2 min older new 235, net 31
+  Tama 2026-12-14T20:06 slow · peak 6.65x at 18.1 min · held 58s · high while held 1.39x · sold nullx · pnl -0.007 · fell 35% from its high · 0–2 min older new 93, net -29
+  SOLCAT 2026-12-14T12:26 momentum · peak 6.48x at 126.4 min · held 919s · high while held 2.59x · sold nullx · pnl 0.0282 · fell 35% from its high · 0–2 min older new 4, net -9
+  SERBS 2026-12-13T17:33  · peak 6.36x at 20.1 min · held 675s · high while held nullx · sold nullx · pnl -0.0112 · fell 35% from its high · 0–2 min older new 16, net -15
+  BOUNCER 2026-12-13T10:30  · peak 6.35x at 27.8 min · held 1615s · high while held nullx · sold nullx · pnl 0.1091 · fell 35% from its high · 0–2 min older new 5, net -9
+  Hotd0g 2026-12-14T11:50 momentum · peak 6.11x at 331.9 min · held 266s · high while held 1.15x · sold nullx · pnl -0.0151 · fell 35% from its high · 0–2 min older new 7, net -10
+  Thingy-Bob 2026-12-14T04:03 momentum · peak 6.06x at 34.6 min · held 513s · high while held 2.19x · sold nullx · pnl 0.013 · fell 35% from its high · 0–2 min older new 38, net -1
+  LIVING 2026-12-13T23:05 momentum · peak 6x at 30.1 min · held 832s · high while held 2.61x · sold nullx · pnl 0.0303 · fell 35% from its high · 0–2 min older new 20, net 2
+  TITS 2026-12-16T11:29 slow · peak 5.99x at 25.2 min · held 569s · high while held 2.39x · sold nullx · pnl 0.0546 · selling +30% over buying for 3 min · 0–2 min older new 16, net -30
+  GOHAN 2026-12-14T23:32 classic · peak 5.65x at 20.1 min · held 46s · high while held 2.79x · sold nullx · pnl 0.0286 · fell 35% from its high · 0–2 min older new 25, net -17
+  DEFIB 2026-12-15T05:03 slow · peak 5.63x at 20.8 min · held 23853s · high while held 2.34x · sold nullx · pnl -0.0292 · fell 35% from its high · 0–2 min older new 13, net 3
+  raul 2026-12-17T14:38 momentum · peak 5.58x at 46.8 min · held 374s · high while held 1.24x · sold nullx · pnl -0.0043 · new buyers dried up — only 17 new wallets / 12.3 SOL in 3 mi · 0–2 min older new 27, net -6
+  PEARL 2026-12-14T22:53 momentum5 · peak 5.29x at 4.6 min · held 414s · high while held 4.95x · sold nullx · pnl 0.1072 · fell 35% from its high · 0–2 min older new 69, net 9
+  WEIGHTS 2026-12-14T03:42 momentum · peak 5.22x at 1.8 min · held 96s · high while held 1.71x · sold nullx · pnl -0.002 · fell 35% from its high · 0–2 min older new 148, net -7
+  HOS 2026-12-17T15:42 momentum · peak 5.01x at 301.7 min · held 705s · high while held 2.63x · sold nullx · pnl 0.0258 · new buyers dried up — only 26 new wallets / 14.8 SOL in 3 mi · 0–2 min older new 31, net -26
+finished 2026-12-18 07:24:32 UTC (exit 0)
