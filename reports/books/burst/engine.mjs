@@ -200,6 +200,7 @@ export class Burst {
   cost(sol, why, t = this.now()) { this.syncDay(t); this.dayPnl -= Math.abs(sol); this.onLog({ kind: "cost", sol: -Math.abs(sol), why, dayPnl: this.dayPnl, t }); }
   /** after a restart: put back a position that is still held. The 30 s timer keeps running from the ORIGINAL fill; an exit that had already been
    *  decided (a stop, or the timer) is asked again at once instead of being forgotten. */
+  setHold(on) { if (!this.pos) return; this.pos.hold = !!on; if (!on) { this.pos.trailHigh = this.pos.last ?? this.pos.entry; this.pos.postHold = 0; } }
   restore(p) { this.sh.claims.add(p.mint); this.pos = { mint: p.mint, sig: p.sig || null, entry: p.entry, fillT: p.fillT, buySlot: p.buySlot, sinceFill: 0, last: p.entry, high: p.high ?? p.entry, hold: !!p.hold, stopMode: p.stopMode ?? null, trailHigh: p.trailHigh ?? undefined, lastPrintT: this.now(), px: [], opened: p.opened || p.fillT, restored: true, nbFrom: this.now(), xb: p.xb ?? null, partReq: !!p.partReq, aDone: true, flow: [], flowFrom: this.now(), checked: true /* 1.8.0: after a restart the 2-min count is unknown — no check */ }; /* 16 Dec (ChatGPT, reproduced): after a restart the flow history is gone — the flow exit waits for 2 minutes of fresh trades (all other stops stay on) */ this.fired.set(p.mint, p.opened || p.fillT); if (p.exitWhy) this.exit(p.exitWhy, p.exitRef ?? p.entry, this.now()); }
   newDay() { this.dayPnl = 0; this.perDay.clear(); }
 }
