@@ -1,1 +1,1 @@
-bnb1684 bnb_remote.mjs DB bnbrun 159.223.121.179 orders.mjs 80
+jt063704 jd_daily.mjs DB 24
