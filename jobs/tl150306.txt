@@ -1,0 +1,54 @@
+job tl150306 · montra_tlog.mjs DB 30 · started 2026-12-19 15:04:02 UTC
+trader saved 19 Dec, 15:04:01 UK · mode live · key yes · balance 0.172 HYPE · cfg {"stake":0.17,"minDev":20,"maxOpen":3,"dayStop":0,"target":1.5,"maxS":1800,"pollMs":400,"testMinDev":0.5,"testS":30,"testStake":0.05,"test2MinDev":20,"test2S":1800,"test2Target":3,"test2Stake":0.03,"test2Max":20,"test2Open":3} · day {"d":"2026-12-19","pnl":0,"buys":0,"dryPnl":0,"dryBuys":0} · total {"pnl":-1.2778319181109774,"n":72,"won":19,"dryPnl":1.0096183930549645,"dryN":40,"dryWon":14} · stats {"launches":36707,"big":160,"bought":72,"skipped":{"price already 1.55× the creator's price":1,"price already 1.72× the creator's price":2,"3 positions already open":36,"same name as ALM, bought 3 min ago, which has not reached its target":1,"same creator buy (21.78 HYPE) as ALM, bought 80 min ago, which has not reached its target":1,"same name as PNYX, bought 473 min ago, which has not reached its target":1,"same creator buy (29.70 HYPE) as PORTED, bought 378 min ago, which has not reached its target":1,"same name as AECO, bought 1419 min ago, which has not reached its target":1,"same name as ZENITH, bought 1287 min ago, which has not reached its target":1,"same name as AECO, bought 1423 min ago, which has not reached its target":1,"wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy":31},"errs":7}
+
+== open
+
+== closed, real
+  EA [0xcfab6d3530191d38f02f4fab7fe7126a110993ac] LIVE state closed · creator 28.9 · in 09 Dec, 20:33:37 · stake 0.17 · mcIn 119.8 → mc 183.7 (53%) peak 1.53x · seen 1 blocks after launch · landed 8 blocks after · signal→sent 324 ms · sent→confirmed 184 ms · fill 101.0% · approvals ok · sell: signal→ok 1298 ms fill 104.7% fails 0 · reason 1.5x target · out 0.2582 gas 0.00022 pnl 0.0880
+  EAI [0x96ad08c29f245f8548ade1910d98dc6bba5d40d8] LIVE state closed · creator 30.8 · in 09 Dec, 20:32:27 · stake 0.17 · mcIn 126.5 → mc 42.4 (-66%) peak 1.17x · seen 2 blocks after launch · landed 10 blocks after · signal→sent 312 ms · sent→confirmed 164 ms · fill 100.0% · approvals ok · sell: signal→ok 1318 ms fill 100.0% fails 0 · reason time limit · out 0.0534 gas 0.00023 pnl -0.1168
+  VELLE [0xc35c53b9c3dbe9ba583a1f760c6ab3af24f2ed61] LIVE state closed · creator 21.9 · in 09 Dec, 21:24:44 · stake 0.17 · mcIn 107.3 → mc 42.4 (-60%) peak 1.43x · seen 2 blocks after launch · landed 8 blocks after · signal→sent 301 ms · sent→confirmed 163 ms · fill 102.1% · approvals ok · sell: signal→ok 1330 ms fill 102.1% fails 0 · reason time limit · out 0.0656 gas 0.00022 pnl -0.1047
+  EQUATOR [0x6b9036e1adb3097502ad873840b125df77e2470f] LIVE state closed · creator 20.9 · in 09 Dec, 21:39:48 · stake 0.17 · mcIn 94.3 → mc 42.4 (-55%) peak 1.01x · seen 1 blocks after launch · landed 7 blocks after · signal→sent 352 ms · sent→confirmed 177 ms · fill 100.0% · approvals ok · sell: signal→ok 1311 ms fill 100.0% fails 0 · reason time limit · out 0.0716 gas 0.00022 pnl -0.0986
+  WORM [0xed89eb3f9f13430048c2375844773c2e305a2ac1] LIVE state closed · creator 78.8 · in 10 Dec, 05:07:55 · stake 0.17 · mcIn 346.5 → mc 526.4 (52%) peak 1.52x · seen 1 blocks after launch · landed 9 blocks after · signal→sent 239 ms · sent→confirmed 170 ms · fill 100.9% · approvals ok · sell: signal→ok 1289 ms fill 100.8% fails 0 · reason 1.5x target · out 0.2464 gas 0.00021 pnl 0.0762
+  VOID [0x266e0c3f4e287d418ed78a94492d267771f181f6] LIVE state closed · creator 22.0 · in 10 Dec, 11:17:28 · stake 0.17 · mcIn 97.8 → mc 42.4 (-57%) peak 1.01x · seen 1 blocks after launch · landed 8 blocks after · signal→sent 303 ms · sent→confirmed 175 ms · fill 100.0% · approvals ok · sell: signal→ok 1301 ms fill 100.0% fails 0 · reason time limit · out 0.0691 gas 0.00022 pnl -0.1011
+  EQUATOR [0x1fead039aae98925eee60260f834b80c22ab4b86] LIVE state closed · creator 24.3 · in 10 Dec, 11:24:33 · stake 0.17 · mcIn 104.8 → mc 42.4 (-60%) peak 1.01x · seen 0 blocks after launch · landed 7 blocks after · signal→sent 299 ms · sent→confirmed 165 ms · fill 101.0% · approvals ok · sell: signal→ok 1301 ms fill 101.0% fails 0 · reason time limit · out 0.0658 gas 0.00022 pnl -0.1044
+  Elytrae [0x66822ab2c7deb84bff62dddebfbbcf9d2fb39051] LIVE state closed · creator 22.1 · in 10 Dec, 20:41:40 · stake 0.17 · mcIn 97.9 → mc 147.9 (51%) peak 1.51x · seen 3 blocks after launch · landed 9 blocks after · signal→sent 281 ms · sent→confirmed 183 ms · fill 101.0% · approvals ok · sell: signal→ok 1311 ms fill 101.0% fails 0 · reason 1.5x target · out 0.2454 gas 0.00021 pnl 0.0752
+  QORR [0x8708ea5ccf7a68c5dd660385772f4d182c46fe7a] LIVE state closed · creator 37.6 · in 11 Dec, 15:24:32 · stake 0.17 · mcIn 150.8 → mc 236.7 (57%) peak 1.57x · seen 3 blocks after launch · landed 9 blocks after · signal→sent 266 ms · sent→confirmed 184 ms · fill 100.5% · approvals ok · sell: signal→ok 1313 ms fill 96.9% fails 0 · reason 1.5x target · out 0.2434 gas 0.00021 pnl 0.0732
+  LIQUID [0x6aec4998c00e8ca7f995e8b546ae63489c58e567] LIVE state closed · creator 46.0 · in 11 Dec, 15:59:21 · stake 0.17 · mcIn 260.9 → mc 44.1 (-83%) peak 1.36x · seen 3 blocks after launch · landed 14 blocks after · signal→sent 255 ms · sent→confirmed 182 ms · fill 117.9% · approvals ok · sell: signal→ok 1355 ms fill 101.0% fails 0 · reason time limit · out 0.0321 gas 0.00021 pnl -0.1381
+  QORR [0x2488402c7fb20c0dd3691338a02e21f4a9a0a613] LIVE state closed · creator 21.8 · in 11 Dec, 18:25:58 · stake 0.17 · mcIn 101.7 → mc 162.7 (60%) peak 1.60x · seen 1 blocks after launch · landed 8 blocks after · signal→sent 289 ms · sent→confirmed 172 ms · fill 101.0% · approvals ok · sell: signal→ok 1326 ms fill 152.6% fails 0 · reason 1.5x target · out 0.3923 gas 0.00021 pnl 0.2221
+  STRIKE [0x1044ff2854e2ec16b2fde81a75e0d03ef1be7b8c] LIVE state closed · creator 48.9 · in 14 Dec, 08:12:51 · stake 0.17 · mcIn 197.3 → mc 197.3 (0%) peak 1.03x · seen 2 blocks after launch · landed 8 blocks after · signal→sent 536 ms · sent→confirmed 178 ms · fill 99.8% · approvals ok · sell: signal→ok 1352 ms fill 100.0% fails 0 · reason time limit · out 0.1592 gas 0.00021 pnl -0.0110
+  VAULT [0xd6436e148efbc7117e838f81fac5596a8a8829da] LIVE state closed · creator 22.8 · in 14 Dec, 19:47:46 · stake 0.17 · mcIn 133.7 → mc 59.5 (-55%) peak 1.01x · seen 1 blocks after launch · landed 7 blocks after · signal→sent 299 ms · sent→confirmed 189 ms · fill 100.7% · approvals ok · sell: signal→ok 1404 ms fill 101.0% fails 0 · reason time limit · out 0.0722 gas 0.00022 pnl -0.0980
+  PBIT [0x34065ba1870c12869532a0432451b85d4cd9f3f0] LIVE state closed · creator 24.0 · in 14 Dec, 19:58:35 · stake 0.17 · mcIn 117.2 → mc 59.6 (-49%) peak 1.01x · seen 2 blocks after launch · landed 8 blocks after · signal→sent 325 ms · sent→confirmed 181 ms · fill 101.0% · approvals ok · sell: signal→ok 1481 ms fill 101.0% fails 0 · reason time limit · out 0.0827 gas 0.00022 pnl -0.0875
+  EQ [0xb30f57af1572e7561a2fce12f6b2215860fccd1f] LIVE state closed · creator 190.2 · in 14 Dec, 20:31:47 · stake 0.17 · mcIn 1082.5 → mc 61.0 (-94%) peak 1.12x · seen 2 blocks after launch · landed 14 blocks after · signal→sent 347 ms · sent→confirmed 188 ms · fill 102.0% · approvals ok · sell: signal→ok 1409 ms fill 102.1% fails 0 · reason time limit · out 0.0094 gas 0.00021 pnl -0.1608
+
+== log (last 30)
+  15 Dec, 15:05:57 not bought 0x872126eb… (creator 23.1 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  15 Dec, 15:15:52 not bought 0x37da82fc… (creator 24.3 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  15 Dec, 15:31:42 not bought 0x75d94edb… (creator 23.5 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  15 Dec, 15:51:57 not bought 0xa1fc71ba… (creator 24.2 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  15 Dec, 17:59:33 not bought 0xc7ada159… (creator 23.5 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  15 Dec, 18:10:14 not bought 0xaee1ec61… (creator 23.3 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  15 Dec, 18:17:59 not bought 0x7eadae90… (creator 23.1 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  15 Dec, 18:49:04 not bought 0xd46d7758… (creator 25.4 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  16 Dec, 11:59:54 not bought 0x709a93ea… (creator 22.4 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  16 Dec, 12:05:16 not bought 0x9b0118f8… (creator 23.0 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  16 Dec, 14:33:16 not bought 0xd9705b8a… (creator 40.0 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  16 Dec, 14:46:43 not bought 0x8d03c99a… (creator 48.5 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  16 Dec, 15:01:33 not bought 0x05333ca2… (creator 40.0 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  16 Dec, 15:30:11 not bought 0xfc125cfe… (creator 40.0 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  16 Dec, 15:46:39 not bought 0xb768daa3… (creator 40.0 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  16 Dec, 20:20:44 not bought 0xd2b7cf0a… (creator 33.5 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  17 Dec, 12:30:21 not bought 0xbbf542af… (creator 24.3 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  17 Dec, 13:08:43 not bought 0xd85bf563… (creator 40.0 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  17 Dec, 13:18:10 not bought 0xa9b52c3a… (creator 40.0 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  17 Dec, 13:52:39 not bought 0xf2c4b111… (creator 40.0 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  17 Dec, 14:35:52 not bought 0xde2a54c6… (creator 21.9 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  17 Dec, 15:32:41 not bought 0x44e36c9f… (creator 40.0 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  17 Dec, 15:59:53 not bought 0x5ea2333d… (creator 40.0 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  17 Dec, 16:35:22 not bought 0xbf9bbdcc… (creator 40.0 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  17 Dec, 17:15:26 not bought 0x5599a26d… (creator 20.8 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  17 Dec, 17:19:35 not bought 0x381bf131… (creator 31.4 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  17 Dec, 17:23:22 not bought 0x907cb0e1… (creator 22.1 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  17 Dec, 17:34:37 not bought 0xf0781ded… (creator 20.9 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  17 Dec, 17:59:00 not bought 0x65419cb9… (creator 115.6 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+  18 Dec, 03:00:42 not bought 0xe2229ed1… (creator 31.6 HYPE): wallet has 0.172 HYPE — not enough for a 0.17 HYPE buy
+finished 2026-12-19 15:04:02 UTC (exit 0)

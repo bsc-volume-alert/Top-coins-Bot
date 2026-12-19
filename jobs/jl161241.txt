@@ -1,0 +1,8 @@
+job jl161241 · jd_logger.mjs DB · started 2026-12-19 16:12:47 UTC
+time 19 Dec, 16:12:47 UK · coins written: last 10 min 135 · last 30 min 324 · last 60 min 870 · last 24 h 19109
+last coin written 19 Dec, 16:12:39 UK (7 s ago)
+gap events in the last 60 min: 0 · last 5 of all: connected 18 Dec, 23:48:13 | disconnected 19 Dec, 04:35:02 | connected 19 Dec, 04:35:13 | disconnected 19 Dec, 11:45:04 | connected 19 Dec, 11:45:13
+process jd-creates: online, restarts 0, up since 16 Dec, 09:14:36 UK, 43 MB
+log tail: 2026-12-19T15:34:37: 2026-12-19T15:34:37.162Z [creates] 58850 coins logged since start · 746 repeats ignored · connected | 2026-12-19T15:44:37: 2026-12-19T15:44:37.163Z [creates] 58976 coins logged since start · 746 repeats ignored · connected | 2026-12-19T15:54:37: 2026-12-19T15:54:37.163Z [creates] 59063 coins logged since start · 746 repeats ignored · connected | 2026-12-19T16:04:37: 2026-12-19T16:04:37.163Z [creates] 59164 coins logged since start · 747 repeats ignored · connected
+LOGGER OK
+finished 2026-12-19 16:12:47 UTC (exit 0)

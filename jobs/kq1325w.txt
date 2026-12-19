@@ -1,0 +1,16 @@
+job kq1325w · burst_check.mjs DB · started 2026-12-19 15:02:39 UTC
+time 2026-12-19T15:02:39.467Z · installed commit 01b77c461f46c76b1e53c9813c935629ec9d39cd
+SETTINGS in /root/burst/.env — feed address: present · feed key: present · own RPC address: not set (the Jack Duval RPC key is used) · wallet path: default /root/burst-wallet/wallet.json
+RPC: answers (block 483444818)
+WALLET: 4C5Wc31G4YZiP4TrfhS4kWB6etpVaq3WeqvRiNgN5oy2 · 1.8957 SOL · separate from Jack Duval's: yes · enough for the 0.2 SOL floor: yes
+FEED: connected in 152 ms · server version "Alchemy Solana Streaming Service" · replay reaches back to block 482580468 (864350 blocks ≈ 172870 s)
+FEED 15 s: first message after 156 ms · 5187 messages (346/s) · 4980 transactions · 2736 swaps decoded (182/s: bonding curve 372, PumpSwap 2364) · not counted as swaps 671 · block updates 207
+FEED delay beyond the fastest message seen: middle 5 ms · 95% under 21 ms · 99% under 39 ms · worst 49 ms · over 500 ms: 0 of 4980 · clock difference + network floor 2 ms (the provider's clock against ours; not a delay)
+ROUTE PumpSwap buy (81vfht…): built in 97 ms on amm · checks passed · simulated in 26 ms: OK, wallet would pay 0.0586 SOL → READY (live first-try limit 0.0665 SOL)
+ROUTE bonding-curve buy (Beqw7K…): built in 61 ms on curve · checks passed · simulated in 5 ms: OK, wallet would pay 0.0536 SOL → READY (live first-try limit 0.0665 SOL)
+ROUTE PumpSwap sell (81vfht…): built in 63 ms on amm · layout passes our checks · simulation needs the coin in the wallet → UNVERIFIED until a real round trip
+ROUTE bonding-curve sell (Beqw7K…): built in 17 ms on curve · layout passes our checks · simulation needs the coin in the wallet → UNVERIFIED until a real round trip
+ARMED FLAG: off · open position file: null
+PROGRAM: pm2 burst online · restarts 57 · 506 MB
+LAST MINUTE (15:02:06): feed up true · swaps 9525 · delay 95% 0 ms · over 500 ms 21 · reconnects 0 · coins tracked 1116 · signals so far 2855 · blocked {"book suspended: classic (owner 15 Dec — signal recorded, not bought, not passed to another book)":7,"coin under 30 min old":2401,"book suspended: slow (owner 15 Dec — signal recorded, not bought, not passed to another book)":59,"market cap under ~$10K (owner 17 Dec: min 185 SOL)":30,"already bought 1 times today":15,"only 0 new wallets (need 2+)":299,"only 1 new wallets (need 2+)":26,"market cap over ~$1M (owner 16 Dec: max 18000 SOL)":2,"coin's age not known yet":1} · trader {"armed":false,"paused":null,"bal":1.895719808,"stake":0.05,"open":null,"dayPnl":-0.100204823,"isolated":null,"isolateOn":false,"opens":[],"slots":10}
+finished 2026-12-19 15:02:55 UTC (exit 0)

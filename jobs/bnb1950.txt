@@ -1,0 +1,63 @@
+job bnb1950 · bnb_remote.mjs DB bnbrun 159.223.121.179 orders.mjs 80 · started 2026-12-19 14:27:25 UTC
+09:36:13 CST +$4.40 · no trades for 60 s
+09:40:14 宮百萬 $-1.40 · no trades for 60 s
+10:00:01 羊团团 $-1.42 · fell 35% from its high
+11:01:48 福绵绵 $-2.05 · stop 65% below our buy
+11:21:26 祥绵绵 $-2.19 · stop 65% below our buy
+11:32:38 三羊开泰 $-2.21 · stop 65% below our buy
+11:50:05 善绵绵 $-1.58 · no trades for 60 s
+11:54:26 PISS $-1.61 · no trades for 60 s
+12:03:33 祥绵绵 $-1.41 · selling +260% over buying for 3 min
+12:05:39 CST +$1.43 · selling +140% over buying for 3 min
+12:06:28 羊善 $-1.43 · no trades for 60 s
+12:08:28 HUAHUA $-1.43 · no trades for 60 s
+12:09:47 HUAHUA $-1.62 · no trades for 60 s
+12:16:46 SAFU $-1.00 · no trades for 60 s
+14:02:45 BinanceHubs $-0.96 · no trades for 60 s
+14:09:47 愿 $-1.75 · no trades for 60 s
+01:54:38 psyopcat $-1.40 · selling +68% over buying for 3 min
+03:16:35 我踏羊来了 +$0.39 · selling +33% over buying for 3 min
+03:29:37 羊羊都有 $-1.36 · no trades for 60 s
+03:30:54 羊羊都有 $-1.32 · no trades for 60 s
+03:45:48 三羊开泰 $-0.39 · selling +36% over buying for 3 min
+03:58:18 阿呆 +$1.43 · fell 35% from its high
+05:32:32 USD0 $-3.02 · no trades for 60 s
+05:34:35 小吴 $-1.42 · fell 35% from its high
+05:36:27 NETWORK $-1.36 · fell 35% from its high
+05:38:38 Santa $-1.20 · fell 35% from its high
+05:50:09 PIGGYBANK +$4.10 · fell 35% from its high
+05:52:16 我们都是好羊的 +$1.69 · fell 35% from its high
+06:03:56 猫子柒 +$4.73 · fell 35% from its high
+06:09:02 PQC $-1.43 · selling +41% over buying for 3 min
+06:12:03 BSC Chapel +$2.31 · fell 35% from its high
+06:15:22 中国羊 $-1.76 · fell 35% from its high
+06:25:01 大孜然 $-1.75 · fell 35% from its high
+06:31:50 SCAPEGOAT $-1.39 · no trades for 60 s
+06:36:42 小羊公主 $-1.38 · fell 35% from its high
+06:49:05 建 +$0.29 · selling +30% over buying for 3 min
+06:53:53 圣诞帽 $-0.48 · no trades for 60 s
+06:57:51 黑帽 $-1.49 · no trades for 60 s
+06:58:31 白泽 $-1.52 · no trades for 60 s
+06:59:56 白泽 $-3.02 · no trades for 60 s
+07:01:28 白泽 $-1.67 · no trades for 60 s
+07:06:06 笑笑牛 +$3.71 · fell 35% from its high
+07:11:44 cuisine $-3.01 · no trades for 60 s
+07:14:53 以下犯上 $-1.46 · fell 35% from its high
+07:37:19 KoalaBear $-1.30 · no trades for 60 s
+08:03:45 羊千金 $-0.47 · selling +55% over buying for 3 min
+09:35:36 比心刺猬 $-1.74 · no trades for 60 s
+10:31:01 QUTA $-3.01 · selling +165% over buying for 3 min
+11:25:37 alife +$4.43 · fell 35% from its high
+11:47:37 嗅嗅 $-0.28 · fell 35% from its high
+11:55:01 RODRA $-1.73 · selling +34% over buying for 3 min
+11:57:03 GOATKING $-1.71 · no trades for 60 s
+12:08:53 LAN $-1.10 · selling +35% over buying for 3 min
+00:59:31 goat $-0.78 · selling +32% over buying for 3 min
+06:10:47 喜羊羊 $-1.50 · selling +69% over buying for 3 min
+07:59:03 羊光大道 $-0.51 · no trades for 60 s
+08:23:44 SMOKE $-1.15 · selling +63% over buying for 3 min
+08:41:18 MIND $-1.68 · no trades for 60 s
+08:48:04 Bridge $-1.09 · selling +39% over buying for 3 min
+12:03:32 逃命蛙 $-1.56 · no trades for 60 s
+
+finished 2026-12-19 14:27:26 UTC (exit 0)

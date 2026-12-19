@@ -1,0 +1,190 @@
+job bnb1960 · bnb_remote.mjs DB botstatus 159.223.121.179 · started 2026-12-19 15:21:41 UTC
+{
+ "version": "bnb-0.1.0",
+ "mode": "ARMED — real orders",
+ "at": "2026-12-19T15:21:40.564Z",
+ "upMin": 2933.4,
+ "bnbUsd": 457.16,
+ "feed": {
+  "blocks": 390942,
+  "live": 390608,
+  "history": 334,
+  "liveAgeMs": {
+   "p50": 200,
+   "p95": 600,
+   "p99": 850
+  },
+  "behind": 0,
+  "reorgs": 0,
+  "retries": 22327,
+  "errors": {
+   "notready": 22041,
+   "rate": 253,
+   "http429": 23,
+   "error": 5,
+   "http503": 1,
+   "timeout": 4
+  },
+  "csHealthy": true,
+  "csDrops": 160,
+  "csStalls": 157,
+  "alcBlocks": 2103,
+  "fallbackOn": false,
+  "fallbackMs": 490212,
+  "lastBlock": 140280155,
+  "lastEmitAgoMs": 319
+ },
+ "usage": {
+  "chainstackRequests": 525438,
+  "alchemyCU": 182266,
+  "publicnode": 0,
+  "errors": {
+   "cs": 40
+  }
+ },
+ "decoded": {
+  "flap": {
+   "buy": 460338,
+   "sell": 267049,
+   "create": 16415,
+   "curve": 16415,
+   "thresh": 16415,
+   "version": 16415,
+   "quote": 16415,
+   "migrator": 16415,
+   "tax": 16364,
+   "grad": 72
+  },
+  "v2": 4920310,
+  "bad": 0,
+  "unknownFlap": {
+   "0x115c78ad17c4763fb97bca94f3e59dc8cb2e59c9d3862f24a694ec401200f562": 34,
+   "0x4c35e20d1e9bce377c7d9ec1572d934e46d62961f4da8af5beb8002d5906742d": 34,
+   "0xb4aa5d6b2390b2b8892ff84cb0ef9a64e969e1af22d049fa61cc2cf66c6ab7bd": 25
+  }
+ },
+ "trades": {
+  "trades": 727353,
+  "usd": 25092429.432696097,
+  "unpriced": 73306,
+  "untrusted": 55294,
+  "unknownQuote": 18012,
+  "creates": 16415,
+  "grads": 72,
+  "v2tracked": 1291528,
+  "perMin": []
+ },
+ "tokens": {
+  "known": 105613,
+  "seenCreated": 102971,
+  "quoteKnown": 102971,
+  "graduated": 494
+ },
+ "fastCoins": [
+  {
+   "token": "0x079aefc609e2682ba3b19bbf38daf63a618c7777",
+   "sym": "星星人",
+   "vol5m": 55891,
+   "buyers5m": 617,
+   "mcUsd": 31771
+  },
+  {
+   "token": "0x88bef28aab64c9285479a3b626351b24384a7777",
+   "sym": "千金羊",
+   "vol5m": 10691,
+   "buyers5m": 79,
+   "mcUsd": 63637
+  },
+  {
+   "token": "0xdcf9cbc2af72821e06385ee995f4b65bf1a57777",
+   "sym": "Bitlemb",
+   "vol5m": 3632,
+   "buyers5m": 12,
+   "mcUsd": 3416
+  },
+  {
+   "token": "0x410c436566de602735fce487de9cb5840ee07777",
+   "sym": "Fsoul",
+   "vol5m": 3548,
+   "buyers5m": 14,
+   "mcUsd": 8648
+  },
+  {
+   "token": "0xc233b25a67bbe5978ef7de5a5c74129f78ce7777",
+   "sym": "祥绵绵",
+   "vol5m": 2660,
+   "buyers5m": 21,
+   "mcUsd": 99021
+  }
+ ],
+ "reorgs": [],
+ "engine": {
+  "signals": 1143,
+  "eligible": 98,
+  "blocked": {
+   "coin under 30 min old": 784,
+   "day-loss limit": 151,
+   "book suspended: classic (owner 15 Dec — signal recorded, not bought, not passed to another book)": 23,
+   "book suspended: momentum5 (owner 16 Dec 15:49 — signal recorded, not bought, not passed to another book)": 49,
+   "already bought 1 times today": 31,
+   "feed just started or recovered": 7
+  },
+  "coins": 99,
+  "ready": true
+ },
+ "applyErrors": {
+  "n": 0,
+  "last": null
+ },
+ "trader": {
+  "armed": true,
+  "paused": null,
+  "bal": 0.009628509469251393,
+  "address": "0xab915b2c2d13aeffe568be36b4171ecf65ac3916",
+  "dayPnl": -0.14503558380239553,
+  "open": null,
+  "isolated": null,
+  "isolateOn": false,
+  "opens": [],
+  "slots": 5
+ },
+ "gmgn": {
+  "ok": 32,
+  "fail": 2,
+  "lastErr": "api_error",
+  "lastMs": 129,
+  "lastAt": 1797674761071,
+  "key": true
+ },
+ "x": {
+  "calls": 5860,
+  "posts": 109,
+  "links": 222,
+  "errors": 3807,
+  "lastErr": "twitterapi.io has no credits left",
+  "lastOk": 1797693682463,
+  "day": "2026-12-19",
+  "usd": 0.12899999999999878,
+  "paused": null,
+  "stream": "closed 1006",
+  "streamSince": 1797666965252,
+  "streamLast": 1797669478504,
+  "lastPostDelayMs": 235,
+  "streamDrops": 267,
+  "streamErr": "Unexpected server response: 410",
+  "watching": [
+   "cz_binance",
+   "heyibinance",
+   "binance",
+   "BNBCHAIN",
+   "_RichardTeng",
+   "fourdotmemezh",
+   "four_meme_",
+   "flap_sh",
+   "yzilabs",
+   "BinanceWallet"
+  ]
+ }
+}
+
+finished 2026-12-19 15:21:43 UTC (exit 0)

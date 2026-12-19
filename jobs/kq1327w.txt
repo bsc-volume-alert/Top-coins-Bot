@@ -1,0 +1,4 @@
+job kq1327w · burst_hourly.mjs DB start · started 2026-12-19 16:00:45 UTC
+h0[22m: ⇓ [32m4.38mb/s[39m ⇑ [32m0.121mb/s[39m | [1meth1[22m: ⇓ [32m0.001mb/s[39m ⇑ 0mb/s | [1mdisk[22m: ⇓ [32m0.009mb/s[39m ⇑ [32m0.791mb/s[39m
+
+finished 2026-12-19 16:00:46 UTC (exit 0)

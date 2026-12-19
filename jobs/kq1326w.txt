@@ -1,0 +1,119 @@
+job kq1326w · burst_hourly.mjs DB show · started 2026-12-19 15:05:10 UTC
+TOP SOLANA COINS · 14:00–15:00 UK (2026-12-19T14h UTC) · pump.fun + PumpSwap, every age, trades of 0.05 SOL+
+coins traded this hour: 3554 · 4 coins left out for impossible price jumps (bad prints)
+
+TOP 5 BY BUY VOLUME:
+  3dBEPZ · 6453.8 SOL bought · 8.76x · 111 buyers · 9306 buy txs · $28.8K→$252.1K · age 0 min · ❌ no
+  Gdu1zg · 4309.2 SOL bought · 10.32x · 110 buyers · 4636 buy txs · $24.2K→$249.4K · age 1 min · ❌ no
+  D5afJy · 4092.6 SOL bought · 5.87x · 241 buyers · 5841 buy txs · $38.0K→$223.3K · age 0 min · ❌ no
+  DnY1Z8 · 3645.7 SOL bought · 8.94x · 63 buyers · 5225 buy txs · $24.4K→$218.4K · age 0 min · ❌ no
+  FepY2N · 2762.2 SOL bought · 1.12x · 415 buyers · 7007 buy txs · $29.3K→$33.0K · age 1.6 h · ❌ no
+
+TOP 5 BY RISE (low → later high):
+  EXJ3wu · 105.8 SOL bought · 138.15x · 11 buyers · 12 buy txs · $4.6K→$640.4K · age 0 min · ❌ no
+  yPti7q · 297.2 SOL bought · 46.32x · 21 buyers · 24 buy txs · $5.9K→$271.4K · age 0 min · ❌ no
+  PQAI · 2743.9 SOL bought · 42.44x · 1537 buyers · 4934 buy txs · $2.0K→$86.8K · age 0 min · ❌ no
+  2W7mzx · 1599.9 SOL bought · 32.51x · 1156 buyers · 2779 buy txs · $2.0K→$66.0K · age 0 min · ❌ no
+  CabJJj · 738.5 SOL bought · 26.93x · 56 buyers · 709 buy txs · $9.9K→$265.8K · age 0 min · ❌ no
+
+TOP 5 BY DIFFERENT BUYERS:
+  PQAI · 2743.9 SOL bought · 42.44x · 1537 buyers · 4934 buy txs · $2.0K→$86.8K · age 0 min · ❌ no
+  MEOWCIA · 801.5 SOL bought · 1.66x · 1288 buyers · 1463 buy txs · $38.1K→$63.3K · age 45 min · ❌ no
+  2W7mzx · 1599.9 SOL bought · 32.51x · 1156 buyers · 2779 buy txs · $2.0K→$66.0K · age 0 min · ❌ no
+  PQAI · 1557.6 SOL bought · 19.33x · 1003 buyers · 2921 buy txs · $1.6K→$30.4K · age 0 min · ❌ no
+  Banthropic · 874.4 SOL bought · 16.35x · 647 buyers · 1571 buy txs · $1.6K→$26.9K · age 15.8 h · ❌ no
+
+TOP 5 BY BUY TRANSACTIONS:
+  3dBEPZ · 6453.8 SOL bought · 8.76x · 111 buyers · 9306 buy txs · $28.8K→$252.1K · age 0 min · ❌ no
+  FepY2N · 2762.2 SOL bought · 1.12x · 415 buyers · 7007 buy txs · $29.3K→$33.0K · age 1.6 h · ❌ no
+  AsomhX · 2530.8 SOL bought · 1.08x · 357 buyers · 6744 buy txs · $29.3K→$31.7K · age 1.3 h · ❌ no
+  D5afJy · 4092.6 SOL bought · 5.87x · 241 buyers · 5841 buy txs · $38.0K→$223.3K · age 0 min · ❌ no
+  DnY1Z8 · 3645.7 SOL bought · 8.94x · 63 buyers · 5225 buy txs · $24.4K→$218.4K · age 0 min · ❌ no
+
+==== 1. 3dBEPZ — 8.76x · $28.8K at 14:25 → $252.1K at 14:46 UK · 6453.8 SOL bought / 6362.2 sold · 111 buyers · 9306 buy txs · busiest minute 105 buyers at 14:27 · coin age at the start of the run: 0 min
+   https://gmgn.ai/sol/token/3dBEPZQiYJbnMXrdcJpBpJyVtUk7Z4jkcoLQS5enDucs
+   ❌ NOT CAUGHT.
+      39 buy signal(s); first 14:25 UK at $57.4K — 0 min after the run started (momentum5, 5 wallets in 10 s, net 53.1 SOL, +99%)
+      refused 39× — coin under 30 min old (first at 14:25 at $57.4K)
+   HOLDERS: top 10 hold 12.1% of supply now (pools excluded)
+   WHO CREATED THE BURST (biggest buyers whose first buy came by 14:28, 40 wallets, 4657.7 SOL): existing holders 0 (0%) · older wallets NEW to the coin 40 (100%) · fresh <1 day 0 (0%) · unknown 0 (0%) · CONNECTED 0 (0%) · same-slot (bundle) 11 (27%)
+   WHO KEPT IT GOING (biggest buyers after that, 0 wallets, 0.0 SOL): —
+   → READING: NEW MONEY — 100% from wallets that never held it (0% fresh)
+
+==== 2. Gdu1zg — 10.32x · $24.2K at 14:04 → $249.4K at 14:25 UK · 4309.2 SOL bought / 4188.4 sold · 110 buyers · 4636 buy txs · busiest minute 109 buyers at 14:05 · coin age at the start of the run: 1 min
+   https://gmgn.ai/sol/token/Gdu1zgoCa9ZYx6zg82Pk6o1FNC8ZpemEEp1RSypjQTL8
+   ❌ NOT CAUGHT.
+      36 buy signal(s); first 14:05 UK at $40.7K — 1 min after the run started (independent, 76 wallets in 60 s, net 20.6 SOL, +44%)
+      refused 36× — coin under 30 min old (first at 14:05 at $40.7K)
+   HOLDERS: top 10 hold 11.8% of supply now (pools excluded)
+   WHO CREATED THE BURST (biggest buyers whose first buy came by 14:07, 40 wallets, 2014.2 SOL): existing holders 0 (0%) · older wallets NEW to the coin 40 (100%) · fresh <1 day 0 (0%) · unknown 0 (0%) · CONNECTED 0 (0%) · same-slot (bundle) 2 (5%)
+   WHO KEPT IT GOING (biggest buyers after that, 0 wallets, 0.0 SOL): —
+   → READING: NEW MONEY — 100% from wallets that never held it (0% fresh)
+
+==== 3. D5afJy — 5.87x · $38.0K at 14:23 → $223.3K at 14:35 UK · 4092.6 SOL bought / 3934.2 sold · 241 buyers · 5841 buy txs · busiest minute 154 buyers at 14:34 · coin age at the start of the run: 0 min
+   https://gmgn.ai/sol/token/D5afJyEF53AsHNvnpVn6J3ZZm4G2WhyxuEfaRw5RT6qd
+   ❌ NOT CAUGHT.
+      41 buy signal(s); first 14:23 UK at $64.5K — 0 min after the run started (momentum5, 5 wallets in 10 s, net 57.6 SOL, +70%)
+      refused 41× — coin under 30 min old (first at 14:23 at $64.5K)
+   HOLDERS: top 10 hold 8.8% of supply now (pools excluded)
+   WHO CREATED THE BURST (biggest buyers whose first buy came by 14:26, 39 wallets, 1815.1 SOL): existing holders 0 (0%) · older wallets NEW to the coin 39 (100%) · fresh <1 day 0 (0%) · unknown 0 (0%) · CONNECTED 0 (0%) · same-slot (bundle) 0 (0%)
+   WHO KEPT IT GOING (biggest buyers after that, 1 wallets, 27.4 SOL): existing holders 0 (0%) · older wallets NEW to the coin 1 (100%) · fresh <1 day 0 (0%) · unknown 0 (0%) · CONNECTED 0 (0%) · same-slot (bundle) 0 (0%)
+   → READING: NEW MONEY — 100% from wallets that never held it (0% fresh)
+
+==== 4. EXJ3wu — 138.15x · $4.6K at 14:43 → $640.4K at 14:43 UK · 105.8 SOL bought / 9 sold · 11 buyers · 12 buy txs · busiest minute 11 buyers at 14:43 · coin age at the start of the run: 0 min
+   https://gmgn.ai/sol/token/EXJ3wuLeTaPLpeBiz5wwX9zP7hZZ5Riy25JAGWcqZqdm
+   ❌ NOT CAUGHT.
+      1 buy signal(s); first 14:43 UK at $586.6K — 1 min after the run started (momentum5, 7 wallets in 60 s, net 93.3 SOL, +12554%)
+      refused 1× — coin under 30 min old (first at 14:43 at $586.6K)
+   HOLDERS: top 10 hold 99.9% of supply now (pools excluded)
+   WHO CREATED THE BURST (biggest buyers whose first buy came by 14:46, 11 wallets, 105.8 SOL): existing holders 0 (0%) · older wallets NEW to the coin 10 (100%) · fresh <1 day 1 (0%) · unknown 0 (0%) · CONNECTED 0 (0%) · same-slot (bundle) 0 (0%)
+   WHO KEPT IT GOING (biggest buyers after that, 0 wallets, 0.0 SOL): —
+   → READING: NEW MONEY — 100% from wallets that never held it (0% fresh)
+
+==== 5. yPti7q — 46.32x · $5.9K at 14:58 → $271.4K at 14:59 UK · 297.2 SOL bought / 3.4 sold · 21 buyers · 24 buy txs · busiest minute 13 buyers at 14:58 · coin age at the start of the run: 0 min
+   https://gmgn.ai/sol/token/yPti7qq5vXDJBmdgPmpKVjFo2x3i5456F7P4Tespump
+   ❌ NOT CAUGHT.
+      no buy signal at all — the run started when the coin was 0 min old: the bot never buys under 30 min (owner rule) — a baby coin we are blind to
+   HOLDERS: top 10 hold 94.2% of supply now (pools excluded)
+   WHO CREATED THE BURST (biggest buyers whose first buy came by 15:01, 21 wallets, 297.2 SOL): existing holders 0 (0%) · older wallets NEW to the coin 18 (68%) · fresh <1 day 3 (32%) · unknown 0 (0%) · CONNECTED 0 (0%) · same-slot (bundle) 4 (97%)
+   WHO KEPT IT GOING (biggest buyers after that, 0 wallets, 0.0 SOL): —
+   → READING: NEW MONEY — 100% from wallets that never held it (32% fresh)
+
+==== 6. PQAI — 42.44x · $2.0K at 14:07 → $86.8K at 14:23 UK · 2743.9 SOL bought / 2758.4 sold · 1537 buyers · 4934 buy txs · busiest minute 173 buyers at 14:27 · coin age at the start of the run: 0 min
+   https://gmgn.ai/sol/token/92DBgLaRu5Gsdb26HPppa8bwxAvzn9Tp2bppCfYCjnfp
+   ❌ NOT CAUGHT.
+      26 buy signal(s); first 14:07 UK at $3.8K — 0 min after the run started (slow, 46 wallets in 300 s, net 18.5 SOL, +13%)
+      refused 24× — coin under 30 min old (first at 14:07 at $3.8K)
+      refused 1× — book suspended: slow (owner 15 Dec — signal recorded, not bought, not passed to another book) (first at 14:37 at $62.4K)
+      refused 1× — ? (first at 14:37 at $64.7K)
+   HOLDERS: top 10 hold 17.9% of supply now (pools excluded)
+   WHO CREATED THE BURST (biggest buyers whose first buy came by 14:10, 4 wallets, 80.1 SOL): existing holders 0 (0%) · older wallets NEW to the coin 4 (100%) · fresh <1 day 0 (0%) · unknown 0 (0%) · CONNECTED 0 (0%) · same-slot (bundle) 0 (0%)
+   WHO KEPT IT GOING (biggest buyers after that, 36 wallets, 707.8 SOL): existing holders 0 (0%) · older wallets NEW to the coin 36 (100%) · fresh <1 day 0 (0%) · unknown 0 (0%) · CONNECTED 0 (0%) · same-slot (bundle) 4 (10%)
+   → READING: NEW MONEY — 100% from wallets that never held it (0% fresh)
+   MONEY AFTER OUR SIGNAL (trades 0.05 SOL+): new buyers 226.5 SOL · repeat buyers 433.2 · old holders selling 113.4 · in-and-out 595.6
+
+==== 7. MEOWCIA — 1.66x · $38.1K at 14:43 → $63.3K at 14:55 UK · 801.5 SOL bought / 813.6 sold · 1288 buyers · 1463 buy txs · busiest minute 71 buyers at 14:49 · coin age at the start of the run: 45 min
+   https://gmgn.ai/sol/token/81vfhtp5F9dJo3LasgKVJvKk5uUnLiLq6wAGmA4pump
+   ❌ NOT CAUGHT.
+      20 buy signal(s); first 13:59 UK at $61.3K — -44 min after the run started (momentum5, 5 wallets in 3 s, net 55.6 SOL, +3631%)
+      refused 13× — coin under 30 min old (first at 13:59 at $61.3K)
+      refused 7× — book suspended: slow (owner 15 Dec — signal recorded, not bought, not passed to another book) (first at 14:29 at $62.3K)
+   HOLDERS: top 10 hold 3.7% of supply now (pools excluded)
+   WHO CREATED THE BURST (biggest buyers whose first buy came by 14:46, 13 wallets, 17.3 SOL): existing holders 0 (0%) · older wallets NEW to the coin 0 (0%) · fresh <1 day 13 (100%) · unknown 0 (0%) · CONNECTED 0 (0%) · same-slot (bundle) 0 (0%)
+   WHO KEPT IT GOING (biggest buyers after that, 27 wallets, 35.5 SOL): existing holders 0 (0%) · older wallets NEW to the coin 0 (0%) · fresh <1 day 27 (100%) · unknown 0 (0%) · CONNECTED 0 (0%) · same-slot (bundle) 0 (0%)
+   → READING: NEW MONEY — 100% from wallets that never held it (100% fresh)
+   MONEY AFTER OUR SIGNAL (trades 0.05 SOL+): new buyers 329.6 SOL · repeat buyers 23.6 · old holders selling 362.2 · in-and-out 0.4
+
+==== 8. 2W7mzx — 32.51x · $2.0K at 14:37 → $66.0K at 14:56 UK · 1599.9 SOL bought / 1641.2 sold · 1156 buyers · 2779 buy txs · busiest minute 190 buyers at 14:47 · coin age at the start of the run: 0 min
+   https://gmgn.ai/sol/token/2W7mzxUnYwUqdi5fFVArAi5WpwKPVqTc956xQnkgnWq3
+   ❌ NOT CAUGHT.
+      16 buy signal(s); first 14:37 UK at $3.7K — 0 min after the run started (momentum5, 5 wallets in 10 s, net 20.2 SOL, +83%)
+      refused 16× — coin under 30 min old (first at 14:37 at $3.7K)
+   HOLDERS: top 10 hold 24.1% of supply now (pools excluded)
+   WHO CREATED THE BURST (biggest buyers whose first buy came by 14:40, 11 wallets, 115.0 SOL): existing holders 0 (0%) · older wallets NEW to the coin 10 (87%) · fresh <1 day 1 (13%) · unknown 0 (0%) · CONNECTED 0 (0%) · same-slot (bundle) 0 (0%)
+   WHO KEPT IT GOING (biggest buyers after that, 29 wallets, 378.8 SOL): existing holders 0 (0%) · older wallets NEW to the coin 28 (98%) · fresh <1 day 1 (2%) · unknown 0 (0%) · CONNECTED 0 (0%) · same-slot (bundle) 2 (5%)
+   → READING: NEW MONEY — 100% from wallets that never held it (5% fresh)
+
+(on-chain lookups: 826)
+
+finished 2026-12-19 15:05:10 UTC (exit 0)
