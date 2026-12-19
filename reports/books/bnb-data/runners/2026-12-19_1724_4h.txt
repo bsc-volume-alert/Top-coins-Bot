@@ -1,0 +1,34 @@
+job bnb1982 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-19 17:24:02 UTC
+TOP 5 RUNNERS · last 4 h to 17:24 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 63
+1. 星星人 · 47.92x (15:11 → high 15:11) · mc $3K → $124K · now 0.66x · vol $202K · 1703 buyers · 2.2 h old · v2 · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0x079aefc609e2682ba3b19bbf38daf63a618c7777
+   GMGN now: top 10 4.2% · bundlers 0.0% · snipers hold 0.0% · bots 3.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 51
+   creator 0xf6d72f55: bought $9 · sold $0 · other launches 1 · name/ticker "星星人" / 星星人
+   buyers in the run (40 checked, $10206): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 6 · $2041 | EXPERIENCED wallets new to this coin 34 · $8165
+   X/Twitter: GMGN link twinklebnbx · site [url]
+   early snipers (first 3 blocks) 27 wallets $9520
+2. Djungelskog · 10.04x (16:21 → high 17:00) · mc $4K → $45K · now 10.04x · vol $118K · 46 buyers · 1.0 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x709473264a2d819c744c81985f73322a0d867777
+   GMGN now: top 10 20.3% · bundlers 15.2% · snipers hold 0.0% · bots 51.5% · trap 8.8% · insiders/rats 0.4% · dev holds 0.0% · fresh 4.2% · holders 554
+   creator 0xa5fdaff3: bought $454 · sold $0 · other launches 2705 · name/ticker "The SpaceX Ape" / Djungelskog
+   buyers in the run (40 checked, $62255): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 29 · $58770 | EXPERIENCED wallets new to this coin 11 · $3486
+   X/Twitter: GMGN link chillfindooor/status/2134323003160760804 · site [url]
+   early snipers (first 3 blocks) 2 wallets $722
+3. 千金羊 · 9.79x (13:52 → high 14:34) · mc $14K → $139K · now 0.12x · vol $298K · 1490 buyers · 24.3 h old · v2 · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0x88bef28aab64c9285479a3b626351b24384a7777
+   GMGN now: top 10 4.5% · bundlers 0.0% · snipers hold 0.0% · bots 0.7% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.7% · holders 49
+   creator 0xa5630534: bought $800 · sold $837 · other launches 1 · name/ticker "千金羊" / 千金羊
+   buyers in the run (40 checked, $8778): RETURNING (bought this coin before) 1 · $6165 — of them EXISTING HOLDERS adding while still holding 1 · $6165 | FRESH new wallets 16 · $90 | EXPERIENCED wallets new to this coin 23 · $2522
+   X/Twitter: GMGN link bianmanju/status/2133104947122311345
+   early snipers (first 3 blocks) 2 wallets $580
+4. Destiny · 8.52x (14:25 → high 14:31) · mc $4K → $30K · now 2.18x · vol $136K · 46 buyers · 3.0 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xc666e5c91d3dd69ce38d271dd999c62e209f7777
+   GMGN now: top 10 19.2% · bundlers 9.9% · snipers hold 0.0% · bots 18.7% · trap 5.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.2% · holders 121
+   creator 0x66697c92: bought $68 · sold $0 · other launches 36 · name/ticker "Destiny" / Destiny
+   buyers in the run (40 checked, $70269): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $67603 | EXPERIENCED wallets new to this coin 13 · $2666
+   X/Twitter: GMGN link wublockchain12
+   early snipers (first 3 blocks) 4 wallets $273
+5. ElonGoat · 8.44x (16:27 → high 16:28) · mc $4K → $35K · now 3.38x · vol $82K · 68 buyers · 57 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x9c654e07f0f657d202a57564c325976506007777
+   GMGN now: top 10 19.3% · bundlers 4.3% · snipers hold 0.9% · bots 13.7% · trap 45.2% · insiders/rats 0.5% · dev holds 0.0% · fresh 7.3% · holders 161
+   creator 0x27b428f7: bought $12 · sold $0 · other launches 10 · name/ticker "ElonGoat" / ElonGoat
+   buyers in the run (40 checked, $37164): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $33662 | EXPERIENCED wallets new to this coin 16 · $3502
+   X/Twitter: GMGN link EGoat__SPCX · site [url]
+   early snipers (first 3 blocks) 13 wallets $2993
+
+finished 2026-12-19 17:24:09 UTC (exit 0)
