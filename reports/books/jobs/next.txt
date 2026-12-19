@@ -1,1 +1,1 @@
-bnb2012 bnb_remote.mjs DB logs 159.223.121.179
+kq1348w burst_hourly.mjs DB start
