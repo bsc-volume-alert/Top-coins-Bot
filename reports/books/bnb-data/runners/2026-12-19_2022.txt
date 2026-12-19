@@ -1,0 +1,16 @@
+job bnb2011 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-19 20:22:50 UTC
+TOP 3 RUNNERS · last 1 h to 20:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 2
+1. 币安不打羊 · 1.02x (19:24 → high 19:44) · mc $691K → $704K · now 0.98x · vol $6K · 23 buyers · 108.5 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xc1712b695b8db171207735beea4f9896f03a7777
+   GMGN now: top 10 13.2% · bundlers 0.2% · snipers hold 0.0% · bots 0.9% · trap 32.5% · insiders/rats 4.8% · dev holds 0.0% · fresh 12.1% · holders 1927638
+   creator 0x90497450: bought $0 · sold $0 · other launches 1 · name/ticker "币安不打烊" / 币安不打羊
+   buyers in the run (23 checked, $3442): RETURNING (bought this coin before) 20 · $3277 — of them EXISTING HOLDERS adding while still holding 20 · $3277 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 3 · $165
+   X/Twitter: GMGN link cz_binance/status/2131973487019589902
+   early snipers (first 3 blocks) 0 wallets $0
+2. SPACESHEEP · 1.01x (19:23 → high 20:16) · mc $73K → $74K · now 0.90x · vol $10K · 62 buyers · 11.9 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x1143b5f1519658091c77284bf22e32e2503d7777
+   GMGN now: top 10 11.8% · bundlers 0.2% · snipers hold 0.0% · bots 7.3% · trap 13.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 6.6% · holders 28235
+   creator 0xaaaaab5a: bought $8706 · sold $39792 · other launches 3 · name/ticker "SpaceSheep" / SPACESHEEP
+   buyers in the run (40 checked, $2138): RETURNING (bought this coin before) 34 · $1731 — of them EXISTING HOLDERS adding while still holding 33 · $1711 | FRESH new wallets 3 · $21 | EXPERIENCED wallets new to this coin 3 · $386
+   X/Twitter: GMGN link blingbling2001 · telegram yes
+   early snipers (first 3 blocks) 6 wallets $3874
+
+finished 2026-12-19 20:23:24 UTC (exit 0)
