@@ -324,7 +324,7 @@ http.createServer((q, r) => { const u = new URL(q.url, "http://x"); if (u.pathna
       if (!e || e.pos.entry == null) return r.end(JSON.stringify({ ok: false, why: "not held" }));
       if (e.pos.exiting || e.pos.retryAt) return r.end(JSON.stringify({ ok: false, why: "a sale is already decided and being retried — HOLD cannot stop it now" }));
       e.pos.hold = on; if (!on) { e.pos.trailHigh = e.pos.last ?? e.pos.entry; e.pos.postHold = 0; } /* 19 Dec (ChatGPT): released → Book C waits for 3 FRESH prints even if none came during HOLD */
-      const tr = engine.traders?.[engine.engines.indexOf(e)]; if (tr?.p) { tr.p.hold = on; tr.p.trailHigh = e.pos.trailHigh; try { tr.persist(); } catch {} }
+      const tr = engine.traders?.[engine.engines.indexOf(e)]; if (tr?.p) { if (on) tr.p.holdGen = (tr.p.holdGen || 0) + 1; /* 19 Dec (ChatGPT review 5): pressing HOLD invalidates any 25% request in flight, even if released before it is sent */ tr.p.hold = on; tr.p.trailHigh = e.pos.trailHigh; try { tr.persist(); } catch {} }
       log(`[web] auto-sell ${on ? "OFF (hold)" : "back ON"} · ${mint}`); return r.end(JSON.stringify({ ok: true, why: on ? "auto-sell off — holding" : "auto-sell back on (trail restarts from now)" }));
     }
     if (u.pathname === "/sell") { /* 14 Dec 01:36 owner: instant sell (100%) of a held coin — POST only, page key required; uses the bot's normal sale path */
