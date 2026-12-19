@@ -168,4 +168,20 @@ for (const [name, pre, post, want] of [["25% CONFIRMED, receipt missing the clos
   await Trader.prototype.onSell.call(me2, { mint: "M" }, "retry after restart"); ok(builds.length === 1 && q2.keepRaw === "200000000" && q2.soldRaw === "750000000" && log2.includes("settle"), "…when the 750 is CONFIRMED: counted once, 200 kept + quarantined, trade settles — still only one order"); }
 { const { me, p, log } = meC(); let pressed = false; me.build = async (a, m, amount, slip, o) => { p.holdGen = (p.holdGen || 0) + 1; p.hold = true; p.hold = false; pressed = true; log.push("build:" + o.expectRaw); return { sig: "S1", raw: "x", blockhash: "H", venue: "amm" }; };
   await Trader.prototype.onPart.call(me, { mint: "M", entry: 1, last: 2 }); ok(pressed && !log.includes("send") && p.partState === "cancelled", "HOLD pressed AND released while the 25% order was being built → order cancelled before sending"); }
+
+console.log("\n12. ChatGPT 12:48 — PumpPortal rounding, pause cleared after a delayed receipt, missing balance lists");
+{ let clock = 0; const sends = []; const { me, p, log } = meC({ now: () => (clock += 400), p: { rawBought: "3333333332" }, build: async (a, m, amount, slip, o) => { log.push("build:" + o.expectRaw); return { sig: "R1", raw: "x", blockhash: "H", venue: "amm", encodedRaw: "833333332" }; }, send: () => sends.push(1) });
+  me.address = "Wme"; me.wait = async () => {}; me.confirmFinal = Trader.prototype.confirmFinal;
+  me.rpc = async (m) => (m === "getSignatureStatuses" ? { value: [{ confirmationStatus: "confirmed", err: null, slot: 77 }] } : m === "getTransaction" ? RX("Wme", TB("Wme", "3333333332"), TB("Wme", "2500000000")) : null);
+  await Trader.prototype.onPart.call(me, { mint: "M", entry: 1, last: 2 });
+  ok(log.includes("build:833333333") && p.partSentRaw === "833333332" && p.partState === "done" && p.partRawSold === "833333332" && !p.partUnresolved && sends.length === 1, "asked 833,333,333, PumpPortal encoded 833,333,332, receipt −833,333,332 → SETTLED (the exact signed amount is what we check)"); }
+{ let clock = 0, n = 0; const builds = []; const { me, p, log } = meC({ now: () => (clock += 400), p: { xb: "A", rawBought: "1000000000", raw: "1000000000", tokens: 1000, partUnresolved: null }, tokens: async () => ({ ui: 1000, raw: "1000000000" }), flatProof: async () => false, sellGaveUp: (w) => log.push("gaveUp"),
+    confirm: async () => ({ lamports: 1 }), build: async (a, m, amount, slip, o) => { builds.push(String(o.expectRaw)); return { sig: "Q" + builds.length, raw: "x", blockhash: "H", venue: "amm" }; } });
+  me.address = "Wme"; me.wait = async () => {}; me.confirmFinal = Trader.prototype.confirmFinal; me.cfg.sellSlips = [15, 25]; me.cfg.finalWaitMs = 2000;
+  me.rpc = async (m, a) => { if (m === "getSignatureStatuses") return { value: [{ confirmationStatus: "confirmed", err: null, slot: 77 }] }; if (m !== "getTransaction") return null; n++;
+    if (a[0] === "Q1") return n <= 2 ? RX("Wme", TB("Wme", "1000000000"), undefined) : RX("Wme", TB("Wme", "1000000000"), TB("Wme", "100000000"));
+    return RX("Wme", TB("Wme", "100000000"), []); };
+  me.tokens = async () => (builds.length === 0 ? { ui: 1000, raw: "1000000000" } : builds.length === 1 ? { ui: 100, raw: "100000000" } : { ui: 0, raw: "0" });
+  await Trader.prototype.onSell.call(me, { mint: "M" }, "stop 65% below our buy");
+  ok(builds[0] === "1000000000" && builds[1] === "100000000" && p.soldRaw === "1000000000" && !p.keepRaw && !log.some((x) => /quarantine/.test(String(x))) && log.includes("settle"), "1,000 held, 900 sold, first receipt has NO post balances → retried; complete receipt shows 100 left → the 100 are sold (never quarantined)", JSON.stringify(builds)); }
 console.log(`\n${pass} passed, ${fail} failed`); if (fail) process.exit(1);
