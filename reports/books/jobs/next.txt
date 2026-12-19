@@ -1,1 +1,1 @@
-kq1310w burst_hourly.mjs DB show
+tl120610 montra_tlog.mjs DB 30
