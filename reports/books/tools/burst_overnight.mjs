@@ -18,25 +18,28 @@ const S = rd("signals.jsonl").filter((s) => s.armed === false && s.book && (s.re
 const seen = new Set(), buys = []; for (const s of S) { const day = s.mint + new Date(s.recv ?? s.t).toISOString().slice(0, 10); if (seen.has(day)) continue; seen.add(day); buys.push(s); }
 const P = new Map(); for (const r of rd("sigpath.jsonl")) { if (!buys.some((b) => b.mint === r.mint)) continue; (P.get(r.mint) || P.set(r.mint, []).get(r.mint)).push(r); }
 for (const a of P.values()) a.sort((x, y) => x.t - y.t);
-function sim(b, xb) { const t0 = b.recv ?? b.t, e = Number(b.price), rows = (P.get(b.mint) || []).filter((r) => r.t >= Math.floor(t0 / 60e3) * 60e3 && r.t <= t0 + 6 * 3600e3);
-  if (!(e > 0) || !rows.length) return null; const floor = e < 1800 ? 0.8 : 0.65, trail = xb === "B" ? 2 : 3; let hi = 1, last = 1, lastT = t0, nb = [], w2 = 0, s2 = 0;
-  for (const r of rows) { const tt = r.t + 60e3; if (tt - lastT >= 180e3 + 60e3) return { x: last, why: "no trades for 180 s", t: lastT + 180e3 };
+function sim(b, xb) { const r = sim0(b, xb); return r; }
+function sim0(b, xb) { const t0 = b.recv ?? b.t, e = Number(b.price), rows = (P.get(b.mint) || []).filter((r) => r.t >= Math.floor(t0 / 60e3) * 60e3 && r.t <= t0 + 6 * 3600e3);
+  if (!(e > 0) || !rows.length) return null; const floor = e < 1800 ? 0.8 : 0.65, trail = xb === "B" ? 2 : 3; let part = null, hi = 1, last = 1, lastT = t0, nb = [], w2 = 0, s2 = 0;
+  for (const r of rows) { const tt = r.t + 60e3; if (tt - lastT >= 180e3 + 60e3) return { part: (typeof part !== "undefined" ? part : null), x: last, why: "no trades for 180 s", t: lastT + 180e3 };
     const lo = r.lo / e, h = r.hi / e; last = r.last / e; if (tt - t0 <= 120e3) { w2 += (r.nNew || 0) + (r.nAgain || 0); s2 += (r.bNew || 0) + (r.bAgain || 0); }
     nb.push({ t: tt, n: r.nNew || 0, s: r.bNew || 0 }); nb = nb.filter((z) => z.t > tt - 180e3);
-    if (lo <= 1 - floor) return { x: Math.min(last, 1 - floor), why: `stop ${Math.round(floor * 100)}% below our buy`, t: tt };
-    hi = Math.max(hi, h); if (hi >= trail && lo <= hi * 0.65) return { x: hi * 0.65, why: `35% trail from ${trail}×`, t: tt };
-    if (tt - t0 >= 120e3 && tt - t0 < 180e3) { if (w2 < 10 || s2 < 10) return { x: last, why: `2-min check: ${w2} wallets / ${s2.toFixed(1)} SOL`, t: tt }; if (xb === "A" && last < 1.1) return { x: last, why: `Book A 2-min check ${last.toFixed(2)}×`, t: tt }; }
-    if (tt - t0 >= 120e3 && nb.reduce((a, z) => a + z.n, 0) < 8 && nb.reduce((a, z) => a + z.s, 0) < 15 && last <= hi * 0.8) return { x: last, why: "new buyers dried up", t: tt }; lastT = tt; }
-  return { x: last, why: "still held at the end of the record", t: lastT, open: true }; }
+    if (lo <= 1 - floor) return { part: (typeof part !== "undefined" ? part : null), x: Math.min(last, 1 - floor), why: `stop ${Math.round(floor * 100)}% below our buy`, t: tt };
+    if (xb === "C" && !part && h >= 2) part = 2 * 0.97; /* Book C: 25% at the first 2× (filled 3% under 2×, minute bars) */
+    hi = Math.max(hi, h); if (hi >= trail && lo <= hi * 0.65) return { part: (typeof part !== "undefined" ? part : null), x: hi * 0.65, why: `35% trail from ${trail}×`, t: tt };
+    if (tt - t0 >= 120e3 && tt - t0 < 180e3) { if (w2 < 10 || s2 < 10) return { part: (typeof part !== "undefined" ? part : null), x: last, why: `2-min check: ${w2} wallets / ${s2.toFixed(1)} SOL`, t: tt }; if (xb === "A" && last < 1.1) return { part: (typeof part !== "undefined" ? part : null), x: last, why: `Book A 2-min check ${last.toFixed(2)}×`, t: tt }; }
+    if (tt - t0 >= 120e3 && nb.reduce((a, z) => a + z.n, 0) < 8 && nb.reduce((a, z) => a + z.s, 0) < 15 && last <= hi * 0.8) return { part: (typeof part !== "undefined" ? part : null), x: last, why: "new buyers dried up", t: tt }; lastT = tt; }
+  return { part: (typeof part !== "undefined" ? part : null), x: last, why: "still held at the end of the record", t: lastT, open: true }; }
 const out = []; let held = [];
 for (const [i, b] of buys.entries()) { const t0 = b.recv ?? b.t; held = held.filter((h) => h > t0); if (held.length >= 10) { out.push({ b, skip: "10 coins already held" }); continue; }
-  const a = sim(b, "A"), bb = sim(b, "B"), xb = i % 2 ? "B" : "A", m = xb === "A" ? a : bb; if (!a) { out.push({ b, skip: "no price record" }); continue; } held.push(m.t); out.push({ b, a, bb, xb, m }); }
-const v = (r) => k * r.x - spent, ok = out.filter((o) => o.a), sum = (f) => ok.reduce((s, o) => s + v(f(o)), 0), won = (f) => ok.filter((o) => v(f(o)) > 0).length;
+  const a = sim(b, "A"), bb = sim(b, "B"), cc = sim(b, "C"), xb = i % 2 ? "B" : "A", m = xb === "A" ? a : bb; if (!a) { out.push({ b, skip: "no price record" }); continue; } held.push(m.t); out.push({ b, a, bb, cc, xb, m }); }
+const v = (r) => k * (r.part ? 0.25 * r.part + 0.75 * r.x : r.x) - spent - (r.part ? 0.0002 : 0), ok = out.filter((o) => o.a), sum = (f) => ok.reduce((s, o) => s + v(f(o)), 0), won = (f) => ok.filter((o) => v(f(o)) > 0).length;
 console.log(`OVERNIGHT WHAT-IF · ${new Date(FROM).toISOString().slice(11, 16)}–${new Date(TO).toISOString().slice(11, 16)} UK · ${S.length} accepted signals while buying was off → ${buys.length} coins (one per coin per day) · ${ok.length} priced, ${out.length - ok.length} skipped`);
 console.log(`cost model from ${R.length} real trades tonight: result = ${k.toFixed(4)} × (sale÷buy) − ${spent.toFixed(4)} SOL`);
 console.log(`ALL as Book A: ${sum((o) => o.a) >= 0 ? "+" : ""}${sum((o) => o.a).toFixed(4)} SOL · ${won((o) => o.a)}/${ok.length} won`);
 console.log(`ALL as Book B: ${sum((o) => o.bb) >= 0 ? "+" : ""}${sum((o) => o.bb).toFixed(4)} SOL · ${won((o) => o.bb)}/${ok.length} won`);
+console.log(`ALL as Book C: ${sum((o) => o.cc) >= 0 ? "+" : ""}${sum((o) => o.cc).toFixed(4)} SOL · ${won((o) => o.cc)}/${ok.length} won · 25% sales ${ok.filter((o) => o.cc.part).length}`);
 console.log(`A/B alternating (as live): ${sum((o) => o.m) >= 0 ? "+" : ""}${sum((o) => o.m).toFixed(4)} SOL · ${won((o) => o.m)}/${ok.length} won`);
 for (const o of out) { const t = new Date(o.b.recv ?? o.b.t).toLocaleTimeString("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" }), id = (o.b.sym || o.b.mint.slice(0, 6)).padEnd(10).slice(0, 10);
   if (!o.a) { console.log(`  ${t} ${id} skipped: ${o.skip}`); continue; } const f = (r) => `${r.x.toFixed(2)}× ${v(r) >= 0 ? "+" : ""}${v(r).toFixed(4)} (${r.why.slice(0, 34)})`;
-  console.log(`  ${t} ${id} ${o.b.book.padEnd(11).slice(0, 11)} $${Math.round(o.b.price * 59 / 1000)}K · A ${f(o.a)} · B ${f(o.bb)}`); }
+  console.log(`  ${t} ${id} ${o.b.book.padEnd(11).slice(0, 11)} $${Math.round(o.b.price * 59 / 1000)}K · A ${f(o.a)} · B ${f(o.bb)} · C ${f(o.cc)}${o.cc.part ? " +25%@2×" : ""}`); }
