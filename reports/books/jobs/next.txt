@@ -1,1 +1,1 @@
-kq1348w burst_hourly.mjs DB start
+kq1349w burst_check.mjs DB
