@@ -1,1 +1,1 @@
-kq1330w burst_overnight.mjs DB 20261219T1249 now
+kq1331w burst_since.mjs DB
