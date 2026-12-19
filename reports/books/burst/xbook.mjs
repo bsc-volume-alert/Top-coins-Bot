@@ -6,9 +6,9 @@
 // two (every two buys contain one A and one B, in random order; was three with C until 18 Dec 22:49), saved to disk before use so a restart never reshuffles. A buy that
 // is never sent gives its book back (the next buy takes it), so refusals do not unbalance the books. Hand buys get no exit book (2.1 exits).
 import { readFileSync, writeFileSync, renameSync } from "node:fs";
-export const XBOOKS = Object.freeze(["A", "B"]); /* 18 Dec 22:49 (owner + ChatGPT): Book C POSTPONED — A/B only, shuffled pairs. Re-adding C needs its own review. */
+export const XBOOKS = Object.freeze(["A", "B", "C"]); /* 19 Dec: Book C switched ON (review branch xbook-c2 — live only after review + owner go) */ /* 18 Dec 22:49 (owner + ChatGPT): Book C POSTPONED — A/B only, shuffled pairs. Re-adding C needs its own review. */
 export const XB_ALL = Object.freeze(["A", "B", "C"]);
-export const XB_ON = { C: false }; /* Book C execution switch — OFF in every release; tests flip it to keep the postponed code covered */
+export const XB_ON = { C: true }; /* Book C execution switch — OFF in every release; tests flip it to keep the postponed code covered */
 export const XB_NAMES = Object.freeze({ A: "A — PROTECT CAPITAL", B: "B — PROTECT PROFITS", C: "C — BIG RUNNERS" });
 export const XB_CFG = Object.freeze({ aMin: 1.1, bTrailFrom: 2, cAt: 2, cFrac: 0.25 });
 export class XBook {

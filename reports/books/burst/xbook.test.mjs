@@ -47,15 +47,14 @@ for (const xb of [null, "A", "B", "C"]) { const W = mk(xb); W.at(30e3, 1.2); W.a
 console.log("\n5. ALLOCATION — balanced, saved, restart-safe, given back");
 { const dir = mkdtempSync(tmpdir() + "/xb-"), f = dir + "/xbook.json"; let s = 1; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
   const X = new XBook(f, rnd), got = Array.from({ length: 30 }, () => X.next()); const n = Object.fromEntries(["A", "B", "C"].map((b) => [b, got.filter((x) => x === b).length]));
-  ok(n.A === 15 && n.B === 15 && n.C === 0, "30 buys → exactly 15 A, 15 B, 0 C (Book C postponed)"); ok(Array.from({ length: 15 }, (_, i) => i * 2).every((i) => new Set(got.slice(i, i + 2)).size === 2), "every pair has one A and one B, in random order");
-  ok(new Set(got.filter((_, i) => i % 2 === 0)).size === 2, "the pair order is random (both A-first and B-first pairs occur)");
+  ok(n.A === 10 && n.B === 10 && n.C === 10, "Book C ON: 30 buys → exactly 10 A, 10 B, 10 C"); ok([0, 3, 6, 9, 12, 15, 18, 21, 24, 27].every((i) => new Set(got.slice(i, i + 3)).size === 3), "every block of three has one A, one B, one C");
+  ok(new Set(got.filter((_, i) => i % 3 === 0)).size >= 2, "block order is random");
   const X2 = new XBook(f, rnd); X2.next(); const mid = X2.s.block.slice(); const X3 = new XBook(f, rnd); ok(JSON.stringify(X3.s.block) === JSON.stringify(mid), "allocation state survives a restart (read back from disk)");
   const a = X3.next(); X3.giveBack(a); ok(new XBook(f).next() === a, "a buy that was never sent gives its book back to the next buy");
   ok(JSON.parse(readFileSync(f, "utf8")).n >= 1, "allocation saved to disk"); }
 { const X = new XBook("/nonexistent-dir/x.json"); let threw = false; try { X.next(); } catch { threw = true; } ok(threw, "if the allocation cannot be saved, next() refuses (the buy is not sent)"); }
-{ const dir = mkdtempSync(tmpdir() + "/xb-"), f = dir + "/xbook.json"; writeFileSync(f, JSON.stringify({ block: ["C", "A"], back: ["C", "B"], n: 7 })); const X = new XBook(f), got = Array.from({ length: 6 }, () => X.next());
-  ok(!got.includes("C"), "ChatGPT review 3: an old saved queue (back C,B · block C,A) never brings C back"); ok(got[0] === "B", "…valid given-back books are kept (B first)"); }
-{ const X = new XBook(null); X.giveBack("C"); ok(X.next() !== "C", "giving back C is ignored"); }
+{ const dir = mkdtempSync(tmpdir() + "/xb-"), f = dir + "/xbook.json"; writeFileSync(f, JSON.stringify({ block: ["B"], back: ["A"], n: 7 })); const X = new XBook(f), got = Array.from({ length: 7 }, () => X.next());
+  ok(got[0] === "A" && got[1] === "B" && ["A", "B", "C"].every((b) => got.slice(2, 5).includes(b)), "switching C on: the saved A/B queue finishes first (given-back A, then the half-used pair), then blocks of three"); }
 console.log("\n6. TRADER — the 25% sale");
 { const rec = [], order = []; const p = { state: "open", mint: "M", xb: "C", got: 0, rawBought: "1000000000", sellPool: "pump-amm" }; const me = { p, cfg: { dec: 6, sellSlips: [15], sellWaitMs: 10 }, now: () => 5, wait: async () => {}, rec: (f, o) => rec.push(o), persist: () => { order.push("persist:" + p.partState); return true; }, refreshBal: async () => 1,
     tokens: async () => ({ ui: 1000, raw: "1000000000" }), build: async (a, m, amount, slip, o) => { order.push("build:" + o.expectRaw); return { sig: "S1", raw: "x", venue: "amm" }; }, send: () => order.push("send"), confirm: async () => ({ lamports: 12e6, tokensAfter: 750, rawAfter: "750000000" }), engine: { pos: { mint: "M", exiting: false } } };
@@ -99,6 +98,8 @@ const rpcX = (head, valid, first = 0, tx = null, st = null) => async (m) => m ==
 ok(Pool.prototype.busy.call({ isolated: () => null, traders: [{ p: { state: "open", partUnresolved: "S" } }] }) === true && Pool.prototype.busy.call({ isolated: () => null, traders: [{ p: { state: "open", partBusy: true } }] }) === true, "a 25% sale in flight or unresolved holds new buys (pool busy)");
 
 console.log("\n8. A/B ONLY — Book C switched off, surplus coins, demand history after restart");
+XB_ON.C = true;
+{ const { me, p } = meC({ p: { partBusy: true } }); me.wait = async () => {}; await Trader.prototype.onSell.call(me, { mint: "M" }, "stop 65% below our buy"); ok(p.exitWhy === "stop 65% below our buy", "ChatGPT review 3 (C): full exit decided while the 25% is being SENT → saved before waiting (survives a restart)"); }
 XB_ON.C = false;
 { const W = mk("C"); W.at(5e3, 1.0, 3); W.at(10e3, 2.5); ok(W.parts.length === 0, "Book C OFF: a 2.5x never asks for a 25% sale"); }
 { const { me, p, log } = meC(); await Trader.prototype.onPart.call(me, { mint: "M", entry: 1, last: 2 }); ok(!log.some((x) => String(x).startsWith("build")) && !p.partState, "Book C OFF: the trader never builds a 25% order"); }
