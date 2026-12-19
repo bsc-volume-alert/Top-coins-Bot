@@ -1,1 +1,1 @@
-kq1354w burst_prompt.mjs DB all
+bnb2030 bnb_remote.mjs DB botstatus 159.223.121.179
