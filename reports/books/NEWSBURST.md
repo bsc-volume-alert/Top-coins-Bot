@@ -679,3 +679,12 @@ Open: funding as of EACH buy (still as of earliest observed buy); 20,699 funder 
 - Not yet answered: whether any rule has a real edge, and its exact parameters. The full review is still to come.
 - Our own evidence on timing: hourly reports show runners' first signals often came after most of the rise (avdQwM: first signal at $1.74M after a 171× run). Coins under 30 min are the biggest runners but are blocked by the age rule.
 - Next cheap test (proposed, not run): for each buy since 16 Dec 18:00, the rise already made before our buy (from the lowest price of the previous 5/15/30/60 min, past data only), grouped against the real result. Run this before the costly per-wallet buy-price reconstruction.
+
+## 19 Dec 2026 22:25 UK — burst_prompt (job kq1354w), all 685 real trades: what prompt bought the runners, how early, fast fail
+- 68 trades reached 3x after our buy. Book that bought them: momentum 24, slow 21 (now suspended), momentum5 13, independent 7, classic 3.
+- How early: old coins (24 h+, 31 runners) were mostly bought on their FIRST prompt (17 of 31 within 1.15x of it), so we are already early there. Young coins (<24 h, 37 runners): only 6 of 37 were bought that early. The earlier prompts were refused mainly by "coin under 30 min old" (225 refusals across all trades), then the suspended classic book (94), then "0/1 new wallets" (82). Examples: WEIGHTS bought 10.2x above its first prompt, Freefall 17x, HOS 7x, TRUMPEDO 6.5x, SC 5.5x, RATTLE 8.7x.
+- Rise before buy vs result (all 685): first prompt / ≤1.25x 344 trades −1.02 SOL; 1.25–1.5x 44 −0.25; 1.5–2x 55 +0.39; 2–3x 52 +0.02; 3x+ 190 −1.00. "Later = worse" is NOT clean; 1.5–3x was the only positive band (likely noise; many comparisons).
+- The "same exit, bought at first prompt" total (+152 SOL) is meaningless: DMR (358x) and earlier waves dominate, and our exit would not have been the same.
+- Speed after buy (median best-so-far): ≥3x runners 1.10x at 15 s, 1.19x at 60 s, 1.38x at 120 s; never-2x coins 1.03x / 1.07x / 1.10x. They overlap heavily before 60 s.
+- Fast-fail what-if (exit at print × 0.98 − 0.0005): best was "at 60 s, best so far < 1.05x": sells 249, kills 23 2x / 7 3x / 1 5x, whole set −1.85 → −1.05. Knife-edge: popferret (+0.35, our best trade) was 1.06x best at 60 s; Maxing 1.10x. Still a net loss overall. Mixed releases and old exit rules; needs the clean replay before any live use.
+- tool bug: $ market caps in burst_prompt are wrong units (ignore them; the multiples are right).
