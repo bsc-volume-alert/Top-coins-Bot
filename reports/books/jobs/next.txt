@@ -1,1 +1,1 @@
-kq1311w burst_flag.mjs DB off
+kq1312w burst_release_status.mjs DB
