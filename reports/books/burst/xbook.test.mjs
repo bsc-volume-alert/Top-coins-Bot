@@ -99,6 +99,8 @@ const rpcX = (head, valid, first = 0, tx = null, st = null) => async (m) => m ==
 ok(Pool.prototype.busy.call({ isolated: () => null, traders: [{ p: { state: "open", partUnresolved: "S" } }] }) === true && Pool.prototype.busy.call({ isolated: () => null, traders: [{ p: { state: "open", partBusy: true } }] }) === true, "a 25% sale in flight or unresolved holds new buys (pool busy)");
 
 console.log("\n8. A/B ONLY — Book C switched off, surplus coins, demand history after restart");
+XB_ON.C = true;
+{ const { me, p } = meC({ p: { partBusy: true } }); me.wait = async () => {}; await Trader.prototype.onSell.call(me, { mint: "M" }, "stop 65% below our buy"); ok(p.exitWhy === "stop 65% below our buy", "ChatGPT review 3 (C): full exit decided while the 25% is being SENT → saved before waiting (survives a restart)"); }
 XB_ON.C = false;
 { const W = mk("C"); W.at(5e3, 1.0, 3); W.at(10e3, 2.5); ok(W.parts.length === 0, "Book C OFF: a 2.5x never asks for a 25% sale"); }
 { const { me, p, log } = meC(); await Trader.prototype.onPart.call(me, { mint: "M", entry: 1, last: 2 }); ok(!log.some((x) => String(x).startsWith("build")) && !p.partState, "Book C OFF: the trader never builds a 25% order"); }
