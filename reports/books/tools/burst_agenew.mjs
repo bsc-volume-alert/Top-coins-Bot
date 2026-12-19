@@ -1,0 +1,19 @@
+// READ-ONLY (owner 19 Dec 17:35): coin age × REAL NEW HOLDERS. For each real trade: in the first 5 minutes after our buy, how many wallets that
+// had NOT bought the coin since its signal started buying it, and how much SOL they put in (sigpath.jsonl nNew/bNew, trades ≥0.05 SOL),
+// against old holders selling (sOld). Recorded since 16 Dec 18:00. Also at the signal: share of ESTABLISHED wallets (feed evidence).
+import { readFileSync } from "node:fs";
+const D = "/root/burst/data/", rd = (f) => { try { return readFileSync(D + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return []; } };
+const AM = new Map(); for (const x of rd("aftermath.jsonl")) AM.set(x.id, x); try { for (const x of JSON.parse(readFileSync(D + "aftermath-live.json", "utf8")).records || []) AM.set(x.id, x); } catch {}
+const T = rd("trades.jsonl").filter((t) => !t.paper && (t.fillT || t.t) >= Date.parse("2026-12-16T18:00:00Z") && Number.isFinite(Number(t.pnl)) && Number(t.entry) > 0);
+const mints = new Set(T.map((t) => t.mint)), SP = new Map(); for (const r of rd("sigpath.jsonl")) { if (!mints.has(r.mint)) continue; (SP.get(r.mint) || SP.set(r.mint, []).get(r.mint)).push(r); }
+const ageH = (t) => (t.created && t.fillT ? (t.fillT - t.created) / 3600e3 : null), best = (t) => { const am = AM.get(t.id || t.buySig); return Math.max(Number(t.high) || 0, Number(am?.after?.confHigh) || 0) / Number(t.entry); };
+const flow = (t) => { const f = t.fillT || t.t, rows = (SP.get(t.mint) || []).filter((r) => r.t >= Math.floor(f / 60e3) * 60e3 && r.t < f + 5 * 60e3); if (!rows.length) return null; const s = (k) => rows.reduce((a, r) => a + (Number(r[k]) || 0), 0); return { nNew: s("nNew"), bNew: s("bNew"), sOld: s("sOld"), bAgain: s("bAgain") }; };
+const B = [["under 2 h", 0, 2], ["2–6 h", 2, 6], ["6–24 h", 6, 24], ["1–30 days", 24, 720], ["30 days+", 720, 1e9]];
+const strong = (fl) => fl && fl.nNew >= 20 && fl.bNew >= 15, weak = (fl) => fl && !strong(fl);
+const line = (lab, a) => { if (!a.length) return console.log(`  ${lab.padEnd(30)}    0`); const n = a.length, net = a.reduce((s, t) => s + Number(t.pnl), 0), won = a.filter((t) => t.pnl > 0).length, bx = a.map(best), c = (m) => bx.filter((x) => x >= m).length, fl = a.map(flow).filter(Boolean), md = (k) => { const v = fl.map((x) => x[k]).sort((p, q) => p - q); return v.length ? v[v.length >> 1] : 0; };
+  console.log(`  ${lab.padEnd(30)} ${String(n).padStart(4)} · won ${String(won).padStart(2)} · net ${(net >= 0 ? "+" : "") + net.toFixed(4)} · coin ≥1.5× ${c(1.5)} · ≥2× ${c(2)} (${Math.round(100 * c(2) / n)}%) · ≥3× ${c(3)} · ≥5× ${c(5)} · median first 5 min: ${md("nNew")} new wallets / ${md("bNew").toFixed(1)} SOL new · old holders sold ${md("sOld").toFixed(1)} SOL`); };
+console.log(`COIN AGE × REAL NEW HOLDERS (first 5 min after our buy) · ${T.length} real trades since 16 Dec 18:00 · ${T.filter((t) => flow(t)).length} with flow data`);
+console.log(`STRONG = at least 20 wallets new to the coin AND at least 15 SOL of their buying in the first 5 minutes`);
+for (const [name, lo, hi] of B) { const a = T.filter((t) => { const h = ageH(t); return h != null && h >= lo && h < hi; }); console.log(name.toUpperCase()); line("all", a); line("STRONG new holders", a.filter((t) => strong(flow(t)))); line("weak new holders", a.filter((t) => weak(flow(t)))); line("no flow data", a.filter((t) => !flow(t))); }
+console.log("\nALL AGES"); line("STRONG new holders", T.filter((t) => strong(flow(t)))); line("weak new holders", T.filter((t) => weak(flow(t))));
+console.log("\nNEW-HOLDER LEVELS (all ages):"); for (const [lab, lo, hi] of [["0–9 new wallets", 0, 10], ["10–19", 10, 20], ["20–49", 20, 50], ["50–99", 50, 100], ["100+", 100, 1e9]]) line(lab, T.filter((t) => { const f = flow(t); return f && f.nNew >= lo && f.nNew < hi; }));
