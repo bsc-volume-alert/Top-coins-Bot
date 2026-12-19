@@ -1,1 +1,1 @@
-kq1352w burst_check.mjs DB
+tl220250 montra_tlog.mjs DB 30
