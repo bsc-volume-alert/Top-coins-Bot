@@ -706,3 +706,10 @@ Open: funding as of EACH buy (still as of earliest observed buy); 20,699 funder 
 - Paired: removing +6 SOL hurts (B −0.20: 39 better, 86 worse; A −0.16). Removing the 10-wallet 2-min gate hurts (A −0.08, B −0.11). The 3-signal vote (proxy holders) changes almost nothing (A +0.002, B −0.000).
 - By age (30m–24h, 323 trades): sell at 120 s +0.25, GPT C +0.11, GPT B +0.01. But sell at 120 s is +0.27 in the first half and −0.02 in the second, so it is not stable. Coins ≥24 h lose under every strategy (−0.71 to −1.41).
 - Verdict so far: no exit variant is profitable on 677 trades with a working seller. Exits cut losses, by up to about 1 SOL against the real result; they do not create an edge. The +6 SOL check and the 10-wallet gate are worth keeping; the 3-signal vote is not, until real holder data (Helius) says otherwise.
+
+## 20 Dec 2026 02:20 UK — PART 2: five-minute net SOL grid (job kq1380w, replay v2, 677 trades, 2% haircut)
+- Book A: none −1.111 · +2 −0.967 · +4 −0.987 · +6 −0.951 · +8 −0.935 · +10 −0.945 · +12 −1.050 · +15 −1.062 · +20 −1.510.
+- Book B: none −1.093 · +2 −0.886 · +4 −0.874 · +6 −0.895 · +8 −0.894 · +10 −0.913 · +12 −0.985 · +15 −1.033 · +20 −1.376.
+- Book C: none −0.928 · +2 −0.671 · +4 −0.672 · +6 −0.688 · +8 −0.665 · +10 −0.690 · +12 −0.840 · +15 −0.884 · +20 −1.242.
+- +6 vs +8: A +0.016, B +0.001, C +0.024; +6 vs +10: A +0.006, B −0.018, C −0.002. The 90% intervals (bootstrap by mint) all cross zero, so +2…+10 cannot be told apart. "None" is worse (−0.16 to −0.24; its interval just crosses zero). +12 and above get worse; +20 is clearly worse (C −0.554, interval −1.07 to −0.04).
+- Verdict: keep a small positive minimum; +6 is fine. Do not raise it above +10.
