@@ -1,1 +1,1 @@
-kq1491w burst_pause.mjs DB stop
+bnb2261 bnb_remote.mjs DB deploy 159.223.121.179 bot
