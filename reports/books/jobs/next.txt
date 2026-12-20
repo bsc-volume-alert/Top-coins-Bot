@@ -1,1 +1,1 @@
-kq1370w burst_xreplay.mjs DB all 10 1.5
+tl020128 montra_tlog.mjs DB 30
