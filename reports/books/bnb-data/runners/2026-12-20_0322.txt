@@ -1,0 +1,24 @@
+job bnb2091 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-20 03:22:32 UTC
+Auto packing the repository in background for optimum performance.
+See "git help gc" for manual housekeeping.
+TOP 3 RUNNERS · last 1 h to 03:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 15
+1. HAV · 7.29x (03:08 → high 03:19) · mc $3K → $22K · now 5.35x · vol $55K · 49 buyers · 14 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x5d7fe7151a6a32813445876ff36058fbc6357777
+   GMGN now: top 10 20.3% · bundlers 13.0% · snipers hold 0.8% · bots 40.1% · trap 6.6% · insiders/rats 0.0% · dev holds 0.0% · fresh 8.2% · holders 195
+   creator 0x06c5b714: bought $574 · sold $0 · other launches 661 · name/ticker "BINANCE HAV" / HAV
+   buyers in the run (40 checked, $28488): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $25519 | EXPERIENCED wallets new to this coin 14 · $2969
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 8 wallets $1260
+2. Ultimate · 5.99x (02:23 → high 02:44) · mc $8K → $47K · now 5.99x · vol $57K · 34 buyers · 1.3 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x191fcc522ad3a8339e5803b8eecadd593c977777
+   GMGN now: top 10 14.8% · bundlers 6.8% · snipers hold 2.6% · bots 31.0% · trap 4.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.0% · holders 230
+   creator 0x511ff3ae: bought $90 · sold $0 · other launches 641 · name/ticker "UltimateWarTheFourth" / Ultimate
+   buyers in the run (34 checked, $33814): RETURNING (bought this coin before) 13 · $24118 — of them EXISTING HOLDERS adding while still holding 9 · $17477 | FRESH new wallets 13 · $7220 | EXPERIENCED wallets new to this coin 8 · $2475
+   X/Twitter: GMGN link JetMatrixCrypto/status/2134446912572907579 · site [url] · telegram yes
+   early snipers (first 3 blocks) 2 wallets $282
+3. Barking · 3.67x (03:09 → high 03:17) · mc $3K → $10K · now 3.45x · vol $13K · 27 buyers · 13 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x3879b0fea03eece6d1b38ec6ee867822844b7777
+   GMGN now: top 10 29.4% · bundlers 16.3% · snipers hold 8.5% · bots 49.4% · trap 6.9% · insiders/rats 6.9% · dev holds 0.0% · fresh 6.9% · holders 47
+   creator 0x62213e08: bought $179 · sold $0 · other launches 317 · name/ticker "Barking News" / Barking
+   buyers in the run (27 checked, $7934): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $7394 | EXPERIENCED wallets new to this coin 9 · $540
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 4 wallets $607
+
+finished 2026-12-20 03:22:37 UTC (exit 0)
