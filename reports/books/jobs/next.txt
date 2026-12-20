@@ -1,1 +1,1 @@
-jt183709 jd_daily.mjs DB 24
+bnb2250 bnb_remote.mjs DB disarm 159.223.121.179
