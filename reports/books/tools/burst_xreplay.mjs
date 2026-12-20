@@ -7,16 +7,16 @@
 // Calibration: the same model applied to the REAL exit time is compared with the real wallet result (error median / p90 / p95).
 // usage: node burst_xreplay.mjs <db> [since 20261216T1800 | all] [haircut %, default 2]
 import { createReadStream, readFileSync } from "node:fs"; import { createInterface } from "node:readline";
-const D = "/root/burst/data/", STAKE = 0.05, LAT = 1.5, arg = process.argv[3] || "all", HC = Number(process.argv[4] ?? 2) / 100;
+const D = "/root/burst/data/", STAKE = 0.05, LAT = Number(process.argv[5] ?? 1.5), arg = process.argv[3] || "all", HC = Number(process.argv[4] ?? 2) / 100;
 const since = arg === "all" ? 0 : Date.parse(arg.replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)$/, "$1-$2-$3T$4:$5:00Z"));
 const rdAll = (f) => { try { return readFileSync(D + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return []; } };
 const AM = new Map(); for (const x of rdAll("aftermath.jsonl")) AM.set(x.id, x); try { for (const x of JSON.parse(readFileSync(D + "aftermath-live.json", "utf8")).records || []) AM.set(x.id, x); } catch {}
 const T = rdAll("trades.jsonl").filter((t) => !t.paper && (t.fillT || t.t) >= since && Number.isFinite(Number(t.pnl)) && Number(t.entry) > 0 && t.fillT).sort((a, b) => a.fillT - b.fillT);
 const mints = new Set(T.map((t) => t.mint)), ours = new Set(T.flatMap((t) => [t.id, t.buySig, ...(t.sellSigs || []), ...(t.part?.sigs || [])].filter(Boolean)));
 const P = new Map(); { const rl = createInterface({ input: createReadStream(D + "path.jsonl"), crlfDelay: Infinity }); for await (const l of rl) { const m = l.match(/"mint":"([^"]+)"/); if (!m || !mints.has(m[1])) continue; let r; try { r = JSON.parse(l); } catch { continue; } if (!(Number(r.price) > 0) || ours.has(r.sig)) continue; const k = r.mint; (P.get(k) || P.set(k, []).get(k)).push([Number(r.ev || r.t), Number(r.price), r.buy ? 1 : 0, Number(r.sol) || 0, r.owner || "", Number(r.slot) || 0, Number(r.idx) || 0, r.sig]); } }
-let BAD = 0; for (const [k, a] of P) { a.sort((x, y) => x[5] - y[5] || x[6] - y[6] || x[0] - y[0]); for (let i = a.length - 1; i > 0; i--) if (a[i][7] === a[i - 1][7] && a[i][6] === a[i - 1][6]) a.splice(i, 1);
+let BAD = 0; const BADM = new Map(); for (const [k, a] of P) { a.sort((x, y) => x[5] - y[5] || x[6] - y[6] || x[0] - y[0]); for (let i = a.length - 1; i > 0; i--) if (a[i][7] === a[i - 1][7] && a[i][6] === a[i - 1][6]) a.splice(i, 1);
   // impossible prints: more than 3x away from the median of the previous 5 accepted prints (past-only, like a live engine) are dropped
-  const ok = []; for (const r of a) { const w = ok.slice(-5).map((q) => q[1]).sort((x, y) => x - y), m = w[w.length >> 1]; if (w.length >= 3 && (r[1] > 3 * m || r[1] < m / 3)) { BAD++; continue; } ok.push(r); } P.set(k, ok); }
+  const ok = []; for (const r of a) { const w = ok.slice(-5).map((q) => q[1]).sort((x, y) => x - y), m = w[w.length >> 1]; if (w.length >= 3 && (r[1] > 3 * m || r[1] < m / 3)) { BAD++; BADM.set(k, (BADM.get(k) || 0) + 1); continue; } ok.push(r); } P.set(k, ok); }
 const best = (t) => Math.max(Number(t.high) || 0, Number(AM.get(t.id || t.buySig)?.after?.confHigh) || 0) / Number(t.entry);
 const ageB = (h) => h == null ? "?" : h < 2 ? "30m-2h" : h < 6 ? "2-6h" : h < 24 ? "6-24h" : h < 72 ? "1-3d" : h < 168 ? "3-7d" : h < 720 ? "7-30d" : h < 2160 ? "30-90d" : "90d+";
 // ---------- per-trade prepared data ----------
@@ -113,3 +113,16 @@ console.log("\n=== PAIRED: GPT B with vs without +6 SOL — trades that differ =
   console.log(`  ${d.length} trades differ · removing +6 changes total by ${f4(tot)} · better ${d.filter((v) => v.d > 0).length} · worse ${d.filter((v) => v.d < 0).length} · without the 3 biggest gains ${f4(tot - sum(d.slice(0, 3).map((v) => v.d)))}`);
   console.log("  biggest: " + d.slice(0, 6).map((v) => `${v.s} ${f4(v.d)} (coin best ${v.best.toFixed(1)}x)`).join(" · ") + " · worst: " + d.slice(-4).map((v) => `${v.s} ${f4(v.d)}`).join(" · ")); }
 console.log("\nNOTES: prints are swaps of 0.05 SOL+ only; holder growth here is a PROXY (first action since our fill: buy = arrival, sell = existing holder) — the Helius phase replaces it with owner balances. 'beyond data' = still held when the recorded path ends (sale + 30 min), valued at the last print. The 80% small-entry stop of the live code is not modelled (65% used).");
+
+console.log("\n=== DROPPED 'IMPOSSIBLE' PRINTS — top coins ===");
+console.log("  " + [...BADM].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([m, n]) => `${(T.find((t) => t.mint === m) || {}).sym || m.slice(0, 6)} ${n} of ${n + (P.get(m) || []).length}`).join(" · "));
+console.log("\n=== SALE SPEED (decision → sale landed, sellMs in trades.jsonl) ===");
+{ const ms = TR.map((x) => Number(x.t.sellMs)).filter(Number.isFinite).sort((a, b) => a - b), q = (p) => ms[Math.min(ms.length - 1, Math.floor(p * ms.length))];
+  console.log(`  ${ms.length} trades with sellMs · median ${q(0.5)} ms · p90 ${q(0.9)} · p95 ${q(0.95)} · p99 ${q(0.99)} · over 1.5 s: ${ms.filter((v) => v > 1500).length} · over 60 s: ${ms.filter((v) => v > 60000).length} · no sellMs: ${TR.length - ms.length}`);
+  const slow = TR.map((x, i) => [x, i]).filter(([x]) => Number(x.t.sellMs) > 1500).sort((a, b) => b[0].t.sellMs - a[0].t.sellMs);
+  const ks = ["LIVE A (1.10x@120, trail 35% from 3x)", "LIVE B (trail 35% from 2x)", "GPT A (two-of-three, 1.10x grace 180, 40% stop, 3 sell-min, +6@5m, trail 3x)", "GPT B (all-neg vote, 40% stop, 3 sell-min, +6@5m, trail 2x)", "GPT B without +6", "GPT C (as B, 25% at 2x, trail 3x)"];
+  console.log("  DELAYED SALES (> 1.5 s): coin · delay · why · real · model at the DECISION (what a working seller gets) · model at the real sale · replays: liveA liveB gptA gptB gptB-6 gptC");
+  for (const [x, i] of slow) { const decS = (x.exitT - x.f - x.t.sellMs) / 1e3, d = fillAt(x, decS), a = fillAt(x, (x.exitT - x.f) / 1e3 - LAT);
+    console.log(`  ${(x.t.sym || x.t.mint.slice(0, 6)).padEnd(12)} ${(x.t.sellMs / 1e3).toFixed(0).padStart(6)} s · ${String(x.t.why || "?").slice(0, 34).padEnd(34)} · real ${f4(realN(x))} · at decision ${d ? f4(val(d[0]) - STAKE - C) : "  n/a  "} · at sale ${a ? f4(val(a[0]) - STAKE - C) : "  n/a  "} · ` + ks.map((k) => f4(res[k][i].pnl)).join(" ")); }
+  const fast = TR.map((_, i) => i).filter((i) => !(Number(TR[i].t.sellMs) > 1500));
+  console.log(`  ALL STRATEGIES WITHOUT THE ${slow.length} DELAYED TRADES (${fast.length} trades):`); for (const k of Object.keys(V)) console.log(`    ${k.slice(0, 74).padEnd(74)} ${f4(stats(k, fast).tot)} (with them ${f4(stats(k).tot)})`); }
