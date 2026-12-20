@@ -50,6 +50,7 @@ function run(x, c, capS = null) {
     if (stop && n >= 1 && last <= stop) { sell("stop"); break; }
     if (c.trailAt && hi >= c.trailAt) armed = true;
     if (armed && last <= hi * (1 - c.trail)) { sell("trail"); break; }
+    if (c.early && s === c.early.at) { const h = hOf(x), e = h && h["e" + c.early.at]; if (e && e.H <= (c.early.h ?? 0) && (!c.early.s || e.S <= 0) && (!c.early.p || last < c.early.p)) { sell(`early: no genuine holder growth at ${c.early.at} s`); break; } }
     if (s === 120) {
       if (c.wallet2) { let nb = 0, sol = 0; for (const [, o] of seen) if (o.b > 0 && o.firstS <= 120) { nb++; sol += o.b; } if (nb < 10 || sol < 10) { sell("2-min wallets"); break; } }
       if (c.vote) { let H = 0; for (const [, o] of seen) { if (o.first === "buy" && o.b > o.s) H++; else if (o.first === "sell") H--; } const S = net(); const pos = (H > 0) + (S > 0) + (last > 1), neg = (H < 0) + (S < 0) + (last < 1);
@@ -92,6 +93,15 @@ const V = {
   "SIMPLE: sell at 120 s": { maxHold: 120 },
   "H-GATE: GPT B, but sell at 120 s when genuine holder growth ≤ 0": { ...GB, hGate: true },
   "H-KEEP: sell at 120 s unless genuine holder growth > 0, then 40% stop, 3 sell-min, +6, trail 35% from 2x": { hKeep: true, stop: 0.6, sell3: true, sol5: 6, trailAt: 2, trail: 0.35, quiet: 180 },
+  "EARLY 15: GPT B + sell at 15 s if genuine H ≤ 0": { ...GB, early: { at: 15 } },
+  "EARLY 30: GPT B + sell at 30 s if genuine H ≤ 0": { ...GB, early: { at: 30 } },
+  "EARLY 45: GPT B + sell at 45 s if genuine H ≤ 0": { ...GB, early: { at: 45 } },
+  "EARLY 60: GPT B + sell at 60 s if genuine H ≤ 0": { ...GB, early: { at: 60 } },
+  "EARLY 90: GPT B + sell at 90 s if genuine H ≤ 0": { ...GB, early: { at: 90 } },
+  "EARLY 30 HS: GPT B + sell at 30 s if H ≤ 0 and net SOL ≤ 0": { ...GB, early: { at: 30, s: true } },
+  "EARLY 60 HS: GPT B + sell at 60 s if H ≤ 0 and net SOL ≤ 0": { ...GB, early: { at: 60, s: true } },
+  "EARLY 60 HP: GPT B + sell at 60 s if H ≤ 0 and price below our buy": { ...GB, early: { at: 60, p: 1 } },
+  "PRICE 60: GPT B + sell at 60 s if price below our buy (no holder data)": { ...GB, early: { at: 60, h: 1e9, p: 1 } },
   "H-KEEP wide: same but trail 50% from 2x, no 3-sell-min rule": { hKeep: true, stop: 0.6, sol5: 6, trailAt: 2, trail: 0.5, quiet: 180 },
   [EXT]: { ext: 1.10, stop: 0.6, sell3: true, sol5: 6, trailAt: 2, trail: 0.35, quiet: 180 },
   "FAST+EXT 1.20: same, keep only if ≥1.20x at 120 s": { ext: 1.20, stop: 0.6, sell3: true, sol5: 6, trailAt: 2, trail: 0.35, quiet: 180 },
@@ -168,6 +178,6 @@ if (process.argv[6] === "solgrid") {
 // ---------- GENUINE HOLDER GROWTH AS A REASON TO KEEP HOLDING (ChatGPT 03:12 item 6) — first purchases with Helius owner balances only ----------
 { const idx = ALL.filter((i) => hOf(TR[i])); if (idx.length) { console.log(`\n=== HOLDER-GROWTH SUBSET: ${idx.length} first purchases with genuine H at 120 s (H > 0: ${idx.filter((i) => hOf(TR[i]).H > 0).length}) — executable replay, same model ===`);
   const hmid = TR[idx[Math.floor(idx.length / 2)]].f;
-  for (const k of ["REAL wallet result (historical exits, incl. stuck sales)", "SIMPLE: sell at 120 s", "GPT A", "GPT B", "GPT C", "H-GATE: GPT B, but sell at 120 s when genuine holder growth ≤ 0", "H-KEEP: sell at 120 s unless genuine holder growth > 0, then 40% stop, 3 sell-min, +6, trail 35% from 2x", "H-KEEP wide: same but trail 50% from 2x, no 3-sell-min rule"]) { const st = stats(k, idx), r = res[k], cap = (m) => idx.filter((i) => TR[i].best >= m && r[i].ratio >= m).length;
-    console.log(`  ${k.slice(0, 60).padEnd(60)} net ${f4(st.tot)} · won ${String(st.won).padStart(3)} · PF ${st.pf.toFixed(2)} · w/o best 1/3/5 ${f4(st.wo1)} ${f4(st.wo3)} ${f4(st.wo5)} · maxDD ${st.dd.toFixed(3)} · halves ${f4(stats(k, idx.filter((i) => TR[i].f < hmid)).tot)} / ${f4(stats(k, idx.filter((i) => TR[i].f >= hmid)).tot)} · sold at ≥2x/3x/5x ${k.startsWith("REAL") ? "–" : `${cap(2)}/${cap(3)}/${cap(5)}`} · young 30m–24h ${f4(stats(k, idx.filter((i) => TR[i].ageH >= 0.5 && TR[i].ageH < 24)).tot)} · old ≥24h ${f4(stats(k, idx.filter((i) => TR[i].ageH >= 24)).tot)}`); }
+  for (const k of ["REAL wallet result (historical exits, incl. stuck sales)", "SIMPLE: sell at 120 s", "GPT A", "GPT B", "GPT C", "H-GATE: GPT B, but sell at 120 s when genuine holder growth ≤ 0", "H-KEEP: sell at 120 s unless genuine holder growth > 0, then 40% stop, 3 sell-min, +6, trail 35% from 2x", "H-KEEP wide: same but trail 50% from 2x, no 3-sell-min rule", ...Object.keys(V).filter((q) => /^(EARLY|PRICE)/.test(q))]) { const st = stats(k, idx), r = res[k], cap = (m) => idx.filter((i) => TR[i].best >= m && r[i].ratio >= m).length;
+    console.log(`  ${k.slice(0, 66).padEnd(66)} net ${f4(st.tot)} · sells by the new rule ${String(idx.filter((i) => /^early|holder growth/.test(r[i].why)).length).padStart(3)} (of them later ≥3x ${idx.filter((i) => /^early|holder growth/.test(r[i].why) && TR[i].best >= 3).length}, ≥5x ${idx.filter((i) => /^early|holder growth/.test(r[i].why) && TR[i].best >= 5).length}) · won ${String(st.won).padStart(3)} · PF ${st.pf.toFixed(2)} · w/o best 1/3/5 ${f4(st.wo1)} ${f4(st.wo3)} ${f4(st.wo5)} · maxDD ${st.dd.toFixed(3)} · halves ${f4(stats(k, idx.filter((i) => TR[i].f < hmid)).tot)} / ${f4(stats(k, idx.filter((i) => TR[i].f >= hmid)).tot)} · sold at ≥2x/3x/5x ${k.startsWith("REAL") ? "–" : `${cap(2)}/${cap(3)}/${cap(5)}`} · young 30m–24h ${f4(stats(k, idx.filter((i) => TR[i].ageH >= 0.5 && TR[i].ageH < 24)).tot)} · old ≥24h ${f4(stats(k, idx.filter((i) => TR[i].ageH >= 24)).tot)}`); }
   for (const [lab, fn] of [["H > 0 at 120 s", (i) => hOf(TR[i]).H > 0], ["H ≤ 0 at 120 s", (i) => hOf(TR[i]).H <= 0]]) { const g = idx.filter(fn); console.log(`  ${lab}: n ${g.length} · sell at 120 s ${f4(stats("SIMPLE: sell at 120 s", g).tot)} · GPT B ${f4(stats("GPT B", g).tot)} · GPT A ${f4(stats("GPT A", g).tot)} · coins that later reached ≥3x ${g.filter((i) => TR[i].best >= 3).length} · ≥5x ${g.filter((i) => TR[i].best >= 5).length}`); } } }
