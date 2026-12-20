@@ -1,1 +1,1 @@
-kq1369w burst_xreplay.mjs DB all 5 1.5
+kq1370w burst_xreplay.mjs DB all 10 1.5
