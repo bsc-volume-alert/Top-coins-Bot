@@ -4,7 +4,7 @@
 // Same failure rules: 1.5 s budget, one retry, a reading under 10 minutes old is used if GMGN fails; no reading → no buy (reason recorded).
 // The GMGN key is read from /root/bnb-burst/.env (GMGN_API_KEY), never printed.
 import { appendFileSync } from "node:fs"; import { randomUUID } from "node:crypto";
-export const LIM06 = { top10: 0.14, bundle: 0.04, twitter: false }, LIM624 = { top10: 0.14, bundle: 0.04, twitter: false } /* 20 Dec 18:56 owner: bundlers 4%+ (was 5%) */, LIM24 = { top10: 0.09, bundle: null, twitter: false }; /* 16 Dec 01:51 owner: copy Solana 1.7.2 — "no Twitter link" rule dropped (Solana 15 Dec 20:40) */
+export const LIM06 = { top10: 0.14, bundle: 0.03, twitter: false }, LIM624 = { top10: 0.14, bundle: 0.03, twitter: false } /* 20 Dec 20:14 owner: bundlers 3%+ (18:56 4%, before 5%) */, LIM24 = { top10: 0.09, bundle: null, twitter: false }; /* 16 Dec 01:51 owner: copy Solana 1.7.2 — "no Twitter link" rule dropped (Solana 15 Dec 20:40) */
 export const limFor = (ageH) => (ageH < 6 ? LIM06 : ageH < 24 ? LIM624 : LIM24);
 const fig = (v) => { const n = Number(v); return v == null || v === "" || !Number.isFinite(n) ? null : n; };
 export class Gmgn {
