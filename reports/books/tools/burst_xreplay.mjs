@@ -17,7 +17,7 @@ if (arg === "set191") { const want = SET191s().split(" ").map((p) => p.split(":"
   for (const [m6, recv] of want) { const t = T.find((t) => t.mint.startsWith(m6) && String(t.signal?.recv) === recv); if (t) pick.push(t); } console.log(`SET191: matched ${pick.length} of ${want.length} (mint6 + signal.recv) · historical P&L ${pick.reduce((s, t) => s + Number(t.pnl), 0).toFixed(9)}`); T = pick; }
 else if (arg !== "all") { const since = Date.parse(arg.replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)$/, "$1-$2-$3T$4:$5:00Z")); T = T.filter((t) => t.fillT >= since); }
 const mints = new Set(T.map((t) => t.mint)), ours = new Set(T.flatMap((t) => [t.id, t.buySig, ...(t.sellSigs || []), ...(t.part?.sigs || [])].filter(Boolean)));
-const P = new Map(); { const rl = createInterface({ input: createReadStream(D + "path.jsonl"), crlfDelay: Infinity }); for await (const l of rl) { const m = l.match(/"mint":"([^"]+)"/); if (!m || !mints.has(m[1])) continue; let r; try { r = JSON.parse(l); } catch { continue; } if (!(Number(r.price) > 0) || ours.has(r.sig)) continue; (P.get(r.mint) || P.set(r.mint, []).get(r.mint)).push([Number(r.t || r.ev), Number(r.price), r.buy ? 1 : 0, Number(r.sol) || 0, r.owner || "", r.sig, Number(r.idx) || 0]); } }
+const P = new Map(); { const rl = createInterface({ input: createReadStream(D + "path.jsonl"), crlfDelay: Infinity }); for await (const l of rl) { const m = l.match(/"mint":"([^"]+)"/); if (!m || !mints.has(m[1])) continue; let r; try { r = JSON.parse(l); } catch { continue; } if (!(Number(r.price) > 0) || ours.has(r.sig)) continue; (P.get(r.mint) || P.set(r.mint, []).get(r.mint)).push([Number(r.t || r.ev), Number(r.price), r.buy ? 1 : 0, Number(r.sol) || 0, r.owner || "", r.sig, Number(r.idx) || 0, r.venue || ""]); } }
 for (const a of P.values()) { a.sort((x, y) => x[0] - y[0]); for (let i = a.length - 1; i > 0; i--) if (a[i][5] === a[i - 1][5] && a[i][6] === a[i - 1][6]) a.splice(i, 1); }
 const best = (t) => Math.max(Number(t.high) || 0, Number(AM.get(t.id || t.buySig)?.after?.confHigh) || 0) / Number(t.entry);
 const ageB = (h) => h == null ? "?" : h < 0.5 ? "<30m" : h < 2 ? "30m-2h" : h < 6 ? "2-6h" : h < 24 ? "6-24h" : h < 72 ? "1-3d" : h < 168 ? "3-7d" : h < 720 ? "7-30d" : h < 2160 ? "30-90d" : "90d+";
@@ -36,12 +36,12 @@ let C = 0; { const errs = (xs, c) => xs.map((x) => x.real - (value(at(x, x.decS 
   rep("fit half (normal sales)", errs(ok.slice(0, half), C)); rep("VALIDATION half (normal sales)", errs(ok.slice(half), C)); rep("stuck sales (sellMs > 1.5 s)", errs(TR.filter((x) => x.stuck), C)); }
 // ---------- rule engine ----------
 function run(x, c, capS = null) {
-  const R = x.rows, f = x.f; let i = 0, px = [], last = 1, n = 0, hi = 1, armed = false, partS = null, graced = false, lastPrintS = -1; const seen = new Map(), min = []; let dec = null, why = "";
+  const R = x.rows, f = x.f; let venue = "", i = 0, px = [], last = 1, n = 0, hi = 1, armed = false, partS = null, graced = false, lastPrintS = -1; const seen = new Map(), min = []; let dec = null, why = "";
   const endS = Math.ceil((R[R.length - 1][0] - f) / 1e3), med = (a) => { const s = [...a].sort((p, q) => p - q); return s[s.length >> 1]; };
   const net = () => { let B = 0, S = 0; for (const m of min) if (m) { B += m.b; S += m.s; } return B - S; };
   for (let s = 0; s <= endS && dec == null; s++) {
     const tt = f + s * 1e3;
-    while (i < R.length && R[i][0] <= tt) { const r = R[i++]; px.push(r[1] / x.e); if (px.length > 5) px.shift(); last = med(px); n++; if (n >= 3) hi = Math.max(hi, last); lastPrintS = s;
+    while (i < R.length && R[i][0] <= tt) { const r = R[i++]; venue = r[7]; px.push(r[1] / x.e); if (px.length > 5) px.shift(); last = med(px); n++; if (n >= 3) hi = Math.max(hi, last); lastPrintS = s;
       const m = Math.floor((r[0] - f) / 60e3); (min[m] ||= { b: 0, s: 0, n: 0 })[r[2] ? "b" : "s"] += r[3]; min[m].n++;
       const o = seen.get(r[4]) || { first: r[2] ? "buy" : "sell", firstS: s, b: 0, s: 0 }; o[r[2] ? "b" : "s"] += r[3]; seen.set(r[4], o); }
     const stop = typeof c.stop === "function" ? c.stop(x) : c.stop; const sell = (w) => { dec = s; why = w; };
@@ -62,7 +62,7 @@ function run(x, c, capS = null) {
     if (c.quiet && lastPrintS >= 0 && s - lastPrintS >= c.quiet) { sell("quiet"); break; }
     if (c.maxHold && s >= c.maxHold) { sell("time"); break; }
     if (capS != null && s >= capS) { sell("real exit (cap)"); break; }
-    if (c.part && partS == null && n >= 1 && last >= c.part.at) partS = s; // checked only after every full exit of this second
+    if (c.part && partS == null && n >= 3 && venue === "amm" && last >= c.part.at) partS = s; /* live: 3 prints and PumpSwap only */ // checked only after every full exit of this second
   }
   const beyond = dec == null, ex = beyond ? { ratio: R[R.length - 1][1] / x.e, gap: 0 } : at(x, dec + LAT);
   let pnl = value(ex.ratio, HC) - STAKE - C; if (c.part && partS != null && (beyond || partS < dec)) { const pr = at(x, partS + LAT).ratio; pnl = value(pr, HC, c.part.frac) + value(ex.ratio, HC, 1 - c.part.frac) - STAKE - C - 0.0005; }
@@ -133,8 +133,8 @@ function SET191s() { return "DWURJP:1797132730981 qXzvG2:1797138654828 GfU6Mj:17
 // ---------- PART 2 (ChatGPT brief 02:07): five-minute net SOL threshold grid — run with a 6th argument "solgrid" ----------
 if (process.argv[6] === "solgrid") {
   const THR = [null, 2, 4, 6, 8, 10, 12, 15, 20], books = [["A", GA], ["B", GB], ["C", GC]], mintsOf = [...new Set(TR.map((x) => x.t.mint))];
-  const boot = (d) => { const by = new Map(); TR.forEach((x, i) => by.set(x.t.mint, (by.get(x.t.mint) || 0) + d[i])); const v = mintsOf.map((m) => by.get(m) || 0), out = []; let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
-    for (let b = 0; b < 2000; b++) { let s = 0; for (let k = 0; k < v.length; k++) s += v[Math.floor(rnd() * v.length)]; out.push(s); } out.sort((p, q) => p - q); return [out[50], out[1950]]; };
+  const boot = (d) => { const by = new Map(); TR.forEach((x, i) => by.set(x.t.mint, (by.get(x.t.mint) || 0) + d[i])); const v = mintsOf.map((m) => by.get(m) || 0), out = []; let a32 = 0x9e3779b9; const rnd = () => { a32 |= 0; a32 = (a32 + 0x6d2b79f5) | 0; let t = Math.imul(a32 ^ (a32 >>> 15), 1 | a32); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; /* mulberry32 */
+    for (let b = 0; b < 2000; b++) { let s = 0; for (let k = 0; k < v.length; k++) s += v[Math.floor(rnd() * v.length)]; out.push(s); } out.sort((p, q) => p - q); return [out[100], out[1899]]; }; /* 5th and 95th percentile of 2000 = 90% interval */
   const days = [...new Set(TR.map((x) => new Date(x.f).toISOString().slice(5, 10)))];
   console.log(`\n=== PART 2 · FIVE-MINUTE NET SOL GRID (net SOL since our fill at exactly 300 s; only positions still open; everything else identical) · haircut ${(HC * 100).toFixed(0)}% ===`);
   for (const [b, base] of books) { const R6 = TR.map((x) => run(x, { ...base, sol5: 6 }));
@@ -143,8 +143,17 @@ if (process.argv[6] === "solgrid") {
       const open5 = R.filter((r, i) => (r.decS == null || r.decS >= 300)).length, failing = R.filter((r) => /net SOL </.test(r.why)).length, changed = R.filter((r, i) => Math.abs(r.pnl - R6[i].pnl) > 1e-9).length;
       const gw = sum(p.filter((v) => v > 0)), gl = -sum(p.filter((v) => v < 0)); let run2 = 0, peak = 0, dd = 0; for (const v of p) { run2 += v; peak = Math.max(peak, run2); dd = Math.max(dd, peak - run2); }
       const mm = new Map(); TR.forEach((x, i) => mm.set(x.t.mint, (mm.get(x.t.mint) || 0) + p[i])); const ms = [...mm.values()].sort((q, w) => w - q), wo = (n) => tot - sum(ms.slice(0, n));
-      const prem = (m) => TR.filter((x, i) => x.best >= m && R[i].ratio < m && /net SOL </.test(R[i].why)).length, d = p.map((v, i) => v - R6[i].pnl), ci = th === 6 ? null : boot(d);
+      const prem = (m) => TR.filter((x, i) => /net SOL </.test(R[i].why) && R[i].ratio < m && x.rows.filter((q) => q[0] > x.f + (R[i].decS + LAT) * 1e3 && q[1] / x.e >= m).length >= 3).length, /* reached m AFTER the simulated sale (3+ prints, within the recorded path) */ d = p.map((v, i) => v - R6[i].pnl), ci = th === 6 ? null : boot(d);
       const noStuck = sum(p.filter((_, i) => !TR[i].stuck)), h1 = sum(p.filter((_, i) => TR[i].f < mid)), h2 = sum(p.filter((_, i) => TR[i].f >= mid));
       console.log(`  ${(th == null ? "none" : "+" + th).padStart(5)} · open@5m ${open5} · fail ${String(failing).padStart(3)} · exits changed vs +6 ${String(changed).padStart(3)} · net ${f4(tot)} · mean ${f4(tot / p.length)} · median ${f4(sp[sp.length >> 1])} · PF ${(gl ? gw / gl : 99).toFixed(2)} · maxDD ${dd.toFixed(3)} · won ${p.filter((v) => v > 0).length} · loss>0.02 ${p.filter((v) => v < -0.02).length} >0.03 ${p.filter((v) => v < -0.03).length} · sold early by this rule 2x/3x/5x/10x ${prem(2)}/${prem(3)}/${prem(5)}/${prem(10)} · vs +6 ${th === 6 ? "  —   " : f4(sum(d))}${ci ? ` [90% CI by mint ${f4(ci[0])}, ${f4(ci[1])}]` : ""} · w/o best 1/3/5/10 ${f4(wo(1))} ${f4(wo(3))} ${f4(wo(5))} ${f4(wo(10))} · w/o stuck ${f4(noStuck)} · halves ${f4(h1)} / ${f4(h2)} · days ` + days.map((dy) => f4(sum(p.filter((_, i) => new Date(TR[i].f).toISOString().slice(5, 10) === dy)))).join(" "));
     } }
 }
+
+// ---------- AGE FOCUS (ChatGPT 02:35 item 6): how much of each promising age cell comes from single coins / single days ----------
+{ console.log("\n=== AGE FOCUS: promising cells — by day, without best mints, biggest contributors ===");
+  const cell = (lab, k, fn) => { const idx = ALL.filter((i) => TR[i].ageH != null && fn(TR[i].ageH)), st = stats(k, idx), days = [...new Set(idx.map((i) => new Date(TR[i].f).toISOString().slice(5, 10)))];
+    const mm = new Map(); idx.forEach((i) => { const key = TR[i].t.sym || TR[i].t.mint.slice(0, 6); mm.set(key, (mm.get(key) || 0) + res[k][i].pnl); }); const top = [...mm].sort((a, b) => b[1] - a[1]);
+    console.log(`  ${lab} · ${k.slice(0, 24)}: n ${st.n} · net ${f4(st.tot)} · won ${st.won} · w/o best 1/3/5 mints ${f4(st.wo1)} ${f4(st.wo3)} ${f4(st.wo5)} · by day ` + days.map((d) => `${d} ${f4(stats(k, idx.filter((i) => new Date(TR[i].f).toISOString().slice(5, 10) === d)).tot)}`).join(", ") + ` · top: ${top.slice(0, 4).map(([s2, v]) => `${s2} ${f4(v)}`).join(", ")} · worst: ${top.slice(-2).map(([s2, v]) => `${s2} ${f4(v)}`).join(", ")}`); };
+  for (const k of ["GPT C", "GPT B", "SIMPLE: sell at 120 s"]) cell("30m-2h", k, (h) => h >= 0.5 && h < 2);
+  for (const k of ["SIMPLE: sell at 120 s", "GPT B"]) cell("6-24h ", k, (h) => h >= 6 && h < 24);
+  for (const k of ["GPT A", "GPT B", "GPT C", "SIMPLE: sell at 120 s"]) cell("90d+  ", k, (h) => h >= 2160); }
