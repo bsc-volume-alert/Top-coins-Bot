@@ -1,0 +1,22 @@
+job bnb2081 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-20 02:22:17 UTC
+TOP 3 RUNNERS · last 1 h to 02:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 18
+1. 羊财神 · 4.32x (01:48 → high 02:21) · mc $3K → $14K · now 3.96x · vol $14K · 56 buyers · 34 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x030ed8addb753aa35a01b2c0bd67211263f17777
+   GMGN now: top 10 18.7% · bundlers 8.1% · snipers hold 10.6% · bots 14.1% · trap 5.1% · insiders/rats 3.1% · dev holds 0.0% · fresh 9.1% · holders 472
+   creator 0x90497450: bought $611 · sold $0 · other launches 20 · name/ticker "首创分发八大财神羊群1102452861" / 羊财神
+   buyers in the run (40 checked, $7892): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 15 · $7400 | EXPERIENCED wallets new to this coin 25 · $492
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 15 wallets $2439
+2. HUAN · 2.20x (01:50 → high 01:51) · mc $4K → $8K · now 0.97x · vol $8K · 20 buyers · 32 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x98b61bd09764fe1333094fa95a7bdd7efb8c7777
+   GMGN now: top 10 0.1% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.1% · insiders/rats 0.1% · dev holds 0.0% · fresh 0.0% · holders 7
+   creator 0x31564e63: bought $45 · sold $0 · other launches 1 · name/ticker "HUAN" / HUAN
+   buyers in the run (20 checked, $3924): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 13 · $3356 | EXPERIENCED wallets new to this coin 7 · $568
+   X/Twitter: GMGN link HUAN_BNB/status/2134466367994904899 · site [url]
+   early snipers (first 3 blocks) 7 wallets $833
+3. 羊屎蛋 · 2.08x (01:25 → high 02:02) · mc $7K → $15K · now 1.19x · vol $5K · 36 buyers · 185.3 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x1781e51b9c0ae1a40dccedab9a16a8efb3ca7777
+   GMGN now: top 10 12.8% · bundlers 0.4% · snipers hold 0.0% · bots 0.1% · trap 4.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.5% · holders 364
+   creator 0x90497450: bought $0 · sold $0 · other launches 1 · name/ticker "SheepShi" / 羊屎蛋
+   buyers in the run (36 checked, $2788): RETURNING (bought this coin before) 12 · $815 — of them EXISTING HOLDERS adding while still holding 12 · $815 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 24 · $1973
+   X/Twitter: GMGN link SheepShib · site [url]
+   early snipers (first 3 blocks) 0 wallets $0
+
+finished 2026-12-20 02:22:25 UTC (exit 0)
