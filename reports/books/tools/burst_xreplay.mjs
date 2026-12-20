@@ -14,17 +14,20 @@ const AM = new Map(); for (const x of rdAll("aftermath.jsonl")) AM.set(x.id, x);
 const T = rdAll("trades.jsonl").filter((t) => !t.paper && (t.fillT || t.t) >= since && Number.isFinite(Number(t.pnl)) && Number(t.entry) > 0 && t.fillT).sort((a, b) => a.fillT - b.fillT);
 const mints = new Set(T.map((t) => t.mint)), ours = new Set(T.flatMap((t) => [t.id, t.buySig, ...(t.sellSigs || []), ...(t.part?.sigs || [])].filter(Boolean)));
 const P = new Map(); { const rl = createInterface({ input: createReadStream(D + "path.jsonl"), crlfDelay: Infinity }); for await (const l of rl) { const m = l.match(/"mint":"([^"]+)"/); if (!m || !mints.has(m[1])) continue; let r; try { r = JSON.parse(l); } catch { continue; } if (!(Number(r.price) > 0) || ours.has(r.sig)) continue; const k = r.mint; (P.get(k) || P.set(k, []).get(k)).push([Number(r.ev || r.t), Number(r.price), r.buy ? 1 : 0, Number(r.sol) || 0, r.owner || "", Number(r.slot) || 0, Number(r.idx) || 0, r.sig]); } }
-for (const a of P.values()) { a.sort((x, y) => x[5] - y[5] || x[6] - y[6] || x[0] - y[0]); for (let i = a.length - 1; i > 0; i--) if (a[i][7] === a[i - 1][7] && a[i][6] === a[i - 1][6]) a.splice(i, 1); }
+let BAD = 0; for (const [k, a] of P) { a.sort((x, y) => x[5] - y[5] || x[6] - y[6] || x[0] - y[0]); for (let i = a.length - 1; i > 0; i--) if (a[i][7] === a[i - 1][7] && a[i][6] === a[i - 1][6]) a.splice(i, 1);
+  // impossible prints: more than 3x away from the median of the previous 5 accepted prints (past-only, like a live engine) are dropped
+  const ok = []; for (const r of a) { const w = ok.slice(-5).map((q) => q[1]).sort((x, y) => x - y), m = w[w.length >> 1]; if (w.length >= 3 && (r[1] > 3 * m || r[1] < m / 3)) { BAD++; continue; } ok.push(r); } P.set(k, ok); }
 const best = (t) => Math.max(Number(t.high) || 0, Number(AM.get(t.id || t.buySig)?.after?.confHigh) || 0) / Number(t.entry);
 const ageB = (h) => h == null ? "?" : h < 2 ? "30m-2h" : h < 6 ? "2-6h" : h < 24 ? "6-24h" : h < 72 ? "1-3d" : h < 168 ? "3-7d" : h < 720 ? "7-30d" : h < 2160 ? "30-90d" : "90d+";
 // ---------- per-trade prepared data ----------
-const TR = T.map((t) => { const f = t.fillT, e = Number(t.entry), rows = (P.get(t.mint) || []).filter((r) => r[0] >= f - 500 && r[0] <= (t.exitT || f) + 31 * 60e3); return { t, f, e, rows, real: Number(t.pnl), best: best(t), ageH: t.created ? (f - t.created) / 3600e3 : null, exitT: t.exitT || f }; }).filter((x) => x.rows.length >= 2);
+const TR = T.map((t) => { const f = t.fillT, e = Number(t.entry), stake = Number(t.pct) ? Math.abs(Number(t.pnl) / (Number(t.pct) / 100)) : STAKE, rows = (P.get(t.mint) || []).filter((r) => r[0] >= f - 500 && r[0] <= (t.exitT || f) + 31 * 60e3); return { t, f, e, stake, rows, real: Number(t.pnl), best: best(t), ageH: t.created ? (f - t.created) / 3600e3 : null, exitT: t.exitT || f }; }).filter((x) => x.rows.length >= 2);
 // fill price for a decision at second s (relative to fill): first print ≥ s+LAT; returns [ratio, relTimeSec] or null
 const fillAt = (x, s) => { const tt = x.f + (s + LAT) * 1e3; for (const r of x.rows) if (r[0] >= tt) return [r[1] / x.e, (r[0] - x.f) / 1e3]; return null; };
-const val = (ratio, frac = 1) => STAKE * frac * ratio * (1 - HC);
+const val = (ratio, frac = 1) => STAKE * frac * ratio * (1 - HC); // every replay at the standard 0.05 SOL; trades bought with another stake are rescaled
+const realN = (x) => x.real * STAKE / (x.stake || STAKE);
 // ---------- calibration: model at the real exit vs real wallet result ----------
-let C = 0; { const errs = []; for (const x of TR) { const fa = fillAt(x, (x.exitT - x.f) / 1e3 - LAT); if (!fa) continue; errs.push(x.real - (val(fa[0]) - STAKE)); } errs.sort((a, b) => a - b); const q = (p) => errs[Math.min(errs.length - 1, Math.floor(p * errs.length))]; C = -q(0.5);
-  console.log(`EXACT-CLOCK EXIT REPLAY · ${TR.length} real trades with recorded prints (of ${T.length}) since ${arg} · haircut ${(HC * 100).toFixed(0)}% · fill = first print ≥ ${LAT}s after the decision`);
+let C = 0; { const errs = []; for (const x of TR) { const fa = fillAt(x, (x.exitT - x.f) / 1e3 - LAT); if (!fa) continue; errs.push(realN(x) - (val(fa[0]) - STAKE)); } errs.sort((a, b) => a - b); const q = (p) => errs[Math.min(errs.length - 1, Math.floor(p * errs.length))]; C = -q(0.5);
+  console.log(`EXACT-CLOCK EXIT REPLAY · ${TR.length} real trades with recorded prints (of ${T.length}) since ${arg} · ${BAD} impossible prints dropped · stakes other than 0.05: ${TR.filter((x) => Math.abs(x.stake - STAKE) > 0.005).length} (rescaled to 0.05) · haircut ${(HC * 100).toFixed(0)}% · fill = first print ≥ ${LAT}s after the decision`);
   console.log(`CALIBRATION (model at the real exit time vs the real wallet result, ${errs.length} trades): median error ${q(0.5).toFixed(5)} SOL → fixed cost per trade set to ${C.toFixed(5)} · p10 ${q(0.1).toFixed(4)} · p90 ${q(0.9).toFixed(4)} · p95 ${q(0.95).toFixed(4)} · worst ${errs[0].toFixed(4)} / ${errs[errs.length - 1].toFixed(4)}`); }
 // ---------- the rule engine ----------
 // cfg: stop (fraction of entry, e.g. 0.6), trailAt (multiple), trail (fraction off high), part {at, frac}, wallet2 (live 10 wallets/10 SOL at 120 s),
@@ -84,7 +87,7 @@ const V = {
   "SIMPLE: 40% stop + trail 35% from 2x only": { stop: 0.6, trailAt: 2, trail: 0.35 },
   "SIMPLE: 50% stop + trail 50% from 2x only": { stop: 0.5, trailAt: 2, trail: 0.5 },
 };
-const res = {}; for (const [k, c] of Object.entries(V)) res[k] = TR.map((x) => { if (!c) { const fa = fillAt(x, (x.exitT - x.f) / 1e3 - LAT); return { pnl: fa ? val(fa[0]) - STAKE - C : x.real, why: "real exit", beyond: !fa }; } return run(x, c); });
+const res = {}; for (const [k, c] of Object.entries(V)) res[k] = TR.map((x) => { if (!c) { const fa = fillAt(x, (x.exitT - x.f) / 1e3 - LAT); return { pnl: fa ? val(fa[0]) - STAKE - C : realN(x), why: "real exit", beyond: !fa }; } return run(x, c); });
 const f4 = (v) => (v >= 0 ? "+" : "") + v.toFixed(4), sum = (a) => a.reduce((s, v) => s + v, 0);
 const byMint = (idx) => { const m = new Map(); idx.forEach((i) => m.set(TR[i].t.mint, (m.get(TR[i].t.mint) || 0) + 0)); return m; };
 function stats(k, idx = TR.map((_, i) => i)) { const r = res[k], p = idx.map((i) => r[i].pnl), tot = sum(p), won = p.filter((v) => v > 0).length, gw = sum(p.filter((v) => v > 0)), gl = -sum(p.filter((v) => v < 0));
@@ -92,7 +95,7 @@ function stats(k, idx = TR.map((_, i) => i)) { const r = res[k], p = idx.map((i)
   let run = 0, peak = 0, dd = 0; for (const i of idx.slice().sort((a, b) => TR[a].f - TR[b].f)) { run += r[i].pnl; peak = Math.max(peak, run); dd = Math.max(dd, peak - run); }
   const held = (m) => idx.filter((i) => TR[i].best >= m && r[i].ratio >= m).length; return { n: idx.length, tot, won, pf: gl ? gw / gl : Infinity, wo1: wo(1), wo3: wo(3), wo5: wo(5), dd, worst: Math.min(...p), beyond: idx.filter((i) => r[i].beyond).length, c2: held(2), c3: held(3), c5: held(5) }; }
 const line = (k, s) => console.log(`  ${k.slice(0, 74).padEnd(74)} n ${String(s.n).padStart(3)} · net ${f4(s.tot)} · won ${String(s.won).padStart(3)} · PF ${s.pf.toFixed(2)} · w/o best 1/3/5 mints ${f4(s.wo1)} ${f4(s.wo3)} ${f4(s.wo5)} · max DD ${s.dd.toFixed(3)} · worst ${f4(s.worst)} · sold ≥2x/3x/5x ${s.c2}/${s.c3}/${s.c5} · beyond data ${s.beyond}`);
-console.log(`real wallet result of these ${TR.length} trades: ${f4(sum(TR.map((x) => x.real)))} · coins that reached ≥2x/3x/5x at any time: ${TR.filter((x) => x.best >= 2).length}/${TR.filter((x) => x.best >= 3).length}/${TR.filter((x) => x.best >= 5).length}`);
+console.log(`real wallet result of these ${TR.length} trades: ${f4(sum(TR.map((x) => x.real)))} (rescaled to 0.05 SOL each: ${f4(sum(TR.map(realN)))}) · coins that reached ≥2x/3x/5x at any time: ${TR.filter((x) => x.best >= 2).length}/${TR.filter((x) => x.best >= 3).length}/${TR.filter((x) => x.best >= 5).length}`);
 console.log("\n=== ALL TRADES (same purchases, each line a separate strategy — never add lines together) ===");
 for (const k of Object.keys(V)) line(k, stats(k));
 const halves = [TR.map((_, i) => i).filter((i) => TR[i].f < TR[Math.floor(TR.length / 2)].f), TR.map((_, i) => i).filter((i) => TR[i].f >= TR[Math.floor(TR.length / 2)].f)];
