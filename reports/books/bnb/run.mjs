@@ -58,6 +58,7 @@ else for (const e of engine.engines) e.onBuy = () => e.buyFailed("no wallet on t
 /* 16 Dec 12:30 fix: a restart wiped today's limits (coins bought again, day loss reset) — rebuild them from today's real buys and sales */
 try { const e0 = engine.engines[0], now = Date.now(), day = Math.floor(now / 86400e3); e0.syncDay(now); const rd = (f) => { try { return readFileSync(DATA + "/" + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return []; } };
   let nb = 0, pnl = 0; for (const o of rd("orders.jsonl")) if (o.kind === "buy" && o.mint && Math.floor(o.t / 86400e3) === day) { e0.perDay.set(o.mint, (e0.perDay.get(o.mint) || 0) + 1); if (now - o.t < 3600e3) e0.buys.push(o.t); nb++; }
+  for (const o of rd("paper-open.jsonl")) if (o.mint && Math.floor(o.t / 86400e3) === day) e0.perDay.set(o.mint, (e0.perDay.get(o.mint) || 0) + 1); /* 20 Dec 23:25: paper buys count toward once-per-coin-per-day after a restart too */
   const DAY_FROM = Date.parse("2026-12-16T16:58:00Z"); /* owner 16 Dec 16:55 "just keep trading": the day-loss count restarts from 16:58 today (CZ + momentum5 losses removed with those books) */
   for (const r of rd("trades.jsonl")) if (Math.floor((r.exitT || 0) / 86400e3) === day && (r.exitT || 0) >= DAY_FROM && Number.isFinite(r.pnlUsd)) pnl += r.pnlUsd;
   e0.dayPnl = pnl / SOL_USD; log(`[bnb] restored today: ${nb} buys, day result $${pnl.toFixed(2)}`); } catch (err) { log("[bnb] restore failed: " + err.message); }
