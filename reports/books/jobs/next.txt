@@ -1,1 +1,1 @@
-kq1486w burst_hourly.mjs DB start
+tl192531 montra_tlog.mjs DB 30
