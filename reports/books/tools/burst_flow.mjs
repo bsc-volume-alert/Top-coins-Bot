@@ -38,7 +38,7 @@ for (const t of T) { const mint = t.mint, info = SF[mint]; let why = null, src =
   R.sort((a, b) => a.s - b.s || a.i - b.i);
   if (meta.capped || (meta.from ?? 0) > fill - 300e3) why = "start not proven"; else if ((meta.to ?? 0) < fill + SIXH - 60e3) why = "end not proven";
   const px = []; for (const r of R) for (const [o, pre, post, sol, sg] of r.ev) { const dt = post - pre; if (o === ME || isProgram(o) || !sg || sol == null || !dt || Math.abs(sol) < 0.05 || (dt > 0) !== (sol < 0)) continue; px.push([r.t, Math.abs(sol) / Math.abs(dt)]); }
-  const pMed = med(px.filter((p) => p[0] < fill).slice(-7).map((p) => p[1])); let p0 = null; if (pMed && Number(t.entry) > 0) for (const K of [1e9, 1e15, 1e6, 1e3, 1]) { const cand = Number(t.entry) / K; if (cand / pMed > 0.4 && cand / pMed < 2.5) { p0 = cand; break; } } if (!p0) p0 = pMed;
+  const pMed = med(px.filter((p) => p[0] < fill).slice(-7).map((p) => p[1])); let p0 = null; if (pMed && Number(t.entry) > 0) for (const K of [1e9, 1e15, 1e6, 1e3, 1]) { const cand = Number(t.entry) / K; if (cand / pMed > 0.012 && cand / pMed < 80) { p0 = cand; break; } } if (!p0) p0 = pMed;
   if (!why && !p0) why = "no price at fill"; const path = p0 ? confirmPath(px.filter((p) => p[0] >= fill), p0).map(([tt, c]) => [tt - fill, c / p0]) : []; if (!why && path.length < 3) why = "no confirmed price after fill";
   if (why) { cov[why] = (cov[why] || 0) + 1; continue; } cov.ok = (cov.ok || 0) + 1;
   const c = { t, fill, R, path, lifetime, sym: t.sym || mint.slice(0, 6), ageH: t.created ? (fill - t.created) / 3600e3 : null, peak: Math.max(...path.map((p) => p[1])) };
