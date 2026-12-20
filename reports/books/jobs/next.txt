@@ -1,1 +1,1 @@
-kq1469w burst_mintcheck.mjs DB HtZLTV8JLWd51VrCDkA8Qe4ARFvc4z8UNmyxvs9rpump engine.jsonl paper-skips.jsonl paper.jsonl
+kq1470w burst_hourly.mjs DB start
