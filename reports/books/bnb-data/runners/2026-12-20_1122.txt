@@ -1,0 +1,22 @@
+job bnb2171 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-20 11:22:29 UTC
+TOP 3 RUNNERS · last 1 h to 11:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 20
+1. 如意羊 · 8.81x (10:30 → high 11:18) · mc $3K → $24K · now 6.74x · vol $17K · 37 buyers · 1.2 h old · flap · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0x9f7bebee37d4b4bf2e303b6e948157821f827777
+   GMGN now: top 10 21.1% · bundlers 21.8% · snipers hold 1.4% · bots 12.6% · trap 1.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 28.4% · holders 4046
+   creator 0x90497450: bought $226 · sold $0 · other launches 2 · name/ticker "如意羊｜2027羊年吉祥物" / 如意羊
+   buyers in the run (37 checked, $11456): RETURNING (bought this coin before) 11 · $6976 — of them EXISTING HOLDERS adding while still holding 4 · $1663 | FRESH new wallets 11 · $3485 | EXPERIENCED wallets new to this coin 15 · $995
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 16 wallets $1008
+2. 灰太狼 · 8.04x (10:22 → high 10:38) · mc $4K → $36K · now 8.04x · vol $40K · 26 buyers · 165.7 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x76c3a62f6b87e446720ef02d77e8494656997777
+   GMGN now: top 10 15.8% · bundlers 7.7% · snipers hold 0.0% · bots 20.5% · trap 1.6% · insiders/rats 0.0% · dev holds 0.0% · fresh 10.0% · holders 310
+   creator 0x17e6449f: bought $0 · sold $0 · other launches 3 · name/ticker "抓羊了" / 灰太狼
+   buyers in the run (26 checked, $24346): RETURNING (bought this coin before) 6 · $9088 — of them EXISTING HOLDERS adding while still holding 3 · $8379 | FRESH new wallets 17 · $15170 | EXPERIENCED wallets new to this coin 3 · $88
+   X/Twitter: GMGN link IleanaRuth52078/status/2132108755265610009 · site [url]
+   early snipers (first 3 blocks) 0 wallets $0
+3. 祥绵绵 · 3.54x (10:22 → high 11:21) · mc $72K → $255K · now 2.48x · vol $206K · 1046 buyers · 1.4 h old · v2 · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0x3b2bc58f5172d8fbe164b9b90b8652c3af157777
+   GMGN now: top 10 10.5% · bundlers 14.7% · snipers hold 0.0% · bots 0.3% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.1% · holders 727
+   creator 0x5821c5eb: bought $564 · sold $1400 · other launches 9 · name/ticker "祥绵绵" / 祥绵绵
+   buyers in the run (40 checked, $3801): RETURNING (bought this coin before) 3 · $187 — of them EXISTING HOLDERS adding while still holding 3 · $187 | FRESH new wallets 1 · $106 | EXPERIENCED wallets new to this coin 36 · $3508
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 1 wallets $564
+
+finished 2026-12-20 11:22:33 UTC (exit 0)
