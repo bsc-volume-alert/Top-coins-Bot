@@ -1,1 +1,1 @@
-kq1403w burst_younghist.mjs DB status
+bnb2110 bnb_remote.mjs DB botstatus 159.223.121.179
