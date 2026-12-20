@@ -20,6 +20,22 @@ const auc = (rows, k, pos) => { const v = rows.filter((r) => Number.isFinite(r[k
 function confirmPath(after, p0) { const out = []; let pc = p0; const ok = (a) => { const c = med(a); return a.every((v) => v >= c * 0.75 && v <= c * 1.25) ? c : null; };
   for (let i = 2; i < after.length; i++) { const c = ok([after[i - 2][1], after[i - 1][1], after[i][1]]); if (c == null) continue; if (pc && c > pc * 20) { if (i < 5) continue; const c6 = ok(after.slice(i - 5, i + 1).map((x) => x[1])); if (c6 == null) continue; } pc = c; out.push([after[i][0], c]); } return out; }
 const T = (() => { const a = readFileSync("/root/burst/data/trades.jsonl", "utf8").split("\n").map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((t) => t && !t.paper && t.fillT && Number.isFinite(t.pnl)).sort((x, y) => x.fillT - y.fillT); const fb = new Map(); for (const t of a) if (!fb.has(t.mint)) fb.set(t.mint, t); return [...fb.values()]; })();
+const pAt = (c, ms) => { let v = null; for (const [t, x] of c.path) { if (t > ms) break; v = x; } return v; };
+const maxIn = (c, a, b) => { let v = null; for (const [t, x] of c.path) { if (t <= a) continue; if (t > b) break; v = v == null ? x : Math.max(v, x); } return v; };
+const minIn = (c, a, b) => { let v = null; for (const [t, x] of c.path) { if (t <= a) continue; if (t > b) break; v = v == null ? x : Math.min(v, x); } return v; };
+// the measurements in the window [a, b) ms after the fill
+function meas(c, a, b, min = 0.05) { const own = new Map(); let buy = 0, sell = 0, nSw = 0;
+  for (const r of c.R) { const rt = r.t - c.fill; if (rt < a) continue; if (rt >= b) break; for (const [o, pre, post, sol, sg] of r.ev) { if (isProgram(o) || o === ME) continue; const dt = post - pre;
+      let e = own.get(o); if (!e) own.set(o, e = { pre, post, paid: 0, sg: false }); e.post = post; if (sg) e.sg = true;
+      if (sg && sol != null && dt && (dt > 0) === (sol < 0)) { nSw++; if (dt > 0) { buy += -sol; e.paid += -sol; } else sell += sol; } } }
+  let inN = 0, outN = 0, inSol = 0, topUp = 0; for (const e of own.values()) { if (e.pre === 0 && e.post > 0 && e.paid >= min && e.paid > 0) { inN++; inSol += e.paid; } else if (e.pre > 0 && e.post === 0 && e.sg) outN++; else if (e.pre > 0 && e.post > e.pre) topUp++; }
+  return { H: inN - outN, inN, outN, inSol, topUp, S: buy - sell, buy, sell, share: buy + sell > 0 ? buy / (buy + sell) : null, nSw }; }
+function calcA(c) { const m = meas(c, 0, 120e3), p = pAt(c, 120e3); if (p == null) return null; const fwd = (d) => { const q = pAt(c, 120e3 + d * 1e3); return q == null ? null : q / p; }, mx = maxIn(c, 120e3, SIXH), mn5 = minIn(c, 120e3, 420e3);
+  const o = { c, H: m.H, S: m.S, P: p, share: m.share, inN: m.inN, outN: m.outN, f1: fwd(60), f2: fwd(120), f3: fwd(180), f5: fwd(300), up: mx == null ? 1 : mx / p, dd5: mn5 == null ? 1 : Math.min(1, mn5 / p), m1: meas(c, 0, 60e3), m2: meas(c, 60e3, 120e3) };
+  for (const mn of [0, 0.01, 0.025, 0.1, 0.25, 0.5]) o["H" + mn] = meas(c, 0, 120e3, mn).H; o.capIn = m.inSol; return o; }
+function calcPB(c) { const PB = []; for (const d of [0.2, 0.3, 0.4]) { let hi = 0, done = false; for (const [t, x] of c.path) { if (done) break; if (x >= 1.2) hi = Math.max(hi, x); if (hi && x <= hi * (1 - d)) { done = true; if (t + 780e3 > SIXH) break;
+      for (const k of [30, 60, 120, 180]) { const cp = t + k * 1e3, p = pAt(c, cp), m = meas(c, t, cp), prev = meas(c, t - k * 1e3, t); const nx = maxIn(c, cp, cp + 300e3), nh = maxIn(c, cp, cp + 600e3), p5 = pAt(c, cp + 300e3);
+        PB.push({ c, d, k, hi, x, p, rec: p / hi, bounce: p / x, H: m.H, S: m.S, share: m.share, dShare: m.share != null && prev.share != null ? m.share - prev.share : null, inN: m.inN, already: p >= 0.9 * hi, recov: nx != null && nx >= 0.9 * hi, newHigh: nh != null && nh > hi, fwd: p5 / p, dip: (minIn(c, cp, cp + 300e3) ?? p) / p }); } } } } return PB; }
 const cov = {}, C = [];
 for (const t of T) { const mint = t.mint, info = SF[mint]; let why = null, src = HF, meta = info;
   if (!info || info.err) why = "not fetched"; else if (info.capped) { if (SR[mint] && !SR[mint].err) { src = HR; meta = SR[mint]; } else why = "capped, no window refetch"; }
@@ -32,25 +48,13 @@ for (const t of T) { const mint = t.mint, info = SF[mint]; let why = null, src =
   const p0 = med(px.filter((p) => p[0] < fill).slice(-7).map((p) => p[1])); if (!why && !p0) why = "no price before fill";
   const path = p0 ? confirmPath(px.filter((p) => p[0] >= fill), p0).map(([tt, c]) => [tt - fill, c / p0]) : []; if (!why && path.length < 3) why = "no confirmed price after fill";
   if (why) { cov[why] = (cov[why] || 0) + 1; continue; } cov.ok = (cov.ok || 0) + 1;
-  C.push({ t, fill, R, path, sym: t.sym || mint.slice(0, 6), ageH: t.created ? (fill - t.created) / 3600e3 : null, peak: Math.max(...path.map((p) => p[1])) });
+  { const c = { t, fill, R, path, sym: t.sym || mint.slice(0, 6), ageH: t.created ? (fill - t.created) / 3600e3 : null, peak: Math.max(...path.map((p) => p[1])) }; c.a = calcA(c); c.pb = calcPB(c); c.R = null; C.push(c); }
 }
-const pAt = (c, ms) => { let v = null; for (const [t, x] of c.path) { if (t > ms) break; v = x; } return v; };
-const maxIn = (c, a, b) => { let v = null; for (const [t, x] of c.path) { if (t <= a) continue; if (t > b) break; v = v == null ? x : Math.max(v, x); } return v; };
-const minIn = (c, a, b) => { let v = null; for (const [t, x] of c.path) { if (t <= a) continue; if (t > b) break; v = v == null ? x : Math.min(v, x); } return v; };
-// the measurements in the window [a, b) ms after the fill
-function meas(c, a, b, min = 0.05) { const own = new Map(); let buy = 0, sell = 0, nSw = 0;
-  for (const r of c.R) { const rt = r.t - c.fill; if (rt < a) continue; if (rt >= b) break; for (const [o, pre, post, sol, sg] of r.ev) { if (isProgram(o) || o === ME) continue; const dt = post - pre;
-      let e = own.get(o); if (!e) own.set(o, e = { pre, post, paid: 0, sg: false }); e.post = post; if (sg) e.sg = true;
-      if (sg && sol != null && dt && (dt > 0) === (sol < 0)) { nSw++; if (dt > 0) { buy += -sol; e.paid += -sol; } else sell += sol; } } }
-  let inN = 0, outN = 0, inSol = 0, topUp = 0; for (const e of own.values()) { if (e.pre === 0 && e.post > 0 && e.paid >= min && e.paid > 0) { inN++; inSol += e.paid; } else if (e.pre > 0 && e.post === 0 && e.sg) outN++; else if (e.pre > 0 && e.post > e.pre) topUp++; }
-  return { H: inN - outN, inN, outN, inSol, topUp, S: buy - sell, buy, sell, share: buy + sell > 0 ? buy / (buy + sell) : null, nSw }; }
 const f3 = (v) => (v == null || !Number.isFinite(v) ? "  ?  " : (v >= 0 ? "+" : "") + v.toFixed(3)), pc = (a, b) => (b ? Math.round(100 * a / b) + "%" : "–"), a2 = (v) => (v == null ? " ?  " : v.toFixed(2));
 console.log(`FOUR MEASUREMENTS ON OWNER BALANCES · first purchases ${T.length} · usable ${C.length} · coverage: ` + Object.entries(cov).map(([k, v]) => `${k} ${v}`).join(" · "));
 console.log(`usable coins by peak within 6 h (confirmed price ÷ price at our fill): ≥2x ${C.filter((c) => c.peak >= 2).length} · ≥3x ${C.filter((c) => c.peak >= 3).length} · ≥5x ${C.filter((c) => c.peak >= 5).length} · ≥10x ${C.filter((c) => c.peak >= 10).length}`);
 // ================= PART 8: the 120-second vote =================
-const A = C.map((c) => { const m = meas(c, 0, 120e3), p = pAt(c, 120e3); if (p == null) return null; const fwd = (d) => { const q = pAt(c, 120e3 + d * 1e3); return q == null ? null : q / p; }, mx = maxIn(c, 120e3, SIXH), mn5 = minIn(c, 120e3, 420e3);
-  const o = { c, H: m.H, S: m.S, P: p, share: m.share, inN: m.inN, outN: m.outN, f1: fwd(60), f2: fwd(120), f3: fwd(180), f5: fwd(300), up: mx == null ? 1 : mx / p, dd5: mn5 == null ? 1 : Math.min(1, mn5 / p), m1: meas(c, 0, 60e3), m2: meas(c, 60e3, 120e3) };
-  for (const mn of [0, 0.01, 0.025, 0.1, 0.25, 0.5]) o["H" + mn] = meas(c, 0, 120e3, mn).H; o.capIn = m.inSol; return o; }).filter(Boolean);
+const A = C.map((c) => c.a).filter(Boolean);
 console.log(`\n=== PART 8 · THE EIGHT H/S/P COMBINATIONS AT EXACTLY 120 s (${A.length} coins with a confirmed price by 120 s) — scored only on what happens AFTER 120 s ===`);
 console.log("  H = genuine net holder growth 0–120 s (entrants buying ≥0.05 SOL and still holding − holders fully out) · S = net SOL 0–120 s · P = price vs our fill. Zero counts as its own class (0).");
 console.log("  combo        n · price@120 median · forward price change after +1 / +2 / +3 / +5 min (median; mean at 5 min) · up in 5 min · later reached +50% / 2x / 3x / 5x FROM the 120 s price · worst dip next 5 min (median)");
@@ -69,9 +73,7 @@ console.log("  BOTH MINUTES SEPARATELY (H and S each negative in minute 1 AND mi
 // ================= PART 6/7: pullback and recovery =================
 console.log(`\n=== PART 6/7 · FIRST PULLBACK FROM A FROZEN HIGH (coin had reached ≥1.20x our fill) — measured 30/60/120/180 s after the pullback, scored only on what happens NEXT ===`);
 console.log("  Only coins still below 90% of the frozen high at the checkpoint (not yet recovered). 'recovers' = reaches 90% of the frozen high within the next 5 min; 'new high' = above it within 10 min; fwd = price 5 min after the checkpoint ÷ price at the checkpoint.");
-const PB = []; for (const c of C) for (const d of [0.2, 0.3, 0.4]) { let hi = 0, done = false; for (const [t, x] of c.path) { if (done) break; if (x >= 1.2) hi = Math.max(hi, x); if (hi && x <= hi * (1 - d)) { done = true; if (t + 780e3 > SIXH) break;
-      for (const k of [30, 60, 120, 180]) { const cp = t + k * 1e3, p = pAt(c, cp), m = meas(c, t, cp), prev = meas(c, t - k * 1e3, t); const nx = maxIn(c, cp, cp + 300e3), nh = maxIn(c, cp, cp + 600e3), p5 = pAt(c, cp + 300e3);
-        PB.push({ c, d, k, hi, x, p, rec: p / hi, bounce: p / x, H: m.H, S: m.S, share: m.share, dShare: m.share != null && prev.share != null ? m.share - prev.share : null, inN: m.inN, already: p >= 0.9 * hi, recov: nx != null && nx >= 0.9 * hi, newHigh: nh != null && nh > hi, fwd: p5 / p, dip: (minIn(c, cp, cp + 300e3) ?? p) / p }); } } } }
+const PB = C.flatMap((c) => c.pb);
 for (const d of [0.2, 0.3, 0.4]) { const all = PB.filter((r) => r.d === d && r.k === 60); console.log(`\n  PULLBACK ${d * 100}% · coins with one: ${all.length} (peak ≥5x coins among them: ${all.filter((r) => r.c.peak >= 5).length}) · frozen high median ${a2(med(all.map((r) => r.hi)))}x`);
   for (const k of [30, 60, 120, 180]) { const a = PB.filter((r) => r.d === d && r.k === k), open = a.filter((r) => !r.already);
     console.log(`   +${String(k).padStart(3)} s: already back ≥90% ${a.length - open.length} · NOT yet recovered ${open.length} → of these recover in next 5 min ${pc(open.filter((r) => r.recov).length, open.length)} · new high in 10 min ${pc(open.filter((r) => r.newHigh).length, open.length)} · fwd 5 min median ${f3(med(open.map((r) => r.fwd)) - 1)} mean ${f3(mean(open.map((r) => r.fwd)) - 1)}`);
