@@ -20,7 +20,8 @@ const log = (m) => console.log(new Date().toISOString().slice(11, 23) + " " + m)
 const SLOTS = Math.max(1, Math.min(10, Number(env.BNB_SLOTS || 1))); /* commissioning: 1 coin at a time (owner, 15 Dec) */
 const strategy = new LiveBooks({ mode: "all" }), signals = [], alerts = []; const alert = (text) => { const a = { t: Date.now(), text }; alerts.push(a); if (alerts.length > 50) alerts.shift(); rec("alerts.jsonl", a); log("[ALERT] " + text); };
 const engine = new Pool({ n: SLOTS, capacity: SLOTS, strategy, onLog: (l) => { rec("engine.jsonl", l); if (l.kind === "signal" || l.kind === "signal-skipped") { const r = tokenRow(l.mint); signals.push({ ...l, sym: r?.symbol || null, skipped: l.kind === "signal-skipped" ? l.why : null }); if (signals.length > 200) signals.shift(); } } });
-engine.suspended = SUSPENDED; /* Classic: real buying suspended (Solana owner decision 15 Dec 18:35) — signals recorded */
+const PAPER = env.BNB_PAPER !== "off"; /* 20 Dec 2026 18:56 OWNER: "let's just go paper trading and go for all coins now… keep the top 10 over 14%, the bundles over 4%… everything else recorded, paper traded" — while NOT armed, every signal that passes the same checks as a real buy opens a PAPER position (trader.mjs) */
+engine.suspended = PAPER ? new Set() : SUSPENDED; /* paper: every book runs (incl. classic / momentum5) so all of them are measured; real buying keeps the suspension */
 const DAY_LOSS_USD = Number(env.BNB_DAY_LOSS_USD || 6), PER_HOUR = Number(env.BNB_MAX_PER_HOUR || 3);
 for (const e of engine.engines) Object.assign(e.cfg, LIVE_EXIT, { dayLoss: DAY_LOSS_USD / SOL_USD, maxPerHour: PER_HOUR, staleMs: 2500 }); /* staleMs: BSC blocks arrive in bursts (p99 0.75 s) — 2.5 s of silence = feed stale (Solana: 1 s of its much denser stream) */
 const HSTART = Number(db.prepare("SELECT MIN(created_ts) m FROM tokens WHERE created_ts > 1600000000").get().m || 0) * 1000; /* history start: a Flap coin whose creation we never saw is older than this */
@@ -28,20 +29,32 @@ const HSTART = Number(db.prepare("SELECT MIN(created_ts) m FROM tokens WHERE cre
    A coin under 30 min old may be bought when a signal fires AND, counting every trade since launch: sells < 10% of buys (USD), the creator's own buys < $150,
    and 8+ different wallets have bought. GMGN is skipped (its data isn't ready on coins this new); tax ≤ 3% and the sale test still apply; same $3 and exits.
    Backtest on 102 under-30-min coins (15–16 Dec): bought 26 — 11 reached 3x+ (incl. YZai, STEALTH, 恩皮西, CANCERCOIN, 金符, QRM), 5 middling, 10 rugs. */
+let PAPER_ON = false; const PAPER_MIN_AGE_MS = 5 * 60e3; /* paper, owner 20 Dec "all coins": same 5-minute floor as the Solana paper release 2.2 */
 const EARLY = { on: env.BNB_EARLY !== "off", maxSellPct: 0.05, maxCreatorUsd: 100, minBuyers: 10 }; /* owner go 16 Dec 14:22: "EARLY Strict" from the ChatGPT cross-check (was 10% / $150 / 8) — backtest 21 buys: 10 runners, 5 middling, 6 rugs, all 7 of the 5x+ kept */
 const earlyQ = db.prepare("SELECT side, trader, usd FROM trades WHERE token=? AND ts_ms>=? AND ts_ms<=?");
-engine.earlyOk = (sig, cr) => { if (!EARLY.on) return false; try { const k = tokenRow(sig.mint), cre = (k?.creator || "").toLowerCase(); let b = 0, s = 0, cb = 0; const buyers = new Set();
+engine.earlyOk = (sig, cr) => { if (!EARLY.on && !PAPER_ON) return false; if (PAPER_ON && sig.recv - cr < PAPER_MIN_AGE_MS) return false; try { const k = tokenRow(sig.mint), cre = (k?.creator || "").toLowerCase(); let b = 0, s = 0, cb = 0; const buyers = new Set();
   for (const r of earlyQ.all(sig.mint, cr - 60e3, sig.recv)) { const u = Number(r.usd) || 0; if (r.side === "buy" || r.side === 1 || r.side === "1") { b += u; buyers.add(String(r.trader).toLowerCase()); if (String(r.trader).toLowerCase() === cre) cb += u; } else s += u; }
   const f = { sellPct: b > 0 ? s / b : 1, creatorUsd: cb, buyers: buyers.size, ageMin: (sig.recv - cr) / 60e3 };
   const ok = f.sellPct < EARLY.maxSellPct && f.creatorUsd < EARLY.maxCreatorUsd && f.buyers >= EARLY.minBuyers;
-  if (ok) sig.early = { sigPrice: sig.price, sellPct: +(f.sellPct * 100).toFixed(1), creatorUsd: +cb.toFixed(0), buyers: f.buyers, ageMin: +f.ageMin.toFixed(1) };
-  return ok; } catch (e) { log("[early] check error: " + e.message); return false; } };
+  if (ok || PAPER_ON) sig.early = { sigPrice: sig.price, sellPct: +(f.sellPct * 100).toFixed(1), creatorUsd: +cb.toFixed(0), buyers: f.buyers, ageMin: +f.ageMin.toFixed(1), strict: ok };
+  return ok || !!PAPER_ON; /* paper: every coin 5 min+ old is taken; the EARLY Strict result is only recorded */ } catch (e) { log("[early] check error: " + e.message); return false; } };
 engine.ageOf = (m) => { const r = tokenRow(m); if (r?.created_ts > 0) return r.created_ts * 1000; return HSTART > 0 ? HSTART : undefined; };
 const XW = new XWatch({ key: env.TWITTERAPI_KEY || "", dir: DATA, log, capUsd: Number(env.BNB_X_CAP_USD || 5), everyMs: 30000 /* live stream does the fast work; search every 30 s is the backup (≈ $0.40/day) */ }).start(); /* CZ / Binance posts → linked coins, RECORD ONLY (owner 16 Dec 00:24) */
+/* 20 Dec 2026 OWNER: "take a book out of my Solana book about new wallets buying… volume going, the number of BNB remaining positive, price going up, and also buy pressure".
+   The Solana four-way test (NEWSBURST.md 20 Dec 13:10), read over the 60 s before each paper buy: NEW wallets (bought this coin, never traded it before the window),
+   net buying (USD in − out), price change (first → last print), buy pressure (buy USD ÷ all USD), volume. all4 = 5+ new wallets AND net > 0 AND price +10%+ AND pressure 60%+.
+   RECORD ONLY — it changes no buy; every paper trade carries it so the report can compare the groups. (Solana replay: the four together doubled the runner rate but still lost.) */
+const w4Q = db.prepare("SELECT side, trader, usd, price_usd FROM trades WHERE token=? AND ts_ms>=? AND ts_ms<=? ORDER BY ts_ms"), w4Prev = db.prepare("SELECT 1 FROM trades WHERE token=? AND trader=? AND ts_ms<? LIMIT 1");
+const walletRead = (mint, tEnd) => { const t0 = tEnd - 60e3; let b = 0, s = 0, p0 = null, p1 = null; const buyers = new Set();
+  for (const r of w4Q.all(mint, t0, tEnd)) { const u = Number(r.usd) || 0, isB = r.side === "buy" || r.side === 1 || r.side === "1"; if (isB) { b += u; buyers.add(r.trader); } else s += u; const pr = Number(r.price_usd); if (pr > 0) { if (p0 == null) p0 = pr; p1 = pr; } }
+  let fresh = 0; for (const w of buyers) if (!w4Prev.get(mint, w, t0)) fresh++;
+  const o = { newWallets: fresh, buyers: buyers.size, netUsd: +(b - s).toFixed(0), volUsd: +(b + s).toFixed(0), pricePct: p0 && p1 ? +((p1 / p0 - 1) * 100).toFixed(1) : null, pressure: b + s > 0 ? +((100 * b) / (b + s)).toFixed(1) : null };
+  o.all4 = o.newWallets >= 5 && o.netUsd > 0 && (o.pricePct ?? 0) >= 10 && (o.pressure ?? 0) >= 60; return o; };
 const GM = new Gmgn({ key: env.GMGN_API_KEY || "", file: DATA + "/gmgn.jsonl", log });
 let wallet = null, sender = null; try { if (existsSync(WALLET_FILE)) { wallet = loadWallet(); sender = new Sender(wallet, log); } } catch (e) { alert("wallet file unreadable — no trading: " + e.message.slice(0, 80)); }
-if (wallet) { engine.addTraders((e, k) => new Trader({ wallet, sender, engine: e, dir: DATA, flag: DIR + "/LIVE", log, gmgn: GM, tokenRow: freshRow, cfg: { posFile: k ? `position-${k + 1}.json` : "position.json" } })); log("[bnb] positions: " + (await engine.init())); }
+if (wallet) { engine.addTraders((e, k) => new Trader({ wallet, sender, engine: e, dir: DATA, flag: DIR + "/LIVE", log, gmgn: GM, tokenRow: freshRow, cfg: { posFile: k ? `position-${k + 1}.json` : "position.json", paper: PAPER, features: walletRead } })); log("[bnb] positions: " + (await engine.init())); }
 else for (const e of engine.engines) e.onBuy = () => e.buyFailed("no wallet on the server yet — signal recorded only");
+{ const paperTick = () => { PAPER_ON = PAPER && !!wallet && !engine.traders?.[0]?.armed?.(); engine.paperMode = PAPER_ON; /* paper results never touch the day-loss limit */ }; paperTick(); setInterval(paperTick, 5000); }
 /* 16 Dec 12:30 fix: a restart wiped today's limits (coins bought again, day loss reset) — rebuild them from today's real buys and sales */
 try { const e0 = engine.engines[0], now = Date.now(), day = Math.floor(now / 86400e3); e0.syncDay(now); const rd = (f) => { try { return readFileSync(DATA + "/" + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return []; } };
   let nb = 0, pnl = 0; for (const o of rd("orders.jsonl")) if (o.kind === "buy" && o.mint && Math.floor(o.t / 86400e3) === day) { e0.perDay.set(o.mint, (e0.perDay.get(o.mint) || 0) + 1); if (now - o.t < 3600e3) e0.buys.push(o.t); nb++; }
@@ -111,7 +124,7 @@ setInterval(() => { try { const now = Date.now(), f = feed.stats(), st = wallet 
   const live = { now, version: VERSION, bnbUsd: px.bnb, wallet: wallet?.address || null, armed: !!st.armed, paused: st.paused || null, bal: st.bal ?? null, dayPnlUsd: engine.dayPnl * SOL_USD, opens: st.opens || [], slots: SLOTS,
     feed: { lastLiveAgo: now - feedState.lastLive, p95: f.p95, behind: f.behind, csHealthy: f.csHealthy, fallbackOn: f.fallbackOn, lastBlock: f.lastBlock }, fast: fastCoins(10).map((c) => ({ ...c, created: tokenRow(c.token)?.created_ts ? tokenRow(c.token).created_ts * 1000 : null, graduated: !!tokenRow(c.token)?.graduated, tax: tokenRow(c.token)?.tax_bps ?? null })),
     signals: signals.slice(-80), alerts: alerts.slice(-20), gmgn: GM.status(), x: XW.status(), xlinks: GM.xlinks(), cz: { mode: CZ.mode, maxDay: CZ.maxDay, today: CZ.n, bought: CZ.bought, skipped: CZ.skipped, candidates: CZ.cands.size }, strategy: strategy.status([]), engine: { signals: engine.st.signals, eligible: engine.st.eligible, blocked: engine.st.blocked, ready: strategy.since != null, gate: engine.gate },
-    cfg: { stakeUsd: TCFG.stakeUsd, maxTaxBps: TCFG.maxTaxBps, maxLossPct: TCFG.maxLossPct, buySlip: TCFG.buySlip, sellSlips: TCFG.sellSlips, dayLossUsd: DAY_LOSS_USD, perHour: PER_HOUR, slots: SLOTS, solUsd: SOL_USD, exit: LIVE_EXIT, quietS: BCFG.quietMs / 1000, minAgeMin: BCFG.minAgeMs / 60000, perCoinDay: BCFG.maxPerCoinDay, suspended: [...SUSPENDED] } };
+    cfg: { stakeUsd: TCFG.stakeUsd, maxTaxBps: TCFG.maxTaxBps, maxLossPct: TCFG.maxLossPct, buySlip: TCFG.buySlip, sellSlips: TCFG.sellSlips, dayLossUsd: DAY_LOSS_USD, perHour: PER_HOUR, slots: SLOTS, solUsd: SOL_USD, exit: LIVE_EXIT, quietS: BCFG.quietMs / 1000, minAgeMin: BCFG.minAgeMs / 60000, perCoinDay: BCFG.maxPerCoinDay, suspended: [...SUSPENDED], paper: PAPER_ON } };
   writeFileSync(LIVE + ".tmp", JSON.stringify(live)); renameSync(LIVE + ".tmp", LIVE); } catch (e) { console.error("[live]", e.message); } }, 1000);
 setInterval(() => { const f = feed.stats(); console.log(`[1m] blocks ${f.blocks} live ${f.live} hist ${f.history} p95 ${f.p95}ms behind ${f.behind} trades ${ss.trades} usd ${Math.round(ss.usd)} creates ${ss.creates} grads ${ss.grads}`); }, 60000);
 process.on("unhandledRejection", (e) => console.error("[unhandled]", redact(e?.message || e)));
