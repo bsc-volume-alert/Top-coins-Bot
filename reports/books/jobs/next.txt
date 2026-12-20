@@ -1,1 +1,1 @@
-kq1490w burst_pause.mjs DB list
+kq1491w burst_pause.mjs DB stop
