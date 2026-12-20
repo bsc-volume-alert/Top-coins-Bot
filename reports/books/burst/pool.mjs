@@ -46,7 +46,9 @@ export class Pool {
     const occupied = this.engines.filter((e, k) => e.pos || this.traders[k]?.p).length;
     const free = occupied < this.capacity ? this.engines.find((e, k) => k < this.capacity && !e.pos && !this.traders[k]?.p) : null;
     const slot = free ?? this.engines.at(-1);
-    const blocked = this.suspended.has(sig.book) ? `book suspended: ${sig.book} (owner 15 Dec — signal recorded, not bought, not passed to another book)` : !free ? "all trading slots busy" : !sig.matches.includes(sig.book) ? "independence checks failed"
+    /* OWNER GO 20 Dec 18:55: while NOT armed, the suspended slow book trades ON PAPER for coins under 2 hours old (track "slow-young"). Real buying of slow stays suspended. */
+    let youngSlow = false; if (sig.book === "slow" && this.suspended.has("slow") && this.paperSlowMs > 0 && this.paperOnly?.() === true) { const cr = this.engines[0].ageOf?.(s.mint); youngSlow = Number.isFinite(cr) && cr > 0 && s.t - cr < this.paperSlowMs; if (youngSlow) sig.track = "slow-young"; }
+    const blocked = this.suspended.has(sig.book) && !youngSlow ? `book suspended: ${sig.book} (owner 15 Dec — signal recorded, not bought, not passed to another book)` : !free ? "all trading slots busy" : !sig.matches.includes(sig.book) ? "independence checks failed"
       : this.paused ? "wallet paused" : this.busy() ? "wallet busy" : null;
     return slot.consider(sig, blocked);
   }
@@ -139,7 +141,7 @@ export class Pool {
   get p() { return this.traders.map((t) => t.p).find(Boolean) || null; }
   open() { return this.traders.filter((t) => t.p) }
   set info(f) { for (const t of this.traders) t.info = f; } set head(f) { for (const t of this.traders) t.head = f; } set venue(f) { for (const t of this.traders) t.venue = f; }
-  async init() { const out = []; for (const t of this.traders) out.push(await t.init()); return out.map((x, k) => `slot ${k + 1}: ${x}`).filter((x) => !/no open position$/.test(x)).join(" · ") || "no open positions"; }
+  async init() { const out = []; for (const t of this.traders) out.push(await t.init()); for (const t of this.traders) { try { t.paperRestore?.(); } catch {} } /* 20 Dec: open paper positions come back after a restart */ return out.map((x, k) => `slot ${k + 1}: ${x}`).filter((x) => !/no open position$/.test(x)).join(" · ") || "no open positions"; }
   async settleFlat() { return 0; }
   status() { const s0 = this.traders[0].status(), opens = this.traders.map((t) => t.status().open).filter(Boolean); const iso = this.isolated(); return { ...s0, bal: this.bal, paused: this.paused, isolated: iso ? { mint: iso.p.mint, since: iso.pauseSince, why: iso.paused } : null, isolateOn: !!this.isolate(), open: opens[0] || null, opens, slots: this.n, dayPnl: this.dayPnl }; }
 }
