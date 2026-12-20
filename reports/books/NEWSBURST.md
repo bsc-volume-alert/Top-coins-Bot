@@ -801,3 +801,11 @@ Open: funding as of EACH buy (still as of earliest observed buy); 20,699 funder 
 - Owner's set (rebuilt top 10 ≥14%, bundle ≥3%, snipers ≤5%): 141 buys, +0.247, halves +0.11 / +0.14, without best 3 +0.03, 7% later 5x. Top 10 5–14%: 123, +1.217 (halves +1.32 / −0.10). 14–30%: 296, −0.138. Over 30%: 562, +1.164. Bundle 0%: 380, +1.933; 3%+: 161, +0.015. Rebuilt top 10 is not GMGN's (median 49%).
 - One wallet over half of last-60 s buying: 48 buys, −0.128. Three frozen screens all passed: 142 buys, +0.599, halves +0.58 / +0.02.
 - Verdict: development data only. No rule set is positive in both halves with size; the headline profit depends on two days and on unverified quiet-exit prices. Next: pool-reserve quotes for quiet/stale exits; recovery-after-launch-sell-off entry; then a frozen forward paper test.
+
+## 20 Dec 2026 07:20 UK — CAUTIOUS SALE PRICE check on the young-coin replay (job kq1420w)
+- Every sale re-priced at the LOWER of the last trade and the last SELL anyone actually received (then the same 2% haircut and 0.0014 SOL cost). Normal pricing uses the last trade, which is often a buy print (includes the buyer's fee and tip, so it sits above what a seller gets).
+- Book B, min age 10: normal +2.205 → cautious −0.088 SOL (985 buys; halves +1.389 / −1.477; without best 3 −0.791). Min age 15: +1.506 → +0.167. Min age 30: +0.699 → +0.117. Hold: +3.500 → +1.086 (halves +3.18 / −2.09).
+- By day, cautious B: 13 Dec +1.17 · 14 +0.94 · 15 −0.76 · 16 +0.12 · 17 −0.60 · 18 −0.31 · 19 −0.64.
+- By exit: quiet +3.104 → +2.837 (so the quiet-exit price was NOT the main problem) · trail +4.030 → +3.493 · 3 selling minutes +2.231 → +1.844 · stop −6.606 → −7.170 · net SOL −0.533 → −0.941. The gap is spread across all exits: it is the buy/sell price gap on thin young coins.
+- Gate passes: cautious −0.163 (384 buys). Gate refuses: +0.075 (601).
+- Verdict: the true result lies between −0.09 and +2.2 SOL on 985 buys — break-even within the pricing error, with 13–14 Dec carrying it. Not a proven edge. Only real pool quotes or small live fills can narrow it.
