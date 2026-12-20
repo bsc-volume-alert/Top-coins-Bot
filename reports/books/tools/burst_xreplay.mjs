@@ -34,6 +34,8 @@ let C = 0; { const errs = (xs, c) => xs.map((x) => x.real - (value(at(x, x.decS 
   console.log(`EXACT-CLOCK EXIT REPLAY v2 · ${TR.length} real trades with prints (of ${T.length}) · set ${arg} · haircut ${(HC * 100).toFixed(1)}% · latency ${LAT} s · price = median of 5 prints (live engine) · no look-ahead`);
   console.log(`CALIBRATION at the real DECISION time (exit − sellMs), haircut ${HC_CAL * 100}%: fixed cost per trade C = ${C.toFixed(6)} SOL (fitted on the first ${half}, FROZEN for all haircuts)`);
   rep("fit half (normal sales)", errs(ok.slice(0, half), C)); rep("VALIDATION half (normal sales)", errs(ok.slice(half), C)); rep("stuck sales (sellMs > 1.5 s)", errs(TR.filter((x) => x.stuck), C)); }
+let HM = {}; try { HM = JSON.parse(readFileSync("/root/burst-holders-full/four_h120.json", "utf8")); } catch {} // genuine holder growth at 120 s (burst_four.mjs), first purchases only
+const hOf = (x) => (x.first && HM[x.t.mint] ? HM[x.t.mint] : null);
 // ---------- rule engine ----------
 function run(x, c, capS = null) {
   const R = x.rows, f = x.f; let venue = "", i = 0, px = [], last = 1, n = 0, hi = 1, armed = false, partS = null, graced = false, lastPrintS = -1; const seen = new Map(), min = []; let dec = null, why = "";
@@ -53,6 +55,8 @@ function run(x, c, capS = null) {
       if (c.vote) { let H = 0; for (const [, o] of seen) { if (o.first === "buy" && o.b > o.s) H++; else if (o.first === "sell") H--; } const S = net(); const pos = (H > 0) + (S > 0) + (last > 1), neg = (H < 0) + (S < 0) + (last < 1);
         if (c.vote === "two" && pos < 2) { sell("2-min vote <2 positive"); break; } if (c.vote === "allneg" && neg === 3) { sell("2-min all negative"); break; } }
       if (c.chk110 && last < 1.10) { if (c.chk110.grace && net() > 0) graced = true; else { sell("1.10x at 120 s"); break; } }
+      if (c.hGate) { const h = hOf(x); if (h && h.H <= 0) { sell("genuine holder growth ≤ 0 at 120 s"); break; } }
+      if (c.hKeep) { const h = hOf(x); if (!(h && h.H > 0)) { sell("sold at 120 s (no genuine holder growth)"); break; } }
       if (c.ext && last < c.ext) { sell(`below ${c.ext}x at 120 s`); break; }
     }
     if (graced && s === 180 && last < 1.10) { sell("1.10x at 180 s (grace)"); break; }
@@ -86,6 +90,9 @@ const V = {
   "GPT B": GB, "GPT B without +6": without(GB, "sol5"), "GPT B without the 3-signal vote": without(GB, "vote"), "GPT B without the 10-wallet gate": without(GB, "wallet2"),
   "GPT C": GC, "GPT C without +6": without(GC, "sol5"),
   "SIMPLE: sell at 120 s": { maxHold: 120 },
+  "H-GATE: GPT B, but sell at 120 s when genuine holder growth ≤ 0": { ...GB, hGate: true },
+  "H-KEEP: sell at 120 s unless genuine holder growth > 0, then 40% stop, 3 sell-min, +6, trail 35% from 2x": { hKeep: true, stop: 0.6, sell3: true, sol5: 6, trailAt: 2, trail: 0.35, quiet: 180 },
+  "H-KEEP wide: same but trail 50% from 2x, no 3-sell-min rule": { hKeep: true, stop: 0.6, sol5: 6, trailAt: 2, trail: 0.5, quiet: 180 },
   [EXT]: { ext: 1.10, stop: 0.6, sell3: true, sol5: 6, trailAt: 2, trail: 0.35, quiet: 180 },
   "FAST+EXT 1.20: same, keep only if ≥1.20x at 120 s": { ext: 1.20, stop: 0.6, sell3: true, sol5: 6, trailAt: 2, trail: 0.35, quiet: 180 },
 };
@@ -157,3 +164,10 @@ if (process.argv[6] === "solgrid") {
   for (const k of ["GPT C", "GPT B", "SIMPLE: sell at 120 s"]) cell("30m-2h", k, (h) => h >= 0.5 && h < 2);
   for (const k of ["SIMPLE: sell at 120 s", "GPT B"]) cell("6-24h ", k, (h) => h >= 6 && h < 24);
   for (const k of ["GPT A", "GPT B", "GPT C", "SIMPLE: sell at 120 s"]) cell("90d+  ", k, (h) => h >= 2160); }
+
+// ---------- GENUINE HOLDER GROWTH AS A REASON TO KEEP HOLDING (ChatGPT 03:12 item 6) — first purchases with Helius owner balances only ----------
+{ const idx = ALL.filter((i) => hOf(TR[i])); if (idx.length) { console.log(`\n=== HOLDER-GROWTH SUBSET: ${idx.length} first purchases with genuine H at 120 s (H > 0: ${idx.filter((i) => hOf(TR[i]).H > 0).length}) — executable replay, same model ===`);
+  const hmid = TR[idx[Math.floor(idx.length / 2)]].f;
+  for (const k of ["REAL wallet result (historical exits, incl. stuck sales)", "SIMPLE: sell at 120 s", "GPT A", "GPT B", "GPT C", "H-GATE: GPT B, but sell at 120 s when genuine holder growth ≤ 0", "H-KEEP: sell at 120 s unless genuine holder growth > 0, then 40% stop, 3 sell-min, +6, trail 35% from 2x", "H-KEEP wide: same but trail 50% from 2x, no 3-sell-min rule"]) { const st = stats(k, idx), r = res[k], cap = (m) => idx.filter((i) => TR[i].best >= m && r[i].ratio >= m).length;
+    console.log(`  ${k.slice(0, 60).padEnd(60)} net ${f4(st.tot)} · won ${String(st.won).padStart(3)} · PF ${st.pf.toFixed(2)} · w/o best 1/3/5 ${f4(st.wo1)} ${f4(st.wo3)} ${f4(st.wo5)} · maxDD ${st.dd.toFixed(3)} · halves ${f4(stats(k, idx.filter((i) => TR[i].f < hmid)).tot)} / ${f4(stats(k, idx.filter((i) => TR[i].f >= hmid)).tot)} · sold at ≥2x/3x/5x ${k.startsWith("REAL") ? "–" : `${cap(2)}/${cap(3)}/${cap(5)}`} · young 30m–24h ${f4(stats(k, idx.filter((i) => TR[i].ageH >= 0.5 && TR[i].ageH < 24)).tot)} · old ≥24h ${f4(stats(k, idx.filter((i) => TR[i].ageH >= 24)).tot)}`); }
+  for (const [lab, fn] of [["H > 0 at 120 s", (i) => hOf(TR[i]).H > 0], ["H ≤ 0 at 120 s", (i) => hOf(TR[i]).H <= 0]]) { const g = idx.filter(fn); console.log(`  ${lab}: n ${g.length} · sell at 120 s ${f4(stats("SIMPLE: sell at 120 s", g).tot)} · GPT B ${f4(stats("GPT B", g).tot)} · GPT A ${f4(stats("GPT A", g).tot)} · coins that later reached ≥3x ${g.filter((i) => TR[i].best >= 3).length} · ≥5x ${g.filter((i) => TR[i].best >= 5).length}`); } } }
