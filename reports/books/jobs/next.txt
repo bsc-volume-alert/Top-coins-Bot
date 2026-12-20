@@ -1,1 +1,1 @@
-kq1380w burst_xreplay.mjs DB all 2 1.5 solgrid
+bnb2080 bnb_remote.mjs DB botstatus 159.223.121.179
