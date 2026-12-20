@@ -1,1 +1,1 @@
-bnb2061 bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail
+jt003702 jd_daily.mjs DB 24
