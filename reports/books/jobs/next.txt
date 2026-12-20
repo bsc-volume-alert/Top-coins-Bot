@@ -1,1 +1,1 @@
-kq1476w burst_hourly.mjs DB start
+kq1477w burst_paper.mjs DB all
