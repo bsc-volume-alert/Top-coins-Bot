@@ -15,8 +15,9 @@ const T = rdAll("trades.jsonl").filter((t) => !t.paper && (t.fillT || t.t) >= si
 const mints = new Set(T.map((t) => t.mint)), ours = new Set(T.flatMap((t) => [t.id, t.buySig, ...(t.sellSigs || []), ...(t.part?.sigs || [])].filter(Boolean)));
 const P = new Map(); { const rl = createInterface({ input: createReadStream(D + "path.jsonl"), crlfDelay: Infinity }); for await (const l of rl) { const m = l.match(/"mint":"([^"]+)"/); if (!m || !mints.has(m[1])) continue; let r; try { r = JSON.parse(l); } catch { continue; } if (!(Number(r.price) > 0) || ours.has(r.sig)) continue; const k = r.mint; (P.get(k) || P.set(k, []).get(k)).push([Number(r.ev || r.t), Number(r.price), r.buy ? 1 : 0, Number(r.sol) || 0, r.owner || "", Number(r.slot) || 0, Number(r.idx) || 0, r.sig]); } }
 let BAD = 0; const BADM = new Map(); for (const [k, a] of P) { a.sort((x, y) => x[5] - y[5] || x[6] - y[6] || x[0] - y[0]); for (let i = a.length - 1; i > 0; i--) if (a[i][7] === a[i - 1][7] && a[i][6] === a[i - 1][6]) a.splice(i, 1);
-  // impossible prints: more than 3x away from the median of the previous 5 accepted prints (past-only, like a live engine) are dropped
-  const ok = []; for (const r of a) { const w = ok.slice(-5).map((q) => q[1]).sort((x, y) => x - y), m = w[w.length >> 1]; if (w.length >= 3 && (r[1] > 3 * m || r[1] < m / 3)) { BAD++; BADM.set(k, (BADM.get(k) || 0) + 1); continue; } ok.push(r); } P.set(k, ok); }
+  // impossible prints: an ISOLATED print more than 3x away from the median of the 9 raw prints around it (4 before, 4 after) is dropped.
+  // A real move persists, so the median moves with it; a lone spike does not. (A past-only filter latched below fast genuine pumps.)
+  const ok = []; for (let j = 0; j < a.length; j++) { const w = a.slice(Math.max(0, j - 4), j + 5).map((q) => q[1]).sort((x, y) => x - y), m = w[w.length >> 1]; if (w.length >= 5 && (a[j][1] > 3 * m || a[j][1] < m / 3)) { BAD++; BADM.set(k, (BADM.get(k) || 0) + 1); continue; } ok.push(a[j]); } P.set(k, ok); }
 const best = (t) => Math.max(Number(t.high) || 0, Number(AM.get(t.id || t.buySig)?.after?.confHigh) || 0) / Number(t.entry);
 const ageB = (h) => h == null ? "?" : h < 2 ? "30m-2h" : h < 6 ? "2-6h" : h < 24 ? "6-24h" : h < 72 ? "1-3d" : h < 168 ? "3-7d" : h < 720 ? "7-30d" : h < 2160 ? "30-90d" : "90d+";
 // ---------- per-trade prepared data ----------
