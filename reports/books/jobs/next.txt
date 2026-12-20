@@ -1,1 +1,1 @@
-kq1481w burst_deploy.mjs DB 79c48ebf601b4efe27d600c53c5a03b31cbc3413 ec2b3d7
+bnb2251 bnb_remote.mjs DB deploy 159.223.121.179 bot
