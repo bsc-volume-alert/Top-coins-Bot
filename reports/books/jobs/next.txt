@@ -1,1 +1,1 @@
-jt003702 jd_daily.mjs DB 24
+kq1361w burst_hourly.mjs DB start
