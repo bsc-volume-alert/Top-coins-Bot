@@ -1,1 +1,1 @@
-kq1402w burst_younghist.mjs DB start 1000
+kq1403w burst_younghist.mjs DB status
