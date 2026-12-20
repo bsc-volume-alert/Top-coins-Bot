@@ -1,1 +1,1 @@
-bnb2071 bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail
+bnb2072 bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail
