@@ -1,1 +1,1 @@
-jl182624 jd_logger.mjs DB
+jt183709 jd_daily.mjs DB 24
