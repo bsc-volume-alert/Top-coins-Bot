@@ -1,0 +1,22 @@
+job bnb2071 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-20 01:22:06 UTC
+TOP 3 RUNNERS · last 1 h to 01:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 17
+1. BabyDoge · 4.50x (00:29 → high 00:37) · mc $4K → $17K · now 1.82x · vol $23K · 36 buyers · 52 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x669530134d3cbdfcaad632d356e19e1b36237777
+   GMGN now: top 10 23.4% · bundlers 5.0% · snipers hold 3.0% · bots 13.4% · trap 9.3% · insiders/rats 0.8% · dev holds 2.7% · fresh 3.1% · holders 57
+   creator 0x7ffe8a98: bought $100 · sold $0 · other launches 1 · name/ticker "Baby Doge Coin" / BabyDoge
+   buyers in the run (36 checked, $12486): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $11479 | EXPERIENCED wallets new to this coin 14 · $1007
+   X/Twitter: GMGN link elonmusk/status/1410529698497630212
+   early snipers (first 3 blocks) 3 wallets $159
+2. 發 · 3.72x (00:30 → high 00:31) · mc $3K → $10K · now 0.99x · vol $25K · 46 buyers · 52 min old · flap · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0x8d1393e6857058c13dcfa152fc25bb7638a17777
+   GMGN now: top 10 3.5% · bundlers 0.9% · snipers hold 2.4% · bots 2.7% · trap 0.4% · insiders/rats 0.4% · dev holds 0.0% · fresh 0.9% · holders 18
+   creator 0xef9fc31b: bought $68 · sold $0 · other launches 7 · name/ticker "一摸即發" / 發
+   buyers in the run (40 checked, $12263): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 19 · $11134 | EXPERIENCED wallets new to this coin 21 · $1129
+   X/Twitter: GMGN link fomo_zh/status/2134446181531168937
+   early snipers (first 3 blocks) 3 wallets $80
+3. 羊必射 · 3.14x (00:53 → high 00:58) · mc $3K → $8K · now 0.95x · vol $7K · 21 buyers · 29 min old · flap · CAUGHT: NO — signal refused — book suspended: momentum5 (owner 16 Dec 15:49 — signal recorded, not bought, not passed to another book) · 0x5e33066e1c72603a7e5713e0c402ac640ff77777
+   GMGN now: top 10 1.9% · bundlers 0.0% · snipers hold 0.0% · bots 0.5% · trap 0.4% · insiders/rats 0.3% · dev holds 0.0% · fresh 0.0% · holders 204
+   creator 0x90497450: bought $68 · sold $0 · other launches 1 · name/ticker "群号859596917" / 羊必射
+   buyers in the run (21 checked, $3693): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 12 · $3368 | EXPERIENCED wallets new to this coin 9 · $325
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 5 wallets $148
+
+finished 2026-12-20 01:22:10 UTC (exit 0)
