@@ -1,1 +1,1 @@
-kq1379w burst_hourly.mjs DB show
+kq1380w burst_xreplay.mjs DB all 2 1.5 solgrid
