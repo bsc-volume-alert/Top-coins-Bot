@@ -251,9 +251,15 @@ export class Trader {
     const now = this.now(), E = this.engine, sg = pos.sig, c = this.cfg;
     if (this.p || E.pos !== pos) return;
     if (!this.armed()) {
-      this.rec("signals.jsonl", { ...sg, armed: false, paper: !!c.paper && !sg.book });
-      if (c.paper && !sg.book) { pos.paper = true; return; }
-      return E.buyFailed("not armed", now);
+      const paper = !!c.paper && (!sg.book || !!c.paperBooks); /* 20 Dec 15:29 OWNER GO: paper trading for every book signal while not armed */
+      this.rec("signals.jsonl", { ...sg, armed: false, paper });
+      if (!paper) return E.buyFailed("not armed", now);
+      if (sg.book && c.filter && !sg.manual) { /* the SAME GMGN filter a real buy must pass — a paper buy the real bot would refuse proves nothing */
+        let refused = null; try { refused = await c.filter(sg); } catch (e) { refused = "check failed: " + String(e.message).slice(0, 80); }
+        if (E.pos !== pos) return;
+        if (refused) { this.rec("paper-skips.jsonl", { t: now, mint: sg.mint, why: "filter: " + refused, sigPrice: sg.price, book: sg.book ?? null, created: sg.created ?? null, gmgn: sg.gmgn ?? null }); return E.buyFailed("buy not sent: filter: " + refused + " (paper)", this.now()); } }
+      if (sg.book) { const B = c.paperBooks || ["A", "B"], pool = this.pool || this; pool.paperN = (pool.paperN || 0) + 1; pos.xb = B[(pool.paperN - 1) % B.length]; }
+      pos.paperFrom = this.now(); pos.paper = true; return;
     }
     const blocked = this.buyBlock(pos, null);
     if (blocked) return E.buyFailed(blocked, now);
@@ -398,8 +404,8 @@ export class Trader {
   /** PAPER (not armed, 13 Dec 2026): what the bot WOULD have done. Entry = the first trade print 250 ms or more after the signal (our real buys
    *  landed 143–277 ms after the decision); sale = the latest trade print 300 ms after the exit decision. Result = stake × price change − 0.0016 SOL
    *  (network fees, priority tips and the 0.5% order fee both ways, from tonight's real trades). Written to paper.jsonl, never mixed with real trades. */
-  async paperSell(pos, why) { const E = this.engine, c = this.cfg; await this.wait(300); const px = E.pos && E.pos.mint === pos.mint ? E.pos.lastRaw ?? E.pos.last : pos.lastRaw ?? pos.last; const now = this.now(), pct = px && pos.entry ? px / pos.entry - 1 : 0, pnl = c.stake * pct - c.paperFeeSol;
-    const info = this.info ? await Promise.resolve(this.info(pos.mint)).catch(() => null) : null, rec = { paper: true, t: pos.opened, fillT: pos.fillT, exitT: now, heldMs: now - pos.fillT, mint: pos.mint, sym: info?.sym ?? null, twitter: info?.twitter ?? null, created: info?.created ?? null, entry: pos.entry, high: pos.high ?? null, exitRef: pos.exitRef ?? null, sellPrice: px ?? null, pct: 100 * pnl / c.stake, pnl, why: pos.exitWhy || why, signal: pos.sig, landMs: pos.paperFillLagMs ?? null };
+  async paperSell(pos, why) { const E = this.engine, c = this.cfg; await this.wait(c.paperSellMs ?? 300); const px = E.pos && E.pos.mint === pos.mint ? E.pos.lastRaw ?? E.pos.last : pos.lastRaw ?? pos.last; const now = this.now(), pct = px && pos.entry ? px * (1 - (c.paperHaircut ?? 0)) / pos.entry - 1 : 0, pnl = c.stake * pct - c.paperFeeSol; /* 20 Dec: sale = latest trade 1.5 s after the decision, 2% below it (the model that matched our real sales) */
+    const info = this.info ? await Promise.resolve(this.info(pos.mint)).catch(() => null) : null, rec = { paper: true, t: pos.opened, fillT: pos.fillT, exitT: now, heldMs: now - pos.fillT, mint: pos.mint, sym: info?.sym ?? null, twitter: info?.twitter ?? null, created: info?.created ?? null, xb: pos.xb ?? null, entry: pos.entry, high: pos.high ?? null, exitRef: pos.exitRef ?? null, sellPrice: px ?? null, haircut: c.paperHaircut ?? 0, sellMs: c.paperSellMs ?? 300, pct: 100 * pnl / c.stake, pnl, why: pos.exitWhy || why, signal: pos.sig, landMs: pos.paperFillLagMs ?? null };
     this.rec("paper.jsonl", rec); this.log(`[burst] PAPER ${pos.mint.slice(0, 6)}: ${pnl >= 0 ? "+" : ""}${pnl.toFixed(5)} SOL (${rec.pct.toFixed(1)}%) · ${rec.why}`); if (E.pos && E.pos.mint === pos.mint) E.closed(pnl, now, { paper: true }); }
   async settle(p, sold, bal, note) {
     if (this.p !== p) return;

@@ -131,7 +131,7 @@ test("duplicate replay, own orders and dust never create a qualifying tenth buye
 });
 
 test("unknown and young coins, a capped feed and invalid modes never dispatch", () => {
-  for (const cr of [undefined, null, 0, NaN, NOW - 1799999]) {
+  for (const cr of [undefined, null, 0, NaN, NOW - 299999]) { /* owner 20 Dec: minimum age 5 minutes */
     const w = setup();
     w.pool.ageOf = () => cr;
     w.burst();
