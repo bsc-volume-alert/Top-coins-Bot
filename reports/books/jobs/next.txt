@@ -1,1 +1,1 @@
-kq1405w burst_youngsim.mjs DB
+kq1406w burst_hourly.mjs DB start
