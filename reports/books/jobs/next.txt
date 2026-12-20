@@ -1,1 +1,1 @@
-kq1472w burst_gmgnok.mjs DB
+kq1473w burst_check.mjs DB
