@@ -99,7 +99,7 @@ export class Trader {
        Entry = the first trade print ≥250 ms after the signal (engine.mark); sale = the latest print 300 ms after the exit decision, minus this coin's own
        simulated round-trip loss (fees + price impact, measured from our wallet just now) and $0.06 network fees. Written to paper*.jsonl only. */
       const w4 = this.cfg.features ? (() => { try { return this.cfg.features(mint, sg.recv ?? now); } catch { return null; } })() : null;
-      Object.assign(pos, { paper: true, paperFrom: Date.now(), paperSim: sim.lossPct, paperRoute: rt.route, w4 });
+      Object.assign(pos, { paper: true, paperFrom: Date.now(), paperSim: sim.lossPct, paperRoute: rt.route, w4 }); this.engine.bought(mint, Date.now()); /* 20 Dec 21:25 fault fix: paper obeys the same once-per-coin-per-day and hourly limits as a real buy (BIBI was paper-bought 4 times) */
       this.rec("paper-open.jsonl", { t: Date.now(), mint, sym: this.tokenRow(mint)?.symbol || null, book: sg.early ? sg.book + "+early" : sg.book, early: sg.early || undefined, created: sg.created ?? null, sigPrice: sg.price, route: rt.route, simLossPct: sim.lossPct, w4 });
       if (this.p === p) this.p = null; this.log(`[bnb] PAPER BUY ${this.tokenRow(mint)?.symbol || mint.slice(0, 8)} · ${sg.book}${sg.early ? "+early" : ""}${w4?.all4 ? " · 4-way" : ""}`);
       setTimeout(() => { if (this.engine.pos === pos && pos.entry == null) this.engine.buyFailed("paper: no trade print in 5 min after the signal"); }, 300e3); return null; }
