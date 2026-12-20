@@ -1,1 +1,1 @@
-kq1461w burst_check.mjs DB
+kq1462w burst_paper.mjs DB all
