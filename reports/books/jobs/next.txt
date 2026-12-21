@@ -1,1 +1,1 @@
-bnb253410102 bnb_remote.mjs DB bnbrun 159.223.121.179 coinlog.mjs 0xe9b4128e19
+bnb2537 bnb_remote.mjs DB bnbrun 159.223.121.179 pxcheck.mjs 0xe9b4128e19 40
