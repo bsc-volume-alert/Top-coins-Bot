@@ -1,0 +1,34 @@
+job bnb2300 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-21 00:21:34 UTC
+TOP 5 RUNNERS · last 1 h to 00:21 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 9
+1. Capybara · 3.02x (23:23 → high 23:33) · mc $6K → $17K · now 1.05x · vol $8K · 24 buyers · 57.3 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x77e59957efa4509639726bc7c4865994fbc57777
+   GMGN now: top 10 26.5% · bundlers 6.7% · snipers hold 0.0% · bots 16.6% · trap 1.3% · insiders/rats 0.9% · dev holds 0.0% · fresh 8.1% · holders 195
+   creator 0x06c5b714: bought $427 · sold $0 · other launches 662 · name/ticker "Capybaracoin" / Capybara
+   buyers in the run (24 checked, $3957): RETURNING (bought this coin before) 17 · $3683 — of them EXISTING HOLDERS adding while still holding 17 · $3683 | FRESH new wallets 1 · $84 | EXPERIENCED wallets new to this coin 6 · $190
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 5 wallets $833
+2. 活出个羊来 · 1.28x (23:23 → high 00:04) · mc $32K → $41K · now 1.26x · vol $9K · 65 buyers · 31.8 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x3b441885bf0935ee23c99091c9b3e4cee1d77777
+   GMGN now: top 10 20.3% · bundlers 1.0% · snipers hold 0.0% · bots 3.3% · trap 0.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 7.9% · holders 43297
+   creator 0x90497450: bought $364 · sold $0 · other launches 7 · name/ticker "活出个样来" / 活出个羊来
+   buyers in the run (40 checked, $3452): RETURNING (bought this coin before) 21 · $2317 — of them EXISTING HOLDERS adding while still holding 20 · $2218 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 19 · $1135
+   X/Twitter: GMGN link hawking197428/status/1235939194830110721
+   early snipers (first 3 blocks) 4 wallets $473
+3. 迎春羊 · 1.25x (23:21 → high 00:15) · mc $713K → $892K · now 1.21x · vol $6K · 31 buyers · 191.3 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xc73c6f62f2028f849eaf81d2ac15d929d42a7777
+   GMGN now: top 10 7.3% · bundlers 0.0% · snipers hold 0.0% · bots 1.1% · trap 31.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.8% · holders 144856
+   creator 0x90497450: bought $0 · sold $0 · other launches 4 · name/ticker "销毁王 迎春羊" / 迎春羊
+   buyers in the run (31 checked, $4819): RETURNING (bought this coin before) 21 · $4081 — of them EXISTING HOLDERS adding while still holding 20 · $4079 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 10 · $738
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 0 wallets $0
+4. 我踏羊来了 · 1.23x (23:21 → high 00:07) · mc $214K → $262K · now 1.04x · vol $12K · 49 buyers · 113.3 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x34445d3e72b594bcbb9724cd9b8d5997fc227777
+   GMGN now: top 10 16.1% · bundlers 0.0% · snipers hold 0.0% · bots 3.3% · trap 18.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.5% · holders 5457
+   creator 0x90497450: bought $863 · sold $0 · other launches 2 · name/ticker "我踏羊来了QQ:1053747152" / 我踏羊来了
+   buyers in the run (40 checked, $5659): RETURNING (bought this coin before) 26 · $3701 — of them EXISTING HOLDERS adding while still holding 26 · $3701 | FRESH new wallets 1 · $90 | EXPERIENCED wallets new to this coin 13 · $1868
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 8 wallets $1140
+5. 暴利雪球 · 1.18x (23:21 → high 00:20) · mc $225K → $266K · now 1.16x · vol $16K · 49 buyers · 11.6 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x40efac9e463beb46ddae96522797a57dfe1c7777
+   GMGN now: top 10 46.8% · bundlers 1.0% · snipers hold 0.1% · bots 2.2% · trap 61.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.7% · holders 1025
+   creator 0x03c2f7f7: bought $7502 · sold $0 · other launches 1 · name/ticker "社区交流：11243345198" / 暴利雪球
+   buyers in the run (40 checked, $7026): RETURNING (bought this coin before) 22 · $2650 — of them EXISTING HOLDERS adding while still holding 22 · $2650 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 18 · $4376
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 24 wallets $11053
+
+finished 2026-12-21 00:21:50 UTC (exit 0)
