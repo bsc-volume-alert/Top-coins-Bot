@@ -50,9 +50,34 @@ const walletRead = (mint, tEnd) => { const t0 = tEnd - 60e3; let b = 0, s = 0, p
   let fresh = 0; for (const w of buyers) if (!w4Prev.get(mint, w, t0)) fresh++;
   const o = { newWallets: fresh, buyers: buyers.size, netUsd: +(b - s).toFixed(0), volUsd: +(b + s).toFixed(0), pricePct: p0 && p1 ? +((p1 / p0 - 1) * 100).toFixed(1) : null, pressure: b + s > 0 ? +((100 * b) / (b + s)).toFixed(1) : null };
   o.all4 = o.newWallets >= 5 && o.netUsd > 0 && (o.pricePct ?? 0) >= 10 && (o.pressure ?? 0) >= 60; return o; };
+/* 21 Dec 2026 15:45 OWNER "go": NEW WALLETS exit for PAPER positions (the Solana new-wallet philosophy; Solana's 15 SOL / 6 SOL × the bot's $57) —
+   it replaces the 3-minute selling rule (paper 24 h: that rule −$8.36 on 44 trades; it sold NB at 1.78x → 45x, VOYAGE 1.56x → 68x, 鳄小将 1.71x → 35x).
+   A NEW wallet = one that had never traded this coin before the window being measured.
+   · at 2 min after our buy: 10+ new wallets have bought since our buy — otherwise sell
+   · from 2 min, every second, over the last 3 min: 8+ new wallets AND $800+ bought by them = HOLD (no price exit except the 65% stop);
+     otherwise sell when the price is under our buy price, or 20% or more off its high
+   · at 5 min: net buying since our buy (every wallet, bought − sold USD) is +$350 or more — otherwise sell
+   · unchanged: 65% stop below our buy, 35% off the high once 3x, sell after 60 s with no trades. */
+const NW = { at2Ms: 120e3, min2: 10, winMs: 180e3, holdNew: 8, holdUsd: 800, offHigh: 0.2, at5Ms: 300e3, net5: 350 };
+const nwFirstQ = db.prepare("SELECT trader, MIN(ts_ms) f FROM trades WHERE token=? AND ts_ms<? GROUP BY trader"), nwRowsQ = db.prepare("SELECT n, li, ts_ms, side, trader, usd FROM trades WHERE token=? AND ts_ms>=? ORDER BY ts_ms");
+function nwSync(p) { let s = p.nwS; if (!s) { s = p.nwS = { first: new Map(), rows: [], keys: new Map(), lastTs: p.fillT - 3000 }; for (const r of nwFirstQ.all(p.mint, p.fillT - 3000)) s.first.set(r.trader, r.f); }
+  for (const r of nwRowsQ.all(p.mint, s.lastTs - 5000)) { const k = r.n + ":" + r.li; if (s.keys.has(k)) continue; s.keys.set(k, r.ts_ms); if (!s.first.has(r.trader)) s.first.set(r.trader, r.ts_ms);
+    s.rows.push({ t: r.ts_ms, buy: r.side === "buy" || r.side === 1 || r.side === "1", w: r.trader, u: Number(r.usd) || 0 }); if (r.ts_ms > s.lastTs) s.lastTs = r.ts_ms; }
+  if (s.keys.size > 20000) for (const [k, t] of s.keys) { if (t >= s.lastTs - 10000) break; s.keys.delete(k); } return s; }
+function nwRead(s, t0, t1) { const nb = new Map(); let b = 0, sv = 0; for (const r of s.rows) { if (r.t < t0 || r.t > t1) continue; if (r.buy) { b += r.u; if ((s.first.get(r.w) ?? 0) >= t0) nb.set(r.w, (nb.get(r.w) || 0) + r.u); } else sv += r.u; }
+  let nu = 0; for (const u of nb.values()) nu += u; return { newW: nb.size, newUsd: nu, net: b - sv }; }
+setInterval(() => { const now = Date.now(); for (const e of engine.engines) { const p = e.pos; if (!p || !p.paper || !p.nw || p.entry == null || !p.fillT || p.exiting || p.retryAt || p.hold) continue;
+  try { const s = nwSync(p), age = now - p.fillT, from = p.fillT - 3000; p.nwLog ||= {}; if (age < NW.at2Ms) continue; const say = (m) => e.exit("NEW WALLETS: " + m, p.last, now);
+    if (!p.nw2) { p.nw2 = true; const r = nwRead(s, from, now); p.nwLog.at2 = { newW: r.newW, newUsd: Math.round(r.newUsd), net: Math.round(r.net) }; if (r.newW < NW.min2) { say(`${r.newW} new wallets in the first 2 min (needs ${NW.min2})`); continue; } }
+    if (age >= NW.at5Ms && !p.nw5) { p.nw5 = true; const r = nwRead(s, from, now); p.nwLog.at5 = { newW: r.newW, newUsd: Math.round(r.newUsd), net: Math.round(r.net) }; if (r.net < NW.net5) { say(`net buying $${Math.round(r.net)} by 5 min (needs +$${NW.net5})`); continue; } }
+    const r = nwRead(s, now - NW.winMs, now), hold = r.newW >= NW.holdNew && r.newUsd >= NW.holdUsd; p.nwHold = hold; p.nwLog.last = { newW: r.newW, newUsd: Math.round(r.newUsd), hold };
+    if (hold || !(p.sinceFill >= 3)) continue; const hi = p.high ?? p.entry;
+    if (p.last < p.entry) say(`new-wallet buying faded (${r.newW} new · $${Math.round(r.newUsd)} in 3 min) and the price is under our buy`);
+    else if (p.last <= hi * (1 - NW.offHigh)) say(`new-wallet buying faded (${r.newW} new · $${Math.round(r.newUsd)} in 3 min) and the price is 20% off its high`);
+    if (p.nw5 && s.rows.length > 20000) s.rows = s.rows.filter((x) => x.t >= now - 400e3); } catch (err) { log("[nw] " + err.message); } } }, 1000);
 const GM = new Gmgn({ key: env.GMGN_API_KEY || "", file: DATA + "/gmgn.jsonl", log });
 let wallet = null, sender = null; try { if (existsSync(WALLET_FILE)) { wallet = loadWallet(); sender = new Sender(wallet, log); } } catch (e) { alert("wallet file unreadable — no trading: " + e.message.slice(0, 80)); }
-if (wallet) { engine.addTraders((e, k) => new Trader({ wallet, sender, engine: e, dir: DATA, flag: DIR + "/LIVE", log, gmgn: GM, tokenRow: freshRow, cfg: { posFile: k ? `position-${k + 1}.json` : "position.json", paper: PAPER, features: walletRead } })); log("[bnb] positions: " + (await engine.init())); }
+if (wallet) { engine.addTraders((e, k) => new Trader({ wallet, sender, engine: e, dir: DATA, flag: DIR + "/LIVE", log, gmgn: GM, tokenRow: freshRow, cfg: { posFile: k ? `position-${k + 1}.json` : "position.json", paper: PAPER, features: walletRead, minPressure: Number(env.BNB_PAPER_MIN_PRESSURE ?? 60), nwExit: env.BNB_PAPER_NW !== "off", dropSlowEarly: true, paperStakes: [50, 100] /* owner 21 Dec 15:45 "go" — paper only */ } })); log("[bnb] positions: " + (await engine.init())); }
 else for (const e of engine.engines) e.onBuy = () => e.buyFailed("no wallet on the server yet — signal recorded only");
 { const paperTick = () => { PAPER_ON = PAPER && !!wallet && !engine.traders?.[0]?.armed?.(); engine.paperMode = PAPER_ON; /* paper results never touch the day-loss limit */ }; paperTick(); setInterval(paperTick, 5000); }
 /* 16 Dec 12:30 fix: a restart wiped today's limits (coins bought again, day loss reset) — rebuild them from today's real buys and sales */

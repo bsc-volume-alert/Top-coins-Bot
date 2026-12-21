@@ -83,6 +83,9 @@ export class Trader {
     if (this.paused || this.tx.stuck) return this.engine.buyFailed("wallet paused: " + (this.paused || this.tx.stuck));
     this.p = { mint, state: "checking", signal: sg, t0: now, created: sg.created ?? null, stakeUsd: this.cfg.stakeUsd }; const p = this.p;
     const fail = (why, extra = {}) => { this.rec("orders.jsonl", { kind: "buy-refused", mint, t: Date.now(), why, book: sg.early ? sg.book + "+early" : sg.book, early: sg.early ? sg.early : undefined, ...extra }); if (this.p === p) this.p = null; this.engine.buyFailed("not sent: " + why); return null; };
+    /* 21 Dec 2026 15:45 OWNER "go": drop the slow+early book (paper 24 h: 19 trades, 3 won, −$9.50). A young coin's slow signal still buys if another
+       book also matched it (that book's name is used); a slow-only signal on a coin under 30 min is refused. Older coins' slow book is unchanged. */
+    if (sg.early && sg.book === "slow" && this.cfg.dropSlowEarly) { const other = (sg.matches || []).find((b) => b !== "slow" && !this.engine.suspended?.has?.(b)); if (!other) return fail("slow+early book dropped (owner 21 Dec)"); sg.book = other; }
     const rt = await this.routeOf(mint, true); if (!rt.route) return fail(rt.why); p.route = rt.route; p.pool = rt.pool ?? null; p.spender = rt.spender;
     if (!(px.bnb > 0)) return fail("BNB price unknown"); const stakeWei = BigInt(Math.round((this.cfg.stakeUsd / px.bnb) * 1e18)); const armed = this.armed(), paper = !armed && !!this.cfg.paper; await this.refreshBal();
     if (armed && !(this.balWei >= stakeWei + BigInt(Math.round(this.cfg.reserveBnb * 1e18)))) return fail(`wallet too low (${this.bal?.toFixed(4)} BNB; needs stake + ${this.cfg.reserveBnb} BNB for fees)`);
@@ -99,7 +102,14 @@ export class Trader {
        Entry = the first trade print ≥250 ms after the signal (engine.mark); sale = the latest print 300 ms after the exit decision, minus this coin's own
        simulated round-trip loss (fees + price impact, measured from our wallet just now) and $0.06 network fees. Written to paper*.jsonl only. */
       const w4 = this.cfg.features ? (() => { try { return this.cfg.features(mint, sg.recv ?? now); } catch { return null; } })() : null;
-      Object.assign(pos, { paper: true, paperFrom: Date.now(), paperSim: sim.lossPct, paperRoute: rt.route, w4 }); this.engine.bought(mint, Date.now()); /* 20 Dec 21:25 fault fix: paper obeys the same once-per-coin-per-day and hourly limits as a real buy (BIBI was paper-bought 4 times) */
+      /* 21 Dec 2026 15:45 OWNER "go" (paper 24 h: buy pressure 60%+ → +$18.00 on 39 trades, under 60% → −$12.18 on 17): skip a paper buy when buy USD
+         was under 60% of all USD traded on the coin in the 60 s before the signal. */
+      if (this.cfg.minPressure > 0 && w4 && !((w4.pressure ?? 0) >= this.cfg.minPressure)) return fail(`buy pressure ${w4.pressure ?? 0}% in the 60 s before the signal (needs ${this.cfg.minPressure}%+)`, { w4, paper: true });
+      Object.assign(pos, { paper: true, paperFrom: Date.now(), paperSim: sim.lossPct, paperRoute: rt.route, w4, nw: !!this.cfg.nwExit });
+      /* 21 Dec 15:45 OWNER: "do different parameters… $50 and $100 per coin as well" — the same buy→sell simulation from our wallet at $50 and $100
+         (the simulation funds the wallet itself), so each paper trade also carries that size's own round-trip loss (fees + price impact). */
+      if (this.cfg.paperStakes?.length) { pos.paperSims = {}; for (const usd of this.cfg.paperStakes) { const w = BigInt(Math.round((usd / px.bnb) * 1e18));
+        sellCheck({ route: rt.route, token: mint, wallet: this.address, stakeWei: w }).then((r) => { pos.paperSims[usd] = r?.ok ? { lossPct: r.lossPct, tokensOut: r.tokensOut } : { fail: r?.reason || "no answer" }; }).catch(() => { pos.paperSims[usd] = { fail: "error" }; }); } } this.engine.bought(mint, Date.now()); /* 20 Dec 21:25 fault fix: paper obeys the same once-per-coin-per-day and hourly limits as a real buy (BIBI was paper-bought 4 times) */
       this.rec("paper-open.jsonl", { t: Date.now(), mint, sym: this.tokenRow(mint)?.symbol || null, book: sg.early ? sg.book + "+early" : sg.book, early: sg.early || undefined, created: sg.created ?? null, sigPrice: sg.price, route: rt.route, simLossPct: sim.lossPct, w4 });
       if (this.p === p) this.p = null; this.log(`[bnb] PAPER BUY ${this.tokenRow(mint)?.symbol || mint.slice(0, 8)} · ${sg.book}${sg.early ? "+early" : ""}${w4?.all4 ? " · 4-way" : ""}`);
       setTimeout(() => { if (this.engine.pos === pos && pos.entry == null) this.engine.buyFailed("paper: no trade print in 5 min after the signal"); }, 300e3); return null; }
@@ -137,7 +147,11 @@ export class Trader {
     const ratio = pxNow > 0 && pos.entry > 0 ? pxNow / pos.entry : 1, loss = Math.max(0, pos.paperSim ?? 3) / 100, pnlUsd = this.cfg.stakeUsd * (ratio * (1 - loss) - 1) - 0.06, sg = pos.sig || {};
     const rec = { paper: true, t: pos.opened, fillT: pos.fillT, exitT: now, heldMs: pos.fillT ? now - pos.fillT : null, mint: pos.mint, sym: this.tokenRow(pos.mint)?.symbol || null, created: sg.created ?? null, book: sg.early ? sg.book + "+early" : sg.book,
       early: sg.early || undefined, entry: pos.entry, high: pos.high ?? null, sellPrice: pxNow ?? null, highX: pos.high && pos.entry ? +(pos.high / pos.entry).toFixed(2) : null, simLossPct: pos.paperSim ?? null, route: pos.paperRoute ?? null,
-      pnlUsd: +pnlUsd.toFixed(3), pct: +((100 * pnlUsd) / this.cfg.stakeUsd).toFixed(1), why: pos.exitWhy || why, landMs: pos.paperFillLagMs ?? null, w4: pos.w4 ?? null, sigPrice: sg.price ?? null };
+      pnlUsd: +pnlUsd.toFixed(3), pct: +((100 * pnlUsd) / this.cfg.stakeUsd).toFixed(1), why: pos.exitWhy || why, landMs: pos.paperFillLagMs ?? null, w4: pos.w4 ?? null, sigPrice: sg.price ?? null, nw: pos.nwLog ?? undefined };
+    /* $50 / $100 what-if: same entry and sale prices, that size's own simulated round-trip loss, same $0.06 fees. null = that size's simulation failed
+       or had not answered (the coin could not take that size at the time). */
+    if (pos.paperSims) { rec.stakes = {}; for (const [usd, s] of Object.entries(pos.paperSims)) rec.stakes[usd] = s?.lossPct != null ? { lossPct: s.lossPct, pnlUsd: +(Number(usd) * (ratio * (1 - Math.max(0, s.lossPct) / 100) - 1) - 0.06).toFixed(2) } : { fail: s?.fail || "no answer" };
+      for (const usd of this.cfg.paperStakes || []) rec.stakes[usd] ??= { fail: "simulation still running at the sale" }; }
     this.rec("paper.jsonl", rec); this.log(`[bnb] PAPER SOLD ${rec.sym || pos.mint.slice(0, 8)}: ${pnlUsd >= 0 ? "+" : ""}$${pnlUsd.toFixed(2)} (${rec.pct}%) · ${rec.why}`);
     if (E.pos && E.pos.mint === pos.mint) E.closed(pnlUsd / 57, now, { paper: true, pnlUsd }); }
   async onSell(pos, why, part = 1) { if (pos?.paper) return part >= 1 ? this.paperSell(pos, why) : undefined; const p = this.p; if (!p) { if (part >= 1 && this.engine.pos) this.engine.closed(0, Date.now(), { note: "no position record" }); return; }

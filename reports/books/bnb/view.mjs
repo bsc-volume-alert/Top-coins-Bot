@@ -23,7 +23,8 @@ const aCache = new Map(); function afterSale(trades, now) { const d = q(), out =
 function state() { const now = Date.now(); let live = {}; try { live = JSON.parse(readFileSync(DATA + "/live.json", "utf8")); } catch {}
   const trades = jsonl("trades.jsonl"), orders = jsonl("orders.jsonl", 2000), xlinks = jsonl("xlinks.jsonl", 300);
   const toks = [...(live.fast || []).slice(0, 5).map((c) => c.token), ...(live.opens || []).map((o) => o.mint), ...trades.slice(-60).map((r) => r.mint), ...xlinks.slice(-30).map((l) => l.token)];
-  return { now, live, trades, orders, after: afterSale(trades.slice(-200), now), xlinks, xlinkPx: linkPx(xlinks.slice(-30)), changes: changes(toks, now) }; }
+  const paper = jsonl("paper.jsonl").map((r) => ({ ...r, id: "p:" + r.mint + ":" + r.exitT })); /* owner 21 Dec 15:45: paper box with $3 / $50 / $100 */
+  return { now, live, trades, orders, paper, paperAfter: afterSale(paper.slice(-60), now), after: afterSale(trades.slice(-200), now), xlinks, xlinkPx: linkPx(xlinks.slice(-30)), changes: changes(toks, now) }; }
 http.createServer((req, res) => { const u = new URL(req.url, "http://x");
   if (u.pathname === "/health") { res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify({ ok: true })); }
   if (!KEY) { res.writeHead(503); return res.end("no site key on the server — page closed"); }
