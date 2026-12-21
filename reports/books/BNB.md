@@ -296,3 +296,7 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - slow+early dropped (a young coin's slow signal buys only if another book also matched).
 - $50 / $100 what-if: at each paper buy the same buy→sell simulation runs at $50 and $100 (own round-trip loss incl. price impact); paper.jsonl rec.stakes. Website: PAPER box ($3/$50/$100 × 1/4/8/12/24 h/ALL) after the real profit box, NEW WALLETS exit box, Paper trades table after Completed trades (sealed order kept).
 - Before the switch (24 h to 15:53): 60 paper trades, 17 won, +$3.03. Two open paper positions (0x46d55f…, FAIR) were dropped by the restart without a sale record.
+
+## 21 Dec 2026 20:23 UK — the BNB meme day has a clear quiet window (volhours.mjs)
+- USD traded per UK hour (Flap + V2 WBNB, priced trades): busy 01:00–16:00 UK ($0.5–2.0M/h, 500–960 new coins/h); quiet 17:00–23:00 UK ($0.03–0.34M/h, 100–340 new coins/h). Same on 20 Dec (18:00–23:00 $138–338K/h) and 21 Dec (18:00 $164K, 19:00 $131K, 20:00 partial $33K). = China night (01:00–07:00 Beijing).
+- So signals and paper trades are expected to dry up in the UK evening; zero paper buys 16:30–20:23 on 21 Dec was the market, not a fault.

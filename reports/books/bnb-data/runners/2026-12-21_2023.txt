@@ -1,0 +1,28 @@
+job bnb2511 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-21 20:23:31 UTC
+TOP 5 RUNNERS · last 1 h to 20:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 4
+1. Alpine · 2.13x (19:44 → high 19:44) · mc $3K → $5K · now 0.93x · vol $6K · 23 buyers · 39 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xb4bdd49f1c2f86cc3bc4e325e841680ec9897777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 5.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 3
+   creator 0xa1b94b02: bought $103 · sold $179 · other launches 1 · name/ticker "Alpine" / Alpine
+   buyers in the run (23 checked, $3184): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 11 · $2582 | EXPERIENCED wallets new to this coin 12 · $602
+   X/Twitter: GMGN link UseAlpine/status/2135098867674976590 · site [url]
+   early snipers (first 3 blocks) 9 wallets $1283
+2. ZERO · 1.64x (19:23 → high 19:48) · mc $7K → $11K · now 0.37x · vol $6K · 48 buyers · 1.3 h old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xfcc667095b8a453cc6b40e744591b0d11a748888
+   GMGN now: top 10 0.3% · bundlers 0.0% · snipers hold 0.0% · bots 0.1% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 8
+   creator 0xfa55dd81: bought $153 · sold $174 · other launches 1 · name/ticker "ZEROLINE" / ZERO
+   buyers in the run (40 checked, $1570): RETURNING (bought this coin before) 34 · $1223 — of them EXISTING HOLDERS adding while still holding 34 · $1223 | FRESH new wallets 1 · $2 | EXPERIENCED wallets new to this coin 5 · $345
+   X/Twitter: GMGN link zeroline_gg · site [url] · telegram yes
+   early snipers (first 3 blocks) 1 wallets $153
+3. BIBI · 1.49x (19:24 → high 19:50) · mc $74K → $110K · now 1.12x · vol $12K · 49 buyers · 74.8 h old · v2 · CAUGHT: NO — signal refused — already bought 1 times today · 0xa7759cb35cdc7c021b4788da2576b819cea67777
+   GMGN now: top 10 29.1% · bundlers 7.9% · snipers hold 0.0% · bots 59.4% · trap 29.8% · insiders/rats 0.3% · dev holds 0.0% · fresh 5.0% · holders 524
+   creator 0x96919491: bought $323 · sold $0 · other launches 5 · name/ticker "BIBI" / BIBI
+   buyers in the run (40 checked, $5636): RETURNING (bought this coin before) 24 · $4189 — of them EXISTING HOLDERS adding while still holding 23 · $4143 | FRESH new wallets 1 · $157 | EXPERIENCED wallets new to this coin 15 · $1290
+   X/Twitter: GMGN link binancebibibsc_ · site [url]
+   early snipers (first 3 blocks) 5 wallets $243
+4. 建 · 1.01x (19:23 → high 19:24) · mc $204K → $205K · now 0.73x · vol $12K · 54 buyers · 101.8 h old · v2 · CAUGHT: NO — signal refused — already bought 1 times today · 0x937f51b3761b85176f4317157d7b5111a3207777
+   GMGN now: top 10 17.6% · bundlers 23.7% · snipers hold 0.0% · bots 41.2% · trap 14.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 7.8% · holders 895
+   creator 0x84777f88: bought $131 · sold $0 · other launches 71 · name/ticker "Build" / 建
+   buyers in the run (40 checked, $4067): RETURNING (bought this coin before) 33 · $3794 — of them EXISTING HOLDERS adding while still holding 33 · $3794 | FRESH new wallets 3 · $96 | EXPERIENCED wallets new to this coin 4 · $177
+   X/Twitter: GMGN link grok/status/2133571643075072095
+   early snipers (first 3 blocks) 4 wallets $203
+
+finished 2026-12-21 20:23:40 UTC (exit 0)
