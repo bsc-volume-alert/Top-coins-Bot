@@ -1,1 +1,1 @@
-bnb2458 bnb_remote.mjs DB bnbrun 159.223.121.179 pxcheck.mjs 0x937f51b376 90
+bnb2460 bnb_remote.mjs DB deploy 159.223.121.179 bot
