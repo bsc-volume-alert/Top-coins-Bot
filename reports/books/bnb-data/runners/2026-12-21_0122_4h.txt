@@ -1,0 +1,34 @@
+job bnb2311 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-21 01:22:33 UTC
+TOP 5 RUNNERS · last 4 h to 01:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 39
+1. MOONCAT · 15.46x (00:59 → high 01:10) · mc $3K → $43K · now 5.38x · vol $113K · 322 buyers · 23 min old · v2 · CAUGHT: PAPER — ×1 — momentum5+early +$0.01 (high 2.25x, selling +33% over buying for 3 min) · 0x80c5c3e6d1fe5a5f0a130db5749eb88fb6497777
+   GMGN now: top 10 17.8% · bundlers 4.0% · snipers hold 0.0% · bots 38.9% · trap 13.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 6.0% · holders 271
+   creator 0x7eb19638: bought $269 · sold $0 · other launches 1109 · name/ticker "Mooncat" / MOONCAT
+   buyers in the run (40 checked, $31337): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $30012 | EXPERIENCED wallets new to this coin 13 · $1325
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 2 wallets $269
+2. MOON · 9.83x (00:59 → high 01:00) · mc $4K → $35K · now 0.50x · vol $37K · 117 buyers · 23 min old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x3cd03c642b5be9c6a2435c434ecee8c286587777
+   GMGN now: top 10 7.5% · bundlers 0.0% · snipers hold 20.7% · bots 2.1% · trap 1.8% · insiders/rats 1.8% · dev holds 0.0% · fresh 0.0% · holders 22
+   creator 0x9ea1cab4: bought $1122 · sold $0 · other launches 184 · name/ticker "moon" / MOON
+   buyers in the run (40 checked, $13523): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 17 · $9051 | EXPERIENCED wallets new to this coin 23 · $4471
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 10 wallets $3508
+3. 月亮猫 · 7.64x (01:00 → high 01:06) · mc $3K → $20K · now 0.95x · vol $33K · 32 buyers · 22 min old · flap · CAUGHT: PAPER — ×1 — momentum5+early $-0.91 (high 1.3x, selling +68% over buying for 3 min) · 0x350ea5268f25777070bf73b854a4a09dbc377777
+   GMGN now: top 10 1.7% · bundlers 0.0% · snipers hold 0.0% · bots 1.4% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 15
+   creator 0x286b5583: bought $135 · sold $0 · other launches 216 · name/ticker "月亮猫" / 月亮猫
+   buyers in the run (32 checked, $16933): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 19 · $15931 | EXPERIENCED wallets new to this coin 13 · $1001
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 2 wallets $272
+4. MOONCAT · 5.68x (00:59 → high 01:00) · mc $3K → $16K · now 0.89x · vol $30K · 35 buyers · 23 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xef8fa817e535b4747afc3af40498e2df4b177777
+   GMGN now: top 10 0.3% · bundlers 0.0% · snipers hold 2.0% · bots 0.3% · trap 0.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 8
+   creator 0xe83e8c79: bought $269 · sold $0 · other launches 78 · name/ticker "Mooncat" / MOONCAT
+   buyers in the run (35 checked, $15284): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 23 · $14072 | EXPERIENCED wallets new to this coin 12 · $1211
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 3 wallets $1158
+5. BURN · 3.77x (22:02 → high 22:03) · mc $3K → $10K · now 0.91x · vol $17K · 59 buyers · 3.3 h old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xd16b1355659868cce031bb3afd675efe92fd7777
+   GMGN now: top 10 4.0% · bundlers 0.0% · snipers hold 0.0% · bots 0.6% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 19
+   creator 0x90497450: bought $45 · sold $0 · other launches 9 · name/ticker "BURN" / BURN
+   buyers in the run (40 checked, $7323): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 14 · $5243 | EXPERIENCED wallets new to this coin 26 · $2080
+   X/Twitter: GMGN link burndotwatch/status/2134771220008841505 · site [url]
+   early snipers (first 3 blocks) 16 wallets $2504
+
+finished 2026-12-21 01:22:39 UTC (exit 0)

@@ -263,3 +263,9 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - Wallets four-way (Solana NEWSBURST 20 Dec 13:10), recorded on every paper buy over the 60 s before it: new wallets (never traded this coin before), net USD in, price change, buy pressure, volume; all4 = 5+ new AND net > 0 AND +10% AND pressure ≥60%. RECORD ONLY. Solana's replay: the four together doubled the 5x rate (15% vs 7%) but still lost (bought high) — so this is measured, not trusted.
 - Report: bnb/paperrep.mjs [hours] — by book, age, four-way, exits, refusals.
 - Context before the switch: wallet 0.0096 BNB since ~12:00 19 Dec; 19 Dec −$8.27 (7 trades, 0 won); the low wallet refused real signals incl. 法华经 67x, QRL 41x, 活出个羊 39x, 赚一个太羊 24x (held) and 祥绵绵 90x, 星星人 48x, 喜羊羊 48x/16x, STARX 18x, ZC 23x (crashed after).
+
+## 21 Dec 2026 01:22 UK — paper finding: the "MOON" wave and the exit
+- 00:59–01:00 four coins of one theme launched/ran in the same minute, all FRESH-wallet money: MOONCAT (v2) 15.5x ($30K of $31K from 27 fresh wallets), MOON 9.8x, 月亮猫 7.6x, MOONCAT (flap copy) 5.7x. Only the v2 MOONCAT held (5x an hour later); the other three are back at 0.5–0.96x.
+- Paper caught MOONCAT (momentum5+early): high 2.25x after our buy, sold by the 3-min flow rule (selling +33% over buying) at +$0.01 — the coin then went on to 15x. Paper caught 月亮猫 too: −$0.91.
+- This is the exit case the owner's Solana new-wallets hold rule targets (hold while new-wallet money keeps flowing). Evidence for the pending NEW WALLETS paper book (asked 20:17, waiting for go).
+- Paper since 19:02: 8 trades, 1 won (+$0.01), −$4.03.
