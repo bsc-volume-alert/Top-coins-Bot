@@ -269,3 +269,10 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - Paper caught MOONCAT (momentum5+early): high 2.25x after our buy, sold by the 3-min flow rule (selling +33% over buying) at +$0.01 — the coin then went on to 15x. Paper caught 月亮猫 too: −$0.91.
 - This is the exit case the owner's Solana new-wallets hold rule targets (hold while new-wallet money keeps flowing). Evidence for the pending NEW WALLETS paper book (asked 20:17, waiting for go).
 - Paper since 19:02: 8 trades, 1 won (+$0.01), −$4.03.
+
+## 21 Dec 2026 05:25 UK — paper: we CATCH the runners, the 3-minute flow exit throws them away
+- 4-h top 5 (01:23–05:23): C2 46.7x, 温暖小羊 18.3x, 表弟 11x, CZ 9.9x — ALL four were paper-bought; results −$0.39 (high 1.87x), −$0.57 (1.09x), −$0.64 (1.2x), −$0.33 (1.1x). Every one sold by "selling over buying for 3 min".
+- Paper 19:02 20 Dec → 05:25: 21 trades, 4 won, −$10.07. Exits: flow rule 18 trades −$6.73; stop 1 −$2.11 (表弟 flap copy bought at its top); quiet 2 −$1.23.
+- Four-way (5+ new wallets, net >0, +10%, pressure 60%+): 5 trades, 0 won, −$2.07 — no better (Solana said the same).
+- What ran: first legs = FRESH-wallet money (C2 $32.8K from 16 fresh wallets; 表弟 $12.9K; CZ; MOONCAT); second legs = existing holders adding (MOONCAT 03:20 $21.7K; 温暖小羊 $5.7K).
+- Conclusion for the owner: the entry is not the main problem on these — the exit is. Supports the pending NEW WALLETS hold rule (hold while new-wallet money keeps flowing) instead of the 3-min flow exit, at least on paper.
