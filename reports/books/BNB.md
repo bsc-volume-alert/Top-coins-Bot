@@ -276,3 +276,11 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - Four-way (5+ new wallets, net >0, +10%, pressure 60%+): 5 trades, 0 won, −$2.07 — no better (Solana said the same).
 - What ran: first legs = FRESH-wallet money (C2 $32.8K from 16 fresh wallets; 表弟 $12.9K; CZ; MOONCAT); second legs = existing holders adding (MOONCAT 03:20 $21.7K; 温暖小羊 $5.7K).
 - Conclusion for the owner: the entry is not the main problem on these — the exit is. Supports the pending NEW WALLETS hold rule (hold while new-wallet money keeps flowing) instead of the 3-min flow exit, at least on paper.
+
+## 21 Dec 2026 09:23 UK — paper after 14 h (32 trades, 8 won, −$7.17)
+- BUY PRESSURE in the 60 s before the buy splits the result: ≥60% → 21 trades, 6 won, +$2.35; <60% → 11 trades, 2 won, −$9.51 (every big loser: BSC, BINANCIAN, 表弟, ZC, TRIDENT were <60% or bought into selling).
+- New wallets in the 60 s before: 0–4 → 16 trades, 6 won, −$0.26; 5–9 → 7, 0 won, −$2.79; 10+ → 9, 2 won, −$4.12. A swarm before our buy = late. (Four-way: 9 trades, 1 won, −$0.63.)
+- Exits: trail after 3x ("fell 35% from its high") 2 trades +$5.28 (C2 +$2.55, VOYAGE +$2.73); 3-min flow rule 26 trades −$7.05 — it sold NB at 1.78x (coin 45x), VOYAGE#2 at 1.56x (coin 68x), C2#1 at 1.87x (47x), 温暖小羊 (18x).
+- By book: momentum5+early 5 trades +$4.35; slow+early 8 trades −$6.48 (worst).
+- 4-h top five 05:22–09:22: VOYAGE 68x, C2 66x, BSC 47x, NB 45x, 羊绵绵 25x — paper bought ALL FIVE: −$0.04, +$2.55, −$2.06, +$0.71, +$2.11.
+- Candidate paper rules (need owner go): (a) skip buys with buy pressure <60% in the prior 60 s; (b) replace the 3-min flow exit with the owner's new-wallet hold rule (pending NEW WALLETS book).

@@ -1,0 +1,34 @@
+job bnb2390 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-21 09:21:10 UTC
+TOP 5 RUNNERS · last 1 h to 09:21 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 26
+1. VOYAGE · 67.85x (08:33 → high 09:16) · mc $3K → $194K · now 26.57x · vol $155K · 816 buyers · 48 min old · v2 · CAUGHT: PAPER — ×1 — momentum5+early $-0.04 (high 1.56x, selling +30% over buying for 3 min) · 0x08813be7c5bb674bdfd6feadaa6429cdc89d7777
+   GMGN now: top 10 15.8% · bundlers 18.4% · snipers hold 0.0% · bots 0.9% · trap 0.6% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.2% · holders 529
+   creator 0xd4c79f0f: bought $355 · sold $407 · other launches 3 · name/ticker "YOUR VOYAGE" / VOYAGE
+   buyers in the run (40 checked, $10388): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 10 · $8965 | EXPERIENCED wallets new to this coin 30 · $1423
+   X/Twitter: GMGN link binance/status/2134921816846020849
+   early snipers (first 3 blocks) 2 wallets $355
+2. 羊绵绵 · 25.06x (08:44 → high 09:12) · mc $3K → $65K · now 1.43x · vol $23K · 218 buyers · 38 min old · v2 · CAUGHT: PAPER — ×1 — momentum+early +$2.11 (high 2.11x, selling +80% over buying for 3 min) · 0xa759b305d39ef3e378290e7f19012489f2807777
+   GMGN now: top 10 15.2% · bundlers 5.3% · snipers hold 0.0% · bots 10.5% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.3% · holders 92
+   creator 0x3ce12934: bought $0 · sold $0 · other launches 3 · name/ticker "善绵绵" / 羊绵绵
+   buyers in the run (40 checked, $3353): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 40 · $3353
+   X/Twitter: GMGN link MGGA_BSC/status/2133508247470662085
+   early snipers (first 3 blocks) 0 wallets $0
+3. 羊 · 5.72x (08:27 → high 09:03) · mc $4K → $22K · now 2.90x · vol $47K · 26 buyers · 30.0 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x3067548210f04c9a80b06ab68857da63ff8e7777
+   GMGN now: top 10 18.4% · bundlers 18.8% · snipers hold 0.0% · bots 37.0% · trap 1.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.5% · holders 129
+   creator 0xc4534ba4: bought $36 · sold $0 · other launches 86 · name/ticker "美祥善" / 羊
+   buyers in the run (26 checked, $25118): RETURNING (bought this coin before) 17 · $24547 — of them EXISTING HOLDERS adding while still holding 8 · $20973 | FRESH new wallets 7 · $410 | EXPERIENCED wallets new to this coin 2 · $161
+   X/Twitter: GMGN link SpiritwalkerY/status/2134487726091292973 · site [url]
+   early snipers (first 3 blocks) 4 wallets $291
+4. MIRIN · 5.53x (08:22 → high 08:51) · mc $4K → $22K · now 4.13x · vol $71K · 43 buyers · 1.0 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x90d071f77c5831096dbaf110898e29f393397777
+   GMGN now: top 10 20.1% · bundlers 17.2% · snipers hold 0.0% · bots 38.5% · trap 3.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.1% · holders 137
+   creator 0x1b9d8fc9: bought $444 · sold $118 · other launches 390 · name/ticker "Mirincoin" / MIRIN
+   buyers in the run (40 checked, $37920): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 32 · $34132 | EXPERIENCED wallets new to this coin 8 · $3788
+   X/Twitter: GMGN link Nosebleedath/status/2134926894545949094 · site [url]
+   early snipers (first 3 blocks) 1 wallets $444
+5. LoopFloor · 4.82x (08:22 → high 08:45) · mc $3K → $14K · now 1.46x · vol $18K · 26 buyers · 59 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xb3099bd37f37c1e413f93fe610ad50ee98d87777
+   GMGN now: top 10 15.0% · bundlers 0.0% · snipers hold 0.0% · bots 4.1% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.9% · holders 40
+   creator 0x90497450: bought $45 · sold $0 · other launches 3 · name/ticker "LoopFloorLaunch" / LoopFloor
+   buyers in the run (26 checked, $10628): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 17 · $10051 | EXPERIENCED wallets new to this coin 9 · $577
+   X/Twitter: GMGN link LoopFloor · site [url]
+   early snipers (first 3 blocks) 2 wallets $618
+
+finished 2026-12-21 09:21:15 UTC (exit 0)
