@@ -289,3 +289,10 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - 建 (0x937f51b3…, v2, ~4 days old) sat dormant at ~1.3e-5 for an hour (≤$600 a 5 min). 15:20–15:25: 2,935 trades, 681 wallets, $168K bought / $152K sold, price to 3.3e-4 (~25x). Paper momentum5 signal 15:22:55 (pressure 100%, 6 new wallets, net +$1.6K, 4-WAY), entry 2.46e-5, high 8.5x, sold 16 s later at 5.28x by the 35%-off-high trail → +$12.17. Coin still ~11x our entry at 15:32. Caveat: 16-second hold in a frenzy — a real fill/sale could differ a lot.
 - Paper 24 h now 56 trades, 16 won, +$5.81. Pressure ≥60% +$18.00 (39) vs <60% −$12.18 (17). momentum5 +$15.17 (16); slow+early −$9.50 (19). Trail exit +$17.45 (3); 3-min flow −$8.36 (44).
 - New read-only tool pxcheck.mjs <0xprefix> [min]: 5-min buckets of trades/wallets/buy/sell/price + the coin's paper records. paperrep now prints mint, route and sold-x.
+
+## 21 Dec 2026 15:49 UK — owner "go" (15:45): new PAPER rules live
+- Buy only if buy pressure ≥60% in the 60 s before the signal (trader cfg minPressure 60; env BNB_PAPER_MIN_PRESSURE).
+- NEW WALLETS exit replaces the 3-min selling rule on paper (run.mjs NW): at 2 min 10+ new wallets since our buy, else sell; from 2 min, rolling 3 min: 8+ new wallets AND $800+ from them = hold, otherwise sell if under our buy or 20% off the high; at 5 min net buying since buy +$350, else sell. Kept: 65% stop, 35% off the high once 3x, 60 s quiet. New wallet = never traded the coin before the window. Off switch env BNB_PAPER_NW=off.
+- slow+early dropped (a young coin's slow signal buys only if another book also matched).
+- $50 / $100 what-if: at each paper buy the same buy→sell simulation runs at $50 and $100 (own round-trip loss incl. price impact); paper.jsonl rec.stakes. Website: PAPER box ($3/$50/$100 × 1/4/8/12/24 h/ALL) after the real profit box, NEW WALLETS exit box, Paper trades table after Completed trades (sealed order kept).
+- Before the switch (24 h to 15:53): 60 paper trades, 17 won, +$3.03. Two open paper positions (0x46d55f…, FAIR) were dropped by the restart without a sale record.
