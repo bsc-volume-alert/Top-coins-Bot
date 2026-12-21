@@ -1,1 +1,1 @@
-bnb2461 bnb_remote.mjs DB deploy 159.223.121.179 view
+bnb2462 bnb_remote.mjs DB logs 159.223.121.179
