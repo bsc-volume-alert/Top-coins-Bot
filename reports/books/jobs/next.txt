@@ -1,1 +1,1 @@
-bnb2530 bnb_remote.mjs DB bnbrun 159.223.121.179 volhours.mjs 3
+bnb2531 bnb_remote.mjs DB bnbrun 159.223.121.179 sigcheck.mjs 60
