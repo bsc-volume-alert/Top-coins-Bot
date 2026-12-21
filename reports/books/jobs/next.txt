@@ -1,1 +1,1 @@
-bnb2492 bnb_remote.mjs DB bnbrun 159.223.121.179 sigcheck.mjs 360
+bnb2493 bnb_remote.mjs DB botstatus 159.223.121.179
