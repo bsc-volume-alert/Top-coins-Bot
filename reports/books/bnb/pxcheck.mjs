@@ -8,7 +8,7 @@ const uk = t => new Date(t).toLocaleTimeString("en-GB", { timeZone: "Europe/Lond
 for (const f of ["paper-open.jsonl", "paper.jsonl"]) { const p = DATA + "/" + f; if (!existsSync(p)) continue;
   for (const l of readFileSync(p, "utf8").split("\n")) { if (!l.includes(tok)) continue; try { const r = JSON.parse(l); const { w4, ...o } = r; console.log(f, JSON.stringify(o).slice(0, 600)); } catch {} } }
 const T = db.prepare("SELECT ts_ms, side, trader, usd, price_usd FROM trades WHERE token=? AND ts_ms>? ORDER BY ts_ms").all(tok, since);
-console.log(`${tok} · ${T.length} trades in ${M} min`); let lo = Infinity, hi = 0;
-for (const t of T) { if (t.price_usd > 0) { lo = Math.min(lo, t.price_usd); hi = Math.max(hi, t.price_usd); }
-  console.log(`${uk(t.ts_ms)} ${t.side.padEnd(4)} $${(t.usd || 0).toFixed(0).padStart(6)} px ${t.price_usd?.toExponential(4)} ${t.trader?.slice(0, 8)}`); }
-console.log(`low ${lo.toExponential(4)} high ${hi.toExponential(4)} = ${(hi / lo).toFixed(2)}x`);
+console.log(`${tok} · ${T.length} trades in ${M} min · venues ${[...new Set(db.prepare("SELECT DISTINCT venue FROM trades WHERE token=? AND ts_ms>?").all(tok, since).map(r => r.venue))].join(",")}`);
+const B = new Map(); for (const t of T) { const k = Math.floor(t.ts_ms / 300e3) * 300e3; const b = B.get(k) || { n: 0, buy: 0, sell: 0, w: new Set(), lo: Infinity, hi: 0, last: 0 }; b.n++; b[t.side === "buy" ? "buy" : "sell"] += t.usd || 0; b.w.add(t.trader);
+  if (t.price_usd > 0) { b.lo = Math.min(b.lo, t.price_usd); b.hi = Math.max(b.hi, t.price_usd); b.last = t.price_usd; } B.set(k, b); }
+for (const [k, b] of B) console.log(`${uk(k)} trades ${String(b.n).padStart(4)} wallets ${String(b.w.size).padStart(3)} buy $${b.buy.toFixed(0).padStart(6)} sell $${b.sell.toFixed(0).padStart(6)} lo ${b.lo.toExponential(3)} hi ${b.hi.toExponential(3)} last ${b.last.toExponential(3)}`);
