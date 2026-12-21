@@ -284,3 +284,8 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - By book: momentum5+early 5 trades +$4.35; slow+early 8 trades −$6.48 (worst).
 - 4-h top five 05:22–09:22: VOYAGE 68x, C2 66x, BSC 47x, NB 45x, 羊绵绵 25x — paper bought ALL FIVE: −$0.04, +$2.55, −$2.06, +$0.71, +$2.11.
 - Candidate paper rules (need owner go): (a) skip buys with buy pressure <60% in the prior 60 s; (b) replace the 3-min flow exit with the owner's new-wallet hold rule (pending NEW WALLETS book).
+
+## 21 Dec 2026 15:33 UK — 建: first big paper win (+$12.17)
+- 建 (0x937f51b3…, v2, ~4 days old) sat dormant at ~1.3e-5 for an hour (≤$600 a 5 min). 15:20–15:25: 2,935 trades, 681 wallets, $168K bought / $152K sold, price to 3.3e-4 (~25x). Paper momentum5 signal 15:22:55 (pressure 100%, 6 new wallets, net +$1.6K, 4-WAY), entry 2.46e-5, high 8.5x, sold 16 s later at 5.28x by the 35%-off-high trail → +$12.17. Coin still ~11x our entry at 15:32. Caveat: 16-second hold in a frenzy — a real fill/sale could differ a lot.
+- Paper 24 h now 56 trades, 16 won, +$5.81. Pressure ≥60% +$18.00 (39) vs <60% −$12.18 (17). momentum5 +$15.17 (16); slow+early −$9.50 (19). Trail exit +$17.45 (3); 3-min flow −$8.36 (44).
+- New read-only tool pxcheck.mjs <0xprefix> [min]: 5-min buckets of trades/wallets/buy/sell/price + the coin's paper records. paperrep now prints mint, route and sold-x.
