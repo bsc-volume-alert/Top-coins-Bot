@@ -1,1 +1,1 @@
-bnb2402 bnb_remote.mjs DB bnbrun 159.223.121.179 paperrep.mjs 24 10
+box102552 montra_box.mjs DB
