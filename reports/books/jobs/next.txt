@@ -1,1 +1,1 @@
-bnb2612 bnb_remote.mjs DB bnbrun 159.223.121.179 pxcheck.mjs 0xab307ec802 25
+bnb2613 bnb_remote.mjs DB logs 159.223.121.179
