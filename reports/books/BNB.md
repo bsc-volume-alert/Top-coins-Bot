@@ -372,3 +372,11 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - PRESSURE filter (10 coins, 23 h): best within 30 min ≥2x only 1 (DANIEL 4.12x at best, 0.93x by +30 min). 雪球 best 1.05x → 0.53x; 空气币 best 1.85x → 0.82x; 史诗 1.02x → 0.29x. Average at +30 min 0.80x, median 0.88x. → the filter mostly SAVED money. Tweak (d) (50% bar) is NOT supported. Withdrawn.
 - SLOW+EARLY drop (50 coins): best within 30 min ≥2x 12/50, ≥3x 5; above 1x at +10 min 28/50, at +30 min 20/50; average +30 min 1.00x, median 0.80x. Before the drop the book itself made 19 trades, −$9.50. → bringing it back (g) is NOT clearly supported; it would only pay with an exit that catches the 2x+ quarter. Downgraded to "unproven".
 - 14:21 hour: 屎壳郎银行 23.6x from launch — from our refusal point best 1.96x, 1.26x at +30 min.
+
+## 22 Dec 2026 15:57 UK — 24-HOUR VERDICT on the new paper rules (21 Dec 15:49 → 22 Dec 15:56)
+- New rules: 37 trades, 9 won · $3 −$8.30 · $50 −$96.27 (13 won) · $100 −$189.56 (13 won).
+- Old rules, the 24 h before: 60 trades, 17 won, +$3.03 — but −$9.14 without the single 建 trade (+$12.17). Like for like, neither set makes money at $3; the old rules caught one big runner, the new rules none.
+- WHERE the new rules lose, by coin age at the buy: 5–30 min 12 trades, 1 won, −$6.78 · 24 h+ 7 trades, 0 won, −$3.70 · 30 min–6 h 13 trades, 6 won, +$0.72 · 6–24 h 5 trades, 2 won, +$1.46. → coins 30 min–24 h old: 18 trades, 8 won, +$2.18; everything else: 19 trades, 1 won, −$10.48.
+- Exits: trail after 3x 2 trades +$6.78 (鳄小将, 羊帆起航); 2-min new-wallet check 19 trades −$8.05 (4 won); "new-wallet buying faded" 13 trades −$3.96; 65% stop 1 (GPT-Ada −$2.28). 5 sells came with 21–24 new wallets but $656–$781 (just under $800): BNBC#1, 雪球宝贝, 美绵绵, 屎壳郎银行, 币安不打羊矿机.
+- Pressure filter: refused coins averaged 0.80x 30 min after refusal → it helped. Slow+early drop: refused coins averaged 1.00x (median 0.80x) at +30 min → neutral.
+- Ranked next tweaks (owner go needed): (h) paper-buy only coins 30 min–24 h old (data above, strongest); (a) hold if 15+ new wallets (5 cases); (f) skip if price rose 300%+ in the 60 s before (GPT-Ada); (e) one more buy per coin per day ≥10 min after our sale (UP); (b) 35%-off-high even while holding; (c) older coins count holders-adding.
