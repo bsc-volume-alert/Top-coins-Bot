@@ -314,3 +314,8 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - At $50/$100 four of seven are winners (the $0.06 fee is 2% of a $3 stake, 0.1% of $50) — small gains that $3 turns into losses.
 - BNBC #2 (0xf03e60ed…, 18.1x from launch): paper entry 2.31e-5 (~23:37), high 4.49e-5 (1.94x), sold 23:47 at 2.44e-5 (1.05x, −$0.01). The HOLD (8+ new wallets AND $800+ in 3 min) stayed on while the price fell from 1.94x to ~1.1x, so the 20%-off-high exit could not fire until new-wallet buying faded. After our sale: best 3.76e-5 (1.6x) at 00:15, 1.12x at 00:22. Lesson: new wallets can keep buying while existing holders dump into them — the hold needs a price guard too.
 - Candidate tweaks for the owner (not built): (a) also hold if 15+ new wallets (BNBC #1 case); (b) even while holding, sell if 35% off the high (BNBC #2 case — would have sold ~1.26x instead of 1.05x).
+
+## 22 Dec 2026 01:24 UK — new-wallet exit vs OLDER coins
+- 理财羊你 (11 h old): paper (slow) sold at the 2-min check, 1.07x (8 new wallets, needs 10). It then ran 2.77x in the hour — driven by EXISTING HOLDERS ($8.0K) and experienced wallets new to it ($3.8K), zero fresh wallets. Same shape as 建, BNBC #1's second leg ($31.9K holders), DANIEL's second leg ($13.6K holders).
+- Pattern: young coins' first legs = fresh/new wallets; older coins' runs = existing holders adding. The 2-min "10 new wallets" check fits young coins, but cuts older-coin runs early. Candidate (owner go needed): for coins over ~6 h old, count holders-adding buying too (or skip the 2-min new-wallet check and use the net-buying check instead).
+- New rules still 7 trades, 2 won, $3 −$1.87 / $50 −$22.86 / $100 −$45.10 (no new trades closed 00:12–01:24).
