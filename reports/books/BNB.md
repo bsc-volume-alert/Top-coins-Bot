@@ -319,3 +319,7 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - 理财羊你 (11 h old): paper (slow) sold at the 2-min check, 1.07x (8 new wallets, needs 10). It then ran 2.77x in the hour — driven by EXISTING HOLDERS ($8.0K) and experienced wallets new to it ($3.8K), zero fresh wallets. Same shape as 建, BNBC #1's second leg ($31.9K holders), DANIEL's second leg ($13.6K holders).
 - Pattern: young coins' first legs = fresh/new wallets; older coins' runs = existing holders adding. The 2-min "10 new wallets" check fits young coins, but cuts older-coin runs early. Candidate (owner go needed): for coins over ~6 h old, count holders-adding buying too (or skip the 2-min new-wallet check and use the net-buying check instead).
 - New rules still 7 trades, 2 won, $3 −$1.87 / $50 −$22.86 / $100 −$45.10 (no new trades closed 00:12–01:24).
+
+## 22 Dec 2026 02:23 UK — slow+early drop: running tally of top-5 runners it refused
+- BNBBALL 5.3x → 0.80x · Useless 3.1x → 0.73x · ZERO 4.2x → 0.93x · DANIEL (also pressure) 35.6x → 3.8x · 币安理财 4.9x → 4.28x (still up) · 蝴蝶理财 3.0x → 1.64x. 3 of 6 faded below 1x; 3 held gains. Price at OUR would-be signal not yet measured, so no verdict on the drop yet.
+- 02:22 hour: 17 coins with real volume; all top 5 were 15–59 min old, fresh-wallet-led ($6–19K). No new paper trade since 00:12 (signals were young-slow or GMGN-refused: bundlers 15, top10 5 in 11 h).
