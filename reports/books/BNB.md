@@ -346,3 +346,9 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - GPT-Ada (151x from launch, thin: $34K volume): paper bought 06:15:07 at signal 3.66e-4 — right at the top (peak 3.89e-4). Still OPEN at 06:34 at ~0.72x: the NEW WALLETS hold is on (06:20 bucket 92 wallets buying $7.3K), so the under-buy exit can't fire — the same gap as BNBC#2 → tweak (b). Checked: not a fault (no errors in logs; rules behaving as written).
 - Pressure refusals so far 10; slow+early 54; GMGN 22; tax 3 (HODL 14x, 10% tax).
 - Added read-only logscan.mjs <word> (pm2 logs search).
+
+## 22 Dec 2026 07:23 UK — bad hour: new rules 23 trades, 6 won · $3 −$5.19 · $50 −$60.08 · $100 −$118.22
+- GPT-Ada closed −$2.28 by the 65% stop (sold 0.27x). It was bought after the price had risen +2,974% in the 60 s before the signal (thin coin, $34K volume) — bought the top.
+- 07:00–07:13 the bot paper-bought four of YESTERDAY's runners as the once-per-coin-per-day count reset at 00:00 UTC: VOYAGE −$1.55 (sold 0.51x at the 2-min check), NB −$1.88 (0.40x), ZC +$0.72 (high 2.18x, sold 1.30x), 韧 −$0.21. All 4-WAY. Two dumped more than 50% inside 2–3 minutes — the new-wallet checks only act at 2 min, so fast dumps are caught only by the 65% stop.
+- Price move in the 60 s before the buy vs result (23 trades): no pattern from 7% to 83%; the one extreme (GPT-Ada +2,974%) was the biggest loss → candidate (f): skip if the price already rose 300%+ in the minute before (one trade of evidence).
+- slow+early refused 未来 16.1x (now 10.8x) — tally 12: faded 5, kept 7.
