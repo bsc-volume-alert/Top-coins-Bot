@@ -357,3 +357,9 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - PRESSURE FILTER: third 35x+ runner refused in the 50–56% band — 空气币 36.1x (52.4%, now 14x), after DANIEL 35.6x (52–56%) and 雪球 36.9x (53.8%). The biggest frenzies are two-way (heavy selling into heavy buying), so buy pressure sits near 50%. Evidence for tweak (d) (50% bar).
 - 2-MIN CHECK cost again: C2 (0x8334c98c…, 20.8x) paper entry 1.68e-5, sold 1.21x at 2 min (2 new wallets); within 13 min it reached 5.48e-5 = 3.26x of entry (143–165 wallets per 5 min), now 1.13x. Tally of the 2-min check: cut real losers KILO, QFLAP, BURN, BURN2.0, Jerking; cost runners UP (5.3x later), C2 (3.3x), 理财羊你 (2.6x).
 - 未来 −$0.48 (5-min net check: −$472). 雪球宝贝 +$0.11, C2(0xe03e…) −$0.98.
+
+## 22 Dec 2026 09:25 UK — new rules 29 trades, 9 won · $3 −$5.35 · $50 −$55.94 · $100 −$109.44 (17.5 h)
+- 空气币 (refused 08:1x on pressure) was paper-bought later by another signal: +$0.84 (high 1.8x, sold 1.32x).
+- 雪球宝贝 #2 (0xe62275…, 94.5x from launch): our paper entry 2.89e-4 came late; best after our 1.13x sale = 1.54x, now 1.43x — small miss. 同行者: sold 1.04x at 2 min, high 1.61x, now 0.60x — fine.
+- slow+early tally 15 refused top runners: faded 7 (币安未来 15.4x → 0.50x, 前行 5.2x → 0.89x added), kept 8 (COVER 13.2x → 11.2x added).
+- Plain summary for the owner: the new rules are −$5.35 on $3 over 29 trades (17.5 h); the old rules' last 24 h were +$3.03 on 60 trades, but most of that was one trade (建 +$12.17). Exits cut most losers early; entries are the weak point (we buy after the move; GPT-Ada +2,974% before the buy). Most-supported tweak: (d) pressure bar 50% (three 35x+ runners refused at 52–56%).

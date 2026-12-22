@@ -1,0 +1,34 @@
+job bnb2641 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-22 09:22:44 UTC
+TOP 5 RUNNERS · last 4 h to 09:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 83
+1. GPT-Ada · 151.10x (06:04 → high 06:15) · mc $3K → $389K · now 0.80x · vol $441K · 1171 buyers · 3.3 h old · v2 · CAUGHT: PAPER — ×1 — momentum5+early $-2.28 (high 1.05x, stop 65% below our buy) · 0xab307ec8025e394383483a5849321f031b4b7777
+   GMGN now: top 10 13.3% · bundlers 0.0% · snipers hold 0.0% · bots 1.7% · trap 0.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.5% · holders 81
+   creator 0xcb1cb5a6: bought $131 · sold $0 · other launches 112 · name/ticker "OpenAI Voyager" / GPT-Ada
+   buyers in the run (40 checked, $10274): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 5 · $7980 | EXPERIENCED wallets new to this coin 35 · $2294
+   X/Twitter: GMGN link OpenAI/status/2135014448427565210 · site [url]
+   early snipers (first 3 blocks) 3 wallets $167
+2. 雪球宝贝 · 94.53x (06:20 → high 09:06) · mc $5K → $446K · now 82.46x · vol $89K · 392 buyers · 3.0 h old · v2 · CAUGHT: PAPER — ×1 — slow +$0.11 (high 1.23x, NEW WALLETS: 8 new wallets in the first 2 min (needs 10)) · 0xe62275ad47988e20c6c0f4edc7cbfbbbc58e7777
+   GMGN now: top 10 28.1% · bundlers 3.1% · snipers hold 3.3% · bots 1.7% · trap 41.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 28.1% · holders 823
+   creator 0x90497450: bought $0 · sold $0 · other launches 1 · name/ticker "雪球发射台首标" / 雪球宝贝
+   buyers in the run (40 checked, $8514): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 4 · $184 | EXPERIENCED wallets new to this coin 36 · $8330
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 32 wallets $8155
+3. 雪球宝贝 · 78.35x (05:27 → high 05:30) · mc $4K → $286K · now 2.86x · vol $99K · 373 buyers · 3.9 h old · v2 · CAUGHT: PAPER — ×1 — momentum+early $-0.85 (high 1.16x, NEW WALLETS: new-wallet buying faded (19 new · $683 in 3 min) and the price is under our buy) · 0xab2b6f71ea8e123127771d73a8178c783a667777
+   GMGN now: top 10 15.3% · bundlers 1.2% · snipers hold 0.0% · bots 0.9% · trap 2.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.1% · holders 173
+   creator 0x90497450: bought $0 · sold $0 · other launches 4 · name/ticker "雪球发射台首标" / 雪球宝贝
+   buyers in the run (40 checked, $12572): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 4 · $72 | EXPERIENCED wallets new to this coin 36 · $12500
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 16 wallets $7639
+4. BNBBALL · 47.84x (06:12 → high 06:12) · mc $2K → $119K · now 0.66x · vol $109K · 1203 buyers · 3.2 h old · v2 · CAUGHT: NO — refused at the buy checks — GMGN: top 10 hold 6.7% (needs 14.000000000000002%+) · 0x4ba06fe8c986591ee94137eeef389f9b43677777
+   GMGN now: top 10 5.1% · bundlers 0.0% · snipers hold 0.0% · bots 1.1% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 37
+   creator 0xb1f8f4be: bought $10 · sold $0 · other launches 1 · name/ticker "Binance Ball" / BNBBALL
+   buyers in the run (40 checked, $8244): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 7 · $442 | EXPERIENCED wallets new to this coin 33 · $7802
+   X/Twitter: GMGN link bnbballcoin · site [url]
+   early snipers (first 3 blocks) 18 wallets $7298
+5. LPY · 40.29x (07:51 → high 07:51) · mc $9K → $368K · now 26.63x · vol $34K · 142 buyers · 1.5 h old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x613333b1b414a0419bdd35b0fe7e24e354467777
+   GMGN now: top 10 91.1% · bundlers 0.3% · snipers hold 89.8% · bots 0.5% · trap 1.1% · insiders/rats 0.7% · dev holds 89.6% · fresh 0.1% · holders 84
+   creator 0x90497450: bought $0 · sold $0 · other launches 1 · name/ticker "拉盘羊LPY" / LPY
+   buyers in the run (40 checked, $14059): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 7 · $12960 | EXPERIENCED wallets new to this coin 33 · $1099
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 25 wallets $13619
+
+finished 2026-12-22 09:22:51 UTC (exit 0)
