@@ -334,3 +334,8 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - 小雪球: −$0.47, sold 0.94x at the 2-min check (2 new wallets). After: brief 1.65x of our entry inside the next 5 min, then 0.58x. Neutral.
 - 雪球 (36.9x, 14 min old, now 23x): refused 04:11:49 and 04:12:53 as slow+early, 04:13:54 by PRESSURE 53.8%. That minute's prices spanned 2.7e-5–9.7e-5 (peak); 6.0e-5 at 04:25. Second big pressure-filter refusal of a top runner (after DANIEL 52–56%). Both were two-way frenzies in the 50–56% band. Watch: a 50% bar would have admitted both.
 - slow+early tally: 9 refused top runners (雪球 also pressure): faded 4, kept gains 5 (黑社会 3.65x → 2.0x added).
+
+## 22 Dec 2026 05:23 UK — new rules 15 trades, 4 won · $3 −$1.01 · $50 +$0.90 · $100 +$3.10
+- UP (43.2x from launch, 05:08): paper bought 04:43:50 at 2.20e-5, sold 04:45:5x at 0.89x by the 2-min check (9 new wallets, needs 10). It then DIPPED to 1.3e-5 (0.6x of our entry) at 04:55, and a SECOND wave from 05:00 (350 wallets, $39.8K bought in 5 min) took it to 1.16e-4 = 5.3x our entry. No exit would sensibly hold through 0.6x; the miss is that once-per-coin-per-day blocked a re-buy on the second wave. Same as MOONCAT, BNBC#1, DANIEL second legs.
+- Candidate (e) (owner go needed): allow ONE more paper buy of a coin later the same day if a new signal fires ≥10 min after our sale.
+- 雪球 was bought later (slow, 1.3 h old) −$0.37; 币安理财 +$0.20; Jerking −$0.75. 羊帆起航 paper position open (13x from launch).
