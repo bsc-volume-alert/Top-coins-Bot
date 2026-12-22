@@ -1,0 +1,34 @@
+job bnb2710 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-22 16:21:31 UTC
+TOP 5 RUNNERS · last 1 h to 16:21 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 21
+1. Grinch · 42.03x (15:31 → high 15:31) · mc $3K → $106K · now 0.75x · vol $275K · 2427 buyers · 50 min old · v2 · CAUGHT: NO — refused at the buy checks — GMGN: top 10 hold 9.5% (needs 14.000000000000002%+) · 0x51dbd137bdf90e1f234415e60b5495b87ce57777
+   GMGN now: top 10 9.7% · bundlers 0.0% · snipers hold 0.0% · bots 4.8% · trap 2.7% · insiders/rats 0.1% · dev holds 0.0% · fresh 0.5% · holders 37
+   creator 0x06a85ad8: bought $13 · sold $0 · other launches 1 · name/ticker "The Last Polar Bear" / Grinch
+   buyers in the run (40 checked, $7809): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 8 · $238 | EXPERIENCED wallets new to this coin 32 · $7571
+   X/Twitter: GMGN link grinchbearbnb · site [url]
+   early snipers (first 3 blocks) 25 wallets $7290
+2. 大股东 · 7.85x (16:09 → high 16:14) · mc $4K → $35K · now 3.34x · vol $74K · 39 buyers · 12 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xc9e78543914b96dbea7525949621681899377777
+   GMGN now: top 10 16.3% · bundlers 23.4% · snipers hold 0.0% · bots 38.6% · trap 1.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.5% · holders 200
+   creator 0xa5fdaff3: bought $575 · sold $0 · other launches 2834 · name/ticker "大股东" / 大股东
+   buyers in the run (39 checked, $40074): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 33 · $37439 | EXPERIENCED wallets new to this coin 6 · $2636
+   X/Twitter: GMGN link i/web/status/2135406230135062706 · site [url]
+   early snipers (first 3 blocks) 3 wallets $808
+3. LEMB · 4.87x (16:15 → high 16:17) · mc $3K → $16K · now 0.93x · vol $15K · 42 buyers · 6 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xe65562ec8fe50dad7e5fe12a5541d0b1668d7777
+   GMGN now: top 10 3.7% · bundlers 0.0% · snipers hold 18.3% · bots 0.5% · trap 3.2% · insiders/rats 3.2% · dev holds 0.0% · fresh 3.2% · holders 7
+   creator 0x4840207a: bought $220 · sold $238 · other launches 1 · name/ticker "Lemb the Glow" / LEMB
+   buyers in the run (40 checked, $7581): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 14 · $5144 | EXPERIENCED wallets new to this coin 26 · $2437
+   X/Twitter: GMGN link LembinGlow/status/2135400476594065777 · site [url]
+   early snipers (first 3 blocks) 10 wallets $762
+4. TAMA · 3.11x (16:02 → high 16:04) · mc $3K → $8K · now 0.93x · vol $7K · 34 buyers · 19 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xea87597b191b351c480207535e3c3045e21e7777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 3
+   creator 0x2596d470: bought $102 · sold $116 · other launches 1 · name/ticker "タマ" / TAMA
+   buyers in the run (34 checked, $3729): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $2222 | EXPERIENCED wallets new to this coin 16 · $1507
+   X/Twitter: GMGN link MNS_kyoiku/status/2135344612604620959 · site [url]
+   early snipers (first 3 blocks) 7 wallets $659
+5. TxStream · 2.96x (15:21 → high 15:39) · mc $3K → $9K · now 0.94x · vol $13K · 28 buyers · 1.0 h old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xcf823b125c802db7e7948d2a9fb31c1e000d7777
+   GMGN now: top 10 7.7% · bundlers 0.0% · snipers hold 0.0% · bots 4.0% · trap 1.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 21
+   creator 0x04f6b4df: bought $355 · sold $0 · other launches 1268 · name/ticker "TxStream" / TxStream
+   buyers in the run (28 checked, $6790): RETURNING (bought this coin before) 3 · $2691 — of them EXISTING HOLDERS adding while still holding 2 · $404 | FRESH new wallets 19 · $3621 | EXPERIENCED wallets new to this coin 6 · $478
+   X/Twitter: GMGN link i/status/2135395022132617650
+   early snipers (first 3 blocks) 4 wallets $701
+
+finished 2026-12-22 16:21:38 UTC (exit 0)
