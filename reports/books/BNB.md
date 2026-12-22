@@ -339,3 +339,10 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - UP (43.2x from launch, 05:08): paper bought 04:43:50 at 2.20e-5, sold 04:45:5x at 0.89x by the 2-min check (9 new wallets, needs 10). It then DIPPED to 1.3e-5 (0.6x of our entry) at 04:55, and a SECOND wave from 05:00 (350 wallets, $39.8K bought in 5 min) took it to 1.16e-4 = 5.3x our entry. No exit would sensibly hold through 0.6x; the miss is that once-per-coin-per-day blocked a re-buy on the second wave. Same as MOONCAT, BNBC#1, DANIEL second legs.
 - Candidate (e) (owner go needed): allow ONE more paper buy of a coin later the same day if a new signal fires ≥10 min after our sale.
 - 雪球 was bought later (slow, 1.3 h old) −$0.37; 币安理财 +$0.20; Jerking −$0.75. 羊帆起航 paper position open (13x from launch).
+
+## 22 Dec 2026 06:22 UK — new rules 17 trades, 5 won · $3 +$0.70 · $50 +$31.72 · $100 +$64.92
+- 羊帆起航 (momentum5, 4-WAY, pressure 98.7%): +$2.56, high 3.09x, trail sold 1.94x.
+- 雪球宝贝 (0xab2b6f…, 78x from launch): −$0.85, sold 0.79x — "19 new wallets but $683 in 3 min" (< $800) and under our buy. Second case for tweak (a) (15+ new wallets → hold).
+- GPT-Ada (151x from launch, thin: $34K volume): paper bought 06:15:07 at signal 3.66e-4 — right at the top (peak 3.89e-4). Still OPEN at 06:34 at ~0.72x: the NEW WALLETS hold is on (06:20 bucket 92 wallets buying $7.3K), so the under-buy exit can't fire — the same gap as BNBC#2 → tweak (b). Checked: not a fault (no errors in logs; rules behaving as written).
+- Pressure refusals so far 10; slow+early 54; GMGN 22; tax 3 (HODL 14x, 10% tax).
+- Added read-only logscan.mjs <word> (pm2 logs search).
