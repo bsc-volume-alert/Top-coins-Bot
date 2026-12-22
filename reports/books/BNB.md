@@ -328,3 +328,9 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - New: 圣诞帽 (classic, 4-WAY) −$0.83 sold 0.76x when new-wallet buying faded under our buy — coin then flat ~0.70x of entry (good cut). BURN (momentum5) −$0.53 sold 0.88x at the 2-min check (3 new wallets) — coin 0.66x of entry by 03:25 (good cut).
 - The bigger problem is ENTRY, not exit: 6 of 9 new-rule buys never got above 1.06x of our entry (KILO 1.0, QFLAP 1.0, 理财羊你 1.06, BNBC#1-v2 1.05, 圣诞帽 1.0, BURN 1.01). We buy after the move. Exits cut 4 of those well; the 2 costs were BNBC#1 ($773 rule) and 理财羊你 (holders-driven).
 - slow+early tally now 8 top runners refused: faded <1x 4 (BNBBALL, Useless, ZERO, 羊老保险); kept gains 4 (DANIEL, 币安理财, 蝴蝶理财, 蜂后 6.3x→4.6x).
+
+## 22 Dec 2026 04:22 UK — new rules turn positive: 11 trades, 3 won · $3 +$0.52 · $50 +$21.68 (5 won) · $100 +$44.38
+- 鳄小将 (16 h old, classic, 4-WAY, pressure 73.5%): +$4.22, high 3.92x, sold 2.50x by the 35% trail after 3x. Run = existing holders adding ($4.9K) + experienced new-to-coin ($2.1K), no fresh wallets.
+- 小雪球: −$0.47, sold 0.94x at the 2-min check (2 new wallets). After: brief 1.65x of our entry inside the next 5 min, then 0.58x. Neutral.
+- 雪球 (36.9x, 14 min old, now 23x): refused 04:11:49 and 04:12:53 as slow+early, 04:13:54 by PRESSURE 53.8%. That minute's prices spanned 2.7e-5–9.7e-5 (peak); 6.0e-5 at 04:25. Second big pressure-filter refusal of a top runner (after DANIEL 52–56%). Both were two-way frenzies in the 50–56% band. Watch: a 50% bar would have admitted both.
+- slow+early tally: 9 refused top runners (雪球 also pressure): faded 4, kept gains 5 (黑社会 3.65x → 2.0x added).
