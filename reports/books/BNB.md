@@ -352,3 +352,8 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - 07:00–07:13 the bot paper-bought four of YESTERDAY's runners as the once-per-coin-per-day count reset at 00:00 UTC: VOYAGE −$1.55 (sold 0.51x at the 2-min check), NB −$1.88 (0.40x), ZC +$0.72 (high 2.18x, sold 1.30x), 韧 −$0.21. All 4-WAY. Two dumped more than 50% inside 2–3 minutes — the new-wallet checks only act at 2 min, so fast dumps are caught only by the 65% stop.
 - Price move in the 60 s before the buy vs result (23 trades): no pattern from 7% to 83%; the one extreme (GPT-Ada +2,974%) was the biggest loss → candidate (f): skip if the price already rose 300%+ in the minute before (one trade of evidence).
 - slow+early refused 未来 16.1x (now 10.8x) — tally 12: faded 5, kept 7.
+
+## 22 Dec 2026 08:22 UK — new rules 27 trades, 8 won · $3 −$6.12 · $50 −$71.17 · $100 −$140.07
+- PRESSURE FILTER: third 35x+ runner refused in the 50–56% band — 空气币 36.1x (52.4%, now 14x), after DANIEL 35.6x (52–56%) and 雪球 36.9x (53.8%). The biggest frenzies are two-way (heavy selling into heavy buying), so buy pressure sits near 50%. Evidence for tweak (d) (50% bar).
+- 2-MIN CHECK cost again: C2 (0x8334c98c…, 20.8x) paper entry 1.68e-5, sold 1.21x at 2 min (2 new wallets); within 13 min it reached 5.48e-5 = 3.26x of entry (143–165 wallets per 5 min), now 1.13x. Tally of the 2-min check: cut real losers KILO, QFLAP, BURN, BURN2.0, Jerking; cost runners UP (5.3x later), C2 (3.3x), 理财羊你 (2.6x).
+- 未来 −$0.48 (5-min net check: −$472). 雪球宝贝 +$0.11, C2(0xe03e…) −$0.98.
