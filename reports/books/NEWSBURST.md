@@ -846,3 +846,26 @@ Open: funding as of EACH buy (still as of earliest observed buy); 20,699 funder 
 - Installed release when stopped: 2.3-paper 95b677a (min age 5 min; paper trading with restore; slow-young and no-gate paper tracks). Paper result 15:33–19:23: 43 trades, 8 won, −0.2304 SOL (all main track); the new tracks ran for only ~40 minutes and were not reported.
 - To resume: "burst_pause.mjs DB start" (starts the process, still not armed), then burst_check. Arming stays a separate owner decision.
 - Other processes still online on the server at 19:57 (not this project's to stop without the owner): older (1.3 GB), older-auto, older-pub, wallets, montra, montra-trader (Elysium live trader), jd-creates, burst-wallets, burst-view.
+
+## 22 Dec 2026 — wallet study, stage 1 (free, stored data only; bot still PAUSED)
+
+Owner's idea: collect the wallets that keep winning, with low activity, then go one step back to who funded them. ChatGPT review (22:39): approve only a no-cost retrospective test; the gate is whether FOLLOWING the wallets pays, not whether the wallets themselves keep winning.
+
+Tool: `tools/burst_wstage1.mjs` (jobs kq1492w, kq1493w). 1,368 stored coins. Selection 13–16 Dec, test 17–20 Dec. Eligible = 3+ coins, 0.3+ SOL bought, under 50 swaps on busiest day in our coins, no same-block buy-and-sell, buys of 20+ SOL per coin left out. 37,158 eligible wallets. Follower = 0.05 SOL on first print 5 s after the wallet's first buy, Book-B-style exit, cautious sale. Compared with 300 random lists of eligible wallets.
+
+First run (kq1492w) was polluted: selection included pre-13 Dec history and accounts with thousands of SOL "profit" (pools / market makers). Fixed in kq1493w — use only that run.
+
+Results (kq1493w):
+- Winners' OWN results persist: top 100 by profit, 74 came back, +885 SOL on 375 coins, 63% won; top 100 by win rate, 67 came back, +245 SOL on 221 coins, 68% won. Both beat 100% of random lists. Worst 100/300 losers kept losing (beat 0%).
+- FOLLOWING, by win rate: top 50 +5.16 SOL on 92 buys (beats 96% of random); top 100 +7.36 on 140 (99%; days +4.24, +1.95, +1.17); top 300 +12.28 on 261 (97%). At 30 s delay top 100 still +5.87.
+- FOLLOWING, by profit: top 20/50/100/300 beat 58% / 88% / 76% / 39% — not distinguishable from random.
+- Following the losers: 81% / 79% / 58% / 22% — also not distinguishable.
+- One step back (top 100 by profit vs 100 random): funder known 78 vs 59; median wallet age 131 vs 102 days; under 1 day old 4 vs 1; sharing a first funder 22 vs 10. Biggest group appears equally in the random list, so it is probably an exchange. No fresh-wallet pattern: these are old wallets.
+
+Limits — do not treat the SOL figures as real:
+- Hindsight sample: every coin is one our bot signalled on, i.e. one that went on to move. Following ANY eligible wallet shows +34.7 SOL on 900 buys, which is impossible in live trading. Only the comparison with random lists means anything.
+- 3 test days, one selection period. Far below ChatGPT's bar (30 days, 50 returning wallets, 200 entries on 100 coins).
+- Several top wallets show e.g. +565 SOL on 4.7 SOL bought: likely insiders / launch snipers, not copyable skill.
+- Swap counts are only what we saw in our coins, not chain-wide.
+
+Verdict: a lead, not a strategy. Win-rate ranking carries follower lift here; profit ranking does not. Next free step: profile the top-100 win-rate wallets (how old the coin is when they buy, size, hold time, funder clusters). Anything on Birdeye / live needs the owner's go.
