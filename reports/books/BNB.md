@@ -323,3 +323,8 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 ## 22 Dec 2026 02:23 UK — slow+early drop: running tally of top-5 runners it refused
 - BNBBALL 5.3x → 0.80x · Useless 3.1x → 0.73x · ZERO 4.2x → 0.93x · DANIEL (also pressure) 35.6x → 3.8x · 币安理财 4.9x → 4.28x (still up) · 蝴蝶理财 3.0x → 1.64x. 3 of 6 faded below 1x; 3 held gains. Price at OUR would-be signal not yet measured, so no verdict on the drop yet.
 - 02:22 hour: 17 coins with real volume; all top 5 were 15–59 min old, fresh-wallet-led ($6–19K). No new paper trade since 00:12 (signals were young-slow or GMGN-refused: bundlers 15, top10 5 in 11 h).
+
+## 22 Dec 2026 03:23 UK — new rules 9 trades, 2 won: $3 −$3.24 · $50 −$43.45 · $100 −$86.13
+- New: 圣诞帽 (classic, 4-WAY) −$0.83 sold 0.76x when new-wallet buying faded under our buy — coin then flat ~0.70x of entry (good cut). BURN (momentum5) −$0.53 sold 0.88x at the 2-min check (3 new wallets) — coin 0.66x of entry by 03:25 (good cut).
+- The bigger problem is ENTRY, not exit: 6 of 9 new-rule buys never got above 1.06x of our entry (KILO 1.0, QFLAP 1.0, 理财羊你 1.06, BNBC#1-v2 1.05, 圣诞帽 1.0, BURN 1.01). We buy after the move. Exits cut 4 of those well; the 2 costs were BNBC#1 ($773 rule) and 理财羊你 (holders-driven).
+- slow+early tally now 8 top runners refused: faded <1x 4 (BNBBALL, Useless, ZERO, 羊老保险); kept gains 4 (DANIEL, 币安理财, 蝴蝶理财, 蜂后 6.3x→4.6x).
