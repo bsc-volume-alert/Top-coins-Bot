@@ -1,1 +1,1 @@
-bnb2602 bnb_remote.mjs DB bnbrun 159.223.121.179 paperrep.mjs 14 6
+bnb2603 bnb_remote.mjs DB bnbrun 159.223.121.179 pxcheck.mjs 0xbf9b6ea9ae 50
