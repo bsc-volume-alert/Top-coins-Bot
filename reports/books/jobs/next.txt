@@ -1,1 +1,1 @@
-bnb2750 bnb_remote.mjs DB logs 159.223.121.179
+bnb275711515 bnb_remote.mjs DB bnbrun 159.223.121.179 logscan.mjs locked 6
