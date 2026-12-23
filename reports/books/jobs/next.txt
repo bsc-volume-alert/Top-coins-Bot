@@ -1,1 +1,1 @@
-bnb275412737 bnb_remote.mjs DB bnbrun 159.223.121.179 logscan.mjs closed 6
+bnb2760 bnb_remote.mjs DB botstatus 159.223.121.179
