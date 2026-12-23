@@ -869,3 +869,25 @@ Limits — do not treat the SOL figures as real:
 - Swap counts are only what we saw in our coins, not chain-wide.
 
 Verdict: a lead, not a strategy. Win-rate ranking carries follower lift here; profit ranking does not. Next free step: profile the top-100 win-rate wallets (how old the coin is when they buy, size, hold time, funder clusters). Anything on Birdeye / live needs the owner's go.
+
+## 23 Dec 2026 — wallet study, stage 1b: profile, wallet-changing, fresh wallets (free; bot still PAUSED)
+
+Tool: `tools/burst_wprofile.mjs` (job kq1494w). Same data and selection as stage 1. Owner asked for the profile, for continuous tracking, for spotting wallet changes, and whether exchange (Binance) funding of fresh wallets can be tracked.
+
+Profile, top 100 by win rate vs 300 random eligible vs worst 100 losers:
+- Buy in the coin's first 5 min: 46% / 33% / 22%. Among the first 20 buyers: 11% / 3% / 2%. Price at their buy vs coin's first price: 4.0x / 8.5x / 13.5x.
+- Total bought per coin (median): 0.50 / 0.38 / 3.6 SOL. First sale after (median): 1.7 / 1.6 / 16.2 min. Never sold: 22% / 10% / 17%.
+- So the winners' difference is ENTRY (earlier, cheaper), not holding time. Losers buy late, big, and hold.
+- Funding: no private funder shared inside the top 100; about a third funded by exchange-like hubs, same as random. Median age 75 days.
+
+Wallet-changing (funder file covers only 43,983 of 752,399 wallets):
+- Wallets funded BY a top-300 wallet: 42, of which 29 traded 17–20 Dec — 250 coins, +75.7 SOL, won 61%, median wallet +0.94. All wallets: won 31%, median −0.03. Small sample, and these were not checked for already being on the list. Strongest lead so far.
+- Wallets sharing a private funder with a top-300 wallet: 167 traded, won 47%, median +0.007, total −71.9. No edge.
+
+Fresh wallets (first buy under 24 h after first funding), follower 0.05 SOL at 5 s, hindsight-inflated so compare groups only:
+- Fresh from a hub: +0.041 per follower buy, won 42%. Old wallets: +0.025, won 39%. Unfiltered first buys: +0.015 vs +0.014 — no real difference.
+- Funded under 1 h before: +0.048 per buy but won 32%.
+- Fresh from a PRIVATE wallet, unfiltered: −0.003 per buy, won 25% — the worst group (likely dev / bundle wallets). Possible avoid-signal.
+- The hub I believe is Binance (unverified) funded 1,185 wallets; none bought within 24 h of funding. One unlabelled hub (iGdF) stood out: 221 fresh buys, +0.084 per buy, won 46%.
+
+Verdict: winners are early buyers; "wallets funded by winners" is worth tracking; "fresh wallet from an exchange" shows no edge in this data. None of it is proven — 8 days, hindsight sample.
