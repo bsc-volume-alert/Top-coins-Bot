@@ -891,3 +891,21 @@ Fresh wallets (first buy under 24 h after first funding), follower 0.05 SOL at 5
 - The hub I believe is Binance (unverified) funded 1,185 wallets; none bought within 24 h of funding. One unlabelled hub (iGdF) stood out: 221 fresh buys, +0.084 per buy, won 46%.
 
 Verdict: winners are early buyers; "wallets funded by winners" is worth tracking; "fresh wallet from an exchange" shows no edge in this data. None of it is proven — 8 days, hindsight sample.
+
+## 23 Dec 2026 — collector-only pilot, PAPER QUOTE (nothing switched on; bot PAUSED; collector OFF pending owner approval)
+
+Workload measured on stored data (`tools/burst_wcost.mjs`, job kq1495w; our 1,368 coins only, 13–19 Dec):
+- Top 100 by win rate: 433 swaps/day (busiest 839); 70 follower buys/day (busiest 140); coin transactions to read to price them over 6 h: 498k/day (busiest 1.07M); 30-min window 280k/day.
+- Control, per 100 wallets: 459 swaps/day; 46 follower buys/day; 230k transactions/day (busiest 360k).
+- One coin, 6 h after a followed buy: median 4,953 transactions, 90th pct 14,071, 99th pct 75,800.
+- Discovery universe: 1.71M token transactions/day in all stored coins (busiest 2.35M); ~170–190 new coins/day.
+
+Helius prices checked 23 Dec 2026: Developer $49/month with 10M credits, extra $5 per 1M; getTransactionsForAddress 10 credits per 100 full transactions; webhook/stream event 1 credit.
+
+Quote (chain-wide wallet activity is NOT measured; "expected" assumes 3x the in-sample activity — a guess to be replaced by a one-off count):
+1. Frozen shortlist (100 winners + 100 matched controls), follower pricing at 5 s / 30 s with exits and missed fills: in-sample 73k credits/day; expected ~0.23M/day (~7M/month); busy day ~0.45M. Cap 10M/month = $49, no overage.
+2. Funded recipients (cohort capped at 100 from winners + 100 from controls, eligible only after the transfer is seen): expected +0.1M/day (~3M/month); busy day +0.45M. Cumulative cap 15M = $74.
+3. Daily rebuild on a defined universe (pump.fun + PumpSwap coins the list source supplies; ~190 new coins/day): one-off four-day history 0.7M; then ~0.18M/day (~5.5M/month); busy day 0.25M. Ranking and validation are server CPU, no credits. Off-list comparison wallets = random matched draws from all eligible wallets in the same universe. Cumulative cap 25M = $124.
+
+Owner's conditions (23 Dec): exchange-wide monitoring left out; private-fresh 25% is a cohort result, not proof of dev control; before treating the funded-recipient 61% as actionable, compare with recipients of matched non-winners' transfers and compare winners with similarly early buyers; judge on a predeclared forward period.
+Not yet done: the two matched-control checks on stored data (free); the one-off chain-wide activity count (a few thousand credits).
