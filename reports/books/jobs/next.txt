@@ -1,1 +1,1 @@
-bnb275616516 bnb_remote.mjs DB bnbrun 159.223.121.179 logscan.mjs 429 6
+bnb275412737 bnb_remote.mjs DB bnbrun 159.223.121.179 logscan.mjs closed 6
