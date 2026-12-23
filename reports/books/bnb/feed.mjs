@@ -20,14 +20,14 @@ export function startFeed(onBlock, onReorg = () => {}) {
     if (!emitted || top - emitted > FEED.recoverMax) { if (emitted) { fs.gapsFilled += top - emitted; } emitted = top - 1; emittedHash = null; } // too far behind: start fresh (the gap is history anyway)
     schedule(); }
   async function header(n) { if (hdr.has(n)) return hdr.get(n); // every provider in turn until one returns the block (an empty answer is "not here", not success)
-    for (const p of fs.fallbackOn ? [P.alc, P.cs, P.pub] : [P.cs, P.alc, P.pub]) { if (!p) continue; try { const r = await call(p, "eth_getBlockByNumber", [hex(n), false], 4000); if (r?.hash) { hdr.set(n, { hash: r.hash, parent: r.parentHash, ms: msOf(r) }); return hdr.get(n); } } catch {} }
+    for (const p of fs.fallbackOn ? [P.pub, P.alc, P.cs] : [P.cs, P.alc, P.pub]) { if (!p) continue; try { const r = await call(p, "eth_getBlockByNumber", [hex(n), false], 4000); if (r?.hash) { hdr.set(n, { hash: r.hash, parent: r.parentHash, ms: msOf(r) }); return hdr.get(n); } } catch {} }
     throw new Error("block not available"); }
   async function fetchBlock(n) { inflight.add(n); const t = tries.get(n) || 0;
-    try { const h = await header(n); const prov = fs.fallbackOn || t >= 2 || !P.cs ? (P.alc || P.cs) : P.cs;
+    try { const h = await header(n); const prov = fs.fallbackOn || !P.cs ? (t >= 2 ? (P.alc || P.pub) : (P.pub || P.alc)) : (t >= 2 ? (P.alc || P.cs) : P.cs); // 23 Dec: Chainstack down → publicnode (free) first, Alchemy only on retries
       let logs = await call(prov, "eth_getLogs", [{ blockHash: h.hash, topics: [TOPICS] }], 6000); if (!Array.isArray(logs)) throw new Error("null logs");
       if (!logs.length) { // a real BSC block practically always has matching swaps (~37 per block measured) — an empty answer may be a node that is behind: confirm elsewhere
         fs.emptyChecks = (fs.emptyChecks || 0) + 1; const other = prov === P.cs ? P.alc : P.cs;
-        if (other) { const o = await call(other, "eth_getLogs", [{ blockHash: h.hash, topics: [TOPICS] }], 6000); if (Array.isArray(o) && o.length) { fs.emptyCaught = (fs.emptyCaught || 0) + 1; logs = o; } } }
+        if (other) { try { const o = await call(other, "eth_getLogs", [{ blockHash: h.hash, topics: [TOPICS] }], 6000); if (Array.isArray(o) && o.length) { fs.emptyCaught = (fs.emptyCaught || 0) + 1; logs = o; } } catch {} } } // 23 Dec: a dead second provider (Chainstack 403) must not fail the block
       got.set(n, { logs, hash: h.hash, src: prov.id }); tries.delete(n); }
     catch (e) { const c = errCode(e); fs.errors[c] = (fs.errors[c] || 0) + 1; fs.retries++; tries.set(n, t + 1); if (c !== "notready") hdr.delete(n); await new Promise((r) => setTimeout(r, FEED.retryMs * 2 ** Math.min(t, 5))); }
     finally { inflight.delete(n); schedule(); } }
@@ -45,7 +45,8 @@ export function startFeed(onBlock, onReorg = () => {}) {
   const cs = P.cs?.ws ? new Ws("cs-heads", P.cs.ws, [["newHeads"]], (k, r) => noteHead(r), FEED.headSilentMs) : null;
   // fallback: poll Alchemy only while Chainstack is unhealthy
   setInterval(() => { const ok = cs?.healthy; if (ok) { if (!csHealthySince) csHealthySince = Date.now(); } else csHealthySince = 0;
-    const want = !ok && !!P.alc; if (want && !fs.fallbackOn) { fs.fallbackOn = true; fs.fallbackStart = Date.now(); fallbackT = setInterval(async () => { try { const b = await call(P.alc, "eth_blockNumber", [], 3000); const n = num(b); if (n > top) { for (let m = Math.max(top + 1, n - 5); m <= n; m++) await header(m).catch(() => {}); top = Math.max(top, n); schedule(); } } catch {} }, 400); }
+    const want = !ok && !!P.alc; if (want && !fs.fallbackOn) { fs.fallbackOn = true; fs.fallbackStart = Date.now(); fallbackT = setInterval(async () => { try { let b; try { b = await call(P.pub, "eth_blockNumber", [], 3000); } catch { b = await call(P.alc, "eth_blockNumber", [], 3000); } const n = num(b); if (n > top) { for (let m = Math.max(top + 1, n - 5); m <= n; m++) await header(m).catch(() => {}); top = Math.max(top, n);
+      if (!emitted || top - emitted > FEED.recoverMax) { if (emitted) fs.gapsFilled += top - emitted; emitted = top - 1; emittedHash = null; } schedule(); } } catch {} }, 400); } // 23 Dec fix: recoverMax applied here too
     if (!want && fs.fallbackOn && Date.now() - csHealthySince > 2000) { fs.fallbackOn = false; fs.fallbackMs += Date.now() - fs.fallbackStart; clearInterval(fallbackT); } }, 500);
   process.on("SIGTERM", () => { saveCursor(); }); process.on("SIGINT", () => { saveCursor(); });
   return { stats: () => ({ ...fs, ageHist: undefined, p50: pct(0.5), p95: pct(0.95), p99: pct(0.99), top, emitted, behind: top - emitted, csHealthy: !!cs?.healthy, csDrops: cs?.drops ?? 0, csStalls: cs?.stalls ?? 0 }), saveCursor };
