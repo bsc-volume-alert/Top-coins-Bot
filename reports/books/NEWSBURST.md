@@ -925,3 +925,14 @@ Fields: time (whole seconds), slot and position in slot (exact order), bot first
 8. Funded recipients: 42 funded by a top-300 wallet, 11 were already on the shortlist (removed), none funded after the scored buy. 21 traded: 211 coins, won 58%, median wallet +1.28. Control (funded by an eligible non-winner): 271 traded, won 50%, median +0.04. Timing-matched: early buys 66% vs 61%, later buys 48% vs 43%. The earlier "61% vs 31%" overstated it; real gap about 5 points on 21 wallets.
 
 Decision: STOP the backward study (no connected group, no recurring predecessor, no preceding market event). Do not extend the funding graph. The only thing with support is wallet identity itself on the frozen win-rate list (stage 1: top 100 beat 99% of random lists; here it survives a timing match, thinly). If anything goes forward it is the frozen-shortlist-vs-matched-controls collector (quote configuration 1), on a fresh period, with the owner's approval and cap.
+
+## 23 Dec 2026 15:40 — audit of the back-study + forward protocol drafted (owner's instruction; backward study STOPPED)
+
+Audit run: job kq1499w (same tool, counting fixed).
+- Predecessor count, corrected: 425 observations before the 89 anchor buys (max 445), 379 distinct wallets — once 351, twice 24, three times 1, four or more 3. The earlier "1,095 seen at least once" was MY ERROR: it counted wallets seen only in the 162 control windows too. "28 with 2+" and "4 with 3+" were right.
+- The four wallets with 3+ leads (11, 6, 6 and 3 leads) bought in the anchor's OWN slot nearly every time (10 of 11, 6 of 6, 6 of 6, 3 of 3) and never appeared in a control window. One of them is the on-file funder of the anchor it leads. So there IS a connected pair, but it buys in the same block — zero reaction time, not followable. My earlier line "no funding link found" only checked links among anchors and wallets that passed the recurrence rule; corrected. Conclusion unchanged: stop extending the graph.
+- 221 vs 140: 221 = every top-100 first buy with a 5-s fill; 219 after the stage-1 over-size rule; thinned to one buy per coin per 30 min = 140 buys, +7.356 SOL — identical to stage 1. After the bot's own signal only: 131 buys, +6.767.
+- Wallet vs timing, same eligible cohort: unmatched difference +0.042 SOL per buy and 13 points of win rate; remaining matched difference +0.027 and 7 points. Not attributed further — liquidity, venue and launch access were not matched.
+- Shortlist fingerprint and control fingerprint are in WALLET_FORWARD_PROTOCOL.md. All 100 shortlist wallets won every training coin (5–20 coins, median 6); 67 returned 17–20 Dec; 135 of 200 controls returned.
+
+Owner's decision 15:24: only the original top 100 by training win rate goes forward, against equally early controls; 10-anchor result too thin; funded-recipient gap too small. Protocol drafted in `WALLET_FORWARD_PROTOCOL.md` — NOT approved, collector OFF, bot PAUSED.
