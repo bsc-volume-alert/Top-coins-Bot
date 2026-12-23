@@ -389,3 +389,9 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - Paper since the 24-h verdict: 8 more trades, all losers; new rules total 45 trades, 9 won · $3 −$14.40 · $50 −$189.19 · $100 −$374.79.
 - New diagnostics: provcheck.mjs (each provider: blockNumber/getLogs ok or fail), dbcheck.mjs (who holds the DB). The "[apply] database is locked" lines were from the restart overlap, not the cause.
 - 13:25: feed healthy since the fix (4,274 blocks live, p95 750 ms, behind 1; publicnode 15,940 calls / 1,405 rate-limited, Alchemy 48,922 CU in 32 min). 无为 (0x60175e49…, flap, 5 min old at signal, momentum5+early): paper bought 13:07:56 at signal 1.56e-5 — still OPEN at 13:25 with the price 1.83e-4 = ~11.7x our signal price (high 1.99e-4). The NEW WALLETS hold is doing its job: 300–456 wallets per 5 min, $50–74K bought per 5 min. Biggest paper position yet.
+
+## 23 Dec 2026 14:25 UK — 无为 +$19.87 turns the new rules positive: 50 trades, 10 won · $3 +$1.05 · $50 +$75.25 · $100 +$154.56
+- 无为 (5 min old at the signal, momentum5+early, flap): bought 13:07:56 at 1.56e-5; the NEW WALLETS hold kept us in through the run (300–456 wallets / 5 min); sold 13:27:15 by the 35%-off-high trail at +662% (≈7.6x) → $3 +$19.87. Biggest paper win yet; first time the hold rule paid off as designed.
+- RE-RANK: (h) "only 30 min–24 h coins" would have MISSED 无为 (5 min old) — withdrawn. Lesson again (owner, 3 Dec): judge on the full result including the big runner.
+- Since: 圣诞帽 −$1.35, 空气币 −$0.07, 0x356bb6 −$1.60 (5-min net −$978), 责任 −$1.39 (5-min net −$1,658; coin 11.4x from launch, our high 1.17x). Bringer 38.9x refused on pressure 57.1% (2.41x from launch at 14:23).
+- Feed healthy on publicnode + Alchemy retries (91 min: publicnode 44,555 calls / 3,535 rate-limited; Alchemy 135,970 CU ≈ 2.1M CU/day).
