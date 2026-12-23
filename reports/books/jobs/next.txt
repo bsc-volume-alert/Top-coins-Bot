@@ -1,1 +1,1 @@
-bnb2747 bnb_remote.mjs DB logs 159.223.121.179
+bnb2748 bnb_remote.mjs DB bnbrun 159.223.121.179 dbcheck.mjs
