@@ -909,3 +909,19 @@ Quote (chain-wide wallet activity is NOT measured; "expected" assumes 3x the in-
 
 Owner's conditions (23 Dec): exchange-wide monitoring left out; private-fresh 25% is a cohort result, not proof of dev control; before treating the funded-recipient 61% as actionable, compare with recipients of matched non-winners' transfers and compare winners with similarly early buyers; judge on a predeclared forward period.
 Not yet done: the two matched-control checks on stored data (free); the one-off chain-wide activity count (a few thousand credits).
+
+## 23 Dec 2026 — wallet back-study: what happens BEFORE a winner buys (free, stored data; ChatGPT second-opinion brief)
+
+Tool: `tools/burst_wback.mjs` (job kq1498w; field audit `burst_peek.mjs`, kq1496w). Frozen on 13–16 Dec, scored 17–20 Dec. All EXPLORATORY — December was already inspected.
+Fields: time (whole seconds), slot and position in slot (exact order), bot first-signal time for all 1,368 coins. No liquidity / migration data.
+
+1. Anchors (training only): 14,581 shortlist → 8+ coins 6,661 → 3+ days 5,207 → 0.2+ SOL avg 3,659 → won 70%+ 373 → profit without best coin 336 → top 10 taken (all 100% on 8–20 coins). Pairs share almost no coins (median 0%). 7 of 10 returned 17–20 Dec, 30 first buys.
+2. Predecessors (5 buyers before each of 89 anchor entries; 162 same-coin control windows): 1,095 wallets seen once, 28 twice, 4 three times, NONE recurring (3+ leads, 3+ coins, 2+ days, 3x background). Hypothesis B: no evidence.
+3. Funding links: funder on file for 7 of 10 anchors; no link between anchors or to any predecessor. Rule 2 not testable. Hypothesis A: no evidence (coverage 5.8%, so unknown rather than disproved).
+4. Coin state 60 s before the buy: anchors 7 new buyers, +3.0 SOL net, price 1.0x; comparable non-anchor buyers in the same coins 14 new buyers, +7.7 SOL, 1.1x. Anchors buy in QUIETER conditions — no visible event precedes them. Hypothesis C: no evidence.
+5. Predicting an anchor buy within 60 s: base rate 0.39%; trigger (7+ new buyers and 3.0+ SOL net in 60 s) 1.20% — 749 fires, 9 followed.
+6. Four rules, 0.05 SOL, 5 s: benchmark (any eligible wallet) 957 buys +0.037/buy, won 40%; rule 1 anchors 26 buys +0.019/buy, won 58% (beats 83% of random sets of 10 — not distinguishable); rule 2 not testable; rule 3 no signals; rule 4 wallet-blind trigger 735 buys +0.058/buy, won 61% (30 s: +0.038/buy). After the bot's own signal only: benchmark +0.029, rule 1 +0.016 on 25, rule 4 +0.055 on 495 (won 47%). Totals are hindsight-inflated; rule 4 is the same kind of momentum screen that lost on the 1,001-coin replay (20 Dec) — not trusted.
+7. Wallet or timing (top 100 by win rate, 221 first buys): +0.047/buy, won 53%; other eligible wallets raw +0.005, won 40%; others re-weighted to the winners' coin age and buyer number +0.020, won 46%. Timing explains roughly a third of the gap; the rest sits mainly in two cells (first 20 buyers under 1 min; buyers 101–500 at 1–5 min).
+8. Funded recipients: 42 funded by a top-300 wallet, 11 were already on the shortlist (removed), none funded after the scored buy. 21 traded: 211 coins, won 58%, median wallet +1.28. Control (funded by an eligible non-winner): 271 traded, won 50%, median +0.04. Timing-matched: early buys 66% vs 61%, later buys 48% vs 43%. The earlier "61% vs 31%" overstated it; real gap about 5 points on 21 wallets.
+
+Decision: STOP the backward study (no connected group, no recurring predecessor, no preceding market event). Do not extend the funding graph. The only thing with support is wallet identity itself on the frozen win-rate list (stage 1: top 100 beat 99% of random lists; here it survives a timing match, thinly). If anything goes forward it is the frozen-shortlist-vs-matched-controls collector (quote configuration 1), on a fresh period, with the owner's approval and cap.
