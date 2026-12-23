@@ -1,1 +1,1 @@
-kq1496w burst_peek.mjs DB
+bnb2740 bnb_remote.mjs DB botstatus 159.223.121.179
