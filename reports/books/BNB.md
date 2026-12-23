@@ -395,3 +395,4 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - RE-RANK: (h) "only 30 min–24 h coins" would have MISSED 无为 (5 min old) — withdrawn. Lesson again (owner, 3 Dec): judge on the full result including the big runner.
 - Since: 圣诞帽 −$1.35, 空气币 −$0.07, 0x356bb6 −$1.60 (5-min net −$978), 责任 −$1.39 (5-min net −$1,658; coin 11.4x from launch, our high 1.17x). Bringer 38.9x refused on pressure 57.1% (2.41x from launch at 14:23).
 - Feed healthy on publicnode + Alchemy retries (91 min: publicnode 44,555 calls / 3,535 rate-limited; Alchemy 135,970 CU ≈ 2.1M CU/day).
+- 15:24: no paper trade 14:22–15:24; totals unchanged (50 trades, $3 +$1.05 · $50 +$75.25 · $100 +$154.56). 无为 detail: high 12.21x of entry, sold 7.91x. Top: SIM 12.6x (no signal, now 0.31x), 羊大福 10.1x (slow+early dropped, still 9.7x), 中国人赢了 7.0x (fresh $28.6K, no signal). Feed healthy (20,168 blocks live in 151 min).
