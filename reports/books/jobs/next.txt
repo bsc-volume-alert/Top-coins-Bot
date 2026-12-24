@@ -1,1 +1,1 @@
-bnb3084 bnb_remote.mjs DB logs 159.223.121.179
+bnb3090 bnb_remote.mjs DB botstatus 159.223.121.179
