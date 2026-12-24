@@ -1,0 +1,34 @@
+job bnb3041 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-24 15:22:21 UTC
+TOP 5 RUNNERS · last 1 h to 15:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 34
+1. CZC · 19.25x (14:24 → high 14:31) · mc $3K → $53K · now 3.93x · vol $110K · 450 buyers · 58 min old · v2 · CAUGHT: PAPER — ×1 — momentum+early $-2.13 (high 1.38x, stop 65% below our buy) · 0xfd4349ae5a6efb2215918195060a78796eb07777
+   GMGN now: top 10 30.4% · bundlers 6.7% · snipers hold 0.0% · bots 32.3% · trap 6.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.8% · holders 128
+   creator 0x90497450: bought $107 · sold $0 · other launches 102 · name/ticker "CZ Charity" / CZC
+   buyers in the run (40 checked, $15363): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $13120 | EXPERIENCED wallets new to this coin 16 · $2243
+   X/Twitter: GMGN link cz_binance/status/1944764736391852138 · site [url]
+   early snipers (first 3 blocks) 3 wallets $296
+2. TREE · 13.67x (14:36 → high 15:03) · mc $3K → $42K · now 4.21x · vol $124K · 336 buyers · 46 min old · v2 · CAUGHT: PAPER — ×1 — momentum5+early +$0.98 (high 1.91x, NEW WALLETS: new-wallet buying faded (5 new · $306 in 3 min) and the price is 20% off its high) · 0xaae33b1a0a94ed63031aa1f44d4e396c65967777
+   GMGN now: top 10 23.6% · bundlers 31.5% · snipers hold 0.0% · bots 48.8% · trap 4.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.8% · holders 169
+   creator 0x90497450: bought $463 · sold $0 · other launches 331 · name/ticker "TREE TOKEN" / TREE
+   buyers in the run (40 checked, $33452): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 29 · $31583 | EXPERIENCED wallets new to this coin 11 · $1869
+   X/Twitter: GMGN link Oringold_/status/2136108658446762024
+   early snipers (first 3 blocks) 4 wallets $1699
+3. BCF · 13.51x (14:22 → high 14:23) · mc $4K → $60K · now 3.34x · vol $216K · 847 buyers · 191.5 h old · v2 · CAUGHT: PAPER — ×1 — momentum5 $-2.19 (high 1.41x, stop 65% below our buy) · 0xb895d2c9db2a4d9e7c5b6b5ecc1f6db6de567777
+   GMGN now: top 10 24.5% · bundlers 3.3% · snipers hold 0.0% · bots 29.9% · trap 3.6% · insiders/rats 0.0% · dev holds 0.0% · fresh 12.1% · holders 222
+   creator 0x3aa91e65: bought $0 · sold $0 · other launches 2 · name/ticker "Binance Charity Fund" / BCF
+   buyers in the run (40 checked, $22394): RETURNING (bought this coin before) 7 · $12662 — of them EXISTING HOLDERS adding while still holding 3 · $11924 | FRESH new wallets 5 · $7765 | EXPERIENCED wallets new to this coin 28 · $1967
+   X/Twitter: GMGN link BinanceBCF
+   early snipers (first 3 blocks) 0 wallets $0
+4. 压抑鼠鼠 · 10.26x (15:16 → high 15:20) · mc $4K → $36K · now 10.26x · vol $45K · 47 buyers · 6 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x9f6955200cc8be683a4b7e76b5164863f3527777
+   GMGN now: top 10 41.1% · bundlers 54.6% · snipers hold 0.0% · bots 53.8% · trap 30.7% · insiders/rats 0.0% · dev holds 0.0% · fresh 7.8% · holders 333
+   creator 0x4279c886: bought $327 · sold $0 · other launches 155 · name/ticker "RepressedMouse" / 压抑鼠鼠
+   buyers in the run (40 checked, $24070): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 29 · $22426 | EXPERIENCED wallets new to this coin 11 · $1643
+   X/Twitter: GMGN link Samonsol1/status/2136118881227796582 · site [url]
+   early snipers (first 3 blocks) 2 wallets $328
+5. SLOW · 7.82x (14:23 → high 14:27) · mc $3K → $21K · now 1.77x · vol $35K · 26 buyers · 57.5 h old · flap · CAUGHT: NO — refused at the buy checks — buy pressure 53.1% in the 60 s before the signal (needs 60%+) · 0x01c6f4fbb044834a8a114def20861fe990177777
+   GMGN now: top 10 13.3% · bundlers 0.0% · snipers hold 0.1% · bots 5.3% · trap 3.0% · insiders/rats 0.0% · dev holds 0.1% · fresh 2.7% · holders 24
+   creator 0x90497450: bought $2 · sold $0 · other launches 2 · name/ticker "Slowrun to 1 Billion" / SLOW
+   buyers in the run (26 checked, $18609): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 19 · $17754 | EXPERIENCED wallets new to this coin 7 · $855
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 1 wallets $2
+
+finished 2026-12-24 15:22:34 UTC (exit 0)
