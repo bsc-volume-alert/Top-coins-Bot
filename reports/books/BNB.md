@@ -422,3 +422,4 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - 20:22: still quiet (4 coins qualified). No paper trades; totals unchanged. PQA 2nd wave 1.99x (19:23→20:20, 20 existing holders $9.1K) and DONOR 1.41x (24 holders $4.3K) both re-signalled but refused 'already bought today' — (e)+(c) cases, small.
 - 21:22: 咯咯优学 (27 h old, classic book) paper +$2.33 — high 2.37x, sold 1.87x by the 20%-off-high fade. NEW RULES 99 · 23 won · $3 −$20.95 · $50 −$234.97 · $100 −$462.18. Still quiet market (4 qualifying coins this hour).
 - 22:22: dead hour (3 qualifying coins, best 1.14x). No paper trades; totals unchanged (99 · 23 won · $3 −$20.95).
+- 23:22: dead hour (4 coins; best 一路叮叮当 3.5x, signal under 5 min old). No trades; totals unchanged. 24 Dec day: 35 paper trades (64→99), $3 −$7.36 → −$20.95 (−$13.59).
