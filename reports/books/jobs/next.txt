@@ -1,1 +1,1 @@
-bnb2985 bnb_remote.mjs DB bnbrun 159.223.121.179 logscan.mjs Merry 12
+tl092758 montra_tlog.mjs DB 30
