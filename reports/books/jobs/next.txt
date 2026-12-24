@@ -1,1 +1,1 @@
-bnb2984 bnb_remote.mjs DB bnbrun 159.223.121.179 pxcheck.mjs 0x91291f92 30
+bnb2985 bnb_remote.mjs DB bnbrun 159.223.121.179 logscan.mjs Merry 12
