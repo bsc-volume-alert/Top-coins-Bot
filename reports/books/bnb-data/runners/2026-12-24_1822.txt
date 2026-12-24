@@ -1,0 +1,34 @@
+job bnb3071 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-24 18:22:26 UTC
+TOP 5 RUNNERS · last 1 h to 18:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 17
+1. GALAXYCOIN · 11.31x (17:33 → high 17:44) · mc $4K → $47K · now 11.31x · vol $41K · 26 buyers · 49 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xe0923dd27b795995c87b781b3e9b2a3cedea7777
+   GMGN now: top 10 26.2% · bundlers 27.7% · snipers hold 0.9% · bots 58.0% · trap 2.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.4% · holders 238
+   creator 0x90497450: bought $0 · sold $0 · other launches 2336 · name/ticker "GALAXYCOIN" / GALAXYCOIN
+   buyers in the run (26 checked, $26865): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 15 · $25574 | EXPERIENCED wallets new to this coin 11 · $1291
+   X/Twitter: GMGN link cz_binance/status/2132418915561283850
+   early snipers (first 3 blocks) 5 wallets $585
+2. HAPPY · 6.48x (17:40 → high 17:49) · mc $3K → $18K · now 1.33x · vol $36K · 42 buyers · 42 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x8ce26c068704b54176190a2f6029761113907777
+   GMGN now: top 10 18.0% · bundlers 0.0% · snipers hold 0.0% · bots 12.6% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.9% · holders 31
+   creator 0x90497450: bought $94 · sold $0 · other launches 18 · name/ticker "HappyCoin" / HAPPY
+   buyers in the run (40 checked, $18448): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 30 · $17123 | EXPERIENCED wallets new to this coin 10 · $1325
+   X/Twitter: GMGN link antvision7/status/2136154676567409015
+   early snipers (first 3 blocks) 4 wallets $382
+3. 灰灰 · 4.23x (17:57 → high 18:03) · mc $4K → $15K · now 1.01x · vol $31K · 32 buyers · 25 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xf3833b724b306c3279942f77522d969d3fef7777
+   GMGN now: top 10 8.0% · bundlers 4.2% · snipers hold 0.0% · bots 7.2% · trap 0.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 19
+   creator 0x1b9d8fc9: bought $464 · sold $0 · other launches 789 · name/ticker "HiuHiu" / 灰灰
+   buyers in the run (32 checked, $15732): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $14150 | EXPERIENCED wallets new to this coin 8 · $1582
+   X/Twitter: GMGN link esotericpigeon/status/2136159193778565289 · site [url]
+   early snipers (first 3 blocks) 2 wallets $474
+4. 小股东 · 4.20x (17:29 → high 17:40) · mc $4K → $17K · now 1.67x · vol $44K · 43 buyers · 53 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x260a245c138318f9f58d22e27d49e0f487d17777
+   GMGN now: top 10 14.6% · bundlers 9.1% · snipers hold 3.7% · bots 16.3% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.6% · holders 58
+   creator 0x90497450: bought $0 · sold $0 · other launches 2336 · name/ticker "Shareholder" / 小股东
+   buyers in the run (40 checked, $22684): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $19309 | EXPERIENCED wallets new to this coin 13 · $3375
+   X/Twitter: GMGN link elonmusk/status/2136151660930154911
+   early snipers (first 3 blocks) 6 wallets $686
+5. 灰灰 · 3.73x (17:57 → high 18:03) · mc $3K → $13K · now 1.20x · vol $29K · 22 buyers · 25 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xd6bb1c736e0818563be29dacac68f9124e7e7777
+   GMGN now: top 10 12.2% · bundlers 4.2% · snipers hold 0.0% · bots 11.7% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.6% · holders 18
+   creator 0xa83b73f5: bought $139 · sold $0 · other launches 2114 · name/ticker "HuiHui" / 灰灰
+   buyers in the run (22 checked, $14852): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $13507 | EXPERIENCED wallets new to this coin 4 · $1345
+   X/Twitter: GMGN link esotericpigeon/status/2136159193778565289 · site [url]
+   early snipers (first 3 blocks) 2 wallets $301
+
+finished 2026-12-24 18:22:36 UTC (exit 0)
