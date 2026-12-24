@@ -1,1 +1,1 @@
-bnb2960 bnb_remote.mjs DB botstatus 159.223.121.179
+bnb2962 bnb_remote.mjs DB bnbrun 159.223.121.179 paperrep.mjs 67 4
