@@ -1,1 +1,1 @@
-bnb3133 bnb_remote.mjs DB bnbrun 159.223.121.179 pxcheck.mjs 0xaa9c40a1 20
+box002601 montra_box.mjs DB
