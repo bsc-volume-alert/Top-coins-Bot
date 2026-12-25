@@ -936,3 +936,17 @@ Audit run: job kq1499w (same tool, counting fixed).
 - Shortlist fingerprint and control fingerprint are in WALLET_FORWARD_PROTOCOL.md. All 100 shortlist wallets won every training coin (5–20 coins, median 6); 67 returned 17–20 Dec; 135 of 200 controls returned.
 
 Owner's decision 15:24: only the original top 100 by training win rate goes forward, against equally early controls; 10-anchor result too thin; funded-recipient gap too small. Protocol drafted in `WALLET_FORWARD_PROTOCOL.md` — NOT approved, collector OFF, bot PAUSED.
+
+## 25 Dec 2026 — owner's design run on saved data: top runners per 4 h → their top-20 profit wallets → ages, funders, 5 buyers before (free)
+
+Owner 20:11: every 4 hours take the top running coins, record the 15–20 wallets that profited most, look at the 5 buyers before each, split fresh / 7–14 d / 30 d+ wallets and what funded them; he expects developers / insiders. Said Helius is active and may be used. Collector still OFF, bot PAUSED.
+
+Tool: `tools/burst_wrun.mjs` (job kq1501w; shape check `burst_peek2.mjs`, kq1500w). Source: hourtop.jsonl (88 hours, 17 Dec 03:00 → 20 Dec 18:00 UTC, ~39 top coins an hour, 2,515 coins) + stored coin histories.
+- NONE of the true top 3 risers of each 4-hour block (0 of 69) has a stored history. Used instead the 3 biggest risers per block that we do hold: 61 picks, 58 coins (many 50x–8,000x). The true top 3 need Helius reads.
+- Winners' list: 1,077 entries, 1,013 wallets. On 1 coin only 960, 2 coins 45, 3–4 coins 8, 5+ none. First-half winners seen again in the second half: 31 of 591 (5%). Top-20 take 55% of a coin's profit; 42% of traders profit.
+- Age (funder on file for only 218 of 1,077 entries): fresh under 1 day 2, 1–7 d 13, 7–30 d 34, 30 d+ 169. Funded by hub 75, private 143.
+- Insider signs: 105 entries (10%) bought in the coin's first block; 291 (27%) bought in the same block as another top-20 winner. Among the 859 unknown-funder entries 57% bought in the first minute and 12% in the first block — the insiders sit where we have no funder data.
+- 5 buyers before: 5,054 observations, 3,299 wallets; before winners on 3+ coins: 120 (top ones on 6 of 58 coins, mostly not same-block, several are winners themselves). NO background control in this run, so these are candidates only. Funding link between a winner and the buyer before it: 4 of 1,618 checkable pairs.
+- Repeat winners (3+ coins): 8; two large (+329 and +202 SOL).
+
+Reading: profit-ranked winners of top runners are almost all one-off — a list built this way does not repeat. Over a quarter of winning entries are same-block (bundle / launch) buys that cannot be followed. Known-age winners are old wallets, not fresh ones. Open: funders for the 80% unknown, the true top-3 coins, and a background control for the 120 frequent predecessors — the first two need Helius credits (rough one-off estimate 0.5M of the plan's 10M; not verified).
