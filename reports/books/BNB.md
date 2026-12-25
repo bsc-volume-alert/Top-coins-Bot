@@ -445,3 +445,4 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - 19:22: dead hour (4 qualifying coins, best 2.6x). No paper trades; totals unchanged (128 · 29 won · $3 −$30.90).
 - 20:22: no paper trades (128 · 29 won · $3 −$30.90). 天通苑 10.5x (17.4 h old, returning wallets $12.4K, still at high) and 币安领头羊 3.4x (246 h old, 17 holders adding $4.5K) — older coins run by returning/existing holders, no book signal: (c) cases.
 - 21:23: no paper trades since 18:04 (128 · 29 won · $3 −$30.90). EVENING PATTERN (quiet hours): the whole 4-h top 5 were OLDER coins (5–247 h) run slowly by returning/existing holders — 币安领头羊 22x over 3 h (we paper-bought 17:40, sold 0.93x at the fade), 天通苑 10.3x, 星星老师 7.5x, 币圈领头羊 5x (bundler 0% refusal), FUKU 4.5x. Strong (c) evidence; also (g) again (币圈领头羊).
+- 22:22: dead hour (2 qualifying coins, best 2.1x). No paper trades; totals unchanged.

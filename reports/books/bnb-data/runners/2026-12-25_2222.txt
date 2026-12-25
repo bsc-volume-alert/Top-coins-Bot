@@ -1,0 +1,16 @@
+job bnb3351 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-25 22:22:26 UTC
+TOP 5 RUNNERS · last 1 h to 22:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 2
+1. 穆舞者 · 2.12x (22:04 → high 22:16) · mc $3K → $7K · now 1.24x · vol $7K · 23 buyers · 18 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x002c764c77c62ef9d16f93a6b4c58d458b947777
+   GMGN now: top 10 13.8% · bundlers 3.4% · snipers hold 3.4% · bots 13.0% · trap 0.8% · insiders/rats 0.8% · dev holds 0.0% · fresh 3.2% · holders 24
+   creator 0x70f16684: bought $187 · sold $0 · other launches 2 · name/ticker "跳错舞的人" / 穆舞者
+   buyers in the run (23 checked, $3784): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $3325 | EXPERIENCED wallets new to this coin 5 · $459
+   X/Twitter: GMGN link xiaobudingdev/status/2136583890114695492 · site [url]
+   early snipers (first 3 blocks) 6 wallets $780
+2. 币安领头羊 · 1.04x (21:23 → high 21:23) · mc $103K → $108K · now 0.96x · vol $11K · 48 buyers · 247.8 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xab6be43d6081525df00777d54909f4c7ee7e7777
+   GMGN now: top 10 17.1% · bundlers 0.0% · snipers hold 0.0% · bots 2.9% · trap 12.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.5% · holders 155399
+   creator 0x90497450: bought $0 · sold $0 · other launches 2 · name/ticker "币安领头羊" / 币安领头羊
+   buyers in the run (40 checked, $5238): RETURNING (bought this coin before) 23 · $3883 — of them EXISTING HOLDERS adding while still holding 22 · $3878 | FRESH new wallets 5 · $145 | EXPERIENCED wallets new to this coin 12 · $1211
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 0 wallets $0
+
+finished 2026-12-25 22:22:37 UTC (exit 0)
