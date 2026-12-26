@@ -1,1 +1,1 @@
-bnb3482 bnb_remote.mjs DB bnbrun 159.223.121.179 paperrep.mjs 118 8
+bnb3483 bnb_remote.mjs DB bnbrun 159.223.121.179 refstudy.mjs slow 1
