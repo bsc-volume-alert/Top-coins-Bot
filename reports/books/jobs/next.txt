@@ -1,1 +1,1 @@
-bnb3433 bnb_remote.mjs DB bnbrun 159.223.121.179 refstudy.mjs slow 1
+tl062540 montra_tlog.mjs DB 30
