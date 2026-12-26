@@ -1,0 +1,34 @@
+job bnb3521 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-26 15:22:41 UTC
+TOP 5 RUNNERS · last 1 h to 15:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 22
+1. 克拉拉 · 22.54x (15:06 → high 15:21) · mc $3K → $67K · now 17.15x · vol $31K · 219 buyers · 16 min old · v2 · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x421c9a507156d78e3fd1ba76eae877c67ae47777
+   GMGN now: top 10 15.4% · bundlers 50.4% · snipers hold 0.0% · bots 1.1% · trap 1.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.6% · holders 299
+   creator 0x72a9a06b: bought $373 · sold $825 · other launches 1 · name/ticker "クララ" / 克拉拉
+   buyers in the run (40 checked, $10542): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 14 · $9018 | EXPERIENCED wallets new to this coin 26 · $1524
+   X/Twitter: GMGN link nhk_bknews/status/2136367500917137579
+   early snipers (first 3 blocks) 4 wallets $443
+2. OSORDER · 13.47x (14:26 → high 14:32) · mc $3K → $36K · now 4.60x · vol $122K · 490 buyers · 56 min old · v2 · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xb75b59c98520b1d5953ce6c2d0183747e6867777
+   GMGN now: top 10 24.6% · bundlers 2.3% · snipers hold 0.0% · bots 34.3% · trap 6.2% · insiders/rats 0.3% · dev holds 0.0% · fresh 8.4% · holders 223
+   creator 0x90497450: bought $9 · sold $0 · other launches 1 · name/ticker "OSORDER ADA" / OSORDER
+   buyers in the run (40 checked, $18440): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 20 · $17183 | EXPERIENCED wallets new to this coin 20 · $1257
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 16 wallets $1811
+3. 领头羊 · 9.54x (15:13 → high 15:22) · mc $3K → $26K · now 5.16x · vol $7K · 76 buyers · 9 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x215d9a7cb1a4d4dfe99016cb60201bbc1d307777
+   GMGN now: top 10 31.1% · bundlers 51.1% · snipers hold 51.1% · bots 7.7% · trap 0.2% · insiders/rats 0.2% · dev holds 4.2% · fresh 4.4% · holders 65
+   creator 0xf2aa3cff: bought $117 · sold $0 · other launches 6 · name/ticker "领头羊" / 领头羊
+   buyers in the run (40 checked, $3895): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 2 · $76 | EXPERIENCED wallets new to this coin 38 · $3818
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 23 wallets $2542
+4. GOAT · 4.66x (14:49 → high 14:53) · mc $3K → $14K · now 0.86x · vol $7K · 82 buyers · 33 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xe4b5e5c8241079362c8aa0e3e0724a9b63737777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 47.1% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 3
+   creator 0x6304a3fc: bought $279 · sold $436 · other launches 6 · name/ticker "GOAT" / GOAT
+   buyers in the run (40 checked, $2814): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 3 · $277 | EXPERIENCED wallets new to this coin 37 · $2537
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 22 wallets $2137
+5. Ave人生 · 2.73x (14:22 → high 15:22) · mc $15K → $40K · now 2.60x · vol $25K · 122 buyers · 2.8 h old · v2 · CAUGHT: PAPER — — still open · 0xe57f7c9021f7fd20df148755f3ee61a732217777
+   GMGN now: top 10 15.5% · bundlers 2.6% · snipers hold 1.9% · bots 7.8% · trap 11.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 6.2% · holders 30138
+   creator 0x90497450: bought $502 · sold $0 · other launches 1 · name/ticker "Ave人生" / Ave人生
+   buyers in the run (40 checked, $10380): RETURNING (bought this coin before) 17 · $8350 — of them EXISTING HOLDERS adding while still holding 14 · $5331 | FRESH new wallets 4 · $1196 | EXPERIENCED wallets new to this coin 19 · $835
+   X/Twitter: GMGN link aveai_info/status/2136307084622954519 · site [url]
+   early snipers (first 3 blocks) 12 wallets $2443
+
+finished 2026-12-26 15:22:54 UTC (exit 0)
