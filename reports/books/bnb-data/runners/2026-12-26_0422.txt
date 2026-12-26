@@ -1,0 +1,34 @@
+job bnb3411 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-26 04:22:59 UTC
+TOP 5 RUNNERS · last 1 h to 04:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 10
+1. 羊羊得意 · 4.65x (04:12 → high 04:20) · mc $3K → $16K · now 2.16x · vol $21K · 25 buyers · 11 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x177ea44e4befe8aca08cf08653ea5ac63e277777
+   GMGN now: top 10 17.7% · bundlers 8.9% · snipers hold 1.3% · bots 23.2% · trap 0.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.3% · holders 72
+   creator 0x70f16684: bought $184 · sold $0 · other launches 3 · name/ticker "羊羊得意" / 羊羊得意
+   buyers in the run (25 checked, $11898): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $10878 | EXPERIENCED wallets new to this coin 7 · $1020
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 7 wallets $656
+2. Pepe++ · 3.33x (03:32 → high 04:22) · mc $4K → $14K · now 3.24x · vol $26K · 46 buyers · 50 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xf64a83ee62d351fb1b7b906a654481721e847777
+   GMGN now: top 10 30.6% · bundlers 12.5% · snipers hold 0.0% · bots 29.6% · trap 9.0% · insiders/rats 7.6% · dev holds 0.0% · fresh 1.6% · holders 62
+   creator 0xc17587f0: bought $124 · sold $0 · other launches 1 · name/ticker "PEPE++" / Pepe++
+   buyers in the run (40 checked, $15042): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $12822 | EXPERIENCED wallets new to this coin 14 · $2220
+   X/Twitter: GMGN link elonmusk/status/2136610716605878511
+   early snipers (first 3 blocks) 4 wallets $185
+3. 羊YOYO · 3.19x (03:23 → high 03:41) · mc $4K → $14K · now 1.27x · vol $39K · 28 buyers · 1.0 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xdffd93a2d14e5d221b4be05ff283bb3e00ba7777
+   GMGN now: top 10 16.3% · bundlers 1.4% · snipers hold 1.1% · bots 10.8% · trap 2.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.4% · holders 79
+   creator 0xb5faa812: bought $130 · sold $0 · other launches 1437 · name/ticker "羊YOYO" / 羊YOYO
+   buyers in the run (28 checked, $19966): RETURNING (bought this coin before) 3 · $9157 — of them EXISTING HOLDERS adding while still holding 3 · $9157 | FRESH new wallets 20 · $9019 | EXPERIENCED wallets new to this coin 5 · $1789
+   X/Twitter: GMGN link CZCARBSC/status/2136663876007866511 · site [url]
+   early snipers (first 3 blocks) 3 wallets $432
+4. 蝴蝶羊王 · 2.56x (03:36 → high 04:05) · mc $3K → $7K · now 2.50x · vol $6K · 24 buyers · 46 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x7b559f754acf10b100fe117a56700aceea2b7777
+   GMGN now: top 10 19.5% · bundlers 0.0% · snipers hold 4.3% · bots 0.7% · trap 6.2% · insiders/rats 4.2% · dev holds 1.8% · fresh 7.7% · holders 212
+   creator 0x90497450: bought $139 · sold $0 · other launches 1 · name/ticker "首个质押托底锚定通缩创新金库" / 蝴蝶羊王
+   buyers in the run (24 checked, $3888): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 17 · $3771 | EXPERIENCED wallets new to this coin 7 · $117
+   X/Twitter: GMGN link jdnxjskz/status/2136665743983055014 · site [url] · telegram yes
+   early snipers (first 3 blocks) 8 wallets $416
+5. 蝴蝶领头羊 · 2.43x (04:02 → high 04:21) · mc $3K → $8K · now 2.30x · vol $11K · 39 buyers · 20 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca041866739b45f4063c805a516a9757dcd87777
+   GMGN now: top 10 16.8% · bundlers 0.6% · snipers hold 3.2% · bots 9.2% · trap 1.7% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.0% · holders 785
+   creator 0x90497450: bought $858 · sold $0 · other launches 1 · name/ticker "蝴蝶领头羊群983014838" / 蝴蝶领头羊
+   buyers in the run (39 checked, $6762): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 21 · $6143 | EXPERIENCED wallets new to this coin 18 · $619
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 10 wallets $1721
+
+finished 2026-12-26 04:23:10 UTC (exit 0)
