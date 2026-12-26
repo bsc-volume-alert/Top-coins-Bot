@@ -1,0 +1,34 @@
+job bnb3502 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-26 13:24:11 UTC
+TOP 5 RUNNERS · last 4 h to 13:24 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 96
+1. AIUNI · 149.28x (11:17 → high 11:23) · mc $10K → $1434K · now 109.48x · vol $275K · 294 buyers · 2.1 h old · v2 · CAUGHT: PAPER — ×1 — momentum5+early +$0.28 (high 1.19x, NEW WALLETS: 8 new wallets in the first 2 min (needs 10)) · 0x369b16b93d51e9c7bfe0d9910769391d0cd57777
+   GMGN now: top 10 36.9% · bundlers 18.7% · snipers hold 17.6% · bots 2.5% · trap 26.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 18.7% · holders 1056
+   creator 0xf8ba5ee0: bought $0 · sold $0 · other launches 1 · name/ticker "AIUNI" / AIUNI
+   buyers in the run (40 checked, $24766): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 4 · $6548 | EXPERIENCED wallets new to this coin 36 · $18218
+   X/Twitter: GMGN link AIOT_AIUNI/status/2135906241499283865 · site [url]
+   early snipers (first 3 blocks) 13 wallets $14059
+2. MEMOZ · 48.76x (12:45 → high 12:46) · mc $3K → $131K · now 8.78x · vol $328K · 1061 buyers · 39 min old · v2 · CAUGHT: PAPER — ×1 — momentum5+early $-1.04 (high 1.06x, NEW WALLETS: net buying $-1074 by 5 min (needs +$350)) · 0x03951dd60cbe6e19658fd86a9edc8c3c0d137777
+   GMGN now: top 10 14.0% · bundlers 16.0% · snipers hold 0.8% · bots 32.8% · trap 3.4% · insiders/rats 1.6% · dev holds 0.0% · fresh 8.9% · holders 357
+   creator 0x90497450: bought $70 · sold $0 · other launches 1 · name/ticker "MemoZ" / MEMOZ
+   buyers in the run (40 checked, $13604): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 9 · $10421 | EXPERIENCED wallets new to this coin 31 · $3183
+   X/Twitter: GMGN link Memoz_pad/status/2136797431157363141 · site [url]
+   early snipers (first 3 blocks) 30 wallets $11815
+3. 美绵绵 · 21.78x (12:11 → high 12:18) · mc $10K → $211K · now 6.75x · vol $96K · 491 buyers · 1.2 h old · v2 · CAUGHT: NO — refused at the buy checks — GMGN: top 10 hold 9.9% (needs 14.000000000000002%+) · 0x3759283d321367af504b5127a7cf9dc0fd6a7777
+   GMGN now: top 10 10.3% · bundlers 0.0% · snipers hold 0.2% · bots 3.8% · trap 67.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.8% · holders 7580
+   creator 0x61daf1a5: bought $7765 · sold $0 · other launches 1 · name/ticker "美绵绵" / 美绵绵
+   buyers in the run (40 checked, $10115): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 2 · $21 | EXPERIENCED wallets new to this coin 38 · $10093
+   X/Twitter: GMGN link mrussellneei · site [url] · telegram yes
+   early snipers (first 3 blocks) 21 wallets $8354
+4. GMC · 14.99x (09:24 → high 12:28) · mc $9K → $131K · now 7.46x · vol $418K · 1029 buyers · 5.2 h old · v2 · CAUGHT: PAPER — ×1 — slow $-0.42 (high 1x, NEW WALLETS: 3 new wallets in the first 2 min (needs 10)) · 0xdbef02ee0459439a3fddd113ea997b34ce0a7777
+   GMGN now: top 10 19.5% · bundlers 20.2% · snipers hold 0.0% · bots 64.2% · trap 7.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 6.5% · holders 552
+   creator 0xdc099741: bought $232 · sold $0 · other launches 20 · name/ticker "格勒普正念之城" / GMC
+   buyers in the run (40 checked, $38508): RETURNING (bought this coin before) 14 · $26513 — of them EXISTING HOLDERS adding while still holding 8 · $22312 | FRESH new wallets 15 · $10710 | EXPERIENCED wallets new to this coin 11 · $1285
+   X/Twitter: GMGN link binance/status/2126541221937971514
+   early snipers (first 3 blocks) 2 wallets $279
+5. BUTT · 14.83x (09:56 → high 09:57) · mc $3K → $40K · now 0.65x · vol $39K · 191 buyers · 3.5 h old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x26d310f4e828dac7c68f667dc27f6fc503627777
+   GMGN now: top 10 7.1% · bundlers 0.0% · snipers hold 0.0% · bots 0.6% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 28
+   creator 0x8fe00f44: bought $738 · sold $0 · other launches 1 · name/ticker "Buttnance" / BUTT
+   buyers in the run (40 checked, $12878): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 21 · $9654 | EXPERIENCED wallets new to this coin 19 · $3225
+   X/Twitter: GMGN link Buttnance/status/2136762743633915967 · site [url]
+   early snipers (first 3 blocks) 6 wallets $1449
+
+finished 2026-12-26 13:24:26 UTC (exit 0)
