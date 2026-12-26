@@ -452,3 +452,4 @@ CONCLUSION: Flap and four.meme are still the top two (Flap ≈ 75% of launches a
 - 02:22: no paper trades (129 · 29 won · $3 −$31.06). MITNC 6.5x steady climber (fresh $25K) no signal; 九羊启泰 (2nd copy) slow+early refused; 羊村的希望 bundler refusal → +30 min 1.04x (neutral; tally now 12, median ≈1.4x). Refusals 629.
 - 03:23: 羊村我最富 −$0.79. NEW RULES 130 · 29 won · $3 −$31.85 · $50 −$381.45 · $100 −$752.43. 许昭 11.5x (1 h old, fresh $18.7K, steady climber) no signal. slow+early refusals ALM 0.28x, 撸子 0.58x at +30 min — both saved money. Refusals 633.
 - 04:23: quiet; no paper trades, no refusals this hour (130 · 29 won · $3 −$31.85). Top 4.65x (羊羊得意, fresh $10.9K, no signal).
+- 05:24: no paper trades since 02:25 (130 · 29 won · $3 −$31.85). 蝴蝶羊王 8.4x (1.8 h old; 11 existing holders added $11.8K) bundler-refused 04:32 → +30 min 1.10x, kept climbing to 05:12 (bundler tally 13). 4 h: 许昭 11x & MITNC 6.5x steady climbers no signal; 撸子 6.6x slow+early refusal right (0.58x).
