@@ -1,0 +1,60 @@
+job bnb3472 · bnb_remote.mjs DB bnbrun 159.223.121.179 paperrep.mjs 117 8 · started 2026-12-26 10:24:20 UTC
+PAPER — last 117 h to 10:24 UK · $3 a trade · opened 156 · closed 154
+ALL                         154 trades ·  34 won · $-33.20 · best 662% · 2x+ high 13
+— by book
+  momentum5+early              47 trades ·  15 won · +$2.04 · best 662% · 2x+ high 5
+  momentum                      1 trades ·   0 won · $-0.16 · best -5% · 2x+ high 0
+  classic+early                 3 trades ·   0 won · $-1.33 · best -8% · 2x+ high 0
+  classic                      17 trades ·   4 won · $-2.24 · best 141% · 2x+ high 2
+  slow+early                    4 trades ·   1 won · $-2.51 · best 1% · 2x+ high 0
+  momentum5                    36 trades ·   7 won · $-7.60 · best 406% · 2x+ high 5
+  momentum+early                7 trades ·   0 won · $-7.84 · best -11% · 2x+ high 0
+  slow                         39 trades ·   7 won · $-13.55 · best 24% · 2x+ high 1
+— by coin age
+  6–24 h                       19 trades ·   3 won · $-4.25 · best 141% · 2x+ high 2
+  24 h+                        42 trades ·   6 won · $-8.41 · best 406% · 2x+ high 4
+  5–30 min                     61 trades ·  16 won · $-9.65 · best 662% · 2x+ high 5
+  30 min–6 h                   32 trades ·   9 won · $-10.88 · best 85% · 2x+ high 2
+— wallets four-way (5+ new wallets, net in > 0, price +10%, buy pressure 60%+, last 60 s before the buy)
+  ALL FOUR                     63 trades ·  14 won · $-11.59 · best 406% · 2x+ high 7
+  not all four                 91 trades ·  20 won · $-21.61 · best 662% · 2x+ high 6
+  new wallets 5–9              37 trades ·  11 won · +$6.11 · best 406% · 2x+ high 4
+  new wallets 0–4              84 trades ·  20 won · $-17.19 · best 662% · 2x+ high 6
+  new wallets 10+              33 trades ·   3 won · $-22.12 · best 78% · 2x+ high 3
+  pressure <60%                 3 trades ·   1 won · $-1.27 · best 1% · 2x+ high 0
+  pressure 60%+               151 trades ·  33 won · $-31.92 · best 662% · 2x+ high 13
+— under 30 min: EARLY Strict pass vs not (recorded only)
+  strict fail                  61 trades ·  16 won · $-9.65 · best 662% · 2x+ high 5
+  older                        93 trades ·  18 won · $-23.55 · best 406% · 2x+ high 8
+  old rules                    11 trades ·   4 won · +$7.75 · best 406% · 2x+ high 2
+  NEW RULES (from 21 Dec 15:49)  143 trades ·  30 won · $-40.95 · best 662% · 2x+ high 11
+— same trades at bigger stakes (own simulated loss at that size; failed = coin could not take that size)
+  $50   143 trades · 36 won · $-518.68 · $3 on the same trades $-40.95 · failed 0
+  $100  143 trades · 37 won · $-1025.92 · $3 on the same trades $-40.95 · failed 0
+— exits
+  fell N from its high          4 trades ·   4 won · +$38.82 · best 662% · 2x+ high 4
+  NEW WALLETS: net buying N by N min (needs +N    1 trades ·   0 won · $-0.12 · best -4% · 2x+ high 0
+  selling +N over buying for N min    8 trades ·   2 won · $-4.23 · best 58% · 2x+ high 1
+  NEW WALLETS: net buying $-N by N min (needs     5 trades ·   0 won · $-4.34 · best -11% · 2x+ high 0
+  no trades for N s            12 trades ·   2 won · $-4.57 · best 13% · 2x+ high 0
+  NEW WALLETS: new-wallet buying faded (N new    41 trades ·  12 won · $-6.89 · best 78% · 2x+ high 6
+  stop N below our buy          8 trades ·   0 won · $-18.02 · best -68% · 2x+ high 1
+  NEW WALLETS: N new wallets in the first N mi   75 trades ·  14 won · $-33.86 · best 53% · 2x+ high 1
+— latest 8 closed
+  08:16 ཀུཌུ་ཛང་པོ་ལགས momentum5+early  $-1.51 (-50.3%) high 1.05x · no trades for 60 s · new 7 net $1162 px 70.4% pr 95.6% · 4-WAY · 0xa7daf5a56d flap · sold 0.54x of entry
+  08:19 0x2fddce     classic          $-1.76 (-58.6%) high 1.12x · NEW WALLETS: new-wallet buying faded (15 new · $775 in 3 min) and the price is under our buy · new 13 net $1671 px 85.1% pr 62.4% · 4-WAY · 0x2fddce9929 v2 · sold 0.44x of entry
+  08:22 0xccdf61     momentum5        $-0.55 (-18.4%) high 1.18x · NEW WALLETS: net buying $-124 by 5 min (needs +$350) · new 17 net $995 px 33.9% pr 62.1% · 4-WAY · 0xccdf61d885 v2 · sold 0.85x of entry
+  08:39 咯咯优学         classic          $-0.07 (-2.2%) high 1x · no trades for 60 s · new 7 net $1011 px 38.7% pr 100% · 4-WAY · 0xce9f5d7dda v2 · sold 1.03x of entry
+  08:55 Giggle Learning momentum5        $-0.77 (-25.8%) high 1x · NEW WALLETS: 0 new wallets in the first 2 min (needs 10) · new 4 net $1155 px 78.1% pr 97.9% · 0x73d808d59c flap · sold 0.80x of entry
+  09:15 GMC          slow             $-0.42 (-14%) high 1x · NEW WALLETS: 3 new wallets in the first 2 min (needs 10) · new 6 net $965 px 54.4% pr 95.1% · 4-WAY · 0xdbef02ee04 flap · sold 0.92x of entry
+  09:34 格勒普正念之城      momentum5        $-1.04 (-34.6%) high 1x · NEW WALLETS: 2 new wallets in the first 2 min (needs 10) · new 1 net $1009 px 66.5% pr 88% · 0xd908329295 flap · sold 0.70x of entry
+  09:54 福来           momentum5+early  $-0.32 (-10.6%) high 1.1x · NEW WALLETS: 9 new wallets in the first 2 min (needs 10) · new 4 net $1310 px 91.9% pr 100% · 0x22c648d426 flap · sold 0.98x of entry
+— refusals (688)
+    433  slow+early book dropped (owner N Dec)
+    130  GMGN: bundlers N% (needs N%+)
+     65  buy pressure N% in the N s before the signal (needs N%+)
+     43  GMGN: top N hold N% (needs N%+)
+     12  coin tax N% (max N%)
+      5  price already N% above the signal (max N%)
+
+finished 2026-12-26 10:24:21 UTC (exit 0)

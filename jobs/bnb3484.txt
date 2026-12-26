@@ -1,0 +1,7 @@
+job bnb3484 · bnb_remote.mjs DB bnbrun 159.223.121.179 pxcheck.mjs 0x369b16b9 10 · started 2026-12-26 11:27:36 UTC
+0x369b16b93d51e9c7bfe0d9910769391d0cd57777 · 724 trades in 10 min · venues v2
+11:15:00 trades  178 wallets  77 buy $ 30348 sell $ 25913 lo 5.362e-4 hi 1.096e-3 last 7.490e-4
+11:20:00 trades  440 wallets 105 buy $ 54365 sell $ 46129 lo 7.474e-4 hi 1.434e-3 last 1.153e-3
+11:25:00 trades  106 wallets  43 buy $  4066 sell $  8030 lo 9.480e-4 hi 1.220e-3 last 9.480e-4
+
+finished 2026-12-26 11:27:38 UTC (exit 0)

@@ -1,0 +1,10 @@
+job bnb3483 · bnb_remote.mjs DB bnbrun 159.223.121.179 refstudy.mjs slow 1 · started 2026-12-26 11:25:20 UTC
+refused for "slow" in the last 1 h · 4 coins (first refusal each) · price vs the refusal moment
+10:55 羊肉汤          best30  1.49  +2m  1.16  +10m  1.36  +30m  0.67
+11:03 JAKAR SHEEP  best30  0.97  +2m  0.82  +10m  0.25  +30m  0.25
+11:05 贾卡羊          best30  5.20  +2m  2.88  +10m  3.30  +30m  3.38
+11:22 AIUNI        best30  1.41  +2m  1.11  +10m  1.13  +30m  1.13
+best in 30 min ≥2x: 1/4 · ≥3x: 1 · +10 min above 1x: 3 · +30 min above 1x: 2 · +30 min ≥2x: 1
+average +30 min: 1.36x · median 1.13x
+
+finished 2026-12-26 11:25:21 UTC (exit 0)

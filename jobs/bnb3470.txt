@@ -1,0 +1,180 @@
+job bnb3470 · bnb_remote.mjs DB botstatus 159.223.121.179 · started 2026-12-26 10:21:50 UTC
+{
+ "version": "bnb-0.1.0",
+ "mode": "NOT ARMED (wallet ready, owner switch off)",
+ "at": "2026-12-26T10:21:47.404Z",
+ "upMin": 4171.8,
+ "bnbUsd": 463.62,
+ "feed": {
+  "blocks": 555941,
+  "live": 555803,
+  "history": 138,
+  "liveAgeMs": {
+   "p50": 450,
+   "p95": 700,
+   "p99": 950
+  },
+  "behind": 0,
+  "reorgs": 0,
+  "retries": 155152,
+  "errors": {
+   "http403": 155141,
+   "timeout": 8,
+   "notready": 1,
+   "error": 2
+  },
+  "csHealthy": false,
+  "csDrops": 471496,
+  "csStalls": 0,
+  "alcBlocks": 25502,
+  "fallbackOn": true,
+  "fallbackMs": 0,
+  "lastBlock": 141583580,
+  "lastEmitAgoMs": 246
+ },
+ "usage": {
+  "chainstackRequests": 157217,
+  "alchemyCU": 5662516,
+  "publicnode": 2025045,
+  "errors": {
+   "cs": 157217,
+   "pub": 163333,
+   "alc": 17
+  }
+ },
+ "decoded": {
+  "flap": {
+   "buy": 685073,
+   "sell": 420875,
+   "create": 23777,
+   "curve": 23777,
+   "thresh": 23777,
+   "version": 23777,
+   "quote": 23777,
+   "migrator": 23777,
+   "tax": 23731,
+   "grad": 115
+  },
+  "v2": 6944799,
+  "bad": 0,
+  "unknownFlap": {}
+ },
+ "trades": {
+  "trades": 1105948,
+  "usd": 39285548.63684576,
+  "unpriced": 171788,
+  "untrusted": 97419,
+  "unknownQuote": 74369,
+  "creates": 23777,
+  "grads": 115,
+  "v2tracked": 1771694,
+  "perMin": []
+ },
+ "tokens": {
+  "known": 186563,
+  "seenCreated": 157849,
+  "quoteKnown": 157849,
+  "graduated": 746
+ },
+ "fastCoins": [
+  {
+   "token": "0xc2d9feb39a9fca4afb2562b978171237c5307777",
+   "sym": "币安FANS",
+   "vol5m": 6579,
+   "buyers5m": 18,
+   "mcUsd": 2981
+  },
+  {
+   "token": "0xc1f8305094d93026c15d75dfe5400733258c7777",
+   "sym": "2",
+   "vol5m": 5769,
+   "buyers5m": 21,
+   "mcUsd": 3708
+  },
+  {
+   "token": "0x2bd1c0b513ef85671280df0d2fc48443a1687777",
+   "sym": "羊巅峰",
+   "vol5m": 4951,
+   "buyers5m": 17,
+   "mcUsd": 5987
+  },
+  {
+   "token": "0x356b6a3aa53b997027d85ded75718ee77d9e7777",
+   "sym": "中国FANS",
+   "vol5m": 4722,
+   "buyers5m": 11,
+   "mcUsd": 35590
+  },
+  {
+   "token": "0x22c648d4266cc200d0a65c9c0dde016a80397777",
+   "sym": "福来",
+   "vol5m": 4076,
+   "buyers5m": 14,
+   "mcUsd": 10198
+  }
+ ],
+ "reorgs": [],
+ "engine": {
+  "signals": 2088,
+  "eligible": 533,
+  "blocked": {
+   "coin under 30 min old": 1281,
+   "already bought 1 times today": 273,
+   "wallet busy": 1
+  },
+  "coins": 152,
+  "ready": true
+ },
+ "applyErrors": {
+  "n": 0,
+  "last": null
+ },
+ "trader": {
+  "armed": false,
+  "paused": null,
+  "bal": 0.009628509469251393,
+  "address": "0xab915b2c2d13aeffe568be36b4171ecf65ac3916",
+  "dayPnl": 0,
+  "open": null,
+  "isolated": null,
+  "isolateOn": false,
+  "opens": [],
+  "slots": 5
+ },
+ "gmgn": {
+  "ok": 254,
+  "fail": 0,
+  "lastErr": null,
+  "lastMs": 125,
+  "lastAt": 1798279010124,
+  "key": true
+ },
+ "x": {
+  "calls": 8343,
+  "posts": 0,
+  "links": 0,
+  "errors": 0,
+  "lastErr": null,
+  "lastOk": 1798280506139,
+  "day": "2026-12-26",
+  "usd": 0.1866000000000031,
+  "paused": null,
+  "streamErr": "Unexpected server response: 410",
+  "stream": "closed 1006",
+  "streamDrops": 2634,
+  "watching": [
+   "cz_binance",
+   "heyibinance",
+   "binance",
+   "BNBCHAIN",
+   "_RichardTeng",
+   "fourdotmemezh",
+   "four_meme_",
+   "flap_sh",
+   "yzilabs",
+   "BinanceWallet"
+  ]
+ }
+}
+
+finished 2026-12-26 10:21:52 UTC (exit 0)

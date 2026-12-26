@@ -1,0 +1,15 @@
+job bnb3473 · bnb_remote.mjs DB bnbrun 159.223.121.179 pxcheck.mjs 0x22c648d4 40 · started 2026-12-26 10:25:28 UTC
+paper-open.jsonl {"t":1798278735431,"mint":"0x22c648d4266cc200d0a65c9c0dde016a80397777","sym":"福来","book":"momentum5+early","early":{"sigPrice":0.000005982121960123352,"sellPct":35.7,"creatorUsd":33,"buyers":22,"ageMin":19.1,"strict":false},"created":1798277588000,"sigPrice":0.000005982121960123352,"route":"flap","simLossPct":6.4151}
+paper.jsonl {"paper":true,"t":1798278735248,"fillT":1798278735505,"exitT":1798278855896,"heldMs":120391,"mint":"0x22c648d4266cc200d0a65c9c0dde016a80397777","sym":"福来","created":1798277588000,"book":"momentum5+early","early":{"sigPrice":0.000005982121960123352,"sellPct":35.7,"creatorUsd":33,"buyers":22,"ageMin":19.1,"strict":false},"entry":0.000006609750128992125,"high":0.000007256856144702439,"sellPrice":0.000006452580783550226,"highX":1.1,"simLossPct":6.4151,"route":"flap","pnlUsd":-0.319,"pct":-10.6,"why":"NEW WALLETS: 9 new wallets in the first 2 min (needs 10)","landMs":257,"sigPrice":0.00000598212196
+0x22c648d4266cc200d0a65c9c0dde016a80397777 · 2941 trades in 40 min · venues flap
+09:45:00 trades   15 wallets   4 buy $     4 sell $    91 lo 3.079e-6 hi 3.313e-6 last 3.230e-6
+09:50:00 trades  266 wallets  22 buy $  3939 sell $  1400 lo 3.260e-6 hi 9.724e-6 last 9.724e-6
+09:55:00 trades  386 wallets  26 buy $  2685 sell $  2551 lo 7.479e-6 hi 1.254e-5 last 9.867e-6
+10:00:00 trades  413 wallets  31 buy $  5296 sell $  3018 lo 7.644e-6 hi 2.260e-5 last 1.750e-5
+10:05:00 trades  592 wallets  30 buy $  5563 sell $  5631 lo 1.475e-5 hi 2.065e-5 last 1.582e-5
+10:10:00 trades  440 wallets  21 buy $  1761 sell $  2482 lo 9.946e-6 hi 1.737e-5 last 1.280e-5
+10:15:00 trades  399 wallets  16 buy $  1832 sell $  2310 lo 9.068e-6 hi 1.587e-5 last 1.042e-5
+10:20:00 trades  384 wallets  13 buy $  1619 sell $  1655 lo 9.034e-6 hi 1.257e-5 last 9.975e-6
+10:25:00 trades   46 wallets  11 buy $   177 sell $   536 lo 8.163e-6 hi 9.975e-6 last 8.645e-6
+
+finished 2026-12-26 10:25:29 UTC (exit 0)

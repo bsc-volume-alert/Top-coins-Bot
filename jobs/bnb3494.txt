@@ -1,0 +1,20 @@
+job bnb3494 · bnb_remote.mjs DB bnbrun 159.223.121.179 pxcheck.mjs 0xdbef02ee 70 · started 2026-12-26 12:26:32 UTC
+paper-open.jsonl {"t":1798276387194,"mint":"0xdbef02ee0459439a3fddd113ea997b34ce0a7777","sym":"GMC","book":"slow","created":1798272800000,"sigPrice":0.000006062886566085961,"route":"flap","simLossPct":4.4865}
+paper.jsonl {"paper":true,"t":1798276387002,"fillT":1798276387830,"exitT":1798276508624,"heldMs":120794,"mint":"0xdbef02ee0459439a3fddd113ea997b34ce0a7777","sym":"GMC","created":1798272800000,"book":"slow","entry":0.0000058209792997189804,"high":0.0000058209792997189804,"sellPrice":0.000005364265310592493,"highX":1,"simLossPct":4.4865,"route":"flap","pnlUsd":-0.419,"pct":-14,"why":"NEW WALLETS: 3 new wallets in the first 2 min (needs 10)","landMs":828,"sigPrice":0.000006062886566085961,"nw":{"at2":{"newW":3,"newUsd":122,"net":-242}},"stakes":{"50":{"lossPct":3.9915,"pnlUsd":-5.82},"100":{"lossPct":3.9757,
+0xdbef02ee0459439a3fddd113ea997b34ce0a7777 · 5118 trades in 70 min · venues flap,v2
+11:20:00 trades    4 wallets   2 buy $   125 sell $     0 lo 9.555e-6 hi 9.879e-6 last 9.879e-6
+11:25:00 trades    1 wallets   1 buy $     0 sell $    28 lo 9.495e-6 hi 9.495e-6 last 9.495e-6
+11:30:00 trades    2 wallets   2 buy $    92 sell $     9 lo 9.418e-6 hi 9.950e-6 last 9.950e-6
+11:35:00 trades    2 wallets   1 buy $     0 sell $    26 lo 9.644e-6 hi 9.692e-6 last 9.644e-6
+11:40:00 trades    5 wallets   4 buy $   114 sell $     0 lo 1.006e-5 hi 1.042e-5 last 1.042e-5
+11:45:00 trades    1 wallets   1 buy $     0 sell $     1 lo 1.001e-5 hi 1.001e-5 last 1.001e-5
+11:50:00 trades    2 wallets   1 buy $     0 sell $    76 lo 9.798e-6 hi 9.934e-6 last 9.798e-6
+11:55:00 trades    2 wallets   2 buy $     0 sell $    72 lo 9.533e-6 hi 9.661e-6 last 9.533e-6
+12:00:00 trades  806 wallets 200 buy $ 22015 sell $ 15022 lo 9.462e-6 hi 4.555e-5 last 4.173e-5
+12:05:00 trades 1691 wallets 412 buy $ 45568 sell $ 44791 lo 3.894e-5 hi 7.616e-5 last 4.973e-5
+12:10:00 trades 1023 wallets 263 buy $ 30551 sell $ 27114 lo 4.922e-5 hi 1.116e-4 last 9.415e-5
+12:15:00 trades  800 wallets 200 buy $ 20989 sell $ 22212 lo 6.698e-5 hi 1.246e-4 last 7.441e-5
+12:20:00 trades  610 wallets 225 buy $ 20662 sell $ 18919 lo 6.332e-5 hi 1.136e-4 last 1.007e-4
+12:25:00 trades  169 wallets  82 buy $  4719 sell $  4616 lo 9.478e-5 hi 1.144e-4 last 1.021e-4
+
+finished 2026-12-26 12:26:34 UTC (exit 0)
