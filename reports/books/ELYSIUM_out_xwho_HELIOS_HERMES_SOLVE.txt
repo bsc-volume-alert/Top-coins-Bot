@@ -1,0 +1,33 @@
+job xw001344 · montra_xwho.mjs DB HELIOS HERMES SOLVE · started 2026-12-09 00:13:46 UTC
+watch list on the server: 44 accounts with a saved follow list
+
+===== HELIOS · 0xa698ddcead546ac40ae09d3f9fbc235cf6236797 · launched 2026-12-02 16:41 · creator bought 35.0 HYPE · peak $321.7K · now $6.2K
+  not on GMGN's list — searched X posts for the contract address: 10 posts by 8 accounts
+    @trenchwithmo · 3 posts · 1320 followers · "17+ Years Professional Trader | #memecointrader | Premium Service | Posts are opinions not investment advice"
+    @helloowitsme_ · 1 posts · 2633 followers · "Decentralization advocate | Driven by financial sovereignty | Delivering community-powered alpha & sharp marke"
+    @Bitcoin_N3ws · 1 posts · 2131 followers · "#Bitcoin News, Insight & Commentary ..Founder.......https://t.co/BXgwznjEYo"
+    @tony080226 · 1 posts · 2006 followers · "Crypto Enthusiast | Solana, Robinhood & BSC | Meme Coins 🚀 Trade with me: https://t.co/U5aLYTFOBy"
+    @Meme_Lord_ups · 1 posts · 1141 followers · "Locked in. 📈🚀 Precision entries. Flawless exits. Moves playing out live in my TG. 💡 Send a DM now to join m"
+    @MemeLaunchups · 1 posts · 3526 followers · "The whole game is the entry 🎯 The entry tells the story 📊 Early buyers only Welcome to the Launching Room 🚀"
+  X account: could not be identified with confidence — not checked further
+
+===== HERMES · 0x1de6dc5e51967671bbc85244a5ce29aef141b7d9 · launched 2026-12-06 19:23 · creator bought 0.9 HYPE · peak $593.5K · now $91.9K
+  X account @hermesliquid (from GMGN's listing) · 449 followers · follows 6 · account created 2026-12-03T23:09:48.000000Z · posts 139 · "1000x perps on Elysium. Trade BTC, ETH, HYPE, SOL and more against the house. Losses receive 2% back in $HERMES. 0x1de6DC5e51967671Bbc85244A5cE29aeF141B7D9"
+  followed directly by watched accounts: NONE of the 44
+  it follows 6 accounts · watched accounts among them: @Kinetiq_xyz, @spinor_, @0xOmnia, @MontraXYZ, @HyperliquidX, @Enter_Elysium
+  team: no account it follows names @hermesliquid in its bio
+    website https://hermesliquid.xyz/ · http 200 · 14940 bytes · title "HERMES · 1000x perps" · description "Trade HYPE, BTC, ETH, NEAR, ZEC, SOL and GOLD at 500x to 1,000x against the house. Up to 25x your collateral back, priced by Hyperliquid, on Elysium."
+    visible text (20 chars): "HERMES · 1000x perps"
+    links to docs / code / app / audit / chat: /apple-icon.png?apple-icon.0b8qq2rsjky0p.png  ← very little text: the page is probably built by script in the browser, so this read cannot see the content
+
+===== SOLVE · 0x649607c1d577d9c963e978cbcc7734c16b2320e7 · launched 2026-12-07 15:51 · creator bought 34.6 HYPE · peak $444.8K · now $187.3K
+  X account @ResolveCash (from GMGN's listing) · 240 followers · follows 5 · account created 2026-12-04T22:43:39.000000Z · posts 16 · "Hyperliquid's outcome markets, tokenized on Elysium. Fully collateralized, composable, and settled by HyperCore."
+  followed directly by watched accounts: @spinor_
+  it follows 5 accounts · watched accounts among them: @0xOmnia, @Enter_Elysium, @Kinetiq_xyz, @HyperliquidX, @MontraXYZ
+  team: no account it follows names @ResolveCash in its bio
+    website https://www.resolve.cash/ · http 200 · 21687 bytes · title "Resolve" · description "Resolve brings a new primitive to Elysium: Hyperliquid"
+    visible text (3155 chars): "Resolve Skip to content Resolve Markets Portfolio How it works Documentation Customize the look Look Palette Night Paper Corners Sharp Soft Hero film Pace Calm Fast Faster Film Silver Tinted Strength Soft Balanced Bold Headline Accent White Outline Plain Captions On Off Motion Playing Paused Connect wallet 0.00 USDC + Portfolio Deposit Withdraw Disconnect Resolve the markets. Resolve brings a new primitive to Elysium. It turns Hyperliquid's outcome markets into fully collateralized, composable tokens, settled by HyperCore with no oracle. Browse markets How it works – markets open – 24h volume on HyperCore – open interest on HyperCore 1:1 every share backed on HyperCore Everything is undecide"
+    links to docs / code / app / audit / chat: /docs
+
+credits used about 219 ($0.002)
+finished 2026-12-09 00:13:52 UTC (exit 0)

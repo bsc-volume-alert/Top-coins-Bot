@@ -1,0 +1,34 @@
+job bnb3051 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-24 16:22:15 UTC
+TOP 5 RUNNERS · last 1 h to 16:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 22
+1. 星星羊 · 5.29x (16:04 → high 16:12) · mc $3K → $18K · now 2.52x · vol $52K · 48 buyers · 18 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xe53c675fc975aca6f4be1db814b4deaa64c67777
+   GMGN now: top 10 17.9% · bundlers 6.4% · snipers hold 0.0% · bots 13.8% · trap 2.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.7% · holders 98
+   creator 0xc569b621: bought $186 · sold $0 · other launches 2 · name/ticker "星星羊" / 星星羊
+   buyers in the run (40 checked, $26898): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 28 · $25558 | EXPERIENCED wallets new to this coin 12 · $1340
+   X/Twitter: GMGN link hhhhha7rka/status/2136130847212544084 · site [url]
+   early snipers (first 3 blocks) 2 wallets $532
+2. 压抑鼠鼠 · 5.17x (15:22 → high 15:25) · mc $8K → $41K · now 5.17x · vol $31K · 30 buyers · 1.1 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x1bc24b774ef3aab965155948eac303dcd11a7777
+   GMGN now: top 10 19.4% · bundlers 14.1% · snipers hold 0.0% · bots 19.7% · trap 1.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.4% · holders 156
+   creator 0x90497450: bought $466 · sold $0 · other launches 1406 · name/ticker "RepressedMouse" / 压抑鼠鼠
+   buyers in the run (30 checked, $19379): RETURNING (bought this coin before) 12 · $11881 — of them EXISTING HOLDERS adding while still holding 9 · $9679 | FRESH new wallets 17 · $7439 | EXPERIENCED wallets new to this coin 1 · $59
+   X/Twitter: GMGN link Samonsol1/status/2136118881227796582 · site [url]
+   early snipers (first 3 blocks) 2 wallets $516
+3. SPACEXCOIN · 3.91x (15:22 → high 15:41) · mc $12K → $46K · now 3.91x · vol $35K · 30 buyers · 2.1 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x8de1185de350ea2859974ef00436cccbea8f7777
+   GMGN now: top 10 26.5% · bundlers 15.2% · snipers hold 0.0% · bots 52.6% · trap 9.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 6.4% · holders 317
+   creator 0x90497450: bought $0 · sold $0 · other launches 1 · name/ticker "SPACEXCOIN" / SPACEXCOIN
+   buyers in the run (30 checked, $21823): RETURNING (bought this coin before) 24 · $18849 — of them EXISTING HOLDERS adding while still holding 15 · $16740 | FRESH new wallets 4 · $2954 | EXPERIENCED wallets new to this coin 2 · $20
+   X/Twitter: GMGN link cz_binance/status/1123505046652506112
+   early snipers (first 3 blocks) 0 wallets $0
+4. 南西人生 · 3.85x (15:22 → high 15:37) · mc $4K → $16K · now 1.24x · vol $32K · 34 buyers · 1.1 h old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xdcfd8811c5bd664e6f4bf6a12a4cbf233a607777
+   GMGN now: top 10 18.5% · bundlers 0.0% · snipers hold 0.0% · bots 8.0% · trap 1.6% · insiders/rats 1.2% · dev holds 0.0% · fresh 6.6% · holders 11060
+   creator 0x90497450: bought $197 · sold $0 · other launches 1 · name/ticker "南西人生 Q群762712614" / 南西人生
+   buyers in the run (34 checked, $16752): RETURNING (bought this coin before) 11 · $13796 — of them EXISTING HOLDERS adding while still holding 8 · $13224 | FRESH new wallets 14 · $2526 | EXPERIENCED wallets new to this coin 9 · $430
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 4 wallets $268
+5. SpaceXcoin · 3.76x (15:49 → high 16:06) · mc $4K → $16K · now 0.96x · vol $13K · 36 buyers · 33 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x9892c699bb5cab10b80ee8a53b183c49e03a7777
+   GMGN now: top 10 1.0% · bundlers 0.0% · snipers hold 0.0% · bots 0.7% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 8
+   creator 0x90497450: bought $0 · sold $0 · other launches 2329 · name/ticker "SpaceXcoin" / SpaceXcoin
+   buyers in the run (36 checked, $6570): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 14 · $4012 | EXPERIENCED wallets new to this coin 22 · $2557
+   X/Twitter: GMGN link SpaceXploreComm
+   early snipers (first 3 blocks) 6 wallets $805
+
+finished 2026-12-24 16:22:26 UTC (exit 0)

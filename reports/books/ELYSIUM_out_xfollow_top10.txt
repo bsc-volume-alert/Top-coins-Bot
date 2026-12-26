@@ -1,0 +1,58 @@
+job xf181358 · montra_xfollow.mjs DB 10 200 · started 2026-12-08 18:14:15 UTC
+x.key: 43 characters in the file, 37 after removing invisible paste markers
+reach api.twitterapi.io: http 200
+GMGN: http 200 · rows 56
+
+TOP 10 ELYSIUM COINS BY MARKET CAP (18:14 UTC = UK time)
+   1. MONTRA         $16.92M · 24h +1% · X account: @MontraXYZ
+   2. KNTQ            $6.15M · 24h +1% · X account: none listed
+   3. ICE             $3.13M · 24h -4% · X account: @Icebergdotcash
+   4. POCKET          $1.91M · 24h -3% · X account: @pocketcoded
+   5. LiquidV         $1.67M · 24h -5% · X account: @liquidvxyz
+   6. HI               $937K · 24h +2% · X account: @HyperFlow_fun
+   7. UNSEEN           $788K · 24h +2% · X account: @unseendotmoney
+   8. BLOB             $787K · 24h +18% · X account: @blobthemascot
+   9. YTR              $590K · 24h -26% · X account: @yutori_trade
+  10. Troy             $414K · 24h +5% · X account: @troy_protocol
+coins with an X account to match: 9 of 10
+
+@MontraXYZ follows 10 accounts
+  newest first: @Uniswap, @ericonomic, @mektigboy, @0xgregthedev, @chiefkeith1000, @0xOmnia, @KinetiqFND, @HyperliquidX, @Kinetiq_xyz, @Enter_Elysium
+
+WATCHED ACCOUNTS (20) — does each one follow a top-10 coin's X account?
+  @MontraXYZ        Montra itself       follows    10 · coin accounts followed: none
+  @Uniswap          followed by Montra  follows   175 · coin accounts followed: none
+  @ericonomic       followed by Montra  follows  2372 · coin accounts followed: @MontraXYZ [MONTRA] (follow number 69 of 2372, counting from the newest)
+  @mektigboy        followed by Montra  follows   508 · coin accounts followed: none
+  @0xgregthedev     followed by Montra  follows   719 · coin accounts followed: none
+  @chiefkeith1000   followed by Montra  follows   661 · coin accounts followed: @liquidvxyz [LiquidV] (follow number 18 of 661, counting from the newest); @Pocketcoded [POCKET] (follow number 32 of 661, counting from the newest); @MontraXYZ [MONTRA] (follow number 138 of 661, counting from the newest)
+  @0xOmnia          followed by Montra  follows  3000+ (only the newest read) · coin accounts followed: @Icebergdotcash [ICE] (follow number 6 of 3000, counting from the newest); @liquidvxyz [LiquidV] (follow number 22 of 3000, counting from the newest); @MontraXYZ [MONTRA] (follow number 81 of 3000, counting from the newest)
+  @KinetiqFND       followed by Montra  follows     2 · coin accounts followed: none
+  @HyperliquidX     followed by Montra  follows     9 · coin accounts followed: none
+  @Kinetiq_xyz      followed by Montra  follows    69 · coin accounts followed: none
+  @Enter_Elysium    followed by Montra  follows    32 · coin accounts followed: none
+  @chameleon_jeff   Hyperliquid core    follows   107 · coin accounts followed: none
+  @xulian_hl        Hyperliquid core    follows   634 · coin accounts followed: none
+  @iliensinc        Hyperliquid core    follows    17 · coin accounts followed: none
+  @jaygee_hl        Hyperliquid core    follows    69 · coin accounts followed: none
+  @Valinorae        Hyperliquid core    follows    55 · coin accounts followed: none
+  @Sterling_hl      Hyperliquid core    follows   690 · coin accounts followed: none
+  @Hypurr           Hyperliquid core    follows   352 · coin accounts followed: none
+  @HyperFND         Hyperliquid core    follows     1 · coin accounts followed: none
+  @HyperliquidPC    Hyperliquid core    follows     1 · coin accounts followed: none
+
+PER COIN
+  MONTRA         $16.92M · @MontraXYZ · followed by 3 watched accounts: @ericonomic (followed by Montra), @chiefkeith1000 (followed by Montra), @0xOmnia (followed by Montra) · this account is itself Montra itself
+  KNTQ            $6.15M · no X account listed — cannot be matched
+  ICE             $3.13M · @Icebergdotcash · followed by 1 watched account: @0xOmnia (followed by Montra)
+  POCKET          $1.91M · @pocketcoded · followed by 1 watched account: @chiefkeith1000 (followed by Montra)
+  LiquidV         $1.67M · @liquidvxyz · followed by 2 watched accounts: @chiefkeith1000 (followed by Montra), @0xOmnia (followed by Montra)
+  HI               $937K · @HyperFlow_fun · followed by 0 watched accounts
+  UNSEEN           $788K · @unseendotmoney · followed by 0 watched accounts
+  BLOB             $787K · @blobthemascot · followed by 0 watched accounts
+  YTR              $590K · @yutori_trade · followed by 0 watched accounts
+  Troy             $414K · @troy_protocol · followed by 0 watched accounts
+
+TOTAL: 9 of the 9 coins that have an X account are followed by at least one watched account; 1 coins have no X account listed.
+X calls 60 · credits used about 11,249 (about $0.11) · took 88 s
+finished 2026-12-08 18:15:43 UTC (exit 0)

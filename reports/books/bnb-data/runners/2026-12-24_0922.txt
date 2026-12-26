@@ -1,0 +1,36 @@
+job bnb2981 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-24 09:22:41 UTC
+Auto packing the repository in background for optimum performance.
+See "git help gc" for manual housekeeping.
+TOP 5 RUNNERS · last 1 h to 09:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 16
+1. Merry Christmas · 191.14x (09:09 → high 09:15) · mc $3K → $496K · now 77.78x · vol $43K · 252 buyers · 13 min old · v2 · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x91291f9217f1430669bbe4815101c977db147777
+   GMGN now: top 10 20.4% · bundlers 4.7% · snipers hold 0.2% · bots 0.3% · trap 82.8% · insiders/rats 0.0% · dev holds 0.2% · fresh 0.2% · holders 329
+   creator 0x52c14d33: bought $5 · sold $0 · other launches 1 · name/ticker "圣诞快乐" / Merry Christmas
+   buyers in the run (40 checked, $8669): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 5 · $7670 | EXPERIENCED wallets new to this coin 35 · $999
+   X/Twitter: GMGN link elonmusk/status/2130579650699268208
+   early snipers (first 3 blocks) 2 wallets $51
+2. 树懒 · 12.82x (09:07 → high 09:20) · mc $3K → $39K · now 4.83x · vol $133K · 592 buyers · 15 min old · v2 · CAUGHT: NO — refused at the buy checks — price already 50% above the signal (max 30%) · 0xd446faf5039ffce761656662e8d8353ca05b7777
+   GMGN now: top 10 18.0% · bundlers 13.4% · snipers hold 0.3% · bots 34.8% · trap 2.5% · insiders/rats 1.3% · dev holds 0.0% · fresh 5.4% · holders 231
+   creator 0xdfb3db52: bought $463 · sold $0 · other launches 317 · name/ticker "树懒" / 树懒
+   buyers in the run (40 checked, $16392): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 15 · $11774 | EXPERIENCED wallets new to this coin 25 · $4618
+   X/Twitter: GMGN link i/status/2136025962836025361
+   early snipers (first 3 blocks) 2 wallets $2221
+3. 十月 · 6.62x (08:52 → high 08:58) · mc $3K → $22K · now 2.16x · vol $68K · 43 buyers · 30 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xad193256ad298b865e0be97b8ab016825e1c7777
+   GMGN now: top 10 20.6% · bundlers 14.3% · snipers hold 0.0% · bots 24.3% · trap 0.4% · insiders/rats 0.1% · dev holds 0.0% · fresh 3.7% · holders 93
+   creator 0xb5faa812: bought $130 · sold $0 · other launches 1425 · name/ticker "十月" / 十月
+   buyers in the run (40 checked, $35223): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $32659 | EXPERIENCED wallets new to this coin 13 · $2564
+   X/Twitter: GMGN link CZCARBSC/status/2136022269097132330 · site [url]
+   early snipers (first 3 blocks) 3 wallets $445
+4. 羊村首富 · 5.95x (08:23 → high 08:51) · mc $6K → $37K · now 2.55x · vol $72K · 261 buyers · 6.0 h old · v2 · CAUGHT: PAPER — ×1 — slow +$0.66 (high 1.35x, NEW WALLETS: 1 new wallets in the first 2 min (needs 10)) · 0x588160cf91fa18192960f66b8e8c03b4fcf17777
+   GMGN now: top 10 22.0% · bundlers 0.0% · snipers hold 0.0% · bots 6.7% · trap 6.1% · insiders/rats 5.0% · dev holds 0.0% · fresh 2.4% · holders 60837
+   creator 0x90497450: bought $136 · sold $0 · other launches 1 · name/ticker "羊村首富，投入理财2倍出局，争做村里首富" / 羊村首富
+   buyers in the run (40 checked, $23229): RETURNING (bought this coin before) 15 · $21962 — of them EXISTING HOLDERS adding while still holding 12 · $21590 | FRESH new wallets 4 · $720 | EXPERIENCED wallets new to this coin 21 · $547
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 6 wallets $254
+5. GOAT · 5.02x (08:27 → high 08:29) · mc $3K → $13K · now 1.81x · vol $28K · 24 buyers · 258.4 h old · flap · CAUGHT: PAPER — ×1 — momentum5 +$0.54 (high 2.3x, NEW WALLETS: 9 new wallets in the first 2 min (needs 10)) · 0xc94058b2b067ce1f91e2323111a13acfdb1d7777
+   GMGN now: top 10 19.2% · bundlers 5.9% · snipers hold 0.0% · bots 20.5% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.1% · holders 37
+   creator 0xb71a5cbd: bought $0 · sold $0 · other launches 288 · name/ticker "Greatest Of All Token" / GOAT
+   buyers in the run (24 checked, $14697): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 19 · $13282 | EXPERIENCED wallets new to this coin 5 · $1415
+   X/Twitter: GMGN link i/web/status/2132128387913466313
+   early snipers (first 3 blocks) 0 wallets $0
+
+finished 2026-12-24 09:22:55 UTC (exit 0)

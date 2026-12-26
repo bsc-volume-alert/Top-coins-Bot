@@ -1,0 +1,22 @@
+job bnb2201 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-20 14:21:58 UTC
+TOP 3 RUNNERS · last 1 h to 14:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 28
+1. QRL · 18.46x (13:36 → high 13:39) · mc $9K → $173K · now 16.39x · vol $63K · 257 buyers · 46 min old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x4ff46e8b9e221774b111ba87afbb12bca5b97777
+   GMGN now: top 10 31.0% · bundlers 0.2% · snipers hold 0.5% · bots 6.7% · trap 80.5% · insiders/rats 20.5% · dev holds 0.1% · fresh 4.8% · holders 242
+   creator 0x74cc0cb8: bought $7518 · sold $0 · other launches 1 · name/ticker "Quantum-Resistant Launchpad" / QRL
+   buyers in the run (40 checked, $11829): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 4 · $10014 | EXPERIENCED wallets new to this coin 36 · $1815
+   X/Twitter: GMGN link FairMint_Dev · site [url] · telegram yes
+   early snipers (first 3 blocks) 22 wallets $9974
+2. 大头 · 10.83x (13:46 → high 14:16) · mc $3K → $34K · now 10.83x · vol $65K · 41 buyers · 35 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x044843d5524586d2a848a6b7d68ee591fccc7777
+   GMGN now: top 10 13.8% · bundlers 9.9% · snipers hold 0.0% · bots 43.6% · trap 3.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 12.1% · holders 290
+   creator 0x9c736865: bought $46 · sold $0 · other launches 1 · name/ticker "蜜蜂狗" / 大头
+   buyers in the run (40 checked, $35593): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 28 · $32825 | EXPERIENCED wallets new to this coin 12 · $2769
+   X/Twitter: GMGN link ww8zxjchzt59012/status/2134646598709997837 · site [url] vFU:/ 09/08 :3pm u@f.Bt
+   early snipers (first 3 blocks) 4 wallets $228
+3. 量子羊 · 8.53x (13:37 → high 14:21) · mc $3K → $24K · now 7.21x · vol $45K · 48 buyers · 45 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x15f178819349de92b49f2a8f6f51a17d2d657777
+   GMGN now: top 10 19.0% · bundlers 5.3% · snipers hold 9.7% · bots 34.2% · trap 2.7% · insiders/rats 0.0% · dev holds 0.0% · fresh 12.8% · holders 1704
+   creator 0x90497450: bought $205 · sold $0 · other launches 1 · name/ticker "量子羊" / 量子羊
+   buyers in the run (40 checked, $25010): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $23690 | EXPERIENCED wallets new to this coin 16 · $1320
+   X/Twitter: GMGN link QuantumSheepBNB · site [url]
+   early snipers (first 3 blocks) 7 wallets $710
+
+finished 2026-12-20 14:22:04 UTC (exit 0)

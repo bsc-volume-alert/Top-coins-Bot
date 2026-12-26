@@ -1,0 +1,22 @@
+job bnb1981 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-19 17:22:48 UTC
+TOP 3 RUNNERS · last 1 h to 17:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 9
+1. ElonGoat · 8.44x (16:27 → high 16:28) · mc $4K → $35K · now 3.54x · vol $82K · 68 buyers · 55 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x9c654e07f0f657d202a57564c325976506007777
+   GMGN now: top 10 19.3% · bundlers 4.3% · snipers hold 0.9% · bots 13.7% · trap 45.2% · insiders/rats 0.5% · dev holds 0.0% · fresh 7.3% · holders 163
+   creator 0x27b428f7: bought $12 · sold $0 · other launches 10 · name/ticker "ElonGoat" / ElonGoat
+   buyers in the run (40 checked, $37163): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $33660 | EXPERIENCED wallets new to this coin 16 · $3502
+   X/Twitter: GMGN link EGoat__SPCX · site [url]
+   early snipers (first 3 blocks) 13 wallets $2993
+2. Djungelskog · 5.90x (16:22 → high 17:00) · mc $8K → $45K · now 5.90x · vol $90K · 41 buyers · 1.0 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x709473264a2d819c744c81985f73322a0d867777
+   GMGN now: top 10 20.3% · bundlers 15.2% · snipers hold 0.0% · bots 52.1% · trap 8.6% · insiders/rats 0.4% · dev holds 0.0% · fresh 4.3% · holders 543
+   creator 0xa5fdaff3: bought $454 · sold $0 · other launches 2705 · name/ticker "The SpaceX Ape" / Djungelskog
+   buyers in the run (40 checked, $48358): RETURNING (bought this coin before) 17 · $44980 — of them EXISTING HOLDERS adding while still holding 10 · $35958 | FRESH new wallets 14 · $1796 | EXPERIENCED wallets new to this coin 9 · $1583
+   X/Twitter: GMGN link chillfindooor/status/2134323003160760804 · site [url]
+   early snipers (first 3 blocks) 2 wallets $722
+3. 方方羊 · 5.14x (16:27 → high 16:27) · mc $3K → $17K · now 1.22x · vol $20K · 21 buyers · 56 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xe9d75df2b90613feec313f4c32eb682831917777
+   GMGN now: top 10 11.6% · bundlers 4.6% · snipers hold 8.4% · bots 13.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 27
+   creator 0x42ae8fc3: bought $68 · sold $0 · other launches 1 · name/ticker "方方羊" / 方方羊
+   buyers in the run (21 checked, $10306): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 17 · $9578 | EXPERIENCED wallets new to this coin 4 · $728
+   X/Twitter: GMGN link hjail1928/status/2134324346961211902
+   early snipers (first 3 blocks) 7 wallets $548
+
+finished 2026-12-19 17:22:53 UTC (exit 0)

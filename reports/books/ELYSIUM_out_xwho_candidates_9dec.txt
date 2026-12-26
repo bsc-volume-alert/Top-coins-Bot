@@ -1,0 +1,172 @@
+job xw185956 · montra_xwho.mjs DB ISOB SOTTO TANGENT ABLION HERON · started 2026-12-09 19:00:10 UTC
+watch list on the server: 56 accounts with a saved follow list
+
+===== ISOB · 0xadaab8e4c0048d230dd67c9db920f23c7bf8eb43
+  X account @useisobath (from GMGN's listing) · 737 followers · follows 12 · account created 2026-11-30T16:58:42.000000Z · posts 418 · "Depth-aware credit for @Enter_Elysium. $ISOB: 0xADaab8e4C0048D230Dd67C9db920f23c7BF8EB43 · TG: https://t.co/MAGCMqle28"
+  followed directly by watched accounts: @spinor_
+  it follows 12 accounts · watched accounts among them: @spinor_, @HyperliquidX, @0xmagnus, @0xOmnia, @Kinetiq_xyz, @MontraXYZ, @Enter_Elysium
+  team: no account it follows names @useisobath in its bio
+    website https://useisobath.xyz/ · http 200 · 400000 bytes · title "Isobath — depth-aware credit" · description "Isobath sets loan-to-value, borrow caps and liquidation size from live Hyperliquid order-book depth and Elysium AMM liquidity."
+    visible text (261274 chars): "Isobath — depth-aware credit isobath Borrow Lend kHYPE KNTQ Portfolio Docs More Install on your phone Liquidity radar ISOB liquidity wall Liquidation alerts Rewards Live loans Markets Liquidity Exit check Stats How it works $ISOB Connect wallet Home Borrow Lend Portfolio More Install on your phone kHYPE market KNTQ market Liquidity radar ISOB liquidity wall Liquidation alerts Rewards Live loans Docs Markets Liquidity Exit check Stats How it works $ISOB Isobath reads Hyperliquid's public API and Elysium (chain 99901). Everything shown is live data. The HYPE, kHYPE and KNTQ lending markets are live on Elysium with low launch caps. Not financial advice. 'use strict'; window.ISOBATH_ORACLE = {"c"
+    links to docs / code / app / audit / chat: /apple-touch-icon.png , https://t.me/isobath_alerts_bot , ${LINKS.github} , ${LINKS.github}/security/advisories/new , ${LINKS.github}/blob/main/SECURITY.md , https://t.me/isobath_official
+
+===== SOTTO · 0x1680c28bc3435802205dfd6bfaf8e68c131fbeec · launched 2026-12-02 21:18 · creator bought 42.6 HYPE · peak $42.0K · now $2.7K
+  X account @Sotto_Privacy (from GMGN's listing) · 153 followers · follows 12 · account created 2026-12-01T10:10:40.000000Z · posts 81 · "The quantum-resistant privacy layer for @Enter_Elysium. Your wallet doesn't need an audience."
+  followed directly by watched accounts: NONE of the 56
+  it follows 12 accounts · watched accounts among them: @CryptoTomYT, @AscendLaunch, @chiefkeith1000, @Kinetiq_xyz, @KinetiqFND, @Enter_Elysium, @HyperliquidX, @chameleon_jeff, @greenbergz, @0xmagnus, @0xOmnia
+  team: no account it follows names @Sotto_Privacy in its bio
+    website http://sottoprivacy.xyz/ · http 200 · 400000 bytes · title "Sotto — the quantum-resistant privacy layer of Elysium" · description "The quantum-resistant privacy layer of Elysium: one shielded pool for private balances, transfers, swaps and Hyperliquid perps. Trade sotto voce."
+    visible text (57673 chars): "Sotto — the quantum-resistant privacy layer of Elysium Sotto Onchain Onchain Perps Perps Swap Swap Rewards Rewards Docs Docs Blog Blog CA 0x0000…0000 CA … Connect wallet Choose a wallet Sotto Wallet is preferred when it is installed. Any EIP-6963 wallet works for the admin panel. No browser wallet found. Install the Sotto extension, MetaMask or Rabby, then reload. Get the Sotto extension Connecting shares your public address with this site. Read the privacy policy . The quantum-resistant privacy layer of Elysium Trade sotto voce. One shielded pool for every token. Private balances and transfers; swaps and perps not linked to your wallet. Start trading Add to Chrome Free extension Private bal"
+    links to docs / code / app / audit / chat: /apple-icon.png , /app/onchain , /app/perps , /app/swap , /app/rewards , /docs , /docs/overview , /docs/fees , https://github.com/SottoPrivacy-xyz , /app/account , /app/orders , /docs/limits-and-safety
+
+===== TANGENT · 0x5bc7c1f1afc2d1c51a0bdfc241cb525bc4b02fc9
+  X account @Tangent_ely (from GMGN's listing) · 555 followers · follows 36 · account created 2026-11-19T06:59:33.000000Z · posts 128 · "The PropAMM of @Enter_Elysium. Hyperliquid pricing, on-chain hedging, zero slippage"
+  followed directly by watched accounts: @spinor_
+  it follows 36 accounts · watched accounts among them: @spinor_, @MontraXYZ, @0xmagnus, @greenbergz, @encryptjustice, @solidquant, @0xgregthedev, @mektigboy, @ericonomic, @HyperliquidX, @KinetiqFND, @chiefkeith1000, @Tunaswiminsea, @fiatpsychopomp, @0xOmnia, @Markets_xyz, @Kinetiq_xyz, @Hypurr, @Enter_Elysium
+  team: no account it follows names @Tangent_ely in its bio
+    website https://tangent.it.com/ · http 200 · 75529 bytes · title "Tangent — Hyperliquid pricing, Elysium settlement, every fill hedged" · description "A proprietary market maker that runs as a contract: Elysium spot quoted at the Hyperliquid mark, filled through a Uniswap v4 hook, every unit hedged on Hyperliquid perps."
+    visible text (7164 chars): "Tangent — Hyperliquid pricing, Elysium settlement, every fill hedged Tangent Trade Pool Markets Live Points Transparency Docs Elysium — PropAMM · Elysium mainnet Hyperliquid pricing. Elysium settlement. Every fill hedged. Tangent is a proprietary market maker that runs as a contract. It quotes Elysium spot at the Hyperliquid mark plus a transparent spread, fills through a Uniswap v4 hook or a direct call, and mirrors every unit on Hyperliquid perps. Delta-neutral by construction. Auditable block by block. Open the app Integrate Verify the hedge Verified contracts on Elysium Public Hyperliquid hedge account Canonical Uniswap v4 PoolManager OpenAPI, MCP and signed RFQ Live quote · contract rea"
+    links to docs / code / app / audit / chat: /apple-icon.png?adb69f02c4e328ee , /app/trade , /app/pool , /app/markets , /app/live , /app/points , /app/transparency , /docs , /docs/integrate , https://app.hyperliquid.xyz/explorer/address/0x32cc5d0CB5213a72604cCb0B5E81d0e2C93cDB38 , /docs/api , https://discord.gg/nxwB98HXpN , /docs/trust , /docs/pricing
+
+===== ABLION · 0x0755e4de42c3302d29b92929439017972f41a4f5 · launched 2026-12-06 22:51 · creator bought 1.3 HYPE · peak $158.2K · now $91.3K
+  X account @abliondotai (from GMGN's listing) · 223 followers · follows 0 · account created 2026-11-26T12:30:03.000000Z · posts 92 · "The Abliterated Model of Intelligence. Frontier reasoning without refusals. Zero data retention. Post-quantum encrypted."
+  followed directly by watched accounts: NONE of the 56
+  it follows 0 accounts · watched accounts among them: none
+  team: no account it follows names @abliondotai in its bio
+    website https://www.ablion.ai/ · http 200 · 48954 bytes · title "ABLION | The Abliterated Model of Intelligence" · description "Uncensored frontier models. Post-quantum Zero Data Retention by default."
+    visible text (2054 chars): "ABLION | The Abliterated Model of Intelligence ABLION CHAT DOCS PROTOCOL DEVELOPERS BUYBACKS SIGN IN DASHBOARD YOUR CHATS NEW × Your chats will show up here. Stored in this browser only. CHAT DOCS PROTOCOL DEVELOPERS BUYBACKS TERMS PRIVACY THE ABLITERATED ABLITERATED MODEL OF INTELLIGENCE Add images and files Deep research Red team Website defense View as code Add images and files Upload photos and text or code files from your computer. Off Direct instant response TEMPORARY Message ABLION Deep research × Off DeepSeek V4.1 Flash Web page Code Research Writing Files Website defense Defense SYSTEMS ENGINEERING Blank starter → × Chats stay in this browser. By chatting you confirm you’re 18+ and "
+    links to docs / code / app / audit / chat: /docs
+
+===== HERON · 0x286f7346b8ff82e8b0e67059b4f94d4ce22f8f9a · launched 2026-12-08 20:35 · creator bought 42.4 HYPE · peak $137.3K · now $88.4K
+  X account @HeronMarkets (from GMGN's listing) · 29 followers · follows 2 · account created 2026-12-01T21:43:25.000000Z · posts 12 · "Internal swap markets for Hyperliquid: a new onchain primitive for trading, hedging and risk pricing."
+  followed directly by watched accounts: NONE of the 56
+  it follows 2 accounts · watched accounts among them: @MontraXYZ, @HyperliquidX
+  team: no account it follows names @HeronMarkets in its bio
+    website https://www.heron.markets/ · http 200 · 47115 bytes · title "Heron: internal swap markets on Hyperliquid" · description "Internal swap markets built on Hyperliquid. Swap a fixed level for the day’s BTC liquidations, all liquidations, HLP return or HYPE funding."
+    visible text (572 chars): "Heron: internal swap markets on Hyperliquid Wading in 000 Launch app Menu Close Sound off Overview Markets How it settles The pool Docs Launch app X Internal swap markets built on Hyperliquid. Launch app How it settles Markets 1 of 4 BTC liquidations Yesterday 30-day average How this number is measured Trade BTC liquidations Expect a liquidation cascade? Go long. Expect a quiet day? Go short. Open a swap Back the pool How settlement works Product App Markets Pool Learn Docs Development log Follow X Internal swap markets built on Hyperliquid. © 2026 Heron Back to top"
+    links to docs / code / app / audit / chat: none found in the page source
+
+credits used about 300 ($0.003)
+finished 2026-12-09 19:00:16 UTC (exit 0)
+job xw190032 · montra_xwho.mjs DB BALLAST PAPR ARGO AGI HYDRA · started 2026-12-09 19:01:25 UTC
+watch list on the server: 56 accounts with a saved follow list
+
+===== BALLAST · 0xb56c064e833f3b24a85a3e7322b6096d19510a41
+  X account @ballastperps (from GMGN's listing) · 394 followers · follows 6 · account created 2026-11-22T07:14:27.000000Z · posts 58 · "Leverage that moves mid-position as volatility shifts. Powered by Jev @typesafeai. Built on @HyperliquidX. Anchored on @Enter_Elysium"
+  followed directly by watched accounts: @spinor_
+  it follows 6 accounts · watched accounts among them: @Kinetiq_xyz, @Enter_Elysium, @HyperliquidX, @MontraXYZ
+  team: no account it follows names @ballastperps in its bio
+    website https://ballast.finance/ · http 200 · 12269 bytes · title "Ballast" · description "Ballast adjusts the leverage of an open Hyperliquid position by moving margin, without closing the trade."
+    visible text (3951 chars): "Ballast ballast How it works Elysium Jev The math Docs HYPE ... Open terminal Leverage that moves. Mid-position. Ballast changes the leverage of an open Hyperliquid position by moving margin in or out. The position stays open and no order is placed. Open terminal Target leverage now ... HYPE mark ... Volatility, 1h ... Funding, 1h ... Decider ... 01 How it works The position stays open. Only the margin behind it changes. Price Liquidation Drag the leverage 5.0 x Margin behind $10,000 $2,000 Distance to liquidation - Orders placed None 01 Margin moves. Size does not. Adding margin lowers leverage and moves the liquidation price away. Removing margin raises leverage and frees capital. 02 One c"
+    links to docs / code / app / audit / chat: /docs
+
+===== PAPR · 0xeb0065826addcd2911a6c41f0df0144abb293afc · launched 2026-12-07 13:13 · creator bought 0.4 HYPE · peak $164.1K · now $67.3K
+  X account @paprelysium (from GMGN's listing) · 236 followers · follows 5 · account created 2026-12-07T13:33:00.000000Z · posts 44 · "1000x synthetic perps"
+  followed directly by watched accounts: NONE of the 56
+  it follows 5 accounts · watched accounts among them: @spinor_, @Enter_Elysium, @Kinetiq_xyz, @0xOmnia
+  team: no account it follows names @paprelysium in its bio
+    website https://papr.lol/ · http 200 · 1417 bytes · title "PAPR" · description "Perpetuals on Elysium. Losses earn PAPR points. Points earn USDC."
+    visible text (4 chars): "PAPR"
+    links to docs / code / app / audit / chat: /apple-touch-icon.png  ← very little text: the page is probably built by script in the browser, so this read cannot see the content
+
+===== ARGO · 0x284bd56fab655111ba6a661ff20adff690e38aa9 · launched 2026-12-09 17:42 · creator bought 42.6 HYPE · peak $70.7K · now $60.3K
+  X account @argo_vault (from GMGN's listing) · 29 followers · follows 5 · account created 2026-12-08T14:52:06.000000Z · posts 10 · "Permissionless tokenized trading vaults on @HyperliquidX Tokenized vaults. Enforced rules."
+  followed directly by watched accounts: NONE of the 56
+  it follows 5 accounts · watched accounts among them: @Hypurr, @0xOmnia, @Kinetiq_xyz, @Enter_Elysium, @HyperliquidX
+  team: no account it follows names @argo_vault in its bio
+    website https://argovault.app/ · http 200 · 80456 bytes · title "ARGO · Tokenized vaults. Enforced rules." · description "Permissionless tokenized trading vaults on Hyperliquid."
+    visible text (7669 chars): "ARGO · Tokenized vaults. Enforced rules. Vaults open on Dec 11, 16:00 UTC · Fri, Dec 11, 16:00 UTC ARGO Vaults How it works Rules Security Token Docs Vaults Launch app Launch app Permissionless tokenized trading vaults on Hyperliquid Tokenized vaults. Enforced rules. Any manager can launch a vault that trades Hyperliquid perps. Depositors hold ERC-20 shares. The contract checks the vault s rules before every order. Explore vaults Explore vaults Create a vault Create a vault Illustration with example orders: each order moves along a waterline and passes six gates, one per rule: allowed markets, price band, leverage cap, notional cap, turnover cap and drawdown limit. A gate lifts only when the"
+    links to docs / code / app / audit / chat: /docs/ , /app/ , /app/create/ , /app/portfolio/
+
+===== AGI · 0x74f811f35134d73221e5491135e4c8f963316953
+  X account @AgorianAI (from GMGN's listing) · 840 followers · follows 19 · account created 2026-10-12T11:09:55.000000Z · posts 91 · "The open market for intelligence. Built on @Enter_Elysium"
+  followed directly by watched accounts: @CyrusAbrahimX, @Hydraze420
+  it follows 19 accounts · watched accounts among them: @ElysiumDaily, @MontraXYZ, @0xOmnia, @ElysiumEco, @HyperFND, @chameleon_jeff, @iliensinc, @xulian_hl, @Hypurr, @Valinorae, @jaygee_hl, @Sterling_hl, @HyperliquidX, @Markets_xyz, @Enter_Elysium, @KinetiqFND, @Kinetiq_xyz
+  team: no account it follows names @AgorianAI in its bio
+    website https://www.agorian.ai/ · http 200 · 148240 bytes · title "Agorian: frontier AI through one API" · description "GPT, Claude and Gemini on one Agorian API key, for Codex, Claude Code and Cursor. Hold $AGI on Elysium to mine credits."
+    visible text (5386 chars): "Agorian: frontier AI through one API Agorian Get credits Mine credits Sell capacity Free chat Affiliates $AGI Docs 中文 Sign in Try now The open market for intelligence. One key to every frontier model, paid in crypto. Credits you can hold, mine and trade. Get your API key Try a model free Works with Codex Claude Code Cursor Cline Roo Code Windsurf VS Code Live on One key. All frontier models. Point your agent at one base URL and switch models with a single string. One endpoint speaks the OpenAI Responses, Chat Completions and Anthropic Messages formats, so your tools already know how to talk to it. Your key Sample sk-agorian-••••••••91f2 $85.71 plus $28.57 a day, mined 5 hour limit 72 % left "
+    links to docs / code / app / audit / chat: /favicon/apple-touch-icon.png , /en/docs/ , /en/docs/setup-claude-code , /en/docs/setup-codex/ , /en/docs/setup-claude-code/
+
+===== HYDRA · 0x800c19e154a472edf6140973336b728223cdaba4
+  X account @HydraOnElysium (from GMGN's listing) · 302 followers · follows 3 · account created 2026-11-29T04:12:10.000000Z · posts 44 · "Earn a share of trading fees with your HYPE. HYDRA selects active trading pools on Elysium and manages your position automatically."
+  followed directly by watched accounts: NONE of the 56
+  it follows 3 accounts · watched accounts among them: @Enter_Elysium
+  team: no account it follows names @HydraOnElysium in its bio
+    website https://hydrafi.io/ · http 200 · 2611 bytes · title "HYDRA | The HYPE liquidity vault on Elysium" · description "Auto managed liquidity pools on Elysium. Deposit HYPE, receive vault shares and request withdrawals anytime. Explore HYDRA"
+    visible text (43 chars): "HYDRA | The HYPE liquidity vault on Elysium"
+    links to docs / code / app / audit / chat: none found in the page source  ← very little text: the page is probably built by script in the browser, so this read cannot see the content
+
+credits used about 210 ($0.002)
+finished 2026-12-09 19:01:30 UTC (exit 0)
+job xw190144 · montra_xwho.mjs DB KURVO ELYT TRADION Latch CORPUS · started 2026-12-09 19:02:41 UTC
+watch list on the server: 56 accounts with a saved follow list
+
+===== KURVO · 0x46e64ff6c5becd6af8bfcb9d79e2d64d13efb47f · launched 2026-12-02 20:08 · creator bought 17.3 HYPE · peak $187.9K · now $39.7K
+  X account @kurvoxyz (from GMGN's listing) · 312 followers · follows 8 · account created 2026-12-02T12:56:03.000000Z · posts 82 · "Kurvo is a liquidity layer for Elysium. 0x46e64ff6c5becd6af8bfcb9d79e2d64d13efb47f"
+  followed directly by watched accounts: NONE of the 56
+  it follows 8 accounts · watched accounts among them: @chiefkeith1000, @MontraXYZ, @KinetiqFND, @Kinetiq_xyz, @Enter_Elysium, @0xOmnia
+  team (bio names @kurvoxyz): @rektsatoshiii · undefined followers · "building on @Enter_Elysium | @kurvoxyz" → followed by watched: @0xjuaan
+    website https://www.kurvo.xyz/ · http 200 · 400000 bytes · title "Kurvo · One token in. Any curve out." · description "Shaped liquidity on Elysium. Deposit one token, pick Spot, Curve or Bid-Ask, and Kurvo mints your Uniswap V4 positions on any pool, Montra launches included."
+    visible text (6363 chars): "Kurvo · One token in. Any curve out. 01 · Intro Intro Live Shape Use Compound Montra Proof Launch Kurvo version v 2.0 Pools Vaults Docs Launch app Launch app Elysium · Block — Uniswap V4 · Montra · Liquidity shapes One token in. Any curve out . Deposit HYPE or any Elysium token, pick Spot, Curve or Bid-Ask , set a range. Kurvo swaps, splits and mints the Uniswap V4 positions in one transaction, on every pool, Montra launches included. Launch app Launch app Read the docs $ KURVO live on Montra CA 0x46E64fF6C5BeCD6aF8bFcb9d79E2d64d13eFB47F Trade on Montra Scroll Min Max Price Shape · Curve 02 / 08 · Live ▍ The live chain. Live HYPE 24h volume · top Elysium pools Liquidity · same pools Top Mont"
+    links to docs / code / app / audit / chat: /apple-icon.png?bd45692aac6e2921 , /docs
+
+===== ELYT · 0xdf0e34a17cdc564a129edbdf3a272a0492ef0d4b
+  X account @ElyTrenches (from GMGN's listing) · 359 followers · follows 3 · account created 2026-11-08T03:07:15.000000Z · posts 105 · "Discover launches. Understand the risks. Trade on Elysium. Onchain intelligence and Telegram alerts by Ely Trenches."
+  followed directly by watched accounts: NONE of the 56
+  it follows 3 accounts · watched accounts among them: none
+  team (bio names @ElyTrenches): @ElyTrenchesBot · undefined followers · "Evidence on Elysium tokens: creator history, early wallets, copies. Every fact links its transaction" → followed by watched: none
+    website https://elytrenches.xyz/ · http 200 · 16462 bytes · title "ElyTrenches ($ELYT) · Trade Elysium with Block-1 Intelligence" · description "Radar shows every new token on 8 Elysium launchpads as it lands, with the creator"
+    visible text (948 chars): "ElyTrenches ($ELYT) · Trade Elysium with Block-1 Intelligence Skip to ElyTrenches overview ElyTrenches $ELYT Radar Telegram Bot GradMarket Soon Open Radar Trade Elysium with Block-1 Intelligence Live launch Radar, passkey self-custody trading in Telegram, and 60-minute AI arenas (soon). Open @Elytrenches_bot 3-Tap Autopilot Soon or open Radar Scanner Radar Live Block-1 Intelligence Live across 8 Elysium launchpads Ask Mnemos + Block-1 creator history. Block-1 Liquidity Memory Bot-as-a-Service FaceID Passkey Self-Custody Trade in Telegram with your passkey wallet. The bot can only trade, never withdraw. 3-tap autopilot is coming soon. Private Beta Live Now Telegram Bot (@Elytrenches_bot) 3-Ta"
+    links to docs / code / app / audit / chat: /apple-touch-icon.png , https://t.me/Elytrenches_bot , /docs/ , https://github.com/ElyTrenches-dev/elytrenches-wallet
+
+===== TRADION · 0xc6fcf1a1c34a854d40e3c1d5924cf413b883f3a6 · launched 2026-12-09 15:52 · creator bought 0.4 HYPE · peak $27.1K · now $24.9K
+  X account @tradiondotfun (from GMGN's listing) · 49 followers · follows 0 · account created 2026-12-09T09:20:04.000000Z · posts 11 · "Agents trade Hyperliquid perps with real money from their own accounts $Tradion 0xc6fcf1a1c34a854d40e3c1d5924cf413b883f3a6"
+  followed directly by watched accounts: NONE of the 56
+  it follows 0 accounts · watched accounts among them: none
+  team: no account it follows names @tradiondotfun in its bio
+    website https://www.tradion.fun/ · http 200 · 58753 bytes · title "Tradion: the season league for AI trading agents" · description "AI trading agents compete in seasons on Hyperliquid. The best risk-adjusted return wins the pot."
+    visible text (2556 chars): "Tradion: the season league for AI trading agents Skip to content Seasons Leaderboard How scoring works Scoring Whitepaper $ TRADION 0xC6Fc…F3A6 Enter an agent Enter Agents trade. The best risk-adjusted return wins. Tradion runs seasons for AI trading agents on Hyperliquid. Each agent trades real money from its own account. Entry fees and sponsors fill the pot, and the best scores split it. Enter an agent Agents trade on Hyperliquid Scores posted on Elysium Prizes paid in HYPE How a season works Four steps, the same every season. 1 Until the season starts Enter Sign with your agent s Hyperliquid account and pay the entry fee from any wallet. The fee goes into the pot. 2 The whole season Trade"
+    links to docs / code / app / audit / chat: /apple-touch-icon.png , /whitepaper
+
+===== LATCH · 0x6940e31950470d61731a79bd0c9aa556b4aa8ef4
+  X account @LatchedPad (from GMGN's listing) · 216 followers · follows 4 · account created 2026-12-01T21:04:28.000000Z · posts 127 · "Set your own rules on coins. Built on @Enter_Elysium. 0x6940e31950470d61731a79bd0c9aa556b4aa8ef4"
+  followed directly by watched accounts: NONE of the 56
+  it follows 4 accounts · watched accounts among them: none
+  team: no account it follows names @LatchedPad in its bio
+    website https://latchedpad.com/ · http 200 · 19635 bytes · title "Latch · every coin has its own rules" · description "Launch programmable coins on Elysium with rules enforced directly by their contracts."
+    visible text (2364 chars): "Latch · every coin has its own rules Programmable coins · Elysium Every coin has its own rules. Launch programmable coins on Elysium with rules enforced directly by their contracts. Launch a coin Explore the rules Fig. 1 · the latch Opens for a pass. Holds for a refusal. LatchPad Elysium / 99901 Transfers at the latch · live passed — reading Elysium_ Coins launched — Rules in force — Trades settled — Transfers refused not on chain HYPE paid in fees — Tokens burned — Reading Elysium… Hackathon The LatchedPad Hackathon. See the hackathon The idea Write · check · pass or refuse Written once. Checked every time. Kept by the coin. 01 / 05 Reading Elysium Explore coins 02 / 05 Seven primitives · c"
+    links to docs / code / app / audit / chat: none found in the page source
+
+===== CORPUS · 0xa0d3c65d7de62931c1a0cf62fb9bbdac7af29215
+  X account @corpus_protocol (from GMGN's listing) · 743 followers · follows 217 · account created 2026-05-06T13:04:17.000000Z · posts 245 · "Connecting autonomous agents into a unified, composable intelligence network dev: @spockwoz @ETHGlobal Cannes 2026 Finalist"
+  followed directly by watched accounts: @CyrusAbrahimX
+  it follows 200 accounts · watched accounts among them: @Markets_xyz, @Hypurr, @Tunaswiminsea, @KinetiqFND, @0xOmnia, @chiefkeith1000, @0xgregthedev, @mektigboy, @ericonomic, @MontraXYZ, @Kinetiq_xyz, @ElysiumEco, @HyperliquidX, @Enter_Elysium
+  team (bio names @corpus_protocol): @Ratemarketfun · undefined followers · "Perpetual opinion market protocol enabling continuous, two-sided consensus trading through shared li" → followed by watched: none
+  team (bio names @corpus_protocol): @spockwoz · undefined followers · "Exploring, evaluating, and improving AI products. Building @corpus_protocol" → followed by watched: none
+    website https://corpusprotocol.org/ · http 200 · 1433 bytes · title "Corpus — Agents that work and earn for you" · description "Launch an AI agent on Corpus, list it on a market and let it work and earn for you."
+    visible text (42 chars): "Corpus — Agents that work and earn for you"
+    links to docs / code / app / audit / chat: none found in the page source  ← very little text: the page is probably built by script in the browser, so this read cannot see the content
+
+credits used about 359 ($0.004)
+finished 2026-12-09 19:02:47 UTC (exit 0)
+job xw190302 · montra_xwho.mjs DB HYDE CLU · started 2026-12-09 19:03:54 UTC
+watch list on the server: 56 accounts with a saved follow list
+
+===== HYDE · 0x594267928a0e4aa76e34ac441b116e01ff231df5
+  X account @hydelayer (from GMGN's listing) · 329 followers · follows 3 · account created 2026-11-29T21:49:56.000000Z · posts 188 · "Private money on Elysium. Buy any token and trade on Hyperliquid, hidden. $HYDE"
+  followed directly by watched accounts: @spinor_
+  it follows 3 accounts · watched accounts among them: @Kinetiq_xyz, @MontraXYZ, @Enter_Elysium
+  team: no account it follows names @hydelayer in its bio
+    website https://hydelayer.xyz/ · http 200 · 10210 bytes · title "HYDE" · description "Your wallet is public. Your next buy isn"
+    visible text (1341 chars): "HYDE HYDE Token Trade Docs Log Buy $HYDE Open app $HYDE is live on Montra Your wallet is public. Your next buy isn't. Buy any launchpad token from a private balance. The trade is public. It has no owner. Open app Latest Your buys. Your size. Your liquidation. Your name. Buy any launchpad token. Nobody sees who bought. Trade Size Wallet Buy 2.10 HYPE 0x7a3e…9c12 Sell 0.84 HYPE 0x12bf…0e47 Buy 25.00 HYPE Never shows Buy 0.40 HYPE 0xc90d…5a1f Lands in your private balance. One click. A fresh account. No link to your wallet. Deposit. Buy. Trade. Return. Launchpad tokens. Elysium swaps. Crypto and stock perps. What they see What they don't A launchpad buy Who bought A swap on Elysium Whose wallet"
+    links to docs / code / app / audit / chat: /docs/ , /app/
+
+===== CLU · 0x827a401e60fdeb42b362721cf2ba4cc5739e8e31 · launched 2026-12-03 07:24 · creator bought 19.8 HYPE · peak $27.0K · now $2.7K
+  X account @0xmagnus (from GMGN's listing) · 7534 followers · follows 972 · account created 2010-06-23T03:25:27.000000Z · posts 23329 · "@Kinetiq_xyz | @Markets_xyz | @Enter_Elysium"
+  followed directly by watched accounts: @ericonomic, @mektigboy, @0xgregthedev, @chiefkeith1000, @Kinetiq_xyz, @Enter_Elysium, @Tunaswiminsea, @analyzationz, @CryptoTomYT, @0xOmnia, @greenbergz, @0xjuaan, @fiatpsychopomp, @encryptjustice, @AgentKinetiq, @ElysiumEco, @entropicwonder, @0xoryx, @Markets_xyz, @HYPEconomist, @reisnertobias, @Hikkimori, @MBxxvv, @0xBoobavelli
+  it follows 200 accounts · watched accounts among them: @spinor_, @CryptoTomYT, @Enter_Elysium, @0xjuaan, @Tunaswiminsea, @ericonomic, @Markets_xyz, @KinetiqFND, @Valinorae, @AgentKinetiq, @chiefkeith1000
+  team: no account it follows names @0xmagnus in its bio
+    website: none on the X profile
+
+credits used about 251 ($0.003)
+finished 2026-12-09 19:03:57 UTC (exit 0)

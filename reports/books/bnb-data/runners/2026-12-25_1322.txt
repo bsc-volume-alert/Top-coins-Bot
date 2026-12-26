@@ -1,0 +1,34 @@
+job bnb3261 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-25 13:22:34 UTC
+TOP 5 RUNNERS · last 1 h to 13:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 24
+1. QUBIT0 · 6.69x (12:46 → high 12:50) · mc $4K → $25K · now 4.55x · vol $66K · 74 buyers · 36 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xaaa44a8126ed35c0376bddba57882e7e8a337777
+   GMGN now: top 10 22.9% · bundlers 4.7% · snipers hold 0.4% · bots 20.5% · trap 18.0% · insiders/rats 9.8% · dev holds 0.4% · fresh 6.2% · holders 199
+   creator 0x90497450: bought $1131 · sold $0 · other launches 1 · name/ticker "首个后量子隐私AI金库" / QUBIT0
+   buyers in the run (40 checked, $30565): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 15 · $29859 | EXPERIENCED wallets new to this coin 25 · $706
+   X/Twitter: GMGN link Qubit0AI · site [url] · telegram yes
+   early snipers (first 3 blocks) 17 wallets $2162
+2. 币安雪花球 · 6.15x (13:22 → high 13:22) · mc $3K → $18K · now 0.92x · vol $11K · 24 buyers · 0 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x00a2eb0f8b9a5bcafa6623600b9d380de0517777
+   GMGN now: top 10 3.2% · bundlers 0.3% · snipers hold 1.7% · bots 1.0% · trap 2.3% · insiders/rats 2.3% · dev holds 0.0% · fresh 0.2% · holders 48
+   creator 0x90497450: bought $234 · sold $0 · other launches 1 · name/ticker "币安雪花球" / 币安雪花球
+   buyers in the run (24 checked, $5629): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 17 · $5196 | EXPERIENCED wallets new to this coin 7 · $432
+   X/Twitter: GMGN link binance/status/2136039657557159946
+   early snipers (first 3 blocks) 9 wallets $3933
+3. 币安雪花球 · 5.77x (13:08 → high 13:10) · mc $3K → $17K · now 0.91x · vol $11K · 26 buyers · 14 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x76dc5c18ba4a80152a0a02c69d3789eca7e47777
+   GMGN now: top 10 3.4% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.5% · insiders/rats 0.5% · dev holds 0.0% · fresh 0.0% · holders 1969
+   creator 0x90497450: bought $235 · sold $0 · other launches 1 · name/ticker "币安雪花球" / 币安雪花球
+   buyers in the run (26 checked, $5633): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $5170 | EXPERIENCED wallets new to this coin 8 · $462
+   X/Twitter: GMGN link binance/status/2136039657557159946
+   early snipers (first 3 blocks) 10 wallets $3617
+4. 币安红包 · 5.71x (12:58 → high 13:06) · mc $3K → $18K · now 4.62x · vol $32K · 57 buyers · 24 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xbac007d0525773f3711418832297853f85597777
+   GMGN now: top 10 25.6% · bundlers 27.7% · snipers hold 19.5% · bots 24.9% · trap 0.4% · insiders/rats 0.0% · dev holds 0.5% · fresh 3.9% · holders 2225
+   creator 0x90497450: bought $448 · sold $0 · other launches 1 · name/ticker "过年币安发红包大奖了" / 币安红包
+   buyers in the run (40 checked, $15932): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $15475 | EXPERIENCED wallets new to this coin 15 · $457
+   X/Twitter: GMGN link envelopeVault
+   early snipers (first 3 blocks) 14 wallets $3480
+5. 圣诞CZ · 4.72x (12:48 → high 12:55) · mc $3K → $13K · now 3.01x · vol $16K · 31 buyers · 35 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x9586337f930a52ae07008966b2da641e430b7777
+   GMGN now: top 10 24.1% · bundlers 3.2% · snipers hold 2.0% · bots 20.1% · trap 13.2% · insiders/rats 0.0% · dev holds 2.0% · fresh 0.7% · holders 75
+   creator 0x4366fff1: bought $113 · sold $60 · other launches 3 · name/ticker "圣诞CZ" / 圣诞CZ
+   buyers in the run (31 checked, $9692): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $8423 | EXPERIENCED wallets new to this coin 9 · $1270
+   X/Twitter: GMGN link cz_binance/status/2136105640640856334
+   early snipers (first 3 blocks) 5 wallets $586
+
+finished 2026-12-25 13:22:44 UTC (exit 0)

@@ -1,0 +1,34 @@
+job bnb2782 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-23 14:23:39 UTC
+TOP 5 RUNNERS · last 1 h to 14:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 27
+1. Bringer · 38.86x (13:48 → high 13:51) · mc $3K → $101K · now 2.41x · vol $584K · 1512 buyers · 35 min old · v2 · CAUGHT: NO — refused at the buy checks — buy pressure 57.1% in the 60 s before the signal (needs 60%+) · 0xf4216435955b6d9d1f05e8194b34a6e6ba7d7777
+   GMGN now: top 10 18.6% · bundlers 8.8% · snipers hold 0.0% · bots 19.8% · trap 5.7% · insiders/rats 1.8% · dev holds 0.0% · fresh 5.7% · holders 257
+   creator 0x90dc4948: bought $90 · sold $215 · other launches 1 · name/ticker "Binance Bringer" / Bringer
+   buyers in the run (40 checked, $8013): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 8 · $4677 | EXPERIENCED wallets new to this coin 32 · $3336
+   X/Twitter: GMGN link ScottBradyPA/status/2135733989306671202
+   early snipers (first 3 blocks) 8 wallets $1774
+2. 责任 · 11.38x (14:09 → high 14:17) · mc $3K → $31K · now 5.62x · vol $100K · 315 buyers · 14 min old · v2 · CAUGHT: PAPER — ×1 — momentum+early $-1.39 (high 1.17x, NEW WALLETS: net buying $-1658 by 5 min (needs +$350)) · 0xd701772608e49b9e51e3ed51e9748222a1e87777
+   GMGN now: top 10 16.6% · bundlers 7.8% · snipers hold 0.0% · bots 20.3% · trap 3.8% · insiders/rats 0.3% · dev holds 0.0% · fresh 10.1% · holders 267
+   creator 0xbc70b3b0: bought $211 · sold $0 · other launches 309 · name/ticker "财富的终极答案" / 责任
+   buyers in the run (40 checked, $28709): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $27139 | EXPERIENCED wallets new to this coin 16 · $1571
+   X/Twitter: GMGN link i/status/2135739573317861810
+   early snipers (first 3 blocks) 2 wallets $347
+3. Bringer · 10.68x (13:48 → high 13:52) · mc $4K → $44K · now 10.68x · vol $46K · 166 buyers · 36 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xa4197c2d6398cad7bbfee34787eef24147fa7777
+   GMGN now: top 10 14.3% · bundlers 0.1% · snipers hold 0.0% · bots 12.6% · trap 0.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.6% · holders 99
+   creator 0xac4b906a: bought $87 · sold $266 · other launches 1 · name/ticker "Binance Bringer" / Bringer
+   buyers in the run (40 checked, $14008): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 13 · $10906 | EXPERIENCED wallets new to this coin 27 · $3103
+   X/Twitter: GMGN link ScottBradyPA/status/2135733989306671202
+   early snipers (first 3 blocks) 7 wallets $1519
+4. 七 · 6.87x (13:38 → high 13:38) · mc $3K → $20K · now 3.65x · vol $42K · 35 buyers · 45 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x55e66e4c4ea425cda2e7a3d8a46f911a8c577777
+   GMGN now: top 10 24.2% · bundlers 23.4% · snipers hold 8.8% · bots 50.5% · trap 11.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.1% · holders 59
+   creator 0x6ff8b794: bought $387 · sold $0 · other launches 1 · name/ticker "quantum Inu" / 七
+   buyers in the run (35 checked, $22780): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $21091 | EXPERIENCED wallets new to this coin 8 · $1689
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 2 wallets $388
+5. GIGGLE · 5.95x (13:27 → high 13:31) · mc $4K → $21K · now 0.98x · vol $29K · 20 buyers · 56 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x41f14ad855089eb8f5ac964bde5d4885cc777777
+   GMGN now: top 10 15.2% · bundlers 0.0% · snipers hold 0.0% · bots 20.2% · trap 6.0% · insiders/rats 3.0% · dev holds 0.0% · fresh 2.4% · holders 27
+   creator 0x810b531f: bought $1038 · sold $0 · other launches 1 · name/ticker "Giggle Fund" / GIGGLE
+   buyers in the run (20 checked, $15869): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 17 · $14215 | EXPERIENCED wallets new to this coin 3 · $1654
+   X/Twitter: GMGN link giggleacademy · site [url]
+   early snipers (first 3 blocks) 2 wallets $1042
+
+finished 2026-12-23 14:23:51 UTC (exit 0)

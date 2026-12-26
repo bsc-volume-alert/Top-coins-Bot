@@ -1,0 +1,28 @@
+job bnb2270 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-20 21:21:43 UTC
+TOP 5 RUNNERS · last 1 h to 21:21 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 4
+1. RELAY · 3.91x (20:45 → high 20:45) · mc $3K → $10K · now 0.96x · vol $18K · 56 buyers · 36 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x991d12fd7043dbc56b248238236460d4e2237777
+   GMGN now: top 10 0.4% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 10
+   creator 0x74af8cd7: bought $26 · sold $27 · other launches 1 · name/ticker "RelayMind" / RELAY
+   buyers in the run (40 checked, $8331): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 16 · $6902 | EXPERIENCED wallets new to this coin 24 · $1430
+   X/Twitter: GMGN link UseRelayMind/status/2134751963812438068 · site [url]
+   early snipers (first 3 blocks) 14 wallets $1766
+2. SATOSHI · 2.54x (20:28 → high 20:33) · mc $4K → $9K · now 1.32x · vol $8K · 21 buyers · 1.1 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x5a3d8341b0ce439138f580fb341ce060e8167777
+   GMGN now: top 10 18.4% · bundlers 13.7% · snipers hold 0.0% · bots 17.3% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.5% · holders 19
+   creator 0xcb7a2522: bought $52 · sold $50 · other launches 24 · name/ticker "Adam Back" / SATOSHI
+   buyers in the run (21 checked, $4504): RETURNING (bought this coin before) 2 · $285 — of them EXISTING HOLDERS adding while still holding 1 · $198 | FRESH new wallets 16 · $3774 | EXPERIENCED wallets new to this coin 3 · $446
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 2 wallets $52
+3. QRL · 1.06x (20:21 → high 20:43) · mc $319K → $339K · now 0.88x · vol $73K · 46 buyers · 7.8 h old · v2 · CAUGHT: NO — refused at the buy checks — GMGN: bundlers 0.1% (needs 3%+) · 0x4ff46e8b9e221774b111ba87afbb12bca5b97777
+   GMGN now: top 10 25.8% · bundlers 0.1% · snipers hold 0.2% · bots 10.9% · trap 68.9% · insiders/rats 13.9% · dev holds 0.0% · fresh 21.5% · holders 387
+   creator 0x74cc0cb8: bought $7518 · sold $0 · other launches 1 · name/ticker "Quantum-Resistant Launchpad" / QRL
+   buyers in the run (40 checked, $24898): RETURNING (bought this coin before) 34 · $19418 — of them EXISTING HOLDERS adding while still holding 33 · $19293 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 6 · $5479
+   X/Twitter: GMGN link FairMint_Dev · site [url] · telegram yes
+   early snipers (first 3 blocks) 22 wallets $9974
+4. BIBI · 1.01x (20:21 → high 20:25) · mc $103K → $104K · now 0.60x · vol $39K · 114 buyers · 51.8 h old · v2 · CAUGHT: PAPER — ×3 — momentum5 $-0.10 (high 1.5x, selling +35% over buying for 3 min); momentum5 $-0.63 (high 1x, selling +41% over buying for 3 min); classic $-0.42 (high 1x, selling +31% over buying for 3 min) · 0xa7759cb35cdc7c021b4788da2576b819cea67777
+   GMGN now: top 10 26.5% · bundlers 8.0% · snipers hold 0.0% · bots 52.1% · trap 17.2% · insiders/rats 0.2% · dev holds 0.0% · fresh 8.4% · holders 430
+   creator 0x96919491: bought $4 · sold $0 · other launches 3 · name/ticker "BIBI" / BIBI
+   buyers in the run (40 checked, $8716): RETURNING (bought this coin before) 28 · $7184 — of them EXISTING HOLDERS adding while still holding 27 · $6587 | FRESH new wallets 5 · $271 | EXPERIENCED wallets new to this coin 7 · $1260
+   X/Twitter: GMGN link binancebibibsc_ · site [url]
+   early snipers (first 3 blocks) 5 wallets $243
+
+finished 2026-12-20 21:21:49 UTC (exit 0)

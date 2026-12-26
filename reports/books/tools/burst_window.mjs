@@ -1,0 +1,3 @@
+// READ-ONLY: every sell-side order line and pause reason between two UTC times (format YYYY-MM-DDThhHmm), to see what held the wallet paused.
+import { readFileSync } from "node:fs"; const a = process.argv.filter((x) => /^\d{4}-\d\d-\d\dT\d\dH\d\d$/.test(x)).map((x) => Date.parse(x.replace("H", ":") + ":00Z")); const [f, t] = a;
+for (const l of readFileSync("/root/burst/data/orders.jsonl", "utf8").split("\n")) { if (!l) continue; let o; try { o = JSON.parse(l); } catch { continue; } if (o.t < f || o.t > t || o.action === "buy") continue; console.log(new Date(o.t).toISOString().slice(11, 19), o.mint?.slice(0, 6), o.action, o.slip ?? "", String(o.result).slice(0, 90), o.why ? "· " + String(o.why).slice(0, 110) : ""); }

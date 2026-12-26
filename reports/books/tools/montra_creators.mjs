@@ -1,0 +1,10 @@
+// READ-ONLY: who launched the Montra coins the trader really bought (the launch transaction's sender), to see whether losers share a creator wallet.
+// Two small requests per coin on the private line if present. usage: <id> montra_creators.mjs DB
+import { readFileSync } from "node:fs";
+const DIR = process.env.MONTRA_DIR || "/root/montra-data", PUB = "https://rpc.elysium.kinetiq.xyz", PM = "0xe2e105d3f7209a9da11f83ccf3e7398a753823f1", T_INIT = "0xdd466e674ea557f56295e2d0218a125ea4b4f0f6f3307b95f85e6110838d6438"; let k = ""; try { k = readFileSync(`${DIR}/rpc.url`, "utf8").trim(); } catch {}
+const RPC = k ? (/^https:\/\//.test(k) ? k : PUB + "/" + k) : PUB, T = JSON.parse(readFileSync(`${DIR}/trader.json`, "utf8")); let id = 0;
+const rpc = async (m, p) => { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++id, method: m, params: p }), signal: AbortSignal.timeout(15000) }); const j = await r.json(); if (j.error) throw new Error("rpc error"); return j.result; };
+const uk = (t) => new Date(t * 1000).toLocaleString("en-GB", { timeZone: "Europe/London", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }), rows = [...(T.closed || []), ...(T.pos || [])].filter((p) => !p.dry && !p.test && p.v !== 2), by = new Map();
+for (const p of rows) { let who = "?"; try { const b = "0x" + p.launchBlock.toString(16), l = await rpc("eth_getLogs", [{ address: PM, topics: [T_INIT, p.pool], fromBlock: b, toBlock: b }]); who = (await rpc("eth_getTransactionByHash", [l[0].transactionHash])).from.toLowerCase(); } catch {}
+  console.log(`${(p.sym || "?").padEnd(10)} ${p.token} · bought ${uk(p.tIn)} · creator buy ${p.dev.toFixed(1)} HYPE · ${p.state === "closed" ? `closed ${p.pnl >= 0 ? "+" : ""}${p.pnl.toFixed(4)} (${p.reason})` : `open ${((p.mc / p.mcIn - 1) * 100).toFixed(0)}%`} · creator wallet ${who}`); by.set(who, (by.get(who) || 0) + 1); }
+console.log(`\n${rows.length} real rule trades · ${by.size} different creator wallets · ${[...by.entries()].filter(([, n]) => n > 1).map(([a, n]) => `${a} ×${n}`).join(" · ") || "no wallet appears twice"}`);

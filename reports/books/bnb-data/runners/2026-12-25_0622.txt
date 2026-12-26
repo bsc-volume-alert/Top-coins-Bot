@@ -1,0 +1,34 @@
+job bnb3191 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-25 06:22:35 UTC
+TOP 5 RUNNERS · last 1 h to 06:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 17
+1. 宫百万 · 13.08x (06:07 → high 06:22) · mc $3K → $36K · now 12.10x · vol $90K · 238 buyers · 15 min old · v2 · CAUGHT: PAPER — — still open · 0x30f24107fcbe41958c692db1f4225fc9b8837777
+   GMGN now: top 10 18.4% · bundlers 21.3% · snipers hold 0.1% · bots 52.7% · trap 3.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 12.5% · holders 347
+   creator 0x90497450: bought $93 · sold $0 · other launches 686 · name/ticker "宫百万" / 宫百万
+   buyers in the run (40 checked, $33249): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $31217 | EXPERIENCED wallets new to this coin 13 · $2032
+   X/Twitter: GMGN link vw_187/status/2136343101052698885 · site [url]
+   early snipers (first 3 blocks) 6 wallets $1953
+2. 손바닥 · 5.25x (05:32 → high 05:40) · mc $3K → $14K · now 1.02x · vol $41K · 67 buyers · 50 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xf55844a5ca35ecdda9e6683ec9fb55b089a37777
+   GMGN now: top 10 4.1% · bundlers 0.0% · snipers hold 0.0% · bots 0.9% · trap 2.1% · insiders/rats 0.1% · dev holds 0.0% · fresh 0.1% · holders 32
+   creator 0xbb320d78: bought $95 · sold $184 · other launches 1 · name/ticker "손바닥" / 손바닥
+   buyers in the run (40 checked, $18021): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 29 · $17032 | EXPERIENCED wallets new to this coin 11 · $988
+   X/Twitter: GMGN link whospicky/status/2136334189641560171 · site [url]
+   early snipers (first 3 blocks) 13 wallets $1708
+3. SolarCity · 4.04x (05:27 → high 05:32) · mc $4K → $14K · now 1.03x · vol $35K · 28 buyers · 56 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xd5d2c2b88f1e9668893ef8edc8e645dfc89c7777
+   GMGN now: top 10 4.0% · bundlers 0.0% · snipers hold 0.0% · bots 0.4% · trap 0.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.2% · holders 24
+   creator 0xcb713821: bought $96 · sold $242 · other launches 962 · name/ticker "SolarCity" / SolarCity
+   buyers in the run (28 checked, $17698): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 19 · $16505 | EXPERIENCED wallets new to this coin 9 · $1193
+   X/Twitter: GMGN link grok12_john/status/2136332861401645081
+   early snipers (first 3 blocks) 2 wallets $97
+4. ETA · 3.46x (05:22 → high 06:09) · mc $6K → $22K · now 2.40x · vol $41K · 29 buyers · 22.2 h old · flap · CAUGHT: PAPER — ×1 — slow $-0.05 (high 1.1x, no trades for 60 s) · 0xb810fa2154ea147175c6c6556a7e026c81687777
+   GMGN now: top 10 29.3% · bundlers 9.5% · snipers hold 0.0% · bots 27.1% · trap 5.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.1% · holders 114
+   creator 0x90497450: bought $175 · sold $0 · other launches 1 · name/ticker "ETA AGENT" / ETA
+   buyers in the run (29 checked, $22041): RETURNING (bought this coin before) 21 · $20008 — of them EXISTING HOLDERS adding while still holding 10 · $16102 | FRESH new wallets 6 · $1972 | EXPERIENCED wallets new to this coin 2 · $61
+   X/Twitter: GMGN link object_nullll/status/2135963771290198413 · site [url]
+   early snipers (first 3 blocks) 3 wallets $269
+5. 손바닥 · 2.97x (06:01 → high 06:03) · mc $3K → $8K · now 0.95x · vol $17K · 45 buyers · 22 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xe0287f55d50626e0277b5864e45dacaf39067777
+   GMGN now: top 10 0.6% · bundlers 0.0% · snipers hold 0.5% · bots 0.3% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.3% · holders 9
+   creator 0xed663094: bought $91 · sold $154 · other launches 1 · name/ticker "손바닥" / 손바닥
+   buyers in the run (40 checked, $8477): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $7578 | EXPERIENCED wallets new to this coin 15 · $898
+   X/Twitter: GMGN link whospicky/status/2136340982983725463 · site [url]
+   early snipers (first 3 blocks) 16 wallets $2113
+
+finished 2026-12-25 06:22:49 UTC (exit 0)

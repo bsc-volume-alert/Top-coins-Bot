@@ -1,0 +1,4 @@
+// READ-ONLY (owner 16 Dec 17:27): every signal for one coin with its time, book, market cap and the wallet evidence (new / established wallets).
+import { readFileSync } from "node:fs"; const mint = process.argv.find((x) => x.length > 30 && /^[1-9A-HJ-NP-Za-km-z]+$/.test(x)), usd = 53.6;
+for (const l of readFileSync("/root/burst/data/engine.jsonl", "utf8").split("\n")) { if (!l.includes(mint) || !l.includes('"signal')) continue; let r; try { r = JSON.parse(l); } catch { continue; }
+  const e = r.evidence || {}, t = r.recv ?? r.t; console.log(new Date(t).toISOString().slice(11, 19), r.kind, r.book, "$" + (r.price * usd / 1000).toFixed(1) + "K", "win " + r.windowS + "s", "buyers " + r.buyers, "net " + (+r.net).toFixed(1) + " SOL", "move " + Math.round(r.move * 100) + "%", "| NEW " + e.newlySeen, "established " + e.established, "unknown " + e.unknown, "linked " + e.linked, "largestShare " + (+e.largestShare).toFixed(2), "|", r.why || ""); }

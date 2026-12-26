@@ -1,0 +1,10 @@
+job bnb2861 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-23 22:23:01 UTC
+TOP 5 RUNNERS · last 1 h to 22:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 1
+1. 量子 · 7.20x (22:12 → high 22:15) · mc $3K → $19K · now 4.98x · vol $20K · 46 buyers · 11 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x0d6c0a14f28ef59bad72b92aba6c893659587777
+   GMGN now: top 10 20.3% · bundlers 34.2% · snipers hold 21.9% · bots 56.6% · trap 7.0% · insiders/rats 2.5% · dev holds 0.0% · fresh 8.3% · holders 96
+   creator 0x883184c1: bought $0 · sold $0 · other launches 1 · name/ticker "量子" / 量子
+   buyers in the run (40 checked, $11838): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 17 · $10409 | EXPERIENCED wallets new to this coin 23 · $1429
+   X/Twitter: GMGN link LiangziBsc · site [url]
+   early snipers (first 3 blocks) 14 wallets $1508
+
+finished 2026-12-23 22:23:06 UTC (exit 0)

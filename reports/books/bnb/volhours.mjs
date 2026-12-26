@@ -1,0 +1,5 @@
+// Read-only: USD traded, trades, distinct tokens and new Flap coins per UK hour from the bot's trade database. usage: node volhours.mjs [hours=30]
+import { DatabaseSync } from "node:sqlite"; import { DATA } from "./config.mjs";
+const H = Number(process.argv[2]) || 30, db = new DatabaseSync(DATA + "/bnb.db", { readOnly: true }), now = Date.now(), h0 = Math.floor(now / 3600e3) * 3600e3 - (H - 1) * 3600e3;
+const q = db.prepare("SELECT COUNT(*) n, SUM(usd) u, COUNT(DISTINCT token) k FROM trades WHERE ts_ms>=? AND ts_ms<? AND price_usd>0"), c = db.prepare("SELECT COUNT(*) n FROM tokens WHERE created_ts>=? AND created_ts<?");
+for (let t = h0; t <= now; t += 3600e3) { const r = q.get(t, t + 3600e3), cr = c.get(t / 1000, t / 1000 + 3600).n; console.log(new Date(t).toLocaleString("en-GB", { timeZone: "Europe/London", day: "2-digit", hour: "2-digit", minute: "2-digit" }), "trades", String(r.n).padStart(6), "usd", String(Math.round(r.u || 0)).padStart(9), "coins", String(r.k).padStart(5), "new", cr); }

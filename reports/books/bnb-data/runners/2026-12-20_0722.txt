@@ -1,0 +1,22 @@
+job bnb2131 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-20 07:22:41 UTC
+TOP 3 RUNNERS · last 1 h to 07:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 20
+1. 喜羊羊 · 48.19x (06:32 → high 06:32) · mc $3K → $124K · now 0.75x · vol $239K · 2517 buyers · 50 min old · v2 · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0x62e60f0a99dbedc85d356cbfd603b5aca58d7777
+   GMGN now: top 10 10.2% · bundlers 0.0% · snipers hold 0.0% · bots 4.5% · trap 1.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.3% · holders 40
+   creator 0x842f4ffa: bought $9 · sold $0 · other launches 1 · name/ticker "喜羊羊" / 喜羊羊
+   buyers in the run (40 checked, $8753): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 6 · $1025 | EXPERIENCED wallets new to this coin 34 · $7728
+   X/Twitter: GMGN link happysheepcoin · site [url]
+   early snipers (first 3 blocks) 28 wallets $8424
+2. 喜羊羊 · 12.62x (06:40 → high 07:19) · mc $20K → $255K · now 9.14x · vol $158K · 773 buyers · 14.8 h old · v2 · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0xf7323e2a84276c5f82e6cc5fe37362d89bf27777
+   GMGN now: top 10 12.7% · bundlers 24.3% · snipers hold 0.0% · bots 0.2% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.2% · holders 544
+   creator 0x5821c5eb: bought $777 · sold $2734 · other launches 5 · name/ticker "中国最受欢迎的羊" / 喜羊羊
+   buyers in the run (40 checked, $7342): RETURNING (bought this coin before) 1 · $988 — of them EXISTING HOLDERS adding while still holding 1 · $988 | FRESH new wallets 8 · $2609 | EXPERIENCED wallets new to this coin 31 · $3744
+   X/Twitter: GMGN link anah_SEP/status/2134546310573527220
+   early snipers (first 3 blocks) 4 wallets $668
+3. 币安信羊 · 10.52x (06:53 → high 07:17) · mc $3K → $32K · now 8.94x · vol $44K · 95 buyers · 29 min old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0xbe575b344574eb0f2bc8e11d910aa72162837777
+   GMGN now: top 10 14.8% · bundlers 1.2% · snipers hold 0.5% · bots 6.8% · trap 4.8% · insiders/rats 1.3% · dev holds 0.0% · fresh 8.5% · holders 6862
+   creator 0x90497450: bought $451 · sold $0 · other launches 1 · name/ticker "币安信仰" / 币安信羊
+   buyers in the run (40 checked, $23899): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $23322 | EXPERIENCED wallets new to this coin 22 · $577
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 9 wallets $2972
+
+finished 2026-12-20 07:22:47 UTC (exit 0)

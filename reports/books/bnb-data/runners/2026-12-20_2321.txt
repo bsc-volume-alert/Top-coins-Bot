@@ -1,0 +1,34 @@
+job bnb2290 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-20 23:21:30 UTC
+TOP 5 RUNNERS · last 1 h to 23:21 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 6
+1. 小羊文学 · 2.25x (22:53 → high 22:57) · mc $3K → $7K · now 1.14x · vol $8K · 21 buyers · 28 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xfb4a969f4cb00eae4e85819e85b863eccf337777
+   GMGN now: top 10 7.8% · bundlers 0.0% · snipers hold 0.0% · bots 2.4% · trap 2.4% · insiders/rats 2.4% · dev holds 0.0% · fresh 2.8% · holders 16
+   creator 0xaebdc02f: bought $22 · sold $0 · other launches 23 · name/ticker "我在按自己的节奏前进" / 小羊文学
+   buyers in the run (21 checked, $4345): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 14 · $3875 | EXPERIENCED wallets new to this coin 7 · $470
+   X/Twitter: GMGN link liminsun67/status/2134781894508339586 · site [url]
+   early snipers (first 3 blocks) 3 wallets $225
+2. 我踏羊来了 · 1.38x (22:23 → high 23:17) · mc $158K → $218K · now 1.36x · vol $6K · 35 buyers · 112.3 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x34445d3e72b594bcbb9724cd9b8d5997fc227777
+   GMGN now: top 10 16.2% · bundlers 0.0% · snipers hold 0.0% · bots 3.3% · trap 17.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.5% · holders 5437
+   creator 0x90497450: bought $863 · sold $0 · other launches 2 · name/ticker "我踏羊来了QQ:1053747152" / 我踏羊来了
+   buyers in the run (35 checked, $4515): RETURNING (bought this coin before) 20 · $1994 — of them EXISTING HOLDERS adding while still holding 20 · $1994 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 15 · $2522
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 8 wallets $1140
+3. 美绵绵 · 1.29x (22:22 → high 23:08) · mc $50K → $65K · now 1.05x · vol $9K · 43 buyers · 11.1 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x2058985bd8ce4f5fe7166755f75eb9a349b57777
+   GMGN now: top 10 7.3% · bundlers 0.3% · snipers hold 0.3% · bots 4.6% · trap 42.8% · insiders/rats 0.5% · dev holds 0.0% · fresh 2.8% · holders 176545
+   creator 0x90497450: bought $6761 · sold $0 · other launches 7 · name/ticker "美绵绵" / 美绵绵
+   buyers in the run (40 checked, $4685): RETURNING (bought this coin before) 12 · $3589 — of them EXISTING HOLDERS adding while still holding 12 · $3589 | FRESH new wallets 7 · $492 | EXPERIENCED wallets new to this coin 21 · $604
+   X/Twitter: GMGN link MeiMianMian_ · site [url]
+   early snipers (first 3 blocks) 31 wallets $10886
+4. fist · 1.22x (22:24 → high 22:28) · mc $36K → $44K · now 1.03x · vol $5K · 23 buyers · 8.0 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xc503d214d41d6d3a788dbd789cc58a9794a87777
+   GMGN now: top 10 16.5% · bundlers 1.8% · snipers hold 1.8% · bots 15.3% · trap 15.8% · insiders/rats 1.8% · dev holds 0.0% · fresh 5.9% · holders 32669
+   creator 0x90497450: bought $583 · sold $0 · other launches 1 · name/ticker "fist" / fist
+   buyers in the run (24 checked, $2661): RETURNING (bought this coin before) 12 · $1557 — of them EXISTING HOLDERS adding while still holding 12 · $1557 | FRESH new wallets 2 · $21 | EXPERIENCED wallets new to this coin 10 · $1084
+   X/Twitter: GMGN link fistflap/status/2134601290751881720 · site [url]
+   early snipers (first 3 blocks) 10 wallets $1616
+5. BIBI · 1.19x (22:21 → high 22:28) · mc $49K → $58K · now 0.96x · vol $9K · 40 buyers · 53.8 h old · v2 · CAUGHT: PAPER — ×1 — momentum5 $-0.74 (high 1.01x, selling +552% over buying for 3 min) · 0xa7759cb35cdc7c021b4788da2576b819cea67777
+   GMGN now: top 10 27.2% · bundlers 7.6% · snipers hold 0.0% · bots 51.9% · trap 17.9% · insiders/rats 0.3% · dev holds 0.0% · fresh 6.7% · holders 438
+   creator 0x96919491: bought $4 · sold $0 · other launches 3 · name/ticker "BIBI" / BIBI
+   buyers in the run (40 checked, $4282): RETURNING (bought this coin before) 22 · $1691 — of them EXISTING HOLDERS adding while still holding 20 · $1647 | FRESH new wallets 6 · $1749 | EXPERIENCED wallets new to this coin 12 · $842
+   X/Twitter: GMGN link binancebibibsc_ · site [url]
+   early snipers (first 3 blocks) 5 wallets $243
+
+finished 2026-12-20 23:21:43 UTC (exit 0)

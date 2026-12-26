@@ -1,0 +1,22 @@
+job bnb3111 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-24 22:22:26 UTC
+TOP 5 RUNNERS · last 1 h to 22:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 3
+1. DONOR · 1.14x (21:23 → high 21:31) · mc $294K → $336K · now 1.06x · vol $13K · 38 buyers · 8.3 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x70e07d1f3b4b88c991d8a5825e99a9d17cac7777
+   GMGN now: top 10 15.9% · bundlers 24.8% · snipers hold 0.0% · bots 43.4% · trap 16.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.5% · holders 803
+   creator 0x90497450: bought $139 · sold $0 · other launches 1 · name/ticker "Donor" / DONOR
+   buyers in the run (38 checked, $6872): RETURNING (bought this coin before) 23 · $3457 — of them EXISTING HOLDERS adding while still holding 21 · $3451 | FRESH new wallets 5 · $1661 | EXPERIENCED wallets new to this coin 10 · $1754
+   X/Twitter: GMGN link donordotcharity · site [url]
+   early snipers (first 3 blocks) 6 wallets $652
+2. PQA · 1.10x (21:22 → high 21:24) · mc $128K → $141K · now 0.82x · vol $34K · 77 buyers · 5.2 h old · v2 · CAUGHT: NO — signal refused — already bought 1 times today · 0x0dc7c94a5e0d912613682c10bb7183aecb137777
+   GMGN now: top 10 21.9% · bundlers 13.5% · snipers hold 2.7% · bots 40.5% · trap 10.5% · insiders/rats 0.1% · dev holds 2.3% · fresh 4.6% · holders 613
+   creator 0x844abf9b: bought $428 · sold $0 · other launches 1 · name/ticker "PQAGENTS" / PQA
+   buyers in the run (40 checked, $12893): RETURNING (bought this coin before) 21 · $11379 — of them EXISTING HOLDERS adding while still holding 20 · $9836 | FRESH new wallets 11 · $448 | EXPERIENCED wallets new to this coin 8 · $1066
+   X/Twitter: GMGN link CemBNB/status/2136121671157170668 · site [url]
+   early snipers (first 3 blocks) 7 wallets $793
+3. 咯咯优学 · 1.01x (21:23 → high 21:23) · mc $34K → $35K · now 0.70x · vol $19K · 64 buyers · 28.4 h old · v2 · CAUGHT: PAPER — ×1 — classic +$2.33 (high 2.37x, NEW WALLETS: new-wallet buying faded (12 new · $758 in 3 min) and the price is 20% off its high) · 0xce9f5d7ddaac59e159f6bcecd92e638580cc7777
+   GMGN now: top 10 24.1% · bundlers 4.3% · snipers hold 0.0% · bots 52.2% · trap 6.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.3% · holders 260
+   creator 0x7ecd3db3: bought $311 · sold $0 · other launches 1 · name/ticker "咯咯优学" / 咯咯优学
+   buyers in the run (40 checked, $7300): RETURNING (bought this coin before) 17 · $3060 — of them EXISTING HOLDERS adding while still holding 16 · $2423 | FRESH new wallets 5 · $1050 | EXPERIENCED wallets new to this coin 18 · $3191
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 3 wallets $424
+
+finished 2026-12-24 22:22:38 UTC (exit 0)

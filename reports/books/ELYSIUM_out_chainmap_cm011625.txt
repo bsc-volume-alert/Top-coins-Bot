@@ -1,0 +1,75 @@
+job cm011625 · montra_chainmap.mjs DB 24 · started 2026-12-08 01:17:22 UTC
+Elysium map · last 24 h (blocks 18897560–19688914, 0.109 s a block) · HYPE $57.7665 · read 08 Dec, 01:17 UK
+
+== B. Pool systems (contracts that create Uniswap-V4-style pools): 2 · 10224 pools created · 94 s
+  0xe2e105d3f7209a9da11f83ccf3e7398a753823f1  ← the ONE the recorder reads · 8706 new pools (8706 a day)
+      launchpad hook 0x6b1216a40b65c83e9c9e18a562c446697b8cf8ec (Montra): 7730
+      launchpad hook 0x0000000000000000000000000000000000000000 (none): 721
+      launchpad hook 0x3ea9581a32a396f69b177b65b91149cf887beacc: 61
+      launchpad hook 0xe0def4221b9840a610d4e7d55812a79a6431a8ec (Ascend): 47
+      launchpad hook 0x72c39a5cfab6710a265c99e11700aade5c8de0cc: 28
+      launchpad hook 0x4d8695aa22d41d8d868f92d75e8942a7fae72888: 15
+  0x5c54a7293d96b11a29a0256ee8dfdbc3059637da  ← NOT read by us · 1518 new pools (1518 a day)
+      launchpad hook 0x8680965555dcea2a4c0ed3a29e59a8aa424e6acc: 1518
+
+== A. New coins (first mint of a token) in the period: 9987 · by who received the supply · 254 s
+  0x6b1216a40b65c83e9c9e18a562c446697b8cf8ec · 7730 coins · contract
+  0x8680965555dcea2a4c0ed3a29e59a8aa424e6acc · 1518 coins · contract
+  0xccf663efbe8a58e60a4855f0b44d5a48d1ed29af · 395 coins · contract
+  0x3ea9581a32a396f69b177b65b91149cf887beacc · 61 coins · contract
+  0xe0def4221b9840a610d4e7d55812a79a6431a8ec · 47 coins · contract
+  0x1d1c51b9d07fd27d36412a2b66cc23d19eb3e518 · 28 coins · contract
+  0x000000000000000000000000000000000000dead · 12 coins · wallet
+  0x826322b5cadd357a1fbd8c7c5df72736727805c3 · 9 coins · contract
+  0xaf48a5ab32ef96ee7a72ed6ed4534be1bc928c73 · 8 coins · wallet
+  0x198027fe8d074c8d54a921b7456ef25fe02868cc · 7 coins · contract
+  all other receivers: 172 coins across 108 addresses
+
+== C. Other exchange types (Uniswap-V2 / V3 style)
+  (V2-style pair creations: time limit, read 93% of the period — counts below are for that part)
+  V2-style pair creations: 1 (in 93% of the period) from 1 contracts · busiest: 0xbbbcc62853a5fa27b93d6bab3e6f7ce841e25df2 ×1
+  (V3-style pool creations: time limit, read 94% of the period — counts below are for that part)
+  V3-style pool creations: 8 (in 94% of the period) from 2 contracts · busiest: 0x1707327f626496a7b5b3872e7e4d2879df7d7a9f ×5, 0x29cd8852ff040cfe74fb20277a121ed1293afb41 ×3
+  V2-style trades: 113 from 18 contracts · busiest: 0xf85b52c83af2bfdf999ee40d4e3fe995a4fb7f56 ×26, 0xfcb6b74ef2f5f574b164040f6b509ab282061f4e ×17, 0x1b4f02f7881958c9a02d3e1906dcec56005885fd ×15, 0x9fb4b48b0c15731f871eb6eb970462ea90626618 ×12
+  (V3-style trades: time limit, read 48% of the period — counts below are for that part)
+  V3-style trades: 35672 (in 48% of the period) from 95 contracts · busiest: 0xd329b88ba62483918c3f6c9421178345cf9eebc2 ×13886, 0x97796d80b6a1db78632f7451196b04f307329eb6 ×5680, 0xda1d723b149736fd1d33373d5596612070c9efbc ×5231, 0xde07161f99a7c01c56f602e73f31918cbdac9bbc ×1790
+  382 s
+
+== D. Pool system 0x5c54a7293d96b11a29a0256ee8dfdbc3059637da (NOT read by us): 1518 launches, 794234 trades in 24.0 h · 673 s
+launches at least 32 min old: 1492 — by buys in the first 60 s
+  no buy                         19 launches · doubled within 30 min of the 60-s price 5 (26%) · peaked 2x+ the launch price 5 · 5x+ 3 · 10x+ 1
+  1–9 buys                      266 launches · doubled within 30 min of the 60-s price 16 (6%) · peaked 2x+ the launch price 15 · 5x+ 10 · 10x+ 7
+  10–29 buys                    372 launches · doubled within 30 min of the 60-s price 143 (38%) · peaked 2x+ the launch price 176 · 5x+ 69 · 10x+ 33
+  30–99 buys                    723 launches · doubled within 30 min of the 60-s price 340 (47%) · peaked 2x+ the launch price 579 · 5x+ 360 · 10x+ 124
+  100+ buys                     112 launches · doubled within 30 min of the 60-s price 31 (28%) · peaked 2x+ the launch price 106 · 5x+ 35 · 10x+ 16
+by the launcher's own buy in the launch transaction (in the pair coin):
+  none                            3 launches · doubled within 30 min of the 60-s price 0 (0%) · peaked 2x+ the launch price 0 · 5x+ 0 · 10x+ 0
+  under 4                        17 launches · doubled within 30 min of the 60-s price 1 (6%) · peaked 2x+ the launch price 1 · 5x+ 1 · 10x+ 1
+  4–20                            3 launches · doubled within 30 min of the 60-s price 0 (0%) · peaked 2x+ the launch price 0 · 5x+ 0 · 10x+ 0
+  20–50                         481 launches · doubled within 30 min of the 60-s price 148 (31%) · peaked 2x+ the launch price 308 · 5x+ 163 · 10x+ 64
+  50+                           988 launches · doubled within 30 min of the 60-s price 386 (39%) · peaked 2x+ the launch price 572 · 5x+ 313 · 10x+ 116
+launchpad hook · paired with · launches:
+  0x8680965555dcea2a4c0ed3a29e59a8aa424e6acc · HYPE · 1518
+launch contracts (sample of busy launches): 0x9c73d179b2911e89a4edc47cfd78765990bc6761 ×24
+biggest runners (peak ÷ price right after the launch transaction):
+  FUNNY          launched 07 Dec, 17:00 · launcher bought 1.0 · first-minute buys/sells 32 / 20 · price at 60 s 9.16× · PEAK 62.3× after 12 min ($115.6K) · now 0.94× ($1.7K) · trades 2700 · 0x971faaa50422ef3c3c21003c354be58e08bfd834
+  HDD            launched 07 Dec, 16:06 · launcher bought 79.0 · first-minute buys/sells 27 / 0 · price at 60 s 1.27× · PEAK 42.1× after 16 min ($961.2K) · now 0.08× ($1.7K) · trades 2930 · 0x777c6650740d4b0f1bb85f9d4d0a73d10b4016af
+  EVERYONE       launched 07 Dec, 15:31 · launcher bought 77.0 · first-minute buys/sells 28 / 9 · price at 60 s 1.25× · PEAK 34.1× after 6 min ($751.1K) · now 0.08× ($1.7K) · trades 1007 · 0x47f2c4e45de020d6893d55d9168385934011b357
+  FUNNY          launched 07 Dec, 17:29 · launcher bought 45.0 · first-minute buys/sells 0 / 0 · price at 60 s 1.00× · PEAK 33.6× after 15 min ($363.5K) · now 0.16× ($1.7K) · trades 1483 · 0x1637234616d6844480eb0c3b0e859780c659bb62
+  0x3c27fa…      launched 07 Dec, 10:26 · launcher bought 55.0 · first-minute buys/sells 49 / 15 · price at 60 s 3.24× · PEAK 33.0× after 12 min ($458.6K) · now 0.13× ($1.7K) · trades 2786 · 0x3c27fa0f1020c2f6a97c4680b93a02a2ac3e4750
+  0x0bead9…      launched 07 Dec, 08:20 · launcher bought 34.0 · first-minute buys/sells 67 / 18 · price at 60 s 4.75× · PEAK 32.2× after 4 min ($253.6K) · now 0.22× ($1.7K) · trades 1443 · 0x0bead9460cda017eb73d0bc3f582db5ec9000b82
+  0x874140…      launched 07 Dec, 07:46 · launcher bought 39.0 · first-minute buys/sells 25 / 10 · price at 60 s 2.44× · PEAK 29.6× after 13 min ($270.9K) · now 0.19× ($1.7K) · trades 3669 · 0x874140b297c4f6f86164abc4f7ac1ece7a944693
+  Elyflow        launched 07 Dec, 03:49 · launcher bought 49.0 · first-minute buys/sells 47 / 31 · price at 60 s 1.44× · PEAK 29.0× after 5 min ($347.7K) · now 0.14× ($1.7K) · trades 944 · 0x8d6850cda43f32941c8f6d3aee05b7bdd0f2b90a
+  COCO           launched 07 Dec, 04:46 · launcher bought 49.0 · first-minute buys/sells 84 / 41 · price at 60 s 4.40× · PEAK 26.1× after 9 min ($313.7K) · now 0.14× ($1.7K) · trades 1817 · 0x5a27dee768dd6a20e0401fa0f3253f9784d34b2f
+  JELLY          launched 07 Dec, 04:46 · launcher bought 54.0 · first-minute buys/sells 51 / 17 · price at 60 s 3.43× · PEAK 25.8× after 7 min ($350.6K) · now 0.13× ($1.7K) · trades 1924 · 0x0690aee9714ec14e478b1a11b7296efd107b0080
+  CLU            launched 07 Dec, 08:11 · launcher bought 55.0 · first-minute buys/sells 46 / 13 · price at 60 s 3.09× · PEAK 25.7× after 10 min ($357.6K) · now 0.13× ($1.7K) · trades 2753 · 0x9a825c8adf1278b9b750d25dc58c6f6c5f00c259
+  STONK          launched 07 Dec, 14:22 · launcher bought 63.0 · first-minute buys/sells 33 / 11 · price at 60 s 2.34× · PEAK 24.9× after 9 min ($413.7K) · now 0.10× ($1.7K) · trades 2592 · 0x6e24fd6a5e6c6c6431acd4b856ecb1c5b4337bdb
+  Aethir         launched 07 Dec, 03:36 · launcher bought 49.0 · first-minute buys/sells 41 / 16 · price at 60 s 2.41× · PEAK 24.6× after 6 min ($295.9K) · now 0.14× ($1.7K) · trades 1114 · 0x35019d9991823580de923bfba982943779643c18
+  KCAT           launched 07 Dec, 06:18 · launcher bought 58.0 · first-minute buys/sells 43 / 13 · price at 60 s 3.16× · PEAK 24.3× after 8 min ($362.3K) · now 0.12× ($1.7K) · trades 2145 · 0x90158c74325bf00d79c1a6bac6a766214b4c3c5a
+  CUPSEY         launched 07 Dec, 03:35 · launcher bought 60.0 · first-minute buys/sells 15 / 8 · price at 60 s 1.34× · PEAK 24.2× after 14 min ($376.7K) · now 0.11× ($1.7K) · trades 2551 · 0x6bfd516abc9562c0782504bd677821f2ebd53ad4
+  HYPEPE         launched 07 Dec, 04:18 · launcher bought 55.0 · first-minute buys/sells 43 / 13 · price at 60 s 3.12× · PEAK 24.1× after 10 min ($335.2K) · now 0.13× ($1.7K) · trades 2730 · 0x6d047861eed44374fa84271d7c362c7243314a77
+  SNOWBALL       launched 07 Dec, 04:35 · launcher bought 54.0 · first-minute buys/sells 43 / 14 · price at 60 s 3.18× · PEAK 22.5× after 9 min ($305.2K) · now 0.13× ($1.7K) · trades 2155 · 0xd9e3a1ae4325c65d5fb6bd2f8a7467511c3d89af
+  ETHEL          launched 07 Dec, 06:19 · launcher bought 61.0 · first-minute buys/sells 14 / 2 · price at 60 s 2.15× · PEAK 22.4× after 14 min ($357.0K) · now 0.11× ($1.7K) · trades 1518 · 0x11ceaeb671133eba999a6713f130ef49c3b2d097
+
+done · rpc calls 981 · 681 s
+finished 2026-12-08 01:28:42 UTC (exit 0)

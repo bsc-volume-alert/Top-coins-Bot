@@ -1,0 +1,34 @@
+job bnb3462 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-26 09:24:15 UTC
+TOP 5 RUNNERS · last 4 h to 09:24 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 84
+1. Kuzuzangpo · 14.28x (08:04 → high 08:24) · mc $3K → $39K · now 7.05x · vol $93K · 355 buyers · 1.3 h old · v2 · CAUGHT: PAPER — ×1 — momentum5+early $-0.12 (high 1.37x, NEW WALLETS: 3 new wallets in the first 2 min (needs 10)) · 0x4e35eeac98f7a92d680214f69e6e77949afb7777
+   GMGN now: top 10 20.7% · bundlers 20.2% · snipers hold 5.9% · bots 46.6% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 9.6% · holders 198
+   creator 0x9e642104: bought $139 · sold $0 · other launches 23 · name/ticker "ཀུཌུ་ཛང་པོ་ལགས" / Kuzuzangpo
+   buyers in the run (40 checked, $22549): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $19637 | EXPERIENCED wallets new to this coin 13 · $2912
+   X/Twitter: GMGN link Notickernowif/status/2136733493577351336 · site [url]
+   early snipers (first 3 blocks) 3 wallets $385
+2. 福来 · 7.79x (09:14 → high 09:22) · mc $3K → $27K · now 3.77x · vol $44K · 32 buyers · 10 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x54f0ddde11559475d325cca0bf1d66259edf7777
+   GMGN now: top 10 25.1% · bundlers 21.7% · snipers hold 0.0% · bots 44.8% · trap 2.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 10.6% · holders 148
+   creator 0x4279c886: bought $325 · sold $0 · other launches 225 · name/ticker "福来" / 福来
+   buyers in the run (32 checked, $24180): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $22613 | EXPERIENCED wallets new to this coin 10 · $1567
+   X/Twitter: GMGN link MangZGW_WEB3/status/2136752363511976219 · site [url]
+   early snipers (first 3 blocks) 3 wallets $1440
+3. Balvador · 7.05x (07:46 → high 07:48) · mc $3K → $19K · now 1.68x · vol $62K · 48 buyers · 1.6 h old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xb6da290954ccaf4588bcdbe5a2452ecab47a7777
+   GMGN now: top 10 19.6% · bundlers 0.0% · snipers hold 0.0% · bots 13.9% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.1% · holders 52
+   creator 0x92a27bd9: bought $46 · sold $0 · other launches 99 · name/ticker "The El Salvador of Asia" / Balvador
+   buyers in the run (40 checked, $31934): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $29063 | EXPERIENCED wallets new to this coin 13 · $2871
+   X/Twitter: GMGN link PhyrexNi/status/2136722890104193083
+   early snipers (first 3 blocks) 2 wallets $61
+4. Kuzuzangpo · 7.02x (07:57 → high 08:03) · mc $3K → $19K · now 1.09x · vol $52K · 46 buyers · 1.4 h old · flap · CAUGHT: PAPER — ×1 — momentum5+early $-0.90 (high 1x, NEW WALLETS: 0 new wallets in the first 2 min (needs 10)) · 0xc4ad440c050183a8b989ce101e3fbdd2bb3b7777
+   GMGN now: top 10 6.9% · bundlers 1.8% · snipers hold 0.0% · bots 2.1% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 31
+   creator 0x2d6e811f: bought $93 · sold $0 · other launches 27 · name/ticker "ཀུཌུ་ཛང་པོ་ལགས" / Kuzuzangpo
+   buyers in the run (40 checked, $25767): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 30 · $24317 | EXPERIENCED wallets new to this coin 10 · $1450
+   X/Twitter: GMGN link i/status/2136731962392162675
+   early snipers (first 3 blocks) 3 wallets $94
+5. 羊年我最富 · 6.93x (07:22 → high 07:57) · mc $3K → $19K · now 3.77x · vol $28K · 39 buyers · 2.0 h old · flap · CAUGHT: NO — refused at the buy checks — GMGN: bundlers 1.8% (needs 3%+) · 0xdeeb6faf468898308a104c65d16af65895167777
+   GMGN now: top 10 18.6% · bundlers 2.7% · snipers hold 0.0% · bots 5.4% · trap 2.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.2% · holders 17055
+   creator 0x90497450: bought $48 · sold $0 · other launches 1 · name/ticker "头顶一块布" / 羊年我最富
+   buyers in the run (39 checked, $16564): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 28 · $16197 | EXPERIENCED wallets new to this coin 11 · $367
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 3 wallets $126
+
+finished 2026-12-26 09:24:28 UTC (exit 0)

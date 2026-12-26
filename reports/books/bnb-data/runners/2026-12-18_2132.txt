@@ -1,0 +1,22 @@
+job bnb1482 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-18 21:32:33 UTC
+TOP 3 RUNNERS · last 1 h to 21:32 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 4
+1. MEMES · 4.56x (21:00 → high 21:09) · mc $3K → $13K · now 1.27x · vol $24K · 29 buyers · 32 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x186ee4cf323540d2bd261bfb51acebc56cff7777
+   GMGN now: top 10 17.0% · bundlers 0.0% · snipers hold 0.0% · bots 12.1% · trap 0.7% · insiders/rats 0.6% · dev holds 0.0% · fresh 1.0% · holders 45
+   creator 0x1b9d8fc9: bought $443 · sold $0 · other launches 189 · name/ticker "meme energy" / MEMES
+   buyers in the run (29 checked, $12642): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 20 · $11420 | EXPERIENCED wallets new to this coin 9 · $1221
+   X/Twitter: GMGN link binance/status/2134030984467140667
+   early snipers (first 3 blocks) 2 wallets $443
+2. CHEPE · 1.26x (20:32 → high 20:58) · mc $28K → $35K · now 1.04x · vol $6K · 44 buyers · 5.3 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x89a2b755de7dd7a4623e7da16d412bab83e17777
+   GMGN now: top 10 19.3% · bundlers 8.2% · snipers hold 0.0% · bots 46.3% · trap 5.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.9% · holders 368
+   creator 0x7de8248c: bought $198 · sold $62 · other launches 29 · name/ticker "Chepe" / CHEPE
+   buyers in the run (40 checked, $2793): RETURNING (bought this coin before) 27 · $1944 — of them EXISTING HOLDERS adding while still holding 25 · $1889 | FRESH new wallets 6 · $219 | EXPERIENCED wallets new to this coin 7 · $630
+   X/Twitter: GMGN link QuantsDevI223/status/2133959788853862881 · site [url]
+   early snipers (first 3 blocks) 1 wallets $198
+3. 币安不打羊 · 1.04x (20:32 → high 21:13) · mc $654K → $678K · now 0.95x · vol $12K · 35 buyers · 85.7 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xc1712b695b8db171207735beea4f9896f03a7777
+   GMGN now: top 10 13.9% · bundlers 0.3% · snipers hold 0.0% · bots 1.3% · trap 27.0% · insiders/rats 4.5% · dev holds 0.0% · fresh 12.2% · holders 1517889
+   creator 0x90497450: bought $0 · sold $0 · other launches 1 · name/ticker "币安不打烊" / 币安不打羊
+   buyers in the run (35 checked, $6340): RETURNING (bought this coin before) 29 · $6137 — of them EXISTING HOLDERS adding while still holding 23 · $5740 | FRESH new wallets 1 · $78 | EXPERIENCED wallets new to this coin 5 · $124
+   X/Twitter: GMGN link cz_binance/status/2131973487019589902
+   early snipers (first 3 blocks) 0 wallets $0
+
+finished 2026-12-18 21:33:04 UTC (exit 0)

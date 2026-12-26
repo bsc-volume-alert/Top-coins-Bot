@@ -1,0 +1,13 @@
+REPLAY on our FIRST buy of each of 400 coins (13–17 Dec). Real total -1.289 SOL. Rule: at 2 min after fill, if older (7+ d) new holders since fill < N → sell at the 2-min price; else keep the real outcome.
+Assumptions: 2-min price = median swap price 105–135 s after fill ÷ entry; cost 3% of stake; if no 2-min price, keep real outcome. Coins already sold before 2 min by the bot keep their real result (rule can only act if we still held).
+  older new holders < 5: sold 16 coins at 2 min · result -1.191 (vs real -1.289, change +0.098) · 2x runners kept 115, cut 0 · 5x+ kept 33, cut 0
+  older new holders < 8: sold 35 coins at 2 min · result -1.113 (vs real -1.289, change +0.176) · 2x runners kept 108, cut 7 · 5x+ kept 33, cut 0
+  older new holders < 10: sold 51 coins at 2 min · result -0.954 (vs real -1.289, change +0.334) · 2x runners kept 107, cut 8 · 5x+ kept 33, cut 0
+  older new holders < 12: sold 62 coins at 2 min · result -0.922 (vs real -1.289, change +0.367) · 2x runners kept 104, cut 11 · 5x+ kept 32, cut 1
+  older new holders < 15: sold 86 coins at 2 min · result -0.849 (vs real -1.289, change +0.440) · 2x runners kept 96, cut 19 · 5x+ kept 30, cut 3
+  older new holders < 20: sold 111 coins at 2 min · result -0.838 (vs real -1.289, change +0.451) · 2x runners kept 87, cut 28 · 5x+ kept 29, cut 4
+  older new-holder SOL < 3: sold 43 coins at 2 min · result -1.011 (vs real -1.289, change +0.278) · 2x runners kept 107, cut 8 · 5x+ kept 32, cut 1
+  older new-holder SOL < 5: sold 76 coins at 2 min · result -0.869 (vs real -1.289, change +0.420) · 2x runners kept 98, cut 17 · 5x+ kept 31, cut 2
+  older new-holder SOL < 8: sold 101 coins at 2 min · result -0.676 (vs real -1.289, change +0.613) · 2x runners kept 92, cut 23 · 5x+ kept 31, cut 2
+  older new-holder SOL < 10: sold 113 coins at 2 min · result -0.685 (vs real -1.289, change +0.604) · 2x runners kept 88, cut 27 · 5x+ kept 31, cut 2
+  older new-holder SOL < 15: sold 149 coins at 2 min · result -0.959 (vs real -1.289, change +0.330) · 2x runners kept 79, cut 36 · 5x+ kept 28, cut 5

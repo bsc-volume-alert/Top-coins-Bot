@@ -1,0 +1,76 @@
+job rn001802 · montra_runners.mjs DB 24 · started 2026-12-08 00:18:41 UTC
+recorder saved 08 Dec, 00:18 UK · HYPE $58.0255 · 156 coins on record that reached $20K
+
+== Montra coins that reached $20K in the last 24 h: 33
+  SOLVE          launched 07 Dec, 15:51 · creator bought 34.6 HYPE · first-minute buys/sells not kept · $20K after 3 s · $100K after 10 s · peak $444.8K · now $275.6K · paper books: DEV20 +0.97, DEV20 after 3 buyers +0.97
+  PALANTIS       launched 07 Dec, 10:31 · creator bought 0.5 HYPE · first-minute buys/sells not kept · $20K after 56 min · peak $99.2K · now $25.8K · paper books: none
+  ARCA           launched 07 Dec, 21:38 · creator bought 0.0 HYPE · first-minute buys/sells 63 / 30 · $20K after 2 min · peak $90.8K · now $38.9K · paper books: CROWD30 +0.76
+  PAPR           launched 07 Dec, 13:13 · creator bought 0.4 HYPE · first-minute buys/sells not kept · $20K after 5 min · peak $76.8K · now $23.5K · paper books: none
+  ABLION         launched 06 Dec, 22:51 · creator bought 1.3 HYPE · first-minute buys/sells not kept · $20K after 12.1 h · peak $69.9K · now $61.1K · paper books: DEV1 +0.87, DEV1 after 3 buyers +0.86
+  NEMEAN         launched 07 Dec, 16:13 · creator bought 0.7 HYPE · first-minute buys/sells not kept · $20K after 34 s · peak $57.6K · now $2.5K · paper books: none
+  ECHO           launched 07 Dec, 04:50 · creator bought 21.9 HYPE · first-minute buys/sells not kept · $20K after 36 min · peak $56.1K · now $4.3K · paper books: DEV20 +0.91, DEV20 after 3 buyers +0.91
+  Elysian        launched 07 Dec, 01:21 · creator bought 31.0 HYPE · first-minute buys/sells not kept · $20K after 44 s · peak $44.9K · now $2.5K · paper books: DEV20 +0.83, DEV20 after 3 buyers +0.91
+  HYPERLIB       launched 07 Dec, 08:04 · creator bought 1.3 HYPE · first-minute buys/sells not kept · $20K after 4.6 h · peak $41.0K · now $4.5K · paper books: DEV1 +0.00
+  SOUL           launched 07 Dec, 06:38 · creator bought 1.5 HYPE · first-minute buys/sells not kept · $20K after 13.3 h · peak $39.9K · now $15.9K · paper books: DEV1 +0.82, DEV1 after 3 buyers +0.93
+  NOFLOWERS      launched 07 Dec, 02:29 · creator bought 0.1 HYPE · first-minute buys/sells not kept · $20K after 7 min · peak $39.3K · now $14.2K · paper books: none
+  SALMON         launched 07 Dec, 18:58 · creator bought 0.1 HYPE · first-minute buys/sells 2 / 2 · $20K after 66 min · peak $35.5K · now $7.7K · paper books: none
+  MONARA         launched 07 Dec, 20:32 · creator bought 22.8 HYPE · first-minute buys/sells 42 / 25 · $20K after 25 min · peak $35.1K · now $31.4K · paper books: DEV20 +0.67, DEV20 after 3 buyers +0.67, CROWD30 +0.84
+  ENCRYPT        launched 07 Dec, 11:58 · creator bought 2.0 HYPE · first-minute buys/sells not kept · $20K after 31 min · peak $30.1K · now $2.6K · paper books: DEV2 +0.70, DEV2 after 3 buyers +0.84
+  QC             launched 07 Dec, 03:25 · creator bought 0.0 HYPE · first-minute buys/sells not kept · $20K after 56 min · peak $30.0K · now $2.8K · paper books: none
+  ZENOSIUM       launched 07 Dec, 14:50 · creator bought 1.9 HYPE · first-minute buys/sells not kept · $20K after 2.2 h · peak $28.6K · now $13.7K · paper books: DEV1 +0.83, DEV1 after 3 buyers +0.72
+  ENCORE         launched 07 Dec, 19:23 · creator bought 14.1 HYPE · first-minute buys/sells 48 / 28 · $20K after 6 min · peak $26.7K · now $2.8K · paper books: DEV10 +0.89, DEV10 after 3 buyers +0.89, CROWD30 +0.88
+  TABULA         launched 07 Dec, 12:09 · creator bought 1.0 HYPE · first-minute buys/sells not kept · $20K after 19 min · peak $24.6K · now $3.4K · paper books: none
+  MKRV           launched 06 Dec, 12:34 · creator bought 0.9 HYPE · first-minute buys/sells not kept · $20K after 13.4 h · peak $24.1K · now $7.9K · paper books: none
+  Diogenes       launched 07 Dec, 17:12 · creator bought 0.5 HYPE · first-minute buys/sells not kept · $20K after 6.8 h · peak $23.9K · now $19.5K · paper books: none
+  PAL            launched 07 Dec, 14:40 · creator bought 1.0 HYPE · first-minute buys/sells not kept · $20K after 3 min · peak $23.3K · now $7.5K · paper books: none
+  ELYTREE        launched 07 Dec, 17:17 · creator bought 1.9 HYPE · first-minute buys/sells not kept · $20K after 2.7 h · peak $23.2K · now $13.0K · paper books: DEV1 +0.82, DEV1 after 3 buyers +0.49
+  HYPERCHUD      launched 07 Dec, 18:24 · creator bought 4.0 HYPE · first-minute buys/sells 11 / 5 · $20K after 7 min · peak $22.5K · now $2.5K · paper books: DEV4 +0.78, DEV4 after 3 buyers +0.88
+  LAUREL         launched 07 Dec, 23:55 · creator bought 15.4 HYPE · first-minute buys/sells 77 / 60 · $20K after 2 s · peak $22.5K · now $2.5K · paper books: DEV10 (open), DEV10 after 3 buyers (open), CROWD30 (open)
+  ATMO           launched 07 Dec, 03:47 · creator bought 11.5 HYPE · first-minute buys/sells not kept · $20K after 2 min · peak $22.4K · now $2.5K · paper books: DEV10 +0.85, DEV10 after 3 buyers +1.02
+  AUSPIUM        launched 07 Dec, 18:30 · creator bought 23.8 HYPE · first-minute buys/sells 66 / 43 · $20K after 39 s · peak $21.9K · now $2.5K · paper books: DEV20 +1.87, DEV20 after 3 buyers +1.87, CROWD30 -0.87
+  aeco           launched 07 Dec, 21:40 · creator bought 30.9 HYPE · first-minute buys/sells 62 / 18 · $20K after 64 s · peak $21.8K · now $2.5K · paper books: DEV20 +0.93, DEV20 after 3 buyers +0.97, CROWD30 -0.85
+  Pikku          launched 07 Dec, 18:05 · creator bought 4.2 HYPE · first-minute buys/sells 9 / 7 · $20K after 6 min · peak $21.7K · now $2.5K · paper books: DEV4 +0.96, DEV4 after 3 buyers +0.87
+  FULCRUM        launched 08 Dec, 00:17 · creator bought 31.7 HYPE · first-minute buys/sells 37 / 13 · $20K after 42 s · peak $21.6K · now $13.6K · paper books: DEV20 +0.84, DEV20 after 3 buyers +0.89, CROWD30 (open)
+  METTLE         launched 07 Dec, 18:16 · creator bought 0.2 HYPE · first-minute buys/sells 30 / 6 · $20K after 5 min · peak $21.3K · now $2.7K · paper books: CROWD30 +0.94
+  EQUATOR        launched 07 Dec, 17:04 · creator bought 29.9 HYPE · first-minute buys/sells not kept · $20K after 76 s · peak $21.0K · now $2.5K · paper books: DEV20 +0.87, DEV20 after 3 buyers +0.73
+  BURNER         launched 07 Dec, 19:54 · creator bought 0.0 HYPE · first-minute buys/sells 24 / 0 · $20K after 20 min · peak $21.0K · now $2.6K · paper books: CLEAN20 +0.88
+  aeco           launched 07 Dec, 21:10 · creator bought 30.1 HYPE · first-minute buys/sells 51 / 18 · $20K after 45 s · peak $20.7K · now $2.5K · paper books: DEV20 +0.95, DEV20 after 3 buyers +0.84, CROWD30 -0.08
+
+== Montra coins that reached $100K in the last 24 h: 2
+  SOLVE          launched 07 Dec, 15:51 · creator bought 34.6 HYPE · first-minute buys/sells not kept · $20K after 3 s · $100K after 10 s · peak $444.8K · now $275.6K · paper books: DEV20 +0.97, DEV20 after 3 buyers +0.97
+  OMBR           launched 02 Dec, 16:21 · creator bought 0.6 HYPE · first-minute buys/sells not kept · $20K after 10 min · $100K after 117.7 h · peak $124.4K · now $38.0K · paper books: none
+
+== Last 24 h: 33 Montra coins reached $20K — which rule would have seen them
+  creator bought 20+ HYPE: 9 · 4–20: 5 · 1–4: 6 · under 1: 13
+  first-minute buys known for 13: 30+ buys 9 · 10–29 2 · under 10 2 (slow starters)
+  seen by NEITHER the 20+ rule nor 30+ first-minute buys: 4 of 13
+  time from launch to $20K: 2 s, 3 s, 34 s, 39 s, 42 s, 44 s, 45 s, 64 s, 76 s, 2 min, 2 min, 3 min, 5 min, 5 min, 6 min, 6 min, 7 min, 7 min, 19 min, 20 min, 25 min, 31 min, 36 min, 56 min, 56 min, 66 min, 2.2 h, 2.7 h, 4.6 h, 6.8 h, 12.1 h, 13.3 h, 13.4 h
+
+== The chain's top coins (GMGN list read 07 Dec, 23:21 UK) — "ours" = a Montra coin paired with HYPE that the recorder has on record
+  MONTRA        $15.82M · created 10 Nov, 00:37 · NOT a Montra-HYPE coin we follow
+  KNTQ           $6.06M · created 21 Oct, 17:58 · NOT a Montra-HYPE coin we follow
+  ICE            $3.46M · created 28 Nov, 20:13 · NOT a Montra-HYPE coin we follow
+  POCKET         $2.28M · created 10 Nov, 19:55 · NOT a Montra-HYPE coin we follow
+  LiquidV        $1.87M · created 10 Nov, 03:44 · NOT a Montra-HYPE coin we follow
+  HI            $920.9K · created 10 Nov, 11:30 · NOT a Montra-HYPE coin we follow
+  LONGCAT       $835.4K · created 30 Nov, 12:41 · NOT a Montra-HYPE coin we follow
+  UNSEEN        $699.5K · created 27 Nov, 17:14 · NOT a Montra-HYPE coin we follow
+  YTR           $620.1K · created 27 Nov, 23:38 · NOT a Montra-HYPE coin we follow
+  BLOB          $575.7K · created 09 Nov, 11:18 · NOT a Montra-HYPE coin we follow
+  EACCAT        $467.1K · created 06 Nov, 03:09 · NOT a Montra-HYPE coin we follow
+  e/acc         $465.9K · created 06 Nov, 03:08 · NOT a Montra-HYPE coin we follow
+  NUM           $421.0K · created 11 Nov, 21:37 · NOT a Montra-HYPE coin we follow
+  ELO           $411.0K · created 12 Nov, 18:34 · NOT a Montra-HYPE coin we follow
+  Troy          $384.9K · created 27 Nov, 11:52 · NOT a Montra-HYPE coin we follow
+
+== Other launchpads, launches with 20+ buys in their first minute, last 24 h: 9
+  PISTACIO       launched 08 Dec, 00:02 · Montra (other pair) · buys/sells in 60 s 54 / 16 · now 1.01× the 60-s price · best 1.01×
+  MOTION         launched 07 Dec, 22:13 · Ascend · buys/sells in 60 s 347 / 199 · now 5.56× the 60-s price · best 5.81×
+  MTR            launched 07 Dec, 21:28 · Montra (other pair) · buys/sells in 60 s 23 / 9 · now 1.00× the 60-s price · best 1.00×
+  Arcways        launched 07 Dec, 20:19 · Ascend · buys/sells in 60 s 28 / 13 · now 0.73× the 60-s price · best 1.00×
+  LEO            launched 07 Dec, 19:31 · Montra (other pair) · buys/sells in 60 s 31 / 17 · now 0.48× the 60-s price · best 1.27×
+  elysnomous     launched 07 Dec, 19:12 · Ascend · buys/sells in 60 s 33 / 14 · now 0.62× the 60-s price · best 1.23×
+  NOLOSS         launched 07 Dec, 18:59 · Ascend · buys/sells in 60 s 28 / 14 · now 0.79× the 60-s price · best 1.03×
+  Stubsfun       launched 07 Dec, 18:56 · Ascend · buys/sells in 60 s 30 / 28 · now 0.98× the 60-s price · best 1.00×
+  UTILIFIED      launched 07 Dec, 18:54 · Ascend · buys/sells in 60 s 55 / 24 · now 0.41× the 60-s price · best 1.00×
+finished 2026-12-08 00:18:41 UTC (exit 0)

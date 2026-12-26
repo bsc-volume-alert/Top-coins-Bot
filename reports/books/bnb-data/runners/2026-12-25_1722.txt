@@ -1,0 +1,34 @@
+job bnb3301 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-25 17:22:23 UTC
+TOP 5 RUNNERS · last 1 h to 17:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 13
+1. FOL · 8.17x (17:07 → high 17:11) · mc $3K → $27K · now 0.82x · vol $27K · 51 buyers · 15 min old · flap · CAUGHT: PAPER — ×1 — momentum5+early $-2.43 (high 1x, stop 65% below our buy) · 0x5fd21c606a941752305f0034460a897ae1927777
+   GMGN now: top 10 5.1% · bundlers 0.0% · snipers hold 0.0% · bots 1.2% · trap 0.7% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.1% · holders 25
+   creator 0x90497450: bought $699 · sold $0 · other launches 3 · name/ticker "Freedom of Learning" / FOL
+   buyers in the run (40 checked, $12410): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 17 · $7025 | EXPERIENCED wallets new to this coin 23 · $5385
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 11 wallets $2485
+2. Binancians · 6.64x (17:00 → high 17:06) · mc $3K → $19K · now 4.24x · vol $37K · 53 buyers · 22 min old · flap · CAUGHT: PAPER — ×1 — momentum5+early $-0.59 (high 1.02x, NEW WALLETS: 0 new wallets in the first 2 min (needs 10)) · 0x6bb905e4b195cf7cc8b5fb80ef5e89c24b0c7777
+   GMGN now: top 10 25.2% · bundlers 2.5% · snipers hold 0.0% · bots 34.6% · trap 2.4% · insiders/rats 0.2% · dev holds 0.0% · fresh 5.1% · holders 128
+   creator 0x6fa63e00: bought $326 · sold $0 · other launches 369 · name/ticker "Binancians" / Binancians
+   buyers in the run (40 checked, $19725): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $18745 | EXPERIENCED wallets new to this coin 14 · $980
+   X/Twitter: GMGN link binance/status/2136507292962922930
+   early snipers (first 3 blocks) 3 wallets $373
+3. ABUELA · 3.25x (16:35 → high 16:36) · mc $3K → $9K · now 1.21x · vol $9K · 25 buyers · 47 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xee43aa6d064e10fba58a8ae3d21bfe6391037777
+   GMGN now: top 10 8.0% · bundlers 0.0% · snipers hold 1.4% · bots 8.5% · trap 4.6% · insiders/rats 0.0% · dev holds 0.9% · fresh 1.1% · holders 26
+   creator 0x30044f14: bought $23 · sold $0 · other launches 17 · name/ticker "Abuela" / ABUELA
+   buyers in the run (25 checked, $4848): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 15 · $4225 | EXPERIENCED wallets new to this coin 10 · $624
+   X/Twitter: GMGN link BinanceArg/status/2136501019588645060
+   early snipers (first 3 blocks) 2 wallets $24
+4. 币安领头羊 · 3.20x (16:50 → high 17:08) · mc $2K → $7K · now 2.67x · vol $7K · 71 buyers · 242.8 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xab6be43d6081525df00777d54909f4c7ee7e7777
+   GMGN now: top 10 16.6% · bundlers 0.0% · snipers hold 0.0% · bots 1.4% · trap 6.6% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.3% · holders 91643
+   creator 0x90497450: bought $0 · sold $0 · other launches 2 · name/ticker "币安领头羊" / 币安领头羊
+   buyers in the run (40 checked, $2701): RETURNING (bought this coin before) 6 · $1002 — of them EXISTING HOLDERS adding while still holding 5 · $952 | FRESH new wallets 2 · $58 | EXPERIENCED wallets new to this coin 32 · $1641
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 0 wallets $0
+5. 讨徐檄文 · 2.78x (16:23 → high 16:40) · mc $7K → $19K · now 0.98x · vol $6K · 22 buyers · 12.7 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x19c59040e965eacba64d169f75bf4dce9d947777
+   GMGN now: top 10 16.7% · bundlers 1.0% · snipers hold 0.0% · bots 10.5% · trap 5.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.4% · holders 256
+   creator 0x04f6b4df: bought $372 · sold $0 · other launches 1439 · name/ticker "徐明星先生您拉黑的那个人也曾管 OKX 叫我们" / 讨徐檄文
+   buyers in the run (22 checked, $3132): RETURNING (bought this coin before) 18 · $2941 — of them EXISTING HOLDERS adding while still holding 17 · $2895 | FRESH new wallets 1 · $11 | EXPERIENCED wallets new to this coin 3 · $180
+   X/Twitter: GMGN link dimmmm86/status/2136320798701060535
+   early snipers (first 3 blocks) 3 wallets $422
+
+finished 2026-12-25 17:22:36 UTC (exit 0)

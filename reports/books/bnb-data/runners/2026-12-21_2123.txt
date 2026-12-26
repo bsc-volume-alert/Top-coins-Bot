@@ -1,0 +1,22 @@
+job bnb2522 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-21 21:23:33 UTC
+TOP 5 RUNNERS · last 1 h to 21:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 3
+1. 理财羊你 · 1.29x (20:24 → high 21:18) · mc $26K → $33K · now 1.22x · vol $7K · 39 buyers · 7.1 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x1f8e361d2e2b8699973d938a953023b882787777
+   GMGN now: top 10 18.2% · bundlers 9.3% · snipers hold 5.4% · bots 14.5% · trap 7.2% · insiders/rats 0.6% · dev holds 0.0% · fresh 4.0% · holders 81917
+   creator 0x90497450: bought $658 · sold $0 · other launches 1 · name/ticker "首个投资做市分红出局金库" / 理财羊你
+   buyers in the run (39 checked, $4320): RETURNING (bought this coin before) 7 · $2358 — of them EXISTING HOLDERS adding while still holding 6 · $2356 | FRESH new wallets 8 · $845 | EXPERIENCED wallets new to this coin 24 · $1117
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 10 wallets $2537
+2. 建 · 1.11x (20:23 → high 20:32) · mc $147K → $164K · now 1.00x · vol $9K · 37 buyers · 102.8 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x937f51b3761b85176f4317157d7b5111a3207777
+   GMGN now: top 10 17.8% · bundlers 23.3% · snipers hold 0.0% · bots 41.1% · trap 13.7% · insiders/rats 0.0% · dev holds 0.0% · fresh 7.9% · holders 888
+   creator 0x84777f88: bought $131 · sold $0 · other launches 71 · name/ticker "Build" / 建
+   buyers in the run (37 checked, $4357): RETURNING (bought this coin before) 24 · $2925 — of them EXISTING HOLDERS adding while still holding 23 · $2884 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 13 · $1432
+   X/Twitter: GMGN link grok/status/2133571643075072095
+   early snipers (first 3 blocks) 4 wallets $203
+3. JOU · 1.04x (20:26 → high 20:26) · mc $5112K → $5325K · now 1.03x · vol $131K · 142 buyers · 8.4 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x73f7311dd7dac98e5804e691a84fa76082247777
+   GMGN now: top 10 38.3% · bundlers 2.2% · snipers hold 0.0% · bots 0.5% · trap 38.4% · insiders/rats 0.4% · dev holds 0.0% · fresh 0.1% · holders 3324
+   creator 0x95c1627c: bought $0 · sold $0 · other launches 2 · name/ticker "九州社区" / JOU
+   buyers in the run (40 checked, $38131): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 40 · $38131 | EXPERIENCED wallets new to this coin 0 · $0
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 24 wallets $10414
+
+finished 2026-12-21 21:23:41 UTC (exit 0)

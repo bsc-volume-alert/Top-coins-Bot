@@ -1,0 +1,39 @@
+job kq1099v · burst_hgrowth2.mjs DB csv · started 2026-12-18 03:55:59 UTC
+coins 400, runners ≥2x 115, wallet ages known for 46177 wallets
+
+AUC runner vs not (0.5 = no signal; below 0.5 = LOWER values go with runners)
+0.731  a120Sol7  (runners 115, others 285)
+0.715  a120New7  (runners 115, others 285)
+0.351  poolSol  (runners 80, others 276)
+0.635  a60Sol7  (runners 115, others 285)
+0.630  a60New7  (runners 115, others 285)
+0.610  a60New  (runners 115, others 285)
+0.605  preNew7  (runners 115, others 285)
+0.596  preNew30  (runners 115, others 285)
+0.581  preNew  (runners 115, others 285)
+0.419  coinAgeH  (runners 98, others 208)
+0.581  riseAtFill  (runners 113, others 279)
+0.470  keepWal60  (runners 115, others 269)
+0.528  a60Sol7share  (runners 114, others 255)
+0.479  keepWal120  (runners 115, others 269)
+0.480  quietMinBefore  (runners 113, others 280)
+0.520  keepTok120  (runners 115, others 269)
+0.516  keepTok60  (runners 115, others 269)
+0.487  act24h  (runners 115, others 285)
+0.513  keepTok30  (runners 115, others 269)
+0.489  preNew1d  (runners 115, others 285)
+0.490  act1h  (runners 115, others 285)
+0.509  preSol7share  (runners 115, others 270)
+0.492  act30m  (runners 115, others 285)
+0.502  act6h  (runners 115, others 285)
+0.500  preAgeUnk  (runners 115, others 285)
+
+MEDIANS by group
+group | n | coinAgeH | riseAtFill | act30m | act1h | act6h | act24h | quietMinBefore | poolSol | preNew | preNew7 | preSol7share | preNew30 | preNew1d | preAgeUnk | a60New | a60New7 | a60Sol7 | a60Sol7share | a120New7 | a120Sol7 | keepTok30 | keepTok60 | keepTok120 | keepWal60 | keepWal120
+a dead | 138 | 24.8 | 1.63 | 35 | 106 | 373 | 1394 | 1.6 | 141 | 34 | 27 | 0.89 | 19 | 1 | 0 | 12 | 9 | 3.3 | 0.94 | 3 | 0.4 | 0.79 | 0.68 | 0.5 | 0.73 | 0.57
+b 1.2-1.5 | 102 | 16.5 | 1.8 | 167 | 185 | 836 | 1692 | 0.2 | 80.8 | 39 | 30 | 0.9 | 23 | 2 | 0 | 25 | 19 | 9.4 | 0.9 | 12 | 3.9 | 0.8 | 0.69 | 0.59 | 0.72 | 0.64
+c 1.5-2 | 45 | 29.5 | 1.7 | 97 | 213 | 490 | 1282 | 0.1 | 71.5 | 40 | 30 | 0.91 | 24 | 3 | 0 | 29 | 21 | 9.4 | 0.86 | 11 | 5 | 0.84 | 0.69 | 0.57 | 0.73 | 0.61
+d 2-3 | 52 | 3.6 | 2.02 | 123 | 191 | 1222 | 2098 | 0.3 | 61.9 | 47 | 38 | 0.89 | 30 | 2 | 0 | 25 | 22 | 8.2 | 0.93 | 23 | 11.5 | 0.79 | 0.73 | 0.59 | 0.71 | 0.6
+e 3-5 | 30 | 4.8 | 1.64 | 123 | 176 | 269 | 1189 | 0.5 | 59.6 | 38 | 33 | 0.91 | 25 | 1 | 0 | 25 | 19 | 10.3 | 0.93 | 13 | 6.1 | 0.81 | 0.67 | 0.53 | 0.71 | 0.55
+f 5x+ | 33 | 9 | 2.38 | 69 | 85 | 340 | 1398 | 0.2 | 86.6 | 54 | 49 | 0.87 | 37 | 2 | 0 | 49 | 42 | 25 | 0.9 | 27 | 14.5 | 0.8 | 0.7 | 0.59 | 0.72 | 0.58
+

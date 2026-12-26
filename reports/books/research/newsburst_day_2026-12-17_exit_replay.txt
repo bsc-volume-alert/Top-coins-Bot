@@ -1,0 +1,15 @@
+trades since 12-17T02:00 UTC: 101 · REAL -0.6533
+ -0.7754 | won 23 | without best 3 -0.9998 | open at end 0 | LIVE 1.8.0
+ -0.7948 | won 24 | without best 3 -0.9419 | open at end 0 | trail 35% from 2x
+ -0.8343 | won 24 | without best 3 -0.9859 | open at end 0 | trail 45% from 2x
+ -0.7948 | won 24 | without best 3 -0.9419 | open at end 0 | trail 35% from 2x, 45% once 3x
+ -0.7635 | won 28 | without best 3 -0.9879 | open at end 0 | selling rule 50%
+ -0.9669 | won 28 | without best 3 -1.1913 | open at end 0 | selling rule 100%
+ -0.8813 | won 18 | without best 3 -1.1057 | open at end 0 | selling rule only below our buy (all coins)
+ -1.1960 | won 27 | without best 3 -1.4330 | open at end 0 | no selling rule
+ -0.8396 | won 23 | without best 3 -1.0640 | open at end 0 | no 2-min check
+ -0.8352 | won 22 | without best 3 -0.9784 | open at end 0 | trail from 2x + selling rule only below buy
+ -0.7591 | won 29 | without best 3 -0.9207 | open at end 0 | trail from 2x + selling rule 50%
+ -1.1452 | won 31 | without best 3 -1.3418 | open at end 0 | trail from 2x + no selling rule
+ -0.8919 | won 22 | without best 3 -1.0317 | open at end 0 | trail 45% from 2x + selling rule only below buy
+

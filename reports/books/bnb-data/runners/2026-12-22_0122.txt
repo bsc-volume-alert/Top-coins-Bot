@@ -1,0 +1,34 @@
+job bnb2561 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-22 01:22:08 UTC
+TOP 5 RUNNERS · last 1 h to 01:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 10
+1. 理财羊你 · 2.77x (00:22 → high 01:21) · mc $81K → $223K · now 2.59x · vol $66K · 190 buyers · 11.1 h old · v2 · CAUGHT: PAPER — ×1 — slow $-0.05 (high 1.06x, NEW WALLETS: 8 new wallets in the first 2 min (needs 10)) · 0x1f8e361d2e2b8699973d938a953023b882787777
+   GMGN now: top 10 16.5% · bundlers 3.9% · snipers hold 1.3% · bots 13.8% · trap 12.1% · insiders/rats 0.1% · dev holds 0.0% · fresh 7.5% · holders 152208
+   creator 0x90497450: bought $658 · sold $0 · other launches 1 · name/ticker "首个投资做市分红出局金库" / 理财羊你
+   buyers in the run (40 checked, $11937): RETURNING (bought this coin before) 22 · $8161 — of them EXISTING HOLDERS adding while still holding 21 · $8032 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 18 · $3776
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 10 wallets $2537
+2. Yuki · 2.28x (00:30 → high 00:36) · mc $4K → $9K · now 0.98x · vol $20K · 27 buyers · 52 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xf52d859d5547a542e74248f10f8800bf63597777
+   GMGN now: top 10 2.4% · bundlers 0.0% · snipers hold 0.0% · bots 0.8% · trap 0.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 13
+   creator 0xf8456bca: bought $102 · sold $0 · other launches 775 · name/ticker "Yukicoin" / Yuki
+   buyers in the run (27 checked, $10300): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 21 · $9498 | EXPERIENCED wallets new to this coin 6 · $802
+   X/Twitter: GMGN link rebeccaperrotto/status/2135170960156439016 · site [url]
+   early snipers (first 3 blocks) 1 wallets $102
+3. RUBY · 2.22x (00:53 → high 00:57) · mc $4K → $9K · now 1.95x · vol $16K · 24 buyers · 29 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x5f684a8f904ce1b3524275f6d588e20585eb7777
+   GMGN now: top 10 14.4% · bundlers 0.0% · snipers hold 0.4% · bots 23.7% · trap 0.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.8% · holders 73
+   creator 0xf8456bca: bought $101 · sold $0 · other launches 775 · name/ticker "RUBY" / RUBY
+   buyers in the run (24 checked, $8858): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 16 · $7750 | EXPERIENCED wallets new to this coin 8 · $1109
+   X/Twitter: GMGN link tetsuoai/status/2135176670546104565
+   early snipers (first 3 blocks) 2 wallets $263
+4. BNBC · 1.94x (00:22 → high 01:22) · mc $19K → $36K · now 1.96x · vol $29K · 78 buyers · 1.9 h old · v2 · CAUGHT: NO — refused at the buy checks — GMGN: bundlers 1.3% (needs 3%+) · 0xf03e60edcc6ce2776963b54f0bc118cac4fb7777
+   GMGN now: top 10 28.3% · bundlers 1.3% · snipers hold 3.2% · bots 37.3% · trap 26.0% · insiders/rats 3.8% · dev holds 2.9% · fresh 6.8% · holders 267
+   creator 0x654eeb00: bought $71 · sold $0 · other launches 1 · name/ticker "BNB Classic" / BNBC
+   buyers in the run (40 checked, $13138): RETURNING (bought this coin before) 22 · $11768 — of them EXISTING HOLDERS adding while still holding 22 · $11768 | FRESH new wallets 10 · $1107 | EXPERIENCED wallets new to this coin 8 · $264
+   X/Twitter: GMGN link BNBClassicOrg · site [url]
+   early snipers (first 3 blocks) 4 wallets $296
+5. 羊头 · 1.44x (00:22 → high 01:03) · mc $50K → $72K · now 1.41x · vol $15K · 110 buyers · 14.3 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xf270ef95c0b21217d099e79bd10aed60b7f77777
+   GMGN now: top 10 14.0% · bundlers 0.2% · snipers hold 0.2% · bots 3.4% · trap 5.7% · insiders/rats 0.0% · dev holds 0.0% · fresh 6.0% · holders 13948
+   creator 0x90497450: bought $751 · sold $0 · other launches 2 · name/ticker "首创全平台税收打造羊王机制" / 羊头
+   buyers in the run (40 checked, $4339): RETURNING (bought this coin before) 23 · $2994 — of them EXISTING HOLDERS adding while still holding 23 · $2994 | FRESH new wallets 1 · $136 | EXPERIENCED wallets new to this coin 16 · $1209
+   X/Twitter: GMGN link yangtou_launch · site [url]
+   early snipers (first 3 blocks) 20 wallets $1965
+
+finished 2026-12-22 01:22:19 UTC (exit 0)
