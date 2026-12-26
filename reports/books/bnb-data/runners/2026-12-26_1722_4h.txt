@@ -1,0 +1,34 @@
+job bnb3542 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-26 17:24:06 UTC
+TOP 5 RUNNERS · last 4 h to 17:24 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 78
+1. 克拉拉 · 22.54x (15:06 → high 15:21) · mc $3K → $67K · now 0.55x · vol $125K · 827 buyers · 2.3 h old · v2 · CAUGHT: NO — refused at the buy checks — GMGN: top 10 hold 9.6% (needs 14.000000000000002%+) · 0x421c9a507156d78e3fd1ba76eae877c67ae47777
+   GMGN now: top 10 3.0% · bundlers 0.0% · snipers hold 0.0% · bots 0.8% · trap 1.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 32
+   creator 0x72a9a06b: bought $466 · sold $825 · other launches 1 · name/ticker "クララ" / 克拉拉
+   buyers in the run (40 checked, $11239): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 13 · $8653 | EXPERIENCED wallets new to this coin 27 · $2585
+   X/Twitter: GMGN link nhk_bknews/status/2136367500917137579
+   early snipers (first 3 blocks) 4 wallets $443
+2. SHOOK · 16.87x (15:45 → high 16:33) · mc $3K → $45K · now 3.36x · vol $144K · 447 buyers · 1.6 h old · v2 · CAUGHT: PAPER — ×1 — momentum5+early +$0.30 (high 1.47x, NEW WALLETS: new-wallet buying faded (3 new · $44 in 3 min) and the price is 20% off its high) · 0xe421efca9deb62c5c2f9a2c6985397830a757777
+   GMGN now: top 10 30.3% · bundlers 8.8% · snipers hold 0.0% · bots 19.4% · trap 5.3% · insiders/rats 0.4% · dev holds 0.0% · fresh 5.7% · holders 177
+   creator 0x07b745bc: bought $27 · sold $0 · other launches 1 · name/ticker "Shook" / SHOOK
+   buyers in the run (40 checked, $28915): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $26758 | EXPERIENCED wallets new to this coin 15 · $2157
+   X/Twitter: GMGN link shooktrade · site [url]
+   early snipers (first 3 blocks) 7 wallets $1780
+3. OSORDER · 13.47x (14:26 → high 14:32) · mc $3K → $36K · now 2.14x · vol $133K · 510 buyers · 3.0 h old · v2 · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xb75b59c98520b1d5953ce6c2d0183747e6867777
+   GMGN now: top 10 27.5% · bundlers 0.0% · snipers hold 0.0% · bots 17.6% · trap 2.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.3% · holders 135
+   creator 0x90497450: bought $9 · sold $0 · other launches 1 · name/ticker "OSORDER ADA" / OSORDER
+   buyers in the run (40 checked, $18440): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 20 · $17183 | EXPERIENCED wallets new to this coin 20 · $1257
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 16 wallets $1811
+4. 头顶一块布 全球我最富 · 13.07x (13:57 → high 16:15) · mc $3K → $37K · now 5.72x · vol $78K · 211 buyers · 3.5 h old · v2 · CAUGHT: NO — refused at the buy checks — buy pressure 37.8% in the 60 s before the signal (needs 60%+) · 0xe533de46b840e688d49eed2c9aa5c7fc71be7777
+   GMGN now: top 10 15.0% · bundlers 1.0% · snipers hold 0.0% · bots 7.5% · trap 8.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.1% · holders 62051
+   creator 0x90497450: bought $140 · sold $0 · other launches 1 · name/ticker "头顶一块布 全球我最富" / 头顶一块布 全球我最富
+   buyers in the run (40 checked, $28001): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $26880 | EXPERIENCED wallets new to this coin 15 · $1121
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 2 wallets $155
+5. 七 · 12.76x (15:17 → high 17:02) · mc $6K → $79K · now 5.36x · vol $148K · 463 buyers · 75.8 h old · v2 · CAUGHT: PAPER — ×1 — momentum5 +$0.83 (high 1.35x, NEW WALLETS: 0 new wallets in the first 2 min (needs 10)) · 0x55e66e4c4ea425cda2e7a3d8a46f911a8c577777
+   GMGN now: top 10 22.8% · bundlers 7.2% · snipers hold 1.7% · bots 49.5% · trap 7.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 12.4% · holders 247
+   creator 0x6ff8b794: bought $387 · sold $0 · other launches 8 · name/ticker "quantum Inu" / 七
+   buyers in the run (40 checked, $15570): RETURNING (bought this coin before) 8 · $7232 — of them EXISTING HOLDERS adding while still holding 3 · $6753 | FRESH new wallets 3 · $1120 | EXPERIENCED wallets new to this coin 29 · $7218
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 2 wallets $388
+
+finished 2026-12-26 17:24:22 UTC (exit 0)
