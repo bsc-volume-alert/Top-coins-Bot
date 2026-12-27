@@ -1,0 +1,34 @@
+job bnb3841 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-27 23:22:27 UTC
+TOP 5 RUNNERS · last 1 h to 23:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 8
+1. 小白 · 4.60x (22:54 → high 23:22) · mc $3K → $15K · now 4.22x · vol $12K · 24 buyers · 63.4 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x3b84c09f9eac1134c5af313e6e372ec219a87777
+   GMGN now: top 10 25.8% · bundlers 5.3% · snipers hold 0.1% · bots 46.5% · trap 2.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 6.2% · holders 74
+   creator 0x04f6b4df: bought $374 · sold $0 · other launches 1497 · name/ticker "小白" / 小白
+   buyers in the run (24 checked, $7945): RETURNING (bought this coin before) 8 · $5262 — of them EXISTING HOLDERS adding while still holding 2 · $1992 | FRESH new wallets 13 · $2156 | EXPERIENCED wallets new to this coin 3 · $528
+   X/Twitter: GMGN link i/status/2136370840585519304
+   early snipers (first 3 blocks) 3 wallets $454
+2. 永不过时 · 3.17x (22:53 → high 23:03) · mc $3K → $9K · now 1.77x · vol $11K · 34 buyers · 29 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x6c8e6d20d1b14a28a8a2da4c3103b52320a67777
+   GMGN now: top 10 22.1% · bundlers 0.0% · snipers hold 4.1% · bots 5.8% · trap 1.4% · insiders/rats 1.4% · dev holds 0.0% · fresh 1.5% · holders 430
+   creator 0x90497450: bought $214 · sold $0 · other launches 1 · name/ticker "马斯克妈妈中文版的书即将推出" / 永不过时
+   buyers in the run (34 checked, $6263): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $5592 | EXPERIENCED wallets new to this coin 16 · $672
+   X/Twitter: GMGN link BossyMarvin/status/2137218657197707632 · site [url]
+   early snipers (first 3 blocks) 4 wallets $387
+3. 永不过时 · 1.53x (22:54 → high 23:06) · mc $4K → $6K · now 1.03x · vol $7K · 20 buyers · 28 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xbc2e2b350c30661f1b6a478e4236326127eb7777
+   GMGN now: top 10 3.5% · bundlers 0.0% · snipers hold 0.0% · bots 0.4% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 10
+   creator 0x70f16684: bought $140 · sold $0 · other launches 10 · name/ticker "马斯克妈妈中文版的书即将推出" / 永不过时
+   buyers in the run (20 checked, $3673): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 16 · $2845 | EXPERIENCED wallets new to this coin 4 · $827
+   X/Twitter: GMGN link BossyMarvin/status/2137218657197707632 · site [url]
+   early snipers (first 3 blocks) 5 wallets $730
+4. 量子狗 · 1.32x (22:23 → high 23:11) · mc $153K → $203K · now 1.20x · vol $12K · 50 buyers · 16.6 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x19fe6ad4389ec7053fce35d12cd2573148b07777
+   GMGN now: top 10 14.0% · bundlers 14.3% · snipers hold 1.2% · bots 38.7% · trap 12.5% · insiders/rats 0.3% · dev holds 1.2% · fresh 8.2% · holders 1691
+   creator 0x1125f4e4: bought $23 · sold $0 · other launches 2 · name/ticker "Quantum Inu" / 量子狗
+   buyers in the run (40 checked, $5895): RETURNING (bought this coin before) 29 · $5137 — of them EXISTING HOLDERS adding while still holding 27 · $5111 | FRESH new wallets 5 · $275 | EXPERIENCED wallets new to this coin 6 · $483
+   X/Twitter: GMGN link limithigher/status/2137077081603445066 · site [url]
+   early snipers (first 3 blocks) 3 wallets $633
+5. POPCZ · 1.10x (22:23 → high 23:22) · mc $102K → $112K · now 1.04x · vol $7K · 30 buyers · 15.3 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x1c049fbaecec99a4a22c81c41a1ca882b5167777
+   GMGN now: top 10 13.7% · bundlers 11.8% · snipers hold 0.8% · bots 37.1% · trap 7.8% · insiders/rats 0.7% · dev holds 0.0% · fresh 6.0% · holders 895
+   creator 0x319555bc: bought $941 · sold $0 · other launches 1500 · name/ticker "POPCZ" / POPCZ
+   buyers in the run (30 checked, $3648): RETURNING (bought this coin before) 21 · $2385 — of them EXISTING HOLDERS adding while still holding 20 · $2237 | FRESH new wallets 1 · $303 | EXPERIENCED wallets new to this coin 8 · $959
+   X/Twitter: GMGN link heyibinance/status/2137097677817196933
+   early snipers (first 3 blocks) 5 wallets $2811
+
+finished 2026-12-27 23:22:59 UTC (exit 0)
