@@ -1,0 +1,34 @@
+job bnb3761 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-27 15:22:13 UTC
+TOP 5 RUNNERS · last 1 h to 15:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 33
+1. 不丹心 · 31.82x (14:39 → high 15:20) · mc $3K → $94K · now 25.08x · vol $275K · 941 buyers · 43 min old · v2 · CAUGHT: PAPER — ×1 — momentum5+early $-0.87 (high 1.19x, NEW WALLETS: new-wallet buying faded (24 new · $729 in 3 min) and the price is under our buy) · 0x8284aaa13e55bf960e991e6bd9d2767da3997777
+   GMGN now: top 10 17.3% · bundlers 19.9% · snipers hold 0.6% · bots 46.1% · trap 4.9% · insiders/rats 1.1% · dev holds 0.0% · fresh 11.6% · holders 576
+   creator 0xfe704f00: bought $329 · sold $0 · other launches 1 · name/ticker "不担心" / 不丹心
+   buyers in the run (40 checked, $32696): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 21 · $28669 | EXPERIENCED wallets new to this coin 19 · $4027
+   X/Twitter: GMGN link blockTVBee/status/2137191167234384295
+   early snipers (first 3 blocks) 3 wallets $376
+2. PO · 14.94x (14:55 → high 15:02) · mc $3K → $41K · now 12.38x · vol $182K · 515 buyers · 27 min old · v2 · CAUGHT: PAPER — ×1 — classic+early $-0.34 (high 1.52x, NEW WALLETS: new-wallet buying faded (17 new · $457 in 3 min) and the price is under our buy) · 0x6c5b7d0755cbf5738c113054c969d478a61b7777
+   GMGN now: top 10 23.6% · bundlers 28.3% · snipers hold 0.0% · bots 57.1% · trap 2.4% · insiders/rats 0.5% · dev holds 0.0% · fresh 4.7% · holders 259
+   creator 0xb1c78cad: bought $94 · sold $0 · other launches 2 · name/ticker "不丹神棍" / PO
+   buyers in the run (40 checked, $32821): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $31330 | EXPERIENCED wallets new to this coin 13 · $1491
+   X/Twitter: GMGN link NEURODRIVE_/status/2137200436595531881
+   early snipers (first 3 blocks) 3 wallets $144
+3. 夏虫不可语冰 · 9.86x (14:25 → high 14:35) · mc $4K → $35K · now 9.86x · vol $38K · 32 buyers · 57 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x9e7122694d2d8c21165c5e0a0ce1dd95cac87777
+   GMGN now: top 10 23.2% · bundlers 6.9% · snipers hold 0.0% · bots 28.0% · trap 2.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 7.8% · holders 111
+   creator 0x04f6b4df: bought $373 · sold $0 · other launches 1491 · name/ticker "夏虫不可语冰" / 夏虫不可语冰
+   buyers in the run (32 checked, $23899): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 21 · $19702 | EXPERIENCED wallets new to this coin 11 · $4197
+   X/Twitter: GMGN link i/status/2137193138091700226
+   early snipers (first 3 blocks) 2 wallets $374
+4. 喜羊羊 · 7.64x (14:22 → high 14:49) · mc $5K → $37K · now 4.24x · vol $77K · 215 buyers · 59 min old · v2 · CAUGHT: PAPER — ×1 — momentum5+early $-0.55 (high 1.15x, NEW WALLETS: new-wallet buying faded (20 new · $787 in 3 min) and the price is under our buy) · 0xfb6e8006fffc30732f397999c6ccbdf905987777
+   GMGN now: top 10 21.3% · bundlers 8.5% · snipers hold 5.7% · bots 24.7% · trap 3.1% · insiders/rats 0.0% · dev holds 2.4% · fresh 8.9% · holders 220
+   creator 0x90497450: bought $2344 · sold $0 · other launches 1 · name/ticker "Lucky Goat" / 喜羊羊
+   buyers in the run (40 checked, $26595): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 13 · $25462 | EXPERIENCED wallets new to this coin 27 · $1133
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 6 wallets $5394
+5. PHO · 5.50x (15:05 → high 15:07) · mc $3K → $17K · now 1.80x · vol $48K · 40 buyers · 17 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x3d0673ecb7fc310342f40a4bd8ff731d41e37777
+   GMGN now: top 10 18.0% · bundlers 11.2% · snipers hold 8.1% · bots 22.4% · trap 2.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.1% · holders 76
+   creator 0x403582c5: bought $469 · sold $0 · other launches 1969 · name/ticker "不丹神棍" / PHO
+   buyers in the run (40 checked, $25036): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 29 · $22201 | EXPERIENCED wallets new to this coin 11 · $2835
+   X/Twitter: GMGN link Oringold_/status/2137203172561256678
+   early snipers (first 3 blocks) 7 wallets $2100
+
+finished 2026-12-27 15:22:28 UTC (exit 0)
