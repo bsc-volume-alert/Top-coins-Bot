@@ -1,1 +1,1 @@
-box152713 montra_box.mjs DB
+bnb3770 bnb_remote.mjs DB botstatus 159.223.121.179
