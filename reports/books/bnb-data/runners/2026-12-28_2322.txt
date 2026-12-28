@@ -1,0 +1,28 @@
+job bnb4081 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-28 23:22:22 UTC
+TOP 5 RUNNERS · last 1 h to 23:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 4
+1. 币安生活 · 1.68x (22:22 → high 23:03) · mc $93K → $156K · now 1.55x · vol $25K · 128 buyers · 7.0 h old · v2 · CAUGHT: NO — signal refused — already bought 1 times today · 0x1d10bdc0cc93e3f1b548c38ff17cfcea764d7777
+   GMGN now: top 10 10.5% · bundlers 2.1% · snipers hold 0.0% · bots 6.1% · trap 9.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 10.1% · holders 124715
+   creator 0x90497450: bought $138 · sold $0 · other launches 1 · name/ticker "买币安生活，享币安人生" / 币安生活
+   buyers in the run (40 checked, $4528): RETURNING (bought this coin before) 14 · $2620 — of them EXISTING HOLDERS adding while still holding 12 · $2090 | FRESH new wallets 4 · $79 | EXPERIENCED wallets new to this coin 22 · $1829
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 5 wallets $412
+2. 领头羊 · 1.40x (22:24 → high 23:10) · mc $428K → $598K · now 1.30x · vol $13K · 61 buyers · 321.9 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x8ce3688ad59835c11b879e1477c4feb300687777
+   GMGN now: top 10 12.5% · bundlers 0.0% · snipers hold 0.3% · bots 3.6% · trap 21.5% · insiders/rats 0.2% · dev holds 0.3% · fresh 4.8% · holders 952523
+   creator 0x90497450: bought $0 · sold $0 · other launches 1 · name/ticker "谁都可以成为领头羊" / 领头羊
+   buyers in the run (40 checked, $5196): RETURNING (bought this coin before) 21 · $2434 — of them EXISTING HOLDERS adding while still holding 21 · $2434 | FRESH new wallets 2 · $302 | EXPERIENCED wallets new to this coin 17 · $2459
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 0 wallets $0
+3. 量子狗 · 1.28x (22:23 → high 22:45) · mc $77K → $98K · now 1.25x · vol $5K · 23 buyers · 40.6 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x19fe6ad4389ec7053fce35d12cd2573148b07777
+   GMGN now: top 10 16.9% · bundlers 14.9% · snipers hold 1.2% · bots 32.9% · trap 15.0% · insiders/rats 0.3% · dev holds 1.2% · fresh 9.2% · holders 1375
+   creator 0x1125f4e4: bought $23 · sold $0 · other launches 3 · name/ticker "Quantum Inu" / 量子狗
+   buyers in the run (23 checked, $3307): RETURNING (bought this coin before) 19 · $3007 — of them EXISTING HOLDERS adding while still holding 17 · $2814 | FRESH new wallets 2 · $279 | EXPERIENCED wallets new to this coin 2 · $21
+   X/Twitter: GMGN link limithigher/status/2137077081603445066 · site [url]
+   early snipers (first 3 blocks) 3 wallets $633
+4. GMC · 1.25x (22:23 → high 22:45) · mc $915K → $1146K · now 0.97x · vol $23K · 28 buyers · 63.2 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xdbef02ee0459439a3fddd113ea997b34ce0a7777
+   GMGN now: top 10 16.7% · bundlers 24.9% · snipers hold 0.0% · bots 27.1% · trap 26.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.7% · holders 2503
+   creator 0xdc099741: bought $232 · sold $0 · other launches 20 · name/ticker "格勒普正念之城" / GMC
+   buyers in the run (29 checked, $10979): RETURNING (bought this coin before) 24 · $6847 — of them EXISTING HOLDERS adding while still holding 23 · $3575 | FRESH new wallets 3 · $3845 | EXPERIENCED wallets new to this coin 2 · $286
+   X/Twitter: GMGN link binance/status/2126541221937971514
+   early snipers (first 3 blocks) 2 wallets $279
+
+finished 2026-12-28 23:24:15 UTC (exit 0)
