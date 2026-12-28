@@ -1,0 +1,34 @@
+job bnb4011 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-28 16:22:37 UTC
+TOP 5 RUNNERS · last 1 h to 16:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 25
+1. YM · 8.20x (16:04 → high 16:06) · mc $3K → $24K · now 1.50x · vol $91K · 52 buyers · 19 min old · flap · CAUGHT: NO — refused at the buy checks — graduation route not verified (migrator 3) · 0xca520000000000000000008df207a1b688da7777
+   GMGN now: top 10 13.1% · bundlers 2.8% · snipers hold 0.0% · bots 6.9% · trap 1.5% · insiders/rats 0.1% · dev holds 0.0% · fresh 6.8% · holders 89
+   creator 0xa5fdaff3: bought $458 · sold $0 · other launches 3247 · name/ticker "yellow magic" / YM
+   buyers in the run (40 checked, $45712): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $41940 | EXPERIENCED wallets new to this coin 14 · $3773
+   X/Twitter: GMGN link i/status/2137580307805000141
+   early snipers (first 3 blocks) 3 wallets $1032
+2. U‏‌‏‏‏‌SDC · 8.18x (15:46 → high 15:59) · mc $4K → $30K · now 2.93x · vol $92K · 44 buyers · 36 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000e14a6549c7db457777
+   GMGN now: top 10 23.4% · bundlers 21.5% · snipers hold 0.7% · bots 39.3% · trap 3.7% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.0% · holders 100
+   creator 0xc694bc91: bought $137 · sold $0 · other launches 3775 · name/ticker "Unstable Super Doge Coin" / U‏‌‏‏‏‌SDC
+   buyers in the run (40 checked, $47329): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 31 · $43455 | EXPERIENCED wallets new to this coin 9 · $3875
+   X/Twitter: GMGN link lifan690/status/2137575976523764164 · site [url]
+   early snipers (first 3 blocks) 4 wallets $873
+3. 喜气洋洋 · 6.14x (15:27 → high 16:22) · mc $4K → $26K · now 6.14x · vol $17K · 30 buyers · 2.0 h old · flap · CAUGHT: NO — refused at the buy checks — graduation route not verified (migrator 3) · 0xca520000000000000000008cc0322149c3747777
+   GMGN now: top 10 20.1% · bundlers 0.0% · snipers hold 0.0% · bots 6.8% · trap 1.6% · insiders/rats 0.0% · dev holds 0.0% · fresh 42.3% · holders 128
+   creator 0x0ab0ba27: bought $46 · sold $48 · other launches 9 · name/ticker "XQYY" / 喜气洋洋
+   buyers in the run (30 checked, $11472): RETURNING (bought this coin before) 6 · $6188 — of them EXISTING HOLDERS adding while still holding 3 · $4646 | FRESH new wallets 13 · $4566 | EXPERIENCED wallets new to this coin 11 · $717
+   X/Twitter: GMGN link i/chat/group_join/g2135558583941210290/aDa2un9Qov · telegram yes
+   early snipers (first 3 blocks) 4 wallets $297
+4. YM · 6.03x (16:05 → high 16:13) · mc $3K → $17K · now 3.93x · vol $39K · 37 buyers · 17 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xca520000000000000000002e06072b591d4b7777
+   GMGN now: top 10 16.9% · bundlers 22.0% · snipers hold 0.0% · bots 43.4% · trap 0.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.8% · holders 126
+   creator 0x61e69783: bought $321 · sold $0 · other launches 2982 · name/ticker "yellow magic" / YM
+   buyers in the run (37 checked, $21150): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 23 · $18433 | EXPERIENCED wallets new to this coin 14 · $2717
+   X/Twitter: GMGN link Davianhox/status/2137580522914136332
+   early snipers (first 3 blocks) 2 wallets $458
+5. U͏ · 4.69x (15:59 → high 16:03) · mc $4K → $17K · now 1.45x · vol $32K · 34 buyers · 23 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000e2ed58bc6b66597777
+   GMGN now: top 10 15.4% · bundlers 4.6% · snipers hold 9.7% · bots 17.8% · trap 1.4% · insiders/rats 1.4% · dev holds 0.0% · fresh 1.2% · holders 33
+   creator 0x6365f0eb: bought $75 · sold $111 · other launches 2436 · name/ticker "Unstoppable" / U͏
+   buyers in the run (34 checked, $16419): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $13933 | EXPERIENCED wallets new to this coin 12 · $2486
+   X/Twitter: GMGN link entropycounts/status/2137578765278732595 · site [url]
+   early snipers (first 3 blocks) 6 wallets $744
+
+finished 2026-12-28 16:22:50 UTC (exit 0)
