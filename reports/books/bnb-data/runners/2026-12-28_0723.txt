@@ -1,0 +1,34 @@
+job bnb3921 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-28 07:23:03 UTC
+TOP 5 RUNNERS · last 1 h to 07:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 27
+1. 和平熊猫 · 9.92x (07:18 → high 07:21) · mc $4K → $35K · now 9.92x · vol $47K · 27 buyers · 4 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x850f634a3174fe5f698ff9fa9d0e20cb599d7777
+   GMGN now: top 10 41.9% · bundlers 50.5% · snipers hold 24.8% · bots 54.2% · trap 28.1% · insiders/rats 0.9% · dev holds 0.0% · fresh 10.5% · holders 332
+   creator 0x04f6b4df: bought $363 · sold $0 · other launches 1524 · name/ticker "中国会拯救古巴" / 和平熊猫
+   buyers in the run (27 checked, $28369): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 19 · $25658 | EXPERIENCED wallets new to this coin 8 · $2711
+   X/Twitter: GMGN link rougueerrw/status/2137447443327512967
+   early snipers (first 3 blocks) 2 wallets $364
+2. Max · 7.26x (06:23 → high 06:52) · mc $5K → $36K · now 7.26x · vol $43K · 30 buyers · 1.0 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x5dfd63503ebef541096715b9f0fa6021f8877777
+   GMGN now: top 10 15.2% · bundlers 22.3% · snipers hold 0.0% · bots 44.7% · trap 8.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 8.7% · holders 951
+   creator 0x2e0e4f6d: bought $138 · sold $0 · other launches 2 · name/ticker "Pope Leo XIV Dog" / Max
+   buyers in the run (30 checked, $26173): RETURNING (bought this coin before) 8 · $18878 — of them EXISTING HOLDERS adding while still holding 5 · $17240 | FRESH new wallets 14 · $4757 | EXPERIENCED wallets new to this coin 8 · $2538
+   X/Twitter: GMGN link OwnTheW0rld/status/2137280563346067647 · site [url]
+   early snipers (first 3 blocks) 2 wallets $366
+3. 所以我伤悲 · 6.47x (06:31 → high 07:07) · mc $5K → $30K · now 1.57x · vol $53K · 36 buyers · 78.0 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xf4ab9e02bf8932da6d4ca802471a430c01f87777
+   GMGN now: top 10 17.4% · bundlers 4.2% · snipers hold 0.0% · bots 10.7% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.9% · holders 63
+   creator 0x10ed0854: bought $0 · sold $0 · other launches 12 · name/ticker "冲动的惩罚" / 所以我伤悲
+   buyers in the run (36 checked, $27750): RETURNING (bought this coin before) 13 · $23558 — of them EXISTING HOLDERS adding while still holding 4 · $12413 | FRESH new wallets 13 · $3694 | EXPERIENCED wallets new to this coin 10 · $498
+   X/Twitter: GMGN link menglingfan/status/2136270891789300054 · site [url] :6pm y@G.iC 12/03 ytR:/
+   early snipers (first 3 blocks) 0 wallets $0
+4. 英雄 · 5.75x (07:18 → high 07:19) · mc $3K → $19K · now 1.09x · vol $24K · 25 buyers · 5 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xad88aa5fb863e6761db1dd9d4fb5a93524907777
+   GMGN now: top 10 7.1% · bundlers 0.0% · snipers hold 6.5% · bots 6.6% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 10
+   creator 0xf4262eef: bought $14 · sold $0 · other launches 94 · name/ticker "中国会拯救古巴" / 英雄
+   buyers in the run (25 checked, $12299): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 16 · $11618 | EXPERIENCED wallets new to this coin 9 · $681
+   X/Twitter: GMGN link rougueerrw/status/2137447443327512967
+   early snipers (first 3 blocks) 2 wallets $239
+5. 币安防骗大作战 · 5.20x (07:17 → high 07:17) · mc $3K → $15K · now 2.74x · vol $40K · 36 buyers · 6 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x8d06c57ae0075820b92f89f2ae7a8ba1afed7777
+   GMGN now: top 10 23.9% · bundlers 16.8% · snipers hold 3.0% · bots 27.5% · trap 6.4% · insiders/rats 5.3% · dev holds 0.0% · fresh 6.4% · holders 90
+   creator 0x90497450: bought $454 · sold $0 · other launches 405 · name/ticker "币安防骗大作战" / 币安防骗大作战
+   buyers in the run (37 checked, $21467): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 28 · $20065 | EXPERIENCED wallets new to this coin 9 · $1402
+   X/Twitter: GMGN link i/status/2137447752909086802
+   early snipers (first 3 blocks) 2 wallets $2010
+
+finished 2026-12-28 07:23:28 UTC (exit 0)
