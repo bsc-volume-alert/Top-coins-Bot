@@ -1,0 +1,34 @@
+job bnb4121 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-29 03:22:18 UTC
+TOP 5 RUNNERS · last 1 h to 03:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 26
+1. 币安量子羊 · 8.13x (03:03 → high 03:04) · mc $10K → $79K · now 0.19x · vol $19K · 43 buyers · 18 min old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0xbb421e92dafaeb189d57f9e30e21a7cac4e67777
+   GMGN now: top 10 9.2% · bundlers 0.1% · snipers hold 1.4% · bots 0.6% · trap 7.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.8% · holders 33
+   creator 0x7119c4e9: bought $7777 · sold $0 · other launches 1 · name/ticker "币安量子羊" / 币安量子羊
+   buyers in the run (40 checked, $9562): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 2 · $7790 | EXPERIENCED wallets new to this coin 38 · $1772
+   X/Twitter: GMGN link QuantuSheep · telegram yes
+   early snipers (first 3 blocks) 13 wallets $8070
+2. 大羊线 · 4.68x (02:50 → high 02:53) · mc $3K → $15K · now 1.34x · vol $23K · 37 buyers · 32 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca5200000000000000000091e6427db9bc877777
+   GMGN now: top 10 13.9% · bundlers 0.0% · snipers hold 0.0% · bots 9.1% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.1% · holders 27
+   creator 0xf944f593: bought $65 · sold $0 · other launches 120 · name/ticker "一支大阳线 千军万马来相见" / 大羊线
+   buyers in the run (37 checked, $11736): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $9517 | EXPERIENCED wallets new to this coin 13 · $2219
+   X/Twitter: GMGN link i/status/2137632316793233792
+   early snipers (first 3 blocks) 4 wallets $232
+3. GOAT · 4.68x (03:12 → high 03:14) · mc $3K → $13K · now 3.13x · vol $23K · 47 buyers · 9 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x1c7eece765b7b3368534802fa1f1814dbf917777
+   GMGN now: top 10 21.8% · bundlers 10.3% · snipers hold 2.8% · bots 16.6% · trap 16.5% · insiders/rats 12.9% · dev holds 2.8% · fresh 6.9% · holders 77
+   creator 0x0d5b14a2: bought $74 · sold $0 · other launches 1 · name/ticker "GoatCoin" / GOAT
+   buyers in the run (40 checked, $12155): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $10666 | EXPERIENCED wallets new to this coin 15 · $1489
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 3 wallets $181
+4. 量子羊 · 4.53x (02:26 → high 02:27) · mc $3K → $12K · now 1.01x · vol $17K · 52 buyers · 56 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x5d3347b857f68c90af4769e4c6e0982e18a67777
+   GMGN now: top 10 5.4% · bundlers 0.6% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 18
+   creator 0xf84151f5: bought $37 · sold $0 · other launches 8 · name/ticker "quantumsheep" / 量子羊
+   buyers in the run (40 checked, $7646): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 15 · $6451 | EXPERIENCED wallets new to this coin 25 · $1196
+   X/Twitter: GMGN link QuantumSheepBNB · site [url] · telegram yes
+   early snipers (first 3 blocks) 13 wallets $1505
+5. 阿中哥哥 · 4.36x (02:44 → high 02:46) · mc $3K → $15K · now 1.10x · vol $41K · 38 buyers · 38 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000dfe62437c7e1f27777
+   GMGN now: top 10 8.4% · bundlers 2.6% · snipers hold 0.0% · bots 3.0% · trap 0.1% · insiders/rats 0.1% · dev holds 0.0% · fresh 3.2% · holders 40
+   creator 0x739d334f: bought $254 · sold $0 · other launches 873 · name/ticker "一句话应援我们的阿中哥哥" / 阿中哥哥
+   buyers in the run (38 checked, $20918): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 30 · $18980 | EXPERIENCED wallets new to this coin 8 · $1938
+   X/Twitter: GMGN link digua1992_/status/2137741431146217930 · site [url]
+   early snipers (first 3 blocks) 5 wallets $988
+
+finished 2026-12-29 03:22:34 UTC (exit 0)
