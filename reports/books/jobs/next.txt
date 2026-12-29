@@ -1,1 +1,1 @@
-bnb4225 bnb_remote.mjs DB bnbrun 159.223.121.179 pxcheck.mjs 0xed5bc44f1d 60
+bnb4226 bnb_remote.mjs DB bnbrun 159.223.121.179 refstudy.mjs tax 1
