@@ -1,0 +1,34 @@
+job bnb4183 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-29 09:25:45 UTC
+TOP 5 RUNNERS · last 4 h to 09:25 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 107
+1. Cuba · 166.10x (06:54 → high 07:02) · mc $3K → $431K · now 0.63x · vol $93K · 400 buyers · 2.5 h old · v2 · CAUGHT: NO — refused at the buy checks — buy pressure 42.5% in the 60 s before the signal (needs 60%+) · 0x969a986890c895f97b13c7079cb9fc05ea877777
+   GMGN now: top 10 4.1% · bundlers 0.0% · snipers hold 0.0% · bots 0.9% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 62
+   creator 0x3248485c: bought $5 · sold $0 · other launches 7 · name/ticker "古巴" / Cuba
+   buyers in the run (40 checked, $9896): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 5 · $7737 | EXPERIENCED wallets new to this coin 35 · $2159
+   X/Twitter: GMGN link BRICSinfo/status/2137793031222739243
+   early snipers (first 3 blocks) 1 wallets $5
+2. 币安生活 · 33.97x (09:19 → high 09:19) · mc $3K → $89K · now 12.32x · vol $143K · 1253 buyers · 6 min old · v2 · CAUGHT: NO — refused at the buy checks — GMGN: top 10 hold 2.4% (needs 14.000000000000002%+) · 0xede866fffde8734f8660f278ffe191bc0e777777
+   GMGN now: top 10 3.0% · bundlers 1.3% · snipers hold 0.3% · bots 0.2% · trap 0.1% · insiders/rats 0.1% · dev holds 0.0% · fresh 0.0% · holders 1132
+   creator 0x61168fab: bought $9 · sold $0 · other launches 1 · name/ticker "币安生活" / 币安生活
+   buyers in the run (40 checked, $8306): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 16 · $1985 | EXPERIENCED wallets new to this coin 24 · $6321
+   X/Twitter: GMGN link binancelifememe · site [url]
+   early snipers (first 3 blocks) 20 wallets $7642
+3. TwinFun · 17.48x (09:03 → high 09:15) · mc $3K → $47K · now 10.46x · vol $154K · 460 buyers · 22 min old · v2 · CAUGHT: PAPER — ×1 — momentum5+early +$0.14 (high 1.21x, NEW WALLETS: 4 new wallets in the first 2 min (needs 10)) · 0x1ed331591cefef3b2765aa149bcb494cdab77777
+   GMGN now: top 10 16.8% · bundlers 9.4% · snipers hold 1.2% · bots 25.5% · trap 8.5% · insiders/rats 0.7% · dev holds 0.0% · fresh 11.6% · holders 393
+   creator 0x90497450: bought $69 · sold $0 · other launches 2 · name/ticker "One Token Two Chains" / TwinFun
+   buyers in the run (40 checked, $39757): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 31 · $38033 | EXPERIENCED wallets new to this coin 9 · $1724
+   X/Twitter: GMGN link TwinliftFUN/status/2137833311389286531 · site [url]
+   early snipers (first 3 blocks) 11 wallets $1796
+4. 万倍人生 · 12.52x (07:31 → high 07:34) · mc $3K → $33K · now 12.52x · vol $55K · 43 buyers · 1.9 h old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca52000000000000000000b9464decf68cdb7777
+   GMGN now: top 10 13.2% · bundlers 8.8% · snipers hold 0.0% · bots 21.9% · trap 2.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.5% · holders 156
+   creator 0x6365f0eb: bought $81 · sold $285 · other launches 2456 · name/ticker "10000x Life" / 万倍人生
+   buyers in the run (40 checked, $31068): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $28829 | EXPERIENCED wallets new to this coin 14 · $2239
+   X/Twitter: GMGN link entropycounts/status/2137813632650194967
+   early snipers (first 3 blocks) 6 wallets $1007
+5. 赤霄 · 12.05x (08:22 → high 08:46) · mc $3K → $41K · now 11.93x · vol $124K · 71 buyers · 1.1 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca5200000000000000000022c38e27f420677777
+   GMGN now: top 10 15.6% · bundlers 6.4% · snipers hold 0.0% · bots 17.6% · trap 2.2% · insiders/rats 0.1% · dev holds 0.0% · fresh 2.9% · holders 109
+   creator 0x935bbbd0: bought $268 · sold $0 · other launches 4987 · name/ticker "中国人造太阳" / 赤霄
+   buyers in the run (40 checked, $61370): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 30 · $55849 | EXPERIENCED wallets new to this coin 10 · $5521
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 4 wallets $615
+
+finished 2026-12-29 09:26:05 UTC (exit 0)
