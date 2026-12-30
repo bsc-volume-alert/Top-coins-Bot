@@ -1,0 +1,34 @@
+job bnb4471 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-30 14:22:33 UTC
+TOP 5 RUNNERS · last 1 h to 14:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 29
+1. 太阳城 · 27.23x (13:24 → high 13:29) · mc $10K → $260K · now 18.31x · vol $81K · 383 buyers · 58 min old · v2 · CAUGHT: PAPER — ×1 — momentum5+early $-0.54 (high 1.08x, NEW WALLETS: net buying $-736 by 5 min (needs +$350)) · 0xe3e3c8402b2164daeb0e81eecfa19a6ecca87777
+   GMGN now: top 10 82.8% · bundlers 81.1% · snipers hold 81.3% · bots 2.9% · trap 0.3% · insiders/rats 0.0% · dev holds 80.0% · fresh 1.2% · holders 5203
+   creator 0xa7412bd2: bought $7650 · sold $0 · other launches 2 · name/ticker "太阳城" / 太阳城
+   buyers in the run (40 checked, $11765): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 4 · $61 | EXPERIENCED wallets new to this coin 36 · $11703
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 20 wallets $8658
+2. CZSMILE · 22.09x (14:06 → high 14:22) · mc $3K → $59K · now 15.28x · vol $109K · 328 buyers · 16 min old · v2 · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x73b9d88d60d1f02086a6c6c03e36eb2d088c7777
+   GMGN now: top 10 16.4% · bundlers 7.7% · snipers hold 0.1% · bots 53.6% · trap 0.9% · insiders/rats 0.2% · dev holds 0.0% · fresh 17.7% · holders 311
+   creator 0x359671c1: bought $92 · sold $159 · other launches 1 · name/ticker "币安微笑" / CZSMILE
+   buyers in the run (40 checked, $21092): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $17263 | EXPERIENCED wallets new to this coin 14 · $3829
+   X/Twitter: GMGN link Binance_intern/status/2138273916233884043
+   early snipers (first 3 blocks) 6 wallets $269
+3. 这个全对 · 12.39x (14:01 → high 14:03) · mc $3K → $33K · now 12.39x · vol $19K · 186 buyers · 21 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca5200000000000000000084b2a012d0e4a87777
+   GMGN now: top 10 16.7% · bundlers 16.6% · snipers hold 4.3% · bots 14.7% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 9.5% · holders 159
+   creator 0x3deb0fab: bought $138 · sold $0 · other launches 12 · name/ticker "名字不对交易对不对图片不对颜色不对推特不对网站不对" / 这个全对
+   buyers in the run (40 checked, $5884): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 11 · $3752 | EXPERIENCED wallets new to this coin 29 · $2133
+   X/Twitter: GMGN link i/web/status/2138274287962480911
+   early snipers (first 3 blocks) 5 wallets $418
+4. 庐山 · 7.44x (13:43 → high 13:46) · mc $3K → $25K · now 2.18x · vol $73K · 49 buyers · 39 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca5200000000000000000086f24daf9010177777
+   GMGN now: top 10 22.3% · bundlers 8.3% · snipers hold 1.4% · bots 26.8% · trap 0.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.7% · holders 70
+   creator 0xbca42062: bought $92 · sold $0 · other launches 2080 · name/ticker "MTT S180" / 庐山
+   buyers in the run (40 checked, $36603): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 32 · $34783 | EXPERIENCED wallets new to this coin 8 · $1820
+   X/Twitter: GMGN link PrettifunLOVE/status/2138269754326745432
+   early snipers (first 3 blocks) 2 wallets $341
+5. S180 · 5.31x (13:40 → high 13:44) · mc $4K → $19K · now 0.89x · vol $60K · 50 buyers · 42 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca520000000000000000006bf5dc7aaab4227777
+   GMGN now: top 10 1.3% · bundlers 0.0% · snipers hold 0.0% · bots 0.7% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 24
+   creator 0x4279c886: bought $457 · sold $0 · other launches 765 · name/ticker "MTT S180" / S180
+   buyers in the run (40 checked, $29341): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 30 · $27407 | EXPERIENCED wallets new to this coin 10 · $1934
+   X/Twitter: GMGN link jesse_0466/status/2138268514641187125
+   early snipers (first 3 blocks) 1 wallets $457
+
+finished 2026-12-30 14:22:49 UTC (exit 0)
