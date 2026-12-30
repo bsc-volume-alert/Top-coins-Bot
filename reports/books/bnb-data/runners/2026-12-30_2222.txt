@@ -1,0 +1,34 @@
+job bnb4551 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-30 22:22:32 UTC
+TOP 5 RUNNERS · last 1 h to 22:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 10
+1. ZKore · 5.76x (21:53 → high 21:53) · mc $3K → $15K · now 0.94x · vol $9K · 48 buyers · 29 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xcbb7c15174a10c60b43ad68f2ab990254c787777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 6.5% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 1
+   creator 0x38f21ad2: bought $81 · sold $0 · other launches 1 · name/ticker "ZKore" / ZKore
+   buyers in the run (40 checked, $4046): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 38 · $3473 | EXPERIENCED wallets new to this coin 2 · $572
+   X/Twitter: GMGN link ZKoreHQ · site [url]
+   early snipers (first 3 blocks) 6 wallets $1670
+2. ZKore · 5.56x (21:36 → high 21:39) · mc $3K → $15K · now 0.94x · vol $12K · 75 buyers · 46 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x18401367396d7b9d2cfe79889e802dc63e8e7777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 8.8% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 1
+   creator 0x2b2832d1: bought $86 · sold $0 · other launches 1 · name/ticker "ZKore" / ZKore
+   buyers in the run (40 checked, $3884): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 39 · $3366 | EXPERIENCED wallets new to this coin 1 · $518
+   X/Twitter: GMGN link ZKoreHQ · site [url]
+   early snipers (first 3 blocks) 5 wallets $1472
+3. HODIAM · 4.38x (21:32 → high 21:33) · mc $3K → $12K · now 0.97x · vol $10K · 48 buyers · 50 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xc994685c81c52ab9f609febf6bd5eb84a2137777
+   GMGN now: top 10 0.4% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 4
+   creator 0x0063b937: bought $48 · sold $0 · other launches 1 · name/ticker "Hol Diamonds" / HODIAM
+   buyers in the run (40 checked, $4376): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 38 · $3369 | EXPERIENCED wallets new to this coin 2 · $1007
+   X/Twitter: GMGN link holdiamonds · site [url]
+   early snipers (first 3 blocks) 4 wallets $1077
+4. HODIAM · 4.28x (21:47 → high 21:49) · mc $3K → $11K · now 0.95x · vol $14K · 89 buyers · 35 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x8f8738e054e52fc5af891798e8a7c7b897d87777
+   GMGN now: top 10 0.1% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 8
+   creator 0xee18e634: bought $48 · sold $0 · other launches 1 · name/ticker "Hol Diamonds" / HODIAM
+   buyers in the run (40 checked, $3264): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 31 · $1842 | EXPERIENCED wallets new to this coin 9 · $1423
+   X/Twitter: GMGN link holdiamonds · site [url]
+   early snipers (first 3 blocks) 6 wallets $1023
+5. BIBI · 4.02x (21:44 → high 21:46) · mc $3K → $11K · now 0.97x · vol $10K · 83 buyers · 38 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca520000000000000000008e88e42e2ff2087777
+   GMGN now: top 10 0.4% · bundlers 0.0% · snipers hold 0.0% · bots 0.1% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 3
+   creator 0x0815799a: bought $50 · sold $0 · other launches 1 · name/ticker "BIBI" / BIBI
+   buyers in the run (40 checked, $3010): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 36 · $1981 | EXPERIENCED wallets new to this coin 4 · $1029
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 5 wallets $998
+
+finished 2026-12-30 22:22:44 UTC (exit 0)
