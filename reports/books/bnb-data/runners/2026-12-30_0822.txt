@@ -1,0 +1,34 @@
+job bnb4411 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-30 08:22:16 UTC
+TOP 5 RUNNERS · last 1 h to 08:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 33
+1. 跨年小分队 · 11.15x (08:18 → high 08:19) · mc $3K → $33K · now 11.05x · vol $61K · 30 buyers · 4 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca52000000000000000000e9e73f3057d8697777
+   GMGN now: top 10 20.7% · bundlers 27.5% · snipers hold 16.7% · bots 50.5% · trap 3.5% · insiders/rats 2.7% · dev holds 0.0% · fresh 19.7% · holders 357
+   creator 0xaf9b23cd: bought $459 · sold $0 · other launches 137 · name/ticker "跨年小分队" / 跨年小分队
+   buyers in the run (30 checked, $34563): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $32957 | EXPERIENCED wallets new to this coin 8 · $1606
+   X/Twitter: GMGN link i/status/2138187962068431152
+   early snipers (first 3 blocks) 5 wallets $1241
+2. CookieCoin · 10.73x (08:00 → high 08:03) · mc $3K → $33K · now 10.73x · vol $66K · 38 buyers · 22 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca52000000000000000000e6026c512e10e57777
+   GMGN now: top 10 17.2% · bundlers 21.3% · snipers hold 5.4% · bots 27.1% · trap 5.9% · insiders/rats 0.7% · dev holds 0.0% · fresh 3.5% · holders 289
+   creator 0xa5fdaff3: bought $596 · sold $0 · other launches 3501 · name/ticker "CookieCoin" / CookieCoin
+   buyers in the run (38 checked, $36997): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 30 · $35435 | EXPERIENCED wallets new to this coin 8 · $1562
+   X/Twitter: GMGN link i/status/2138183339873882567
+   early snipers (first 3 blocks) 2 wallets $696
+3. 梅梅 · 5.71x (07:48 → high 07:48) · mc $3K → $15K · now 0.99x · vol $36K · 56 buyers · 34 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x15d45414b463e7c0b2da042749a5eafc3e667777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 34.5% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 2
+   creator 0x822ef56c: bought $58 · sold $0 · other launches 1 · name/ticker "梅梅官方币" / 梅梅
+   buyers in the run (40 checked, $17138): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 16 · $12581 | EXPERIENCED wallets new to this coin 24 · $4556
+   X/Twitter: GMGN link toletolemeimei1 · site [url]
+   early snipers (first 3 blocks) 11 wallets $1654
+4. MEMO · 4.81x (08:17 → high 08:18) · mc $3K → $13K · now 1.41x · vol $23K · 29 buyers · 5 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca520000000000000000005bba89162b080e7777
+   GMGN now: top 10 14.6% · bundlers 7.8% · snipers hold 3.8% · bots 13.2% · trap 0.0% · insiders/rats 0.0% · dev holds 1.8% · fresh 3.9% · holders 27
+   creator 0xca520f83: bought $46 · sold $0 · other launches 1 · name/ticker "CA520 MEMO" / MEMO
+   buyers in the run (29 checked, $11755): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $10820 | EXPERIENCED wallets new to this coin 4 · $935
+   X/Twitter: GMGN link CA520_MEMO/status/2138185250140455230 · site [url]
+   early snipers (first 3 blocks) 3 wallets $270
+5. 曲奇币 · 4.42x (08:02 → high 08:03) · mc $3K → $12K · now 1.74x · vol $34K · 49 buyers · 20 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xca52000000000000000000a74b2e541b76e97777
+   GMGN now: top 10 17.3% · bundlers 15.3% · snipers hold 0.0% · bots 18.3% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.1% · holders 50
+   creator 0xfdcad9c7: bought $46 · sold $0 · other launches 70 · name/ticker "CookieCoin" / 曲奇币
+   buyers in the run (40 checked, $16795): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 34 · $15814 | EXPERIENCED wallets new to this coin 6 · $981
+   X/Twitter: GMGN link i/status/2138183339873882567
+   early snipers (first 3 blocks) 7 wallets $1152
+
+finished 2026-12-30 08:22:29 UTC (exit 0)
