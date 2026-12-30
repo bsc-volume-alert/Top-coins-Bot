@@ -1,0 +1,34 @@
+job bnb4263 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-29 17:25:09 UTC
+TOP 5 RUNNERS · last 4 h to 17:25 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 112
+1. 币卡丘 · 19.62x (13:32 → high 13:43) · mc $3K → $59K · now 0.91x · vol $169K · 579 buyers · 3.9 h old · v2 · CAUGHT: PAPER — ×1 — momentum+early $-0.35 (high 2.13x, NEW WALLETS: new-wallet buying faded (23 new · $636 in 3 min) and the price is under our buy) · 0x58eed21d733b81d639b773fc67e7a65571927777
+   GMGN now: top 10 15.3% · bundlers 1.9% · snipers hold 0.0% · bots 3.3% · trap 0.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.6% · holders 5392
+   creator 0x90497450: bought $459 · sold $0 · other launches 598 · name/ticker "币卡丘" / 币卡丘
+   buyers in the run (40 checked, $23580): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $21770 | EXPERIENCED wallets new to this coin 16 · $1810
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 2 wallets $464
+2. CZWAVE · 18.36x (15:36 → high 16:07) · mc $3K → $49K · now 0.71x · vol $128K · 230 buyers · 1.8 h old · v2 · CAUGHT: PAPER — ×1 — momentum5+early +$0.01 (high 1.4x, NEW WALLETS: 8 new wallets in the first 2 min (needs 10)) · 0xdd6c05a0d257caa50911777072076f74341b7777
+   GMGN now: top 10 9.4% · bundlers 0.0% · snipers hold 0.0% · bots 1.7% · trap 2.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.8% · holders 55
+   creator 0x10fc4ec8: bought $105 · sold $246 · other launches 2 · name/ticker "CZ踏浪" / CZWAVE
+   buyers in the run (40 checked, $33521): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 13 · $15341 | EXPERIENCED wallets new to this coin 27 · $18179
+   X/Twitter: GMGN link Edgargplt/status/2137935088356581757 · site [url]
+   early snipers (first 3 blocks) 10 wallets $1476
+3. 鱼 · 12.34x (14:40 → high 14:44) · mc $3K → $33K · now 12.34x · vol $56K · 44 buyers · 2.7 h old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca5200000000000000000071775772eb03157777
+   GMGN now: top 10 18.8% · bundlers 5.4% · snipers hold 0.0% · bots 16.4% · trap 5.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 7.0% · holders 154
+   creator 0xaa8450f7: bought $69 · sold $0 · other launches 5541 · name/ticker "风浪越大 鱼越贵" / 鱼
+   buyers in the run (40 checked, $31056): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 29 · $28794 | EXPERIENCED wallets new to this coin 11 · $2262
+   X/Twitter: GMGN link i/status/2137921111035961545
+   early snipers (first 3 blocks) 3 wallets $487
+4. AudaCity · 12.22x (16:15 → high 16:33) · mc $4K → $50K · now 12.22x · vol $85K · 57 buyers · 1.2 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000ff3adce1d919ed7777
+   GMGN now: top 10 17.5% · bundlers 19.4% · snipers hold 1.1% · bots 53.7% · trap 8.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 14.6% · holders 721
+   creator 0xbe23d069: bought $43 · sold $45 · other launches 65 · name/ticker "Moonbase" / AudaCity
+   buyers in the run (40 checked, $45974): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 28 · $40859 | EXPERIENCED wallets new to this coin 12 · $5115
+   X/Twitter: GMGN link gettindevvy/status/2137942415788961896
+   early snipers (first 3 blocks) 6 wallets $459
+5. 造浪 · 12.17x (13:36 → high 13:49) · mc $3K → $33K · now 12.17x · vol $44K · 47 buyers · 3.8 h old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xca5200000000000000000072d6bfed53c0c07777
+   GMGN now: top 10 14.5% · bundlers 34.4% · snipers hold 0.0% · bots 51.1% · trap 16.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 8.6% · holders 2307
+   creator 0x9c71d32c: bought $161 · sold $157 · other launches 12 · name/ticker "造浪" / 造浪
+   buyers in the run (40 checked, $24716): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 32 · $23434 | EXPERIENCED wallets new to this coin 8 · $1282
+   X/Twitter: GMGN link 0xorchid/status/2137905413408649466 · site [url]
+   early snipers (first 3 blocks) 3 wallets $550
+
+finished 2026-12-29 17:25:24 UTC (exit 0)

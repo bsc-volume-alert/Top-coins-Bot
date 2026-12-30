@@ -1,0 +1,76 @@
+job kq0904v · burst_aftermin.mjs DB · started 2026-12-16 21:09:15 UTC
+trades with a trade log after the buy: 507 · RUNNER 2x+: 66 · MIDDLE: 217 · DIED (<1.2x): 224
+
+A) RUNNERS — lowest point BEFORE the peak (× our buy): median 0.91 · 25% of runners dipped to ≤0.81 · worst 0.25 · dipped below 0.8: 13/66 · below 0.65: 8 · below 0.5: 2 · below 0.35: 2 · below 0.2: 0
+   time of that low: median 0.5 min after buy · peak median 10.0 min
+   each runner: Neo 9.5x low 0.79@1.2m peak@4m | Meeko 9.1x low 1.00@0.0m peak@3m | Steve 8.1x low 0.98@0.9m peak@10m | popferret 7.9x low 0.96@6.4m peak@23m | PQC 7.6x low 0.84@0.2m peak@12m | Matrioshka 7.1x low 0.81@11.6m peak@20m | Tama 5.8x low 0.32@1.7m peak@17m | Win 5.5x low 0.98@0.2m peak@29m | DEFIB 5.4x low 0.90@0.5m peak@21m | LIVING 5.2x low 1.00@0.0m peak@27m | AI 5.2x low 0.55@1.1m peak@3m | PEARL 4.9x low 0.90@0.3m peak@5m | TITS 4.9x low 0.95@0.2m peak@22m | Popcat 4.8x low 0.25@1.6m peak@18m | NANA 4.7x low 0.71@4.0m peak@25m | WEIGHTS 4.0x low 0.97@0.0m peak@0m | Miipʉvʉchi 3.8x low 0.81@0.5m peak@8m | GOAT 3.7x low 0.64@0.9m peak@17m | ESLint 3.7x low 0.96@0.1m peak@7m | Matrioshka 3.5x low 1.00@0.0m peak@4m | Apple 3.5x low 1.00@0.0m peak@0m | Rosa 3.5x low 0.80@2.7m peak@28m | LOOKSMAX 3.3x low 0.93@0.3m peak@20m | POPCAT 3.2x low 0.94@0.0m peak@3m | Thingy-Bob 3.2x low 0.94@1.9m peak@17m | ASLAN 3.1x low 0.74@5.4m peak@18m | Anna 3.1x low 0.97@0.2m peak@2m | SOULJA 3.1x low 0.95@0.0m peak@6m | ZAZU 3.0x low 0.98@0.0m peak@19m | ORIGAMI 3.0x low 0.92@0.5m peak@10m | Freefall 2.8x low 0.90@2.8m peak@15m | GOHAN 2.8x low 1.00@0.0m peak@1m | GOHAN 2.8x low 0.56@13.4m peak@19m | Maxing 2.7x low 0.82@3.3m peak@29m | TOMMY 2.7x low 1.00@0.1m peak@2m | MOLTBUNKER 2.7x low 0.84@0.6m peak@9m | YAPP 2.7x low 0.89@4.9m peak@12m | SOLCAT 2.6x low 0.90@1.6m peak@12m | ZAZU 2.6x low 0.80@2.2m peak@3m | Bella 2.6x low 0.95@0.2m peak@30m | HUMAN 2.5x low 0.55@0.5m peak@2m | rock 2.5x low 0.95@0.1m peak@26m | yuBot 2.5x low 0.81@1.2m peak@3m | Horse 2.5x low 0.87@2.2m peak@25m | Riley 2.5x low 0.83@4.0m peak@25m | CALLOTO 2.4x low 0.83@0.9m peak@2m | QPEPE 2.4x low 0.84@1.6m peak@2m | Achi 2.4x low 1.00@0.0m peak@22m | Rosa 2.3x low 0.97@0.0m peak@13m | KimMani 2.3x low 0.63@3.1m peak@10m | Anthropic 2.3x low 0.57@2.0m peak@4m | LEECH 2.3x low 0.92@0.1m peak@3m | EPIC 2.3x low 0.97@0.0m peak@1m | LLMASM 2.3x low 1.00@0.0m peak@0m | MEMEGHANISTAN 2.3x low 1.00@0.0m peak@2m | OPENWORM 2.2x low 0.92@0.0m peak@3m | NOTHING 2.2x low 0.91@0.0m peak@1m | PAYDAY 2.2x low 0.92@1.1m peak@4m | Klein11 2.2x low 0.95@0.0m peak@2m | BRUCE 2.2x low 0.87@18.7m peak@21m | DMR 2.2x low 0.72@2.6m peak@11m | unmet 2.1x low 0.91@0.3m peak@1m | GREG 2.1x low 0.90@0.2m peak@2m | PARTY 2.1x low 0.81@0.3m peak@3m | KLING 2.1x low 1.00@0.0m peak@19m | WOT 2.0x low 0.98@0.1m peak@17m
+
+B) FIRST MINUTES (medians) — group | min | price×buy | lowest so far | different buyers | buy SOL | sell SOL | sell÷buy
+RUNNER 2x+ | 1 | 1.11 | 0.95 | 34 | 31.0 | 27.9 | 0.91
+RUNNER 2x+ | 2 | 1.19 | 0.92 | 66 | 65.3 | 55.3 | 0.85
+RUNNER 2x+ | 3 | 1.34 | 0.92 | 76 | 82.9 | 68.0 | 0.93
+RUNNER 2x+ | 4 | 1.38 | 0.92 | 90 | 118.2 | 104.8 | 0.94
+RUNNER 2x+ | 5 | 1.46 | 0.90 | 105 | 124.4 | 136.1 | 0.96
+MIDDLE | 1 | 1.02 | 0.93 | 24 | 29.2 | 26.0 | 0.98
+MIDDLE | 2 | 1.02 | 0.91 | 39 | 50.8 | 50.5 | 1.00
+MIDDLE | 3 | 1.02 | 0.89 | 49 | 59.0 | 59.3 | 1.02
+MIDDLE | 4 | 1.01 | 0.87 | 56 | 71.1 | 70.8 | 1.04
+MIDDLE | 5 | 1.03 | 0.87 | 65 | 79.0 | 78.0 | 1.02
+DIED (<1.2x) | 1 | 0.96 | 0.93 | 10 | 11.7 | 13.9 | 1.30
+DIED (<1.2x) | 2 | 0.94 | 0.90 | 15 | 14.6 | 19.7 | 1.30
+DIED (<1.2x) | 3 | 0.92 | 0.88 | 19 | 18.9 | 24.9 | 1.31
+DIED (<1.2x) | 4 | 0.90 | 0.87 | 22 | 20.9 | 29.0 | 1.33
+DIED (<1.2x) | 5 | 0.88 | 0.86 | 25 | 22.9 | 33.0 | 1.31
+
+C) RULE: at minute m, get out if fewer than N different wallets have bought since our buy (or buy SOL under S) — runners kept / dead dropped / middle dropped
+min 1 · out if <3 wallets: runners KEPT 65/66 (lost: YAPP 2.7x) · dead DROPPED 36/224 · middle dropped 10/217
+min 1 · out if <5 wallets: runners KEPT 63/66 (lost: EPIC 2.3x, YAPP 2.7x, Maxing 2.7x) · dead DROPPED 57/224 · middle dropped 16/217
+min 1 · out if <8 wallets: runners KEPT 57/66 (lost: SOLCAT 2.6x, PAYDAY 2.2x, EPIC 2.3x, BRUCE 2.2x, DEFIB 5.4x, CALLOTO 2.4x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x) · dead DROPPED 83/224 · middle dropped 30/217
+min 1 · out if <10 wallets: runners KEPT 54/66 (lost: SOLCAT 2.6x, PAYDAY 2.2x, EPIC 2.3x, BRUCE 2.2x, yuBot 2.5x, DEFIB 5.4x, LOOKSMAX 3.3x, CALLOTO 2.4x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x, ESLint 3.7x) · dead DROPPED 102/224 · middle dropped 48/217
+min 1 · out if <15 wallets: runners KEPT 50/66 (lost: WOT 2.0x, Win 5.5x, SOLCAT 2.6x, PAYDAY 2.2x, EPIC 2.3x, BRUCE 2.2x, yuBot 2.5x, DEFIB 5.4x, LOOKSMAX 3.3x, KLING 2.1x, CALLOTO 2.4x, Matrioshka 3.5x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x, ESLint 3.7x) · dead DROPPED 137/224 · middle dropped 70/217
+min 1 · out if <5 SOL: runners KEPT 61/66 (lost: WOT 2.0x, BRUCE 2.2x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x) · dead DROPPED 77/224 · middle dropped 26/217
+min 1 · out if <10 SOL: runners KEPT 52/66 (lost: WOT 2.0x, Win 5.5x, SOLCAT 2.6x, EPIC 2.3x, BRUCE 2.2x, yuBot 2.5x, DEFIB 5.4x, ASLAN 3.1x, KLING 2.1x, CALLOTO 2.4x, Matrioshka 3.5x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x) · dead DROPPED 104/224 · middle dropped 57/217
+min 1 · out if <20 SOL: runners KEPT 38/66 (lost: WOT 2.0x, Win 5.5x, Neo 9.5x, popferret 7.9x, SOLCAT 2.6x, Rosa 2.3x, Steve 8.1x, PAYDAY 2.2x, EPIC 2.3x, LEECH 2.3x, BRUCE 2.2x, NANA 4.7x, GOHAN 2.8x, yuBot 2.5x, DEFIB 5.4x, Riley 2.5x, LOOKSMAX 3.3x, HUMAN 2.5x, ASLAN 3.1x, DMR 2.2x, Bella 2.6x, KLING 2.1x, CALLOTO 2.4x, Matrioshka 3.5x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x, ESLint 3.7x) · dead DROPPED 156/224 · middle dropped 86/217
+min 1 · out if <5 wallets or <5 SOL: runners KEPT 60/66 (lost: WOT 2.0x, EPIC 2.3x, BRUCE 2.2x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x) · dead DROPPED 88/224 · middle dropped 29/217
+min 1 · out if <10 wallets or <10 SOL: runners KEPT 49/66 (lost: WOT 2.0x, Win 5.5x, SOLCAT 2.6x, PAYDAY 2.2x, EPIC 2.3x, BRUCE 2.2x, yuBot 2.5x, DEFIB 5.4x, LOOKSMAX 3.3x, ASLAN 3.1x, KLING 2.1x, CALLOTO 2.4x, Matrioshka 3.5x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x, ESLint 3.7x) · dead DROPPED 126/224 · middle dropped 69/217
+min 2 · out if <3 wallets: runners KEPT 66/66 (lost: none) · dead DROPPED 25/224 · middle dropped 4/217
+min 2 · out if <5 wallets: runners KEPT 65/66 (lost: YAPP 2.7x) · dead DROPPED 36/224 · middle dropped 6/217
+min 2 · out if <8 wallets: runners KEPT 63/66 (lost: BRUCE 2.2x, YAPP 2.7x, Maxing 2.7x) · dead DROPPED 60/224 · middle dropped 13/217
+min 2 · out if <10 wallets: runners KEPT 63/66 (lost: BRUCE 2.2x, YAPP 2.7x, Maxing 2.7x) · dead DROPPED 75/224 · middle dropped 24/217
+min 2 · out if <15 wallets: runners KEPT 60/66 (lost: PAYDAY 2.2x, BRUCE 2.2x, LOOKSMAX 3.3x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x) · dead DROPPED 102/224 · middle dropped 43/217
+min 2 · out if <5 SOL: runners KEPT 63/66 (lost: BRUCE 2.2x, Maxing 2.7x, Horse 2.5x) · dead DROPPED 51/224 · middle dropped 14/217
+min 2 · out if <10 SOL: runners KEPT 62/66 (lost: BRUCE 2.2x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x) · dead DROPPED 85/224 · middle dropped 28/217
+min 2 · out if <20 SOL: runners KEPT 56/66 (lost: Win 5.5x, popferret 7.9x, BRUCE 2.2x, yuBot 2.5x, Riley 2.5x, LOOKSMAX 3.3x, KLING 2.1x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x) · dead DROPPED 129/224 · middle dropped 56/217
+min 2 · out if <5 wallets or <5 SOL: runners KEPT 62/66 (lost: BRUCE 2.2x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x) · dead DROPPED 59/224 · middle dropped 14/217
+min 2 · out if <10 wallets or <10 SOL: runners KEPT 62/66 (lost: BRUCE 2.2x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x) · dead DROPPED 100/224 · middle dropped 36/217
+min 3 · out if <3 wallets: runners KEPT 66/66 (lost: none) · dead DROPPED 22/224 · middle dropped 1/217
+min 3 · out if <5 wallets: runners KEPT 65/66 (lost: YAPP 2.7x) · dead DROPPED 28/224 · middle dropped 3/217
+min 3 · out if <8 wallets: runners KEPT 64/66 (lost: YAPP 2.7x, Maxing 2.7x) · dead DROPPED 44/224 · middle dropped 9/217
+min 3 · out if <10 wallets: runners KEPT 63/66 (lost: BRUCE 2.2x, YAPP 2.7x, Maxing 2.7x) · dead DROPPED 65/224 · middle dropped 17/217
+min 3 · out if <15 wallets: runners KEPT 63/66 (lost: BRUCE 2.2x, YAPP 2.7x, Maxing 2.7x) · dead DROPPED 94/224 · middle dropped 27/217
+min 3 · out if <5 SOL: runners KEPT 64/66 (lost: BRUCE 2.2x, Maxing 2.7x) · dead DROPPED 37/224 · middle dropped 10/217
+min 3 · out if <10 SOL: runners KEPT 62/66 (lost: BRUCE 2.2x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x) · dead DROPPED 75/224 · middle dropped 18/217
+min 3 · out if <20 SOL: runners KEPT 60/66 (lost: Win 5.5x, BRUCE 2.2x, KLING 2.1x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x) · dead DROPPED 120/224 · middle dropped 41/217
+min 3 · out if <5 wallets or <5 SOL: runners KEPT 63/66 (lost: BRUCE 2.2x, YAPP 2.7x, Maxing 2.7x) · dead DROPPED 44/224 · middle dropped 10/217
+min 3 · out if <10 wallets or <10 SOL: runners KEPT 62/66 (lost: BRUCE 2.2x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x) · dead DROPPED 91/224 · middle dropped 25/217
+min 4 · out if <3 wallets: runners KEPT 66/66 (lost: none) · dead DROPPED 20/224 · middle dropped 1/217
+min 4 · out if <5 wallets: runners KEPT 65/66 (lost: YAPP 2.7x) · dead DROPPED 25/224 · middle dropped 2/217
+min 4 · out if <8 wallets: runners KEPT 65/66 (lost: YAPP 2.7x) · dead DROPPED 38/224 · middle dropped 6/217
+min 4 · out if <10 wallets: runners KEPT 64/66 (lost: BRUCE 2.2x, YAPP 2.7x) · dead DROPPED 53/224 · middle dropped 10/217
+min 4 · out if <15 wallets: runners KEPT 64/66 (lost: BRUCE 2.2x, YAPP 2.7x) · dead DROPPED 83/224 · middle dropped 26/217
+min 4 · out if <5 SOL: runners KEPT 65/66 (lost: BRUCE 2.2x) · dead DROPPED 33/224 · middle dropped 5/217
+min 4 · out if <10 SOL: runners KEPT 64/66 (lost: BRUCE 2.2x, YAPP 2.7x) · dead DROPPED 64/224 · middle dropped 15/217
+min 4 · out if <20 SOL: runners KEPT 61/66 (lost: BRUCE 2.2x, KLING 2.1x, YAPP 2.7x, Maxing 2.7x, Horse 2.5x) · dead DROPPED 108/224 · middle dropped 34/217
+min 4 · out if <5 wallets or <5 SOL: runners KEPT 64/66 (lost: BRUCE 2.2x, YAPP 2.7x) · dead DROPPED 37/224 · middle dropped 5/217
+min 4 · out if <10 wallets or <10 SOL: runners KEPT 64/66 (lost: BRUCE 2.2x, YAPP 2.7x) · dead DROPPED 79/224 · middle dropped 19/217
+min 5 · out if <3 wallets: runners KEPT 66/66 (lost: none) · dead DROPPED 14/224 · middle dropped 1/217
+min 5 · out if <5 wallets: runners KEPT 66/66 (lost: none) · dead DROPPED 22/224 · middle dropped 1/217
+min 5 · out if <8 wallets: runners KEPT 66/66 (lost: none) · dead DROPPED 32/224 · middle dropped 5/217
+min 5 · out if <10 wallets: runners KEPT 65/66 (lost: BRUCE 2.2x) · dead DROPPED 48/224 · middle dropped 7/217
+min 5 · out if <15 wallets: runners KEPT 65/66 (lost: BRUCE 2.2x) · dead DROPPED 75/224 · middle dropped 21/217
+min 5 · out if <5 SOL: runners KEPT 65/66 (lost: BRUCE 2.2x) · dead DROPPED 30/224 · middle dropped 4/217
+min 5 · out if <10 SOL: runners KEPT 65/66 (lost: BRUCE 2.2x) · dead DROPPED 58/224 · middle dropped 9/217
+min 5 · out if <20 SOL: runners KEPT 63/66 (lost: BRUCE 2.2x, Maxing 2.7x, Horse 2.5x) · dead DROPPED 103/224 · middle dropped 28/217
+min 5 · out if <5 wallets or <5 SOL: runners KEPT 65/66 (lost: BRUCE 2.2x) · dead DROPPED 33/224 · middle dropped 4/217
+min 5 · out if <10 wallets or <10 SOL: runners KEPT 65/66 (lost: BRUCE 2.2x) · dead DROPPED 71/224 · middle dropped 12/217
+finished 2026-12-16 21:09:25 UTC (exit 0)

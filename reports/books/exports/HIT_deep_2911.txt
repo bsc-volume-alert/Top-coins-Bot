@@ -1,0 +1,80 @@
+HIT buys in the export (to 06:06 UK): 541 · runners 68 rugs 61 duds 243
+
+MEDIAN AT THE BUY            runner      rug      dud
+fees SOL (total)                  1.22       1.2      2.16
+trade fees SOL                   0.588     0.353      1.49
+fees per $10K vol 1h             0.461     0.405     0.286
+dev holding                    0.00697    0.0885  0.000378
+creator holding                      0         0         0
+creator still holds (1/0)            0         0         0
+sniper wallets #                     0         1         0
+insider wallets #                    0         0         2
+bundler wallets #                   63        26       105
+bot/degen share                  0.159     0.104     0.593
+organic vol 1h $                  85.5      2.81  1.33e+03
+organic share of vol           0.00132  0.000128    0.0115
+liquidity / market cap           0.311     0.314     0.291
+min on bonding curve              5.62      3.98      1.89
+coin age at buy (min)             20.6        24      13.4
+buys/sells 1h                     1.33      1.16      1.36
+vol 5m / vol 1h                  0.311      0.17     0.398
+hour UK                              9        14        16
+top10                            0.219     0.365     0.168
+snipers                        0.00873    0.0885    0.0148
+sells 1h (GMGN)               1.78e+03   4.8e+03  2.23e+03
+
+SPLITS on HIT50-NOW: 260 buys, halves -11.20/-8.46 (line = first-half median)
+fees SOL (total)             line 1.46     low  -8.85/ -7.64 run 17 rug 31 n140 | high  -2.36/ -0.83 run 17 rug  3 n120
+trade fees SOL               line 0.866    low  -9.90/ -7.32 run 17 rug 32 n133 | high  -1.31/ -1.14 run 17 rug  2 n127
+fees per $10K vol 1h         line 0.459    low  -3.44/ -6.16 run 15 rug 18 n157 | high  -7.77/ -2.30 run 19 rug 16 n103
+dev holding                  line 0.0312   low  -1.20/ -3.68 run 19 rug 11 n140 | high -10.00/ -4.79 run 15 rug 23 n120
+creator holding              line 0        low   0.00/  0.00 run  0 rug  0 n  0 | high -11.20/ -8.46 run 34 rug 34 n260
+creator still holds (1/0)    line 0        low   0.00/  0.00 run  0 rug  0 n  0 | high -11.26/ -8.01 run 30 rug 33 n251
+sniper wallets #             line 0        low   0.00/  0.00 run  0 rug  0 n  0 | high -11.20/ -8.46 run 34 rug 34 n260
+insider wallets #            line 0        low   0.00/  0.00 run  0 rug  0 n  0 | high -11.20/ -8.46 run 34 rug 34 n260
+bundler wallets #            line 57.5     low  -9.84/ -8.60 run 14 rug 32 n128 | high  -1.36/  0.13 run 20 rug  2 n132
+bot/degen share              line 0.52     low -10.70/ -6.01 run 21 rug 30 n123 | high  -0.51/ -2.46 run 13 rug  4 n137
+organic vol 1h $             line 311      low -10.67/ -7.04 run 20 rug 31 n120 | high  -0.53/ -1.42 run 14 rug  3 n140
+organic share of vol         line 0.00604  low -10.92/ -6.77 run 18 rug 31 n120 | high  -0.28/ -1.70 run 16 rug  3 n140
+liquidity / market cap       line 0.323    low  -5.27/ -7.33 run 23 rug 19 n174 | high  -5.93/ -1.13 run 11 rug 15 n 86
+min on bonding curve         line 2.65     low  -3.19/ -3.95 run 13 rug 14 n142 | high  -8.02/ -4.29 run 21 rug 20 n115
+coin age at buy (min)        line 11.5     low  -0.96/ -3.64 run 13 rug  5 n143 | high -10.24/ -4.82 run 21 rug 29 n117
+buys/sells 1h                line 1.33     low  -6.01/ -3.35 run 17 rug 17 n109 | high  -5.19/ -5.12 run 17 rug 17 n151
+vol 5m / vol 1h              line 0.435    low  -9.61/ -5.80 run 20 rug 29 n129 | high  -1.59/ -2.66 run 14 rug  5 n131
+top10                        line 0.251    low  -0.85/ -2.88 run 13 rug  6 n145 | high -10.35/ -5.58 run 21 rug 28 n115
+snipers                      line 0.044    low  -1.23/ -4.24 run 19 rug 11 n135 | high  -9.97/ -4.23 run 15 rug 23 n125
+sells 1h (GMGN)              line 1.74e+03 low  -0.48/ -0.39 run 19 rug  3 n138 | high -10.73/ -8.08 run 15 rug 31 n122
+
+SPLITS on HIT50-NOW NORMAL coins: 162 buys, halves -0.07/-1.29 (line = first-half median)
+fees SOL (total)             line 4.67     low   1.18/ -0.98 run  9 rug  3 n100 | high  -1.24/ -0.31 run 12 rug  0 n 62
+trade fees SOL               line 2.87     low   1.29/ -0.88 run 10 rug  3 n101 | high  -1.36/ -0.41 run 11 rug  0 n 61
+fees per $10K vol 1h         line 0.492    low   1.19/ -1.86 run  6 rug  3 n100 | high  -1.26/  0.57 run 15 rug  0 n 62
+dev holding                  line 0        low   0.00/  0.00 run  0 rug  0 n  0 | high  -0.07/ -1.29 run 21 rug  3 n162
+creator holding              line 0        low   0.00/  0.00 run  0 rug  0 n  0 | high  -0.07/ -1.29 run 21 rug  3 n162
+creator still holds (1/0)    line 0        low   0.00/  0.00 run  0 rug  0 n  0 | high  -0.12/ -1.31 run 18 rug  3 n155
+sniper wallets #             line 0        low   0.00/  0.00 run  0 rug  0 n  0 | high  -0.07/ -1.29 run 21 rug  3 n162
+insider wallets #            line 2        low   0.54/ -1.10 run 17 rug  1 n 79 | high  -0.61/ -0.19 run  4 rug  2 n 83
+bundler wallets #            line 168      low   1.44/ -0.78 run 12 rug  3 n 99 | high  -1.50/ -0.51 run  9 rug  0 n 63
+bot/degen share              line 0.604    low  -0.07/  0.47 run 11 rug  1 n 86 | high   0.00/ -1.76 run 10 rug  2 n 76
+organic vol 1h $             line 1.39e+03 low   1.80/ -0.75 run 13 rug  2 n 99 | high  -1.86/ -0.54 run  8 rug  1 n 63
+organic share of vol         line 0.0146   low   1.83/ -0.64 run 12 rug  2 n 92 | high  -1.90/ -0.65 run  9 rug  1 n 70
+liquidity / market cap       line 0.322    low   0.10/ -0.74 run 15 rug  0 n104 | high  -0.17/ -0.55 run  6 rug  3 n 58
+min on bonding curve         line 2.37     low  -0.07/ -1.37 run  6 rug  3 n 95 | high   0.01/  0.30 run 15 rug  0 n 64 <- HIGH +both
+coin age at buy (min)        line 8.23     low  -0.08/ -1.59 run  7 rug  2 n 88 | high   0.01/  0.30 run 14 rug  1 n 74 <- HIGH +both
+buys/sells 1h                line 1.4      low   1.12/ -1.40 run 11 rug  1 n 73 | high  -1.18/  0.11 run 10 rug  2 n 89
+vol 5m / vol 1h              line 0.657    low   1.00/  0.14 run 14 rug  2 n 80 | high  -1.07/ -1.43 run  7 rug  1 n 82 <- LOW +both
+top10                        line 0.183    low   0.03/ -2.07 run  5 rug  3 n 96 | high  -0.09/  0.78 run 16 rug  0 n 66
+snipers                      line 0.00437  low   0.31/  1.17 run 13 rug  1 n 68 | high  -0.38/ -2.46 run  8 rug  2 n 94 <- LOW +both
+sells 1h (GMGN)              line 1.3e+03  low   0.63/ -0.48 run 13 rug  0 n 78 | high  -0.70/ -0.81 run  8 rug  3 n 84
+HIT50-NOW in the export: 260 buys to 1795930646; split 1795868064
+everything                               n 260 | h20: -11.20/ -8.46 | best exit on 1st half = h20: -11.20 → 2nd half  -8.46 | runners 34 rugs 34 | h20 w/o best3 -22.01
+NORMAL                                   n 162 | h20:  -0.02/ -1.33 | best exit on 1st half = h20:  -0.02 → 2nd half  -1.33 | runners 21 rugs  3 | h20 w/o best3  -3.70
+A NORMAL & snipers<0.44%                 n  69 | h20:   0.38/  1.12 | best exit on 1st half = h20:   0.38 → 2nd half   1.12 | runners 13 rugs  1 | h20 w/o best3  -0.54
+B NORMAL & >=2.4 min on curve            n  62 | h20:  -0.35/  0.76 | best exit on 1st half = h30:   0.18 → 2nd half   0.47 | runners 15 rugs  0 | h20 w/o best3  -1.58
+C NORMAL & snipers<0.44% & curve>=2.4    n  41 | h20:  -0.11/  1.44 | best exit on 1st half = h20:  -0.11 → 2nd half   1.44 | runners 12 rugs  0 | h20 w/o best3  -0.66
+D bundler wallets>=58 & dev<3.1%         n  93 | h20:  -0.39/  0.71 | best exit on 1st half = t20:  -0.39 → 2nd half   1.15 | runners 14 rugs  1 | h20 w/o best3  -1.80
+E NORMAL & trade fees>=0.87              n 120 | h20:  -1.08/ -1.19 | best exit on 1st half = h20:  -1.08 → 2nd half  -1.19 | runners 16 rugs  2 | h20 w/o best3  -4.02
+F sells<1740 & trade fees>=0.87          n  87 | h20:  -1.10/ -0.43 | best exit on 1st half = h30:   0.05 → 2nd half  -1.00 | runners 11 rugs  1 | h20 w/o best3  -3.07
+FORWARD: everything                   n 26 h20  -4.74 SOL · won 3 · rugs 7
+FORWARD: NORMAL                       n 10 h20  -0.64 SOL · won 1 · rugs 0
+FORWARD after the export (26 closed HIT50-NOW buys): A NORMAL & snipers<0.44%     n  7 h20  -0.46 SOL · won 1 · rugs 0 · cyber -23%, 凌龙 +4%, TVMARE -16%, NEMU -18%, None -21%, CIRG -7%, opengoat -10%

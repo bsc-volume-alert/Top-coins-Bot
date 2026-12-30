@@ -1,0 +1,34 @@
+job bnb2340 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-21 04:20:50 UTC
+TOP 5 RUNNERS · last 1 h to 04:20 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 15
+1. MOONCAT · 4.55x (03:20 → high 03:55) · mc $17K → $80K · now 2.32x · vol $102K · 258 buyers · 3.4 h old · v2 · CAUGHT: NO — signal refused — already bought 1 times today · 0x80c5c3e6d1fe5a5f0a130db5749eb88fb6497777
+   GMGN now: top 10 23.4% · bundlers 5.4% · snipers hold 0.0% · bots 44.7% · trap 19.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.0% · holders 346
+   creator 0x7eb19638: bought $269 · sold $0 · other launches 1109 · name/ticker "Mooncat" / MOONCAT
+   buyers in the run (40 checked, $23609): RETURNING (bought this coin before) 15 · $21715 — of them EXISTING HOLDERS adding while still holding 14 · $21706 | FRESH new wallets 1 · $45 | EXPERIENCED wallets new to this coin 24 · $1849
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 2 wallets $269
+2. BIBI · 2.88x (03:21 → high 04:00) · mc $26K → $74K · now 2.68x · vol $39K · 211 buyers · 58.7 h old · v2 · CAUGHT: PAPER — ×1 — momentum5 +$0.69 (high 1.66x, selling +30% over buying for 3 min) · 0xa7759cb35cdc7c021b4788da2576b819cea67777
+   GMGN now: top 10 29.0% · bundlers 9.1% · snipers hold 0.0% · bots 59.0% · trap 23.5% · insiders/rats 0.4% · dev holds 0.0% · fresh 6.7% · holders 523
+   creator 0x96919491: bought $4 · sold $0 · other launches 3 · name/ticker "BIBI" / BIBI
+   buyers in the run (40 checked, $9784): RETURNING (bought this coin before) 14 · $5254 — of them EXISTING HOLDERS adding while still holding 13 · $4642 | FRESH new wallets 20 · $2149 | EXPERIENCED wallets new to this coin 6 · $2381
+   X/Twitter: GMGN link binancebibibsc_ · site [url]
+   early snipers (first 3 blocks) 5 wallets $243
+3. CZ · 2.85x (03:20 → high 03:45) · mc $10K → $29K · now 1.63x · vol $33K · 176 buyers · 1.3 h old · v2 · CAUGHT: PAPER — ×1 — slow+early $-0.33 (high 1.1x, selling +38% over buying for 3 min) · 0xd6efae653dc3b30cee61e330766126d6f2bd7777
+   GMGN now: top 10 25.3% · bundlers 6.0% · snipers hold 0.0% · bots 34.9% · trap 7.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 19.5% · holders 180
+   creator 0x043651d9: bought $400 · sold $0 · other launches 1 · name/ticker "The GOAT builder" / CZ
+   buyers in the run (40 checked, $10779): RETURNING (bought this coin before) 15 · $7277 — of them EXISTING HOLDERS adding while still holding 7 · $4826 | FRESH new wallets 10 · $2425 | EXPERIENCED wallets new to this coin 15 · $1076
+   X/Twitter: GMGN link flapdotsh/status/1917577106978144728
+   early snipers (first 3 blocks) 1 wallets $400
+4. chinamaxxing · 2.76x (03:25 → high 04:00) · mc $3K → $9K · now 1.21x · vol $39K · 36 buyers · 55 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xcd15d56092ef6249ff5dde5f270fbd623e487777
+   GMGN now: top 10 14.5% · bundlers 8.1% · snipers hold 0.0% · bots 6.1% · trap 1.1% · insiders/rats 0.2% · dev holds 0.0% · fresh 0.7% · holders 25
+   creator 0x1b9d8fc9: bought $311 · sold $0 · other launches 345 · name/ticker "chinamaxxing" / chinamaxxing
+   buyers in the run (36 checked, $20293): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $17601 | EXPERIENCED wallets new to this coin 12 · $2692
+   X/Twitter: GMGN link JesusMartinez/status/2134852642652475545
+   early snipers (first 3 blocks) 1 wallets $311
+5. TRIDENT · 2.56x (04:07 → high 04:09) · mc $3K → $7K · now 1.18x · vol $13K · 29 buyers · 14 min old · flap · CAUGHT: PAPER — ×1 — slow+early $-0.81 (high 1x, no trades for 60 s) · 0xf382ea20e1ec3e8bb0dd640b08bd5c14ae0b7777
+   GMGN now: top 10 10.6% · bundlers 0.0% · snipers hold 0.0% · bots 1.1% · trap 0.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.7% · holders 22
+   creator 0xf8711aea: bought $126 · sold $213 · other launches 1 · name/ticker "TridentBNB" / TRIDENT
+   buyers in the run (29 checked, $6664): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 16 · $6191 | EXPERIENCED wallets new to this coin 13 · $473
+   X/Twitter: GMGN link TridentBNB
+   early snipers (first 3 blocks) 2 wallets $140
+
+finished 2026-12-21 04:20:58 UTC (exit 0)

@@ -1,0 +1,34 @@
+job bnb2801 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-23 16:22:54 UTC
+TOP 5 RUNNERS · last 1 h to 16:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 17
+1. 量子羊 · 5.50x (16:07 → high 16:22) · mc $3K → $18K · now 5.50x · vol $21K · 33 buyers · 16 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x3ece86596e9a7327e61c3ad5665c05a6e06b7777
+   GMGN now: top 10 17.5% · bundlers 8.7% · snipers hold 6.2% · bots 23.3% · trap 8.5% · insiders/rats 5.0% · dev holds 0.0% · fresh 8.2% · holders 164
+   creator 0x90497450: bought $673 · sold $0 · other launches 43 · name/ticker "量子羊发射台（万羊争王全场回购）" / 量子羊
+   buyers in the run (33 checked, $13060): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $12418 | EXPERIENCED wallets new to this coin 11 · $642
+   X/Twitter: GMGN link liangziyangq · site [url]
+   early snipers (first 3 blocks) 7 wallets $3007
+2. PAYWIRE · 4.69x (15:43 → high 15:56) · mc $3K → $12K · now 1.01x · vol $16K · 43 buyers · 39 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x75a92c798f92886b7d1c39efe00929926b577777
+   GMGN now: top 10 2.9% · bundlers 0.0% · snipers hold 0.0% · bots 1.7% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 16
+   creator 0x210849f4: bought $26 · sold $33 · other launches 1 · name/ticker "Paywire" / PAYWIRE
+   buyers in the run (40 checked, $7921): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $6542 | EXPERIENCED wallets new to this coin 16 · $1378
+   X/Twitter: GMGN link PaywireApp · site [url]
+   early snipers (first 3 blocks) 8 wallets $1498
+3. 币安链能飞 · 4.05x (15:23 → high 16:11) · mc $7K → $27K · now 3.18x · vol $15K · 21 buyers · 2.4 h old · flap · CAUGHT: PAPER — ×1 — slow $-0.54 (high 1x, NEW WALLETS: 4 new wallets in the first 2 min (needs 10)) · 0x971e612f9410810617e293ad5ce89c62a3817777
+   GMGN now: top 10 14.7% · bundlers 6.7% · snipers hold 0.0% · bots 5.2% · trap 3.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.3% · holders 2375
+   creator 0x90497450: bought $112 · sold $0 · other launches 41 · name/ticker "燃烧➕回购qq群1021920034" / 币安链能飞
+   buyers in the run (21 checked, $9488): RETURNING (bought this coin before) 12 · $9071 — of them EXISTING HOLDERS adding while still holding 10 · $8810 | FRESH new wallets 3 · $249 | EXPERIENCED wallets new to this coin 6 · $168
+   X/Twitter: GMGN link haozhugongbaic/status/2134814839839264946/video/1
+   early snipers (first 3 blocks) 3 wallets $145
+4. BOT · 3.90x (15:47 → high 15:50) · mc $4K → $17K · now 0.93x · vol $65K · 29 buyers · 36 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x1595b2d7fd69abc6f412566c81a42910919a7777
+   GMGN now: top 10 1.7% · bundlers 0.0% · snipers hold 0.0% · bots 0.1% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 23
+   creator 0x4279c886: bought $312 · sold $0 · other launches 81 · name/ticker "Grok Bot Plushie" / BOT
+   buyers in the run (29 checked, $33170): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $31773 | EXPERIENCED wallets new to this coin 11 · $1397
+   X/Twitter: GMGN link adrenalineceo/status/2135764138358116652 · site [url]
+   early snipers (first 3 blocks) 2 wallets $313
+5. Orbitron · 3.36x (15:49 → high 16:03) · mc $5K → $15K · now 1.88x · vol $42K · 34 buyers · 33 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x89bdf9161694460aa344a7348e1145c4df277777
+   GMGN now: top 10 18.4% · bundlers 8.2% · snipers hold 0.0% · bots 10.9% · trap 0.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.1% · holders 80
+   creator 0x61e69783: bought $446 · sold $0 · other launches 2967 · name/ticker "Grok Bot Plushie" / Orbitron
+   buyers in the run (34 checked, $22545): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $20609 | EXPERIENCED wallets new to this coin 10 · $1936
+   X/Twitter: GMGN link grok/status/2135764816098742282 · site [url]
+   early snipers (first 3 blocks) 2 wallets $535
+
+finished 2026-12-23 16:23:05 UTC (exit 0)

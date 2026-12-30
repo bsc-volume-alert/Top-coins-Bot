@@ -1,0 +1,34 @@
+job bnb3151 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-25 02:22:40 UTC
+TOP 5 RUNNERS · last 1 h to 02:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 12
+1. 羊首 · 6.86x (01:37 → high 02:16) · mc $4K → $24K · now 5.33x · vol $48K · 36 buyers · 45 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x3e08eb86d1c1016eb39e40412aa422a5e9867777
+   GMGN now: top 10 19.6% · bundlers 9.0% · snipers hold 0.0% · bots 28.6% · trap 5.2% · insiders/rats 1.2% · dev holds 0.0% · fresh 6.7% · holders 849
+   creator 0x90497450: bought $295 · sold $0 · other launches 1 · name/ticker "喜羊羊与灰太狼之羊首回家" / 羊首
+   buyers in the run (36 checked, $27129): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 28 · $26584 | EXPERIENCED wallets new to this coin 8 · $545
+   X/Twitter: GMGN link eduardo_remis/status/2136274491718394025 · site [url] :8pm r@e.bA YmD:/ 12/27
+   early snipers (first 3 blocks) 2 wallets $314
+2. GIGGLE · 5.07x (02:21 → high 02:22) · mc $3K → $13K · now 3.64x · vol $11K · 33 buyers · 2 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x330a94800beac9dc8fbdc239a38e9a77020a7777
+   GMGN now: top 10 20.0% · bundlers 27.0% · snipers hold 0.0% · bots 28.2% · trap 12.1% · insiders/rats 12.1% · dev holds 0.0% · fresh 11.4% · holders 67
+   creator 0x81b5e00d: bought $0 · sold $0 · other launches 1 · name/ticker "Giggle Learning" / GIGGLE
+   buyers in the run (33 checked, $7068): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 19 · $6313 | EXPERIENCED wallets new to this coin 14 · $755
+   X/Twitter: GMGN link baxdevth/status/2136285921599221965
+   early snipers (first 3 blocks) 0 wallets $0
+3. 头顶一块布 · 3.72x (01:55 → high 02:02) · mc $4K → $13K · now 2.45x · vol $21K · 42 buyers · 28 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x7d5d7a624e5ee8e7d6fdd91510ee77ac9e077777
+   GMGN now: top 10 18.8% · bundlers 9.2% · snipers hold 4.6% · bots 17.5% · trap 2.7% · insiders/rats 1.4% · dev holds 0.0% · fresh 6.2% · holders 8361
+   creator 0x90497450: bought $928 · sold $0 · other launches 1 · name/ticker "全球我最富" / 头顶一块布
+   buyers in the run (40 checked, $12050): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 23 · $11260 | EXPERIENCED wallets new to this coin 17 · $790
+   X/Twitter: GMGN link _BabySnowBall/status/2136278932379099378 · site [url]
+   early snipers (first 3 blocks) 7 wallets $1630
+4. 羊首 · 3.24x (02:18 → high 02:20) · mc $3K → $11K · now 2.68x · vol $9K · 20 buyers · 5 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x486dbae7fd0572b6d0c5c91e1acde37536aa7777
+   GMGN now: top 10 23.3% · bundlers 10.2% · snipers hold 0.0% · bots 26.8% · trap 1.8% · insiders/rats 0.0% · dev holds 2.2% · fresh 5.9% · holders 66
+   creator 0xf944f593: bought $0 · sold $0 · other launches 97 · name/ticker "喜羊羊与灰太狼之国宝回家" / 羊首
+   buyers in the run (20 checked, $6199): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 16 · $5733 | EXPERIENCED wallets new to this coin 4 · $466
+   X/Twitter: GMGN link i/status/2136285050274816227
+   early snipers (first 3 blocks) 0 wallets $0
+5. 羊首 · 3.18x (02:08 → high 02:12) · mc $3K → $11K · now 1.80x · vol $16K · 28 buyers · 15 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x985aadd3a55a09b67083e45ee98f7ba0cc597777
+   GMGN now: top 10 22.9% · bundlers 0.0% · snipers hold 0.0% · bots 12.9% · trap 4.8% · insiders/rats 1.5% · dev holds 0.0% · fresh 6.1% · holders 44
+   creator 0x9370e44f: bought $139 · sold $0 · other launches 20 · name/ticker "喜羊羊与灰太狼之羊首回家" / 羊首
+   buyers in the run (28 checked, $8814): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 21 · $7947 | EXPERIENCED wallets new to this coin 7 · $867
+   X/Twitter: GMGN link eduardo_remis/status/2136274491718394025 · site [url]
+   early snipers (first 3 blocks) 2 wallets $140
+
+finished 2026-12-25 02:22:51 UTC (exit 0)

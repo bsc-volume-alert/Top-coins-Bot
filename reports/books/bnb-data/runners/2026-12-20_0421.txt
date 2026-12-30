@@ -1,0 +1,22 @@
+job bnb2101 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-20 04:21:55 UTC
+TOP 3 RUNNERS · last 1 h to 04:21 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 17
+1. 上岸 · 4.03x (03:43 → high 03:51) · mc $3K → $13K · now 2.90x · vol $20K · 25 buyers · 39 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xdf493d607b12e6efead32d4b91c48d5423e97777
+   GMGN now: top 10 22.5% · bundlers 0.0% · snipers hold 0.0% · bots 21.5% · trap 3.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.6% · holders 90
+   creator 0xbab7a0a9: bought $197 · sold $0 · other launches 1 · name/ticker "上岸上岸何处是岸" / 上岸
+   buyers in the run (25 checked, $11301): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 17 · $10201 | EXPERIENCED wallets new to this coin 8 · $1100
+   X/Twitter: GMGN link whyyoutouzhele/status/2134348053024784871 · site [url]
+   early snipers (first 3 blocks) 1 wallets $197
+2. 屁菇 · 3.80x (04:15 → high 04:20) · mc $3K → $12K · now 3.14x · vol $11K · 23 buyers · 7 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x37cdfe89ead78838c51f453d44257f70cf777777
+   GMGN now: top 10 20.4% · bundlers 20.3% · snipers hold 0.6% · bots 37.8% · trap 3.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 8.8% · holders 88
+   creator 0xef9fc31b: bought $45 · sold $0 · other launches 9 · name/ticker "我是一只叫屁屁的杏鲍喵" / 屁菇
+   buyers in the run (23 checked, $7132): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 17 · $6566 | EXPERIENCED wallets new to this coin 6 · $566
+   X/Twitter: GMGN link Zachary_Jo8526/status/2134502732770009201 · site [url]
+   early snipers (first 3 blocks) 3 wallets $82
+3. 三羊开泰 · 3.57x (03:59 → high 04:10) · mc $12K → $42K · now 3.02x · vol $38K · 399 buyers · 9.2 h old · v2 · CAUGHT: NO — signal refused — feed just started or recovered · 0xb7ff523c6aa747871e28e090617c251acf587777
+   GMGN now: top 10 13.9% · bundlers 31.3% · snipers hold 0.0% · bots 2.1% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.8% · holders 318
+   creator 0xfcb05838: bought $343 · sold $919 · other launches 3 · name/ticker "三羊开泰" / 三羊开泰
+   buyers in the run (40 checked, $5664): RETURNING (bought this coin before) 2 · $3125 — of them EXISTING HOLDERS adding while still holding 1 · $2962 | FRESH new wallets 5 · $128 | EXPERIENCED wallets new to this coin 33 · $2411
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 2 wallets $343
+
+finished 2026-12-20 04:21:59 UTC (exit 0)

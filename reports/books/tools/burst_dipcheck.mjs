@@ -1,0 +1,11 @@
+// READ-ONLY (owner 15 Dec 17:43: "did those coins actually dip below 35% before going back up?"). For each real trade since a time: the deepest
+// fall from its running high BEFORE it first reached 2x of our buy (engine price, median of 5), and what the OLD rule (35% trailing from the start)
+// would have sold at, vs what really happened under the new rule (65% below buy, 35% trailing once 2x).
+import { readFileSync } from "node:fs"; const D = "/root/burst/data/", from = Date.parse((process.argv.find((x) => /^\d{4}-\d\d-\d\dT\d\dH\d\d$/.test(x)) || "2026-12-15T15H18").replace("H", ":") + ":00Z");
+const rd = (f) => readFileSync(D + f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+const T = rd("trades.jsonl").filter((t) => !t.paper && t.t >= from && t.entry > 0 && t.fillT).sort((a, b) => a.t - b.t), P = new Map(); for (const x of rd("path.jsonl")) { if (!x.id) continue; (P.get(x.id) || P.set(x.id, []).get(x.id)).push(x); }
+const med = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+for (const t of T) { const L = (P.get(t.buySig || t.id) || []).filter((x) => x.t >= t.fillT).sort((a, b) => a.t - b.t), px = []; let n = 0, hi = t.entry, dd = 0, ddAt = null, hit2 = null, old = null, lastT = t.fillT, last = t.entry;
+  for (const x of L) { if (!old && x.t - lastT >= 60e3) old = { p: last, why: "quiet", t: lastT + 60e3 }; lastT = x.t; px.push(x.price); if (px.length > 5) px.shift(); last = med(px); if (++n < 3) continue; hi = Math.max(hi, last); if (!hit2 && hi >= t.entry * 2) hit2 = x.t; if (!hit2) { const d = 1 - last / hi; if (d > dd) { dd = d; ddAt = x.t; } } if (!old && last <= hi * 0.65) old = { p: last, why: "35% trail", t: x.t }; }
+  const sold = t.sellPrice ?? t.exit, m = (ms) => ms == null ? "-" : (ms / 60e3).toFixed(1) + "m";
+  console.log(`${(t.sym || t.mint.slice(0, 6)).slice(0, 12).padEnd(12)} | real ${(sold / t.entry).toFixed(2)}x ${String(t.why || "").slice(0, 22)} (${t.pnl >= 0 ? "+" : ""}${t.pnl.toFixed(4)}) | reached 2x: ${hit2 ? "yes @" + m(hit2 - t.fillT) : "no"} | deepest fall from its high before 2x: ${(dd * 100).toFixed(0)}% @${m(ddAt && ddAt - t.fillT)} | OLD 35% rule would sell: ${old ? (old.p / t.entry).toFixed(2) + "x " + old.why + " @" + m(old.t - t.fillT) : "still held"}`); }

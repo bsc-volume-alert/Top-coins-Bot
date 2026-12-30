@@ -1,0 +1,22 @@
+job bnb1911 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-19 14:23:02 UTC
+TOP 3 RUNNERS · last 1 h to 14:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 19
+1. 千金羊 · 6.45x (13:52 → high 14:22) · mc $14K → $92K · now 6.12x · vol $74K · 409 buyers · 21.2 h old · v2 · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0x88bef28aab64c9285479a3b626351b24384a7777
+   GMGN now: top 10 17.3% · bundlers 36.8% · snipers hold 0.8% · bots 0.2% · trap 0.5% · insiders/rats 0.0% · dev holds 0.8% · fresh 0.8% · holders 307
+   creator 0xa5630534: bought $800 · sold $837 · other launches 1 · name/ticker "千金羊" / 千金羊
+   buyers in the run (40 checked, $8283): RETURNING (bought this coin before) 1 · $6165 — of them EXISTING HOLDERS adding while still holding 1 · $6165 | FRESH new wallets 16 · $90 | EXPERIENCED wallets new to this coin 23 · $2027
+   X/Twitter: GMGN link bianmanju/status/2133104947122311345
+   early snipers (first 3 blocks) 2 wallets $580
+2. 羊年协议 · 5.27x (13:28 → high 13:53) · mc $3K → $14K · now 1.54x · vol $21K · 29 buyers · 54 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xf44fb800fdb7de515f3386dec3c25a6949fb7777
+   GMGN now: top 10 11.9% · bundlers 0.0% · snipers hold 0.0% · bots 1.0% · trap 1.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.3% · holders 12151
+   creator 0x90497450: bought $91 · sold $0 · other launches 1 · name/ticker "创新自动做市金库" / 羊年协议
+   buyers in the run (29 checked, $11413): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 19 · $11118 | EXPERIENCED wallets new to this coin 10 · $294
+   X/Twitter: GMGN link mdfh888/status/2134279393732387151
+   early snipers (first 3 blocks) 3 wallets $171
+3. 碰面 · 4.12x (13:43 → high 14:10) · mc $8K → $34K · now 2.88x · vol $20K · 138 buyers · 120.1 h old · v2 · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0x0e3522f9ad1b92c9eca26935ccf141dfdef57777
+   GMGN now: top 10 28.4% · bundlers 3.1% · snipers hold 0.0% · bots 48.2% · trap 13.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 12.3% · holders 242
+   creator 0x90497450: bought $0 · sold $0 · other launches 5 · name/ticker "碰面" / 碰面
+   buyers in the run (40 checked, $3973): RETURNING (bought this coin before) 6 · $1603 — of them EXISTING HOLDERS adding while still holding 6 · $1603 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 34 · $2370
+   X/Twitter: GMGN link RoguetraderNiko/status/2132479459798536310 · site [url]
+   early snipers (first 3 blocks) 0 wallets $0
+
+finished 2026-12-19 14:23:08 UTC (exit 0)

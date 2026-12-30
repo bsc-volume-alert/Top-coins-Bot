@@ -1,0 +1,34 @@
+job bnb2932 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-24 05:24:05 UTC
+TOP 5 RUNNERS · last 4 h to 05:24 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 54
+1. EMBER · 93.35x (02:35 → high 05:15) · mc $3K → $244K · now 69.54x · vol $136K · 304 buyers · 2.8 h old · v2 · CAUGHT: PAPER — ×1 — momentum5+early +$0.21 (high 1.48x, NEW WALLETS: new-wallet buying faded (0 new · $0 in 3 min) and the price is 20% off its high) · 0x39b565d7abb813175fe08e681a6ed7e5844a7777
+   GMGN now: top 10 18.8% · bundlers 8.2% · snipers hold 8.4% · bots 14.2% · trap 14.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 21.9% · holders 190
+   creator 0x6c7e0c4c: bought $0 · sold $0 · other launches 1 · name/ticker "The Mothers Monster" / EMBER
+   buyers in the run (40 checked, $3982): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 38 · $3882 | EXPERIENCED wallets new to this coin 2 · $100
+   X/Twitter: GMGN link EmberCoinbnb
+   early snipers (first 3 blocks) 45 wallets $4067
+2. BURNBALL · 21.66x (04:13 → high 05:20) · mc $3K → $60K · now 18.00x · vol $111K · 278 buyers · 1.2 h old · v2 · CAUGHT: NO — refused at the buy checks — coin tax 5.0% (max 3%) · 0x4b367ca07e77005873cde67562a4d9b6f91b7777
+   GMGN now: top 10 22.1% · bundlers 2.0% · snipers hold 3.8% · bots 26.8% · trap 1.8% · insiders/rats 0.0% · dev holds 3.3% · fresh 5.5% · holders 312
+   creator 0x90497450: bought $91 · sold $0 · other launches 4 · name/ticker "Burnball" / BURNBALL
+   buyers in the run (40 checked, $36152): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 16 · $33994 | EXPERIENCED wallets new to this coin 24 · $2159
+   X/Twitter: GMGN link burnballio/status/2135951916454777333 · site [url]
+   early snipers (first 3 blocks) 22 wallets $6615
+3. ONKOMA · 15.60x (02:13 → high 02:15) · mc $3K → $41K · now 0.72x · vol $64K · 254 buyers · 3.2 h old · v2 · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x8f286b05e35498e28f46e0659de0e7e066b27777
+   GMGN now: top 10 10.5% · bundlers 0.0% · snipers hold 0.0% · bots 5.8% · trap 3.8% · insiders/rats 2.4% · dev holds 0.0% · fresh 0.0% · holders 46
+   creator 0x05787ac8: bought $26 · sold $0 · other launches 1 · name/ticker "OnkomaStudio" / ONKOMA
+   buyers in the run (40 checked, $13138): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $12354 | EXPERIENCED wallets new to this coin 18 · $784
+   X/Twitter: GMGN link OnkomaStudio · site [url]
+   early snipers (first 3 blocks) 19 wallets $3630
+4. Fccreward · 7.15x (01:31 → high 02:31) · mc $6K → $43K · now 6.23x · vol $10K · 60 buyers · 5.9 h old · v2 · CAUGHT: PAPER — ×1 — momentum5 +$0.03 (high 1.09x, no trades for 60 s) · 0x2160d040f1fdb3c3f67ef94a9423d68409fe7777
+   GMGN now: top 10 50.3% · bundlers 40.3% · snipers hold 1.8% · bots 41.8% · trap 19.6% · insiders/rats 0.0% · dev holds 1.8% · fresh 16.0% · holders 70
+   creator 0xfa08377d: bought $95 · sold $0 · other launches 1 · name/ticker "First choice coin reward" / Fccreward
+   buyers in the run (40 checked, $7070): RETURNING (bought this coin before) 5 · $4801 — of them EXISTING HOLDERS adding while still holding 3 · $4643 | FRESH new wallets 10 · $1489 | EXPERIENCED wallets new to this coin 25 · $780
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 1 wallets $2
+5. 小股东 · 6.44x (04:20 → high 04:31) · mc $4K → $27K · now 1.79x · vol $68K · 47 buyers · 1.1 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x36d946d35f1de8265c2e319f7d9c615e7ba57777
+   GMGN now: top 10 16.8% · bundlers 6.4% · snipers hold 0.0% · bots 16.4% · trap 2.5% · insiders/rats 0.2% · dev holds 0.0% · fresh 2.3% · holders 73
+   creator 0x2ed7b456: bought $159 · sold $0 · other launches 573 · name/ticker "SHAREHOLDER" / 小股东
+   buyers in the run (40 checked, $35243): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $32717 | EXPERIENCED wallets new to this coin 13 · $2526
+   X/Twitter: GMGN link narr4tive/status/2135953790465626319 · site [url]
+   early snipers (first 3 blocks) 5 wallets $667
+
+finished 2026-12-24 05:24:17 UTC (exit 0)

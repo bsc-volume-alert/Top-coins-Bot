@@ -1,0 +1,182 @@
+job bnb1240 · bnb_remote.mjs DB botstatus 159.223.121.179 · started 2026-12-17 20:21:23 UTC
+{
+ "version": "bnb-0.1.0",
+ "mode": "ARMED — real orders",
+ "at": "2026-12-17T20:21:23.523Z",
+ "upMin": 353.1,
+ "bnbUsd": 446.07,
+ "feed": {
+  "blocks": 47074,
+  "live": 47074,
+  "history": 0,
+  "liveAgeMs": {
+   "p50": 200,
+   "p95": 450,
+   "p99": 700
+  },
+  "behind": 0,
+  "reorgs": 0,
+  "retries": 1213,
+  "errors": {
+   "notready": 1199,
+   "rate": 10,
+   "http429": 4
+  },
+  "csHealthy": true,
+  "csDrops": 0,
+  "csStalls": 0,
+  "alcBlocks": 1,
+  "fallbackOn": false,
+  "fallbackMs": 0,
+  "lastBlock": 139936287,
+  "lastEmitAgoMs": 85
+ },
+ "usage": {
+  "chainstackRequests": 61137,
+  "alchemyCU": 500,
+  "publicnode": 0,
+  "errors": {
+   "cs": 5
+  }
+ },
+ "decoded": {
+  "flap": {
+   "buy": 59803,
+   "sell": 25163,
+   "create": 2061,
+   "curve": 2061,
+   "thresh": 2061,
+   "version": 2061,
+   "quote": 2061,
+   "migrator": 2061,
+   "tax": 2056,
+   "grad": 10
+  },
+  "v2": 588495,
+  "bad": 0,
+  "unknownFlap": {}
+ },
+ "trades": {
+  "trades": 84966,
+  "usd": 2871524.3941222266,
+  "unpriced": 5447,
+  "untrusted": 3318,
+  "unknownQuote": 2129,
+  "creates": 2061,
+  "grads": 10,
+  "v2tracked": 166815,
+  "perMin": []
+ },
+ "tokens": {
+  "known": 90476,
+  "seenCreated": 88617,
+  "quoteKnown": 88617,
+  "graduated": 432
+ },
+ "fastCoins": [
+  {
+   "token": "0x992105fa1d100a2f4f454e535c88a03f90d67777",
+   "sym": "ELC",
+   "vol5m": 2790,
+   "buyers5m": 5,
+   "mcUsd": 4467
+  },
+  {
+   "token": "0x219b68eb23d43f65b74955750cf027273e547777",
+   "sym": "富贵羊",
+   "vol5m": 777,
+   "buyers5m": 0,
+   "mcUsd": 2402
+  },
+  {
+   "token": "0xf36eaafe8d5150d2f3d3bdeb6a92ceebc1637777",
+   "sym": "K线上羊",
+   "vol5m": 622,
+   "buyers5m": 1,
+   "mcUsd": 28854
+  },
+  {
+   "token": "0x8cfd80dc9badf6ab52de512b1d0c825167f17777",
+   "sym": "绵绵洋洋",
+   "vol5m": 586,
+   "buyers5m": 7,
+   "mcUsd": 2423
+  },
+  {
+   "token": "0x7533293b6f8ab7e38b017742e20c4e03911d7777",
+   "sym": "羊你一生",
+   "vol5m": 442,
+   "buyers5m": 5,
+   "mcUsd": 32557
+  }
+ ],
+ "reorgs": [],
+ "engine": {
+  "signals": 184,
+  "eligible": 0,
+  "blocked": {
+   "coin under 30 min old": 146,
+   "day-loss limit": 38
+  },
+  "coins": 76,
+  "ready": true
+ },
+ "applyErrors": {
+  "n": 0,
+  "last": null
+ },
+ "trader": {
+  "armed": true,
+  "paused": null,
+  "bal": 0.058532754234635914,
+  "address": "0xab915b2c2d13aeffe568be36b4171ecf65ac3916",
+  "dayPnl": -0.4308406776805146,
+  "open": null,
+  "isolated": null,
+  "isolateOn": false,
+  "opens": [],
+  "slots": 5
+ },
+ "gmgn": {
+  "ok": 0,
+  "fail": 0,
+  "lastErr": null,
+  "lastMs": null,
+  "lastAt": null,
+  "key": true
+ },
+ "x": {
+  "calls": 702,
+  "posts": 10,
+  "links": 13,
+  "errors": 4,
+  "lastErr": "The operation was aborted due to timeout",
+  "lastOk": 1797538876800,
+  "day": "2026-12-17",
+  "usd": 0.3703499999999939,
+  "paused": null,
+  "stream": "connected",
+  "streamSince": 1797526867270,
+  "streamLast": 1797538869052,
+  "lastPostDelayMs": 197,
+  "streamDrops": 3,
+  "watching": [
+   "cz_binance",
+   "heyibinance",
+   "binance",
+   "BNBCHAIN",
+   "_RichardTeng",
+   "fourdotmemezh",
+   "four_meme_",
+   "flap_sh",
+   "yzilabs",
+   "BinanceWallet"
+  ]
+ }
+}
+
+finished 2026-12-17 20:21:24 UTC (exit 0)
+job bnb1241 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-17 20:22:35 UTC
+TOP 3 RUNNERS · last 1 h to 20:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 0
+
+finished 2026-12-17 20:22:37 UTC (exit 0)

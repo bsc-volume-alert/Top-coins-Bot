@@ -1,0 +1,18 @@
+// READ-ONLY (owner 16 Dec 04:47, standing hourly): every coin we SOLD — why it was sold, what we made, and how high it went after the sale
+// (confirmed price at 1 h / 2 h / 4 h after the sale and the highest within 6 h), measured against OUR BUY. Lists the "missed runners" (2x+ our buy
+// after we sold) grouped by the exit that sold them. Optional start time arg like 2026-12-16T01h50 (default: last 12 h).
+import { readFileSync } from "node:fs"; const D = "/root/burst/data/", usd = 54.9, K = (v) => (v == null ? "-" : v * usd >= 1e6 ? "$" + (v * usd / 1e6).toFixed(2) + "M" : "$" + (v * usd / 1e3).toFixed(1) + "K"), hm = (t) => new Date(t).toISOString().slice(11, 16);
+const FA = process.argv.find((x) => /^\d{4}-\d\d-\d\dT\d\dh\d\d$/.test(x)), FROM = FA ? Date.parse(FA.replace("h", ":") + ":00Z") : Date.now() - 12 * 36e5;
+const sym = new Map(), pnl = new Map(); for (const l of readFileSync(D + "trades.jsonl", "utf8").split("\n")) { try { const t = JSON.parse(l); if (t.sym) sym.set(t.mint, t.sym); if (t.id) pnl.set(t.id, t.pnl); } catch {} }
+const j = JSON.parse(readFileSync(D + "aftermath-live.json", "utf8")), R = (j.records || []).filter((r) => r.exitT && r.fillT >= FROM).sort((a, b) => a.exitT - b.exitT);
+const reason = (w = "") => (/65% below/.test(w) ? "65% stop below buy" : /over buying/.test(w) ? "selling-over-buying rule" : /from its high/.test(w) ? "trailing stop" : /no trades/.test(w) ? "quiet 60 s" : /5 min/.test(w) ? "old 5-min rule" : /hand|manual/.test(w) ? "sold by hand" : w.slice(0, 30));
+const ck = (r, k) => { const c = r.after?.checks?.[k]; return c && c.p != null ? c.p / r.entry : null; }, f = (x) => (x == null ? "  -  " : x.toFixed(2) + "x");
+console.log(`SOLD since ${hm(FROM)} UTC: ${R.length} · total ${R.reduce((a, r) => a + (pnl.get(r.id) ?? 0), 0).toFixed(4)} SOL`);
+console.log("coin | book | bought→sold (mcap) | sold at | profit | why sold | 1h / 2h / 4h after sale (vs our buy) | highest within 6 h (vs buy, when)");
+const rows = R.map((r) => { const hi = r.after?.confHigh, x = hi ? hi / r.entry : null; return { r, s: sym.get(r.mint) || r.mint.slice(0, 6), x, why: reason(r.why), p: pnl.get(r.id) }; });
+for (const o of rows) { const r = o.r; console.log(`${o.s} | ${r.book} | ${hm(r.fillT)} ${K(r.entry)} → ${hm(r.exitT)} ${K(r.exitRef)} | ${f(r.exitRef / r.entry)} | ${o.p == null ? "?" : (o.p >= 0 ? "+" : "") + o.p.toFixed(4)} | ${o.why} | ${f(ck(r, "1h"))} / ${f(ck(r, "2h"))} / ${f(ck(r, "4h"))} | ${o.x ? f(o.x) + " " + K(r.after.confHigh) + " at +" + Math.round((r.after.confHighT - r.exitT) / 60e3) + "m" : "-"} · watched ${((Math.min(Date.now(), r.exitT + 216e5) - r.exitT) / 36e5).toFixed(1)}h`); }
+const miss = rows.filter((o) => o.x >= 2).sort((a, b) => b.x - a.x); console.log(`\nentry market cap of the missed runners: ${miss.map((o) => o.s + " " + K(o.r.entry)).join(", ")}`); console.log(`\nMISSED RUNNERS (went 2x+ our buy AFTER we sold): ${miss.length} of ${rows.length} · 3x+: ${miss.filter((o) => o.x >= 3).length} · 5x+: ${miss.filter((o) => o.x >= 5).length}`);
+const g = {}; for (const o of miss) (g[o.why] ||= []).push(`${o.s} ${o.x.toFixed(1)}x (sold ${(o.r.exitRef / o.r.entry).toFixed(2)}x)`); for (const [k, v] of Object.entries(g)) console.log(`  by ${k}: ${v.length} — ${v.join(", ")}`);
+
+const byx = {}; for (const o of rows) { const b = (byx[o.why] ||= { n: 0, pnl: 0, x2: 0, x3: 0, dead: 0 }); b.n++; b.pnl += o.p ?? 0; if (o.x >= 2) b.x2++; if (o.x >= 3) b.x3++; if (o.x != null && o.x < 1) b.dead++; }
+console.log("\nBY EXIT: sold · total profit · went 2x+ our buy after · 3x+ · never got back above our buy"); for (const [k, b] of Object.entries(byx)) console.log(`  ${k}: ${b.n} · ${b.pnl.toFixed(4)} · ${b.x2} · ${b.x3} · ${b.dead}`);

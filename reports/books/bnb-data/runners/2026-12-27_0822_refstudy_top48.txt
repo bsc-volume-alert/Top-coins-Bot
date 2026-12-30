@@ -1,0 +1,23 @@
+job bnb3695 · bnb_remote.mjs DB bnbrun 159.223.121.179 refstudy.mjs top 48 · started 2026-12-27 08:28:45 UTC
+refused for "top" in the last 48 h · 17 coins (first refusal each) · price vs the refusal moment
+11:59 小麦           best30  1.08  +2m  0.76  +10m  0.59  +30m  0.57
+12:40 喜羊羊浪一浪       best30  1.49  +2m  1.29  +10m  1.37  +30m  1.26
+14:26 币安雪花球        best30  1.02  +2m  0.98  +10m  0.75  +30m  0.86
+06:14 BNBTAP       best30  2.30  +2m  1.33  +10m  1.30  +30m  0.54
+09:56 Kuzuzangpo   best30  1.08  +2m  0.90  +10m  0.90  +30m  1.00
+12:07 BNB͏         best30  1.51  +2m  0.52  +10m  0.54  +30m  0.54
+12:43 领头羊          best30  1.79  +2m  1.03  +10m  1.15  +30m  1.19
+13:11 美绵绵          best30  1.07  +2m  0.88  +10m  0.73  +30m  0.58
+15:16 Kuzuzangpo   best30  1.07  +2m  0.78  +10m  0.75  +30m  0.75
+15:37 克拉拉          best30  1.18  +2m  0.95  +10m  0.50  +30m  0.03
+01:24 Ave人生        best30  1.20  +2m  0.98  +10m  1.14  +30m  1.14
+02:16 燃烧王          best30  1.02  +2m  0.99  +10m  0.92  +30m  0.96
+04:16 FSD          best30  1.90  +2m  1.06  +10m  1.43  +30m  1.20
+05:56 QEYPAD       best30  9.75  +2m  7.44  +10m  3.87  +30m  2.83
+06:48 量子狗          best30  8.05  +2m  1.07  +10m  1.86  +30m  6.60
+08:06 Kuzuzangpo   best30  2.12  +2m  0.68  +10m  0.66  +30m  0.58
+08:19 POPCZ        best30  1.12  +2m  0.79  +10m  0.71  +30m  0.71
+best in 30 min ≥2x: 4/17 · ≥3x: 2 · +10 min above 1x: 7 · +30 min above 1x: 7 · +30 min ≥2x: 2
+average +30 min: 1.26x · median 0.86x
+
+finished 2026-12-27 08:28:47 UTC (exit 0)

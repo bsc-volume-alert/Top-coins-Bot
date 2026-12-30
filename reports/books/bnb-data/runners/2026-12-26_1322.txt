@@ -1,0 +1,34 @@
+job bnb3501 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-26 13:22:52 UTC
+TOP 5 RUNNERS · last 1 h to 13:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 31
+1. MEMOZ · 48.76x (12:45 → high 12:46) · mc $3K → $131K · now 8.81x · vol $328K · 1061 buyers · 38 min old · v2 · CAUGHT: PAPER — ×1 — momentum5+early $-1.04 (high 1.06x, NEW WALLETS: net buying $-1074 by 5 min (needs +$350)) · 0x03951dd60cbe6e19658fd86a9edc8c3c0d137777
+   GMGN now: top 10 14.0% · bundlers 16.0% · snipers hold 0.8% · bots 33.0% · trap 3.4% · insiders/rats 1.6% · dev holds 0.0% · fresh 8.9% · holders 359
+   creator 0x90497450: bought $70 · sold $0 · other launches 1 · name/ticker "MemoZ" / MEMOZ
+   buyers in the run (40 checked, $13604): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 9 · $10421 | EXPERIENCED wallets new to this coin 31 · $3183
+   X/Twitter: GMGN link Memoz_pad/status/2136797431157363141 · site [url]
+   early snipers (first 3 blocks) 30 wallets $11815
+2. 炫舞银 · 10.33x (12:47 → high 13:03) · mc $4K → $40K · now 10.33x · vol $52K · 36 buyers · 35 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x36d81ef2d4ecddc95da0e5d2591cc05c7bf77777
+   GMGN now: top 10 14.4% · bundlers 32.6% · snipers hold 0.0% · bots 17.7% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.1% · holders 107
+   creator 0xc569b621: bought $325 · sold $0 · other launches 9 · name/ticker "Silver" / 炫舞银
+   buyers in the run (36 checked, $31416): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $27996 | EXPERIENCED wallets new to this coin 11 · $3420
+   X/Twitter: GMGN link hhhhha7rka/status/2136806124313784622 · site [url] :
+   early snipers (first 3 blocks) 3 wallets $1555
+3. Ave人生 · 6.86x (12:32 → high 13:10) · mc $3K → $21K · now 5.96x · vol $40K · 47 buyers · 51 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xe57f7c9021f7fd20df148755f3ee61a732217777
+   GMGN now: top 10 17.1% · bundlers 9.3% · snipers hold 7.9% · bots 13.3% · trap 8.7% · insiders/rats 0.1% · dev holds 0.0% · fresh 7.5% · holders 14750
+   creator 0x90497450: bought $502 · sold $0 · other launches 1 · name/ticker "Ave人生" / Ave人生
+   buyers in the run (40 checked, $22579): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 21 · $21271 | EXPERIENCED wallets new to this coin 19 · $1308
+   X/Twitter: GMGN link aveai_info/status/2136307084622954519 · site [url]
+   early snipers (first 3 blocks) 12 wallets $2443
+4. 全球我最富2027 · 5.59x (13:03 → high 13:16) · mc $3K → $16K · now 3.83x · vol $12K · 46 buyers · 19 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x4625151205b868e55fd2e1dc94d55b7e1fb47777
+   GMGN now: top 10 21.5% · bundlers 2.2% · snipers hold 0.0% · bots 7.5% · trap 11.9% · insiders/rats 0.8% · dev holds 0.0% · fresh 5.0% · holders 862
+   creator 0x90497450: bought $186 · sold $0 · other launches 2 · name/ticker "头顶一块布" / 全球我最富2027
+   buyers in the run (40 checked, $7809): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 20 · $6773 | EXPERIENCED wallets new to this coin 20 · $1036
+   X/Twitter: GMGN link mirvatzbibawv/status/2136784737205420395
+   early snipers (first 3 blocks) 4 wallets $206
+5. 币安SAFU · 4.90x (12:37 → high 12:57) · mc $3K → $14K · now 3.45x · vol $16K · 33 buyers · 2.1 h old · flap · CAUGHT: PAPER — ×1 — momentum5 $-0.70 (high 1x, no trades for 60 s) · 0x8b5421f203c3b9dfef155a12b2fd9f7aeed07777
+   GMGN now: top 10 19.4% · bundlers 6.0% · snipers hold 0.0% · bots 1.4% · trap 15.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 10.0% · holders 2687
+   creator 0x90497450: bought $0 · sold $0 · other launches 1 · name/ticker "币安SAFU  群1132084803" / 币安SAFU
+   buyers in the run (33 checked, $9702): RETURNING (bought this coin before) 1 · $261 — of them EXISTING HOLDERS adding while still holding 1 · $261 | FRESH new wallets 20 · $8645 | EXPERIENCED wallets new to this coin 12 · $797
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 2 wallets $93
+
+finished 2026-12-26 13:23:05 UTC (exit 0)

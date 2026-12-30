@@ -1,0 +1,22 @@
+job bnb1832 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-19 11:24:09 UTC
+TOP 3 RUNNERS · last 1 h to 11:24 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 18
+1. BURN · 18.84x (10:41 → high 10:51) · mc $3K → $54K · now 1.99x · vol $90K · 310 buyers · 43 min old · v2 · CAUGHT: NO — refused at the buy checks — coin tax 10.0% (max 3%) · 0x0fff9688d6423568b71a0d21a02638de79e17777
+   GMGN now: top 10 13.5% · bundlers 1.0% · snipers hold 0.0% · bots 5.6% · trap 0.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 101
+   creator 0x90497450: bought $45 · sold $0 · other launches 6 · name/ticker "BURN" / BURN
+   buyers in the run (40 checked, $26262): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $24897 | EXPERIENCED wallets new to this coin 22 · $1365
+   X/Twitter: GMGN link LetsFknBurn/status/2134237537879347608 · site [url]
+   early snipers (first 3 blocks) 18 wallets $3799
+2. HOODCAT · 6.97x (10:48 → high 10:48) · mc $9K → $66K · now 0.18x · vol $19K · 42 buyers · 36 min old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x30a8642bd24c917b72f1b8f1358ea52928587777
+   GMGN now: top 10 6.0% · bundlers 0.3% · snipers hold 0.6% · bots 1.5% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 27
+   creator 0xce93e1b9: bought $7586 · sold $0 · other launches 1 · name/ticker "HOODCAT" / HOODCAT
+   buyers in the run (40 checked, $10454): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 4 · $90 | EXPERIENCED wallets new to this coin 36 · $10363
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 21 wallets $9948
+3. ZSHEEP · 3.14x (11:17 → high 11:20) · mc $3K → $8K · now 2.43x · vol $16K · 60 buyers · 7 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xf1955c1b89f427e0c4acbb0c46697a9e21ea7777
+   GMGN now: top 10 27.6% · bundlers 0.0% · snipers hold 0.0% · bots 30.4% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 8.2% · holders 36
+   creator 0xd86ce6d2: bought $118 · sold $266 · other launches 1 · name/ticker "匿名羊" / ZSHEEP
+   buyers in the run (40 checked, $6225): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 17 · $2815 | EXPERIENCED wallets new to this coin 23 · $3410
+   X/Twitter: GMGN link joinanonsheep · site [url]
+   early snipers (first 3 blocks) 7 wallets $939
+
+finished 2026-12-19 11:24:14 UTC (exit 0)

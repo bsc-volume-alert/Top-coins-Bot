@@ -1,0 +1,7 @@
+// MAKE THE NEWS-BURST BOT'S OWN WALLET ON THE SERVER (run only on the owner's word). Generates a new key INSIDE the server, writes it to
+// /root/burst-wallet/wallet.json readable by root only, and prints ONLY the public address (to be funded by the owner). The key is never printed,
+// logged or sent. Refuses to run if a wallet file is already there. usage: node burst_newwallet.mjs <database (unused)>
+import { generateKeyPairSync } from "node:crypto"; import { existsSync, mkdirSync, writeFileSync, chmodSync } from "node:fs"; const { loadWallet } = await import("/root/jd/live.mjs");
+const D = "/root/burst-wallet", F = D + "/wallet.json"; if (existsSync(F)) { console.log("a wallet file already exists — nothing changed · address " + loadWallet(F).address); process.exit(0); }
+const kp = generateKeyPairSync("ed25519"), seed = kp.privateKey.export({ format: "der", type: "pkcs8" }).subarray(-32), pub = kp.publicKey.export({ format: "der", type: "spki" }).subarray(-32); mkdirSync(D, { recursive: true, mode: 0o700 }); writeFileSync(F, JSON.stringify([...seed, ...pub]), { mode: 0o600 }); chmodSync(F, 0o600); chmodSync(D, 0o700); seed.fill(0);
+console.log("time " + new Date().toISOString() + " · new wallet made on the server · ADDRESS (public, safe to share): " + loadWallet(F).address + " · the key stays in " + F + " (root only) and exists nowhere else — if the server is lost, so is this wallet, so keep only a small balance in it");

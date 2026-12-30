@@ -1,0 +1,63 @@
+job bnb3852 · bnb_remote.mjs DB bnbrun 159.223.121.179 paperrep.mjs 24.4 70 · started 2026-12-28 00:24:30 UTC
+  02:01 美祥善          momentum5        $-0.41 (-13.5%) high 1.01x · NEW WALLETS: 4 new wallets in the first 2 min (needs 10) · new 5 net $1439 px 11% pr 94.6% · 4-WAY · 0xe00b7453fb v2 · sold 0.95x of entry
+  02:32 蝴蝶首富2027     momentum5        $-0.28 (-9.4%) high 1x · no trades for 60 s · new 9 net $784 px 16.5% pr 65.7% · 4-WAY · 0x2ec371e139 v2 · sold 0.99x of entry
+  02:57 RIPYARD      momentum5        +$0.57 (19%) high 1.61x · NEW WALLETS: new-wallet buying faded (16 new · $799 in 3 min) and the price is 20% off its high · new 3 net $1990 px 136.8% pr 98.7% · 0xd980bd296c v2 · sold 1.26x of entry
+  03:05 头顶一块布        slow             +$0.08 (2.7%) high 1.12x · NEW WALLETS: 0 new wallets in the first 2 min (needs 10) · new 0 net $1015 px 38.6% pr 88.4% · 0xfd910c16c7 flap · sold 1.14x of entry
+  03:25 Tashi        slow             $-0.18 (-6.1%) high 1.01x · no trades for 60 s · new 4 net $377 px 15.4% pr 70.1% · 0x7b22b4c1ae flap · sold 1.00x of entry
+  03:27 雷龙           slow             +$0.03 (0.9%) high 1.19x · NEW WALLETS: 0 new wallets in the first 2 min (needs 10) · new 2 net $721 px 24.6% pr 100% · 0xfbfd6596c0 flap · sold 1.07x of entry
+  03:47 全球我最富银行      momentum5        $-0.28 (-9.5%) high 1.26x · NEW WALLETS: new-wallet buying faded (18 new · $730 in 3 min) and the price is under our buy · new 2 net $1172 px 10.1% pr 98.9% · 0xa17a298705 v2 · sold 0.99x of entry
+  04:05 仙气           slow             +$2.65 (88.3%) high 3.22x · fell 35% from its high · new 12 net $1306 px 69.9% pr 60.4% · 4-WAY · 0x07d2bfd465 flap · sold 1.99x of entry
+  04:08 Kuzuzangpo   slow             $-0.20 (-6.8%) high 1.15x · NEW WALLETS: new-wallet buying faded (11 new · $743 in 3 min) and the price is under our buy · new 13 net $982 px 37.2% pr 91.5% · 4-WAY · 0x4e35eeac98 v2 · sold 0.98x of entry
+  04:12 建            classic          $-0.33 (-10.9%) high 1.01x · NEW WALLETS: 3 new wallets in the first 2 min (needs 10) · new 10 net $878 px 22.9% pr 100% · 4-WAY · 0x937f51b376 v2 · sold 0.94x of entry
+  04:20 仙气           momentum5+early  $-1.31 (-43.6%) high 1.45x · NEW WALLETS: new-wallet buying faded (19 new · $658 in 3 min) and the price is under our buy · new 14 net $1082 px 26.7% pr 63.5% · 4-WAY · 0xbe305e73a6 v2 · sold 0.59x of entry
+  04:50 Bhutanese    momentum5+early  $-0.51 (-16.8%) high 1x · NEW WALLETS: net buying $-493 by 5 min (needs +$350) · new 15 net $1169 px 25.2% pr 60.3% · 4-WAY · 0x81cb6990b8 v2 · sold 0.88x of entry
+  04:55 全球我最富        momentum5        $-0.14 (-4.7%) high 1.05x · NEW WALLETS: 6 new wallets in the first 2 min (needs 10) · new 5 net $2160 px 9.5% pr 93% · 0xc3fe544ffe v2 · sold 1.04x of entry
+  05:07 DONOR        momentum5        $-0.19 (-6.4%) high 1x · NEW WALLETS: 2 new wallets in the first 2 min (needs 10) · new 7 net $2354 px 14.7% pr 97.7% · 4-WAY · 0x70e07d1f3b v2 · sold 0.98x of entry
+  05:47 AIUNI        slow             $-0.21 (-7.1%) high 1.01x · NEW WALLETS: 8 new wallets in the first 2 min (needs 10) · new 6 net $913 px 3.8% pr 80.3% · 0x369b16b93d v2 · sold 1.00x of entry
+  05:57 七            momentum5        $-0.63 (-21.1%) high 1x · NEW WALLETS: 8 new wallets in the first 2 min (needs 10) · new 9 net $1177 px 40.2% pr 68.6% · 4-WAY · 0x55e66e4c4e v2 · sold 0.84x of entry
+  06:11 QEYPAD       slow             $-0.37 (-12.5%) high 1x · NEW WALLETS: new-wallet buying faded (17 new · $490 in 3 min) and the price is under our buy · new 12 net $1772 px 39.9% pr 64.6% · 4-WAY · 0xf3591fa195 v2 · sold 0.92x of entry
+  06:28 空气币          momentum5        $-0.18 (-5.9%) high 1.03x · NEW WALLETS: 4 new wallets in the first 2 min (needs 10) · new 1 net $2576 px 43.9% pr 100% · 0xf743d5f238 v2 · sold 0.98x of entry
+  06:31 不丹人          slow             $-0.53 (-17.6%) high 1x · NEW WALLETS: 1 new wallets in the first 2 min (needs 10) · new 2 net $1231 px 37% pr 78.7% · 0x25067f6f4b flap · sold 0.87x of entry
+  06:35 币安有好Sheep    momentum5        +$0.07 (2.4%) high 1.29x · NEW WALLETS: 4 new wallets in the first 2 min (needs 10) · new 0 net $1869 px 98.8% pr 99.5% · 0x51ff9badd5 flap · sold 1.14x of entry
+  06:58 量子猫          momentum5+early  $-0.14 (-4.8%) high 1.15x · NEW WALLETS: 5 new wallets in the first 2 min (needs 10) · new 4 net $1949 px 88.2% pr 62.9% · 0x6038cb05ad flap · sold 1.02x of entry
+  07:10 比特币          momentum5        $-0.21 (-6.9%) high 1.38x · NEW WALLETS: new-wallet buying faded (5 new · $239 in 3 min) and the price is 20% off its high · new 4 net $1869 px 17.2% pr 65.9% · 0x042fb27ec5 v2 · sold 0.98x of entry
+  07:13 TEST         slow             $-0.34 (-11.4%) high 1.24x · NEW WALLETS: 2 new wallets in the first 2 min (needs 10) · new 1 net $846 px 37.6% pr 84.5% · 0xce116a7e13 flap · sold 0.95x of entry
+  07:15 瑞羊开泰         momentum5+early  $-3.05 (-101.7%) high 1.06x · stop 65% below our buy · new 5 net $1979 px 13.7% pr 93.8% · 4-WAY · 0xccdad88634 v2 · sold 0.00x of entry
+  07:15 量子羊          momentum5+early  +$0.07 (2.2%) high 1.33x · NEW WALLETS: 6 new wallets in the first 2 min (needs 10) · new 0 net $1729 px 94.2% pr 83.9% · 0x6ce32506d9 flap · sold 1.09x of entry
+  07:39 PQLaunch     momentum5+early  $-0.28 (-9.4%) high 1.1x · NEW WALLETS: 7 new wallets in the first 2 min (needs 10) · new 1 net $1302 px 46.8% pr 77.8% · 0x32a0204285 flap · sold 0.97x of entry
+  07:46 SCIHUB       momentum5        $-0.46 (-15.3%) high 1.05x · NEW WALLETS: 0 new wallets in the first 2 min (needs 10) · new 0 net $1392 px 39.1% pr 98.1% · 0x93f566edff flap · sold 0.95x of entry
+  08:07 Gho          momentum5        +$5.19 (172.9%) high 4.61x · fell 35% from its high · new 1 net $1808 px 113.5% pr 95.3% · 0x3d9bee8d5f flap · sold 2.88x of entry
+  08:47 Soyjak       momentum5        $-0.71 (-23.7%) high 1x · no trades for 60 s · new 6 net $1367 px 34.8% pr 85.6% · 4-WAY · 0x80da246bb2 v2 · sold 0.81x of entry
+  08:49 kabney       slow             $-0.72 (-23.9%) high 1x · NEW WALLETS: 0 new wallets in the first 2 min (needs 10) · new 3 net $338 px 15.4% pr 61.2% · 0x3070d63e81 flap · sold 0.81x of entry
+  08:51 Kuzuzangpo   momentum5+early  +$1.07 (35.6%) high 1.47x · NEW WALLETS: 3 new wallets in the first 2 min (needs 10) · new 2 net $1435 px 72.7% pr 69% · 0xb18eec7889 flap · sold 1.44x of entry
+  08:52 POPCZ        classic          +$0.48 (15.9%) high 1.54x · NEW WALLETS: new-wallet buying faded (16 new · $298 in 3 min) and the price is 20% off its high · new 12 net $1624 px 33.9% pr 67.2% · 4-WAY · 0x1c049fbaec v2 · sold 1.20x of entry
+  09:31 TAOTAO       classic+early    +$1.35 (45.1%) high 2.75x · NEW WALLETS: new-wallet buying faded (15 new · $752 in 3 min) and the price is 20% off its high · new 32 net $988 px 22% pr 63.6% · 4-WAY · 0xe729794d37 v2 · sold 1.51x of entry
+  09:33 rachu        slow             $-0.04 (-1.5%) high 1.39x · NEW WALLETS: new-wallet buying faded (10 new · $389 in 3 min) and the price is 20% off its high · new 2 net $632 px 22.9% pr 67.5% · 0x8047813b6b flap · sold 1.04x of entry
+  10:48 龙头           slow             +$1.63 (54.3%) high 2.39x · NEW WALLETS: new-wallet buying faded (20 new · $715 in 3 min) and the price is 20% off its high · new 9 net $351 px 10.4% pr 64.4% · 4-WAY · 0x9c23a1850a v2 · sold 1.61x of entry
+  11:56 惊喜不打羊        momentum5+early  $-0.26 (-8.8%) high 1x · NEW WALLETS: 3 new wallets in the first 2 min (needs 10) · new 3 net $1271 px 80% pr 74.1% · 0xf7d85735f1 flap · sold 0.98x of entry
+  12:05 币安不打羊        momentum5+early  $-0.07 (-2.3%) high 1.28x · NEW WALLETS: 5 new wallets in the first 2 min (needs 10) · new 3 net $752 px 47.8% pr 69.5% · 0x0691dd1efa flap · sold 1.04x of entry
+  12:15 0x7f4f57     momentum5        $-0.68 (-22.6%) high 1x · NEW WALLETS: 4 new wallets in the first 2 min (needs 10) · new 8 net $1094 px 58.6% pr 83.6% · 4-WAY · 0x7f4f5776f9 v2 · sold 0.81x of entry
+  12:20 领头羊          momentum5+early  $-2.27 (-75.7%) high 1.1x · stop 65% below our buy · new 5 net $1319 px 55.4% pr 95.8% · 4-WAY · 0x308aedd3f4 flap · sold 0.28x of entry
+  12:21 ave领头羊       classic+early    $-0.83 (-27.8%) high 1.18x · NEW WALLETS: new-wallet buying faded (16 new · $708 in 3 min) and the price is under our buy · new 10 net $896 px 57.8% pr 100% · 4-WAY · 0xb29456e09d flap · sold 0.79x of entry
+  12:33 BOOM         momentum5+early  $-0.73 (-24.3%) high 1x · NEW WALLETS: 0 new wallets in the first 2 min (needs 10) · new 3 net $1421 px 62% pr 77.9% · 0xedb3c779a6 flap · sold 0.85x of entry
+  14:09 Kumai        momentum5+early  $-0.91 (-30.4%) high 1.37x · NEW WALLETS: net buying $-765 by 5 min (needs +$350) · new 63 net $2452 px 19.5% pr 61.2% · 4-WAY · 0x28984c3c9e v2 · sold 0.74x of entry
+  14:54 喜羊羊          momentum5+early  $-0.55 (-18.3%) high 1.15x · NEW WALLETS: new-wallet buying faded (20 new · $787 in 3 min) and the price is under our buy · new 2 net $1014 px 13.1% pr 74.4% · 0xfb6e8006ff flap · sold 0.90x of entry
+  14:54 4test        slow             $-0.58 (-19.2%) high 1.32x · NEW WALLETS: 8 new wallets in the first 2 min (needs 10) · new 3 net $1142 px 60.5% pr 92.8% · 0xb38e7b3744 flap · sold 0.87x of entry
+  15:02 不丹心          momentum5+early  $-0.87 (-28.9%) high 1.19x · NEW WALLETS: new-wallet buying faded (24 new · $729 in 3 min) and the price is under our buy · new 14 net $1215 px 33.7% pr 64.7% · 4-WAY · 0x8284aaa13e v2 · sold 0.75x of entry
+  15:16 PO           classic+early    $-0.34 (-11.3%) high 1.52x · NEW WALLETS: new-wallet buying faded (17 new · $457 in 3 min) and the price is under our buy · new 45 net $4897 px 133.9% pr 65.6% · 4-WAY · 0x6c5b7d0755 v2 · sold 0.94x of entry
+  15:38 BTNX         momentum5        $-1.59 (-52.9%) high 1.44x · NEW WALLETS: 4 new wallets in the first 2 min (needs 10) · new 0 net $1694 px 106.1% pr 100% · 0x2f486157ee flap · sold 0.51x of entry
+  16:54 币安不打羊        momentum5        $-0.41 (-13.6%) high 1.02x · NEW WALLETS: 4 new wallets in the first 2 min (needs 10) · new 3 net $1198 px 11.8% pr 79.4% · 0xc1712b695b v2 · sold 0.95x of entry
+  17:03 clark        slow             $-0.35 (-11.8%) high 1.01x · NEW WALLETS: 7 new wallets in the first 2 min (needs 10) · new 2 net $191 px 6% pr 63.6% · 0xff19980ca7 v2 · sold 0.92x of entry
+  17:15 羊羊暴富         slow             $-0.24 (-7.9%) high 1.01x · NEW WALLETS: 0 new wallets in the first 2 min (needs 10) · new 1 net $897 px 19.2% pr 76.8% · 0xd0923f6b86 flap · sold 1.03x of entry
+  18:16 救命钱          slow             $-0.55 (-18.3%) high 1.02x · NEW WALLETS: 3 new wallets in the first 2 min (needs 10) · new 2 net $618 px 23.9% pr 80.2% · 0x157b85906c v2 · sold 0.87x of entry
+  19:35 SHEEPKING    momentum5+early  $-2.09 (-69.6%) high 1x · stop 65% below our buy · new 4 net $1209 px 69.2% pr 100% · 0xbb8bf60087 flap · sold 0.34x of entry
+  23:56 XSC          slow             +$1.32 (44%) high 1.4x · NEW WALLETS: 1 new wallets in the first 2 min (needs 10) · new 4 net $888 px 37.6% pr 94.5% · 0x5844fc45c4 flap · sold 1.53x of entry
+  23:56 量子狗          slow             $-0.17 (-5.7%) high 1x · NEW WALLETS: 2 new wallets in the first 2 min (needs 10) · new 1 net $889 px 10.5% pr 77.4% · 0x19fe6ad438 v2 · sold 0.99x of entry
+— refusals (422)
+    206  slow+early book dropped (owner N Dec)
+    125  GMGN: top N hold N% (needs N%+)
+     60  GMGN: bundlers N% (needs N%+)
+     27  buy pressure N% in the N s before the signal (needs N%+)
+      4  coin tax N% (max N%)
+
+finished 2026-12-28 00:24:32 UTC (exit 0)

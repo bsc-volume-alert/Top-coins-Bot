@@ -1,0 +1,34 @@
+job bnb4261 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-29 17:22:40 UTC
+TOP 5 RUNNERS · last 1 h to 17:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 28
+1. 豹发 · 6.21x (16:56 → high 17:15) · mc $3K → $20K · now 4.01x · vol $50K · 46 buyers · 27 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca520000000000000000008691c7feb10c6b7777
+   GMGN now: top 10 15.0% · bundlers 15.5% · snipers hold 0.0% · bots 28.4% · trap 2.2% · insiders/rats 0.2% · dev holds 0.0% · fresh 13.2% · holders 161
+   creator 0x503f12c4: bought $92 · sold $0 · other launches 51 · name/ticker "林冲风雪山神庙" / 豹发
+   buyers in the run (40 checked, $26599): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 34 · $25312 | EXPERIENCED wallets new to this coin 6 · $1287
+   X/Twitter: GMGN link Oxz1616231/status/2133115804434723044 · site [url]
+   early snipers (first 3 blocks) 8 wallets $916
+2. LUNARLINK · 4.44x (16:23 → high 16:29) · mc $4K → $19K · now 1.51x · vol $60K · 44 buyers · 59 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca5200000000000000000032e2706290457d7777
+   GMGN now: top 10 18.2% · bundlers 1.6% · snipers hold 0.0% · bots 18.6% · trap 1.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.5% · holders 47
+   creator 0x9e649898: bought $99 · sold $33 · other launches 396 · name/ticker "Lunarlink" / LUNARLINK
+   buyers in the run (40 checked, $30734): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 34 · $28039 | EXPERIENCED wallets new to this coin 6 · $2694
+   X/Twitter: GMGN link Polymarket/status/2137947698036645905
+   early snipers (first 3 blocks) 1 wallets $99
+3. 比特币 · 4.29x (16:23 → high 17:11) · mc $4K → $19K · now 3.24x · vol $9K · 23 buyers · 1.4 h old · flap · CAUGHT: NO — refused at the buy checks — GMGN: bundlers 0.0% (needs 3%+) · 0xe80fbe7ab34fe066a29de6cdec1f7ccee23b7777
+   GMGN now: top 10 21.9% · bundlers 0.0% · snipers hold 0.1% · bots 8.6% · trap 8.6% · insiders/rats 0.0% · dev holds 0.0% · fresh 12.9% · holders 7532
+   creator 0x90497450: bought $137 · sold $0 · other launches 1 · name/ticker "蜻蜓比特币" / 比特币
+   buyers in the run (23 checked, $6217): RETURNING (bought this coin before) 12 · $5407 — of them EXISTING HOLDERS adding while still holding 7 · $4863 | FRESH new wallets 6 · $654 | EXPERIENCED wallets new to this coin 5 · $156
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 4 wallets $486
+4. MoonCoin · 3.90x (16:26 → high 16:55) · mc $7K → $27K · now 1.23x · vol $38K · 44 buyers · 33.1 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca5200000000000000000004078357b515067777
+   GMGN now: top 10 23.4% · bundlers 18.2% · snipers hold 0.0% · bots 25.5% · trap 1.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.2% · holders 78
+   creator 0xbca42062: bought $77 · sold $0 · other launches 2043 · name/ticker "MoonCoin" / MoonCoin
+   buyers in the run (40 checked, $19246): RETURNING (bought this coin before) 21 · $17457 — of them EXISTING HOLDERS adding while still holding 10 · $13188 | FRESH new wallets 11 · $1141 | EXPERIENCED wallets new to this coin 8 · $648
+   X/Twitter: GMGN link elonmusk/status/1985013074382991407
+   early snipers (first 3 blocks) 3 wallets $1525
+5. AudaCity · 3.84x (16:22 → high 16:33) · mc $13K → $50K · now 3.84x · vol $60K · 41 buyers · 1.1 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000ff3adce1d919ed7777
+   GMGN now: top 10 17.5% · bundlers 19.3% · snipers hold 1.1% · bots 53.9% · trap 8.6% · insiders/rats 0.0% · dev holds 0.0% · fresh 14.2% · holders 725
+   creator 0xbe23d069: bought $43 · sold $45 · other launches 65 · name/ticker "Moonbase" / AudaCity
+   buyers in the run (40 checked, $34285): RETURNING (bought this coin before) 24 · $31485 — of them EXISTING HOLDERS adding while still holding 14 · $26661 | FRESH new wallets 12 · $2606 | EXPERIENCED wallets new to this coin 4 · $194
+   X/Twitter: GMGN link gettindevvy/status/2137942415788961896
+   early snipers (first 3 blocks) 6 wallets $459
+
+finished 2026-12-29 17:22:53 UTC (exit 0)

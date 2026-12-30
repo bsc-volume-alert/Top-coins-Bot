@@ -1,0 +1,22 @@
+job bnb2031 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-19 22:22:02 UTC
+TOP 3 RUNNERS · last 1 h to 22:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 5
+1. 币安人不打羊 · 3.05x (21:22 → high 22:17) · mc $11K → $33K · now 2.36x · vol $24K · 55 buyers · 1.3 h old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x32e51de0ff6c307371ceac7383aec04ee0d87777
+   GMGN now: top 10 22.3% · bundlers 7.7% · snipers hold 0.0% · bots 11.6% · trap 8.0% · insiders/rats 0.7% · dev holds 0.0% · fresh 15.1% · holders 16399
+   creator 0x90497450: bought $0 · sold $0 · other launches 1 · name/ticker "币安人不打烊" / 币安人不打羊
+   buyers in the run (40 checked, $14044): RETURNING (bought this coin before) 12 · $12327 — of them EXISTING HOLDERS adding while still holding 10 · $8667 | FRESH new wallets 10 · $1125 | EXPERIENCED wallets new to this coin 18 · $592
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 1 wallets $23
+2. 羊村 · 1.27x (21:22 → high 21:42) · mc $50K → $64K · now 1.06x · vol $5K · 20 buyers · 40.4 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x47c592e5104a2ed8f4b42b72fa1e2eeebf1a7777
+   GMGN now: top 10 13.4% · bundlers 0.0% · snipers hold 0.0% · bots 1.2% · trap 7.8% · insiders/rats 0.4% · dev holds 0.0% · fresh 12.6% · holders 68994
+   creator 0x90497450: bought $2144 · sold $0 · other launches 1 · name/ticker "羊村" / 羊村
+   buyers in the run (20 checked, $2722): RETURNING (bought this coin before) 10 · $1270 — of them EXISTING HOLDERS adding while still holding 10 · $1270 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 10 · $1452
+   X/Twitter: GMGN link z86u7YYJP94178 · site [url]
+   early snipers (first 3 blocks) 10 wallets $2340
+3. 币安不打羊 · 1.14x (21:22 → high 21:41) · mc $738K → $839K · now 1.06x · vol $10K · 20 buyers · 110.5 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xc1712b695b8db171207735beea4f9896f03a7777
+   GMGN now: top 10 13.2% · bundlers 0.2% · snipers hold 0.0% · bots 0.9% · trap 32.6% · insiders/rats 4.8% · dev holds 0.0% · fresh 12.2% · holders 1963454
+   creator 0x90497450: bought $0 · sold $0 · other launches 1 · name/ticker "币安不打烊" / 币安不打羊
+   buyers in the run (20 checked, $5999): RETURNING (bought this coin before) 16 · $5664 — of them EXISTING HOLDERS adding while still holding 15 · $5636 | FRESH new wallets 1 · $19 | EXPERIENCED wallets new to this coin 3 · $316
+   X/Twitter: GMGN link cz_binance/status/2131973487019589902
+   early snipers (first 3 blocks) 0 wallets $0
+
+finished 2026-12-19 22:22:42 UTC (exit 0)

@@ -1,0 +1,34 @@
+job bnb2232 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-20 17:23:46 UTC
+TOP 5 RUNNERS · last 4 h to 17:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 69
+1. QRL · 41.47x (13:36 → high 16:55) · mc $9K → $390K · now 34.36x · vol $105K · 368 buyers · 3.8 h old · v2 · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0x4ff46e8b9e221774b111ba87afbb12bca5b97777
+   GMGN now: top 10 23.1% · bundlers 0.1% · snipers hold 0.4% · bots 10.3% · trap 80.7% · insiders/rats 15.0% · dev holds 0.1% · fresh 11.3% · holders 360
+   creator 0x74cc0cb8: bought $7518 · sold $0 · other launches 1 · name/ticker "Quantum-Resistant Launchpad" / QRL
+   buyers in the run (40 checked, $11829): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 4 · $10014 | EXPERIENCED wallets new to this coin 36 · $1815
+   X/Twitter: GMGN link FairMint_Dev · site [url] · telegram yes
+   early snipers (first 3 blocks) 22 wallets $9974
+2. 量子羊 · 25.52x (13:37 → high 15:48) · mc $3K → $71K · now 14.12x · vol $126K · 467 buyers · 3.8 h old · v2 · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0x15f178819349de92b49f2a8f6f51a17d2d657777
+   GMGN now: top 10 17.3% · bundlers 0.7% · snipers hold 0.0% · bots 16.6% · trap 4.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.6% · holders 10799
+   creator 0x90497450: bought $205 · sold $0 · other launches 1 · name/ticker "量子羊" / 量子羊
+   buyers in the run (40 checked, $28503): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $26980 | EXPERIENCED wallets new to this coin 16 · $1523
+   X/Twitter: GMGN link QuantumSheepBNB · site [url] · telegram yes
+   early snipers (first 3 blocks) 7 wallets $710
+3. ZC · 22.73x (16:01 → high 16:50) · mc $3K → $74K · now 11.86x · vol $113K · 933 buyers · 1.4 h old · v2 · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0x583ad04e43d15423b7cd5b9c4816c68677807777
+   GMGN now: top 10 11.2% · bundlers 25.7% · snipers hold 0.0% · bots 1.5% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.2% · holders 582
+   creator 0x5821c5eb: bought $787 · sold $2305 · other launches 15 · name/ticker "ZC" / ZC
+   buyers in the run (40 checked, $13379): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 13 · $9822 | EXPERIENCED wallets new to this coin 27 · $3557
+   X/Twitter: GMGN link jack_019822/status/2134666170272002220
+   early snipers (first 3 blocks) 2 wallets $788
+4. fist · 19.34x (15:18 → high 17:15) · mc $3K → $60K · now 17.01x · vol $78K · 323 buyers · 2.1 h old · v2 · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0xc503d214d41d6d3a788dbd789cc58a9794a87777
+   GMGN now: top 10 17.9% · bundlers 2.6% · snipers hold 2.6% · bots 18.3% · trap 13.1% · insiders/rats 1.7% · dev holds 0.0% · fresh 7.3% · holders 14119
+   creator 0x90497450: bought $583 · sold $0 · other launches 1 · name/ticker "fist" / fist
+   buyers in the run (40 checked, $20788): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 23 · $19828 | EXPERIENCED wallets new to this coin 17 · $960
+   X/Twitter: GMGN link fistflap/status/2134601290751881720 · site [url]
+   early snipers (first 3 blocks) 10 wallets $1616
+5. 万倍神羊 · 11.44x (14:19 → high 16:02) · mc $6K → $65K · now 8.24x · vol $33K · 178 buyers · 3.1 h old · v2 · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0xfa7b36334e960b565b9e62d3b51ff1839def7777
+   GMGN now: top 10 51.4% · bundlers 1.5% · snipers hold 44.9% · bots 1.1% · trap 18.7% · insiders/rats 0.0% · dev holds 43.8% · fresh 48.2% · holders 750
+   creator 0x90497450: bought $3379 · sold $0 · other launches 2 · name/ticker "万倍神羊" / 万倍神羊
+   buyers in the run (40 checked, $12743): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 21 · $12024 | EXPERIENCED wallets new to this coin 19 · $719
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 8 wallets $4669
+
+finished 2026-12-20 17:23:53 UTC (exit 0)

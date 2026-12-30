@@ -1,0 +1,327 @@
+job cf234608 · montra_crowdfeat.mjs DB 36 · started 2026-12-07 23:46:59 UTC
+reading… 0%, 4 calls, 1 s
+reading… 15%, 74 calls, 61 s
+reading… 31%, 147 calls, 122 s
+reading… 47%, 222 calls, 183 s
+reading… 64%, 299 calls, 243 s
+reading… 80%, 371 calls, 304 s
+reading… 95%, 443 calls, 366 s
+HYPE $57.877 · 38.0 h read (complete) · 11258 Montra launches, 97272 trades · 10890 launches seen for 1 h after their first minute · 386 s
+launches with 10+ outside buys in the first 60 s: 228 (20+: 121, 30+: 76) · creator bought 20+ HYPE: 27 · reading the wallets of 230 coins…
+wallets read for 230 coins · rpc calls 1061 · 578 s
+
+== A1. Crowd coins, 20+ buys in the first 60 s: 121 coins · 19 doubled within 30 min of the 60-s price (16%) · median peak 1.20x
+each cell: coins / doubled / share / median peak in 30 min (÷ price at 60 s)
+outside buys in 60 s                          <20: 0                          20–30: 45/4/9%/1.09x            30–50: 37/7/19%/1.27x           50+: 39/8/21%/1.24x             
+SEPARATE buyer wallets in 60 s                <10: 1/1/100%/3.13x             10–20: 14/0/0%/1.07x            20–30: 42/5/12%/1.13x           30+: 64/13/20%/1.29x            
+buys per wallet (buys ÷ wallets)              <1.2: 82/12/15%/1.20x           1.2–1.6: 29/5/17%/1.30x         1.6–2.5: 7/1/14%/1.09x          2.5+: 3/1/33%/1.24x             
+biggest wallet's share of what was bought     <0.15: 77/15/19%/1.23x          0.15–0.3: 41/2/5%/1.09x         0.3–0.5: 3/2/67%/2.20x          0.5+: 0                         
+sells in 60 s                                 <1: 4/3/75%/3.13x               1–4: 11/1/9%/1.17x              4–15: 36/4/11%/1.09x            15+: 70/11/16%/1.23x            
+sells ÷ buys                                  <0.05: 9/3/33%/1.31x            0.05–0.25: 22/5/23%/1.28x       0.25–0.6: 56/6/11%/1.13x        0.6+: 34/5/15%/1.27x            
+HYPE sold back ÷ HYPE bought                  <0.05: 7/3/43%/1.87x            0.05–0.25: 11/3/27%/1.31x       0.25–0.6: 46/5/11%/1.16x        0.6+: 57/8/14%/1.17x            
+wallets that bought AND sold inside 60 s      <1: 6/3/50%/2.20x               1–3: 19/2/11%/1.15x             3–8: 52/6/12%/1.11x             8+: 44/8/18%/1.27x              
+net HYPE in during 60 s                       <5: 23/3/13%/1.00x              5–15: 36/1/3%/1.15x             15–25: 23/4/17%/1.09x           25+: 39/11/28%/1.40x            
+average buy size HYPE                         <0.1: 2/0/0%/1.24x              0.1–0.4: 1/0/0%/1.00x           0.4–1: 58/5/9%/1.17x            1+: 60/14/23%/1.21x             
+biggest single buy HYPE                       <1: 1/0/0%/1.00x                1–3: 52/6/12%/1.16x             3–8: 64/13/20%/1.23x            8+: 4/0/0%/1.38x                
+price at 60 s ÷ launch price                  <1.2: 22/3/14%/1.00x            1.2–1.8: 39/2/5%/1.19x          1.8–2.4: 27/3/11%/1.16x         2.4+: 33/11/33%/1.58x           
+lowest price in 60 s ÷ launch price           <0.9: 16/1/6%/1.00x             0.9–0.999: 14/2/14%/1.26x       0.999–1.0001: 91/16/18%/1.24x   1.0001+: 0                      
+buys in seconds 0–10                          <3: 23/5/22%/1.20x              3–10: 24/2/8%/1.20x             10–20: 52/6/12%/1.16x           20+: 22/6/27%/1.47x             
+buys in seconds 30–60                         <3: 14/1/7%/1.07x               3–10: 34/4/12%/1.07x            10–20: 37/5/14%/1.23x           20+: 36/9/25%/1.38x             
+share of the buys that came in seconds 30–60  <0.15: 27/3/11%/1.07x           0.15–0.35: 45/8/18%/1.26x       0.35–0.55: 32/4/13%/1.21x       0.55+: 17/4/24%/1.32x           
+buys inside the first 2 blocks (snipers)      <1: 56/6/11%/1.17x              1–3: 29/4/14%/1.15x             3–8: 31/7/23%/1.30x             8+: 5/2/40%/1.60x               
+creator's own launch buy HYPE                 <0.5: 30/5/17%/1.13x            0.5–4: 42/7/17%/1.23x           4–20: 28/3/11%/1.15x            20+: 21/4/19%/1.23x             
+share of his coins the creator sold in 60 s   <0.01: 90/16/18%/1.26x          0.01–0.5: 12/2/17%/1.17x        0.5–0.99: 12/0/0%/1.20x         0.99+: 7/1/14%/1.08x            
+seconds to the first sell                     <5: 54/8/15%/1.27x              5–20: 40/4/10%/1.07x            20–60.5: 23/4/17%/1.24x         60.5+: 4/3/75%/3.13x            
+
+-- A1. Crowd coins, 20+ buys in the first 60 s: RUNNERS (3x+ within 1 h of the 60-s price, 13) against DUDS (never 1.3x, 70) — median of each fact
+  outside buys in 60 s                           runners    42.00   duds    34.00   all    36.00
+  SEPARATE buyer wallets in 60 s                 runners    37.00   duds    27.00   all    32.00
+  buys per wallet (buys ÷ wallets)               runners     1.24   duds     1.06   all     1.09
+  biggest wallet's share of what was bought      runners     0.11   duds     0.13   all     0.11
+  sells in 60 s                                  runners    19.00   duds    18.00   all    18.00
+  sells ÷ buys                                   runners     0.31   duds     0.43   all     0.40
+  HYPE sold back ÷ HYPE bought                   runners     0.39   duds     0.60   all     0.58
+  wallets that bought AND sold inside 60 s       runners     5.00   duds     5.00   all     6.00
+  net HYPE in during 60 s                        runners    23.65   duds    12.23   all    16.06
+  average buy size HYPE                          runners     1.09   duds     0.94   all     1.00
+  biggest single buy HYPE                        runners     3.92   duds     3.47   all     3.44
+  price at 60 s ÷ launch price                   runners     2.10   duds     1.61   all     1.80
+  lowest price in 60 s ÷ launch price            runners     1.00   duds     1.00   all     1.00
+  buys in seconds 0–10                           runners    18.00   duds    11.00   all    12.00
+  buys in seconds 30–60                          runners    11.00   duds    10.00   all    11.00
+  share of the buys that came in seconds 30–60   runners     0.27   duds     0.29   all     0.29
+  buys inside the first 2 blocks (snipers)       runners     3.00   duds     1.00   all     1.00
+  creator's own launch buy HYPE                  runners     0.58   duds     2.13   all     1.49
+  share of his coins the creator sold in 60 s    runners     0.00   duds     0.00   all     0.00
+  seconds to the first sell                      runners    10.47   duds     7.28   all     7.05
+
+== A2. Crowd coins, 10–19 buys in the first 60 s: 107 coins · 11 doubled within 30 min of the 60-s price (10%) · median peak 1.04x
+each cell: coins / doubled / share / median peak in 30 min (÷ price at 60 s)
+outside buys in 60 s                          <20: 107/11/10%/1.04x           20–30: 0                        30–50: 0                        50+: 0                          
+SEPARATE buyer wallets in 60 s                <10: 13/1/8%/1.06x              10–20: 94/10/11%/1.04x          20–30: 0                        30+: 0                          
+buys per wallet (buys ÷ wallets)              <1.2: 84/8/10%/1.01x            1.2–1.6: 17/2/12%/1.20x         1.6–2.5: 3/1/33%/1.24x          2.5+: 3/0/0%/1.00x              
+biggest wallet's share of what was bought     <0.15: 19/1/5%/1.04x            0.15–0.3: 66/8/12%/1.06x        0.3–0.5: 18/2/11%/1.04x         0.5+: 4/0/0%/1.00x              
+sells in 60 s                                 <1: 20/2/10%/1.18x              1–4: 24/2/8%/1.11x              4–15: 57/7/12%/1.00x            15+: 6/0/0%/1.00x               
+sells ÷ buys                                  <0.05: 20/2/10%/1.18x           0.05–0.25: 22/2/9%/1.11x        0.25–0.6: 31/4/13%/1.00x        0.6+: 34/3/9%/1.00x             
+HYPE sold back ÷ HYPE bought                  <0.05: 24/2/8%/1.18x            0.05–0.25: 13/3/23%/1.23x       0.25–0.6: 29/4/14%/1.04x        0.6+: 41/2/5%/1.00x             
+wallets that bought AND sold inside 60 s      <1: 23/2/9%/1.06x               1–3: 25/3/12%/1.04x             3–8: 46/6/13%/1.10x             8+: 13/0/0%/1.00x               
+net HYPE in during 60 s                       <5: 49/2/4%/1.00x               5–15: 52/8/15%/1.20x            15–25: 5/1/20%/1.44x            25+: 1/0/0%/1.83x               
+average buy size HYPE                         <0.1: 8/0/0%/1.00x              0.1–0.4: 2/0/0%/1.25x           0.4–1: 48/6/13%/1.11x           1+: 49/5/10%/1.00x              
+biggest single buy HYPE                       <1: 12/0/0%/1.00x               1–3: 61/9/15%/1.11x             3–8: 34/2/6%/1.00x              8+: 0                           
+price at 60 s ÷ launch price                  <1.2: 46/2/4%/1.00x             1.2–1.8: 56/9/16%/1.20x         1.8–2.4: 5/0/0%/1.44x           2.4+: 0                         
+lowest price in 60 s ÷ launch price           <0.9: 15/0/0%/1.00x             0.9–0.999: 12/0/0%/1.00x        0.999–1.0001: 80/11/14%/1.10x   1.0001+: 0                      
+buys in seconds 0–10                          <3: 36/4/11%/1.09x              3–10: 39/7/18%/1.10x            10–20: 32/0/0%/1.00x            20+: 0                          
+buys in seconds 30–60                         <3: 60/5/8%/1.00x               3–10: 37/3/8%/1.12x             10–20: 10/3/30%/1.33x           20+: 0                          
+share of the buys that came in seconds 30–60  <0.15: 56/3/5%/1.00x            0.15–0.35: 18/3/17%/1.18x       0.35–0.55: 15/2/13%/1.23x       0.55+: 18/3/17%/1.24x           
+buys inside the first 2 blocks (snipers)      <1: 64/7/11%/1.08x              1–3: 28/4/14%/1.01x             3–8: 11/0/0%/1.00x              8+: 4/0/0%/1.00x                
+creator's own launch buy HYPE                 <0.5: 23/2/9%/1.00x             0.5–4: 54/5/9%/1.11x            4–20: 26/4/15%/1.00x            20+: 4/0/0%/1.08x               
+share of his coins the creator sold in 60 s   <0.01: 85/11/13%/1.04x          0.01–0.5: 4/0/0%/1.00x          0.5–0.99: 3/0/0%/1.27x          0.99+: 15/0/0%/1.00x            
+seconds to the first sell                     <5: 22/2/9%/1.00x               5–20: 35/2/6%/1.00x             20–60.5: 30/5/17%/1.23x         60.5+: 20/2/10%/1.18x           
+
+-- A2. Crowd coins, 10–19 buys in the first 60 s: RUNNERS (3x+ within 1 h of the 60-s price, 6) against DUDS (never 1.3x, 77) — median of each fact
+  outside buys in 60 s                           runners    15.00   duds    13.00   all    14.00
+  SEPARATE buyer wallets in 60 s                 runners    13.00   duds    12.00   all    12.00
+  buys per wallet (buys ÷ wallets)               runners     1.08   duds     1.07   all     1.06
+  biggest wallet's share of what was bought      runners     0.22   duds     0.21   all     0.21
+  sells in 60 s                                  runners     6.00   duds     5.00   all     5.00
+  sells ÷ buys                                   runners     0.40   duds     0.35   all     0.33
+  HYPE sold back ÷ HYPE bought                   runners     0.35   duds     0.52   all     0.43
+  wallets that bought AND sold inside 60 s       runners     5.00   duds     3.00   all     3.00
+  net HYPE in during 60 s                        runners    11.57   duds     2.76   all     6.00
+  average buy size HYPE                          runners     1.51   duds     0.93   all     0.96
+  biggest single buy HYPE                        runners     2.60   duds     1.98   all     2.35
+  price at 60 s ÷ launch price                   runners     1.61   duds     1.13   all     1.28
+  lowest price in 60 s ÷ launch price            runners     1.00   duds     1.00   all     1.00
+  buys in seconds 0–10                           runners     5.00   duds     5.00   all     5.00
+  buys in seconds 30–60                          runners     3.00   duds     1.00   all     2.00
+  share of the buys that came in seconds 30–60   runners     0.21   duds     0.07   all     0.11
+  buys inside the first 2 blocks (snipers)       runners     1.00   duds     0.00   all     0.00
+  creator's own launch buy HYPE                  runners     4.02   duds     1.02   all     1.26
+  share of his coins the creator sold in 60 s    runners     0.00   duds     0.00   all     0.00
+  seconds to the first sell                      runners    29.27   duds    14.89   all    17.09
+
+== A3. Crowd coins with 20+ buys, creator bought under 4 HYPE: 72 coins · 12 doubled within 30 min of the 60-s price (17%) · median peak 1.20x
+each cell: coins / doubled / share / median peak in 30 min (÷ price at 60 s)
+outside buys in 60 s                          <20: 0                          20–30: 35/4/11%/1.17x           30–50: 21/4/19%/1.09x           50+: 16/4/25%/1.58x             
+SEPARATE buyer wallets in 60 s                <10: 1/1/100%/3.13x             10–20: 14/0/0%/1.07x            20–30: 30/5/17%/1.19x           30+: 27/6/22%/1.30x             
+buys per wallet (buys ÷ wallets)              <1.2: 41/7/17%/1.20x            1.2–1.6: 21/3/14%/1.30x         1.6–2.5: 7/1/14%/1.09x          2.5+: 3/1/33%/1.24x             
+biggest wallet's share of what was bought     <0.15: 36/8/22%/1.34x           0.15–0.3: 33/2/6%/1.09x         0.3–0.5: 3/2/67%/2.20x          0.5+: 0                         
+sells in 60 s                                 <1: 4/3/75%/3.13x               1–4: 11/1/9%/1.17x              4–15: 28/3/11%/1.23x            15+: 29/5/17%/1.20x             
+sells ÷ buys                                  <0.05: 9/3/33%/1.31x            0.05–0.25: 18/4/22%/1.28x       0.25–0.6: 31/3/10%/1.13x        0.6+: 14/2/14%/1.24x            
+HYPE sold back ÷ HYPE bought                  <0.05: 7/3/43%/1.87x            0.05–0.25: 11/3/27%/1.31x       0.25–0.6: 39/3/8%/1.11x         0.6+: 15/3/20%/1.27x            
+wallets that bought AND sold inside 60 s      <1: 4/3/75%/3.13x               1–3: 9/0/0%/1.17x               3–8: 26/4/15%/1.09x             8+: 33/5/15%/1.27x              
+net HYPE in during 60 s                       <5: 7/1/14%/1.24x               5–15: 24/1/4%/1.09x             15–25: 16/2/13%/1.09x           25+: 25/8/32%/1.58x             
+average buy size HYPE                         <0.1: 2/0/0%/1.24x              0.1–0.4: 1/0/0%/1.00x           0.4–1: 42/3/7%/1.17x            1+: 27/9/33%/1.43x              
+biggest single buy HYPE                       <1: 1/0/0%/1.00x                1–3: 43/6/14%/1.20x             3–8: 27/6/22%/1.27x             8+: 1/0/0%/1.00x                
+price at 60 s ÷ launch price                  <1.2: 6/1/17%/1.24x             1.2–1.8: 23/1/4%/1.09x          1.8–2.4: 17/1/6%/1.07x          2.4+: 26/9/35%/1.60x            
+lowest price in 60 s ÷ launch price           <0.9: 0                         0.9–0.999: 2/0/0%/1.03x         0.999–1.0001: 70/12/17%/1.23x   1.0001+: 0                      
+buys in seconds 0–10                          <3: 23/5/22%/1.20x              3–10: 19/2/11%/1.15x            10–20: 20/3/15%/1.27x           20+: 10/2/20%/1.27x             
+buys in seconds 30–60                         <3: 8/1/13%/1.28x               3–10: 20/3/15%/1.07x            10–20: 25/3/12%/1.17x           20+: 19/5/26%/1.58x             
+share of the buys that came in seconds 30–60  <0.15: 13/2/15%/1.19x           0.15–0.35: 29/4/14%/1.11x       0.35–0.55: 16/3/19%/1.27x       0.55+: 14/3/21%/1.58x           
+buys inside the first 2 blocks (snipers)      <1: 39/4/10%/1.19x              1–3: 14/4/29%/1.09x             3–8: 14/2/14%/1.27x             8+: 5/2/40%/1.60x               
+creator's own launch buy HYPE                 <0.5: 30/5/17%/1.13x            0.5–4: 42/7/17%/1.23x           4–20: 0                         20+: 0                          
+share of his coins the creator sold in 60 s   <0.01: 67/12/18%/1.24x          0.01–0.5: 0                     0.5–0.99: 0                     0.99+: 5/0/0%/1.00x             
+seconds to the first sell                     <5: 19/3/16%/1.27x              5–20: 27/2/7%/1.08x             20–60.5: 22/4/18%/1.28x         60.5+: 4/3/75%/3.13x            
+
+-- A3. Crowd coins with 20+ buys, creator bought under 4 HYPE: RUNNERS (3x+ within 1 h of the 60-s price, 8) against DUDS (never 1.3x, 40) — median of each fact
+  outside buys in 60 s                           runners    40.00   duds    30.00   all    30.00
+  SEPARATE buyer wallets in 60 s                 runners    26.00   duds    23.00   all    23.00
+  buys per wallet (buys ÷ wallets)               runners     1.27   duds     1.15   all     1.17
+  biggest wallet's share of what was bought      runners     0.15   duds     0.16   all     0.15
+  sells in 60 s                                  runners     3.00   duds     9.00   all     9.00
+  sells ÷ buys                                   runners     0.09   duds     0.32   all     0.30
+  HYPE sold back ÷ HYPE bought                   runners     0.19   duds     0.43   all     0.39
+  wallets that bought AND sold inside 60 s       runners     3.00   duds     6.00   all     6.00
+  net HYPE in during 60 s                        runners    27.82   duds    14.78   all    17.15
+  average buy size HYPE                          runners     1.09   duds     0.84   all     0.87
+  biggest single buy HYPE                        runners     3.05   duds     2.97   all     2.91
+  price at 60 s ÷ launch price                   runners     2.75   duds     1.81   all     1.97
+  lowest price in 60 s ÷ launch price            runners     1.00   duds     1.00   all     1.00
+  buys in seconds 0–10                           runners    12.00   duds     8.00   all     8.00
+  buys in seconds 30–60                          runners    18.00   duds    10.00   all    11.00
+  share of the buys that came in seconds 30–60   runners     0.32   duds     0.29   all     0.30
+  buys inside the first 2 blocks (snipers)       runners     2.00   duds     0.00   all     0.00
+  creator's own launch buy HYPE                  runners     0.39   duds     0.97   all     0.87
+  share of his coins the creator sold in 60 s    runners     0.00   duds     0.00   all     0.00
+  seconds to the first sell                      runners    46.22   duds    13.96   all    16.04
+
+-- every coin with 20+ buys in its first 60 s, best first (peak within 1 h ÷ price at 60 s)
+launched UTC      creator  buys sells wallets top-wallet flips  net-in  avg-buy  0-10s 10-30s 30-60s  price@60s  creator-sold-60s  → peak30  peak1h  end1h
+12-06T19:23      0.9    33     3      26       18%      3    29.2     1.09     12      3     18      2.81x              0%     19.87x  44.13x 28.32x
+12-07T21:38      0.0    63    34      58        8%     17    50.0     1.30      0     14     49      4.77x              0%      7.74x   7.74x  3.12x
+12-07T13:13      0.4    77    24      50       13%      8    41.7     0.80     41     15     21      3.91x              0%      7.34x   7.34x  4.29x
+12-07T02:29      0.1    40     0      25       14%      0    23.6     0.59      0      0     40      2.43x              0%      6.05x   6.05x  2.65x
+12-07T03:25      0.0    42     1      40       15%      1    16.3     0.43     42      0      0      1.92x              0%      1.00x   6.01x  5.64x
+12-07T20:32     22.8    42    25      37        8%      5     4.9     1.73     24      7     11      1.16x              0%      3.66x   4.99x  4.29x
+12-07T10:31      0.5    25     1      20       17%      1    18.5     0.87      4     13      8      2.05x              0%      1.93x   3.94x  2.75x
+12-07T15:37      0.6    26    19      21       11%     17     1.6     1.09      1     25      0      1.08x              0%      3.68x   3.68x  2.86x
+12-06T19:49      5.0    62    49      50        7%     19    27.4     1.17     27     25     10      2.50x            100%      3.16x   3.60x  2.76x
+12-07T19:23     14.1    48    28      45       11%      9    17.8     1.35     22      5     21      1.73x              0%      3.52x   3.52x  0.56x
+12-06T21:30     29.0    80    19      80        7%      7    32.0     1.00     18     37     25      2.10x             34%      3.38x   3.38x  0.17x
+12-06T17:35     36.1    36    33      35        7%      2    -3.8     2.17     12     19      5      0.91x              0%      3.21x   3.21x  1.54x
+12-07T19:54      0.0    24     0       7       31%      0    27.8     1.16     18      1      5      2.75x              0%      3.13x   3.13x  0.39x
+12-07T15:51     34.6   142   106      94       15%     37   247.6     4.49     40     41     61     17.82x              3%      1.38x   2.79x  2.51x
+12-07T18:16      0.2    30     6      30        8%      6    34.1     1.31      1     11     18      3.24x              0%      2.61x   2.61x  1.23x
+12-07T14:40      1.0    36     8      36       11%      6    37.2     1.35      0     32      4      3.46x              0%      2.59x   2.59x  1.73x
+12-07T16:13      0.7   159   126     133        5%     39    85.6     1.58     64     17     78      8.97x              0%      2.49x   2.49x  0.16x
+12-07T17:12      0.5    44     4      34       13%      3    34.5     0.85     17      7     20      3.27x              0%      1.30x   2.41x  2.17x
+12-07T06:38      1.5    24     5      23       15%      5    18.4     1.08     14      6      4      2.02x              0%      2.35x   2.35x  1.61x
+12-07T14:50      1.9    44    11      39        8%     12    23.4     0.78      1     11     32      2.34x              0%      1.78x   2.29x  2.02x
+12-06T23:04     30.2    53    14      53        7%      1    54.9     1.76     12      7     34      3.09x             39%      2.22x   2.22x  0.11x
+12-06T22:51      1.3    23     0      20       30%      0    11.3     0.49      9      3     11      1.59x              0%      2.20x   2.20x  1.54x
+12-07T04:50     21.9    51    20      38        9%      6    19.1     2.07     32      4     15      1.69x              0%      1.52x   2.08x  1.15x
+12-06T12:34      0.9    46    21      35       11%     13    29.6     0.90      1     13     32      2.84x              0%      1.71x   2.05x  1.18x
+12-07T18:43      0.9    92    44      89        6%     23    35.6     1.11      9     57     26      3.33x              0%      2.01x   2.02x  1.62x
+12-07T19:22     11.3    69    43      53        9%     18    24.0     0.99     26     21     22      2.10x              0%      2.02x   2.02x  0.30x
+12-06T18:51     11.3    32    19      27       19%      4     7.1     0.94     23      2      7      1.28x             95%      1.98x   1.98x  1.16x
+12-07T20:55      1.9    27     2      26        8%      2    34.5     1.30      0      6     21      3.17x              0%      1.87x   1.87x  0.94x
+12-07T01:21     31.0    69    16      68        7%      3    56.5     1.24     11     38     20      3.14x             23%      1.85x   1.85x  0.11x
+12-07T15:01      4.8    44    49      39       19%     20     6.4     0.92     18     22      4      1.29x             98%      1.80x   1.80x  1.17x
+12-06T16:31      1.9    21     5      18       21%      4    14.2     1.07      6      9      6      1.75x              0%      1.50x   1.78x  1.29x
+12-07T22:10      0.4   107    86      92        7%     16    30.8     0.76     82     12     13      2.96x              0%      1.77x   1.77x  0.33x
+12-06T18:24     11.3    33    21      32       10%      1     8.8     0.99     15      8     10      1.36x              0%      1.75x   1.75x  1.03x
+12-07T17:55      1.0    25    12      21       19%     12     3.7     0.70     13      5      7      1.18x              0%      1.70x   1.70x  0.81x
+12-07T09:13     17.3    37    27      37       12%      3    11.0     1.37      9     18     10      1.40x              0%      1.63x   1.63x  1.37x
+12-07T12:29      0.5    21     6      15       20%      6    11.9     1.05      4     16      1      1.63x              0%      1.62x   1.62x  0.61x
+12-07T22:24      0.3    82    62      74        5%     14    30.0     0.84     57      5     20      2.91x              0%      1.60x   1.60x  0.34x
+12-07T14:38      0.8    66    21      45       11%     14    28.4     0.63     15     29     22      2.75x              0%      1.58x   1.58x  0.68x
+12-07T21:22      0.4    58    33      32       11%     17    35.7     1.12     16      6     36      3.37x              0%      1.58x   1.58x  0.29x
+12-07T21:02     14.1    35    26      32       14%      4    17.2     1.39      9     12     14      1.70x             96%      1.50x   1.50x  0.40x
+12-06T21:25     29.5    48    40      46        5%      7     6.9     1.41     16     21     11      1.20x              0%      1.34x   1.48x  0.74x
+12-06T19:14     29.4    58    32      53        6%      6    25.9     2.30     32     20      6      1.85x              0%      1.47x   1.47x  1.18x
+12-06T14:10      1.0    22     9      22       13%      8    14.2     1.25      9      1     12      1.77x              0%      1.43x   1.43x  0.83x
+12-07T17:10      0.4    28     5      22       19%      7    17.2     0.75      0      9     19      1.97x              0%      1.32x   1.43x  1.10x
+12-06T15:07     30.6    76    26      76        7%      7    27.8     1.29     13     26     37      1.91x             56%      1.40x   1.40x  0.18x
+12-07T15:47      1.0    51    18      42        8%     11    27.2     0.79     17     19     15      2.64x              0%      1.36x   1.36x  0.38x
+12-07T17:17      1.9    22     1      17       15%      1    18.8     1.05      0      9     13      2.03x              0%      1.20x   1.34x  0.99x
+12-07T19:07      1.0    20    19      20       17%     15     4.2     0.97     16      4      0      1.20x              0%      1.34x   1.34x  1.05x
+12-07T16:10      1.5    29    11      27       14%     10     8.1     0.80      0     18     11      1.40x              0%      1.34x   1.34x  0.67x
+12-06T13:05     16.5    30    25      28       10%      6     6.6     1.92     14     11      5      1.24x              0%      1.32x   1.32x  0.96x
+12-07T20:00      0.0    22     1      15       35%      1    13.5     0.76      5      7     10      1.74x              0%      1.31x   1.31x  0.67x
+12-07T14:10      1.0    24     4      23       14%      4    12.1     0.70      0     20      4      1.64x              0%      1.05x   1.30x  0.58x
+12-07T14:43     15.7    40    24      40       12%      2     6.3     0.82     11     11     18      1.23x              0%      1.29x   1.29x  1.18x
+12-06T15:11      0.5    22     4      21       18%      4    14.8     0.90      3     18      1      1.81x              0%      1.28x   1.28x  1.01x
+12-07T21:13      1.0    33    13      31       16%     10    27.9     1.30     16      3     14      2.71x              0%      1.27x   1.27x  0.82x
+12-07T22:36      0.3   114    83     103        4%     16    38.0     0.84     85      9     20      3.57x              0%      1.27x   1.27x  0.28x
+12-07T21:09     11.3    26    18      25        7%      0     5.5     0.89     15      6      5      1.21x              0%      1.26x   1.26x  1.05x
+12-07T15:28      1.2    83   124      14       16%      6     0.5     0.10      0     13     70      1.02x              0%      1.24x   1.24x  0.92x
+12-07T12:15      1.0    24     6      22       16%      6    12.0     0.94      6      6     12      1.63x              0%      1.23x   1.23x  0.60x
+12-07T16:38     28.8    95    34      95        6%     16    37.2     0.97     19     25     51      2.32x             23%      1.23x   1.23x  0.15x
+12-07T17:04     29.9    77    31      74        5%     12    40.4     1.36     14     26     37      2.43x             53%      1.21x   1.21x  0.14x
+12-07T15:06      1.8    59    38      50        9%     13    45.8     1.12     26     13     20      4.16x              0%      1.20x   1.20x  0.64x
+12-07T17:02     14.8    37    34      37        7%      3    31.2     2.07      8     14     15      2.39x             87%      1.20x   1.20x  0.23x
+12-06T17:30      1.0    34    15      27       17%     13    12.6     0.68     15     16      3      1.67x              0%      1.19x   1.19x  0.57x
+12-07T20:03     16.5    41    26      40        7%      3    20.1     1.39     24     14      3      1.80x              0%      1.00x   1.18x  0.48x
+12-07T16:17      1.2    22     1      22       22%      1    16.8     0.80      2      9     11      1.92x              0%      1.17x   1.17x  0.52x
+12-07T21:40     30.9    62    18      62        6%      6    43.4     1.96     11     24     27      2.54x             48%      1.17x   1.17x  0.13x
+12-07T03:07      7.8    46    24      38        7%     11    25.7     1.15     14     13     19      2.29x            100%      1.16x   1.16x  0.47x
+12-06T13:40      3.9    24     5      21       13%      2     7.4     0.69      3     17      4      1.35x            100%      1.15x   1.15x  0.62x
+12-07T16:54     14.5    56    32      56        5%      9    13.7     0.76     10     13     33      1.54x             72%      1.15x   1.15x  0.36x
+12-07T20:52     14.1    27    18      27       16%      1    12.2     1.48      9     14      4      1.48x             96%      1.13x   1.13x  0.38x
+12-07T22:34      0.5    34     2      34        8%      1    43.6     1.33      0      0     34      4.08x              0%      1.13x   1.13x  0.25x
+12-07T22:02      2.2    86    38      52       11%     10    41.5     0.84     50     14     22      3.74x              0%      1.13x   1.13x  0.24x
+12-07T14:57     17.3    54    30      54        5%      7    10.6     0.87     14     28     12      1.39x              0%      1.12x   1.12x  0.37x
+12-06T18:01      1.0    22     6      14       16%      6     9.6     0.66      9      8      5      1.50x              0%      1.11x   1.11x  0.64x
+12-07T20:01     20.6    69    41      57        7%      6    25.8     1.10     15     27     27      1.99x             94%      1.11x   1.11x  0.66x
+12-06T23:39      0.4    25     4      23       18%      4    20.0     0.94      7     17      1      2.15x              0%      1.09x   1.09x  0.45x
+12-06T20:53      0.3    41    31      25       12%     20     7.6     0.68     13     27      1      1.39x              0%      1.09x   1.09x  0.72x
+12-06T14:29      3.8    28     6      23       15%      3     8.7     0.51      8      9     11      1.42x            100%      1.08x   1.08x  0.59x
+12-06T14:08      0.4    24     3      22       18%      5    16.1     1.02      0     16      8      1.89x              0%      1.07x   1.07x  0.61x
+12-07T08:25      1.0    22     7      19       14%      3    20.6     1.25      8     12      2      2.18x              0%      1.07x   1.07x  1.03x
+12-07T09:43      1.4    22     4      21       17%      4    16.0     1.09     11      7      4      1.87x              0%      1.07x   1.07x  0.57x
+12-07T02:14      1.0    47    18      41       10%     16    29.0     1.12      1     32     14      2.79x              0%      1.05x   1.05x  0.36x
+12-06T16:16      2.5    24     7      21       16%      0     6.2     0.43      4     13      7      1.30x              0%      1.03x   1.03x  0.69x
+12-07T14:46      0.5    49    17      43       11%     15    29.8     0.99     13     23     13      2.88x              0%      1.03x   1.03x  0.35x
+12-07T21:23     31.0    53    14      53        8%      3   -31.0     1.06     11     23     19      0.33x             27%      1.02x   1.02x  1.00x
+12-07T03:33      1.0    35    30      25       14%     17     7.9     1.35      2     23     10      1.40x              0%      1.02x   1.02x  0.68x
+12-07T18:30     23.8    66    43      51       16%     15    52.7     1.92     18     14     34      3.23x              0%      1.02x   1.02x  0.14x
+12-07T02:21      0.3    25     7      20       19%      5    20.2     1.13      2     18      5      2.17x              0%      1.02x   1.02x  0.46x
+12-07T20:13     11.9    45    30      44       13%      7    18.7     1.33     21     18      6      1.81x              0%      1.01x   1.01x  0.67x
+12-07T15:20     19.0    53    39      50       11%      2    12.5     1.20     12     36      5      1.45x              0%      1.01x   1.01x  0.33x
+12-06T21:35      0.5    31     3      26       14%      3    16.7     0.63      2     22      7      1.94x              0%      1.01x   1.01x  0.68x
+12-06T20:34      0.3    27     8      22       24%      8    14.5     0.81      6      4     17      1.80x              0%      1.00x   1.00x  0.55x
+12-07T16:40      1.3   103    30      62        9%     21    42.8     0.70      1     30     72      3.93x              0%      1.00x   1.00x  0.24x
+12-07T12:07      0.4    21    14      19       16%      7    10.9     1.09     11      1      9      1.57x              0%      1.00x   1.00x  0.62x
+12-06T11:37      0.1    24     0      19       15%      1    14.8     0.62      0     13     11      1.82x              0%      1.00x   1.00x  0.55x
+12-06T14:02      0.0    36    25      34       10%     18    20.0     1.07     17      8     11      2.17x              0%      1.00x   1.00x  0.46x
+12-06T15:00      0.0    80    42      13       22%     13    -0.0     0.30     14     48     18      1.00x              0%      1.00x   1.00x  1.00x
+12-06T15:02     17.3    24    20      24       11%      1    -1.2     1.40     13      5      6      0.96x              0%      1.00x   1.00x  0.52x
+12-06T15:03     30.5    22     7      22       17%      2   -30.4     1.27     14      8      0      0.34x              5%      1.00x   1.00x  0.99x
+12-06T18:57     29.5    60    33      55        6%     10    24.2     2.17     27     25      8      1.79x              0%      1.00x   1.00x  0.19x
+12-06T21:03      0.3    30    15      15       20%     10     5.4     0.47     10      7     13      1.27x              0%      1.00x   1.00x  0.78x
+12-06T22:44      0.0    32     9      19        6%      9     0.1     0.01     14     14      4      1.00x              0%      1.00x   1.00x  1.00x
+12-07T00:39     19.0    27     5      27       11%      3   -18.9     0.93     14     13      0      0.48x              0%      1.00x   1.00x  1.00x
+12-07T10:21     15.3    21    21      21        9%      0    -4.2     0.85     13      4      4      0.86x              0%      1.00x   1.00x  0.63x
+12-07T12:43      0.9    46    21      46       11%      3    21.1     0.93     20     16     10      2.22x              0%      1.00x   1.00x  0.45x
+12-07T13:11      0.7    31    15      31       15%      3    11.6     0.85     17     10      4      1.61x              0%      1.00x   1.00x  0.60x
+12-07T14:25      2.0    24    24      23       17%     22    -1.0     0.94      3     11     10      0.96x            100%      1.00x   1.00x  0.95x
+12-07T14:52      2.1    23     6      19       24%      6     5.3     0.62      9      5      9      1.25x              0%      1.00x   1.00x  0.72x
+12-07T16:44     13.2    22     5      21       11%      4   -13.2     0.75     22      0      0      0.58x              0%      1.00x   1.00x  1.00x
+12-07T16:45     14.1    54    29      52       14%      4   -14.0     0.70     12     14     28      0.56x             63%      1.00x   1.00x  1.00x
+12-07T16:51     17.5    23     6      22        8%      4   -17.5     0.95     14      9      0      0.50x              5%      1.00x   1.00x  1.00x
+12-07T16:57      1.5    21     3      19       22%      3    10.6     0.74      7      8      6      1.54x              0%      1.00x   1.00x  0.61x
+12-07T17:24     15.3    62    32      62        8%      5   -15.2     0.86     18     12     32      0.54x             77%      1.00x   1.00x  1.00x
+12-07T18:44     30.5    26     9      26       15%      2   -30.1     1.40     10     15      1      0.34x              7%      1.00x   1.00x  1.00x
+12-07T19:38      1.0    21     9      21       23%      3     6.4     0.62      2      5     14      1.32x            100%      1.00x   1.00x  0.77x
+12-07T21:06     18.8    20    10      20       19%      1   -18.8     1.09      9     11      0      0.48x             12%      1.00x   1.00x  1.00x
+12-07T21:10     30.1    51    18      51       11%      7   -30.0     1.16     12      9     30      0.34x             13%      1.00x   1.00x  1.00x
+12-07T21:19      0.5    98    70      75        5%     37    66.0     1.42     43     28     27      6.47x            100%      1.00x   1.00x  0.21x
+12-07T21:32     30.9    61    20      61        6%      4   -30.9     1.14     11     26     24      0.33x             56%      1.00x   1.00x  1.00x
+12-07T21:58     18.2    42    23      32       10%      7     3.6     1.33     13     20      9      1.12x              0%      1.00x   1.00x  0.44x
+
+== B. Creator bought 20+ HYPE: 27 launches · bought 1 s after launch · 17 doubled within 30 min (63%) · peaks measured from the price right after the creator's buy
+separate creator wallets: 27 · wallets with 2+ of these launches: 0 (covering 0 launches)
+  creator 0xff0fcc09…  launches 1  doubled 0  peaks 1.8
+  creator 0xe299b8a5…  launches 1  doubled 1  peaks 2.7
+  creator 0x7e69d6ac…  launches 1  doubled 1  peaks 2.9
+  creator 0x540346c6…  launches 1  doubled 0  peaks 1.9
+  creator 0xac343a99…  launches 1  doubled 1  peaks 2.7
+  creator 0x34a813d0…  launches 1  doubled 0  peaks 1.5
+  creator 0x4c76f5f6…  launches 1  doubled 1  peaks 7.1
+  creator 0x8bad570c…  launches 1  doubled 1  peaks 6.9
+creator sold inside 60 s: 17 of 27 · inside 30 min: 20 · sold 90%+ inside 30 min: 3 · median seconds to his first sale 8
+-- median of each fact: coins that doubled (17) · did not (10) · went 3x+ (6)
+  creator's buy HYPE                           doubled    30.06   not    29.45   3x+    30.15
+  outside buys in 60 s                         doubled    62.00   not    16.00   3x+    69.00
+  separate buyer wallets in 60 s               doubled    53.00   not    16.00   3x+    68.00
+  buys per wallet                              doubled     1.01   not     1.00   3x+     1.14
+  buys in seconds 0–10                         doubled    14.00   not    12.00   3x+    18.00
+  buys in the first 2 blocks                   doubled     1.00   not     0.00   3x+     1.00
+  sells in 60 s                                doubled    25.00   not     8.00   3x+    25.00
+  net HYPE in during 60 s                      doubled    27.81   not     0.31   3x+    54.86
+  price at 60 s ÷ launch price                 doubled     1.99   not     1.01   3x+     3.14
+  seconds to the creator's first sale          doubled     7.28   not    15.86   3x+     7.58
+  share the creator sold in 60 s               doubled     0.23   not     0.04   3x+     0.23
+  share the creator sold in 30 min             doubled     0.27   not     0.07   3x+     0.57
+  biggest wallet's share of what was bought    doubled     0.07   not     0.17   3x+     0.08
+launched UTC      creator-wallet  buy-HYPE  buys60 wallets snipers sells60  net60  price@60s  cr-first-sale  cr-sold-30min  → peak30  2x-after
+12-06T15:03  0xff0fcc09…      30.5      22      22       0       7  -30.4      0.34x           4 s            5%     1.77x    never
+12-06T15:07  0xe299b8a5…      30.6      76      76       0      26   27.8      1.91x           5 s           62%     2.68x     44 s
+12-06T17:35  0x7e69d6ac…      36.1      36      35       3      33   -3.8      0.91x          none            0%     2.91x    859 s
+12-06T18:57  0x540346c6…      29.5      60      55       3      33   24.2      1.79x         420 s            7%     1.90x    never
+12-06T19:14  0xac343a99…      29.4      58      53       2      32   25.9      1.85x          none            0%     2.73x     76 s
+12-06T21:25  0x34a813d0…      29.5      48      46       3      40    6.9      1.20x          none            0%     1.54x    never
+12-06T21:30  0x4c76f5f6…      29.0      80      80       0      19   32.0      2.10x           7 s           57%     7.10x     20 s
+12-06T23:04  0x8bad570c…      30.2      53      53       0      14   54.9      3.09x           8 s           60%     6.86x     49 s
+12-07T00:44  0xc7143003…      20.8      14      14       0       2   14.4      1.51x          none            0%     1.63x    never
+12-07T01:21  0xc19164b8…      31.0      69      68       0      16   56.5      3.14x           4 s           79%     5.79x     38 s
+12-07T04:50  0x35516315…      21.9      51      38       2      20   19.1      1.69x          none            0%     2.56x    566 s
+12-07T09:12  0x37c1814b…      25.3      11       8       0       8    6.0      1.19x          38 s          100%     1.42x    never
+12-07T09:14  0xec118e1f…      26.4      11      11       0      14   -7.0      0.81x          16 s          100%     1.54x    never
+12-07T09:47  0x5ccd82ff…      39.6       1       1       0       0    0.1      1.00x          none            0%     1.25x    never
+12-07T15:51  0xe6e71dd2…      34.6     142      94       1     106  247.6     17.82x           8 s            4%    24.51x      0 s
+12-07T16:38  0x737eff32…      28.8      95      95       2      34   37.2      2.32x           5 s           47%     2.85x     26 s
+12-07T17:04  0x68502e4d…      29.9      77      74       0      31   40.4      2.43x           8 s           64%     2.94x     49 s
+12-07T18:30  0x10d48681…      23.8      66      51       4      43   52.7      3.23x         127 s            3%     3.58x     38 s
+12-07T18:44  0x40d80203…      30.5      26      26       1       9  -30.1      0.34x           5 s            7%     2.00x     22 s
+12-07T20:01  0x28acea44…      20.6      69      57       3      41   25.8      1.99x           5 s           94%     2.10x    101 s
+12-07T20:32  0xb5764f78…      22.8      42      37       6      25    4.9      1.16x          none            0%     4.18x    103 s
+12-07T21:10  0x76559164…      30.1      51      51       0      18  -30.0      0.34x           7 s           13%     2.89x     36 s
+12-07T21:12  0x48495635…      28.9      16      16       0       6  -28.9      0.35x          11 s            4%     1.62x    never
+12-07T21:23  0xce72a9c2…      31.0      53      53       0      14  -31.0      0.33x          10 s           27%     2.00x     30 s
+12-07T21:32  0xcd78a3e5…      30.9      61      61       0      20  -30.9      0.33x          12 s           56%     1.93x    never
+12-07T21:32  0x949301f8…      39.2       4       3       0       0    0.3      1.01x        1472 s           13%     1.22x    never
+12-07T21:40  0xd393c22c…      30.9      62      62       0      18   43.4      2.54x          13 s           56%     2.96x     18 s
+
+done · rpc calls 1061 · 578 s
+finished 2026-12-07 23:56:37 UTC (exit 0)

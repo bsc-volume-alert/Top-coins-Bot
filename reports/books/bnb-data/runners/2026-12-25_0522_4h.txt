@@ -1,0 +1,34 @@
+job bnb3182 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-25 05:23:35 UTC
+TOP 5 RUNNERS · last 4 h to 05:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 57
+1. 讨徐檄文 · 21.64x (04:40 → high 05:21) · mc $3K → $64K · now 18.06x · vol $171K · 678 buyers · 44 min old · v2 · CAUGHT: PAPER — ×1 — momentum5+early +$1.08 (high 1.83x, NEW WALLETS: new-wallet buying faded (27 new · $650 in 3 min) and the price is 20% off its high) · 0x19c59040e965eacba64d169f75bf4dce9d947777
+   GMGN now: top 10 16.6% · bundlers 3.2% · snipers hold 0.0% · bots 32.1% · trap 5.8% · insiders/rats 0.3% · dev holds 0.0% · fresh 11.0% · holders 543
+   creator 0x04f6b4df: bought $372 · sold $0 · other launches 1418 · name/ticker "徐明星先生您拉黑的那个人也曾管 OKX 叫我们" / 讨徐檄文
+   buyers in the run (40 checked, $35456): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $33989 | EXPERIENCED wallets new to this coin 14 · $1467
+   X/Twitter: GMGN link dimmmm86/status/2136320798701060535
+   early snipers (first 3 blocks) 3 wallets $422
+2. LEMB · 9.17x (03:35 → high 03:57) · mc $4K → $40K · now 9.17x · vol $30K · 31 buyers · 1.8 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x4de9217f2e25f528faab54e4e50ba42246da7777
+   GMGN now: top 10 21.5% · bundlers 0.0% · snipers hold 0.2% · bots 14.9% · trap 12.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.5% · holders 115
+   creator 0x999df959: bought $1267 · sold $0 · other launches 5 · name/ticker "Lemb the Glow" / LEMB
+   buyers in the run (31 checked, $20258): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $17504 | EXPERIENCED wallets new to this coin 9 · $2754
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 7 wallets $1912
+3. 爷们 · 8.65x (02:24 → high 03:27) · mc $3K → $28K · now 4.20x · vol $72K · 41 buyers · 3.0 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x83828463eedb4c6a80c7aaaf2552efab760f7777
+   GMGN now: top 10 16.9% · bundlers 0.0% · snipers hold 0.0% · bots 25.7% · trap 0.6% · insiders/rats 0.0% · dev holds 0.0% · fresh 6.9% · holders 211
+   creator 0x511ff3ae: bought $46 · sold $0 · other launches 721 · name/ticker "爷们" / 爷们
+   buyers in the run (40 checked, $38635): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 28 · $36769 | EXPERIENCED wallets new to this coin 12 · $1866
+   X/Twitter: GMGN link Oxz1616231/status/2136286965977010292 · site [url]
+   early snipers (first 3 blocks) 4 wallets $234
+4. MarsCoin · 8.21x (02:34 → high 03:37) · mc $4K → $34K · now 2.23x · vol $62K · 65 buyers · 2.8 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x020a5f2459ccc6ac2616581cb73dc78807d47777
+   GMGN now: top 10 26.0% · bundlers 3.7% · snipers hold 0.0% · bots 10.0% · trap 4.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 10.1% · holders 56
+   creator 0x8037376e: bought $41 · sold $101 · other launches 1 · name/ticker "Lucky Penny" / MarsCoin
+   buyers in the run (40 checked, $27247): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $22191 | EXPERIENCED wallets new to this coin 16 · $5056
+   X/Twitter: GMGN link luckypennybnb · site [url]
+   early snipers (first 3 blocks) 7 wallets $2784
+5. Vault · 7.20x (03:59 → high 04:35) · mc $3K → $19K · now 1.52x · vol $51K · 85 buyers · 1.4 h old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x6bade5f37f790036538abed34390b264e2567777
+   GMGN now: top 10 13.4% · bundlers 0.0% · snipers hold 0.0% · bots 12.6% · trap 1.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.8% · holders 67
+   creator 0xfade4c78: bought $468 · sold $0 · other launches 1 · name/ticker "Vault" / Vault
+   buyers in the run (40 checked, $19374): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 14 · $17188 | EXPERIENCED wallets new to this coin 26 · $2186
+   X/Twitter: GMGN link vaultdotsh · site [url]
+   early snipers (first 3 blocks) 14 wallets $662
+
+finished 2026-12-25 05:23:47 UTC (exit 0)

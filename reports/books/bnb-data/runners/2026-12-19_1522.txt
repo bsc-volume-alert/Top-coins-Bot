@@ -1,0 +1,22 @@
+job bnb1961 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-19 15:22:53 UTC
+TOP 3 RUNNERS · last 1 h to 15:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 21
+1. 星星人 · 47.92x (15:11 → high 15:11) · mc $3K → $124K · now 13.74x · vol $172K · 1466 buyers · 11 min old · v2 · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0x079aefc609e2682ba3b19bbf38daf63a618c7777
+   GMGN now: top 10 4.9% · bundlers 0.2% · snipers hold 0.1% · bots 43.2% · trap 0.1% · insiders/rats 0.1% · dev holds 0.0% · fresh 0.9% · holders 1020
+   creator 0xf6d72f55: bought $9 · sold $0 · other launches 1 · name/ticker "星星人" / 星星人
+   buyers in the run (40 checked, $10206): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 8 · $2315 | EXPERIENCED wallets new to this coin 32 · $7891
+   X/Twitter: GMGN link twinklebnbx · site [url]
+   early snipers (first 3 blocks) 27 wallets $9520
+2. Destiny · 8.52x (14:25 → high 14:31) · mc $4K → $30K · now 3.48x · vol $129K · 46 buyers · 58 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xc666e5c91d3dd69ce38d271dd999c62e209f7777
+   GMGN now: top 10 20.9% · bundlers 13.6% · snipers hold 0.4% · bots 23.3% · trap 2.7% · insiders/rats 0.0% · dev holds 0.0% · fresh 12.6% · holders 170
+   creator 0x66697c92: bought $68 · sold $0 · other launches 36 · name/ticker "Destiny" / Destiny
+   buyers in the run (40 checked, $67127): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $64623 | EXPERIENCED wallets new to this coin 13 · $2505
+   X/Twitter: GMGN link wublockchain12
+   early snipers (first 3 blocks) 4 wallets $273
+3. Fsoul · 6.97x (14:48 → high 15:10) · mc $3K → $19K · now 3.47x · vol $62K · 53 buyers · 35 min old · flap · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0x410c436566de602735fce487de9cb5840ee07777
+   GMGN now: top 10 22.9% · bundlers 9.7% · snipers hold 4.5% · bots 22.1% · trap 4.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 11.6% · holders 150
+   creator 0x90497450: bought $91 · sold $0 · other launches 1 · name/ticker "Fsoul" / Fsoul
+   buyers in the run (40 checked, $31644): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $28789 | EXPERIENCED wallets new to this coin 18 · $2855
+   X/Twitter: GMGN link FsoulBSC/status/2134298797740302802 · site [url]
+   early snipers (first 3 blocks) 20 wallets $1354
+
+finished 2026-12-19 15:22:59 UTC (exit 0)

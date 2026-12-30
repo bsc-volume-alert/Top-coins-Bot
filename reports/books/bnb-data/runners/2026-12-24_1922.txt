@@ -1,0 +1,16 @@
+job bnb3081 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-24 19:22:24 UTC
+TOP 5 RUNNERS · last 1 h to 19:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 2
+1. PQA · 1.19x (18:22 → high 18:35) · mc $60K → $72K · now 1.12x · vol $24K · 101 buyers · 2.2 h old · v2 · CAUGHT: NO — signal refused — already bought 1 times today · 0x0dc7c94a5e0d912613682c10bb7183aecb137777
+   GMGN now: top 10 23.2% · bundlers 14.6% · snipers hold 2.6% · bots 43.4% · trap 8.4% · insiders/rats 0.9% · dev holds 2.2% · fresh 5.2% · holders 544
+   creator 0x844abf9b: bought $360 · sold $0 · other launches 1 · name/ticker "PQAGENTS" / PQA
+   buyers in the run (40 checked, $8292): RETURNING (bought this coin before) 20 · $6099 — of them EXISTING HOLDERS adding while still holding 20 · $6099 | FRESH new wallets 5 · $390 | EXPERIENCED wallets new to this coin 15 · $1803
+   X/Twitter: GMGN link CemBNB/status/2136121671157170668 · site [url]
+   early snipers (first 3 blocks) 7 wallets $793
+2. DONOR · 1.06x (18:23 → high 18:28) · mc $383K → $406K · now 0.74x · vol $38K · 94 buyers · 5.3 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x70e07d1f3b4b88c991d8a5825e99a9d17cac7777
+   GMGN now: top 10 16.3% · bundlers 25.5% · snipers hold 0.0% · bots 42.9% · trap 16.6% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.6% · holders 811
+   creator 0x90497450: bought $139 · sold $0 · other launches 1 · name/ticker "Donor" / DONOR
+   buyers in the run (40 checked, $9167): RETURNING (bought this coin before) 28 · $7519 — of them EXISTING HOLDERS adding while still holding 27 · $7513 | FRESH new wallets 4 · $33 | EXPERIENCED wallets new to this coin 8 · $1615
+   X/Twitter: GMGN link donordotcharity · site [url]
+   early snipers (first 3 blocks) 6 wallets $652
+
+finished 2026-12-24 19:22:33 UTC (exit 0)

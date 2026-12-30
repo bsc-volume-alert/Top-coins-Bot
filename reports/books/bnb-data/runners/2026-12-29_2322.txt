@@ -1,0 +1,22 @@
+job bnb4321 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-29 23:22:48 UTC
+TOP 5 RUNNERS · last 1 h to 23:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 3
+1. 一直绿 · 2.67x (23:07 → high 23:11) · mc $3K → $8K · now 1.74x · vol $15K · 40 buyers · 16 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xd8ca291151270372b02bdcb0cb556ee983257777
+   GMGN now: top 10 21.2% · bundlers 2.8% · snipers hold 6.5% · bots 1.5% · trap 2.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.4% · holders 272
+   creator 0x90497450: bought $321 · sold $0 · other launches 1 · name/ticker "2027一直绿" / 一直绿
+   buyers in the run (40 checked, $8399): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 23 · $7451 | EXPERIENCED wallets new to this coin 17 · $948
+   X/Twitter: GMGN link Stocktwits/status/2138029542308454474 · site [url]
+   early snipers (first 3 blocks) 5 wallets $474
+2. 币安骑士 · 1.95x (22:44 → high 22:57) · mc $3K → $5K · now 0.93x · vol $7K · 22 buyers · 38 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x3c22619ad820f49430fb8fa87edc678bee827777
+   GMGN now: top 10 3.1% · bundlers 0.0% · snipers hold 0.0% · bots 0.5% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 295
+   creator 0x90497450: bought $183 · sold $0 · other launches 1 · name/ticker "币安骑士" / 币安骑士
+   buyers in the run (22 checked, $3491): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 15 · $2974 | EXPERIENCED wallets new to this coin 7 · $518
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 1 wallets $183
+3. PQA · 1.37x (22:23 → high 23:08) · mc $249K → $340K · now 1.36x · vol $15K · 27 buyers · 126.3 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x0dc7c94a5e0d912613682c10bb7183aecb137777
+   GMGN now: top 10 26.0% · bundlers 3.7% · snipers hold 0.0% · bots 38.3% · trap 24.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.6% · holders 681
+   creator 0x844abf9b: bought $2753 · sold $0 · other launches 1 · name/ticker "PQAGENTS" / PQA
+   buyers in the run (28 checked, $9197): RETURNING (bought this coin before) 19 · $4695 — of them EXISTING HOLDERS adding while still holding 17 · $4409 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 9 · $4502
+   X/Twitter: GMGN link CemBNB/status/2136121671157170668 · site [url]
+   early snipers (first 3 blocks) 7 wallets $793
+
+finished 2026-12-29 23:22:59 UTC (exit 0)

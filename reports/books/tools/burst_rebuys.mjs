@@ -1,0 +1,6 @@
+// READ-ONLY: first buys vs re-buys (2nd/3rd buy of the same coin that UTC day) — results by period.
+import { readFileSync } from "node:fs";
+const T = readFileSync("/root/burst/data/trades.jsonl", "utf8").split("\n").map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((t) => t && !t.paper && Number.isFinite(t.pnl)).sort((a, b) => (a.fillT || a.t) - (b.fillT || b.t));
+const seen = new Map(); for (const t of T) { const k = t.mint + new Date(t.fillT || t.t).toISOString().slice(0, 10); t._n = (seen.get(k) || 0) + 1; seen.set(k, t._n); }
+const P = [["since 16 Dec 10:14 (re-buys allowed)", "2026-12-16T10:14:00Z", "2026-12-18T00:00:00Z"], ["16 Dec 10:14 → 17 Dec 02:00", "2026-12-16T10:14:00Z", "2026-12-17T02:00:00Z"], ["17 Dec 02:00 → now", "2026-12-17T02:00:00Z", "2026-12-18T00:00:00Z"]];
+for (const [lab, a, b] of P) { const A = T.filter((t) => (t.fillT || t.t) >= Date.parse(a) && (t.fillT || t.t) < Date.parse(b)); for (const [k, f] of [["FIRST buys", (t) => t._n === 1], ["2nd buys", (t) => t._n === 2], ["3rd+ buys", (t) => t._n >= 3]]) { const S = A.filter(f); console.log(`${lab} · ${k}: ${S.length} trades · won ${S.filter((t) => t.pnl > 0).length} · ${S.reduce((s, t) => s + t.pnl, 0).toFixed(4)} SOL · 2x+ while held ${S.filter((t) => t.high / t.entry >= 2).length}`); } }

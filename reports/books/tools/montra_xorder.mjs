@@ -1,0 +1,22 @@
+// READ-ONLY: WHEN did a watched person follow each coin? X gives no follow date, but the follow list is newest first and every account in it has a creation date.
+// So for each coin account in the list: the follow cannot be older than the newest account-creation date among everything followed BEFORE it (and the coin account's own creation),
+// and it cannot be later than our first reading of the list. Prints that window next to the coin's launch date. Reads the twitterapi.io key from x.key, never prints it.
+// usage: <id> montra_xorder.mjs DB <watched handle> [watched handle…] (up to 3; newest 600 follows of each)
+import { readFileSync } from "node:fs";
+const DIR = process.env.MONTRA_DIR || "/root/montra-data", J = (f) => { try { return JSON.parse(readFileSync(`${DIR}/${f}`, "utf8")); } catch { return null; } }, low = (s) => String(s || "").toLowerCase();
+let xk = ""; try { xk = readFileSync(`${DIR}/x.key`, "utf8"); } catch {} xk = xk.replace(/\x1b\[[0-9;]*[~A-Za-z]/g, "").replace(/[^\x21-\x7e]/g, ""); if (!xk) { console.log("NO X KEY ON THE SERVER"); process.exit(0); }
+const TOP = J("top.json") || {}, XW = J("xwatch.json") || {}, S = J("state.json") || {}; let spent = 0;
+const handle = (s) => { let t = String(s || "").trim(); if (!t) return ""; t = t.replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//i, "").replace(/^@/, ""); const seg = t.split(/[/?#]/); return /^[A-Za-z0-9_]{1,15}$/.test(seg[0]) && !/^(i|search|hashtag|home|intent)$/i.test(seg[0]) ? seg[0] : ""; };
+const coinBy = new Map(); for (const c of TOP.list || []) { const h = low(handle(c.tw)); if (h && !coinBy.has(h)) coinBy.set(h, c); } const teamBy = new Map(); for (const [ch, v] of Object.entries(XW.coin || {})) for (const t of v.team || []) teamBy.set(low(t.h), ch);
+const k$ = (x) => (x >= 1e6 ? "$" + (x / 1e6).toFixed(2) + "M" : "$" + (x / 1e3).toFixed(0) + "K"), dt = (t) => (t ? new Date(t).toISOString().slice(5, 16).replace("T", " ") : "?"), ORG = /@(ascendlaunch|montraxyz|tradeevermor|quoted_xyz|enter_elysium)([^a-z0-9_]|$)/;
+for (const w of process.argv.slice(3, 6).filter((h) => /^[A-Za-z0-9_]{1,15}$/.test(h))) { const list = []; let cur = "";
+  for (let p = 0; p < 3; p++) { const r = await fetch(`https://api.twitterapi.io/twitter/user/followings?${new URLSearchParams({ userName: w, pageSize: "200", cursor: cur })}`, { headers: { "X-API-Key": xk }, signal: AbortSignal.timeout(25000) }), j = await r.json().catch(() => null), arr = j?.followings; if (!Array.isArray(arr)) break; spent += arr.length >= 200 ? arr.length : arr.length >= 100 ? 2 * arr.length : Math.max(15, 3 * arr.length); list.push(...arr); if (!j.has_next_page || !j.next_cursor) break; cur = j.next_cursor; }
+  const first = XW.acc?.[low(w)]?.full ? new Date(XW.acc[low(w)].full * 1000).toISOString().slice(5, 16).replace("T", " ") : "8 Dec evening";
+  console.log(`\n===== @${w} — newest ${list.length} follows read · our first full reading of this list: ${first} UTC (anything listed was followed before then unless marked)`);
+  // newest creation date among everything followed earlier (= at a later position)
+  const made = list.map((u) => Date.parse(u.createdAt || u.created_at || "") || 0), floor = new Array(list.length).fill(0); let mx = 0; for (let i = list.length - 1; i >= 0; i--) { floor[i] = Math.max(mx, made[i]); mx = Math.max(mx, made[i]); }
+  let n = 0; for (let i = 0; i < list.length; i++) { const u = list[i], h = low(u.userName), c = coinBy.get(h), tm = teamBy.get(h), bio = String(u.description || "").replace(/\s+/g, " "), looks = !c && !tm && (/0x[0-9a-fA-F]{40}/.test(bio) || ORG.test(low(bio))); if (!c && !tm && !looks) continue; n++;
+    const born = c?.born ? c.born * 1000 : 0, verdict = !born ? "" : floor[i] > born + 3600e3 ? ` → followed AFTER the coin launched (at least ${((floor[i] - born) / 3600e3).toFixed(0)} h after)` : ` → could have been before or after launch (the window starts ${((born - floor[i]) / 3600e3).toFixed(0)} h before launch)`;
+    console.log(`  #${String(i + 1).padStart(3)} @${String(u.userName).padEnd(16)} ${c ? `COIN ${c.sym} · ${k$(c.mc)} · ${c.pad || "?"} · launched ${dt(born)}` : tm ? `TEAM of @${tm}` : "looks like a coin/project (not in the top 50)"} · X account created ${dt(made[i])} · ${u.followers} followers · followed no earlier than ${dt(floor[i])}${verdict}${looks ? ` · "${bio.slice(0, 80)}"` : ""}`); }
+  console.log(`  ${n} coin / team / project accounts among the newest ${list.length} follows`); }
+console.log(`\ncredits used about ${spent} ($${(spent / 100000).toFixed(3)})`);

@@ -1,0 +1,75 @@
+TOP 2 RUNNERS · last 12 h to 01:38 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 107
+1. 喜羊羊 · 56.79x (14:52 → high 14:59) · mc $9K → $494K · now 0.17x · vol $63K · 169 buyers · 10.8 h old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x79d032d74511ae7dd55e7c07551ee4cde5e77777
+   GMGN now: top 10 0.3% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 57
+   creator 0x208ebe99: bought $6915 · sold $0 · other launches 3 · name/ticker "喜羊羊" / 喜羊羊
+   buyers in the run (40 checked, $8687): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 6 · $609 | EXPERIENCED wallets new to this coin 34 · $8077
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 26 wallets $8002
+2. ONE · 35.18x (13:39 → high 14:11) · mc $3K → $117K · now 4.46x · vol $531K · 1340 buyers · 12.2 h old · v2 · CAUGHT: YES · 0xb233b23f32dd826626bae6c995ddf3c0b6007777
+   GMGN now: top 10 18.2% · bundlers 6.7% · snipers hold 0.6% · bots 32.9% · trap 1.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 7.1% · holders 380
+   creator 0x452b7ee6: bought $384 · sold $0 · other launches 1 · name/ticker "ONE PIECE" / ONE
+   buyers in the run (40 checked, $22921): RETURNING (bought this coin before) 14 · $17518 — of them EXISTING HOLDERS adding while still holding 7 · $10690 | FRESH new wallets 10 · $2981 | EXPERIENCED wallets new to this coin 16 · $2422
+   X/Twitter: GMGN link AlfrediaSa70262/status/2133191495230627981
+   early snipers (first 3 blocks) 5 wallets $2735
+
+3. SFM · 24.31x (00:51 → high 01:10) · mc $3K → $67K · now 15.39x · vol $78K · 298 buyers · 42 min old · v2 · CAUGHT: NO — refused at the buy checks — coin tax 10.0% (max 3%) · 0xd7ab9513476ec7f2a27b1d5965ddcfe771637777
+   GMGN now: top 10 18.5% · bundlers 18.6% · snipers hold 2.2% · bots 54.7% · trap 14.6% · insiders/rats 5.7% · dev holds 2.2% · fresh 12.7% · holders 274
+   creator 0x9bae4f7e: bought $60 · sold $0 · other launches 1 · name/ticker "SAFEMOON" / SFM
+   buyers in the run (40 checked, $19522): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 20 · $18636 | EXPERIENCED wallets new to this coin 20 · $886
+   X/Twitter: GMGN link SAFEMOON_ON_BSC · site [url]
+   early snipers (first 3 blocks) 1 wallets $60
+4. NIUNIU · 18.30x (15:17 → high 15:35) · mc $3K → $46K · now 1.33x · vol $175K · 498 buyers · 10.3 h old · v2 · CAUGHT: NO — signal refused — day-loss limit · 0x295339d688c22ac33ccd34f36175c9c7bc4e7777
+   GMGN now: top 10 20.7% · bundlers 0.6% · snipers hold 0.0% · bots 7.9% · trap 1.7% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.6% · holders 130
+   creator 0x10fc4ec8: bought $143 · sold $668 · other launches 1 · name/ticker "牛牛" / NIUNIU
+   buyers in the run (40 checked, $24010): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 23 · $18238 | EXPERIENCED wallets new to this coin 17 · $5772
+   X/Twitter: GMGN link getniuniu · site [url]
+   early snipers (first 3 blocks) 5 wallets $596
+5. HOLD · 12.68x (21:23 → high 22:12) · mc $3K → $35K · now 0.69x · vol $53K · 115 buyers · 4.2 h old · v2 · CAUGHT: NO — refused at the buy checks — coin tax 4.0% (max 3%) · 0x3e4ae991ac1a0b9af5c7676a1774e6a96d037777
+   GMGN now: top 10 11.5% · bundlers 3.3% · snipers hold 0.0% · bots 7.4% · trap 0.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.5% · holders 54
+   creator 0x374dd269: bought $299 · sold $0 · other launches 20 · name/ticker "HOLD" / HOLD
+   buyers in the run (40 checked, $20274): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 23 · $18810 | EXPERIENCED wallets new to this coin 17 · $1464
+   X/Twitter: GMGN link cz_binance/status/1359529612024270851
+   early snipers (first 3 blocks) 3 wallets $326
+6. 喜羊羊 · 11.56x (14:47 → high 14:49) · mc $9K → $100K · now 0.17x · vol $29K · 110 buyers · 10.8 h old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0xa579f794b76d31622d8dad14c07e7625591e7777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 0.1% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 33
+   creator 0x208ebe99: bought $6913 · sold $0 · other launches 3 · name/ticker "喜羊羊" / 喜羊羊
+   buyers in the run (40 checked, $9016): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 7 · $241 | EXPERIENCED wallets new to this coin 33 · $8775
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 26 wallets $7644
+7. CARDS · 11.22x (00:50 → high 01:27) · mc $4K → $42K · now 11.22x · vol $51K · 44 buyers · 44 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x03a5df0cec593787cbf55b7bb47b1603060d7777
+   GMGN now: top 10 22.0% · bundlers 21.9% · snipers hold 0.0% · bots 38.5% · trap 9.6% · insiders/rats 1.1% · dev holds 0.0% · fresh 14.1% · holders 162
+   creator 0x157a9d2a: bought $200 · sold $0 · other launches 1 · name/ticker "Oncards" / CARDS
+   buyers in the run (40 checked, $28851): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $26192 | EXPERIENCED wallets new to this coin 16 · $2659
+   X/Twitter: GMGN link OnCardsBNB · site [url]
+   early snipers (first 3 blocks) 3 wallets $295
+8. ONE · 9.15x (13:58 → high 14:00) · mc $3K → $26K · now 0.59x · vol $75K · 297 buyers · 11.6 h old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x2d0d1a9374a3e46ca9ee53ab8c28ba5bdd1c7777
+   GMGN now: top 10 7.9% · bundlers 0.0% · snipers hold 6.0% · bots 3.3% · trap 2.1% · insiders/rats 2.1% · dev holds 0.0% · fresh 0.0% · holders 42
+   creator 0xa5fdaff3: bought $511 · sold $0 · other launches 2552 · name/ticker "ONE PIECE" / ONE
+   buyers in the run (40 checked, $23551): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 21 · $19922 | EXPERIENCED wallets new to this coin 19 · $3629
+   X/Twitter: GMGN link AaronOnecallpe/status/2133199919456346572
+   early snipers (first 3 blocks) 1 wallets $511
+9. 最牛逼的不打羊 · 8.28x (13:34 → high 18:00) · mc $3K → $23K · now 3.78x · vol $32K · 53 buyers · 12.0 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x6d2d51e04fa66b92267273fb32ef8d5d29ea7777
+   GMGN now: top 10 10.8% · bundlers 0.0% · snipers hold 1.1% · bots 0.4% · trap 11.7% · insiders/rats 0.2% · dev holds 1.1% · fresh 5.8% · holders 81521
+   creator 0x90497450: bought $209 · sold $0 · other launches 1 · name/ticker "NOI不打羊" / 最牛逼的不打羊
+   buyers in the run (40 checked, $20209): RETURNING (bought this coin before) 2 · $12116 — of them EXISTING HOLDERS adding while still holding 1 · $2256 | FRESH new wallets 12 · $6978 | EXPERIENCED wallets new to this coin 26 · $1115
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 3 wallets $282
+10. SpaceChip · 8.24x (20:52 → high 21:48) · mc $4K → $32K · now 1.62x · vol $116K · 53 buyers · 4.7 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x06b2af596ffdefd98c4292990244f2907b4f7777
+   GMGN now: top 10 15.8% · bundlers 2.2% · snipers hold 0.0% · bots 8.9% · trap 0.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.8% · holders 92
+   creator 0xcb713821: bought $95 · sold $79 · other launches 367 · name/ticker "SpaceChip" / SpaceChip
+   buyers in the run (40 checked, $57176): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $51909 | EXPERIENCED wallets new to this coin 14 · $5267
+   X/Twitter: GMGN link tradfi/status/2133304340563857754
+   early snipers (first 3 blocks) 1 wallets $95
+11. 人生不打羊 · 7.70x (14:04 → high 14:41) · mc $3K → $20K · now 1.59x · vol $46K · 32 buyers · 11.5 h old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xd31e43089f86bee42f3fbd9663dd8cefd9717777
+   GMGN now: top 10 14.3% · bundlers 0.0% · snipers hold 0.0% · bots 0.1% · trap 1.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.7% · holders 42645
+   creator 0x90497450: bought $213 · sold $0 · other launches 1 · name/ticker "行情有起伏，人生不打羊。" / 人生不打羊
+   buyers in the run (32 checked, $25925): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 23 · $25609 | EXPERIENCED wallets new to this coin 9 · $316
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 5 wallets $367
+12. 未央央 · 6.72x (00:14 → high 00:53) · mc $3K → $17K · now 3.37x · vol $30K · 33 buyers · 1.3 h old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x421505b0319bd66750307a911bf506df4ead7777
+   GMGN now: top 10 18.1% · bundlers 0.0% · snipers hold 0.0% · bots 4.3% · trap 1.4% · insiders/rats 0.8% · dev holds 0.0% · fresh 6.2% · holders 20582
+   creator 0x90497450: bought $86 · sold $0 · other launches 3 · name/ticker "2027春晚吉祥物703470797" / 未央央
+   buyers in the run (33 checked, $17328): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $16871 | EXPERIENCED wallets new to this coin 11 · $457
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 3 wallets $132
+

@@ -1,0 +1,11 @@
+// READ-ONLY (15 Dec 00:15, ChatGPT review point 3): for every failed-sale incident today, was PumpSwap already trading while our sale was stuck?
+// Uses the bot's own feed prints for held coins (data/path.jsonl, every swap with its venue: curve / amm) and orders.jsonl.
+import { readFileSync } from "node:fs"; const D = "/root/burst/data/", day0 = Date.parse(process.argv.find((x) => /^\d{4}-\d\d-\d\d$/.test(x)) || "2026-12-14");
+const rd = (f, keep) => { const out = []; try { for (const l of readFileSync(D + f, "utf8").split("\n")) { if (!l || (keep && !keep(l))) continue; try { out.push(JSON.parse(l)); } catch {} } } catch {} return out; };
+const O = rd("orders.jsonl").filter((o) => o.t >= day0 && o.t < day0 + 864e5), T = rd("trades.jsonl"), uk = (t) => (t ? new Date(t).toISOString().slice(11, 19) : "—");
+const inc = new Map(); for (const o of O) if (/SALE FAILED/.test(o.result || "") && !inc.has(o.mint)) inc.set(o.mint, o.t);
+const mints = new Set(inc.keys()), P = rd("path.jsonl", (l) => [...mints].some((m) => l.includes(m)));
+for (const [m, t0] of inc) { const firstErr = O.find((o) => o.mint === m && /6005/.test(o.why || "") ), ok = O.find((o) => o.mint === m && o.action === "sell" && o.result === "submitted" && o.t > t0), tr = T.find((t) => t.mint === m && (t.settledT || 0) > t0);
+  const pp = P.filter((x) => x.mint === m && (x.ev || x.t) >= (firstErr?.t || t0) - 600e3 && (x.ev || x.t) <= (ok?.t || t0 + 900e3) + 60e3).sort((a, b) => (a.ev || a.t) - (b.ev || b.t));
+  const lastCurve = pp.filter((x) => x.venue === "curve").at(-1), firstAmm = pp.find((x) => x.venue === "amm"), ammStuck = pp.filter((x) => x.venue === "amm" && (x.ev || x.t) >= (firstErr?.t || t0) && (x.ev || x.t) < (ok?.t || Infinity));
+  console.log(`${tr?.sym || m.slice(0, 8)} · first 6005 ${uk(firstErr?.t)} · our sale sent ${uk(ok?.t)} (${ok && firstErr ? Math.round((ok.t - firstErr.t) / 1000) + " s" : "?"}) · last CURVE trade ${uk(lastCurve?.ev || lastCurve?.t)} · first PUMPSWAP trade ${uk(firstAmm?.ev || firstAmm?.t)} · PumpSwap trades by others while we were stuck: ${ammStuck.length} (${ammStuck.filter((x) => !x.buy).length} sells) · gap first PumpSwap → our sale ${firstAmm && ok ? Math.round((ok.t - (firstAmm.ev || firstAmm.t)) / 1000) + " s" : "?"}`); }

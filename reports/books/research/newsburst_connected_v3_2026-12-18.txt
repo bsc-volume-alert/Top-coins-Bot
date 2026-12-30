@@ -1,0 +1,77 @@
+job kq1146v · burst_hconn.mjs DB hub50 · started 2026-12-18 07:25:40 UTC
+CONNECTED WALLETS v3 · hub = fan-out > 50 (as of each buy) · funding lookups 32500
+coins 400 · coverage {"ok":393,"start-unproven":6,"no-confirmed-peak":1} · scored 393 (≥2x 123, 5x+ 34) · ≥70% usable funding in pre5 and post2: 246
+buyers −5…0 min: 14672 → private 8939, hub 2396, program-only (swap proceeds) 35, unknown 0, failed/not yet looked up 3302
+buyers 0…+2 min: 11911 → private 7673, hub 2164, program-only 35, unknown 0, failed/not yet 2039
+
+== AUC ≥2x vs not | 5x+ vs not — coins with ≥70% usable funding (246); 0.5 = no signal
+0.515  0.576  pre5_n
+0.524  0.478  pre5_traced
+0.495  0.584  pre5_private
+0.602  0.583  pre5_hub
+0.478  0.485  pre5_programOnly
+0.500  0.500  pre5_unknown
+0.521  0.571  pre5_groups
+0.525  0.575  pre5_effN
+0.516  0.557  pre5_connected
+0.495  0.530  pre5_connShare
+0.468  0.408  pre5_largestSolShare
+0.553  0.541  pre5_fundedByBuyer
+0.497  0.484  pre5_devLinked
+0.529  0.573  pre5_indepTraced
+0.467  0.576  last1_n
+0.521  0.483  last1_traced
+0.447  0.576  last1_private
+0.554  0.567  last1_hub
+0.485  0.482  last1_programOnly
+0.500  0.500  last1_unknown
+0.476  0.567  last1_groups
+0.500  0.588  last1_effN
+0.461  0.536  last1_connected
+0.450  0.510  last1_connShare
+0.495  0.397  last1_largestSolShare
+0.520  0.525  last1_fundedByBuyer
+0.491  0.486  last1_devLinked
+0.485  0.571  last1_indepTraced
+0.625  0.692  post2_n
+0.416  0.414  post2_traced
+0.616  0.681  post2_private
+0.645  0.683  post2_hub
+0.585  0.562  post2_programOnly
+0.500  0.500  post2_unknown
+0.627  0.689  post2_groups
+0.619  0.677  post2_effN
+0.592  0.602  post2_connected
+0.527  0.527  post2_connShare
+0.396  0.320  post2_largestSolShare
+0.590  0.633  post2_fundedByBuyer
+0.506  0.519  post2_devLinked
+0.628  0.696  post2_indepTraced
+
+== earlier buyer funded a later buyer (post2), all scored coins, by outcome
+  a dead: 14/119 (11.8%)
+  b 1.2-1.5: 14/99 (14.1%)
+  c 1.5-2: 7/52 (13.5%)
+  d 2-3: 10/58 (17.2%)
+  e 3-5: 7/31 (22.6%)
+  f 5x+: 14/34 (41.2%)
+  5x+ vs dead: Fisher exact two-sided p = 0.000
+  ≥2x 31/123 vs <2x 35/270: p = 0.004
+
+== PUMP TYPES (initiators −5 min → fill; follow-on 0 → +2 min) — outcomes, all scored coins
+type | coins | ≥2x | 5x+ | median reach | median min to peak | median low before peak | our P&L sum | median P&L | creator sold SOL 0–10 min (median) | median initiators traced | median independent follow-on
+A independent | 287 | 102 | 30 | 1.52 | 8 | 0.88 | -0.418 | -0.0088 | 0 | 17 | 13
+B connected→independent | 16 | 3 | 1 | 1.16 | 2.4 | 0.94 | -0.105 | -0.0041 | 0 | 14 | 16
+C connected only | 14 | 2 | 0 | 1.06 | 2.9 | 0.99 | -0.143 | -0.0057 | 0 | 18 | 2
+D dev-linked | 7 | 2 | 0 | 1.43 | 1.3 | 0.93 | -0.182 | -0.0326 | 19.25 | 19 | 43
+low coverage | 69 | 14 | 3 | 1.27 | 1.8 | 0.91 | -0.427 | -0.0086 | 0 | 5 | 7
+
+== medians by outcome group (identical depth for losers and winners)
+group | coins | pre5_n | pre5_traced | pre5_effN | pre5_connShare | pre5_devLinked | last1_n | post2_n | post2_traced | post2_effN | post2_connShare | post2_indepTraced | post2_hub | post2_programOnly | creatorSoldSol10
+a dead | 119 | 18 | 1 | 6.1 | 0.02 | 0 | 11 | 8 | 1 | 3 | 0 | 5 | 1 | 0 | 0
+b 1.2-1.5 | 99 | 17 | 1 | 5.6 | 0 | 0 | 10 | 17 | 1 | 3.9 | 0 | 11 | 2 | 0 | 0
+c 1.5-2 | 52 | 25 | 1 | 9.2 | 0.02 | 0 | 12 | 21 | 1 | 7.4 | 0 | 15 | 3 | 0 | 0
+d 2-3 | 58 | 18 | 1 | 7 | 0.05 | 0 | 8 | 24 | 1 | 7.2 | 0 | 15 | 4 | 0 | 0
+e 3-5 | 31 | 16 | 1 | 6 | 0 | 0 | 10 | 19 | 1 | 7 | 0.04 | 11 | 3 | 0 | 0
+f 5x+ | 34 | 25 | 1 | 10 | 0.07 | 0 | 14 | 34 | 1 | 11.9 | 0.06 | 26 | 8 | 0 | 0
+finished 2026-12-18 07:26:46 UTC (exit 0)

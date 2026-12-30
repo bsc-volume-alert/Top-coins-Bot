@@ -1,0 +1,207 @@
+job bnb0930 · bnb_remote.mjs DB botstatus 159.223.121.179 · started 2026-12-17 05:21:29 UTC
+{
+ "version": "bnb-0.1.0",
+ "mode": "ARMED — real orders",
+ "at": "2026-12-17T05:21:28.923Z",
+ "upMin": 721,
+ "bnbUsd": 434.05,
+ "feed": {
+  "blocks": 96107,
+  "live": 96088,
+  "history": 19,
+  "liveAgeMs": {
+   "p50": 200,
+   "p95": 550,
+   "p99": 700
+  },
+  "behind": 0,
+  "reorgs": 0,
+  "retries": 3795,
+  "errors": {
+   "notready": 3728,
+   "rate": 48,
+   "http429": 15,
+   "error": 4
+  },
+  "csHealthy": true,
+  "csDrops": 7,
+  "csStalls": 7,
+  "alcBlocks": 99,
+  "fallbackOn": false,
+  "fallbackMs": 21036,
+  "lastBlock": 139816351,
+  "lastEmitAgoMs": 289
+ },
+ "usage": {
+  "chainstackRequests": 126569,
+  "alchemyCU": 12190,
+  "publicnode": 0,
+  "errors": {
+   "cs": 22
+  }
+ },
+ "decoded": {
+  "flap": {
+   "buy": 70963,
+   "sell": 50385,
+   "create": 3767,
+   "curve": 3767,
+   "thresh": 3767,
+   "version": 3767,
+   "quote": 3767,
+   "migrator": 3767,
+   "tax": 3757,
+   "grad": 10
+  },
+  "v2": 983635,
+  "bad": 0,
+  "unknownFlap": {
+   "0x115c78ad17c4763fb97bca94f3e59dc8cb2e59c9d3862f24a694ec401200f562": 10,
+   "0xb4aa5d6b2390b2b8892ff84cb0ef9a64e969e1af22d049fa61cc2cf66c6ab7bd": 7,
+   "0x4c35e20d1e9bce377c7d9ec1572d934e46d62961f4da8af5beb8002d5906742d": 10
+  }
+ },
+ "trades": {
+  "trades": 121338,
+  "usd": 3622887.791794548,
+  "unpriced": 13200,
+  "untrusted": 10509,
+  "unknownQuote": 2691,
+  "creates": 3767,
+  "grads": 10,
+  "v2tracked": 223111,
+  "perMin": []
+ },
+ "tokens": {
+  "known": 83759,
+  "seenCreated": 82325,
+  "quoteKnown": 82325,
+  "graduated": 392
+ },
+ "fastCoins": [
+  {
+   "token": "0x2103cb32ef27500f8c26af50164b96c6102c7777",
+   "sym": "VIRUS",
+   "vol5m": 1972,
+   "buyers5m": 18,
+   "mcUsd": 1889925
+  },
+  {
+   "token": "0x42779a735fda4590d4f3e6557b3592ec30847777",
+   "sym": "猫耳朵",
+   "vol5m": 1397,
+   "buyers5m": 8,
+   "mcUsd": 3442
+  },
+  {
+   "token": "0xce462bd8f49f2cef96c864cc12df67241ed07777",
+   "sym": "瑞士卷",
+   "vol5m": 1397,
+   "buyers5m": 9,
+   "mcUsd": 3509
+  },
+  {
+   "token": "0x63d45215c9806040d97d11764610a1c374c77777",
+   "sym": "羊来运转",
+   "vol5m": 1391,
+   "buyers5m": 4,
+   "mcUsd": 2518
+  },
+  {
+   "token": "0xce86a962c26521ae637e2e6f3a08837ee6f27777",
+   "sym": "SFG",
+   "vol5m": 1365,
+   "buyers5m": 7,
+   "mcUsd": 207308
+  }
+ ],
+ "reorgs": [],
+ "engine": {
+  "signals": 122,
+  "eligible": 15,
+  "blocked": {
+   "already bought 1 times today": 10,
+   "coin under 30 min old": 75,
+   "book suspended: classic (owner 15 Dec — signal recorded, not bought, not passed to another book)": 17,
+   "book suspended: momentum5 (owner 16 Dec 15:49 — signal recorded, not bought, not passed to another book)": 5
+  },
+  "coins": 78,
+  "ready": true
+ },
+ "applyErrors": {
+  "n": 0,
+  "last": null
+ },
+ "trader": {
+  "armed": true,
+  "paused": null,
+  "bal": 0.1023792492293479,
+  "address": "0xab915b2c2d13aeffe568be36b4171ecf65ac3916",
+  "dayPnl": -0.0955250598909945,
+  "open": null,
+  "isolated": null,
+  "isolateOn": false,
+  "opens": [],
+  "slots": 5
+ },
+ "gmgn": {
+  "ok": 3,
+  "fail": 0,
+  "lastErr": null,
+  "lastMs": 142,
+  "lastAt": 1797484524236,
+  "key": true
+ },
+ "x": {
+  "calls": 1440,
+  "posts": 5,
+  "links": 6,
+  "errors": 1,
+  "lastErr": "The operation was aborted due to timeout",
+  "lastOk": 1797484861398,
+  "day": "2026-12-17",
+  "usd": 0.09659999999999898,
+  "paused": null,
+  "stream": "connected",
+  "streamSince": 1797483579214,
+  "streamLast": 1797484876373,
+  "lastPostDelayMs": 30823,
+  "streamDrops": 4,
+  "watching": [
+   "cz_binance",
+   "heyibinance",
+   "binance",
+   "BNBCHAIN",
+   "_RichardTeng",
+   "fourdotmemezh",
+   "four_meme_",
+   "flap_sh",
+   "yzilabs",
+   "BinanceWallet"
+  ]
+ }
+}
+
+finished 2026-12-17 05:21:30 UTC (exit 0)
+job bnb0931 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-17 05:23:48 UTC
+TOP 3 RUNNERS · last 1 h to 05:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 10
+1. 未央央 · 36.17x (04:39 → high 04:39) · mc $9K → $327K · now 19.54x · vol $19K · 50 buyers · 44 min old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0xfce97c838345889b7fa1200e11be4bbb18e67777
+   GMGN now: top 10 65.8% · bundlers 65.2% · snipers hold 74.2% · bots 5.7% · trap 25.0% · insiders/rats 0.0% · dev holds 60.0% · fresh 65.2% · holders 1461
+   creator 0xf9856733: bought $7226 · sold $0 · other launches 1 · name/ticker "羊年春晚吉祥物" / 未央央
+   buyers in the run (40 checked, $10309): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 4 · $1761 | EXPERIENCED wallets new to this coin 36 · $8549
+   X/Twitter: no X link on GMGN · telegram yes
+   early snipers (first 3 blocks) 20 wallets $9434
+2. 雪球2027 · 3.77x (05:05 → high 05:22) · mc $3K → $11K · now 3.46x · vol $12K · 31 buyers · 18 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x3bf733d8a2157b74409f5a579926eeaae0117777
+   GMGN now: top 10 18.4% · bundlers 0.7% · snipers hold 0.7% · bots 14.6% · trap 5.3% · insiders/rats 0.6% · dev holds 0.0% · fresh 13.0% · holders 6204
+   creator 0x90497450: bought $521 · sold $0 · other launches 1 · name/ticker "雪球2027基于智能合约的双向通缩永续销毁机制" / 雪球2027
+   buyers in the run (31 checked, $7572): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 21 · $7035 | EXPERIENCED wallets new to this coin 10 · $537
+   X/Twitter: GMGN link xueqiubsc1 · telegram yes
+   early snipers (first 3 blocks) 7 wallets $1542
+3. 丫丫 · 3.03x (05:00 → high 05:07) · mc $3K → $8K · now 1.02x · vol $13K · 28 buyers · 23 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x7b2ed33ead2304571f0e62125114a9edacdd7777
+   GMGN now: top 10 4.0% · bundlers 0.0% · snipers hold 0.0% · bots 2.2% · trap 0.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.1% · holders 16
+   creator 0xdd09e1cd: bought $130 · sold $0 · other launches 28 · name/ticker "紫霞仙子丫丫" / 丫丫
+   buyers in the run (28 checked, $6865): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 19 · $5849 | EXPERIENCED wallets new to this coin 9 · $1016
+   X/Twitter: GMGN link i/status/2133426983451447686
+   early snipers (first 3 blocks) 3 wallets $347
+
+finished 2026-12-17 05:23:52 UTC (exit 0)

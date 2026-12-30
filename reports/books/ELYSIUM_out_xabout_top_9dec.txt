@@ -1,0 +1,67 @@
+job xa194156 · montra_xabout.mjs DB 50 · started 2026-12-09 19:42:49 UTC
+top list saved 19:42 UTC · coins with their own X account read: 39
+   coin        mkt cap  age X account         account made based in               connects via               name changes · note
+   MONTRA      $15.37M  29d @MontraXYZ        2026-09-23   United Kingdom         Web                         0           · account made 47 d before the coin · a watched person's own account
+   ICE          $3.35M  10d @Icebergdotcash   2025-09-12   Europe                 Web                         3           · account made 442 d before the coin
+   LiquidV      $1.21M  29d @liquidvxyz       2026-11-08   United States          United States App Store     0           · account made 2 d before the coin
+   BLOB         $1.04M  30d @blobthemascot    2026-12-07   United States          United States App Store     5           · account made 28 d AFTER the coin
+   HI            $977K  29d @HyperFlow_fun    2025-04-22   Australasia            Australasia App Store       1           · account made 567 d before the coin
+   e/acc         $528K  33d @eacc_coin        2026-11-04   Canada                 United States App Store     2           · account made 1 d before the coin
+   UNSEEN        $487K  12d @unseendotmoney   2026-11-26   South Asia             West Asia App Store         0           · account made 1 d before the coin · X marks the location as not reliable (VPN/proxy)
+   EACCAT        $417K  33d @e_accat          2026-11-04   United States          Web                         0           · account made 1 d before the coin · X marks the location as not reliable (VPN/proxy)
+   YTR           $383K  11d @yutori_trade     2026-11-17   North America          North America App Store     1           · account made 11 d before the coin
+   LONGCAT       $291K   9d @thelongcatmeme   2026-11-30   Czech Republic         Czech Republic App Store    0           · account made 0 d before the coin
+   LEASH         $262K  15d @getleash_app     2026-11-08   Belgium                Belgium App Store           3           · account made 16 d before the coin
+   CHAMELEON     $259K  33d @ChameleonHL_     2026-11-05   United States          Brazil App Store            0           · account made 1 d before the coin · X marks the location as not reliable (VPN/proxy)
+   Troy          $257K  12d @troy_protocol    2026-11-12   United States          Italy App Store             0           · account made 15 d before the coin · X marks the location as not reliable (VPN/proxy)
+   PORTED        $242K   9d @PortedFi         2026-11-29   Europe                 Europe App Store            1           · account made 1 d before the coin · X marks the location as not reliable (VPN/proxy)
+   EVERMOR       $219K  30d @TradeEvermor     2026-11-05   Europe                 Web                         0           · account made 4 d before the coin · a watched person's own account
+   SOLVE         $203K   2d @ResolveCash      2026-12-04   United Arab Emirates   Italy App Store             0           · account made 3 d before the coin
+   HYDE          $163K   8d @hydelayer        2026-11-29   Europe                 Europe App Store            0           · account made 1 d before the coin
+   ISOB          $162K   7d @useisobath       2026-11-30   Switzerland            Switzerland App Store       0           · account made 2 d before the coin
+   HERMES        $138K   3d @hermesliquid     2026-12-03   Southeast Asia         Southeast Asia App Store    0           · account made 3 d before the coin · X marks the location as not reliable (VPN/proxy)
+   CLU           $118K   8d @0xmagnus         2010-06-23   Southeast Asia         Australasia App Store       6           · account made 6005 d before the coin · X marks the location as not reliable (VPN/proxy) · a watched person's own account
+   burn          $117K   7d @BurnCoinEly      2026-12-01   Spain                  United States App Store     0           · account made 0 d before the coin · X marks the location as not reliable (VPN/proxy)
+   SOTTO         $116K   0d @Sotto_Privacy    2026-12-01   United States          United States Android App   1           · account made 7 d before the coin · X marks the location as not reliable (VPN/proxy)
+   PAPR          $111K   2d @paprelysium      2026-12-07   Spain                  United States App Store     0           · account made 0 d before the coin · X marks the location as not reliable (VPN/proxy)
+   CORPUS         $99K   9d @corpus_protocol  2026-05-06   East Asia              Web                         2           · account made 208 d before the coin
+   TANGENT        $91K  11d @Tangent_ely      2026-11-19   United States          Web                         1           · account made 9 d before the coin · X marks the location as not reliable (VPN/proxy)
+   HERON          $86K   0d @HeronMarkets     2026-12-01   United States          Web                         0           · account made 7 d before the coin
+   ABLION         $76K   2d @abliondotai      2026-11-26   Europe                 Web                         2           · account made 11 d before the coin · X marks the location as not reliable (VPN/proxy)
+   BALLAST        $71K  12d @ballastperps     2026-11-22   United States          United States App Store     1           · account made 5 d before the coin · X marks the location as not reliable (VPN/proxy)
+   AGI            $51K  26d @AgorianAI        2026-10-12   Germany                Germany App Store           1           · account made 32 d before the coin
+   ARGO           $49K   0d @argo_vault       2026-12-08   South America          Web                         0           · account made 1 d before the coin
+   HYDRA          $47K   8d @HydraOnElysium   2026-11-29   United States          United States Android App   0           · account made 2 d before the coin
+   TRADION        $35K   0d @tradiondotfun    2026-12-09   United States          Web                         0           · account made 0 d before the coin
+   KURVO          $29K   6d @kurvoxyz         2026-12-02   Europe                 Europe App Store            0           · account made 0 d before the coin
+   ELYT           $26K  12d @ElyTrenches      2026-11-08   Australia              Australia App Store         0           · account made 19 d before the coin
+   HOLDERS        $22K   9d @mostholdertoken  2026-11-30   West Asia              West Asia App Store         0           · account made 1 d AFTER the coin
+   Latch          $20K   7d @LatchedPad       2026-12-01   United States          United States App Store     0           · account made 1 d before the coin
+   FORN           $13K   0d @fornacia         2026-12-09   Europe                 Web                         0           · account made 0 d before the coin
+   CoreAMM        $10K   0d @CoreAMM_         2026-12-08   Europe                 Web                         0           · account made 0 d before the coin
+   Diogenes       $10K   2d @DiogenesElysium  2026-12-06   France                 France App Store            0           · account made 1 d before the coin
+
+== BY COUNTRY (coins, with market caps)
+  United States            12 · total $3.64M · LiquidV $1.21M, BLOB $1.04M, EACCAT $417K, CHAMELEON $259K, Troy $257K, SOTTO $116K, TANGENT $91K, HERON $86K, BALLAST $71K, HYDRA $47K, TRADION $35K, Latch $20K
+  Europe                    8 · total $4.10M · ICE $3.35M, PORTED $242K, EVERMOR $219K, HYDE $163K, ABLION $76K, KURVO $29K, FORN $13K, CoreAMM $10K
+  Southeast Asia            2 · total $256K · HERMES $138K, CLU $118K
+  Spain                     2 · total $228K · burn $117K, PAPR $111K
+  United Kingdom            1 · total $15.37M · MONTRA $15.37M
+  Australasia               1 · total $977K · HI $977K
+  Canada                    1 · total $528K · e/acc $528K
+  South Asia                1 · total $487K · UNSEEN $487K
+  North America             1 · total $383K · YTR $383K
+  Czech Republic            1 · total $291K · LONGCAT $291K
+  Belgium                   1 · total $262K · LEASH $262K
+  United Arab Emirates      1 · total $203K · SOLVE $203K
+  Switzerland               1 · total $162K · ISOB $162K
+  East Asia                 1 · total $99K · CORPUS $99K
+  Germany                   1 · total $51K · AGI $51K
+  South America             1 · total $49K · ARGO $49K
+  Australia                 1 · total $26K · ELYT $26K
+  West Asia                 1 · total $22K · HOLDERS $22K
+  France                    1 · total $10K · Diogenes $10K
+
+== USERNAME CHANGED AT LEAST ONCE: 14 of 39 — ICE (3×, Europe, $3.35M), BLOB (5×, United States, $1.04M), HI (1×, Australasia, $977K), e/acc (2×, Canada, $528K), YTR (1×, North America, $383K), LEASH (3×, Belgium, $262K), PORTED (1×, Europe, $242K), CLU (6×, Southeast Asia, $118K), SOTTO (1×, United States, $116K), CORPUS (2×, East Asia, $99K), TANGENT (1×, United States, $91K), ABLION (2×, Europe, $76K), BALLAST (1×, United States, $71K), AGI (1×, Germany, $51K)
+== UNITED STATES SHARE: all 12 of 39 · coins worth $500K+ 2 of 6 · coins under $100K 6 of 16
+finished 2026-12-09 19:43:34 UTC (exit 0)

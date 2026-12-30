@@ -1,0 +1,35 @@
+error: cannot lock ref 'refs/remotes/origin/older-data': is at 125a1b9a321c9111a07c3065809b6e79562a4c78 but expected b52d2ed930f50efbfbd825565d4974c49edcf568
+job bnb4023 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-28 17:26:25 UTC
+TOP 5 RUNNERS · last 4 h to 17:26 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 85
+1. PACKS · 167.72x (14:55 → high 15:00) · mc $3K → $459K · now 78.73x · vol $278K · 769 buyers · 2.5 h old · v2 · CAUGHT: PAPER — ×1 — momentum5+early $-0.77 (high 1x, NEW WALLETS: new-wallet buying faded (16 new · $750 in 3 min) and the price is under our buy) · 0x98c1fc3ec09ff4a1f68eb27b1d5ecca101d47777
+   GMGN now: top 10 15.0% · bundlers 4.0% · snipers hold 0.2% · bots 11.8% · trap 73.1% · insiders/rats 61.0% · dev holds 0.0% · fresh 69.7% · holders 305
+   creator 0x90497450: bought $137 · sold $0 · other launches 1 · name/ticker "PACKS" / PACKS
+   buyers in the run (40 checked, $10783): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 6 · $7875 | EXPERIENCED wallets new to this coin 34 · $2908
+   X/Twitter: GMGN link Packsmemebsc · site [url]
+   early snipers (first 3 blocks) 20 wallets $8194
+2. 币安生活 · 18.90x (16:25 → high 17:18) · mc $3K → $52K · now 16.10x · vol $66K · 344 buyers · 1.0 h old · v2 · CAUGHT: PAPER — ×1 — momentum5+early $-0.31 (high 1.19x, NEW WALLETS: new-wallet buying faded (23 new · $767 in 3 min) and the price is under our buy) · 0x1d10bdc0cc93e3f1b548c38ff17cfcea764d7777
+   GMGN now: top 10 14.3% · bundlers 6.6% · snipers hold 0.0% · bots 9.7% · trap 6.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 14.1% · holders 18401
+   creator 0x90497450: bought $138 · sold $0 · other launches 1 · name/ticker "买币安生活，享币安人生" / 币安生活
+   buyers in the run (40 checked, $16741): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 19 · $15590 | EXPERIENCED wallets new to this coin 21 · $1151
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 5 wallets $412
+3. 蜻蜓病毒 · 15.15x (14:02 → high 16:43) · mc $3K → $53K · now 5.88x · vol $101K · 347 buyers · 3.4 h old · v2 · CAUGHT: PAPER — ×1 — slow $-0.55 (high 1.01x, NEW WALLETS: new-wallet buying faded (14 new · $723 in 3 min) and the price is under our buy) · 0xdb7a1135bb413c739cd8e9fa91a137b76b727777
+   GMGN now: top 10 16.5% · bundlers 1.6% · snipers hold 1.4% · bots 9.6% · trap 11.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.9% · holders 36932
+   creator 0x90497450: bought $917 · sold $0 · other launches 8 · name/ticker "Dragonfly Virus" / 蜻蜓病毒
+   buyers in the run (40 checked, $20964): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 23 · $20174 | EXPERIENCED wallets new to this coin 17 · $789
+   X/Twitter: GMGN link QT_Swap · site [url]
+   early snipers (first 3 blocks) 12 wallets $2392
+4. 喜气洋洋 · 12.79x (14:19 → high 16:55) · mc $3K → $33K · now 12.79x · vol $26K · 36 buyers · 3.1 h old · flap · CAUGHT: NO — refused at the buy checks — graduation route not verified (migrator 3) · 0xca520000000000000000008cc0322149c3747777
+   GMGN now: top 10 15.9% · bundlers 0.0% · snipers hold 0.0% · bots 4.7% · trap 4.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 33.3% · holders 162
+   creator 0x0ab0ba27: bought $46 · sold $48 · other launches 9 · name/ticker "XQYY" / 喜气洋洋
+   buyers in the run (36 checked, $16793): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $15738 | EXPERIENCED wallets new to this coin 14 · $1055
+   X/Twitter: GMGN link i/chat/group_join/g2135558583941210290/aDa2un9Qov · telegram yes
+   early snipers (first 3 blocks) 4 wallets $297
+5. 加密生活 · 11.33x (13:51 → high 13:52) · mc $3K → $30K · now 2.07x · vol $118K · 54 buyers · 3.6 h old · flap · CAUGHT: NO — refused at the buy checks — graduation route not verified (migrator 3) · 0xca5200000000000000000039af46c7fb49e07777
+   GMGN now: top 10 16.0% · bundlers 4.9% · snipers hold 0.0% · bots 19.8% · trap 4.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.5% · holders 102
+   creator 0x90adf105: bought $52 · sold $0 · other launches 982 · name/ticker " Crypto Life" / 加密生活
+   buyers in the run (40 checked, $57626): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 28 · $54097 | EXPERIENCED wallets new to this coin 12 · $3529
+   X/Twitter: GMGN link SusabMJE0p78850/status/2137546972429156587 · site [url]
+   early snipers (first 3 blocks) 4 wallets $1435
+
+finished 2026-12-28 17:26:48 UTC (exit 0)

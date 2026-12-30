@@ -1,0 +1,22 @@
+job bnb2001 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-19 19:22:39 UTC
+TOP 3 RUNNERS · last 1 h to 19:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 4
+1. Djungelskog · 1.90x (18:22 → high 18:38) · mc $66K → $126K · now 0.02x · vol $129K · 777 buyers · 1.4 h old · v2 · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0x0d3a335ae5257b57511dc2f7a05712f6d75e7777
+   GMGN now: top 10 4.2% · bundlers 0.0% · snipers hold 0.0% · bots 0.7% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.3% · holders 53
+   creator 0x799aef78: bought $360 · sold $216 · other launches 1 · name/ticker "The SpaceX Ape" / Djungelskog
+   buyers in the run (40 checked, $5627): RETURNING (bought this coin before) 6 · $2965 — of them EXISTING HOLDERS adding while still holding 6 · $2965 | FRESH new wallets 2 · $41 | EXPERIENCED wallets new to this coin 32 · $2621
+   X/Twitter: GMGN link elonmusk/status/2134322845324808310 · site [url]
+   early snipers (first 3 blocks) 2 wallets $360
+2. SPACESHEEP · 1.30x (18:22 → high 18:51) · mc $63K → $82K · now 1.18x · vol $5K · 61 buyers · 10.9 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x1143b5f1519658091c77284bf22e32e2503d7777
+   GMGN now: top 10 11.8% · bundlers 0.5% · snipers hold 0.0% · bots 7.2% · trap 13.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 6.7% · holders 28228
+   creator 0xaaaaab5a: bought $8706 · sold $35894 · other launches 3 · name/ticker "SpaceSheep" / SPACESHEEP
+   buyers in the run (40 checked, $2581): RETURNING (bought this coin before) 31 · $1928 — of them EXISTING HOLDERS adding while still holding 31 · $1928 | FRESH new wallets 1 · $3 | EXPERIENCED wallets new to this coin 8 · $650
+   X/Twitter: GMGN link blingbling2001 · telegram yes
+   early snipers (first 3 blocks) 6 wallets $3874
+3. 币圈不打羊 · 1.16x (18:23 → high 18:41) · mc $223K → $258K · now 1.01x · vol $14K · 46 buyers · 89.4 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xd905eecd197349d92695504b7b70955b6e217777
+   GMGN now: top 10 13.7% · bundlers 0.3% · snipers hold 0.0% · bots 1.0% · trap 23.9% · insiders/rats 0.3% · dev holds 0.0% · fresh 5.0% · holders 1096018
+   creator 0x90497450: bought $431 · sold $0 · other launches 40 · name/ticker "币圈不打烊" / 币圈不打羊
+   buyers in the run (40 checked, $7560): RETURNING (bought this coin before) 21 · $5552 — of them EXISTING HOLDERS adding while still holding 21 · $5552 | FRESH new wallets 1 · $910 | EXPERIENCED wallets new to this coin 18 · $1099
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 8 wallets $1613
+
+finished 2026-12-19 19:23:28 UTC (exit 0)

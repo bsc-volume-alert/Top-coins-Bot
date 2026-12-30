@@ -1,0 +1,34 @@
+job bnb3601 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-26 23:22:55 UTC
+TOP 5 RUNNERS · last 1 h to 23:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 7
+1. FSD · 5.45x (22:30 → high 22:42) · mc $4K → $20K · now 1.96x · vol $37K · 35 buyers · 52 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x6605f005dc2a51a559924c3efa28984b2b1c7777
+   GMGN now: top 10 28.3% · bundlers 1.0% · snipers hold 0.0% · bots 13.4% · trap 16.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.9% · holders 54
+   creator 0xdf223711: bought $202 · sold $0 · other launches 3709 · name/ticker "Flying Space Doge" / FSD
+   buyers in the run (35 checked, $19698): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $18293 | EXPERIENCED wallets new to this coin 8 · $1405
+   X/Twitter: GMGN link voidonlyy/status/2136952733785796633
+   early snipers (first 3 blocks) 2 wallets $301
+2. QILI · 2.84x (22:35 → high 22:36) · mc $3K → $8K · now 0.92x · vol $7K · 26 buyers · 48 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x6625573abdfbd73a35887434f46639006eee7777
+   GMGN now: top 10 0.4% · bundlers 0.0% · snipers hold 0.0% · bots 0.4% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.4% · holders 6
+   creator 0x4d0eea34: bought $93 · sold $0 · other launches 1 · name/ticker "Qilimanjaro Quantum Tech" / QILI
+   buyers in the run (26 checked, $3840): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 13 · $3016 | EXPERIENCED wallets new to this coin 13 · $824
+   X/Twitter: GMGN link qilimanjaro · site [url]
+   early snipers (first 3 blocks) 2 wallets $140
+3. SCF · 2.55x (22:40 → high 22:43) · mc $3K → $7K · now 1.19x · vol $11K · 32 buyers · 42 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xf5c226bce706a736c8e58658bceb9848ff037777
+   GMGN now: top 10 11.4% · bundlers 2.3% · snipers hold 0.0% · bots 11.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.3% · holders 17
+   creator 0x90497450: bought $0 · sold $0 · other launches 2 · name/ticker "Sierra Club Fund" / SCF
+   buyers in the run (32 checked, $5718): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 16 · $4379 | EXPERIENCED wallets new to this coin 16 · $1339
+   X/Twitter: GMGN link elonmusk/status/1018333202140680192
+   early snipers (first 3 blocks) 2 wallets $81
+4. PQA · 1.44x (22:23 → high 22:47) · mc $93K → $134K · now 1.31x · vol $7K · 21 buyers · 54.3 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x0dc7c94a5e0d912613682c10bb7183aecb137777
+   GMGN now: top 10 27.4% · bundlers 4.8% · snipers hold 0.3% · bots 47.4% · trap 14.8% · insiders/rats 0.1% · dev holds 0.3% · fresh 4.3% · holders 513
+   creator 0x844abf9b: bought $1796 · sold $0 · other launches 1 · name/ticker "PQAGENTS" / PQA
+   buyers in the run (21 checked, $4418): RETURNING (bought this coin before) 17 · $2727 — of them EXISTING HOLDERS adding while still holding 17 · $2727 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 4 · $1691
+   X/Twitter: GMGN link CemBNB/status/2136121671157170668 · site [url]
+   early snipers (first 3 blocks) 7 wallets $793
+5. 0xccdf61 · 1.30x (22:23 → high 23:13) · mc $20K → $26K · now 1.09x · vol $6K · 27 buyers · age ? · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xccdf61d8855b0bbfebbf574e58daf4b02eb47777
+   GMGN now: top 10 23.5% · bundlers 12.3% · snipers hold 0.0% · bots 30.0% · trap 5.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 10.9% · holders 282
+   creator ?: bought $0 · sold $0 · other launches 1496 · name/ticker "" / ?
+   buyers in the run (27 checked, $3228): RETURNING (bought this coin before) 18 · $2362 — of them EXISTING HOLDERS adding while still holding 18 · $2362 | FRESH new wallets 4 · $82 | EXPERIENCED wallets new to this coin 5 · $784
+   X/Twitter: GMGN link binance/status/2126541221937971514
+   early snipers (first 3 blocks) launch not seen
+
+finished 2026-12-26 23:23:08 UTC (exit 0)

@@ -1,0 +1,22 @@
+job bnb2141 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-20 08:22:59 UTC
+TOP 3 RUNNERS · last 1 h to 08:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 15
+1. 赚一个太羊 · 23.76x (07:28 → high 08:10) · mc $4K → $90K · now 20.70x · vol $51K · 287 buyers · 56 min old · v2 · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0xcf52979f48170e5d8ace0683855e27edbda87777
+   GMGN now: top 10 50.5% · bundlers 9.1% · snipers hold 0.0% · bots 1.9% · trap 9.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 6.0% · holders 1432
+   creator 0xf37d6292: bought $13 · sold $0 · other launches 4 · name/ticker "赚一个太羊" / 赚一个太羊
+   buyers in the run (40 checked, $9461): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 13 · $6863 | EXPERIENCED wallets new to this coin 27 · $2598
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 0 wallets $0
+2. 羊掌柜 · 9.91x (07:43 → high 08:05) · mc $4K → $41K · now 6.29x · vol $45K · 205 buyers · 40 min old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x743049cc5099ad0df640e0c78d2d9e4a322c7777
+   GMGN now: top 10 15.4% · bundlers 2.1% · snipers hold 0.5% · bots 8.7% · trap 23.6% · insiders/rats 3.4% · dev holds 0.5% · fresh 27.5% · holders 212
+   creator 0x90497450: bought $1756 · sold $0 · other launches 1 · name/ticker "Sheep Boss" / 羊掌柜
+   buyers in the run (40 checked, $15534): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $14913 | EXPERIENCED wallets new to this coin 18 · $621
+   X/Twitter: GMGN link NeoSiChen · site [url]
+   early snipers (first 3 blocks) 17 wallets $2090
+3. 弗洛基圣诞老人 · 6.44x (07:55 → high 08:14) · mc $3K → $17K · now 4.48x · vol $32K · 45 buyers · 27 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xa597a1751f54b97842b6d0f9ac706721d5337777
+   GMGN now: top 10 21.5% · bundlers 7.5% · snipers hold 6.5% · bots 18.8% · trap 10.5% · insiders/rats 7.7% · dev holds 3.4% · fresh 2.5% · holders 116
+   creator 0x4366fff1: bought $90 · sold $0 · other launches 2 · name/ticker " 弗洛基圣诞" / 弗洛基圣诞老人
+   buyers in the run (40 checked, $17744): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $16256 | EXPERIENCED wallets new to this coin 16 · $1488
+   X/Twitter: GMGN link elonmusk/status/1474860884359094275
+   early snipers (first 3 blocks) 8 wallets $2184
+
+finished 2026-12-20 08:23:04 UTC (exit 0)

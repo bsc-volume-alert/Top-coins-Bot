@@ -1,0 +1,22 @@
+job bnb1792 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-19 10:23:40 UTC
+TOP 3 RUNNERS · last 1 h to 10:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 13
+1. One · 6.92x (10:12 → high 10:23) · mc $3K → $18K · now 6.63x · vol $32K · 42 buyers · 11 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x225a5091e05b48e4772bc04a223330af04697777
+   GMGN now: top 10 21.3% · bundlers 15.7% · snipers hold 1.2% · bots 48.1% · trap 2.5% · insiders/rats 1.1% · dev holds 0.0% · fresh 7.9% · holders 163
+   creator 0x90497450: bought $23 · sold $0 · other launches 1 · name/ticker "One shot" / One
+   buyers in the run (40 checked, $18151): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $17039 | EXPERIENCED wallets new to this coin 16 · $1112
+   X/Twitter: GMGN link OneCoinOneBsc/status/2134229105411510537 · site [url]
+   early snipers (first 3 blocks) 6 wallets $1093
+2. 树懒 · 6.84x (09:53 → high 10:08) · mc $3K → $22K · now 2.86x · vol $82K · 43 buyers · 31 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x004646adf281376c3eede8558fc68cea16747777
+   GMGN now: top 10 18.9% · bundlers 5.2% · snipers hold 1.7% · bots 19.6% · trap 1.1% · insiders/rats 0.3% · dev holds 0.0% · fresh 4.1% · holders 148
+   creator 0x90497450: bought $45 · sold $0 · other launches 225 · name/ticker "Slerf" / 树懒
+   buyers in the run (40 checked, $42891): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 30 · $39027 | EXPERIENCED wallets new to this coin 10 · $3863
+   X/Twitter: GMGN link Slerfsol/status/2134217397787615281 · site [url]
+   early snipers (first 3 blocks) 5 wallets $914
+3. 树懒 · 3.81x (09:51 → high 09:53) · mc $3K → $13K · now 1.42x · vol $53K · 33 buyers · 32 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x1744246b1adcba6bb152c6afaaceedcf14447777
+   GMGN now: top 10 17.3% · bundlers 5.6% · snipers hold 2.0% · bots 9.3% · trap 0.7% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.2% · holders 54
+   creator 0x9c14793e: bought $182 · sold $0 · other launches 1 · name/ticker "Slerf" / 树懒
+   buyers in the run (33 checked, $27565): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 21 · $25612 | EXPERIENCED wallets new to this coin 12 · $1953
+   X/Twitter: GMGN link Slerfsol/status/2134217397787615281 · site [url]
+   early snipers (first 3 blocks) 1 wallets $182
+
+finished 2026-12-19 10:23:44 UTC (exit 0)

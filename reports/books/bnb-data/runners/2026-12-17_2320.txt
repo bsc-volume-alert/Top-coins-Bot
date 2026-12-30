@@ -1,0 +1,200 @@
+job bnb1270 · bnb_remote.mjs DB botstatus 159.223.121.179 · started 2026-12-17 23:22:57 UTC
+{
+ "version": "bnb-0.1.0",
+ "mode": "ARMED — real orders",
+ "at": "2026-12-17T23:22:54.573Z",
+ "upMin": 534.7,
+ "bnbUsd": 440.98,
+ "feed": {
+  "blocks": 71271,
+  "live": 71271,
+  "history": 0,
+  "liveAgeMs": {
+   "p50": 200,
+   "p95": 450,
+   "p99": 700
+  },
+  "behind": 0,
+  "reorgs": 0,
+  "retries": 1778,
+  "errors": {
+   "notready": 1760,
+   "rate": 13,
+   "http429": 5
+  },
+  "csHealthy": true,
+  "csDrops": 0,
+  "csStalls": 0,
+  "alcBlocks": 1,
+  "fallbackOn": false,
+  "fallbackMs": 0,
+  "lastBlock": 139960484,
+  "lastEmitAgoMs": 224
+ },
+ "usage": {
+  "chainstackRequests": 92103,
+  "alchemyCU": 1100,
+  "publicnode": 0,
+  "errors": {
+   "cs": 9
+  }
+ },
+ "decoded": {
+  "flap": {
+   "buy": 71037,
+   "sell": 30397,
+   "create": 2808,
+   "curve": 2808,
+   "thresh": 2808,
+   "version": 2808,
+   "quote": 2808,
+   "migrator": 2808,
+   "tax": 2799,
+   "grad": 12
+  },
+  "v2": 769246,
+  "bad": 0,
+  "unknownFlap": {}
+ },
+ "trades": {
+  "trades": 101434,
+  "usd": 3256067.7118664696,
+  "unpriced": 11932,
+  "untrusted": 8271,
+  "unknownQuote": 3661,
+  "creates": 2808,
+  "grads": 12,
+  "v2tracked": 202623,
+  "perMin": []
+ },
+ "tokens": {
+  "known": 91276,
+  "seenCreated": 89364,
+  "quoteKnown": 89364,
+  "graduated": 434
+ },
+ "fastCoins": [
+  {
+   "token": "0x472a12c841c2db0a587eb6bc3438b896dc0b7777",
+   "sym": "微步在线",
+   "vol5m": 5329,
+   "buyers5m": 24,
+   "mcUsd": 7370
+  },
+  {
+   "token": "0x2741dceafd1c38d4e220d80be8a35ef45e8a7777",
+   "sym": "E/OPT",
+   "vol5m": 1327,
+   "buyers5m": 5,
+   "mcUsd": 3892
+  },
+  {
+   "token": "0x79a93145fc139befc0e43fafb3e08f98420e7777",
+   "sym": "ARTEX",
+   "vol5m": 970,
+   "buyers5m": 1,
+   "mcUsd": 3018
+  },
+  {
+   "token": "0x825761e74dd0061ff2dee295167f900e888d8888",
+   "sym": "GOAT",
+   "vol5m": 937,
+   "buyers5m": 1,
+   "mcUsd": 2519
+  },
+  {
+   "token": "0x591d5d6a01eaba6f97d506c9163beab374fa7777",
+   "sym": "EO",
+   "vol5m": 610,
+   "buyers5m": 6,
+   "mcUsd": 2780
+  }
+ ],
+ "reorgs": [],
+ "engine": {
+  "signals": 197,
+  "eligible": 0,
+  "blocked": {
+   "coin under 30 min old": 147,
+   "day-loss limit": 50
+  },
+  "coins": 95,
+  "ready": true
+ },
+ "applyErrors": {
+  "n": 0,
+  "last": null
+ },
+ "trader": {
+  "armed": true,
+  "paused": null,
+  "bal": 0.058532754234635914,
+  "address": "0xab915b2c2d13aeffe568be36b4171ecf65ac3916",
+  "dayPnl": -0.4308406776805146,
+  "open": null,
+  "isolated": null,
+  "isolateOn": false,
+  "opens": [],
+  "slots": 5
+ },
+ "gmgn": {
+  "ok": 0,
+  "fail": 0,
+  "lastErr": null,
+  "lastMs": null,
+  "lastAt": null,
+  "key": true
+ },
+ "x": {
+  "calls": 1065,
+  "posts": 11,
+  "links": 22,
+  "errors": 4,
+  "lastErr": "The operation was aborted due to timeout",
+  "lastOk": 1797549766714,
+  "day": "2026-12-17",
+  "usd": 0.4247999999999879,
+  "paused": null,
+  "stream": "connected",
+  "streamSince": 1797549043623,
+  "streamLast": 1797549772985,
+  "lastPostDelayMs": 162,
+  "streamDrops": 4,
+  "watching": [
+   "cz_binance",
+   "heyibinance",
+   "binance",
+   "BNBCHAIN",
+   "_RichardTeng",
+   "fourdotmemezh",
+   "four_meme_",
+   "flap_sh",
+   "yzilabs",
+   "BinanceWallet"
+  ]
+ }
+}
+
+finished 2026-12-17 23:22:59 UTC (exit 0)
+job bnb1271 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-17 23:24:11 UTC
+TOP 3 RUNNERS · last 1 h to 23:24 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 4
+1. ARTEX · 11.06x (23:02 → high 23:10) · mc $3K → $35K · now 11.06x · vol $67K · 41 buyers · 21 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xf82200fd4b9c5f24040ee8d42feec0a5d4e17777
+   GMGN now: top 10 24.1% · bundlers 17.6% · snipers hold 0.5% · bots 54.5% · trap 12.9% · insiders/rats 4.8% · dev holds 0.0% · fresh 5.5% · holders 374
+   creator 0x9b237131: bought $75 · sold $0 · other launches 671 · name/ticker "ARTEX" / ARTEX
+   buyers in the run (40 checked, $36912): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $34974 | EXPERIENCED wallets new to this coin 16 · $1938
+   X/Twitter: GMGN link i/status/2133699313847177481
+   early snipers (first 3 blocks) 2 wallets $450
+2. E/OPT · 3.34x (22:34 → high 23:09) · mc $3K → $9K · now 1.11x · vol $18K · 27 buyers · 50 min old · flap · CAUGHT: NO — signal refused — day-loss limit · 0x2741dceafd1c38d4e220d80be8a35ef45e8a7777
+   GMGN now: top 10 8.8% · bundlers 0.0% · snipers hold 0.0% · bots 8.3% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.4% · holders 13
+   creator 0x90497450: bought $89 · sold $0 · other launches 109 · name/ticker "Effective Optimism" / E/OPT
+   buyers in the run (27 checked, $9069): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 19 · $8093 | EXPERIENCED wallets new to this coin 8 · $977
+   X/Twitter: GMGN link DavidSHolz/status/2133691787747393778 · site [url]
+   early snipers (first 3 blocks) 4 wallets $407
+3. 微步在线 · 2.35x (23:19 → high 23:22) · mc $3K → $8K · now 1.51x · vol $7K · 23 buyers · 4 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x472a12c841c2db0a587eb6bc3438b896dc0b7777
+   GMGN now: top 10 18.4% · bundlers 0.7% · snipers hold 0.0% · bots 6.7% · trap 3.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.5% · holders 27
+   creator 0x503f12c4: bought $220 · sold $0 · other launches 22 · name/ticker "微步在线" / 微步在线
+   buyers in the run (23 checked, $3930): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 13 · $3027 | EXPERIENCED wallets new to this coin 10 · $903
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 7 wallets $939
+
+finished 2026-12-17 23:24:15 UTC (exit 0)

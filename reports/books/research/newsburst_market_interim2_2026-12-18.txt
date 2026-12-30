@@ -1,0 +1,156 @@
+job kq1187v · burst_mfollow.mjs DB report · started 2026-12-18 11:14:22 UTC
+
+######## PRIMARY: 3 buyers ≥0.05 SOL in 3 s after 5 quiet min, coins ≥30 min old — ALL starts incl. repeats · followed 654 · scored 609 · capped (outcome unknown) 41
+outcome group | starts | share | our bot bought (−10…+60 min)
+  a <1.2x | 323 | 53.0% | 7
+  b 1.2-1.5 | 131 | 21.5% | 2
+  c 1.5-2 | 78 | 12.8% | 0
+  d 2-3 | 43 | 7.1% | 1
+  e 3-5 | 18 | 3.0% | 1
+  f 5-10 | 10 | 1.6% | 1
+  g 10x+ | 6 | 1.0% | 0
+our bot bought 12 of 609 · median delay 1544 s · our fill ÷ start price median 1.067 · caught ≥2x 3/77, 5x+ 1/16 · median min to peak of 5x+ 125.7
+BUY EVERY START at the first realistic price (0.05 SOL each) — model value with 3% cost | minus 0.0041/trade calibration
+  hold 2 min: 0.324 raw | -2.172 calibrated · exits at 5x+ 1 · per start 0.0005 raw
+  hold 10 min (stop 0.2x): 0.696 raw | -1.801 calibrated · exits at 5x+ 2 · per start 0.0011 raw
+  trail 35% from 2x, stop 0.65x, max 6 h: 2.842 raw | 0.345 calibrated · exits at 5x+ 3 · per start 0.0047 raw
+  trail 35% from 2x, stop 0.2x, max 6 h: 2.901 raw | 0.404 calibrated · exits at 5x+ 3 · per start 0.0048 raw
+ENTRY-DELAY sensitivity (trail 35% from 2x, stop 0.2x, max 6 h; entry = confirmed price at start + delay; calibrated −0.0041/trade):
+  +0 s: 609 starts · total 0.147 · per start 0.0002
+  +5 s: 602 starts · total 0.048 · per start 0.0001
+  +15 s: 601 starts · total -0.065 · per start -0.0001
+  +30 s: 599 starts · total 0.038 · per start 0.0001
+  +60 s: 595 starts · total -1.246 · per start -0.0021
+  +120 s: 592 starts · total 0.253 · per start 0.0004
+by coin age at start:
+  0.5–6 h: 152 · ≥2x 21.1% · 5x+ 9 · median reach 1.236
+  6–24 h: 102 · ≥2x 10.8% · 5x+ 0 · median reach 1.248
+  1–7 d: 173 · ≥2x 12.1% · 5x+ 1 · median reach 1.134
+  7 d+: 182 · ≥2x 7.1% · 5x+ 6 · median reach 1.127
+buyers in the 5 min before the start:
+  0–2: 380 · ≥2x 10.8% · 5x+ 9
+  3–9: 160 · ≥2x 16.9% · 5x+ 6
+  10–24: 39 · ≥2x 20.5% · 5x+ 1
+  25+: 30 · ≥2x 3.3% · 5x+ 0
+price at 2 min after the start (point-in-time) vs outcome — does early strength predict?
+  <0.9x: 42 · ≥2x 9.5% · 5x+ 0
+  0.9–1.1x: 479 · ≥2x 10.9% · 5x+ 9
+  1.1–1.5x: 51 · ≥2x 29.4% · 5x+ 5
+  1.5x+: 6 · ≥2x 66.7% · 5x+ 2
+
+######## 3in3s: FIRST start per coin per UTC day only (like maxPerCoinDay 1) — shows the cost of an early false start using up the day's buy · followed 497 · scored 471 · capped (outcome unknown) 22
+outcome group | starts | share | our bot bought (−10…+60 min)
+  a <1.2x | 266 | 56.5% | 3
+  b 1.2-1.5 | 92 | 19.5% | 1
+  c 1.5-2 | 53 | 11.3% | 0
+  d 2-3 | 32 | 6.8% | 0
+  e 3-5 | 14 | 3.0% | 1
+  f 5-10 | 9 | 1.9% | 1
+  g 10x+ | 5 | 1.1% | 0
+our bot bought 6 of 471 · median delay 27 s · our fill ÷ start price median 1.093 · caught ≥2x 2/60, 5x+ 1/14 · median min to peak of 5x+ 125.7
+BUY EVERY START at the first realistic price (0.05 SOL each) — model value with 3% cost | minus 0.0041/trade calibration
+  hold 2 min: 0.438 raw | -1.493 calibrated · exits at 5x+ 1 · per start 0.0009 raw
+  hold 10 min (stop 0.2x): 0.848 raw | -1.083 calibrated · exits at 5x+ 2 · per start 0.0018 raw
+  trail 35% from 2x, stop 0.65x, max 6 h: 2.405 raw | 0.474 calibrated · exits at 5x+ 2 · per start 0.0051 raw
+  trail 35% from 2x, stop 0.2x, max 6 h: 2.437 raw | 0.506 calibrated · exits at 5x+ 2 · per start 0.0052 raw
+ENTRY-DELAY sensitivity (trail 35% from 2x, stop 0.2x, max 6 h; entry = confirmed price at start + delay; calibrated −0.0041/trade):
+  +0 s: 471 starts · total 0.238 · per start 0.0005
+  +5 s: 464 starts · total 0.168 · per start 0.0004
+  +15 s: 463 starts · total 0.089 · per start 0.0002
+  +30 s: 461 starts · total 0.194 · per start 0.0004
+  +60 s: 457 starts · total -1.048 · per start -0.0023
+  +120 s: 454 starts · total 0.442 · per start 0.0010
+by coin age at start:
+  0.5–6 h: 132 · ≥2x 21.2% · 5x+ 8 · median reach 1.236
+  6–24 h: 61 · ≥2x 13.1% · 5x+ 0 · median reach 1.248
+  1–7 d: 123 · ≥2x 10.6% · 5x+ 1 · median reach 1.093
+  7 d+: 155 · ≥2x 7.1% · 5x+ 5 · median reach 1.112
+buyers in the 5 min before the start:
+  0–2: 315 · ≥2x 10.5% · 5x+ 8
+  3–9: 100 · ≥2x 19.0% · 5x+ 5
+  10–24: 28 · ≥2x 25.0% · 5x+ 1
+  25+: 28 · ≥2x 3.6% · 5x+ 0
+price at 2 min after the start (point-in-time) vs outcome — does early strength predict?
+  <0.9x: 37 · ≥2x 5.4% · 5x+ 0
+  0.9–1.1x: 360 · ≥2x 10.8% · 5x+ 7
+  1.1–1.5x: 44 · ≥2x 29.5% · 5x+ 5
+  1.5x+: 5 · ≥2x 80.0% · 5x+ 2
+  later same-day repeat starts (would be blocked by a one-buy-per-day rule): 138 · ≥2x 17 · 5x+ 2
+
+######## SLOWER: 5 buyers in 30 s after 5 quiet min, coins ≥30 min old — ALL starts incl. repeats · followed 545 · scored 502 · capped (outcome unknown) 42
+outcome group | starts | share | our bot bought (−10…+60 min)
+  a <1.2x | 250 | 49.8% | 4
+  b 1.2-1.5 | 110 | 21.9% | 2
+  c 1.5-2 | 65 | 12.9% | 2
+  d 2-3 | 33 | 6.6% | 1
+  e 3-5 | 28 | 5.6% | 2
+  f 5-10 | 11 | 2.2% | 2
+  g 10x+ | 5 | 1.0% | 0
+our bot bought 13 of 502 · median delay 250 s · our fill ÷ start price median 1.096 · caught ≥2x 5/77, 5x+ 2/16 · median min to peak of 5x+ 146.8
+BUY EVERY START at the first realistic price (0.05 SOL each) — model value with 3% cost | minus 0.0041/trade calibration
+  hold 2 min: -0.362 raw | -2.420 calibrated · exits at 5x+ 0 · per start -0.0007 raw
+  hold 10 min (stop 0.2x): -0.273 raw | -2.331 calibrated · exits at 5x+ 1 · per start -0.0005 raw
+  trail 35% from 2x, stop 0.65x, max 6 h: 2.769 raw | 0.711 calibrated · exits at 5x+ 4 · per start 0.0055 raw
+  trail 35% from 2x, stop 0.2x, max 6 h: 3.161 raw | 1.102 calibrated · exits at 5x+ 4 · per start 0.0063 raw
+ENTRY-DELAY sensitivity (trail 35% from 2x, stop 0.2x, max 6 h; entry = confirmed price at start + delay; calibrated −0.0041/trade):
+  +0 s: 502 starts · total 0.919 · per start 0.0018
+  +5 s: 501 starts · total 0.804 · per start 0.0016
+  +15 s: 501 starts · total 0.708 · per start 0.0014
+  +30 s: 500 starts · total 1.297 · per start 0.0026
+  +60 s: 500 starts · total 0.824 · per start 0.0016
+  +120 s: 497 starts · total 0.942 · per start 0.0019
+by coin age at start:
+  0.5–6 h: 137 · ≥2x 23.4% · 5x+ 10 · median reach 1.351
+  6–24 h: 91 · ≥2x 12.1% · 5x+ 1 · median reach 1.139
+  1–7 d: 141 · ≥2x 14.9% · 5x+ 0 · median reach 1.193
+  7 d+: 133 · ≥2x 9.8% · 5x+ 5 · median reach 1.162
+buyers in the 5 min before the start:
+  0–2: 137 · ≥2x 8.8% · 5x+ 3
+  3–9: 296 · ≥2x 17.6% · 5x+ 10
+  10–24: 60 · ≥2x 16.7% · 5x+ 2
+  25+: 9 · ≥2x 33.3% · 5x+ 1
+price at 2 min after the start (point-in-time) vs outcome — does early strength predict?
+  <0.9x: 52 · ≥2x 11.5% · 5x+ 0
+  0.9–1.1x: 368 · ≥2x 13.0% · 5x+ 10
+  1.1–1.5x: 46 · ≥2x 26.1% · 5x+ 4
+  1.5x+: 9 · ≥2x 55.6% · 5x+ 1
+
+######## 5in30s: FIRST start per coin per UTC day only (like maxPerCoinDay 1) — shows the cost of an early false start using up the day's buy · followed 404 · scored 379 · capped (outcome unknown) 24
+outcome group | starts | share | our bot bought (−10…+60 min)
+  a <1.2x | 192 | 50.7% | 2
+  b 1.2-1.5 | 80 | 21.1% | 1
+  c 1.5-2 | 47 | 12.4% | 2
+  d 2-3 | 24 | 6.3% | 0
+  e 3-5 | 23 | 6.1% | 2
+  f 5-10 | 9 | 2.4% | 1
+  g 10x+ | 4 | 1.1% | 0
+our bot bought 8 of 379 · median delay 95 s · our fill ÷ start price median 1.461 · caught ≥2x 3/60, 5x+ 1/13 · median min to peak of 5x+ 147.3
+BUY EVERY START at the first realistic price (0.05 SOL each) — model value with 3% cost | minus 0.0041/trade calibration
+  hold 2 min: -0.245 raw | -1.799 calibrated · exits at 5x+ 0 · per start -0.0006 raw
+  hold 10 min (stop 0.2x): -0.237 raw | -1.791 calibrated · exits at 5x+ 1 · per start -0.0006 raw
+  trail 35% from 2x, stop 0.65x, max 6 h: 1.930 raw | 0.376 calibrated · exits at 5x+ 3 · per start 0.0051 raw
+  trail 35% from 2x, stop 0.2x, max 6 h: 2.282 raw | 0.728 calibrated · exits at 5x+ 3 · per start 0.0060 raw
+ENTRY-DELAY sensitivity (trail 35% from 2x, stop 0.2x, max 6 h; entry = confirmed price at start + delay; calibrated −0.0041/trade):
+  +0 s: 379 starts · total 0.575 · per start 0.0015
+  +5 s: 378 starts · total 0.468 · per start 0.0012
+  +15 s: 378 starts · total 0.335 · per start 0.0009
+  +30 s: 377 starts · total 0.956 · per start 0.0025
+  +60 s: 377 starts · total 0.492 · per start 0.0013
+  +120 s: 374 starts · total 0.647 · per start 0.0017
+by coin age at start:
+  0.5–6 h: 121 · ≥2x 23.1% · 5x+ 9 · median reach 1.311
+  6–24 h: 56 · ≥2x 14.3% · 5x+ 0 · median reach 1.207
+  1–7 d: 95 · ≥2x 14.7% · 5x+ 0 · median reach 1.19
+  7 d+: 107 · ≥2x 9.3% · 5x+ 4 · median reach 1.136
+buyers in the 5 min before the start:
+  0–2: 113 · ≥2x 8.0% · 5x+ 2
+  3–9: 223 · ≥2x 17.5% · 5x+ 8
+  10–24: 34 · ≥2x 26.5% · 5x+ 2
+  25+: 9 · ≥2x 33.3% · 5x+ 1
+price at 2 min after the start (point-in-time) vs outcome — does early strength predict?
+  <0.9x: 45 · ≥2x 8.9% · 5x+ 0
+  0.9–1.1x: 269 · ≥2x 14.1% · 5x+ 8
+  1.1–1.5x: 37 · ≥2x 24.3% · 5x+ 3
+  1.5x+: 8 · ≥2x 62.5% · 5x+ 1
+  later same-day repeat starts (would be blocked by a one-buy-per-day rule): 123 · ≥2x 17 · 5x+ 3
+

@@ -1,0 +1,142 @@
+
+######## NEW books, each coin's first new-coin buy: 563 buys 25 Nov 19:29 → 30 Nov 13:20 · 563 buys h20 -12.13 t20 -12.57 (no best3 -16.90) | 3x+ 75 | $100K 56 | rugs 5
+  time thirds h20: -1.74 (24R 1rug) / -6.18 (23R 2rug) / -4.21 (28R 2rug)
+  MEDIANS            runners(3x+)   rugs        rest
+   top10                   0.226      0.204      0.225
+   bundlers                0.382      0.348      0.386
+   snipers                0.0568     0.0572     0.0572
+   insiders               0.0016          0     0.0008
+   phishing               0.0336     0.0355     0.0333
+   bot wallets             0.481       0.49      0.498
+   fresh wallets          0.0925      0.117     0.0931
+   fees SOL                 6.12       4.89       5.43
+   fees/$10K vol            1.07      0.963       1.01
+   GMGN holders              222        298        233
+   GMGN liq             1.15e+04    1.3e+04   1.17e+04
+   mc at buy            1.71e+04   1.76e+04    1.8e+04
+   Jup vol 1h           5.32e+04   5.35e+04   5.28e+04
+   Jup sells 1h              701        654        653
+   Jup buys/sells           1.41       1.55       1.43
+   traders                   473        544        464
+   net buyers                211        255        220
+   organic score        1.05e+03   1.12e+03        991
+   Jup holders               219        298        231
+   Jup liq              6.12e+03   6.13e+03   6.05e+03
+   vol 5m               4.53e+04   4.93e+04   4.44e+04
+   vol/mc                   2.68       3.26       2.88
+   twitter                     1          1          1
+   hour UK                    15          7         14
+  QUINTILES: range | buys | runners kept | rugs | h20  (book: runner rate 13%, rug rate 1%)
+   top10          | 0.161–0.203: 112 15R 2rug +1.0 | 0.204–0.218: 113 17R 1rug -3.7 | 0.218–0.233: 112 13R 2rug -3.3 | 0.234–0.252: 113 11R 0rug -2.8 | 0.252–0.298: 113 19R 0rug -3.4
+   bundlers       | 0.104–0.302: 112 15R 1rug -4.1 | 0.302–0.361: 113 18R 2rug +0.4 | 0.362–0.407: 112 14R 1rug -5.7 | 0.407–0.466: 113 12R 1rug -1.1 | 0.468–0.701: 113 16R 0rug -1.7
+   snipers        | 0–0: 112 13R 0rug -3.2 | 2.91e-07–0.0305: 113 15R 1rug -3.8 | 0.0319–0.0868: 112 17R 3rug -2.9 | 0.0879–0.179: 113 17R 1rug +0.4 | 0.18–0.724: 113 13R 0rug -2.7
+   insiders       | 0–0: 112 14R 1rug -1.0 | 0–0.0001: 113 13R 2rug -7.2 | 0.0001–0.0029: 112 17R 0rug -1.7 | 0.003–0.0299: 113 19R 2rug +0.5 | 0.0302–0.172: 113 12R 0rug -2.7
+   phishing       | 0–0.0108: 99 13R 1rug -3.9 | 0.011–0.0241: 100 10R 0rug -1.9 | 0.0243–0.0444: 99 20R 1rug -3.5 | 0.0445–0.0712: 100 12R 1rug -2.9 | 0.072–0.471: 100 11R 1rug -0.6
+   bot wallets    | 0.109–0.403: 99 14R 1rug -3.5 | 0.403–0.465: 100 16R 1rug -2.5 | 0.465–0.532: 99 11R 1rug -4.4 | 0.533–0.602: 100 14R 0rug -2.4 | 0.602–0.787: 100 11R 1rug +0.1
+   fresh wallets  | 0.0067–0.0651: 99 12R 0rug -1.0 | 0.0655–0.0844: 100 13R 0rug -3.6 | 0.0845–0.102: 99 16R 1rug +1.6 | 0.102–0.124: 100 11R 2rug -3.3 | 0.125–0.479: 100 14R 1rug -6.3
+   fees SOL       | 2.08–3.6: 112 14R 1rug -5.2 | 3.62–4.87: 113 15R 1rug -4.9 | 4.88–6.35: 112 14R 2rug -3.3 | 6.36–9.15: 113 18R 0rug -0.5 | 9.19–206: 113 14R 1rug +1.7
+   fees/$10K vol  | 0.182–0.839: 112 14R 2rug -5.9 | 0.839–0.972: 113 11R 2rug -5.4 | 0.973–1.06: 112 12R 0rug -6.5 | 1.06–1.23: 113 16R 1rug +5.0 | 1.23–49.4: 113 22R 0rug +0.7
+   GMGN holders   | 102–168: 112 17R 0rug -0.4 | 169–206: 113 15R 0rug -5.5 | 206–258: 112 15R 1rug -2.8 | 260–344: 113 11R 3rug -2.1 | 346–1.17e+03: 113 17R 1rug -1.4
+   GMGN liq       | 0–9.64e+03: 99 13R 0rug -4.1 | 9.68e+03–1.11e+04: 100 17R 0rug -1.6 | 1.11e+04–1.22e+04: 99 13R 1rug -1.4 | 1.23e+04–1.39e+04: 100 14R 2rug -5.1 | 1.39e+04–5.67e+04: 100 9R 1rug -0.5
+   mc at buy      | 1e+04–1.29e+04: 112 13R 1rug -4.9 | 1.29e+04–1.58e+04: 113 16R 0rug -3.0 | 1.58e+04–2.03e+04: 112 16R 2rug -4.3 | 2.04e+04–2.75e+04: 113 11R 1rug +1.6 | 2.76e+04–2.2e+05: 113 19R 1rug -1.5
+   Jup vol 1h     | 2.96e+04–3.69e+04: 112 15R 1rug -5.0 | 3.69e+04–4.7e+04: 113 16R 0rug -3.1 | 4.73e+04–5.86e+04: 112 14R 2rug -2.8 | 5.86e+04–8.57e+04: 113 16R 1rug -1.5 | 8.59e+04–5.47e+05: 113 14R 1rug +0.2
+   Jup sells 1h   | 153–447: 112 21R 0rug -1.9 | 447–572: 113 8R 1rug -5.8 | 573–742: 112 14R 3rug -4.2 | 746–1.09e+03: 113 19R 0rug -0.3 | 1.09e+03–4.93e+03: 113 13R 1rug +0.1
+   Jup buys/sells | 0.251–1.28: 112 13R 1rug -1.1 | 1.28–1.38: 113 18R 0rug -0.5 | 1.38–1.48: 112 16R 1rug -3.3 | 1.48–1.61: 113 15R 1rug -3.5 | 1.62–2.49: 113 13R 2rug -3.8
+   traders        | 185–353: 112 17R 0rug -2.7 | 354–424: 113 12R 1rug -4.9 | 424–524: 112 20R 1rug -0.9 | 524–709: 113 12R 2rug -2.9 | 716–1.99e+03: 113 14R 1rug -0.7
+   net buyers     | 85–161: 112 16R 0rug -0.8 | 162–196: 113 15R 0rug -5.4 | 196–243: 112 16R 2rug -1.9 | 244–333: 113 10R 2rug -3.0 | 333–949: 113 18R 1rug -1.0
+   organic score  | 2–365: 112 12R 1rug -5.5 | 366–727: 112 19R 1rug -0.1 | 731–1.22e+03: 113 10R 1rug -1.3 | 1.22e+03–2.02e+03: 112 15R 1rug -4.8 | 2.06e+03–1.26e+04: 113 18R 1rug -1.0
+   Jup holders    | 100–168: 112 17R 0rug +0.1 | 168–205: 113 17R 0rug -5.2 | 206–260: 112 14R 1rug -4.1 | 264–344: 113 10R 3rug -1.4 | 344–1.17e+03: 113 17R 1rug -1.5
+   Jup liq        | 2.56e+03–5.14e+03: 112 15R 1rug -2.7 | 5.15e+03–5.76e+03: 113 9R 1rug -5.0 | 5.77e+03–6.46e+03: 112 20R 1rug -2.0 | 6.47e+03–7.58e+03: 113 12R 2rug -1.8 | 7.6e+03–2.97e+04: 113 19R 0rug -0.6
+   vol 5m         | 1.25e+04–3.34e+04: 112 18R 0rug -1.3 | 3.34e+04–4.01e+04: 113 13R 2rug -5.7 | 4.01e+04–4.97e+04: 112 13R 1rug -3.7 | 4.97e+04–7.1e+04: 113 13R 1rug -2.6 | 7.15e+04–3.89e+05: 113 18R 1rug +1.1
+   vol/mc         | 0.44–2.11: 112 15R 1rug -1.8 | 2.11–2.59: 113 18R 1rug -2.3 | 2.6–3.13: 112 15R 0rug -3.4 | 3.13–4.16: 113 13R 2rug -2.5 | 4.16–24.1: 113 14R 1rug -2.1
+   hour UK        | 0–3: 112 13R 1rug -6.4 | 3–9: 113 15R 2rug -4.0 | 10–16: 112 13R 0rug -0.6 | 16–20: 113 17R 2rug -2.0 | 20–23: 113 17R 0rug +0.9
+   twitter yes: 548 buys h20 -11.25 t20 -11.69 (no best3 -16.01) | 3x+ 73 | $100K 53 | rugs 5
+   twitter no: 15 buys h20 -0.88 t20 -0.88 (no best3 -0.99) | 3x+ 2 | $100K 3 | rugs 0
+  RULES fitted on first half (281 buys, to 28 Nov 01:44) → second half (282); base h20 -4.48 → -7.65
+   fees SOL>=6.65 & organic score<1.23e+03: first +6.49 → second 38 buys h20 -2.48 t20 -2.73 (no best3 -3.15) | 3x+ 4 | $100K 4 | rugs 0
+   fees SOL>=6.65 & fees/$10K vol>=1.06: first +5.69 → second 63 buys h20 +1.28 t20 +1.67 (no best3 -1.44) | 3x+ 8 | $100K 14 | rugs 1
+   fees SOL>=6.65 & Jup sells 1h<1.23e+03: first +5.50 → second 61 buys h20 -0.54 t20 +0.02 (no best3 -3.27) | 3x+ 10 | $100K 10 | rugs 0
+   fees/$10K vol>=1.06 & hour UK>=17: first +5.31 → second 47 buys h20 -0.89 t20 -1.13 (no best3 -2.15) | 3x+ 3 | $100K 6 | rugs 1
+   fees/$10K vol>=1.06 & hour UK>=4: first +5.12 → second 98 buys h20 +1.59 t20 +2.13 (no best3 -1.49) | 3x+ 15 | $100K 16 | rugs 1
+   fees SOL>=4.94 & organic score<1.23e+03: first +4.88 → second 88 buys h20 -2.80 t20 -3.37 (no best3 -4.62) | 3x+ 8 | $100K 6 | rugs 0
+   fees/$10K vol>=1.06 & hour UK>=13: first +4.87 → second 69 buys h20 +0.37 t20 +0.08 (no best3 -1.56) | 3x+ 8 | $100K 10 | rugs 1
+   top10<0.206 & hour UK>=13: first +4.69 → second 41 buys h20 -1.27 t20 -1.51 (no best3 -2.35) | 3x+ 4 | $100K 7 | rugs 1
+   of the top 50 first-half rules, 20 positive on the second half; shuffled outcomes (5 runs): [6, 1, 6, 1, 24]
+
+######## HIT50-NOW, every buy: 380 buys 27 Nov 14:51 → 30 Nov 13:18 · 380 buys h20 -23.48 t20 -27.61 (no best3 -25.83) | 3x+ 53 | $100K 121 | rugs 53
+  time thirds h20: -10.78 (20R 25rug) / -7.97 (14R 15rug) / -4.73 (19R 13rug)
+  MEDIANS            runners(3x+)   rugs        rest
+   top10                   0.257      0.397      0.193
+   bundlers                0.292       0.34      0.263
+   snipers                0.0195       0.14     0.0262
+   insiders                    0          0     0.0001
+   phishing               0.0395      0.101     0.0488
+   bot wallets             0.406     0.0908      0.568
+   fresh wallets          0.0725     0.0058     0.0815
+   fees SOL                 1.96       1.04        1.7
+   fees/$10K vol            0.53      0.463       0.29
+   GMGN holders              377   2.33e+03        656
+   GMGN liq              1.3e+04   1.36e+04   1.32e+04
+   mc at buy            5.04e+04   5.01e+04   5.04e+04
+   Jup vol 1h           5.23e+04   2.36e+04   7.81e+04
+   Jup sells 1h         1.39e+03   4.21e+03   1.42e+03
+   Jup buys/sells           1.33       1.23       1.39
+   traders                   440        317        842
+   net buyers                267        251        426
+   organic score        1.14e+03         24   1.09e+03
+   Jup holders               373   2.33e+03        650
+   Jup liq              6.76e+03   6.82e+03   6.74e+03
+   vol 5m               1.58e+04   4.16e+03   3.81e+04
+   vol/mc                   1.13       0.48       1.73
+   twitter                     1          1          1
+   hour UK                    14         13         16
+  QUINTILES: range | buys | runners kept | rugs | h20  (book: runner rate 14%, rug rate 14%)
+   top10          | 0–0.112: 76 7R 8rug -3.3 | 0.113–0.176: 76 5R 3rug -0.8 | 0.178–0.254: 76 14R 0rug -0.6 | 0.257–0.376: 76 17R 11rug -5.2 | 0.378–0.836: 76 10R 31rug -13.6
+   bundlers       | 0–0.0958: 76 10R 10rug -3.6 | 0.097–0.222: 76 8R 6rug -2.3 | 0.224–0.323: 76 9R 6rug -2.1 | 0.324–0.427: 76 15R 13rug -7.8 | 0.429–0.813: 76 11R 18rug -7.8
+   snipers        | 0–0: 76 17R 6rug -3.4 | 0–0.00437: 76 7R 9rug -3.2 | 0.00445–0.0584: 76 10R 5rug -0.8 | 0.0588–0.21: 76 10R 25rug -11.2 | 0.21–0.82: 76 9R 8rug -4.9
+   insiders       | 0–0: 76 12R 22rug -9.8 | 0–0: 76 12R 15rug -9.1 | 0–0.0003: 76 13R 11rug -4.4 | 0.0003–0.007: 76 6R 3rug +0.1 | 0.0072–0.771: 76 10R 2rug -0.2
+   phishing       | 0–0.0125: 76 16R 11rug -3.4 | 0.0139–0.0361: 76 10R 3rug -1.9 | 0.0366–0.0674: 76 7R 1rug -0.6 | 0.0674–0.107: 76 9R 18rug -8.4 | 0.107–0.81: 76 11R 20rug -9.2
+   bot wallets    | 0–0.0747: 76 17R 25rug -7.4 | 0.0756–0.439: 76 12R 23rug -12.5 | 0.445–0.574: 76 6R 1rug -1.3 | 0.574–0.633: 76 7R 1rug -1.2 | 0.635–0.795: 76 11R 3rug -1.1
+   fresh wallets  | 0–0.0054: 76 10R 24rug -11.3 | 0.0055–0.0404: 76 10R 18rug -10.3 | 0.0404–0.093: 76 8R 1rug -1.2 | 0.0931–0.128: 76 6R 2rug -1.4 | 0.128–0.836: 76 19R 8rug +0.7
+   fees SOL       | 0.00475–0.922: 76 16R 15rug -3.5 | 0.922–1.26: 76 6R 27rug -13.1 | 1.27–1.82: 76 4R 11rug -3.6 | 1.84–7.31: 76 15R 0rug -1.4 | 7.52–29: 76 12R 0rug -1.9
+   fees/$10K vol  | 0.0059–0.159: 76 8R 8rug -0.9 | 0.16–0.242: 76 6R 5rug -1.3 | 0.243–0.497: 76 7R 20rug -9.9 | 0.501–0.89: 76 18R 20rug -10.5 | 0.908–70.6: 76 14R 0rug -0.8
+   GMGN holders   | 12–276: 76 18R 9rug -3.8 | 276–480: 76 14R 0rug -0.9 | 482–1.02e+03: 76 8R 2rug -2.0 | 1.03e+03–1.98e+03: 76 3R 5rug -0.9 | 1.98e+03–4.6e+03: 76 10R 37rug -15.8
+   GMGN liq       | 328–1.23e+04: 76 19R 1rug -1.0 | 1.23e+04–1.31e+04: 76 8R 3rug -1.3 | 1.31e+04–1.34e+04: 76 7R 8rug -2.8 | 1.34e+04–1.36e+04: 76 5R 22rug -13.6 | 1.36e+04–2.94e+04: 76 14R 19rug -4.8
+   mc at buy      | 5e+04–5.01e+04: 76 10R 21rug -6.9 | 5.01e+04–5.02e+04: 76 8R 16rug -6.9 | 5.02e+04–5.05e+04: 76 12R 6rug -3.4 | 5.05e+04–5.15e+04: 76 12R 6rug -3.6 | 5.16e+04–6.79e+04: 76 11R 4rug -2.7
+   Jup vol 1h     | 2.79e+03–2.21e+04: 76 12R 25rug -10.1 | 2.22e+04–5.19e+04: 76 14R 18rug -9.3 | 5.23e+04–8.1e+04: 76 9R 6rug -2.3 | 8.13e+04–1.08e+05: 76 9R 4rug -0.2 | 1.08e+05–2.52e+05: 76 9R 0rug -1.5
+   Jup sells 1h   | 3–638: 75 20R 3rug +0.1 | 680–1.31e+03: 76 5R 0rug -0.8 | 1.31e+03–1.81e+03: 76 8R 2rug +0.2 | 1.81e+03–3.26e+03: 76 10R 11rug -5.0 | 3.33e+03–1.31e+04: 76 10R 37rug -17.9
+   Jup buys/sells | 0.724–1.14: 75 13R 18rug -6.5 | 1.14–1.32: 76 11R 12rug -5.4 | 1.32–1.42: 76 7R 17rug -10.4 | 1.42–1.7: 76 13R 3rug -2.2 | 1.71–11.3: 76 9R 3rug +1.1
+   traders        | 8–287: 75 15R 14rug -6.3 | 288–507: 76 15R 21rug -9.4 | 508–895: 76 9R 0rug -2.0 | 896–1.36e+03: 76 8R 2rug -2.0 | 1.38e+03–4.76e+03: 76 6R 16rug -3.8
+   net buyers     | 5–186: 75 18R 10rug -3.2 | 187–274: 76 9R 24rug -12.4 | 275–483: 76 13R 1rug -2.3 | 484–959: 76 7R 3rug -2.1 | 967–4.72e+03: 76 6R 15rug -3.3
+   organic score  | 0–53: 61 8R 22rug -10.1 | 53–680: 62 10R 4rug -2.4 | 689–1.25e+03: 61 2R 3rug +0.2 | 1.25e+03–1.99e+03: 62 6R 1rug -0.5 | 2.04e+03–8.22e+03: 62 12R 0rug -1.7
+   Jup holders    | 6–276: 75 18R 9rug -3.7 | 278–477: 76 14R 0rug -1.2 | 483–1.02e+03: 76 8R 1rug -1.3 | 1.02e+03–1.98e+03: 76 2R 7rug -2.3 | 1.98e+03–4.6e+03: 76 11R 36rug -15.0
+   Jup liq        | 416–6.41e+03: 75 15R 2rug -1.9 | 6.42e+03–6.69e+03: 76 8R 6rug -3.0 | 6.7e+03–6.8e+03: 76 9R 15rug -7.1 | 6.8e+03–6.89e+03: 76 7R 23rug -9.6 | 6.9e+03–2.15e+04: 76 14R 7rug -1.7
+   vol 5m         | 468–4.7e+03: 76 11R 32rug -13.7 | 4.71e+03–2.01e+04: 76 17R 17rug -8.0 | 2.01e+04–4.18e+04: 76 7R 0rug +0.5 | 4.2e+04–6.61e+04: 76 12R 3rug -1.3 | 6.65e+04–1.43e+05: 76 6R 1rug -1.1
+   vol/mc         | 0.05–0.47: 76 12R 25rug -10.1 | 0.47–1.13: 76 15R 18rug -9.0 | 1.14–1.8: 76 7R 7rug -2.1 | 1.81–2.37: 76 8R 3rug -0.9 | 2.38–5.66: 76 11R 0rug -1.4
+   hour UK        | 0–6: 76 19R 13rug -5.9 | 6–14: 76 6R 15rug -9.5 | 14–17: 76 10R 11rug -1.1 | 17–20: 76 6R 11rug -4.4 | 20–23: 76 12R 3rug -2.5
+   twitter yes: 346 buys h20 -20.21 t20 -23.55 (no best3 -22.43) | 3x+ 46 | $100K 109 | rugs 43
+   twitter no: 34 buys h20 -3.27 t20 -4.07 (no best3 -4.99) | 3x+ 7 | $100K 12 | rugs 10
+  RULES fitted on first half (190 buys, to 28 Nov 19:04) → second half (190); base h20 -15.59 → -7.89
+   fresh wallets>=0.127 & traders<1.29e+03: first +2.76 → second 25 buys h20 -0.33 t20 -0.35 (no best3 -1.48) | 3x+ 8 | $100K 9 | rugs 2
+   fresh wallets>=0.127 & net buyers<858: first +2.76 → second 25 buys h20 -0.26 t20 -0.28 (no best3 -1.41) | 3x+ 8 | $100K 9 | rugs 2
+   fresh wallets>=0.127 & Jup holders<510: first +2.75 → second 16 buys h20 -0.13 t20 -0.15 (no best3 -0.97) | 3x+ 7 | $100K 7 | rugs 1
+   fresh wallets>=0.127 & GMGN holders<1.23e+03: first +2.75 → second 29 buys h20 -0.43 t20 -0.45 (no best3 -1.58) | 3x+ 8 | $100K 11 | rugs 2
+   fresh wallets>=0.127 & Jup holders<1.24e+03: first +2.75 → second 28 buys h20 -0.34 t20 -0.37 (no best3 -1.50) | 3x+ 8 | $100K 10 | rugs 2
+   fresh wallets>=0.127 & Jup sells 1h<1.46e+03: first +2.73 → second 21 buys h20 -0.12 t20 -0.23 (no best3 -1.23) | 3x+ 7 | $100K 9 | rugs 2
+   fresh wallets>=0.127 & GMGN holders<513: first +2.70 → second 17 buys h20 -0.21 t20 -0.23 (no best3 -1.05) | 3x+ 7 | $100K 8 | rugs 1
+   fresh wallets>=0.0236 & net buyers<259: first +2.58 → second 23 buys h20 -0.30 t20 -0.34 (no best3 -1.26) | 3x+ 8 | $100K 10 | rugs 1
+   of the top 50 first-half rules, 1 positive on the second half; shuffled outcomes (5 runs): [8, 4, 1, 13, 1]
+
+######## HIT50-NOW: the live SLEEP screen and fee combinations (all history / since 29 Nov 03:44)
+   all                                        all: 380 buys h20 -23.48 t20 -27.61 (no best3 -25.83) | 3x+ 53 | $100K 121 | rugs 53
+                                              since 29 Nov 03:44: 124 buys h20 -3.96 t20 -4.98 (no best3 -5.61) | 3x+ 18 | $100K 42 | rugs 12
+   SLEEP screen (sells<2,500, top10 14–35%)   all: 151 buys h20 +0.12 t20 +0.66 (no best3 -2.23) | 3x+ 29 | $100K 54 | rugs 0
+                                              since 29 Nov 03:44: 62 buys h20 -1.18 t20 -1.20 (no best3 -2.36) | 3x+ 10 | $100K 17 | rugs 0
+   screen + fees>=2 SOL                       all: 106 buys h20 -2.64 t20 -2.66 (no best3 -3.49) | 3x+ 21 | $100K 37 | rugs 0
+                                              since 29 Nov 03:44: 48 buys h20 -1.35 t20 -1.37 (no best3 -2.20) | 3x+ 8 | $100K 14 | rugs 0
+   fees>=2 SOL only                           all: 131 buys h20 -3.41 t20 -3.43 (no best3 -4.30) | 3x+ 25 | $100K 50 | rugs 0
+                                              since 29 Nov 03:44: 58 buys h20 -1.38 t20 -1.41 (no best3 -2.27) | 3x+ 11 | $100K 20 | rugs 0
+   fees<2 SOL                                 all: 249 buys h20 -20.07 t20 -24.18 (no best3 -22.42) | 3x+ 28 | $100K 71 | rugs 53
+                                              since 29 Nov 03:44: 66 buys h20 -2.57 t20 -3.57 (no best3 -4.23) | 3x+ 7 | $100K 22 | rugs 12
+   screen but fees<2                          all: 45 buys h20 +2.76 t20 +3.32 (no best3 +0.41) | 3x+ 8 | $100K 17 | rugs 0
+                                              since 29 Nov 03:44: 14 buys h20 +0.17 t20 +0.17 (no best3 -0.74) | 3x+ 2 | $100K 3 | rugs 0

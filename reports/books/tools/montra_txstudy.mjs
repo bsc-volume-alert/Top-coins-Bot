@@ -1,0 +1,40 @@
+// READ-ONLY (owner 7 Dec 2026 08:44 UK: "let's get this done… start very small, buy and sell, see if it works"): before any trader is written,
+// read how real Montra buys and sells are sent on the chain:
+//   1. which contracts real traders call (the transaction's "to"), with which function, for the last ~150 Montra trades
+//   2. two buys and two sells in full: sender, to, value, calldata, gas, every log
+//   3. how fast the first buyers arrive after a launch where the creator bought 4+ HYPE (blocks after the launch block)
+//   4. gas price and what a trade costs in gas
+// Reads /root/montra-data/pools.json for the pool list; public RPC only; sends nothing; changes nothing. usage: node montra_txstudy.mjs DB
+import { readFileSync } from "node:fs";
+const RPC = process.env.ELYS_RPC || "https://rpc.elysium.kinetiq.xyz", PM = "0xe2e105d3f7209a9da11f83ccf3e7398a753823f1";
+const T_SWAP = "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f", TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+const KNOWN = { [TRANSFER]: "ERC20 Transfer", [T_SWAP]: "V4 Swap", "0xdd466e674ea557f56295e2d0218a125ea4b4f0f6f3307b95f85e6110838d6438": "V4 Initialize", "0xf208f4912782fd25c7f114ca3723a2d5dd6f3bcc3ac8db5af63baa85f711d5ec": "V4 ModifyLiquidity", "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925": "ERC20 Approval", "0xe1fffcc4923d04b559f4d29a8bfc6cda04eb5b0d3c460751c2402c5c5cc9109c": "WETH Deposit", "0x7fcf532c15f0a6db0bd6d0e038bea71d30d808c7d98cb3bf7268a95bf5081b65": "WETH Withdrawal" };
+const nap = (ms) => new Promise((r) => setTimeout(r, ms)), hex = (n) => "0x" + n.toString(16), num = (h) => parseInt(h, 16), t0 = Date.now(); let rid = 0;
+async function rpc(m, p, tries = 3) { for (let i = 0; i < tries; i++) { try { const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++rid, method: m, params: p }), signal: AbortSignal.timeout(15000) }); const j = await r.json(); if (j.error) throw new Error(m + ": " + String(j.error.message).slice(0, 120)); return j.result; } catch (e) { if (i === tries - 1) throw e; await nap(700); } } }
+const words = (d) => { const o = []; for (let i = 2; i < d.length; i += 64) o.push(d.slice(i, i + 64)); return o; }, sInt = (w) => { const v = BigInt("0x" + w); return v >> 255n ? v - (1n << 256n) : v; };
+const P = JSON.parse(readFileSync("/root/montra-data/pools.json", "utf8")).pools || [], byId = new Map(P.map((c) => [c.id, c]));
+const head = num(await rpc("eth_blockNumber", [])); console.log(`head ${head} · ${P.length} Montra pools known · gas price ${(num(await rpc("eth_gasPrice", [])) / 1e9).toFixed(4)} gwei`);
+// ---- 1. recent trades ----
+const sw = []; for (let b = head - 30000; b <= head && sw.length < 400; b += 3000) { const ls = await rpc("eth_getLogs", [{ address: PM, topics: [T_SWAP], fromBlock: hex(b), toBlock: hex(Math.min(head, b + 2999)) }]); for (const l of ls) { const c = byId.get(l.topics[1]); if (c && l.transactionHash !== c.tx) sw.push({ l, c, a0: Number(sInt(words(l.data)[0])) / 1e18 }); } }
+const txs = [...new Map(sw.map((s) => [s.l.transactionHash, s])).values()].slice(-150); console.log(`\n== 1. Who do real traders call? last ${txs.length} Montra trade transactions (launch transactions left out)`);
+const G = new Map(), full = { buy: [], sell: [] };
+for (const s of txs) { if (Date.now() - t0 > 5 * 60000) break; let tx; try { tx = await rpc("eth_getTransactionByHash", [s.l.transactionHash]); } catch { continue; } if (!tx) continue; const side = s.a0 < 0 ? "buy" : "sell", k = `${tx.to} ${tx.input.slice(0, 10)} ${side}`; const g = G.get(k) || { n: 0, val: 0, ex: tx.hash, senders: new Set() }; g.n++; g.val += Number(BigInt(tx.value)) / 1e18; g.senders.add(tx.from); G.set(k, g); s.tx = tx; if (full[side].length < 6) full[side].push(s); }
+console.log("to (contract called)                         function    side   count   distinct senders   avg HYPE sent with tx   example tx");
+for (const [k, g] of [...G.entries()].sort((a, b) => b[1].n - a[1].n)) console.log(`${k.padEnd(62)} ${String(g.n).padStart(5)}   ${String(g.senders.size).padStart(8)}   ${(g.val / g.n).toFixed(3).padStart(14)}          ${g.ex}`);
+// code size of each called contract (0 = a plain wallet)
+for (const to of new Set([...G.keys()].map((k) => k.split(" ")[0]))) { try { const code = await rpc("eth_getCode", [to, "latest"]); console.log(`  ${to} code ${(code.length - 2) / 2} bytes`); } catch {} }
+// ---- 2. full examples: prefer the most used contract for each side ----
+const topOf = (side) => { const e = [...G.entries()].filter(([k]) => k.endsWith(side)).sort((a, b) => b[1].n - a[1].n)[0]; return e ? e[0].split(" ").slice(0, 2).join(" ") : ""; };
+for (const side of ["buy", "sell"]) { const want = topOf(side), pick = full[side].filter((s) => `${s.tx.to} ${s.tx.input.slice(0, 10)}` === want).slice(0, 2); const rest = full[side].filter((s) => !pick.includes(s) && `${s.tx.to}` !== want.split(" ")[0]).slice(0, 1);
+  for (const s of [...pick, ...rest]) { const tx = s.tx, rc = await rpc("eth_getTransactionReceipt", [tx.hash]); console.log(`\n== 2. ${side.toUpperCase()} ${s.c.sym || "?"} token ${s.c.token} · tx ${tx.hash}`);
+    console.log(`from ${tx.from} to ${tx.to} value ${(Number(BigInt(tx.value)) / 1e18).toFixed(5)} HYPE · type ${tx.type} gas limit ${num(tx.gas)} used ${num(rc.gasUsed)} · price ${(num(rc.effectiveGasPrice || tx.gasPrice) / 1e9).toFixed(4)} gwei → cost ${((num(rc.gasUsed) * num(rc.effectiveGasPrice || tx.gasPrice)) / 1e18).toFixed(6)} HYPE · status ${rc.status} · block ${num(tx.blockNumber)} index ${num(tx.transactionIndex)}`);
+    console.log(`pool swap: amount0 ${s.a0.toFixed(6)} HYPE (minus = into the pool) · calldata ${(tx.input.length - 2) / 2} bytes:`); const inp = tx.input; console.log("  " + inp.slice(0, 10)); for (let i = 10, n = 0; i < inp.length && n < 40; i += 64, n++) console.log(`  [${String(n).padStart(2)}] ${inp.slice(i, i + 64)}`);
+    for (const l of rc.logs) console.log(`  log ${num(l.logIndex)} ${l.address} ${KNOWN[l.topics[0]] || l.topics[0].slice(0, 18)} topics ${l.topics.slice(1).map((t) => t.slice(0, 2) + t.slice(26)).join(",")} data ${(l.data.length - 2) / 2}b ${l.data.length <= 2 + 64 * 6 ? words(l.data).map((w) => { const v = sInt(w); return (v < 10n ** 30n && v > -(10n ** 30n) ? (Number(v) / 1e18).toPrecision(6) : "0x" + w.slice(0, 10) + "…"); }).join(" | ") : ""}`); } }
+// ---- 3. how fast do buyers arrive after a launch with a creator buy of 4+ HYPE ----
+console.log(`\n== 3. Speed: launches with a creator buy of 4+ HYPE — the first trades after the launch block (0.1 s blocks)`);
+const big = P.filter((c) => (c.creatorBuyH || 0) >= 4 && c.block > head - 400000).sort((a, b) => b.block - a.block).slice(0, 25), firstBuy = [], third = [];
+for (const c of big) { if (Date.now() - t0 > 9 * 60000) break; let ls; try { ls = await rpc("eth_getLogs", [{ address: PM, topics: [T_SWAP, c.id], fromBlock: hex(c.block), toBlock: hex(c.block + 3000) }]); } catch { continue; }
+  const ev = ls.filter((l) => l.transactionHash !== c.tx).map((l) => ({ d: num(l.blockNumber) - c.block, a0: Number(sInt(words(l.data)[0])) / 1e18 })), buys = ev.filter((e) => e.a0 < 0); if (buys[0]) firstBuy.push(buys[0].d); if (buys[2]) third.push(buys[2].d);
+  console.log(`  ${String(c.sym || "?").padEnd(12)} dev ${(c.creatorBuyH || 0).toFixed(1).padStart(6)} · first 6 trades (blocks after launch: HYPE, minus = buy): ${ev.slice(0, 6).map((e) => `+${e.d}: ${e.a0.toFixed(2)}`).join("  ") || "none in 5 min"}`); }
+const med = (a) => (a.length ? [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)] : null); console.log(`first other buy: ${firstBuy.length} coins · in the launch block ${firstBuy.filter((d) => d === 0).length} · within 5 blocks ${firstBuy.filter((d) => d <= 5).length} · within 10 blocks (1 s) ${firstBuy.filter((d) => d <= 10).length} · median ${med(firstBuy)} blocks · third buy median ${med(third)} blocks`);
+console.log(`done in ${((Date.now() - t0) / 1000).toFixed(0)} s`);

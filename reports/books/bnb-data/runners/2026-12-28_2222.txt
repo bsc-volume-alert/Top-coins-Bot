@@ -1,0 +1,16 @@
+job bnb4071 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-28 22:22:39 UTC
+TOP 5 RUNNERS · last 1 h to 22:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 2
+1. Dragonflies · 2.25x (22:06 → high 22:06) · mc $3K → $6K · now 1.45x · vol $7K · 33 buyers · 16 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xdddfcc9118d6a2b9cc68ac407f61745e23f27777
+   GMGN now: top 10 15.9% · bundlers 3.0% · snipers hold 5.3% · bots 1.6% · trap 5.4% · insiders/rats 2.2% · dev holds 1.5% · fresh 5.4% · holders 3252
+   creator 0x90497450: bought $92 · sold $0 · other launches 1 · name/ticker "蜻蜓能飞" / Dragonflies
+   buyers in the run (33 checked, $4082): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 17 · $3223 | EXPERIENCED wallets new to this coin 16 · $859
+   X/Twitter: GMGN link QT_Swap · site [url] · telegram yes
+   early snipers (first 3 blocks) 9 wallets $1021
+2. CAS20 · 1.32x (21:22 → high 21:36) · mc $12K → $16K · now 1.10x · vol $10K · 54 buyers · 1.7 h old · v2 · CAUGHT: NO — signal refused — already bought 1 times today · 0x408410da7d937a50c97a8c1dfa200dee76f17777
+   GMGN now: top 10 24.7% · bundlers 5.0% · snipers hold 0.0% · bots 50.9% · trap 6.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.9% · holders 129
+   creator 0x90497450: bought $0 · sold $0 · other launches 1 · name/ticker "cas20.live" / CAS20
+   buyers in the run (40 checked, $4085): RETURNING (bought this coin before) 24 · $2628 — of them EXISTING HOLDERS adding while still holding 23 · $2424 | FRESH new wallets 2 · $643 | EXPERIENCED wallets new to this coin 14 · $813
+   X/Twitter: GMGN link cas20_live · site [url]
+   early snipers (first 3 blocks) 2 wallets $715
+
+finished 2026-12-28 22:22:49 UTC (exit 0)

@@ -1,0 +1,34 @@
+job bnb2421 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-21 12:22:38 UTC
+TOP 5 RUNNERS · last 1 h to 12:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 29
+1. 羊币 · 24.91x (11:28 → high 12:10) · mc $21K → $533K · now 12.52x · vol $251K · 1346 buyers · 3.8 h old · v2 · CAUGHT: PAPER — ×1 — momentum5 +$4.95 (high 3.26x, selling +30% over buying for 3 min) · 0x345bdc03de5f4deb953ab85a1851edbd9c207777
+   GMGN now: top 10 11.8% · bundlers 31.1% · snipers hold 0.3% · bots 0.1% · trap 0.1% · insiders/rats 0.0% · dev holds 0.3% · fresh 0.5% · holders 935
+   creator 0x43b27885: bought $532 · sold $1138 · other launches 1 · name/ticker "羊币" / 羊币
+   buyers in the run (40 checked, $5208): RETURNING (bought this coin before) 1 · $1765 — of them EXISTING HOLDERS adding while still holding 1 · $1765 | FRESH new wallets 2 · $996 | EXPERIENCED wallets new to this coin 37 · $2447
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 3 wallets $551
+2. 鳄小将 · 17.41x (12:05 → high 12:21) · mc $3K → $48K · now 14.99x · vol $77K · 304 buyers · 17 min old · v2 · CAUGHT: PAPER — ×1 — slow+early $-0.24 (high 1.71x, selling +32% over buying for 3 min) · 0x73f9e7508087e29a158c83072a3da9e640c37777
+   GMGN now: top 10 23.5% · bundlers 37.7% · snipers hold 15.7% · bots 65.7% · trap 10.7% · insiders/rats 0.1% · dev holds 0.0% · fresh 5.5% · holders 300
+   creator 0x2956834f: bought $309 · sold $0 · other launches 1571 · name/ticker "鳄小将" / 鳄小将
+   buyers in the run (40 checked, $21692): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $19764 | EXPERIENCED wallets new to this coin 16 · $1928
+   X/Twitter: GMGN link i/status/2134983466219704390
+   early snipers (first 3 blocks) 3 wallets $324
+3. 小肥羊 · 9.27x (12:18 → high 12:20) · mc $7K → $61K · now 6.44x · vol $25K · 212 buyers · 4 min old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x42e8f8df340877f4edf63b18b4d216538fa97777
+   GMGN now: top 10 69.7% · bundlers 2.4% · snipers hold 68.4% · bots 3.2% · trap 0.0% · insiders/rats 0.0% · dev holds 64.2% · fresh 65.3% · holders 200
+   creator 0x8d3d1fc3: bought $4411 · sold $0 · other launches 1 · name/ticker "小肥羊" / 小肥羊
+   buyers in the run (40 checked, $8457): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 20 · $7825 | EXPERIENCED wallets new to this coin 20 · $632
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 7 wallets $4778
+4. FROGIT · 6.26x (12:03 → high 12:09) · mc $3K → $16K · now 1.15x · vol $25K · 79 buyers · 19 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xf1dec9716529262ef31e81b0a07d6737959d7777
+   GMGN now: top 10 10.8% · bundlers 0.0% · snipers hold 0.0% · bots 0.1% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 17
+   creator 0x9705c81c: bought $106 · sold $279 · other launches 1 · name/ticker "发财蛙" / FROGIT
+   buyers in the run (40 checked, $8198): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 23 · $6103 | EXPERIENCED wallets new to this coin 17 · $2094
+   X/Twitter: GMGN link fortunefrogit · site [url]
+   early snipers (first 3 blocks) 10 wallets $746
+5. NAGI · 5.80x (12:00 → high 12:05) · mc $3K → $15K · now 0.98x · vol $21K · 38 buyers · 23 min old · flap · CAUGHT: PAPER — ×1 — slow+early $-1.25 (high 1.04x, selling +402% over buying for 3 min) · 0x12333b0bd3d5efa7f1de344f0eb7c2083c5a7777
+   GMGN now: top 10 0.6% · bundlers 0.0% · snipers hold 0.0% · bots 0.1% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 17
+   creator 0xdc6290f6: bought $25 · sold $0 · other launches 1 · name/ticker "NAGI" / NAGI
+   buyers in the run (38 checked, $10973): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 20 · $7979 | EXPERIENCED wallets new to this coin 18 · $2994
+   X/Twitter: GMGN link TradeOnNagi · site [url]
+   early snipers (first 3 blocks) 11 wallets $1841
+
+finished 2026-12-21 12:22:45 UTC (exit 0)

@@ -1,0 +1,90 @@
+job er202612072337inv · earlyrunner_inventory.mjs DB 60 · started 2026-12-07 23:37:24 UTC
+== EARLYRUNNER INVENTORY v1 · started 2026-12-07T23:37:24.119Z
+
+## DB (3.05 GB, modified 2026-12-07T22:56:49.566Z)
+T bars · rows≈3214467 · cols mint|m|o|h|l|c|v|nb|ns|buyers|src
+T coins · rows≈65278 · cols mint|pool|create_ts|create_src|pump_origin|first_seen|last_px|last_t|info · first_seen: 1795186428 → 1796563186
+T decisions · rows≈7674 · cols mint|ag|family|t|entry_id|detail · t: 1795612590.982 → 1796563186.964
+T entries · rows≈6609 · cols id|mint|status|done|decision_t|json|research
+T feed · rows≈2368 · cols id|t|ev|detail · t: 1795612472.78 → 1796655371.95
+T meta · rows≈19264 · cols k|v
+T nc_checks · rows≈2531515 · cols id|t|mint|book|j · t: 1795672214 → 1796563187
+T nc_runners · rows≈4492 · cols mint|t|mc|created|peak|peak_t|j · t: 1795678383 → 1796563147 · created: 1795651811 → 1796562840
+T nc_watch · rows≈26006 · cols mint|done|j
+T notes · rows≈551226 · cols id|mint|ag|family|t|reason|detail · t: 1795612475.516 → 1796563180.073
+T pools · rows≈1196873 · cols pool|mint|quote|creator
+T wallet_buys · rows≈131 · cols sig|wallet|side|mint|sol|tokens|t|slot|mc|sym · t: 1796511018 → 1796514412
+
+## folder /mnt/volume_1794164707392/older — 34 entries
+F flip-census-events.jsonl · 4.8 MB · modified 2026-12-07T23:39:23.103Z
+F flip-census.jsonl · 4.5 MB · modified 2026-12-07T23:39:23.103Z
+F flip-evals.jsonl · 2.4 MB · modified 2026-12-07T23:38:33.574Z
+F flip-labels.jsonl · 3.2 MB · modified 2026-12-07T23:39:24.362Z
+F flip-state.json · 33.5 MB · modified 2026-12-07T23:39:12.366Z
+F gmgn-probe.json · 0.0 MB · modified 2026-11-20T14:44:29.905Z
+D jobs/ (2 entries)
+F jupiter-probe.json · 0.0 MB · modified 2026-11-20T14:44:42.001Z
+F mode.json · 0.0 MB · modified 2026-12-03T00:17:48.527Z
+F newcoins-valid11.json · 0.6 MB · modified 2026-12-06T13:19:46.820Z
+F newcoins-valid11.log.jsonl · 131.5 MB · modified 2026-12-06T13:19:47.657Z
+F older-shakedown.db · 1165.5 MB · modified 2026-11-25T13:14:30.663Z
+F older-shakedown.db-shm · 0.0 MB · modified 2026-11-25T13:14:25.369Z
+F older-shakedown.db-wal · 539.6 MB · modified 2026-11-25T13:14:30.758Z
+F older-shakedown.db.warm · 51.8 MB · modified 2026-11-25T13:14:31.813Z
+F older-shakedown.db.warm.used · 52.3 MB · modified 2026-11-23T20:19:36.282Z
+F older-valid11.db · 3051.3 MB · modified 2026-12-07T22:56:49.566Z
+F older-valid11.db-shm · 0.1 MB · modified 2026-12-07T23:39:13.606Z
+F older-valid11.db-wal · 227.7 MB · modified 2026-12-07T23:39:13.606Z
+F older-valid11.db.warm.used · 50.3 MB · modified 2026-12-07T14:56:10.682Z
+F older-validation.db · 15.3 MB · modified 2026-11-20T14:42:00.123Z
+F older-validation.db-shm · 0.0 MB · modified 2026-11-20T14:42:00.146Z
+F older-validation.db-wal · 4.2 MB · modified 2026-11-20T14:42:10.176Z
+D pub/ (11 entries)
+D review-dump/ (22 entries)
+F run-tail.txt · 0.0 MB · modified 2026-11-20T14:44:42.016Z
+F run.log · 0.0 MB · modified 2026-11-20T14:42:16.139Z
+F tx-validation.err · 0.0 MB · modified 2026-11-20T14:42:16.172Z
+F tx-validation.json · 0.0 MB · modified 2026-11-20T14:44:03.067Z
+F valid11.books · 0.0 MB · modified 2026-11-27T16:27:06.945Z
+F valid11.books.log · 0.0 MB · modified 2026-11-27T16:27:06.948Z
+F valid11.newcoins · 0.0 MB · modified 2026-11-25T19:18:44.581Z
+F valid11.profile · 0.0 MB · modified 2026-11-25T13:14:30.242Z
+F validation-run.json · 0.0 MB · modified 2026-11-20T14:42:16.138Z
+
+## flip-census-events.jsonl
+lines 1462 · unparsable 0 · time 2026-12-07T14:57:04.583Z → 2026-12-07T23:36:22.885Z · rows with full mint 1462 · distinct mints 1462
+kinds: (none):1462
+fields (rows having it): mint:1462 t0:1462 create_slot:1462 cols:1462 ev:1462
+dev SOL: rows 0 · zero 0 · >0<1 0 · 1–3 0 · ≥3 0 · min -
+migration-like fields (non-null): none · signature-like fields: none
+
+## flip-census.jsonl
+lines 2824 · unparsable 0 · time 2026-12-07T14:57:04.583Z → 2026-12-07T23:36:22.885Z · rows with full mint 2824 · distinct mints 1462
+kinds: early:1462 final:1362
+fields (rows having it): kind:2824 v:2824 mint:2824 sym:2824 creator:2824 t0:2824 create_slot:2824 ready_ms:2824 at_s:2824 tw:2824 dev_first:2824 snaps:2824 gaps:2824 stream_end_s:2824 stream_end_why:2824 migrated:2824 samples:2824 last:2824 out:2824
+dev SOL: rows 0 · zero 0 · >0<1 0 · 1–3 0 · ≥3 0 · min -
+migration-like fields (non-null): migrated:51 · signature-like fields: none
+
+## flip-evals.jsonl
+lines 7039 · unparsable 0 · time 2026-12-06T20:30:09.800Z → 2026-12-07T23:38:32.477Z · rows with full mint 7039 · distinct mints 3700
+kinds: pass:3901 not_decidable:3138
+fields (rows having it): kind:7039 t:7039 mint:7039 sym:7039 rule:3901 age_ms:3901 book:3901 source:3901 watermark:3901 f:3901 why:3138
+dev SOL: rows 0 · zero 0 · >0<1 0 · 1–3 0 · ≥3 0 · min -
+migration-like fields (non-null): none · signature-like fields: none
+
+## flip-labels.jsonl
+lines 11259 · unparsable 0 · time 2026-12-06T22:17:13.620Z → 2026-12-07T23:36:37.265Z · rows with full mint 11259 · distinct mints 2488
+kinds: outcome:6350 (none):2491 enrich:2418
+fields (rows having it): mint:11259 kind:8768 min:6350 mc:6350 x:6350 src:6350 late_s:6340 sym:2491 name:2491 creator:2491 t0:2491 tw:2491 twx:2491 s5:2491 s10:2491 s20:2491 flip:2491 seen_before:2420 dev:2418 early:2418 p_ref_age_s:2404
+dev SOL: rows 0 · zero 0 · >0<1 0 · 1–3 0 · ≥3 0 · min -
+migration-like fields (non-null): none · signature-like fields: none
+
+## newcoins-valid11.log.jsonl
+lines 125370 · unparsable 0 · time 2026-11-25T22:55:24Z → 2026-12-06T13:19:47Z · rows with full mint 125370 · distinct mints 37033
+kinds: (none):125370
+fields (rows having it): book:125370 t:125370 mint:125370 sym:125370 lp:125370 age_s:125370 mc:125370 holders:125370 vol:125370 top_jup:125370 ok:125370 out:125370 nb:124886 tx:124886 buys:124886 traders:124886 org:124886 v1h:123018 v5m:123018 sells:123018 liq:123018 px:123018 curve:123018 upd:123018 req:123018 resp:123018 st:123018 ev:100274 thr:97063 fees:83400 top10:83400 gmgn_ms:83400 g:83269 gmgn_age_s:12404 tweet:10316 gmgn_empty:4118 entry:2911 gmgn_retry:1696 farm:144 src:111 quote:111 look:111 farmx:111
+dev SOL: rows 0 · zero 0 · >0<1 0 · 1–3 0 · ≥3 0 · min -
+migration-like fields (non-null): none · signature-like fields: none
+
+finished in 134 s
+finished 2026-12-07 23:39:37 UTC (exit 0)

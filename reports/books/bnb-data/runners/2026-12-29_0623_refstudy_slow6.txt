@@ -1,0 +1,25 @@
+job bnb4153 · bnb_remote.mjs DB bnbrun 159.223.121.179 refstudy.mjs slow 6 · started 2026-12-29 06:25:43 UTC
+refused for "slow" in the last 6 h · 19 coins (first refusal each) · price vs the refusal moment
+00:47 蜻蜓领头羊        best30  3.22  +2m  1.13  +10m  1.28  +30m  2.98
+00:51 币安人生2027     best30  1.18  +2m  0.80  +10m  1.07  +30m  1.18
+01:34 赭雀           best30  5.93  +2m  1.57  +10m  1.64  +30m  4.49
+02:48 币安汽车         best30  1.24  +2m  0.91  +10m  1.11  +30m  1.12
+03:12 氨            best30  1.01  +2m  0.86  +10m  0.62  +30m  0.40
+03:17 GOAT         best30  1.49  +2m  1.24  +10m  0.94  +30m  0.77
+03:29 ptm          best30  1.20  +2m  0.78  +10m  0.65  +30m  0.63
+04:04 领头羊🔥🔥🔥    best30  1.08  +2m  1.04  +10m  0.88  +30m  0.66
+04:23 金色           best30  3.64  +2m  2.75  +10m  3.64  +30m  3.64
+04:27 大金           best30  0.97  +2m  0.68  +10m  0.39  +30m  0.34
+04:38 b            best30  0.98  +2m  0.77  +10m  0.63  +30m  0.56
+04:41 B            best30  1.19  +2m  0.69  +10m  0.32  +30m  0.22
+04:54 🔶           best30  1.82  +2m  1.62  +10m  1.20  +30m  0.30
+05:19 NEX          best30  1.02  +2m  0.45  +10m  0.16  +30m  0.16
+05:22 Virus        best30  2.34  +2m  1.29  +10m  1.33  +30m  1.72
+05:41 X首富          best30  1.09  +2m  0.78  +10m  0.90  +30m  0.62
+05:47 QTDOGE       best30  1.23  +2m  1.16  +10m  1.04  +30m  0.97
+06:06 火柴人          best30  1.12  +2m  0.47  +10m  0.37  +30m  0.41
+06:19 福来羊          best30  1.05  +2m  0.91  +10m  0.83  +30m  0.83
+best in 30 min ≥2x: 4/19 · ≥3x: 3 · +10 min above 1x: 8 · +30 min above 1x: 6 · +30 min ≥2x: 3
+average +30 min: 1.16x · median 0.66x
+
+finished 2026-12-29 06:25:45 UTC (exit 0)

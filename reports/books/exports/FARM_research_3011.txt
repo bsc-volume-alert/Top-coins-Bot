@@ -1,0 +1,105 @@
+FARM-90K: 144 buys, 27 Nov 16:30 → 29 Nov 06:06 | coins also bought by a live book: 43
+
+== 1. EXITS (ret_* include FARM's own target sale at $90K) ==
+  h20: 144 buys  -1.61 thirds +0.39/-3.86/+1.85 no-best3  -7.37 runners 34 rugs 64 wins 60
+  h50: 143 buys  -2.60 thirds +0.33/-2.94/+0.01 no-best3  -8.35 runners 34 rugs 73 wins 62
+  t20: 144 buys  -2.60 thirds +1.08/-7.85/+4.17 no-best3 -12.55 runners 34 rugs 87 wins 38
+  h25: 144 buys  -2.73 thirds -0.40/-3.88/+1.55 no-best3  -8.48 runners 34 rugs 67 wins 60
+  h30: 144 buys  -3.14 thirds -0.40/-3.81/+1.07 no-best3  -8.89 runners 34 rugs 70 wins 59
+  h60: 143 buys  -3.40 thirds -0.23/-2.71/-0.46 no-best3  -9.16 runners 34 rugs 75 wins 62
+  h40: 144 buys  -3.73 thirds -0.47/-4.06/+0.80 no-best3  -9.48 runners 34 rugs 71 wins 60
+  h70: 143 buys  -4.19 thirds -0.23/-3.23/-0.72 no-best3  -9.94 runners 34 rugs 75 wins 62
+  worst: (-7.753749999999999, 't70')
+
+== 2. OUTCOMES (h20) ==
+  runner >=3x       34  h20 +21.93  avg +129.0%
+  1.5-3x            50  h20 +0.66  avg +2.6%
+  never 1.5x        60  h20 -24.20  avg -80.7%
+  rug (h20<=-50%)   64  h20 -30.15  avg -94.2%
+  runners NOT bought by any live book: 18
+
+== 3. RUNNERS vs RUGS vs DUDS — medians ==
+  reading                     runners       1.5-3x   never 1.5x         rugs
+  mc at buy                  3.08e+04     3.22e+04     3.16e+04     3.14e+04
+  top10                         0.305        0.328        0.348        0.348
+  bundlers                      0.251        0.288        0.284        0.296
+  insiders                          0            0            0            0
+  snipers                      0.0981       0.0757       0.0873        0.121
+  fees SOL                      0.356        0.566         0.64        0.611
+  phishing                     0.0864        0.102       0.0965       0.0955
+  holders(GMGN)              2.15e+03     2.19e+03     2.44e+03     2.39e+03
+  bot wallets                       -            -            -            -
+  fresh wallets                     -            -            -            -
+  liquidity(GMGN)                   -            -            -            -
+  Jup vol 1h                 1.64e+04     1.58e+04     1.78e+04     1.57e+04
+  Jup buys                   2.11e+03      2.1e+03     2.11e+03     1.99e+03
+  Jup sells                       637     1.11e+03     1.33e+03      1.3e+03
+  traders                    1.13e+03          302          306          308
+  net buyers                      645          250          247          247
+  organic vol                       1            2            2            2
+  Jup holders                2.14e+03     2.19e+03     2.37e+03     2.33e+03
+  Jup liq                    5.85e+03     5.35e+03     5.56e+03     5.42e+03
+  vol 5m                     1.14e+04     1.24e+04     1.23e+04     1.19e+04
+  vol/mc                        0.515         0.48         0.49         0.47
+  hour UK                          16           11          6.5            6
+  fees per $10K vol             0.238        0.326        0.409        0.406
+  vol per holder $               7.35         7.01         7.07         6.79
+
+== 4. QUINTILES: range · buys · runners · rugs · h20 ==
+  mc at buy            | 1.1e+04–2.08e+04: 28b 13R 6rug +9.67 | 2.12e+04–3.04e+04: 29b 3R 18rug -7.17 | 3.05e+04–3.25e+04: 29b 6R 15rug -1.13 | 3.25e+04–3.51e+04: 29b 5R 12rug -0.04 | 3.52e+04–4.48e+04: 29b 7R 13rug -2.95
+  top10                | 0.01–0.0719: 28b 7R 12rug -2.73 | 0.073–0.268: 29b 9R 11rug +5.69 | 0.271–0.367: 29b 6R 14rug -0.46 | 0.367–0.419: 29b 6R 13rug +0.50 | 0.42–0.674: 29b 6R 14rug -4.61
+  bundlers             | 0–0: 28b 9R 12rug +0.95 | 0–0.16: 29b 7R 12rug +2.28 | 0.189–0.304: 29b 4R 9rug +1.58 | 0.306–0.43: 29b 7R 13rug -0.88 | 0.434–0.664: 29b 7R 18rug -5.54
+  insiders             | 0–0: 28b 13R 11rug +4.10 | 0–0: 29b 3R 17rug -7.03 | 0–0: 29b 5R 11rug -0.33 | 0–0: 29b 7R 14rug +1.85 | 0–0.104: 29b 6R 11rug -0.19
+  snipers              | 0–0: 28b 8R 11rug -0.22 | 0–0.0123: 29b 3R 15rug -3.91 | 0.0123–0.176: 29b 8R 10rug +6.19 | 0.18–0.396: 29b 6R 19rug -6.90 | 0.397–0.443: 29b 9R 9rug +3.22
+  fees SOL             | 0.0118–0.0138: 28b 8R 11rug +3.29 | 0.0139–0.214: 29b 8R 11rug -0.45 | 0.238–0.644: 29b 9R 14rug -0.60 | 0.649–0.761: 29b 8R 10rug +3.40 | 0.762–1.3: 29b 1R 18rug -7.25
+  phishing             | 0–0: 28b 12R 10rug +5.74 | 0–0.0878: 29b 6R 14rug -3.26 | 0.0881–0.102: 29b 9R 15rug -0.88 | 0.102–0.114: 29b 2R 9rug -1.60 | 0.114–0.664: 29b 5R 16rug -1.61
+  holders(GMGN)        | 1.8e+03–2.09e+03: 28b 8R 10rug +0.87 | 2.09e+03–2.13e+03: 29b 6R 14rug +0.21 | 2.13e+03–2.45e+03: 29b 9R 9rug +2.75 | 2.52e+03–2.57e+03: 29b 1R 17rug -5.34 | 2.57e+03–2.78e+03: 29b 10R 14rug -0.11
+  Jup vol 1h           | 1.06e+04–1.32e+04: 28b 6R 13rug -2.13 | 1.32e+04–1.45e+04: 29b 10R 12rug +0.61 | 1.45e+04–1.84e+04: 29b 5R 14rug +0.64 | 1.87e+04–3.38e+04: 29b 7R 12rug +2.49 | 3.41e+04–4e+04: 29b 6R 13rug -3.23
+  Jup buys             | 373–1.46e+03: 28b 4R 14rug -3.28 | 1.48e+03–1.88e+03: 29b 7R 14rug -2.77 | 1.9e+03–2.22e+03: 29b 11R 9rug +5.52 | 2.22e+03–2.3e+03: 29b 10R 14rug +1.47 | 2.3e+03–5.84e+03: 29b 2R 13rug -2.55
+  Jup sells            | 112–248: 28b 10R 10rug +6.51 | 248–621: 29b 7R 11rug -2.57 | 629–1.43e+03: 29b 2R 16rug -4.16 | 1.46e+03–1.87e+03: 29b 13R 12rug +0.79 | 1.87e+03–4.38e+03: 29b 2R 15rug -2.19
+  traders              | 161–216: 28b 7R 14rug -1.43 | 217–289: 29b 3R 12rug -0.56 | 290–366: 29b 6R 17rug -4.96 | 465–2.1e+03: 29b 7R 11rug -0.56 | 2.1e+03–2.18e+03: 29b 11R 10rug +5.90
+  net buyers           | 137–176: 28b 6R 14rug -1.31 | 176–244: 29b 3R 13rug -2.18 | 244–310: 29b 7R 17rug -3.78 | 322–2.1e+03: 29b 6R 11rug -0.64 | 2.1e+03–2.17e+03: 29b 12R 9rug +6.30
+  Jup holders          | 1.77e+03–2.08e+03: 28b 8R 11rug -1.15 | 2.08e+03–2.12e+03: 29b 6R 13rug +0.13 | 2.12e+03–2.44e+03: 29b 10R 10rug +4.28 | 2.44e+03–2.56e+03: 29b 1R 15rug -4.36 | 2.56e+03–2.78e+03: 29b 9R 15rug -0.51
+  Jup liq              | 3.13e+03–5.19e+03: 28b 7R 14rug -2.20 | 5.2e+03–5.34e+03: 29b 3R 15rug -1.15 | 5.35e+03–5.87e+03: 29b 7R 14rug -2.98 | 5.9e+03–1.65e+04: 29b 12R 7rug +8.45 | 1.65e+04–2e+04: 29b 5R 14rug -3.73
+  vol 5m               | 3–4.96e+03: 28b 7R 14rug +0.12 | 4.98e+03–1.01e+04: 29b 9R 9rug +4.40 | 1.06e+04–1.28e+04: 29b 4R 15rug -3.50 | 1.28e+04–1.35e+04: 29b 4R 14rug -3.85 | 1.35e+04–1.64e+04: 29b 10R 12rug +1.21
+  vol/mc               | 0.29–0.39: 28b 9R 12rug -1.85 | 0.39–0.45: 29b 5R 14rug -1.06 | 0.45–0.6: 29b 4R 16rug -4.09 | 0.62–1.52: 29b 9R 9rug +8.61 | 1.54–2.29: 29b 7R 13rug -3.22
+  hour UK              | 0–2: 28b 3R 15rug -3.64 | 3–6: 29b 6R 18rug -4.44 | 7–14: 29b 6R 10rug -0.35 | 14–18: 29b 10R 10rug +4.25 | 19–23: 29b 9R 11rug +2.56
+  fees per $10K vol    | 0.00327–0.00401: 28b 6R 12rug -2.72 | 0.00405–0.166: 29b 10R 10rug +5.56 | 0.204–0.428: 29b 6R 17rug -3.02 | 0.436–0.517: 29b 10R 9rug +4.31 | 0.52–0.812: 29b 2R 16rug -5.74
+  vol per holder $     | 4.11–5.29: 28b 10R 12rug -0.05 | 5.31–6.57: 29b 4R 16rug -4.12 | 6.59–7.77: 29b 4R 14rug -2.50 | 7.79–16.9: 29b 10R 9rug +8.29 | 16.9–19.2: 29b 6R 13rug -3.23
+
+== 5. RULES chosen on the FIRST half (72 buys, to 28 Nov 08:08) → SECOND half (72 buys). base h20 -3.07 → +1.45
+  fees SOL<0.759 & hour UK>=7 [b30] first +7.11 → second +4.43 (41) no-best3 -5.51
+  phishing<0.104 & hour UK>=7 [b30] first +7.04 → second +1.36 (31) no-best3 -8.59
+  phishing<0.104 & hour UK>=7 [b50] first +7.04 → second +1.36 (31) no-best3 -8.59
+  phishing<0.104 & hour UK>=7 [t20] first +6.99 → second +3.41 (31) no-best3 -6.54
+  Jup holders<2.55e+03 & hour UK>=7 [t20] first +6.93 → second +0.98 (40) no-best3 -8.96
+  Jup buys>=1.5e+03 & hour UK>=7 [t20] first +6.90 → second +2.62 (44) no-best3 -7.32
+  fees SOL<0.759 & hour UK>=7 [b50] first +6.80 → second +4.43 (41) no-best3 -5.51
+  Jup holders<2.55e+03 & hour UK>=7 [h20] first +6.72 → second +2.00 (40) no-best3 -3.76
+  hour UK>=7 & fees per $10K vol<0.525 [b30] first +6.70 → second +0.54 (44) no-best3 -9.40
+  fees SOL<0.759 & hour UK>=7 [t20] first +6.65 → second +4.64 (41) no-best3 -5.31
+  Jup holders<2.55e+03 & hour UK>=7 [h40] first +6.60 → second +2.20 (40) no-best3 -3.55
+  holders(GMGN)<2.55e+03 & hour UK>=7 [t20] first +6.53 → second +1.46 (39) no-best3 -8.48
+  of the top 100 first-half rules, 84 stayed positive on the second half
+  SHUFFLE (outcomes randomly reassigned, whole search repeated, 10 runs): top-100 rules staying positive: [5, 2, 33, 28, 3, 84, 31, 5, 50, 51] (real data: 84)
+== 6. THE CLEAREST SINGLE SPLITS, over time thirds (h20) ==
+  all                    h20: 144 buys  -1.61 thirds +0.39/-3.86/+1.85 no-best3  -7.37 runners 34 rugs 64 wins 60
+  all                    t20: 144 buys  -2.60 thirds +1.08/-7.85/+4.17 no-best3 -12.55 runners 34 rugs 87 wins 38
+  mc at buy < $21K       h20:  28 buys  +9.67 thirds +5.92/+1.89/+1.86 no-best3  +3.91 runners 13 rugs  6 wins 18
+  mc at buy < $21K       t20:  28 buys +12.80 thirds +7.28/+3.21/+2.31 no-best3  +2.85 runners 13 rugs 17 wins 9
+  mc at buy < $25K       h20:  46 buys  +5.24 thirds +3.92/-3.44/+4.76 no-best3  -0.51 runners 15 rugs 17 wins 22
+  mc at buy < $25K       t20:  46 buys  +5.92 thirds +4.28/-5.37/+7.02 no-best3  -4.02 runners 15 rugs 34 wins 10
+  traders >= 2,000       h20:  43 buys  +4.29 thirds +1.98/-1.89/+4.21 no-best3  -1.46 runners 14 rugs 16 wins 21
+  traders >= 2,000       t20:  43 buys  +4.52 thirds +1.88/-4.33/+6.97 no-best3  -5.43 runners 14 rugs 32 wins 9
+  net buyers >= 2,000    h20:  43 buys  +4.29 thirds +1.98/-1.89/+4.21 no-best3  -1.46 runners 14 rugs 16 wins 21
+  net buyers >= 2,000    t20:  43 buys  +4.52 thirds +1.88/-4.33/+6.97 no-best3  -5.43 runners 14 rugs 32 wins 9
+  Jup sells < 250        h20:  30 buys  +5.91 thirds +3.13/+0.92/+1.86 no-best3  +0.15 runners 11 rugs 11 wins 15
+  Jup sells < 250        t20:  30 buys  +9.91 thirds +4.87/+2.73/+2.31 no-best3  -0.03 runners 11 rugs 19 wins 8
+  hour UK >= 07          h20:  87 buys  +6.47 thirds +4.19/-1.42/+3.70 no-best3  +0.71 runners 25 rugs 31 wins 42
+  hour UK >= 07          t20:  87 buys  +6.08 thirds +5.38/-4.42/+5.12 no-best3  -3.87 runners 25 rugs 49 wins 25
+  bundlers < 30%         h20:  84 buys  +3.94 thirds +2.50/-2.46/+3.89 no-best3  -1.82 runners 19 rugs 33 wins 39
+  bundlers < 30%         t20:  84 buys  +3.52 thirds +2.84/-5.66/+6.34 no-best3  -6.42 runners 19 rugs 53 wins 23
+  fees < 0.76 SOL        h20: 114 buys  +6.12 thirds +3.94/-2.61/+4.79 no-best3  +0.36 runners 33 rugs 45 wins 55
+  fees < 0.76 SOL        t20: 114 buys  +5.55 thirds +3.51/-5.57/+7.62 no-best3  -4.39 runners 33 rugs 67 wins 35
+
+  traders>=2000 cluster: 43 buys; times ['27 Nov 16:30', '27 Nov 17:31', '27 Nov 17:45', '27 Nov 17:45', '27 Nov 18:41', '27 Nov 19:09'] ...; syms ['Snowball', 'Gold', 'Democat', 'CATE', 'SPACEXLIFE', 'Gold', 'SPACEXLIFE', 'Gold', 'SPACEXLIFE', 'SPACEXLIFE', 'SPACEXLIFE', 'Snowball']

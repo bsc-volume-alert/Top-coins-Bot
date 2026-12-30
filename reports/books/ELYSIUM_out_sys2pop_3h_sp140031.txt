@@ -1,0 +1,78 @@
+job sp140031 · montra_sys2pop.mjs DB 3 · started 2026-12-08 14:01:18 UTC
+second pool system · last 3 h · blocks 20005704–20103637 (08 Dec, 11:01 → 08 Dec, 14:01 UK) · 0.1103 s a block · private research line
+read 67778 logs with 53 requests in 23 s (0 rate-limit answers) · pools created 149 (149 with this hook, 0 other) · swaps on pools created before the window 1668 (ignored) · coverage gaps 0
+launches at least 31 min old (the only ones judged below): 128 · creator wallet known for 128
+
+== A. THE POPULATION (128 launches, 52 an hour)
+  creator's launch purchase (HYPE): median 54.00 · upper quarter 77.00 · top tenth 79.00 · largest 99.00
+  outside trades in the first 30 min: none 0.0% · 1–9 1.6% · 10–99 41.4% · 100+ 57.0%
+
+  creator bought | launches | share of supply (median) | start mc HYPE (median) | first outside buy (median) | 30+ outside buys in 60 s | peak ≥2× | ≥3× | ≥5× | ≥10× (of the price after launch, within 30 min) | price at 30 min under half | creator-size sell seen | its time: quarter / median / three-quarters
+  20–50    |    45 | 62.0% | 208 | 0 s (100.0% had one) | 68.9% | 62.2% | 51.1% | 40.0% | 13.3% | 100.0% | 100.0% | 39 s / 97 s / 193 s
+  50+      |    83 | 68.4% | 301 | 1 s (100.0% had one) | 42.2% | 37.3% | 33.7% | 19.3% | 8.4% | 98.8% | 100.0% | 27 s / 60 s / 247 s
+
+  creators who bought 20+ HYPE: 128 launches · single sale of half or more of the creator's coins seen in 128 (100.0%)
+    when: 0–10 s 0.8% · 10–30 s 21.9% · 30–60 s 20.3% · 60–120 s 16.4% · 120–180 s 12.5% · 180–240 s 5.5% · 240–300 s 2.3% · 300–600 s 17.2% · 600–1800 s 2.3%
+    creator's result on those (HYPE out of that one sale − HYPE paid in): median 5.62 · quarter 0.10 · three-quarters 55.16 · total 4255 HYPE · made money on 95.3%
+    creator wallets (known for 128): 29 different · wallets that launched more than once 8 · most launches by one wallet 22
+
+  by UK hour — launches (20+ creator launches, of which peaked ≥2×): 11h 82 (82, 39) · 12h 38 (38, 17) · 13h 8 (8, 3)
+
+== B. PAPER COMPARISON on the 128 launches (development data, not a forward result)
+  target = the pool's price reaching k × our own average buy price; the sale is filled at the pool state "delay" seconds after that trade, never at the trigger price · no target hit → sold 30 min after the buy · fees 0 (measured) · gas 0.00018 HYPE a round trip · other traders' orders replayed unchanged
+  "delay" = seconds between the event and our order landing (buy and sell): 1 s ≈ measured on Montra (0.4–1.0 s), then +1 s and +3 s
+
+  A CREATOR20 — creator bought 20+ HYPE in the launch transaction · decided when the launch transaction is seen · 128 of 128 launches qualify (100.0%)
+    size | exit | delay | trades | hit target | net HYPE | per trade | median trade | worst tenth | best 1 | best 5 | net without best 5
+    0.2 HYPE | 2× or 30 min | 1 s | 128 | 59 (46.1%) | +1.34 | 5.2% | -84.1% | -92.4% | 0.36 | 1.56 | -0.22
+    0.2 HYPE | 2× or 30 min | 2 s | 128 | 59 (46.1%) | +2.54 | 9.9% | -84.1% | -92.4% | 0.43 | 1.98 | 0.57
+    0.2 HYPE | 2× or 30 min | 4 s | 128 | 59 (46.1%) | +4.20 | 16.4% | -84.1% | -92.4% | 0.56 | 2.53 | 1.66
+    0.2 HYPE | 3× or 30 min | 1 s | 128 | 51 (39.8%) | +8.09 | 31.6% | -85.7% | -92.4% | 0.53 | 2.55 | 5.54
+    0.2 HYPE | 3× or 30 min | 2 s | 128 | 51 (39.8%) | +9.00 | 35.2% | -85.7% | -92.4% | 0.61 | 2.95 | 6.06
+    0.2 HYPE | 3× or 30 min | 4 s | 128 | 51 (39.8%) | +9.77 | 38.1% | -85.7% | -92.4% | 0.79 | 3.69 | 6.07
+    1 HYPE | 2× or 30 min | 1 s | 128 | 59 (46.1%) | +4.22 | 3.3% | -84.3% | -92.4% | 1.73 | 7.48 | -3.26
+    1 HYPE | 2× or 30 min | 2 s | 128 | 59 (46.1%) | +10.10 | 7.9% | -84.3% | -92.4% | 2.05 | 9.49 | 0.61
+    1 HYPE | 2× or 30 min | 4 s | 128 | 59 (46.1%) | +17.90 | 14.0% | -84.3% | -92.4% | 2.70 | 12.18 | 5.72
+    1 HYPE | 3× or 30 min | 1 s | 128 | 51 (39.8%) | +38.57 | 30.1% | -85.8% | -92.4% | 2.63 | 12.62 | 25.94
+    1 HYPE | 3× or 30 min | 2 s | 128 | 51 (39.8%) | +43.24 | 33.8% | -85.8% | -92.4% | 3.01 | 14.45 | 28.80
+    1 HYPE | 3× or 30 min | 4 s | 128 | 51 (39.8%) | +46.69 | 36.5% | -85.8% | -92.4% | 3.80 | 17.97 | 28.72
+    at 0.2 HYPE, 2×, 1 s: price already ÷ launch price when our buy lands — median 1.00× · three-quarters 1.00× · winners held a median of 76 s
+
+  B CROWD30 — 30+ outside buy trades in the first 60 s · decided at 60 s · 66 of 128 launches qualify (51.6%)
+    size | exit | delay | trades | hit target | net HYPE | per trade | median trade | worst tenth | best 1 | best 5 | net without best 5
+    0.2 HYPE | 2× or 30 min | 1 s | 66 | 36 (54.5%) | +3.13 | 23.7% | 87.1% | -96.4% | 0.26 | 1.21 | 1.92
+    0.2 HYPE | 2× or 30 min | 2 s | 66 | 35 (53.0%) | +3.43 | 26.0% | 84.3% | -97.0% | 0.33 | 1.38 | 2.05
+    0.2 HYPE | 2× or 30 min | 4 s | 66 | 35 (53.0%) | +3.76 | 28.5% | 76.3% | -96.3% | 0.37 | 1.59 | 2.17
+    0.2 HYPE | 3× or 30 min | 1 s | 66 | 20 (30.3%) | +0.83 | 6.3% | -86.2% | -97.0% | 0.51 | 2.21 | -1.39
+    0.2 HYPE | 3× or 30 min | 2 s | 66 | 21 (31.8%) | +1.78 | 13.5% | -86.1% | -97.2% | 0.52 | 2.30 | -0.52
+    0.2 HYPE | 3× or 30 min | 4 s | 66 | 20 (30.3%) | +0.88 | 6.7% | -86.0% | -97.1% | 0.50 | 2.35 | -1.47
+    1 HYPE | 2× or 30 min | 1 s | 66 | 35 (53.0%) | +13.13 | 19.9% | 79.3% | -96.3% | 1.44 | 6.17 | 6.95
+    1 HYPE | 2× or 30 min | 2 s | 66 | 33 (50.0%) | +12.15 | 18.4% | 62.0% | -97.0% | 1.59 | 6.70 | 5.45
+    1 HYPE | 2× or 30 min | 4 s | 66 | 34 (51.5%) | +15.37 | 23.3% | 68.2% | -96.3% | 1.78 | 7.71 | 7.67
+    1 HYPE | 3× or 30 min | 1 s | 66 | 20 (30.3%) | +2.69 | 4.1% | -86.3% | -97.0% | 2.49 | 10.74 | -8.04
+    1 HYPE | 3× or 30 min | 2 s | 66 | 21 (31.8%) | +7.42 | 11.2% | -86.2% | -97.1% | 2.50 | 11.20 | -3.77
+    1 HYPE | 3× or 30 min | 4 s | 66 | 19 (28.8%) | +0.71 | 1.1% | -86.2% | -97.0% | 2.42 | 11.38 | -10.67
+    at 0.2 HYPE, 2×, 1 s: price already ÷ launch price when our buy lands — median 1.36× · three-quarters 1.85× · winners held a median of 60 s
+
+  C CLEAN20 — 20+ outside buy trades and at most 3 sell trades in the first 60 s · decided at 60 s · 3 of 128 launches qualify (2.3%)
+    size | exit | delay | trades | hit target | net HYPE | per trade | median trade | worst tenth | best 1 | best 5 | net without best 5
+    0.2 HYPE | 2× or 30 min | 1 s | 3 | 3 (100.0%) | +0.63 | 105.4% | 104.7% | 97.3% | 0.23 | 0.63 | 0.00
+    0.2 HYPE | 2× or 30 min | 2 s | 3 | 3 (100.0%) | +0.63 | 105.1% | 102.5% | 94.0% | 0.24 | 0.63 | 0.00
+    0.2 HYPE | 2× or 30 min | 4 s | 3 | 3 (100.0%) | +0.65 | 108.9% | 106.1% | 97.5% | 0.25 | 0.65 | 0.00
+    0.2 HYPE | 3× or 30 min | 1 s | 3 | 1 (33.3%) | +0.06 | 10.1% | -94.0% | -94.0% | 0.44 | 0.06 | 0.00
+    0.2 HYPE | 3× or 30 min | 2 s | 3 | 1 (33.3%) | +0.04 | 6.4% | -94.0% | -94.0% | 0.41 | 0.04 | 0.00
+    0.2 HYPE | 3× or 30 min | 4 s | 3 | 1 (33.3%) | -0.05 | -8.2% | -93.8% | -94.1% | 0.33 | -0.05 | 0.00
+    1 HYPE | 2× or 30 min | 1 s | 3 | 3 (100.0%) | +3.26 | 108.6% | 110.9% | 101.4% | 1.14 | 3.26 | 0.00
+    1 HYPE | 2× or 30 min | 2 s | 3 | 3 (100.0%) | +3.31 | 110.2% | 115.5% | 99.3% | 1.16 | 3.31 | 0.00
+    1 HYPE | 2× or 30 min | 4 s | 3 | 3 (100.0%) | +3.18 | 105.9% | 102.9% | 94.4% | 1.20 | 3.18 | 0.00
+    1 HYPE | 3× or 30 min | 1 s | 3 | 1 (33.3%) | +0.25 | 8.2% | -94.0% | -94.0% | 2.13 | 0.25 | 0.00
+    1 HYPE | 3× or 30 min | 2 s | 3 | 1 (33.3%) | +0.14 | 4.5% | -94.0% | -94.0% | 2.02 | 0.14 | 0.00
+    1 HYPE | 3× or 30 min | 4 s | 3 | 1 (33.3%) | -0.29 | -9.7% | -93.8% | -94.1% | 1.59 | -0.29 | 0.00
+    at 0.2 HYPE, 2×, 1 s: price already ÷ launch price when our buy lands — median 1.25× · three-quarters 1.29× · winners held a median of 38 s
+
+  SEPARATE, EXPLORATORY ONLY (chosen after looking at the creators' sale times — not part of the declared comparison): rule A, 0.2 HYPE, buy 1 s after launch, sell everything after a fixed time, no target
+    after 30 s: -0.88 HYPE (-3.5% a trade, 63.3% won) · after 60 s: +4.76 HYPE (18.6% a trade, 53.9% won) · after 120 s: +4.52 HYPE (17.7% a trade, 37.5% won) · after 180 s: +4.15 HYPE (16.2% a trade, 28.1% won) · after 240 s: -1.44 HYPE (-5.6% a trade, 22.7% won)
+
+launch-level dataset saved on the server: research/sys2_launches.json (128 rows)
+done in 23 s · 53 requests · 0 rate-limit answers
+finished 2026-12-08 14:01:41 UTC (exit 0)

@@ -1,0 +1,34 @@
+job bnb3641 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-27 03:22:27 UTC
+TOP 5 RUNNERS · last 1 h to 03:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 22
+1. TPC · 11.31x (03:01 → high 03:16) · mc $10K → $112K · now 3.87x · vol $29K · 89 buyers · 21 min old · v2 · CAUGHT: NO — refused at the buy checks — coin tax 5.0% (max 3%) · 0x418614c4ef4bfa318b916ecbfcc3f00c02a47777
+   GMGN now: top 10 77.2% · bundlers 2.1% · snipers hold 63.1% · bots 4.5% · trap 14.6% · insiders/rats 0.0% · dev holds 60.0% · fresh 60.5% · holders 69
+   creator 0x90497450: bought $7928 · sold $0 · other launches 1 · name/ticker "TPC" / TPC
+   buyers in the run (40 checked, $11906): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 2 · $7974 | EXPERIENCED wallets new to this coin 38 · $3931
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 7 wallets $8145
+2. RIPYARD · 4.78x (02:43 → high 03:20) · mc $10K → $46K · now 4.40x · vol $28K · 143 buyers · 9.1 h old · v2 · CAUGHT: PAPER — ×1 — momentum5 +$0.57 (high 1.61x, NEW WALLETS: new-wallet buying faded (16 new · $799 in 3 min) and the price is 20% off its high) · 0xd980bd296c7cd1b5a503ba403e9ed03020357777
+   GMGN now: top 10 25.1% · bundlers 19.9% · snipers hold 7.5% · bots 42.5% · trap 5.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 6.7% · holders 186
+   creator 0x04a6a0b8: bought $27 · sold $0 · other launches 1 · name/ticker "RipYard" / RIPYARD
+   buyers in the run (40 checked, $7844): RETURNING (bought this coin before) 9 · $3172 — of them EXISTING HOLDERS adding while still holding 9 · $3172 | FRESH new wallets 14 · $2304 | EXPERIENCED wallets new to this coin 17 · $2367
+   X/Twitter: GMGN link ripyard_io · site [url]
+   early snipers (first 3 blocks) 9 wallets $1754
+3. 头顶一块布 · 3.90x (02:37 → high 03:13) · mc $6K → $23K · now 2.67x · vol $16K · 24 buyers · 15.2 h old · flap · CAUGHT: PAPER — ×1 — slow +$0.08 (high 1.12x, NEW WALLETS: 0 new wallets in the first 2 min (needs 10)) · 0xfd910c16c740885782d1230517fa668ae7167777
+   GMGN now: top 10 18.9% · bundlers 4.8% · snipers hold 2.1% · bots 15.1% · trap 2.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 8.6% · holders 35465
+   creator 0x90497450: bought $699 · sold $0 · other launches 1 · name/ticker "全球我最富" / 头顶一块布
+   buyers in the run (24 checked, $9736): RETURNING (bought this coin before) 16 · $9440 — of them EXISTING HOLDERS adding while still holding 5 · $5065 | FRESH new wallets 3 · $83 | EXPERIENCED wallets new to this coin 5 · $213
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 6 wallets $1408
+4. 沙特王子 · 3.14x (03:08 → high 03:17) · mc $3K → $9K · now 2.19x · vol $7K · 22 buyers · 14 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xce619d2f46f5392f391caed5f88c510b33dd7777
+   GMGN now: top 10 21.1% · bundlers 0.0% · snipers hold 0.0% · bots 8.1% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.4% · holders 4126
+   creator 0x90497450: bought $209 · sold $0 · other launches 1 · name/ticker "沙特王子" / 沙特王子
+   buyers in the run (22 checked, $4693): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 12 · $3957 | EXPERIENCED wallets new to this coin 10 · $736
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 4 wallets $353
+5. Nana · 2.95x (02:41 → high 02:55) · mc $3K → $8K · now 1.08x · vol $20K · 68 buyers · 41 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x4835090089c0fa733f4a7f21953d15eb41497777
+   GMGN now: top 10 5.7% · bundlers 0.0% · snipers hold 0.0% · bots 1.2% · trap 1.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 14
+   creator 0xc3cfc98b: bought $173 · sold $178 · other launches 1 · name/ticker "娜娜" / Nana
+   buyers in the run (40 checked, $7947): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 16 · $6348 | EXPERIENCED wallets new to this coin 24 · $1598
+   X/Twitter: GMGN link markodyor/status/2137015513670906207 · site [url]
+   early snipers (first 3 blocks) 13 wallets $1830
+
+finished 2026-12-27 03:22:40 UTC (exit 0)

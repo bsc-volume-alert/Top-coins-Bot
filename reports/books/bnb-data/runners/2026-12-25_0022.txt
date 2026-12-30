@@ -1,0 +1,34 @@
+job bnb3131 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-25 00:22:06 UTC
+TOP 5 RUNNERS · last 1 h to 00:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 11
+1. GOAT · 10.17x (00:06 → high 00:21) · mc $3K → $30K · now 7.25x · vol $15K · 84 buyers · 16 min old · v2 · CAUGHT: PAPER — ×1 — momentum5+early +$0.51 (high 1.12x, NEW WALLETS: 2 new wallets in the first 2 min (needs 10)) · 0xaa9c40a1978a3d1084206905eebea3283bd07777
+   GMGN now: top 10 35.0% · bundlers 11.1% · snipers hold 12.7% · bots 20.6% · trap 0.4% · insiders/rats 0.0% · dev holds 12.5% · fresh 48.3% · holders 130
+   creator 0xa2281077: bought $368 · sold $0 · other launches 1 · name/ticker "GOAT" / GOAT
+   buyers in the run (40 checked, $9056): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 19 · $7767 | EXPERIENCED wallets new to this coin 21 · $1288
+   X/Twitter: GMGN link goat_dot_meme
+   early snipers (first 3 blocks) 4 wallets $497
+2. MAXIMUSK · 4.40x (00:07 → high 00:07) · mc $4K → $18K · now 3.05x · vol $29K · 54 buyers · 15 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x405479684562225fdb3b83a0bd740e384c7b7777
+   GMGN now: top 10 28.2% · bundlers 1.6% · snipers hold 0.0% · bots 5.6% · trap 42.4% · insiders/rats 0.5% · dev holds 0.0% · fresh 0.4% · holders 90
+   creator 0xcae83475: bought $41 · sold $103 · other launches 1 · name/ticker "Kekius Maximusk" / MAXIMUSK
+   buyers in the run (40 checked, $13887): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 20 · $10854 | EXPERIENCED wallets new to this coin 20 · $3033
+   X/Twitter: GMGN link JetMatrixCrypto/status/2135864516122390841
+   early snipers (first 3 blocks) 7 wallets $2500
+3. JA · 2.70x (23:23 → high 23:34) · mc $3K → $7K · now 1.09x · vol $15K · 23 buyers · 59 min old · flap · CAUGHT: PAPER — ×1 — momentum5+early $-1.08 (high 1.14x, NEW WALLETS: 3 new wallets in the first 2 min (needs 10)) · 0xd17795504a574aa780c154ee58991b34e7f87777
+   GMGN now: top 10 6.5% · bundlers 0.0% · snipers hold 0.0% · bots 6.4% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 9
+   creator 0x33d81172: bought $5 · sold $0 · other launches 168 · name/ticker "Jelly Accounts" / JA
+   buyers in the run (23 checked, $7886): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 14 · $6782 | EXPERIENCED wallets new to this coin 9 · $1104
+   X/Twitter: GMGN link devvydotfun/status/2136229926030160059
+   early snipers (first 3 blocks) 2 wallets $142
+4. 蝴蝶首富2.0 · 2.23x (00:08 → high 00:18) · mc $3K → $7K · now 2.09x · vol $5K · 32 buyers · 13 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x9ad0200cf587d77432e5994b119463930d167777
+   GMGN now: top 10 22.8% · bundlers 0.0% · snipers hold 2.0% · bots 0.7% · trap 9.0% · insiders/rats 0.0% · dev holds 1.5% · fresh 0.6% · holders 374
+   creator 0x90497450: bought $278 · sold $0 · other launches 4 · name/ticker "蝴蝶首富2.0" / 蝴蝶首富2.0
+   buyers in the run (32 checked, $3522): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 14 · $2789 | EXPERIENCED wallets new to this coin 18 · $733
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 15 wallets $750
+5. 全球我最富 · 2.07x (23:24 → high 00:17) · mc $32K → $66K · now 1.81x · vol $12K · 77 buyers · 15.1 h old · v2 · CAUGHT: NO — refused at the buy checks — GMGN: bundlers 2.6% (needs 3%+) · 0xc3fe544ffeab552d926e13c34a5083e5964d7777
+   GMGN now: top 10 15.4% · bundlers 2.6% · snipers hold 0.0% · bots 5.7% · trap 8.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 6.9% · holders 123151
+   creator 0x90497450: bought $457 · sold $0 · other launches 1 · name/ticker "头顶一块布" / 全球我最富
+   buyers in the run (40 checked, $3984): RETURNING (bought this coin before) 14 · $660 — of them EXISTING HOLDERS adding while still holding 14 · $660 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 26 · $3324
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 4 wallets $695
+
+finished 2026-12-25 00:22:22 UTC (exit 0)

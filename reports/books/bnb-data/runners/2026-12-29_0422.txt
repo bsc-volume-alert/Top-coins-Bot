@@ -1,0 +1,34 @@
+job bnb4131 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-29 04:22:27 UTC
+TOP 5 RUNNERS · last 1 h to 04:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 19
+1. 咬文嚼字 · 6.38x (04:12 → high 04:14) · mc $4K → $23K · now 1.18x · vol $53K · 43 buyers · 10 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000b3d25626da02907777
+   GMGN now: top 10 11.0% · bundlers 7.9% · snipers hold 0.5% · bots 12.1% · trap 1.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.6% · holders 49
+   creator 0xa5fdaff3: bought $464 · sold $0 · other launches 3271 · name/ticker "book of meme" / 咬文嚼字
+   buyers in the run (40 checked, $27067): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 28 · $22981 | EXPERIENCED wallets new to this coin 12 · $4086
+   X/Twitter: GMGN link HirokoLean32254/status/2137763434708267245 · site [url]
+   early snipers (first 3 blocks) 2 wallets $650
+2. BOME · 5.35x (04:11 → high 04:12) · mc $3K → $18K · now 1.02x · vol $34K · 42 buyers · 11 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000997f9d3a819fac7777
+   GMGN now: top 10 3.2% · bundlers 0.0% · snipers hold 0.0% · bots 1.0% · trap 0.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.1% · holders 16
+   creator 0x15aa39bc: bought $116 · sold $0 · other launches 75 · name/ticker "咬文嚼字" / BOME
+   buyers in the run (40 checked, $16968): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 29 · $15270 | EXPERIENCED wallets new to this coin 11 · $1698
+   X/Twitter: GMGN link HirokoLean32254/status/2137763434708267245 · site [url]
+   early snipers (first 3 blocks) 2 wallets $277
+3. 领头羊🔥🔥🔥 · 4.11x (03:45 → high 04:04) · mc $4K → $15K · now 3.24x · vol $20K · 47 buyers · 37 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x1535cae3191d80a7684e12c590e30bfbd86a7777
+   GMGN now: top 10 19.7% · bundlers 12.3% · snipers hold 8.4% · bots 23.8% · trap 6.2% · insiders/rats 3.0% · dev holds 0.0% · fresh 7.3% · holders 11252
+   creator 0x90497450: bought $1020 · sold $0 · other launches 2 · name/ticker "全网首个领头羊三把火顶级ip" / 领头羊🔥🔥🔥
+   buyers in the run (40 checked, $11591): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 20 · $10544 | EXPERIENCED wallets new to this coin 20 · $1047
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 6 wallets $2326
+4. 多比 · 3.89x (03:57 → high 04:08) · mc $3K → $13K · now 1.38x · vol $31K · 37 buyers · 25 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca5200000000000000000063d7c587612ba57777
+   GMGN now: top 10 16.1% · bundlers 2.2% · snipers hold 0.0% · bots 8.6% · trap 2.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.7% · holders 41
+   creator 0x162d96d7: bought $66 · sold $0 · other launches 60 · name/ticker "羊市长" / 多比
+   buyers in the run (37 checked, $16045): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $13757 | EXPERIENCED wallets new to this coin 11 · $2289
+   X/Twitter: GMGN link rega_sport/status/2137757405517906405 · site [url]
+   early snipers (first 3 blocks) 4 wallets $186
+5. 金色 · 2.84x (04:18 → high 04:20) · mc $3K → $8K · now 2.02x · vol $18K · 26 buyers · 4 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca520000000000000000003d6fb1e139a55c7777
+   GMGN now: top 10 21.1% · bundlers 7.6% · snipers hold 0.0% · bots 29.8% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 8.2% · holders 81
+   creator 0x3915396f: bought $255 · sold $0 · other launches 1251 · name/ticker "金色才是隐藏大佬黑色不再嚣张" / 金色
+   buyers in the run (26 checked, $10024): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 19 · $8499 | EXPERIENCED wallets new to this coin 7 · $1524
+   X/Twitter: GMGN link cryptodevovo/status/2137765150757359908 · site [url]
+   early snipers (first 3 blocks) 2 wallets $487
+
+finished 2026-12-29 04:22:50 UTC (exit 0)

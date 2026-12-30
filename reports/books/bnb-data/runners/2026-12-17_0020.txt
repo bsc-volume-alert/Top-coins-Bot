@@ -1,0 +1,206 @@
+job bnb0760 · bnb_remote.mjs DB botstatus 159.223.121.179 · started 2026-12-17 00:22:40 UTC
+{
+ "version": "bnb-0.1.0",
+ "mode": "ARMED — real orders",
+ "at": "2026-12-17T00:22:37.031Z",
+ "upMin": 422.1,
+ "bnbUsd": 429.87,
+ "feed": {
+  "blocks": 56269,
+  "live": 56266,
+  "history": 3,
+  "liveAgeMs": {
+   "p50": 200,
+   "p95": 550,
+   "p99": 700
+  },
+  "behind": 0,
+  "reorgs": 0,
+  "retries": 1956,
+  "errors": {
+   "notready": 1918,
+   "rate": 27,
+   "http429": 8,
+   "error": 3
+  },
+  "csHealthy": true,
+  "csDrops": 2,
+  "csStalls": 2,
+  "alcBlocks": 29,
+  "fallbackOn": false,
+  "fallbackMs": 6008,
+  "lastBlock": 139776513,
+  "lastEmitAgoMs": 60
+ },
+ "usage": {
+  "chainstackRequests": 72892,
+  "alchemyCU": 5920,
+  "publicnode": 0,
+  "errors": {
+   "cs": 14
+  }
+ },
+ "decoded": {
+  "flap": {
+   "buy": 20425,
+   "sell": 14439,
+   "create": 1782,
+   "curve": 1782,
+   "thresh": 1782,
+   "version": 1782,
+   "quote": 1782,
+   "migrator": 1782,
+   "tax": 1775,
+   "grad": 2
+  },
+  "v2": 479834,
+  "bad": 0,
+  "unknownFlap": {
+   "0x115c78ad17c4763fb97bca94f3e59dc8cb2e59c9d3862f24a694ec401200f562": 6,
+   "0xb4aa5d6b2390b2b8892ff84cb0ef9a64e969e1af22d049fa61cc2cf66c6ab7bd": 4,
+   "0x4c35e20d1e9bce377c7d9ec1572d934e46d62961f4da8af5beb8002d5906742d": 6
+  }
+ },
+ "trades": {
+  "trades": 34858,
+  "usd": 1240857.5677561888,
+  "unpriced": 3680,
+  "untrusted": 2239,
+  "unknownQuote": 1441,
+  "creates": 1782,
+  "grads": 2,
+  "v2tracked": 106815,
+  "perMin": []
+ },
+ "tokens": {
+  "known": 81644,
+  "seenCreated": 80340,
+  "quoteKnown": 80340,
+  "graduated": 384
+ },
+ "fastCoins": [
+  {
+   "token": "0x197f9573aec10702f4b1dc1e78ebd432efc77777",
+   "sym": "有些动物就不应该进化",
+   "vol5m": 9944,
+   "buyers5m": 25,
+   "mcUsd": 12298
+  },
+  {
+   "token": "0x421505b0319bd66750307a911bf506df4ead7777",
+   "sym": "未央央",
+   "vol5m": 1812,
+   "buyers5m": 8,
+   "mcUsd": 5385
+  },
+  {
+   "token": "0x19ae94fb55c9466a855effe4140593aef0cc7777",
+   "sym": "三阳开泰",
+   "vol5m": 1512,
+   "buyers5m": 6,
+   "mcUsd": 12879
+  },
+  {
+   "token": "0x2abb7e88393b10e08bb32cb44095edd956817777",
+   "sym": "ONCARDS",
+   "vol5m": 1087,
+   "buyers5m": 2,
+   "mcUsd": 5410
+  },
+  {
+   "token": "0xc1712b695b8db171207735beea4f9896f03a7777",
+   "sym": "币安不打羊",
+   "vol5m": 967,
+   "buyers5m": 5,
+   "mcUsd": 171679
+  }
+ ],
+ "reorgs": [],
+ "engine": {
+  "signals": 61,
+  "eligible": 8,
+  "blocked": {
+   "already bought 1 times today": 10,
+   "coin under 30 min old": 28,
+   "book suspended: classic (owner 15 Dec — signal recorded, not bought, not passed to another book)": 13,
+   "book suspended: momentum5 (owner 16 Dec 15:49 — signal recorded, not bought, not passed to another book)": 2
+  },
+  "coins": 102,
+  "ready": true
+ },
+ "applyErrors": {
+  "n": 0,
+  "last": null
+ },
+ "trader": {
+  "armed": true,
+  "paused": null,
+  "bal": 0.11493170143426655,
+  "address": "0xab915b2c2d13aeffe568be36b4171ecf65ac3916",
+  "dayPnl": 0,
+  "open": null,
+  "isolated": null,
+  "isolateOn": false,
+  "opens": [],
+  "slots": 5
+ },
+ "gmgn": {
+  "ok": 1,
+  "fail": 0,
+  "lastErr": null,
+  "lastMs": 125,
+  "lastAt": 1797448043391,
+  "key": true
+ },
+ "x": {
+  "calls": 844,
+  "posts": 3,
+  "links": 3,
+  "errors": 0,
+  "lastErr": null,
+  "lastOk": 1797466950611,
+  "day": "2026-12-17",
+  "usd": 0.006749999999999999,
+  "paused": null,
+  "stream": "connected",
+  "streamSince": 1797441629691,
+  "streamLast": 1797466951776,
+  "lastPostDelayMs": 151,
+  "watching": [
+   "cz_binance",
+   "heyibinance",
+   "binance",
+   "BNBCHAIN",
+   "_RichardTeng",
+   "fourdotmemezh",
+   "four_meme_",
+   "flap_sh",
+   "yzilabs",
+   "BinanceWallet"
+  ]
+ }
+}
+
+finished 2026-12-17 00:22:42 UTC (exit 0)
+job bnb0761 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-17 00:23:52 UTC
+TOP 3 RUNNERS · last 1 h to 00:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 8
+1. 有些动物就不应该进化 · 4.79x (00:11 → high 00:22) · mc $3K → $16K · now 3.47x · vol $18K · 28 buyers · 12 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x197f9573aec10702f4b1dc1e78ebd432efc77777
+   GMGN now: top 10 20.4% · bundlers 8.5% · snipers hold 0.0% · bots 44.1% · trap 7.8% · insiders/rats 0.8% · dev holds 0.0% · fresh 4.2% · holders 92
+   creator 0x9440e7bb: bought $129 · sold $0 · other launches 12 · name/ticker "Some Animals Shouldn't Evolve" / 有些动物就不应该进化
+   buyers in the run (28 checked, $10641): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 21 · $9365 | EXPERIENCED wallets new to this coin 7 · $1276
+   X/Twitter: GMGN link SerDunkthe/status/2133353290477752757
+   early snipers (first 3 blocks) 2 wallets $256
+2. SMELT · 3.76x (23:49 → high 23:51) · mc $3K → $10K · now 0.92x · vol $8K · 26 buyers · 35 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xfa93c6f0741b6b3388ce48d9332ced9c60567777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 2
+   creator 0xefbd1de0: bought $75 · sold $117 · other launches 1 · name/ticker "SMELT" / SMELT
+   buyers in the run (26 checked, $4313): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 3 · $704 | EXPERIENCED wallets new to this coin 23 · $3609
+   X/Twitter: GMGN link OggyGFX/status/2133348604240695448 · site [url]
+   early snipers (first 3 blocks) 2 wallets $77
+3. QBNB · 2.99x (23:56 → high 23:59) · mc $3K → $8K · now 0.90x · vol $9K · 25 buyers · 28 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xa46a104d0cea5788c068fb334ce962835b1d7777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 4
+   creator 0x059adb09: bought $138 · sold $146 · other launches 1 · name/ticker "QBNB" / QBNB
+   buyers in the run (25 checked, $4686): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 4 · $44 | EXPERIENCED wallets new to this coin 21 · $4642
+   X/Twitter: GMGN link xtrachromex/status/2133350404796649956 · site [url]
+   early snipers (first 3 blocks) 1 wallets $73
+
+finished 2026-12-17 00:23:56 UTC (exit 0)

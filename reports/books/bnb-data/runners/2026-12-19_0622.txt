@@ -1,0 +1,23 @@
+error: cannot lock ref 'refs/remotes/origin/older-data': is at 4fd1799bae8aad5b2db7041c91f2a6baa78267a1 but expected 0f0ba98316e14a66737621fbf6e26f4d6a2748e8
+job bnb1651 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-19 06:22:49 UTC
+TOP 3 RUNNERS · last 1 h to 06:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 19
+1. COKRI · 7.24x (05:44 → high 05:45) · mc $3K → $19K · now 1.01x · vol $33K · 36 buyers · 38 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x2709f489421ddc8a52951061dcd8b253ffd67777
+   GMGN now: top 10 4.2% · bundlers 2.5% · snipers hold 0.0% · bots 1.5% · trap 0.2% · insiders/rats 0.2% · dev holds 0.0% · fresh 0.0% · holders 18
+   creator 0xfb837690: bought $136 · sold $0 · other launches 29 · name/ticker "cokri" / COKRI
+   buyers in the run (36 checked, $16923): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $15716 | EXPERIENCED wallets new to this coin 14 · $1207
+   X/Twitter: GMGN link i/web/status/2134162971710628289
+   early snipers (first 3 blocks) 3 wallets $353
+2. LIA · 5.42x (05:38 → high 05:38) · mc $3K → $16K · now 0.87x · vol $19K · 24 buyers · 44 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x3e92012b38a129f7da1513da675db2c477947777
+   GMGN now: top 10 2.2% · bundlers 0.0% · snipers hold 9.4% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 6
+   creator 0xaf9b23cd: bought $452 · sold $0 · other launches 23 · name/ticker "LIAAA" / LIA
+   buyers in the run (24 checked, $9706): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $8903 | EXPERIENCED wallets new to this coin 6 · $803
+   X/Twitter: GMGN link i/status/2134161307196649537
+   early snipers (first 3 blocks) 11 wallets $3130
+3. 祈福羊 · 4.59x (05:51 → high 06:16) · mc $3K → $13K · now 3.77x · vol $21K · 47 buyers · 31 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x58d74a39ef52942805527ad16357765ec0b07777
+   GMGN now: top 10 20.9% · bundlers 4.8% · snipers hold 1.9% · bots 13.0% · trap 4.1% · insiders/rats 0.5% · dev holds 0.7% · fresh 1.4% · holders 116
+   creator 0x90497450: bought $159 · sold $0 · other launches 3 · name/ticker "6H终极奖池链上金库自动分账" / 祈福羊
+   buyers in the run (40 checked, $11751): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $11035 | EXPERIENCED wallets new to this coin 16 · $716
+   X/Twitter: no X link on GMGN · site [url] · telegram yes
+   early snipers (first 3 blocks) 11 wallets $1973
+
+finished 2026-12-19 06:22:53 UTC (exit 0)

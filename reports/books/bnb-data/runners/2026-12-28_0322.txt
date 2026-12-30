@@ -1,0 +1,34 @@
+job bnb3881 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-28 03:22:33 UTC
+TOP 5 RUNNERS · last 1 h to 03:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 18
+1. 同行者 · 8.86x (02:32 → high 02:39) · mc $3K → $23K · now 5.33x · vol $70K · 57 buyers · 50 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x77893b71c831a412a82d1f3454aaf9d8cd077777
+   GMGN now: top 10 19.5% · bundlers 4.4% · snipers hold 0.8% · bots 26.9% · trap 2.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 9.5% · holders 224
+   creator 0x6365f0eb: bought $65 · sold $106 · other launches 2375 · name/ticker "穿越周期 同行者说" / 同行者
+   buyers in the run (40 checked, $36098): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 28 · $33437 | EXPERIENCED wallets new to this coin 12 · $2661
+   X/Twitter: GMGN link AncoBinance/status/2137375963520614409
+   early snipers (first 3 blocks) 9 wallets $910
+2. 暴富吧兄弟 · 8.84x (03:03 → high 03:21) · mc $3K → $24K · now 8.19x · vol $14K · 41 buyers · 19 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x36ddd2089ad7bd438dd8755adeddc901797d7777
+   GMGN now: top 10 22.4% · bundlers 2.7% · snipers hold 3.2% · bots 28.7% · trap 0.3% · insiders/rats 0.0% · dev holds 3.2% · fresh 28.3% · holders 5790
+   creator 0x90497450: bought $88 · sold $0 · other launches 1 · name/ticker "暴富吧兄弟" / 暴富吧兄弟
+   buyers in the run (40 checked, $9813): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $8977 | EXPERIENCED wallets new to this coin 15 · $835
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 3 wallets $246
+3. 同行者 · 2.92x (02:32 → high 02:33) · mc $3K → $9K · now 1.34x · vol $35K · 159 buyers · 138.4 h old · v2 · CAUGHT: PAPER — ×1 — momentum $-1.42 (high 1.08x, NEW WALLETS: new-wallet buying faded (16 new · $767 in 3 min) and the price is under our buy) · 0xd0b1923241c08986614ac647e8ff76737dbe7777
+   GMGN now: top 10 18.3% · bundlers 0.0% · snipers hold 0.0% · bots 18.8% · trap 1.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.1% · holders 110
+   creator 0x6f33f1f9: bought $89 · sold $0 · other launches 125 · name/ticker "千里之行 始于足下" / 同行者
+   buyers in the run (40 checked, $7909): RETURNING (bought this coin before) 3 · $1343 — of them EXISTING HOLDERS adding while still holding 3 · $1343 | FRESH new wallets 1 · $30 | EXPERIENCED wallets new to this coin 36 · $6536
+   X/Twitter: GMGN link Handlenie/status/2135297648307654670 · site [url]
+   early snipers (first 3 blocks) 3 wallets $525
+4. 在币安安安心心买币安币 · 2.65x (03:05 → high 03:11) · mc $3K → $8K · now 1.15x · vol $11K · 26 buyers · 17 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x0135c298a8435c801ea3683fa630ded2bec87777
+   GMGN now: top 10 11.2% · bundlers 0.0% · snipers hold 0.0% · bots 4.6% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.6% · holders 22
+   creator 0xbca42062: bought $277 · sold $0 · other launches 1973 · name/ticker "在币安安安心心买币安币" / 在币安安安心心买币安币
+   buyers in the run (26 checked, $5795): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $5137 | EXPERIENCED wallets new to this coin 8 · $658
+   X/Twitter: GMGN link PrettifunLOVE/status/2137384456923308079
+   early snipers (first 3 blocks) 3 wallets $423
+5. 永恒 · 2.01x (02:40 → high 03:05) · mc $4K → $8K · now 1.12x · vol $8K · 30 buyers · 42 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x31a3e623bde2a55ae80f377f4fc94875f4517777
+   GMGN now: top 10 7.1% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.1% · holders 27
+   creator 0x27473dc7: bought $178 · sold $0 · other launches 1 · name/ticker "首个SPCXB底池的（永恒） 全部分红spcxb" / 永恒
+   buyers in the run (30 checked, $4330): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $3789 | EXPERIENCED wallets new to this coin 12 · $541
+   X/Twitter: GMGN link mayemusk
+   early snipers (first 3 blocks) 2 wallets $307
+
+finished 2026-12-28 03:22:51 UTC (exit 0)

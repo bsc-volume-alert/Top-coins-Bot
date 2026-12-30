@@ -1,0 +1,95 @@
+job pr185424 · montra_padroute.mjs DB ICE 6 · started 2026-12-08 18:55:23 UTC
+ticker ICE on the page's GMGN list → 0x49c08c6bb912f512a467a2973fb93cb2c91436de · launchpad named by GMGN: ascend · market cap $3,080,330
+coin ICE (Iceberg) · 0x49c08c6bb912f512a467a2973fb93cb2c91436de · total supply 1,000,000,000 · decimals 18 · private RPC line · head block 20272142
+token code 2551 bytes
+recent token transfers found: 1877 in 463 transactions · taking the newest 6
+
+-- recent trade 1 · block 20271656 (486 blocks ago) · tx 0x4e91ee78fbdb56be02aded51a55a75676fe2aea393ee1880f6f5448276634d3c
+   from 0xbb9e3400f847746bd27796f36e25e4bb37ba5366 → 0xa834e70303322d86e5dae95ee47e9c6a073d9812 · HYPE sent 0.000000 · method 0xeb46f6eb · status 0x1 · gas 258701 · calldata 36 words: 0x7bf18c54b764a745… | 0 | 0x93047d20103100fb6e01a04ff0401292944bd55e | 0.473909e18 | 0xc39f7e7ea5f6b65a384e76cc6225f9b5a872fbc5 | 0.473909e18 | 352 | 0xb93ae82f8cc433807db6d7e605618480bd85cd2f | 0 | 0.001096e18 | 0x333831306361372d… | 740 | 0xbb66eb4100000000… | 110340604 | 0x8d6e545c00000000… | 0x0000006000000000…
+   log 0xa834e70303322d86e5dae95ee47e9c6a073d9812 0x74647a56026fd5e5… topics[0x7bf18c54b764…] data(1w): 0x333831306361372d…
+   Transfer 0xba876237b0f021a6c6d852d6c26e107997cc5e81: zero → 0xc39f7e7ea5f6b65a384e76cc6225f9b5a872fbc5 · 0.4734
+   V4 Swap at PoolManager(Montra/Uniswap v4) · pool 0xcab3f98fe9558dcf18f9f24c3b9872a466ecc2c2fb34f87c7e462792b59a142c · sender 0xc39f7e7ea5f6b65a384e76cc6225f9b5a872fbc5 · amount0 -0.473435 · amount1 8994.5671 · price(c1 per c0) 1.914905e+4 · liquidity 56567.920e18 · tick 98605 · fee field 9000
+   Transfer 0xba876237b0f021a6c6d852d6c26e107997cc5e81: 0xc39f7e7ea5f6b65a384e76cc6225f9b5a872fbc5 → zero · 0.4734
+   Transfer TOKEN: PoolManager(Montra/Uniswap v4) → 0xc39f7e7ea5f6b65a384e76cc6225f9b5a872fbc5 · 8994.5671
+   Transfer TOKEN: 0xc39f7e7ea5f6b65a384e76cc6225f9b5a872fbc5 → 0x93047d20103100fb6e01a04ff0401292944bd55e · 8994.5671
+   log 0xa834e70303322d86e5dae95ee47e9c6a073d9812 0x7af24e5c613ac48d… topics[0x7bf18c54b764…] data(4w): 0xc39f7e7ea5f6b65a384e76cc6225f9b5a872fbc5 | 0 | 0.473909e18 | 0.473909e18
+   log 0xa834e70303322d86e5dae95ee47e9c6a073d9812 0x4246c15f4969fe0f… topics[0x7bf18c54b764…, 0xb93ae82f8cc433807db6d7e605618480bd85cd2f] data(2w): 0 | 0.001096e18
+   SETTLEMENT: wallet HYPE change -0.000129 (gas added back 0.000000) · tokens in 0.0000 · tokens out 0.0000 · swap totals amount0 -0.473435 · amount1 8994.5671 → other
+
+-- recent trade 2 · block 20271297 (845 blocks ago) · tx 0xc5ba6a6844eddc899d465b4603ed611fe702e3d828e7342e4ed12d610313b33a
+   from 0x75fdf73f2636ac82b93776def14878baf433d50f → 0x1d1c51b9d07fd27d36412a2b66cc23d19eb3e518 · HYPE sent 0.000000 · method 0xdd46508f · status 0x1 · gas 175790 · calldata 22 words: 64 | 1796757830 | 608 | 64 | 128 | 3 | 0x0012120000000000… | 3 | 96 | 320 | 384 | 192 | 296584 | 0.001430e18 | 6209.228744e18 | 2392548
+   V4 ModifyLiquidity at PoolManager(Montra/Uniswap v4): tickLower -334300 · tickUpper -328700 · liquidityDelta 1429631426409152
+   log 0x1d1c51b9d07fd27d36412a2b66cc23d19eb3e518 0x54e5dca345d804c4… topics[0x818d226378fa…, 0x75fdf73f2636ac82b93776def14878baf433d50f] data(4w): 0xffffffffffffffff… | 0xffffffffffffffff… | 0.001430e18 | 296584
+   Transfer TOKEN: 0x75fdf73f2636ac82b93776def14878baf433d50f → PoolManager(Montra/Uniswap v4) · 5884.4346
+   Transfer 0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65: 0x75fdf73f2636ac82b93776def14878baf433d50f → PoolManager(Montra/Uniswap v4) · 0.0000
+   SETTLEMENT: wallet HYPE change -0.000088 (gas added back 0.000000) · tokens in 0.0000 · tokens out 5884.4346 · swap totals amount0 0.000000 · amount1 0.0000 → SELL
+
+-- recent trade 3 · block 20271187 (955 blocks ago) · tx 0x22097ebbd369db8d2673dd97d4a65f0cdc1fc877f77fb6919868fdbb86876361
+   from 0x75fdf73f2636ac82b93776def14878baf433d50f → 0x1d1c51b9d07fd27d36412a2b66cc23d19eb3e518 · HYPE sent 0.000000 · method 0xdd46508f · status 0x1 · gas 134178 · calldata 21 words: 64 | 1796757819 | 576 | 64 | 128 | 2 | 0x0111000000000000… | 2 | 64 | 288 | 192 | 296584 | 0 | 0 | 0 | 160
+   V4 ModifyLiquidity at PoolManager(Montra/Uniswap v4): tickLower -334300 · tickUpper -328700 · liquidityDelta 0
+   log 0x1d1c51b9d07fd27d36412a2b66cc23d19eb3e518 0x54e5dca345d804c4… topics[0x818d226378fa…, 0x75fdf73f2636ac82b93776def14878baf433d50f] data(4w): 0xffffffffffffffff… | 0xffffffffffffffff… | 0 | 296584
+   Transfer TOKEN: PoolManager(Montra/Uniswap v4) → 0x75fdf73f2636ac82b93776def14878baf433d50f · 5884.4353
+   Transfer 0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65: PoolManager(Montra/Uniswap v4) → 0x75fdf73f2636ac82b93776def14878baf433d50f · 0.0000
+   SETTLEMENT: wallet HYPE change -0.000067 (gas added back 0.000000) · tokens in 5884.4353 · tokens out 0.0000 · swap totals amount0 0.000000 · amount1 0.0000 → BUY
+
+-- recent trade 4 · block 20270975 (1167 blocks ago) · tx 0x73d068e5960b79a1ab84ab6d5e4a0ecef394a39cb8bfb3c26f9b0a213398a01b
+   from 0xbdcb1f883ec43e3f4978240e87efd41bb0dc1e21 → 0xe5339fc16b924c1415f436a20e09071f60ba79db · HYPE sent 0.500000 · method 0x39ecce49 · status 0x1 · gas 391327 · calldata 54 words: 0 | 8946.923731e18 | 128 | 1184 | 3 | 96 | 384 | 704 | 0 | 0xba876237b0f021a6c6d852d6c26e107997cc5e81 | 0 | 0 | 0 | 0 | 0 | 256
+   Transfer 0xba876237b0f021a6c6d852d6c26e107997cc5e81: zero → 0xe5339fc16b924c1415f436a20e09071f60ba79db · 0.4950
+   Transfer 0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0: 0xde07161f99a7c01c56f602e73f31918cbdac9bbc → 0xe5339fc16b924c1415f436a20e09071f60ba79db · 154.9996
+   Transfer 0xba876237b0f021a6c6d852d6c26e107997cc5e81: 0xe5339fc16b924c1415f436a20e09071f60ba79db → 0xde07161f99a7c01c56f602e73f31918cbdac9bbc · 0.4950
+   V3-style Swap at pool 0xde07161f99a7c01c56f602e73f31918cbdac9bbc · amount0 0.495000 · amount1 -154.9996
+   log PoolManager(Montra/Uniswap v4) 0x1b3d7edb2e9c0b0e… topics[zero, 0xe0def4221b9840a610d4e7d55812a79a6431a8ec, 0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0] data(2w): 0xe0def4221b9840a610d4e7d55812a79a6431a8ec | 3.099993e18
+   V4 Swap at PoolManager(Montra/Uniswap v4) · pool 0x0bca58fdaab2b74491fd4b634a7a56a67a1d67f402a149d49a8438bce423d72e · sender 0xe5339fc16b924c1415f436a20e09071f60ba79db · amount0 9323.666448 · amount1 -151.8996 · price(c1 per c0) 1.629626e-2 · liquidity 4384485.050e18 · tick -41171 · fee field 0
+   log 0xe0def4221b9840a610d4e7d55812a79a6431a8ec 0x365f10e9e7ce45d7… topics[0x0bca58fdaab2…, 0xe5339fc16b924c1415f436a20e09071f60ba79db] data(4w): 0 | 3.099993e18 | 0 | 3.099993e18
+   Transfer 0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0: 0xe5339fc16b924c1415f436a20e09071f60ba79db → PoolManager(Montra/Uniswap v4) · 154.9996
+   Transfer TOKEN: PoolManager(Montra/Uniswap v4) → 0xbdcb1f883ec43e3f4978240e87efd41bb0dc1e21 · 9323.6664
+   log 0xe5339fc16b924c1415f436a20e09071f60ba79db 0x2ed5a8749a7e3a68… topics[0xbdcb1f883ec43e3f4978240e87efd41bb0dc1e21, zero, TOKEN] data(11w): 0.500000e18 | 9323.666448e18 | 0.005000e18 | 0x7f77bad9eb06373fe3aee84f85a9d701ff820eeb | 0.001700e18 | 0x1c2b903138b1306cd59dddf9d8a95548feded7af
+   SETTLEMENT: wallet HYPE change -0.508022 (gas added back -0.500000) · tokens in 9323.6664 · tokens out 0.0000 · swap totals amount0 9323.666448 · amount1 -151.8996 → BUY
+   → BUY cost check: wallet paid 0.500000 HYPE, pool took 151.899643 → -30279.929% did not reach the pool · tokens to wallet ÷ tokens out of pool 100.000%
+
+-- recent trade 5 · block 20270948 (1194 blocks ago) · tx 0xa5c7022bcab0fdb401f4b7ff7f0709675f8a65acea92596bef8464b64f87dceb
+   from 0xbdcb1f883ec43e3f4978240e87efd41bb0dc1e21 → 0xe5339fc16b924c1415f436a20e09071f60ba79db · HYPE sent 0.500000 · method 0x39ecce49 · status 0x1 · gas 391383 · calldata 54 words: 0 | 8952.653750e18 | 128 | 1184 | 3 | 96 | 384 | 704 | 0 | 0xba876237b0f021a6c6d852d6c26e107997cc5e81 | 0 | 0 | 0 | 0 | 0 | 256
+   Transfer 0xba876237b0f021a6c6d852d6c26e107997cc5e81: zero → 0xe5339fc16b924c1415f436a20e09071f60ba79db · 0.4950
+   Transfer 0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0: 0xde07161f99a7c01c56f602e73f31918cbdac9bbc → 0xe5339fc16b924c1415f436a20e09071f60ba79db · 155.0147
+   Transfer 0xba876237b0f021a6c6d852d6c26e107997cc5e81: 0xe5339fc16b924c1415f436a20e09071f60ba79db → 0xde07161f99a7c01c56f602e73f31918cbdac9bbc · 0.4950
+   V3-style Swap at pool 0xde07161f99a7c01c56f602e73f31918cbdac9bbc · amount0 0.495000 · amount1 -155.0147
+   log PoolManager(Montra/Uniswap v4) 0x1b3d7edb2e9c0b0e… topics[zero, 0xe0def4221b9840a610d4e7d55812a79a6431a8ec, 0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0] data(2w): 0xe0def4221b9840a610d4e7d55812a79a6431a8ec | 3.100294e18
+   V4 Swap at PoolManager(Montra/Uniswap v4) · pool 0x0bca58fdaab2b74491fd4b634a7a56a67a1d67f402a149d49a8438bce423d72e · sender 0xe5339fc16b924c1415f436a20e09071f60ba79db · amount0 9329.637759 · amount1 -151.9144 · price(c1 per c0) 1.628741e-2 · liquidity 4384485.050e18 · tick -41176 · fee field 0
+   log 0xe0def4221b9840a610d4e7d55812a79a6431a8ec 0x365f10e9e7ce45d7… topics[0x0bca58fdaab2…, 0xe5339fc16b924c1415f436a20e09071f60ba79db] data(4w): 0 | 3.100294e18 | 0 | 3.100294e18
+   Transfer 0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0: 0xe5339fc16b924c1415f436a20e09071f60ba79db → PoolManager(Montra/Uniswap v4) · 155.0147
+   Transfer TOKEN: PoolManager(Montra/Uniswap v4) → 0xbdcb1f883ec43e3f4978240e87efd41bb0dc1e21 · 9329.6378
+   log 0xe5339fc16b924c1415f436a20e09071f60ba79db 0x2ed5a8749a7e3a68… topics[0xbdcb1f883ec43e3f4978240e87efd41bb0dc1e21, zero, TOKEN] data(11w): 0.500000e18 | 9329.637759e18 | 0.005000e18 | 0x7f77bad9eb06373fe3aee84f85a9d701ff820eeb | 0.001700e18 | 0x1c2b903138b1306cd59dddf9d8a95548feded7af
+   SETTLEMENT: wallet HYPE change -0.508023 (gas added back -0.500000) · tokens in 9329.6378 · tokens out 0.0000 · swap totals amount0 9329.637759 · amount1 -151.9144 → BUY
+   → BUY cost check: wallet paid 0.500000 HYPE, pool took 151.914422 → -30282.884% did not reach the pool · tokens to wallet ÷ tokens out of pool 100.000%
+
+-- recent trade 6 · block 20270926 (1216 blocks ago) · tx 0xa4b1ac7f4512093249e36b2ca7a7dcc85e1a0bd359b0f015577fbeab0b621f1b
+   from 0xbdcb1f883ec43e3f4978240e87efd41bb0dc1e21 → 0xe5339fc16b924c1415f436a20e09071f60ba79db · HYPE sent 0.500000 · method 0x39ecce49 · status 0x1 · gas 391439 · calldata 54 words: 0 | 8958.389274e18 | 128 | 1184 | 3 | 96 | 384 | 704 | 0 | 0xba876237b0f021a6c6d852d6c26e107997cc5e81 | 0 | 0 | 0 | 0 | 0 | 256
+   Transfer 0xba876237b0f021a6c6d852d6c26e107997cc5e81: zero → 0xe5339fc16b924c1415f436a20e09071f60ba79db · 0.4950
+   Transfer 0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0: 0xde07161f99a7c01c56f602e73f31918cbdac9bbc → 0xe5339fc16b924c1415f436a20e09071f60ba79db · 155.0298
+   Transfer 0xba876237b0f021a6c6d852d6c26e107997cc5e81: 0xe5339fc16b924c1415f436a20e09071f60ba79db → 0xde07161f99a7c01c56f602e73f31918cbdac9bbc · 0.4950
+   V3-style Swap at pool 0xde07161f99a7c01c56f602e73f31918cbdac9bbc · amount0 0.495000 · amount1 -155.0298
+   log PoolManager(Montra/Uniswap v4) 0x1b3d7edb2e9c0b0e… topics[zero, 0xe0def4221b9840a610d4e7d55812a79a6431a8ec, 0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0] data(2w): 0xe0def4221b9840a610d4e7d55812a79a6431a8ec | 3.100596e18
+   V4 Swap at PoolManager(Montra/Uniswap v4) · pool 0x0bca58fdaab2b74491fd4b634a7a56a67a1d67f402a149d49a8438bce423d72e · sender 0xe5339fc16b924c1415f436a20e09071f60ba79db · amount0 9335.614809 · amount1 -151.9292 · price(c1 per c0) 1.627857e-2 · liquidity 4384485.050e18 · tick -41182 · fee field 0
+   log 0xe0def4221b9840a610d4e7d55812a79a6431a8ec 0x365f10e9e7ce45d7… topics[0x0bca58fdaab2…, 0xe5339fc16b924c1415f436a20e09071f60ba79db] data(4w): 0 | 3.100596e18 | 0 | 3.100596e18
+   Transfer 0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0: 0xe5339fc16b924c1415f436a20e09071f60ba79db → PoolManager(Montra/Uniswap v4) · 155.0298
+   Transfer TOKEN: PoolManager(Montra/Uniswap v4) → 0xbdcb1f883ec43e3f4978240e87efd41bb0dc1e21 · 9335.6148
+   log 0xe5339fc16b924c1415f436a20e09071f60ba79db 0x2ed5a8749a7e3a68… topics[0xbdcb1f883ec43e3f4978240e87efd41bb0dc1e21, zero, TOKEN] data(11w): 0.500000e18 | 9335.614809e18 | 0.005000e18 | 0x7f77bad9eb06373fe3aee84f85a9d701ff820eeb | 0.001700e18 | 0x1c2b903138b1306cd59dddf9d8a95548feded7af
+   SETTLEMENT: wallet HYPE change -0.508025 (gas added back -0.500000) · tokens in 9335.6148 · tokens out 0.0000 · swap totals amount0 9335.614809 · amount1 -151.9292 → BUY
+   → BUY cost check: wallet paid 0.500000 HYPE, pool took 151.929203 → -30285.841% did not reach the pool · tokens to wallet ÷ tokens out of pool 100.000%
+
+== ROUTES SEEN (contract called + method → times)
+   0xe5339fc16b924c1415f436a20e09071f60ba79db 0x39ecce49 × 3
+   0x1d1c51b9d07fd27d36412a2b66cc23d19eb3e518 0xdd46508f × 2
+   0xa834e70303322d86e5dae95ee47e9c6a073d9812 0xeb46f6eb × 1
+== SWAPS EMITTED BY
+   PoolManager(Montra/Uniswap v4) × 4
+   0xde07161f99a7c01c56f602e73f31918cbdac9bbc (v3 pool) × 1
+== POOL 0xcab3f98fe9558dcf18f9f24c3b9872a466ecc2c2fb34f87c7e462792b59a142c at PoolManager(Montra/Uniswap v4)
+   V4 Initialize at PoolManager(Montra/Uniswap v4): pool 0xcab3f98fe9558dcf18f9f24c3b9872a466ecc2c2fb34f87c7e462792b59a142c · currency0 zero · currency1 TOKEN · fee field 9000 · tickSpacing 90 · hooks zero · tick 109828
+   pool created in tx 0x0d11c6a491883f13ce8e92688ba6d80b42f20300ddccb741f9d5457247b08053 · block 12384883 · by 0x44f2e5112a8a624e75ddc5d690d5136d87a3526b → 0x1d1c51b9d07fd27d36412a2b66cc23d19eb3e518 · method 0xac9650d8 · HYPE sent 12.000000
+== POOL 0x0bca58fdaab2b74491fd4b634a7a56a67a1d67f402a149d49a8438bce423d72e at PoolManager(Montra/Uniswap v4)
+   V4 Initialize at PoolManager(Montra/Uniswap v4): pool 0x0bca58fdaab2b74491fd4b634a7a56a67a1d67f402a149d49a8438bce423d72e · currency0 TOKEN · currency1 0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0 · fee field 8388608 · tickSpacing 200 · hooks 0xe0def4221b9840a610d4e7d55812a79a6431a8ec · tick -108800
+   pool created in tx 0x186f728f3270870b6ed7cff1d9d24b019f588afd3fee2eb6fdce0d29e9c64bc1 · block 12372051 · by 0xb662c4f3711864630acdec5e571abab45e5454ba → 0xb662c4f3711864630acdec5e571abab45e5454ba · method 0x791da4a7 · HYPE sent 0.000000
+
+RPC calls 65
+finished 2026-12-08 18:55:44 UTC (exit 0)

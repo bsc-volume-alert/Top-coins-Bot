@@ -1,0 +1,30 @@
+job kq1164v · burst_hcobuy.mjs DB · started 2026-12-18 08:38:32 UTC
+CO-BUYING · coins 400 · uncrowded same-slot pairs 74604 (on ≥2 different coins 12685) · CHANCE control Δ=3 slots: pairs 93625 (on ≥2 coins 6257)
+scored 393 (≥2x 123, 5x+ 34) · windows over 400 buyers skipped for pair search: 3
+
+== AUC ≥2x | 5x+ (0.5 = none)
+0.558  0.665  pre5_n
+0.597  0.654  pre5_cobuyPairs
+0.598  0.668  pre5_cobuyWallets
+0.564  0.554  pre5_cobuyShare
+0.563  0.589  pre5_bothPairs
+0.585  0.625  pre5_cobuyLargest
+0.519  0.631  pre5_effNcobuy
+0.655  0.714  post2_n
+0.635  0.653  post2_cobuyPairs
+0.643  0.671  post2_cobuyWallets
+0.553  0.524  post2_cobuyShare
+0.555  0.598  post2_bothPairs
+0.630  0.638  post2_cobuyLargest
+0.626  0.706  post2_effNcobuy
+
+== coins with ANY co-buy-linked pair, by outcome group
+  a dead: before our buy 98/119 · after 70/119 · linked by both funding AND co-buy (before) 52
+  b 1.2-1.5: before our buy 86/99 · after 61/99 · linked by both funding AND co-buy (before) 42
+  c 1.5-2: before our buy 44/52 · after 34/52 · linked by both funding AND co-buy (before) 28
+  d 2-3: before our buy 54/58 · after 45/58 · linked by both funding AND co-buy (before) 29
+  e 3-5: before our buy 27/31 · after 25/31 · linked by both funding AND co-buy (before) 16
+  f 5x+: before our buy 30/34 · after 28/34 · linked by both funding AND co-buy (before) 23
+  before our buy, ≥2x 111/123 vs <2x 228/270: Fisher p 0.155
+real P&L: coins with a co-buy pair before our buy -1.046 (339) vs without -0.229
+finished 2026-12-18 08:39:49 UTC (exit 0)

@@ -1,0 +1,28 @@
+job bnb3091 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-24 20:22:26 UTC
+TOP 5 RUNNERS · last 1 h to 20:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 4
+1. ENERGYCOIN · 2.48x (19:42 → high 19:48) · mc $4K → $9K · now 1.31x · vol $12K · 23 buyers · 40 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x21a199f380775eae94d6889a24c16c3741a57777
+   GMGN now: top 10 15.5% · bundlers 0.0% · snipers hold 0.0% · bots 6.8% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.9% · holders 25
+   creator 0x90497450: bought $0 · sold $0 · other launches 1 · name/ticker "ENERGYCOIN" / ENERGYCOIN
+   buyers in the run (23 checked, $6249): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 15 · $5498 | EXPERIENCED wallets new to this coin 8 · $751
+   X/Twitter: GMGN link elonmusk/status/2002066048535904291
+   early snipers (first 3 blocks) 3 wallets $90
+2. PQA · 1.99x (19:23 → high 20:20) · mc $68K → $135K · now 1.65x · vol $41K · 120 buyers · 3.2 h old · v2 · CAUGHT: NO — signal refused — already bought 1 times today · 0x0dc7c94a5e0d912613682c10bb7183aecb137777
+   GMGN now: top 10 22.1% · bundlers 14.9% · snipers hold 2.6% · bots 39.1% · trap 10.2% · insiders/rats 0.1% · dev holds 2.2% · fresh 4.6% · holders 581
+   creator 0x844abf9b: bought $382 · sold $0 · other launches 1 · name/ticker "PQAGENTS" / PQA
+   buyers in the run (40 checked, $10855): RETURNING (bought this coin before) 21 · $9908 — of them EXISTING HOLDERS adding while still holding 20 · $9099 | FRESH new wallets 8 · $450 | EXPERIENCED wallets new to this coin 11 · $498
+   X/Twitter: GMGN link CemBNB/status/2136121671157170668 · site [url]
+   early snipers (first 3 blocks) 7 wallets $793
+3. TOYS · 1.98x (20:02 → high 20:04) · mc $3K → $6K · now 0.90x · vol $6K · 22 buyers · 20 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xd3e1d85ae0b0ae6014102b4910ffd99021787777
+   GMGN now: top 10 0.7% · bundlers 0.0% · snipers hold 0.0% · bots 0.1% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 10
+   creator 0x90497450: bought $0 · sold $0 · other launches 101 · name/ticker "TOYS" / TOYS
+   buyers in the run (22 checked, $2950): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 15 · $2440 | EXPERIENCED wallets new to this coin 7 · $511
+   X/Twitter: GMGN link stjude · site [url]
+   early snipers (first 3 blocks) 2 wallets $283
+4. DONOR · 1.41x (19:22 → high 20:09) · mc $280K → $396K · now 1.20x · vol $23K · 49 buyers · 6.3 h old · v2 · CAUGHT: NO — signal refused — already bought 1 times today · 0x70e07d1f3b4b88c991d8a5825e99a9d17cac7777
+   GMGN now: top 10 16.3% · bundlers 25.3% · snipers hold 0.0% · bots 43.6% · trap 16.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.5% · holders 803
+   creator 0x90497450: bought $139 · sold $0 · other launches 1 · name/ticker "Donor" / DONOR
+   buyers in the run (40 checked, $8581): RETURNING (bought this coin before) 25 · $4310 — of them EXISTING HOLDERS adding while still holding 24 · $4287 | FRESH new wallets 6 · $234 | EXPERIENCED wallets new to this coin 9 · $4037
+   X/Twitter: GMGN link donordotcharity · site [url]
+   early snipers (first 3 blocks) 6 wallets $652
+
+finished 2026-12-24 20:22:38 UTC (exit 0)

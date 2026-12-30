@@ -1,0 +1,34 @@
+job bnb3911 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-28 06:21:54 UTC
+TOP 5 RUNNERS · last 1 h to 06:21 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 33
+1. SI · 10.88x (05:29 → high 05:29) · mc $4K → $44K · now 10.88x · vol $21K · 32 buyers · 53 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xb3dfab721be9e0f046b4daa89893549b05517777
+   GMGN now: top 10 19.9% · bundlers 7.8% · snipers hold 0.0% · bots 25.8% · trap 7.9% · insiders/rats 2.4% · dev holds 0.0% · fresh 5.3% · holders 274
+   creator 0x6365f0eb: bought $64 · sold $202 · other launches 2388 · name/ticker "Souper Inu" / SI
+   buyers in the run (32 checked, $16126): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 17 · $14348 | EXPERIENCED wallets new to this coin 15 · $1778
+   X/Twitter: GMGN link elonmusk/status/2137420498883756352
+   early snipers (first 3 blocks) 5 wallets $591
+2. SI · 6.94x (05:28 → high 05:29) · mc $4K → $31K · now 0.89x · vol $41K · 33 buyers · 53 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x1824bc76018f9c4f3c1db4776c0deec0d6997777
+   GMGN now: top 10 0.4% · bundlers 0.2% · snipers hold 6.0% · bots 0.1% · trap 0.2% · insiders/rats 0.2% · dev holds 0.0% · fresh 0.0% · holders 8
+   creator 0x1b9d8fc9: bought $458 · sold $0 · other launches 1100 · name/ticker "Souper Intelligence" / SI
+   buyers in the run (33 checked, $21061): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 21 · $19273 | EXPERIENCED wallets new to this coin 12 · $1787
+   X/Twitter: GMGN link elonmusk/status/2137420498883756352
+   early snipers (first 3 blocks) 4 wallets $1038
+3. Max · 6.32x (06:02 → high 06:21) · mc $4K → $24K · now 5.89x · vol $19K · 33 buyers · 10.1 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x06dc46d7b68b464094b4323cb1aa349e10fc7777
+   GMGN now: top 10 22.5% · bundlers 28.2% · snipers hold 0.0% · bots 45.3% · trap 3.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 7.7% · holders 139
+   creator 0xd90751b7: bought $70 · sold $0 · other launches 133 · name/ticker "Pope Leo XIV Dog" / Max
+   buyers in the run (33 checked, $12833): RETURNING (bought this coin before) 6 · $5419 — of them EXISTING HOLDERS adding while still holding 2 · $4693 | FRESH new wallets 18 · $6607 | EXPERIENCED wallets new to this coin 9 · $807
+   X/Twitter: GMGN link OwnTheW0rld/status/2137280563346067647 · site [url]
+   early snipers (first 3 blocks) 2 wallets $72
+4. 特斯拉2027 · 5.26x (06:17 → high 06:19) · mc $3K → $16K · now 3.56x · vol $8K · 44 buyers · 5 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x1945c3e96c512ddcebccfb83b2f19ca7a4c17777
+   GMGN now: top 10 29.3% · bundlers 0.3% · snipers hold 17.2% · bots 5.6% · trap 2.6% · insiders/rats 2.5% · dev holds 15.0% · fresh 26.6% · holders 75
+   creator 0x90497450: bought $459 · sold $0 · other launches 1 · name/ticker "特斯拉2027 会议582-4585-668" / 特斯拉2027
+   buyers in the run (40 checked, $5691): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 23 · $5195 | EXPERIENCED wallets new to this coin 17 · $497
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 7 wallets $937
+5. ROGALIK · 4.55x (05:41 → high 05:42) · mc $3K → $12K · now 0.94x · vol $30K · 48 buyers · 41 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x396be6209dc37aa7f918e7b064ba1466680d7777
+   GMGN now: top 10 1.7% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.1% · insiders/rats 0.1% · dev holds 0.0% · fresh 1.4% · holders 13
+   creator 0x90497450: bought $0 · sold $0 · other launches 2 · name/ticker "Rogalik" / ROGALIK
+   buyers in the run (40 checked, $14843): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 21 · $12840 | EXPERIENCED wallets new to this coin 19 · $2003
+   X/Twitter: GMGN link rougueerrw/status/2137423420644376796
+   early snipers (first 3 blocks) 11 wallets $1468
+
+finished 2026-12-28 06:22:06 UTC (exit 0)

@@ -1,0 +1,34 @@
+job bnb3771 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-27 16:22:17 UTC
+TOP 5 RUNNERS · last 1 h to 16:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 37
+1. clark · 16.30x (15:40 → high 15:47) · mc $3K → $50K · now 1.78x · vol $194K · 531 buyers · 42 min old · v2 · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xff19980ca731b20ee65ef43549d39cf280537777
+   GMGN now: top 10 20.5% · bundlers 1.8% · snipers hold 0.0% · bots 25.3% · trap 4.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.2% · holders 136
+   creator 0xa60e892a: bought $469 · sold $0 · other launches 2715 · name/ticker "clark" / clark
+   buyers in the run (40 checked, $27753): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $25515 | EXPERIENCED wallets new to this coin 15 · $2238
+   X/Twitter: GMGN link FlorkOfCows/status/2137211919744557396 · site [url]
+   early snipers (first 3 blocks) 2 wallets $469
+2. EndlessKnot · 10.42x (16:21 → high 16:22) · mc $3K → $29K · now 6.02x · vol $29K · 111 buyers · 1 min old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0xefdfa96fe9e7aba28e0cf92bce2a3eb713f87777
+   GMGN now: top 10 16.8% · bundlers 38.7% · snipers hold 22.8% · bots 53.2% · trap 1.4% · insiders/rats 1.4% · dev holds 2.9% · fresh 8.8% · holders 184
+   creator 0x526d09dd: bought $141 · sold $0 · other launches 3 · name/ticker "吉祥结" / EndlessKnot
+   buyers in the run (40 checked, $13359): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 20 · $11859 | EXPERIENCED wallets new to this coin 20 · $1500
+   X/Twitter: GMGN link SSCJNDMX/status/2137222251640656258
+   early snipers (first 3 blocks) 5 wallets $733
+3. clark · 9.89x (15:40 → high 15:41) · mc $4K → $40K · now 9.89x · vol $29K · 24 buyers · 42 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xf7e46e69c46cdd91f58996768d1e79aa5f747777
+   GMGN now: top 10 20.0% · bundlers 14.7% · snipers hold 0.0% · bots 49.1% · trap 8.0% · insiders/rats 1.1% · dev holds 0.0% · fresh 3.9% · holders 491
+   creator 0x1b9d8fc9: bought $468 · sold $0 · other launches 1047 · name/ticker "clark" / clark
+   buyers in the run (24 checked, $19827): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 15 · $15622 | EXPERIENCED wallets new to this coin 9 · $4205
+   X/Twitter: GMGN link FlorkOfCows/status/2137211919744557396
+   early snipers (first 3 blocks) 3 wallets $573
+4. NORA · 5.25x (15:58 → high 16:18) · mc $4K → $22K · now 3.67x · vol $45K · 39 buyers · 5.0 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xdddc6fa2a954dbaf7256b953dad094a320f07777
+   GMGN now: top 10 23.8% · bundlers 5.6% · snipers hold 0.0% · bots 34.6% · trap 1.6% · insiders/rats 0.0% · dev holds 0.0% · fresh 11.7% · holders 140
+   creator 0x40138613: bought $16 · sold $0 · other launches 2 · name/ticker "NORA" / NORA
+   buyers in the run (39 checked, $24858): RETURNING (bought this coin before) 10 · $15928 — of them EXISTING HOLDERS adding while still holding 7 · $14892 | FRESH new wallets 19 · $8347 | EXPERIENCED wallets new to this coin 10 · $583
+   X/Twitter: GMGN link 42HOWRobotics/status/2137139293718290706
+   early snipers (first 3 blocks) 3 wallets $57
+5. WRAITH · 4.44x (15:39 → high 15:42) · mc $3K → $12K · now 3.86x · vol $15K · 51 buyers · 42 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x4da9edc0554fd2413327e3547d5e7d9d13877777
+   GMGN now: top 10 20.2% · bundlers 10.3% · snipers hold 16.2% · bots 22.7% · trap 1.1% · insiders/rats 1.1% · dev holds 2.0% · fresh 2.7% · holders 79
+   creator 0xda4a5a7b: bought $55 · sold $0 · other launches 1 · name/ticker "Wraith" / WRAITH
+   buyers in the run (40 checked, $8959): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 20 · $6889 | EXPERIENCED wallets new to this coin 20 · $2070
+   X/Twitter: GMGN link WraithBNB · site [url]
+   early snipers (first 3 blocks) 6 wallets $1346
+
+finished 2026-12-27 16:22:29 UTC (exit 0)

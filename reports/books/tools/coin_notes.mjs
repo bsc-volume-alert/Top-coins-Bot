@@ -1,0 +1,6 @@
+// READ-ONLY (29 Nov 2026): every note the books wrote about one coin (why a book did not buy it) and every buy of it. usage: node coin_notes.mjs <database> <mint>
+import Database from "better-sqlite3";
+const db = new Database(process.argv[2], { readonly: true, fileMustExist: true }), mint = process.argv[3], uk = (t) => new Date(t * 1000).toISOString().slice(11, 19);
+for (const n of db.prepare("SELECT family, t, reason, detail FROM notes WHERE mint = ? ORDER BY t").all(mint)) console.log(`note ${uk(n.t)} ${n.family}: ${n.reason} ${String(n.detail || "").slice(0, 200)}`);
+for (const r of db.prepare("SELECT json FROM entries WHERE mint = ? ORDER BY id").all(mint)) { const e = JSON.parse(r.json); console.log(`buy #${e.id} ${e.families.join("+")} ${e.status} ${uk(e.decisionT)} pop=${e.pop} exec=${e.fill?.exec ?? "-"} manual=${e.manual ? (e.manual.closed ? "sold all" : "part") : "none"} rows open=${(e.versions || []).filter((v) => v.status !== "closed").length}`); }
+const b = db.prepare("SELECT COUNT(*) n, MIN(m) a, MAX(m) z FROM bars WHERE mint = ?").get(mint); console.log(`pool bars: ${b.n} ${b.a ? "from " + uk(b.a < 1e10 ? b.a * 60 : b.a) + " to " + uk(b.z < 1e10 ? b.z * 60 : b.z) : ""}`);

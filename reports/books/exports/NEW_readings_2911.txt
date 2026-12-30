@@ -1,0 +1,86 @@
+NEW buys since the 27 Nov 14:34 rule change: 592 | coins (first buy): 303 | all since 25 Nov: 904
+
+== EXITS (0.5 SOL a buy) ==
+  ALL four books
+    best h20:  592 buys  -20.30 SOL halves  -9.66/-10.64 no-best3  -23.49 run  77 rug   8
+    best t20:  592 buys  -21.57 SOL halves -10.57/-11.00 no-best3  -25.66 run  77 rug   8
+    best h25:  592 buys  -28.71 SOL halves -13.82/-14.90 no-best3  -32.13 run  77 rug  12
+    best t25:  592 buys  -31.93 SOL halves -15.60/-16.33 no-best3  -36.43 run  77 rug  12
+    h20  :  592 buys  -20.30 SOL halves  -9.66/-10.64 no-best3  -23.49 run  77 rug   8
+    worst b70: -142.51
+  first buy per coin
+    best h20:  303 buys   -6.32 SOL halves  -3.95/ -2.36 no-best3   -9.51 run  41 rug   3
+    best t20:  303 buys   -7.09 SOL halves  -4.30/ -2.78 no-best3  -11.10 run  41 rug   3
+    best h25:  303 buys   -9.78 SOL halves  -5.74/ -4.04 no-best3  -13.19 run  41 rug   5
+    best h30:  303 buys  -11.32 SOL halves  -6.50/ -4.82 no-best3  -14.95 run  41 rug   8
+    h20  :  303 buys   -6.32 SOL halves  -3.95/ -2.36 no-best3   -9.51 run  41 rug   3
+    worst b70: -74.53
+  NEW-5M
+    best h20:  248 buys   -4.09 SOL halves  -2.42/ -1.67 no-best3   -7.09 run  34 rug   2
+    best t20:  248 buys   -5.17 SOL halves  -2.65/ -2.52 no-best3   -8.83 run  34 rug   2
+    best h25:  248 buys   -6.37 SOL halves  -3.51/ -2.86 no-best3   -9.60 run  34 rug   4
+    best h30:  248 buys   -8.22 SOL halves  -4.19/ -4.03 no-best3  -11.86 run  34 rug   6
+    h20  :  248 buys   -4.09 SOL halves  -2.42/ -1.67 no-best3   -7.09 run  34 rug   2
+    worst b70: -57.07
+  NEW-10M
+    best t20:  169 buys   -6.50 SOL halves  -4.02/ -2.47 no-best3   -9.62 run  22 rug   4
+    best h20:  169 buys   -6.77 SOL halves  -3.88/ -2.88 no-best3   -9.26 run  22 rug   4
+    best h25:  169 buys  -10.01 SOL halves  -4.89/ -5.12 no-best3  -12.26 run  22 rug   4
+    best t25:  169 buys  -10.34 SOL halves  -5.40/ -4.95 no-best3  -13.01 run  22 rug   4
+    h20  :  169 buys   -6.77 SOL halves  -3.88/ -2.88 no-best3   -9.26 run  22 rug   4
+    worst b70: -44.47
+  NEW-15M
+    best h20:   89 buys   -4.35 SOL halves  -1.59/ -2.76 no-best3   -5.74 run  13 rug   2
+    best t20:   89 buys   -4.82 SOL halves  -2.02/ -2.80 no-best3   -5.89 run  13 rug   2
+    best h30:   89 buys   -5.16 SOL halves  -2.09/ -3.07 no-best3   -6.98 run  13 rug   5
+    best h25:   89 buys   -5.41 SOL halves  -2.19/ -3.22 no-best3   -6.89 run  13 rug   3
+    h20  :   89 buys   -4.35 SOL halves  -1.59/ -2.76 no-best3   -5.74 run  13 rug   2
+    worst b70: -20.70
+  NEW-20M
+    best t20:   86 buys   -5.08 SOL halves  -2.76/ -2.33 no-best3   -5.73 run   8 rug   0
+    best h20:   86 buys   -5.08 SOL halves  -2.76/ -2.33 no-best3   -5.73 run   8 rug   0
+    best h25:   86 buys   -6.93 SOL halves  -3.53/ -3.40 no-best3   -7.98 run   8 rug   1
+    best t25:   86 buys   -7.17 SOL halves  -3.78/ -3.40 no-best3   -7.98 run   8 rug   1
+    h20  :   86 buys   -5.08 SOL halves  -2.76/ -2.33 no-best3   -5.73 run   8 rug   0
+    worst b70: -20.27
+
+== READINGS, first buy per coin, quintiles low→high: buys/runners≥3×/rugs(h20≤−50%)/h20 SOL ==
+  top10              | 0.161–0.194: 60b 7R 1rug -1.47 | 0.194–0.214: 61b 11R 0rug -0.55 | 0.214–0.232: 60b 6R 2rug -2.38 | 0.232–0.248: 61b 5R 0rug -0.31 | 0.248–0.298: 61b 12R 0rug -1.62
+  bundlers           | 0.13–0.304: 60b 10R 0rug -1.37 | 0.305–0.364: 61b 5R 2rug -3.72 | 0.364–0.408: 60b 9R 1rug -3.26 | 0.409–0.468: 61b 6R 0rug +0.05 | 0.469–0.701: 61b 11R 0rug +1.98
+  insiders           | 0–0: 60b 9R 1rug -1.38 | 0–0.0001: 61b 8R 1rug -4.72 | 0.0001–0.0029: 60b 10R 0rug +0.91 | 0.003–0.0297: 61b 9R 1rug -0.54 | 0.0304–0.135: 61b 5R 0rug -0.59
+  snipers            | 0–4.22e-07: 60b 12R 0rug -1.14 | 2.02e-06–0.0402: 61b 10R 0rug -1.05 | 0.0424–0.0964: 60b 7R 3rug -1.55 | 0.0985–0.22: 61b 10R 0rug -1.22 | 0.22–0.724: 61b 2R 0rug -1.35
+  fees SOL           | 2.08–3.81: 60b 10R 1rug -3.35 | 3.82–4.98: 61b 6R 0rug -2.08 | 5–6.35: 60b 9R 1rug -0.71 | 6.36–8.98: 61b 10R 0rug -0.46 | 8.98–206: 61b 6R 1rug +0.28
+  phishing           | 0–0.0096: 60b 9R 0rug -1.88 | 0.0102–0.0226: 61b 7R 1rug -1.15 | 0.023–0.041: 60b 11R 1rug -1.19 | 0.0428–0.0728: 61b 8R 0rug -2.97 | 0.0729–0.471: 61b 6R 1rug +0.87
+  holders(GMGN)      | 102–166: 60b 11R 0rug -0.63 | 166–210: 61b 7R 0rug -2.40 | 211–258: 60b 9R 1rug -0.65 | 261–358: 61b 6R 1rug -1.44 | 361–1.05e+03: 61b 8R 1rug -1.20
+  bot wallets        | 0.109–0.405: 60b 10R 0rug -2.44 | 0.406–0.476: 61b 8R 1rug -2.37 | 0.477–0.536: 60b 8R 1rug -2.44 | 0.539–0.616: 61b 7R 0rug -0.71 | 0.617–0.787: 61b 8R 1rug +1.65
+  fresh wallets      | 0.0067–0.0641: 60b 8R 0rug +0.76 | 0.0651–0.0874: 61b 8R 0rug -2.07 | 0.0881–0.105: 60b 9R 1rug +1.94 | 0.105–0.126: 61b 6R 1rug -2.84 | 0.127–0.262: 61b 10R 1rug -4.10
+  liquidity          | 0–9.57e+03: 60b 8R 0rug -2.62 | 9.62e+03–1.1e+04: 61b 9R 0rug -0.95 | 1.1e+04–1.23e+04: 60b 8R 0rug -0.31 | 1.23e+04–1.42e+04: 61b 9R 2rug -2.55 | 1.43e+04–5.67e+04: 61b 7R 1rug +0.10
+  Jup vol 1h         | 2.98e+04–3.81e+04: 60b 11R 1rug -1.97 | 3.82e+04–4.79e+04: 61b 5R 0rug -2.09 | 4.79e+04–5.81e+04: 60b 9R 1rug +0.29 | 5.84e+04–8.29e+04: 61b 8R 0rug -2.70 | 8.3e+04–3.89e+05: 61b 8R 1rug +0.15
+  Jup buys 1h        | 268–671: 60b 13R 1rug +0.20 | 671–857: 61b 7R 0rug -2.35 | 863–1.04e+03: 60b 6R 0rug -2.93 | 1.04e+03–1.44e+03: 61b 7R 1rug -1.05 | 1.44e+03–4.6e+03: 61b 8R 1rug -0.20
+  Jup sells 1h       | 238–449: 60b 12R 0rug -0.37 | 449–584: 61b 5R 1rug -2.52 | 587–746: 60b 7R 1rug -2.57 | 750–1.06e+03: 61b 9R 0rug -0.86 | 1.07e+03–3.94e+03: 61b 8R 1rug -0.00
+  traders            | 188–360: 60b 11R 0rug +0.08 | 361–438: 61b 9R 1rug -2.44 | 439–523: 60b 8R 1rug -1.55 | 524–697: 61b 6R 0rug -1.17 | 702–1.83e+03: 61b 7R 1rug -1.23
+  net buyers         | 85–160: 60b 10R 0rug -0.88 | 160–200: 61b 8R 0rug -1.85 | 201–243: 60b 9R 1rug -0.48 | 244–340: 61b 7R 1rug -1.95 | 344–927: 61b 7R 1rug -1.15
+  organic vol        | 3–337: 60b 5R 0rug -2.89 | 338–734: 61b 12R 1rug -0.57 | 734–1.21e+03: 60b 6R 0rug -1.45 | 1.21e+03–2.17e+03: 61b 6R 1rug -1.77 | 2.18e+03–1.26e+04: 61b 12R 1rug +0.36
+  Jup holders        | 100–167: 60b 10R 0rug -0.66 | 167–209: 61b 9R 0rug -2.09 | 210–259: 60b 9R 1rug -1.22 | 259–357: 61b 5R 1rug -1.14 | 360–1.06e+03: 61b 8R 1rug -1.20
+  vol 5m             | 1.71e+04–3.51e+04: 60b 12R 1rug -1.16 | 3.53e+04–4.26e+04: 61b 6R 1rug -3.05 | 4.26e+04–5.18e+04: 60b 6R 0rug -0.67 | 5.2e+04–7.43e+04: 61b 7R 0rug -1.65 | 7.44e+04–3.89e+05: 61b 10R 1rug +0.22
+  vol/mc             | 0.44–2.07: 60b 8R 1rug -1.80 | 2.07–2.6: 61b 11R 0rug +1.41 | 2.6–3.12: 60b 9R 0rug -0.84 | 3.13–4.07: 61b 3R 1rug -3.18 | 4.09–24.1: 61b 10R 1rug -1.91
+  mc at buy          | 1e+04–1.27e+04: 60b 8R 0rug -2.45 | 1.28e+04–1.56e+04: 61b 7R 0rug -3.13 | 1.57e+04–2.06e+04: 60b 9R 2rug -1.29 | 2.06e+04–2.99e+04: 61b 8R 0rug +1.38 | 2.99e+04–1.72e+05: 61b 9R 1rug -0.82
+  buys/sells         | 0.251–1.27: 60b 8R 1rug +0.42 | 1.27–1.39: 61b 10R 1rug -0.43 | 1.39–1.47: 60b 9R 0rug -1.96 | 1.48–1.62: 61b 7R 1rug -2.61 | 1.62–2.19: 61b 7R 0rug -1.74
+  fees per $10K vol  | 0.309–0.858: 60b 9R 1rug -3.40 | 0.859–0.988: 61b 9R 1rug -3.39 | 0.988–1.07: 60b 6R 1rug -3.70 | 1.07–1.22: 61b 8R 0rug +2.24 | 1.25–49.4: 61b 9R 0rug +1.94
+  hour UK            | 0–5: 60b 9R 0rug -1.15 | 5–14: 61b 6R 1rug -3.18 | 14–17: 60b 10R 0rug +2.34 | 17–20: 61b 5R 2rug -3.31 | 20–23: 61b 11R 0rug -1.02
+
+biggest spread between quintiles: ['fresh wallets 6.0', 'fees per $10K vol 5.9', 'bundlers 5.7', 'hour UK 5.6', 'insiders 5.6', 'vol/mc 4.6', 'mc at buy 4.5', 'bot wallets 4.1']
+
+== single-reading rules on first-buy coins (h20), both halves positive, best 10 ==
+  fees per $10K vol >= 1.074         buys 122  +4.18 halves +1.80/+2.38
+  bundlers >= 0.4091                 buys 122  +2.03 halves +0.37/+1.66
+  bundlers >= 0.4686                 buys  61  +1.98 halves +0.22/+1.76
+  fees per $10K vol >= 1.251         buys  61  +1.94 halves +1.34/+0.59
+  bot wallets >= 0.6165              buys  61  +1.65 halves +1.38/+0.27
+  bot wallets >= 0.5721              buys  91  +1.59 halves +0.75/+0.84
+  fees per $10K vol >= 1.031         buys 152  +1.58 halves +0.43/+1.15
+  fees per $10K vol >= 1.13          buys  91  +1.41 halves +1.16/+0.25
+  bot wallets >= 0.5392              buys 122  +0.94 halves +0.31/+0.63
+  phishing >= 0.0729                 buys  61  +0.87 halves +0.04/+0.84
+  base (all first buys):  303 buys   -6.32 SOL halves  -3.95/ -2.36 no-best3   -9.51 run  41 rug   3
+  shuffle audit: best rule +4.18; random labels found as good 0/60 times

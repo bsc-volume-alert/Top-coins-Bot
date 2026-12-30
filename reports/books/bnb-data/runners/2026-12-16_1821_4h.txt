@@ -1,0 +1,21 @@
+TOP 5 RUNNERS · last 4 h to 18:21 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 52
+1. 喜羊羊 · 56.79x (14:52 → high 14:59) · mc $9K → $494K · now 0.16x · vol $63K · 168 buyers · 3.5 h old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x79d032d74511ae7dd55e7c07551ee4cde5e77777
+   GMGN: top 10 1.1% · bundlers 0.0% · snipers ? · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 56
+   window buyers checked 40: fresh wallets (≤5 tx ever) 6/40 · returning (traded it before the window) 0/40 · early snipers (first 3 blocks) 26 wallets $8002
+   (GMGN stat fields: holder_count signal_count degen_call_count top_rat_trader_percentage top_bundler_trader_percentage top_entrapment_trader_percentage top_bot_degen_percentage creator_created_count bot_degen_count bot_degen_rate fresh_wallet_rate top_10_holder_rate dev_team_hold_rate creator_hold_rate creator_token_balance private_vault_hold_rate top70_sniper_hold_rate)
+2. NIUNIU · 18.30x (15:17 → high 15:35) · mc $3K → $46K · now 1.35x · vol $171K · 479 buyers · 3.1 h old · v2 · CAUGHT: NO — signal refused — day-loss limit · 0x295339d688c22ac33ccd34f36175c9c7bc4e7777
+   GMGN: top 10 22.8% · bundlers 1.4% · snipers ? · insiders/rats 0.0% · dev holds 0.0% · fresh 1.4% · holders 130
+   window buyers checked 40: fresh wallets (≤5 tx ever) 23/40 · returning (traded it before the window) 0/40 · early snipers (first 3 blocks) 5 wallets $596
+3. 喜羊羊 · 11.56x (14:47 → high 14:49) · mc $9K → $100K · now 0.17x · vol $29K · 110 buyers · 3.6 h old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0xa579f794b76d31622d8dad14c07e7625591e7777
+   GMGN: top 10 1.7% · bundlers 0.0% · snipers ? · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 34
+   window buyers checked 40: fresh wallets (≤5 tx ever) 7/40 · returning (traded it before the window) 0/40 · early snipers (first 3 blocks) 26 wallets $7644
+4. ONE · 6.43x (14:51 → high 14:53) · mc $2K → $16K · now 1.00x · vol $38K · 45 buyers · 3.5 h old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x3160de2203470e41e10e4df84272d75c4e6a7777
+   GMGN: top 10 4.4% · bundlers 2.1% · snipers ? · insiders/rats 0.1% · dev holds 0.0% · fresh 0.0% · holders 22
+   window buyers checked 40: fresh wallets (≤5 tx ever) 23/40 · returning (traded it before the window) 0/40 · early snipers (first 3 blocks) 8 wallets $944
+5. FLAPKI · 5.78x (14:26 → high 14:34) · mc $2K → $14K · now 0.98x · vol $26K · 37 buyers · 3.9 h old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xdfe1661a3d960c399af58ab5e0d8e6f591347777
+   GMGN: top 10 1.1% · bundlers 0.0% · snipers ? · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 19
+   window buyers checked 37: fresh wallets (≤5 tx ever) 24/37 · returning (traded it before the window) 0/37 · early snipers (first 3 blocks) 8 wallets $1286
+
+finished 2026-12-16 18:21:15 UTC (exit 0)
+
+[exited with code 0]

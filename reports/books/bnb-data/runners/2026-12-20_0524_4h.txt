@@ -1,0 +1,34 @@
+job bnb2112 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-20 05:24:51 UTC
+TOP 5 RUNNERS · last 4 h to 05:24 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 58
+1. 屁菇 · 11.81x (04:15 → high 04:44) · mc $3K → $38K · now 11.81x · vol $50K · 34 buyers · 1.2 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x37cdfe89ead78838c51f453d44257f70cf777777
+   GMGN now: top 10 25.0% · bundlers 18.8% · snipers hold 0.1% · bots 54.2% · trap 5.7% · insiders/rats 0.0% · dev holds 0.0% · fresh 10.8% · holders 308
+   creator 0xef9fc31b: bought $45 · sold $0 · other launches 9 · name/ticker "我是一只叫屁屁的杏鲍喵" / 屁菇
+   buyers in the run (34 checked, $30480): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 23 · $27951 | EXPERIENCED wallets new to this coin 11 · $2529
+   X/Twitter: GMGN link Zachary_Jo8526/status/2134502732770009201 · site [url]
+   early snipers (first 3 blocks) 3 wallets $82
+2. Ultimate · 11.25x (02:05 → high 02:44) · mc $4K → $47K · now 11.25x · vol $63K · 38 buyers · 3.3 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x191fcc522ad3a8339e5803b8eecadd593c977777
+   GMGN now: top 10 15.1% · bundlers 3.0% · snipers hold 0.0% · bots 17.9% · trap 8.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.3% · holders 192
+   creator 0x511ff3ae: bought $90 · sold $0 · other launches 641 · name/ticker "UltimateWarTheFourth" / Ultimate
+   buyers in the run (38 checked, $37957): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $34085 | EXPERIENCED wallets new to this coin 11 · $3872
+   X/Twitter: GMGN link JetMatrixCrypto/status/2134446912572907579 · site [url] · telegram yes
+   early snipers (first 3 blocks) 2 wallets $282
+3. 三羊开泰 · 10.70x (03:59 → high 04:57) · mc $12K → $127K · now 0.23x · vol $238K · 1383 buyers · 10.2 h old · v2 · CAUGHT: NO — refused at the buy checks — wallet too low (0.0096 BNB; needs stake + 0.004 BNB for fees) · 0xb7ff523c6aa747871e28e090617c251acf587777
+   GMGN now: top 10 18.8% · bundlers 0.0% · snipers hold 0.0% · bots 2.1% · trap 2.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 76
+   creator 0xfcb05838: bought $343 · sold $919 · other launches 3 · name/ticker "三羊开泰" / 三羊开泰
+   buyers in the run (40 checked, $6118): RETURNING (bought this coin before) 2 · $3125 — of them EXISTING HOLDERS adding while still holding 1 · $2962 | FRESH new wallets 5 · $128 | EXPERIENCED wallets new to this coin 33 · $2865
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 2 wallets $343
+4. HAV · 7.29x (03:08 → high 03:19) · mc $3K → $22K · now 2.04x · vol $74K · 55 buyers · 2.3 h old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x5d7fe7151a6a32813445876ff36058fbc6357777
+   GMGN now: top 10 16.7% · bundlers 3.4% · snipers hold 0.0% · bots 20.3% · trap 2.7% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.1% · holders 114
+   creator 0x06c5b714: bought $574 · sold $0 · other launches 661 · name/ticker "BINANCE HAV" / HAV
+   buyers in the run (40 checked, $37002): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $33785 | EXPERIENCED wallets new to this coin 14 · $3217
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 8 wallets $1260
+5. 上岸 · 5.67x (03:43 → high 05:20) · mc $3K → $19K · now 4.56x · vol $33K · 29 buyers · 1.7 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xdf493d607b12e6efead32d4b91c48d5423e97777
+   GMGN now: top 10 24.8% · bundlers 10.6% · snipers hold 0.0% · bots 33.8% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 6.9% · holders 133
+   creator 0xbab7a0a9: bought $197 · sold $0 · other launches 1 · name/ticker "上岸上岸何处是岸" / 上岸
+   buyers in the run (29 checked, $19013): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 21 · $17505 | EXPERIENCED wallets new to this coin 8 · $1508
+   X/Twitter: GMGN link whyyoutouzhele/status/2134348053024784871 · site [url]
+   early snipers (first 3 blocks) 1 wallets $197
+
+finished 2026-12-20 05:24:57 UTC (exit 0)

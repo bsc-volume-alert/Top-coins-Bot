@@ -1,0 +1,43 @@
+done 181 coins · RUNNER 49 · MIDDLE 66 · DEAD 66
+01:51:02 MIDDLE Lapis 1.3x done · burst 9 buyers · kept 57 · calls 16358
+01:51:49 MIDDLE FEE 1.7x done · burst 11 buyers · kept 182 · calls 16442
+01:51:49 ALL DONE · calls 16442
+
+MEDIANS — RUNNER | MIDDLE | DEAD
+coin age (h)                   7.2 | 18.3 | 43.1
+mcap at buy ($K)               13.0 | 15.2 | 17.2
+GMGN top 10 %                  26.6 | 25.0 | 25.9
+GMGN bundlers %                29.4 | 29.0 | 24.2
+GMGN holders                   107 | 138 | 180
+GMGN fresh among top holders   2.0 | 1.0 | 1.0
+GMGN snipers %                 0.0 | 0.0 | 0.0
+burst: buyers found            6.0 | 8.0 | 7.0
+burst: SOL                     3.8 | 7.0 | 5.9
+burst: existing % SOL          9.0 | 24.0 | 27.0
+burst: older-new % SOL         88.0 | 73.0 | 65.0
+burst: fresh % SOL             0.0 | 0.0 | 0.0
+burst: connected % SOL         0.0 | 0.0 | 0.0
+burst: same-slot % SOL         11.0 | 0.0 | 13.0
+kept: buyers found             30.0 | 30.0 | 30.0
+kept: SOL                      86.9 | 63.5 | 25.8
+kept: existing % SOL           15.0 | 26.0 | 30.0
+kept: older-new % SOL          82.0 | 69.0 | 61.0
+kept: fresh % SOL              0.0 | 1.0 | 0.0
+kept: connected % SOL          0.0 | 0.0 | 2.0
+kept: same-slot % SOL          42.0 | 37.0 | 41.0
+kept: all buy SOL (5 min)      161 | 84.8 | 26.7
+kept: all sell SOL (5 min)     156 | 78.0 | 40.9
+kept: old-holder sell SOL      43.1 | 30.3 | 19.1
+kept: all buyers               133 | 59.0 | 30.0
+
+SHARES
+GMGN top 10 over 14%                     RUNNER 47/49 (96%) · MIDDLE 59/66 (89%) · DEAD 49/66 (74%)
+GMGN bundlers over 3%                    RUNNER 48/49 (98%) · MIDDLE 57/66 (86%) · DEAD 46/66 (70%)
+Asian token                              RUNNER 0/49 (0%) · MIDDLE 2/66 (3%) · DEAD 2/66 (3%)
+burst: existing ≥50% of SOL              RUNNER 8/49 (16%) · MIDDLE 17/66 (26%) · DEAD 19/66 (29%)
+burst: connected ≥25%                    RUNNER 3/49 (6%) · MIDDLE 5/66 (8%) · DEAD 6/66 (9%)
+burst: fresh ≥20%                        RUNNER 4/49 (8%) · MIDDLE 8/66 (12%) · DEAD 6/66 (9%)
+kept: older-new ≥60% of SOL              RUNNER 44/49 (90%) · MIDDLE 39/66 (59%) · DEAD 35/66 (53%)
+kept: existing ≥50%                      RUNNER 2/49 (4%) · MIDDLE 14/66 (21%) · DEAD 20/66 (30%)
+kept: connected ≥25%                     RUNNER 1/49 (2%) · MIDDLE 5/66 (8%) · DEAD 9/66 (14%)
+kept: 30+ SOL bought in 5 min            RUNNER 47/49 (96%) · MIDDLE 57/66 (86%) · DEAD 29/66 (44%)

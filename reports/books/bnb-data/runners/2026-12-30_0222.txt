@@ -1,0 +1,34 @@
+job bnb4351 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-30 02:22:34 UTC
+TOP 5 RUNNERS · last 1 h to 02:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 28
+1. 星侠 · 12.78x (01:59 → high 02:14) · mc $4K → $52K · now 12.78x · vol $82K · 50 buyers · 24 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca5200000000000000000020f4a9c99832257777
+   GMGN now: top 10 20.4% · bundlers 29.7% · snipers hold 0.0% · bots 43.1% · trap 3.3% · insiders/rats 0.1% · dev holds 0.0% · fresh 8.9% · holders 293
+   creator 0xaa8450f7: bought $68 · sold $0 · other launches 5551 · name/ticker "Starman" / 星侠
+   buyers in the run (40 checked, $45778): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 30 · $43395 | EXPERIENCED wallets new to this coin 10 · $2383
+   X/Twitter: GMGN link Gap2026_Dev/status/2138092444659122224 · site [url]
+   early snipers (first 3 blocks) 4 wallets $684
+2. PineDrama · 6.06x (01:54 → high 01:56) · mc $3K → $20K · now 1.49x · vol $51K · 48 buyers · 28 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca520000000000000000002e8861a451f5c57777
+   GMGN now: top 10 17.3% · bundlers 10.6% · snipers hold 0.0% · bots 20.1% · trap 1.3% · insiders/rats 1.2% · dev holds 0.0% · fresh 0.0% · holders 51
+   creator 0x2fdbdf0a: bought $182 · sold $0 · other launches 97 · name/ticker "红果" / PineDrama
+   buyers in the run (40 checked, $25830): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 32 · $24197 | EXPERIENCED wallets new to this coin 8 · $1633
+   X/Twitter: GMGN link _FORAB/status/2138091076284203306
+   early snipers (first 3 blocks) 3 wallets $368
+3. Starman · 5.77x (01:42 → high 01:52) · mc $4K → $24K · now 1.43x · vol $65K · 55 buyers · 40 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000fb03f29c9955357777
+   GMGN now: top 10 15.0% · bundlers 5.5% · snipers hold 0.0% · bots 12.2% · trap 1.0% · insiders/rats 0.8% · dev holds 0.0% · fresh 3.3% · holders 72
+   creator 0x9e649898: bought $198 · sold $79 · other launches 424 · name/ticker "Starman" / Starman
+   buyers in the run (40 checked, $31961): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 32 · $30539 | EXPERIENCED wallets new to this coin 8 · $1423
+   X/Twitter: GMGN link elonmusk/status/2138088310027563104
+   early snipers (first 3 blocks) 1 wallets $198
+4. PALU · 5.51x (01:27 → high 01:31) · mc $3K → $17K · now 2.46x · vol $21K · 41 buyers · 1.2 h old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xca52000000000000000000b3f7337a7b9ff87777
+   GMGN now: top 10 22.1% · bundlers 29.3% · snipers hold 0.0% · bots 42.8% · trap 2.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.1% · holders 49
+   creator 0xf8456bca: bought $105 · sold $0 · other launches 913 · name/ticker "PALU" / PALU
+   buyers in the run (40 checked, $11478): RETURNING (bought this coin before) 3 · $1324 — of them EXISTING HOLDERS adding while still holding 1 · $417 | FRESH new wallets 22 · $8709 | EXPERIENCED wallets new to this coin 15 · $1445
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 1 wallets $105
+5. 佛摸 · 4.86x (01:34 → high 01:36) · mc $3K → $16K · now 1.15x · vol $47K · 50 buyers · 48 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca5200000000000000000004c17e3e5810cc7777
+   GMGN now: top 10 9.4% · bundlers 2.6% · snipers hold 0.0% · bots 7.5% · trap 0.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.1% · holders 49
+   creator 0x601beb62: bought $228 · sold $0 · other launches 740 · name/ticker "佛系摸鱼" / 佛摸
+   buyers in the run (40 checked, $23274): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 32 · $21976 | EXPERIENCED wallets new to this coin 8 · $1298
+   X/Twitter: GMGN link ChrisFell7/status/2138085977935757766 · site [url]
+   early snipers (first 3 blocks) 1 wallets $228
+
+finished 2026-12-30 02:22:47 UTC (exit 0)

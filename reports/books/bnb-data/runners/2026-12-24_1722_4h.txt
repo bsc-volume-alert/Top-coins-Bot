@@ -1,0 +1,34 @@
+job bnb3062 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-24 17:23:24 UTC
+TOP 5 RUNNERS · last 4 h to 17:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 88
+1. DONOR · 187.30x (14:05 → high 14:38) · mc $3K → $516K · now 160.62x · vol $1003K · 1534 buyers · 3.3 h old · v2 · CAUGHT: PAPER — ×1 — momentum5+early +$0.41 (high 1.75x, NEW WALLETS: new-wallet buying faded (9 new · $725 in 3 min) and the price is 20% off its high) · 0x70e07d1f3b4b88c991d8a5825e99a9d17cac7777
+   GMGN now: top 10 17.1% · bundlers 28.8% · snipers hold 0.0% · bots 43.7% · trap 12.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.4% · holders 817
+   creator 0x90497450: bought $139 · sold $0 · other launches 1 · name/ticker "Donor" / DONOR
+   buyers in the run (40 checked, $6398): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 13 · $4452 | EXPERIENCED wallets new to this coin 27 · $1946
+   X/Twitter: GMGN link donordotcharity · site [url]
+   early snipers (first 3 blocks) 6 wallets $652
+2. PQA · 41.24x (17:07 → high 17:18) · mc $3K → $112K · now 30.93x · vol $227K · 736 buyers · 16 min old · v2 · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x0dc7c94a5e0d912613682c10bb7183aecb137777
+   GMGN now: top 10 17.7% · bundlers 11.4% · snipers hold 2.2% · bots 53.9% · trap 10.6% · insiders/rats 0.9% · dev holds 1.8% · fresh 7.7% · holders 716
+   creator 0x844abf9b: bought $141 · sold $0 · other launches 1 · name/ticker "PQAGENTS" / PQA
+   buyers in the run (40 checked, $36027): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 29 · $35404 | EXPERIENCED wallets new to this coin 11 · $624
+   X/Twitter: GMGN link CemBNB/status/2136121671157170668 · site [url]
+   early snipers (first 3 blocks) 7 wallets $793
+3. BCF · 22.22x (13:59 → high 14:23) · mc $3K → $60K · now 1.95x · vol $282K · 869 buyers · 193.5 h old · v2 · CAUGHT: PAPER — ×1 — momentum5 $-2.19 (high 1.41x, stop 65% below our buy) · 0xb895d2c9db2a4d9e7c5b6b5ecc1f6db6de567777
+   GMGN now: top 10 20.4% · bundlers 0.0% · snipers hold 0.0% · bots 17.6% · trap 4.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.7% · holders 154
+   creator 0x3aa91e65: bought $0 · sold $0 · other launches 2 · name/ticker "Binance Charity Fund" / BCF
+   buyers in the run (40 checked, $45729): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 20 · $43712 | EXPERIENCED wallets new to this coin 20 · $2017
+   X/Twitter: GMGN link BinanceBCF
+   early snipers (first 3 blocks) 0 wallets $0
+4. CZC · 19.25x (14:24 → high 14:31) · mc $3K → $53K · now 3.05x · vol $118K · 468 buyers · 3.0 h old · v2 · CAUGHT: PAPER — ×1 — momentum+early $-2.13 (high 1.38x, stop 65% below our buy) · 0xfd4349ae5a6efb2215918195060a78796eb07777
+   GMGN now: top 10 30.2% · bundlers 4.3% · snipers hold 0.0% · bots 33.3% · trap 8.1% · insiders/rats 0.3% · dev holds 0.0% · fresh 5.4% · holders 105
+   creator 0x90497450: bought $107 · sold $0 · other launches 102 · name/ticker "CZ Charity" / CZC
+   buyers in the run (40 checked, $15522): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $13279 | EXPERIENCED wallets new to this coin 16 · $2243
+   X/Twitter: GMGN link cz_binance/status/1944764736391852138 · site [url]
+   early snipers (first 3 blocks) 3 wallets $296
+5. DONOR · 14.37x (14:05 → high 14:07) · mc $4K → $51K · now 0.56x · vol $153K · 522 buyers · 3.3 h old · v2 · CAUGHT: NO — refused at the buy checks — buy pressure 56.6% in the 60 s before the signal (needs 60%+) · 0x885e97913cff81f0afd583dc7ff07cb5a2547777
+   GMGN now: top 10 9.7% · bundlers 3.5% · snipers hold 0.0% · bots 4.3% · trap 0.1% · insiders/rats 0.1% · dev holds 0.0% · fresh 0.0% · holders 65
+   creator 0x90497450: bought $0 · sold $0 · other launches 9 · name/ticker "donor" / DONOR
+   buyers in the run (40 checked, $28121): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $24597 | EXPERIENCED wallets new to this coin 16 · $3524
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 9 wallets $3066
+
+finished 2026-12-24 17:23:38 UTC (exit 0)

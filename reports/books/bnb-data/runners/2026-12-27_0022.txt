@@ -1,0 +1,36 @@
+job bnb3611 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-27 00:22:44 UTC
+Auto packing the repository in background for optimum performance.
+See "git help gc" for manual housekeeping.
+TOP 5 RUNNERS · last 1 h to 00:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 14
+1. 飞花令 · 3.51x (23:24 → high 00:15) · mc $13K → $46K · now 3.51x · vol $17K · 20 buyers · 3.5 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x10b82a81eaebbf04e04fe2ec32763eac48667777
+   GMGN now: top 10 22.1% · bundlers 17.6% · snipers hold 0.0% · bots 40.8% · trap 3.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.2% · holders 232
+   creator 0x1e397313: bought $233 · sold $0 · other launches 40 · name/ticker "Feihua Arena" / 飞花令
+   buyers in the run (20 checked, $12502): RETURNING (bought this coin before) 17 · $10161 — of them EXISTING HOLDERS adding while still holding 13 · $8498 | FRESH new wallets 3 · $2341 | EXPERIENCED wallets new to this coin 0 · $0
+   X/Twitter: GMGN link i/status/2136926508736532917 · site [url]
+   early snipers (first 3 blocks) 3 wallets $236
+2. CWELL · 2.80x (23:38 → high 00:17) · mc $3K → $8K · now 0.96x · vol $7K · 26 buyers · 44 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xa0f5ce14056824705671f40d873a99c4d6d27777
+   GMGN now: top 10 2.4% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 1.7% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 10
+   creator 0xc28fff14: bought $140 · sold $0 · other launches 1 · name/ticker "Cropwell" / CWELL
+   buyers in the run (26 checked, $3473): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 12 · $2899 | EXPERIENCED wallets new to this coin 14 · $574
+   X/Twitter: GMGN link Cropwelldefi
+   early snipers (first 3 blocks) 3 wallets $233
+3. Takin · 2.38x (00:02 → high 00:21) · mc $3K → $7K · now 2.20x · vol $13K · 40 buyers · 20 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x235d724e98ee4ce319610d159f1d67450a8f7777
+   GMGN now: top 10 25.0% · bundlers 0.0% · snipers hold 2.8% · bots 12.9% · trap 2.7% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.8% · holders 345
+   creator 0x90497450: bought $368 · sold $0 · other launches 1 · name/ticker "不丹国家的吉祥物" / Takin
+   buyers in the run (40 checked, $7279): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $6251 | EXPERIENCED wallets new to this coin 18 · $1028
+   X/Twitter: GMGN link bu_xin7776855/status/2136975815049089118 · site [url]
+   early snipers (first 3 blocks) 5 wallets $521
+4. NALA · 2.14x (00:20 → high 00:20) · mc $3K → $6K · now 0.98x · vol $7K · 35 buyers · 2 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x3d7ca88adcfb8b12b0fbaba2f877c09cd3f77777
+   GMGN now: top 10 1.8% · bundlers 0.0% · snipers hold 2.8% · bots 1.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.1% · holders 36
+   creator 0xa2823189: bought $63 · sold $104 · other launches 1 · name/ticker "Nala the Sphynx" / NALA
+   buyers in the run (35 checked, $3957): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $3237 | EXPERIENCED wallets new to this coin 17 · $719
+   X/Twitter: GMGN link whospicky/status/2136980339646226502 · site [url]
+   early snipers (first 3 blocks) 15 wallets $1403
+5. 燃烧王 · 1.71x (23:22 → high 00:22) · mc $19K → $32K · now 1.69x · vol $6K · 52 buyers · 10.1 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xa17e1169e8a1013f3b4f6ed725851c545ea67777
+   GMGN now: top 10 14.3% · bundlers 3.7% · snipers hold 1.1% · bots 6.4% · trap 6.0% · insiders/rats 1.5% · dev holds 0.3% · fresh 6.8% · holders 6641
+   creator 0x90497450: bought $932 · sold $0 · other launches 2 · name/ticker "谁都可以成为燃烧王" / 燃烧王
+   buyers in the run (40 checked, $2617): RETURNING (bought this coin before) 16 · $899 — of them EXISTING HOLDERS adding while still holding 16 · $899 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 24 · $1718
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 11 wallets $3837
+
+finished 2026-12-27 00:22:56 UTC (exit 0)

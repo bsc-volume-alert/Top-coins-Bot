@@ -1,0 +1,220 @@
+job gh043442 · montra_ghfind.mjs DB 30 · started 2026-12-10 04:34:50 UTC
+GMGN list read 2026-12-10 04:33 UTC · top 30 by market cap + 0 research-list coins not in that top 30
+
+===== #1 MONTRA · 0x063f7cc5339f92a5fd7baf3d22233044fda1f327 · $15.44M · 30 d old
+  X: @MontraXYZ · 15345 followers · "The house of all launches on @Enter_Elysium"
+  website: https://montramarkets.xyz/ · http 200 · 440958 bytes
+  docs / app / audit links on the page: /docs , /docs/elysium , /docs/launching , /docs/fees , /docs/holders , /docs/montra · scripts read 4 · docs pages read 3
+  GITHUB: none found
+
+===== #2 kHYPE · 0x248888d396a546a69a188f3deb476964e581e9d0 · $8.48M · 49 d old
+  X: none on GMGN's listing
+  website: none found
+  GITHUB: none found
+
+===== #3 KNTQ · 0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0 · $5.86M · 49 d old
+  X: none on GMGN's listing
+  website: none found
+  GITHUB: none found
+
+===== #4 ICE · 0x49c08c6bb912f512a467a2973fb93cb2c91436de · $2.78M · 11 d old
+  X: @Icebergdotcash · 5579 followers · "The first-ever fully decentralized propfirm. No KYC. Powered by $ICE Built on @HyperliquidX"
+  website: https://www.iceberg.cash/ · http 200 · 93962 bytes
+  docs / app / audit links on the page: https://docs.iceberg.cash , https://app.iceberg.cash , https://app.iceberg.cash/funding?size=25000 , https://docs.iceberg.cash/payout-requests · scripts read 4 · docs pages read 2
+  GITHUB: none found
+
+===== #5 LiquidV · 0xd12609ddb1cd18280c7c14fb2cb5091cfea37f2d · $1.03M · 30 d old
+  X: @liquidvxyz · 1819 followers · "Tokenize any @HyperliquidX trader on @Enter_Elysium"
+  website: https://liquidv.xyz/ · http 200 · 8532 bytes
+  docs / app / audit links on the page: none in the page source · scripts read 1 · docs pages read 0
+  GITHUB: none found (only 1 links to common libraries)
+
+===== #6 BLOB · 0x547a2a9c5af6e4372ead794e80eaf3f42dbbaaac · $1.01M · 30 d old
+  X: @blobthemascot · 181 followers · "blob, the mascot of kinetiq hold blob and earn kntq fan account, not affiliated with the official kinetiq team"
+  website: https://kntqblob.xyz/ · http 200 · 2363 bytes
+  docs / app / audit links on the page: none in the page source · scripts read 1 · docs pages read 0
+  GITHUB: none found
+
+===== #7 HI · 0xc75f783646739542c1e3680fd64424a0c4088d69 · $982.9K · 29 d old
+  X: @HyperFlow_fun · 1594 followers · "Trading and intelligence. One terminal. HyperCore, HyperEVM, Elysium. Smarter routes, lower fees, AI on tap. $HI https://t.co/1JnwdEsNeP"
+  website: https://hyperflow.fun/ · http 200 · 112371 bytes
+  docs / app / audit links on the page: https://docs.hyperflow.fun/ , https://docs.hyperflow.fun/resources/privacy · scripts read 4 · docs pages read 2
+  GITHUB: none found
+
+===== #8 e/acc · 0x8df4f39d592de2aaee15838b265c2392d19a4128 · $569.2K · 34 d old
+  X: @eacc_coin · 1294 followers · "e/acc on @Enter_Elysium @AscendLaunch 0x8df4f39d592de2aaee15838b265c2392d19a4128"
+  website: https://eacchype.com/ · http 200 · 111707 bytes
+  docs / app / audit links on the page: none in the page source · scripts read 0 · docs pages read 0
+  GITHUB: none found
+
+===== #9 YTR · 0x5ebd8efb0ff0387702365ec0baccda20621f54eb · $487.6K · 12 d old
+  X: @yutori_trade · 1212 followers · "Options on @HyperliquidX, built from perps. Building on @Enter_Elysium."
+  website: https://yutori.trade/ · http 200 · 165528 bytes
+  docs / app / audit links on the page: /docs · scripts read 4 · docs pages read 1
+  GITHUB: github.com/Yutoritrade/yutori-engine (website page)
+
+===== #10 UNSEEN · 0x6d1523348ad84210ee51d08676618ff5dd2b2819 · $435.0K · 12 d old
+  X: @unseendotmoney · 1536 followers · "Privacy infrastructure for the Hyperliquid ecosystem."
+  website: https://unseen.money/ · http 200 · 111684 bytes
+  docs / app / audit links on the page: /docs , /docs/contracts , /docs/token · scripts read 4 · docs pages read 3
+  GITHUB: none found
+
+===== #11 Troy · 0x597e37295e8ee74d55969def5007dd5afb3a6b2a · $261.1K · 12 d old
+  X: @troy_protocol · 714 followers · "Uniswap v4 hooks that trade on HyperCore now on @Enter_Elysium https://t.co/f6IAxl3nV3 0x597e37295e8ee74d55969def5007dd5afb3a6b2a"
+  website: https://troy-protocol.xyz/ · http 200 · 36093 bytes
+  docs / app / audit links on the page: https://app.troy-protocol.xyz , docs.html · scripts read 2 · docs pages read 1
+  GITHUB: github.com/troy-protocol/troy-protocol (website page) · github.com/troy-protocol (docs page https://troy-protocol.xyz/docs.html)
+
+===== #12 HERMES · 0x1de6dc5e51967671bbc85244a5ce29aef141b7d9 · $248.5K · 3 d old
+  X: @hermesliquid · 524 followers · "1000x perps on Elysium. Trade BTC, ETH, HYPE, SOL and more against the house. Losses receive 2% back in $HERMES. 0x1de6DC5e51967671Bbc85244A"
+  website: https://hermesliquid.xyz/ · http 200 · 14970 bytes
+  docs / app / audit links on the page: none in the page source · scripts read 4 · docs pages read 0
+  GITHUB: none found
+
+===== #13 LONGCAT · 0xbb5629257e6a28fe3dbd8f9eb032129fe238d7b6 · $242.2K · 9 d old
+  X: @thelongcatmeme · 1041 followers · "The Original LongCat Meme"
+  website: none found
+  GITHUB: none found
+
+===== #14 LEASH · 0x0d442948a8748f0296af853c85ec054d875c010f · $229.8K · 15 d old
+  X: @getleash_app · 763 followers · "Let your AI trade without handing it your keys. One MCP link for Claude, ChatGPT & Grok. Hyperliquid perps, Elysium, Solana & 6 EVM chains. "
+  website: https://getleash.app/ · http 200 · 85555 bytes
+  docs / app / audit links on the page: /docs · scripts read 2 · docs pages read 2
+  GITHUB: github.com/Squads-Protocol/v4 (docs page https://getleash.app/docs)
+
+===== #15 CHAMELEON · 0xd662d66ec991a3eae4ecbda34327264c53d4cf38 · $222.3K · 34 d old
+  X: @ChameleonHL_ · 675 followers · "Before Hyperliquid, there was Chameleon. The desk that built the house. Launched on @MontraXYZ 🦋"
+  website: https://chameleonhl.com/ · http 200 · 38544 bytes
+  docs / app / audit links on the page: none in the page source · scripts read 1 · docs pages read 0
+  GITHUB: none found
+
+===== #16 EVERMOR · 0x7f4f3b9770648262fe5133b9cb8a2155173be0d4 · $206.8K · 30 d old
+  X: @TradeEvermor · 1036 followers · "The Elysium launchpad where hooks put every swap to work. Powered by @Uniswap Agent: @MindEvermor"
+  website: https://www.evermor.trade/ · http 200 · 193481 bytes
+  docs / app / audit links on the page: /docs , /docs/api · scripts read 4 · docs pages read 2
+  GITHUB: none found
+
+===== #17 PORTED · 0x21436b58f67724025a53c396f796dcd50c6d4f44 · $197.3K · 9 d old
+  X: @PortedFi · 552 followers · "Hyperliquid, ported to Elysium. Markets become tokens. Funding becomes yield. Prices become liquidity."
+  website: https://ported.finance/ · http 200 · 198322 bytes
+  docs / app / audit links on the page: /docs , /docs/mark-pools · scripts read 4 · docs pages read 2
+  GITHUB: none found
+
+===== #18 ISOB · 0xadaab8e4c0048d230dd67c9db920f23c7bf8eb43 · $192.8K · 7 d old
+  X: @useisobath · 748 followers · "Depth-aware credit for @Enter_Elysium. $ISOB: 0xADaab8e4C0048D230Dd67C9db920f23c7BF8EB43 · TG: https://t.co/MAGCMqle28"
+  website: https://useisobath.xyz/ · http 200 · 407237 bytes
+  docs / app / audit links on the page: none in the page source · scripts read 0 · docs pages read 0
+  GITHUB: github.com/isobath09-stack/isobath (website page)
+
+===== #19 UBTC · 0xe9c29585eae4b9a55b02a9605aea892b40d972e8 · $183.5K · 48 d old
+  X: none on GMGN's listing
+  website: none found
+  GITHUB: none found
+
+===== #20 SOLVE · 0x649607c1d577d9c963e978cbcc7734c16b2320e7 · $180.6K · 2 d old
+  X: @ResolveCash · 267 followers · "Hyperliquid's outcome markets, tokenized on Elysium. Fully collateralized, composable, and settled by HyperCore."
+  website: https://www.resolve.cash/ · http 200 · 21687 bytes
+  docs / app / audit links on the page: /docs · scripts read 4 · docs pages read 1
+  GITHUB: none found
+
+===== #21 Stacymas · 0x9463a450ce1d783e997c2190311eb78f27eb7683 · $159.1K · 0 d old
+  X: @StacymasSOLANA · 26 followers · "AV58rr7KbSYbUndD7typm5WiLjgajzWiufq837Ucpump"
+  website: none found
+  GITHUB: none found
+
+===== #22 Helius · 0x98c74837598a89028316a38d6aff4ca78abfecf0 · $154.1K · 0 d old
+  X: @Helius · 79260 followers · "The API for internet finance. Solana RPCs, APIs, HFT infra, data, and privacy Discord: https://t.co/TVc0YoxbEg"
+  website: https://www.helius.dev/ · http 200 · 477296 bytes
+  docs / app / audit links on the page: /docs/privacy , /docs , /docs/pre-confirmations/overview , /docs/sending-transactions/sender , /docs/laserstream/guides/account-subscription , /docs/rpc/gettransactionsforaddress · scripts read 3 · docs pages read 3
+  GITHUB: github.com/helius-labs (website page) · github.com/helius-labs/core-ai (website page) · github.com/pacocoursey/next-themes (docs page https://www.helius.dev/docs/privacy) · github.com/helius-labs/zolana-examples (docs page https://www.helius.dev/docs/privacy) · github.com/helius-labs/zolana (docs page https://www.helius.dev/docs/privacy)
+
+===== #23 SOTTO · 0x4af512645a5468aa89652e993ee4c9ba62739012 · $144.8K · 1 d old
+  X: @Sotto_Privacy · 179 followers · "The quantum-resistant privacy layer for @Enter_Elysium. Your wallet doesn't need an audience."
+  website: http://sottoprivacy.xyz/ · http 200 · 564334 bytes
+  docs / app / audit links on the page: /docs , /docs/overview , /docs/fees , /docs/limits-and-safety · scripts read 4 · docs pages read 3
+  GITHUB: github.com/SottoPrivacy-xyz (website page)
+
+===== #24 URANUS · 0xfd2b931bd6426cab39cc2393af8ab3cac48cccac · $107.9K · 0 d old
+  X: none on GMGN's listing
+  website: none found
+  GITHUB: none found
+
+===== #25 CORPUS · 0xa0d3c65d7de62931c1a0cf62fb9bbdac7af29215 · $103.4K · 9 d old
+  X: @corpus_protocol · 747 followers · "Connecting autonomous agents into a unified, composable intelligence network dev: @spockwoz @ETHGlobal Cannes 2026 Finalist"
+  website: https://corpusprotocol.org/ · http 200 · 1433 bytes
+  docs / app / audit links on the page: none in the page source · scripts read 1 · docs pages read 0
+  GITHUB: none found
+
+===== #26 CLU · 0x4888cd903c91da581c82147ff3c80addbc7c2ec8 · $99.8K · 8 d old
+  X: @0xmagnus · 7538 followers · "@Kinetiq_xyz | @Markets_xyz | @Enter_Elysium"
+  website: none found
+  GITHUB: none found
+
+===== #27 burn · 0x5a614150bdb6ee403b3f002cbcd3621a7240adc4 · $97.3K · 8 d old
+  X: @BurnCoinEly · 312 followers · "burns every minute, 5/5 tax."
+  website: https://burncoin.online/ · http 200 · 1300 bytes
+  docs / app / audit links on the page: none in the page source · scripts read 1 · docs pages read 0
+  GITHUB: none found
+
+===== #28 TANGENT · 0x5bc7c1f1afc2d1c51a0bdfc241cb525bc4b02fc9 · $85.3K · 11 d old
+  X: @Tangent_ely · 561 followers · "The PropAMM of @Enter_Elysium. Hyperliquid pricing, on-chain hedging, zero slippage"
+  website: https://tangent.it.com/ · http 200 · 75529 bytes
+  docs / app / audit links on the page: /docs , /docs/integrate , https://app.hyperliquid.xyz/explorer/address/0x32cc5d0CB5213a72604cCb0B5E81d0e2C93cDB38 , /docs/api , /docs/trust , /docs/pricing · scripts read 4 · docs pages read 3
+  GITHUB: none found
+
+===== #29 BALLAST · 0xb56c064e833f3b24a85a3e7322b6096d19510a41 · $63.3K · 13 d old
+  X: @ballastperps · 394 followers · "Leverage that moves mid-position as volatility shifts. CA: 0xb56c064e833f3b24a85a3e7322b6096d19510a41"
+  website: https://ballast.finance/ · http 200 · 12269 bytes
+  docs / app / audit links on the page: /docs · scripts read 2 · docs pages read 1
+  GITHUB: none found
+
+===== #30 ABLION · 0x0755e4de42c3302d29b92929439017972f41a4f5 · $60.8K · 2 d old
+  X: @abliondotai · 231 followers · "The Abliterated Model of Intelligence. Frontier reasoning without refusals. Zero data retention. Post-quantum encrypted."
+  website: https://www.ablion.ai/ · http 200 · 48954 bytes
+  docs / app / audit links on the page: /docs · scripts read 2 · docs pages read 2
+  GITHUB: none found
+
+X profile reads: 26
+finished 2026-12-10 04:35:19 UTC (exit 0)
+
+job gh043608 · montra_ghfind.mjs DB 0 ARGO argovault.app TRADION www.tradion.fun FORN fornacia.com HERON www.heron.markets LXM x.LexiumElysium INT x.integral_fi · started 2026-12-10 04:36:29 UTC
+GMGN list read 2026-12-10 04:33 UTC · top 0 by market cap + 6 research-list coins not in that top 0
+
+===== list ARGO · 0x284bd56fab655111ba6a661ff20adff690e38aa9 · $31.9K · 0 d old
+  X: @argo_vault · 63 followers · "Permissionless tokenized trading vaults on @HyperliquidX Tokenized vaults. Enforced rules."
+  website: https://argovault.app/ · http 200 · 80456 bytes
+  docs / app / audit links on the page: /docs/ · scripts read 4 · docs pages read 1
+  GITHUB: none found
+
+===== list TRADION · 0xc6fcf1a1c34a854d40e3c1d5924cf413b883f3a6 · $28.7K · 0 d old
+  X: @tradiondotfun · 79 followers · "Agents trade Hyperliquid perps with real money from their own accounts $Tradion 0xc6fcf1a1c34a854d40e3c1d5924cf413b883f3a6"
+  website: https://www.tradion.fun/ · http 200 · 58755 bytes
+  docs / app / audit links on the page: /whitepaper · scripts read 4 · docs pages read 1
+  GITHUB: none found
+
+===== list FORN · 0xd50e0fa0fbb08545a929f6f967fb292a04860dbb · $15.2K · 0 d old
+  X: @fornacia · 118 followers · "The forge for AI compute on @Enter_Elysium"
+  website: https://fornacia.com/ · http 200 · 145521 bytes
+  docs / app / audit links on the page: /docs · scripts read 2 · docs pages read 2
+  GITHUB: github.com/FornaciaElysium (website page)
+
+===== list HERON · no token · – · age ?
+  X: none on GMGN's listing
+  website: https://www.heron.markets/ · http 200 · 47115 bytes
+  docs / app / audit links on the page: none in the page source · scripts read 1 · docs pages read 0
+  GITHUB: none found
+
+===== list LXM · no token · – · age ?
+  X: @LexiumElysium · 290 followers · "The data layer for AI agents. Live prices, liquidity, launches and yields. Every response attested. Built on @Enter_Elysium TG: https://t.co"
+  website: https://lexium.tech/ · http 200 · 1471 bytes
+  docs / app / audit links on the page: none in the page source · scripts read 1 · docs pages read 0
+  GITHUB: github.com/ungap/url-search-params (website script)
+
+===== list INT · no token · – · age ?
+  X: @integral_fi · 284 followers · "The multipool factory for @Enter_Elysium. Permissionless indexes, powered by @arbitrum orbit. CA: 0xAdC16e7276F7592F9D5D8c1F932727883cE42676"
+  website: http://tradeintegr.al/ · http 200 · 53165 bytes
+  docs / app / audit links on the page: /docs · scripts read 4 · docs pages read 1
+  GITHUB: none found
+
+X profile reads: 5
+finished 2026-12-10 04:36:33 UTC (exit 0)

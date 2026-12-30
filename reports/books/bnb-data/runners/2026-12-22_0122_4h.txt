@@ -1,0 +1,34 @@
+job bnb2562 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-22 01:23:26 UTC
+TOP 5 RUNNERS · last 4 h to 01:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 32
+1. DANIEL · 35.64x (22:00 → high 22:07) · mc $3K → $96K · now 3.80x · vol $261K · 593 buyers · 3.4 h old · v2 · CAUGHT: PAPER — ×1 — slow +$0.36 (high 1.67x, NEW WALLETS: new-wallet buying faded (7 new · $896 in 3 min) and the price is 20% off its high) · 0x688804b5b68fc2141f125ad2e092e42139917777
+   GMGN now: top 10 19.3% · bundlers 1.1% · snipers hold 0.0% · bots 32.9% · trap 17.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 10.0% · holders 213
+   creator 0xc931daf3: bought $219 · sold $0 · other launches 95 · name/ticker "Daniel" / DANIEL
+   buyers in the run (40 checked, $40378): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $35418 | EXPERIENCED wallets new to this coin 15 · $4960
+   X/Twitter: GMGN link BinanceLATAM/status/2135133241975689248
+   early snipers (first 3 blocks) 3 wallets $741
+2. BNBC · 33.18x (22:49 → high 00:03) · mc $3K → $84K · now 5.93x · vol $233K · 528 buyers · 2.6 h old · v2 · CAUGHT: PAPER — ×2 — momentum5+early $-0.52 (high 1.18x, NEW WALLETS: new-wallet buying faded (21 new · $773 in 3 min) and the price is under our buy); slow +$0.06 (high 1.05x, NEW WALLETS: 5 new wallets in the first 2 min (needs 10)) · 0x4a7d144be9f9b07a203c67b1303bdb759aa27777
+   GMGN now: top 10 23.6% · bundlers 4.7% · snipers hold 0.0% · bots 30.7% · trap 22.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.0% · holders 314
+   creator 0xbb7fc593: bought $8 · sold $0 · other launches 1 · name/ticker "BNB CLASSIC" / BNBC
+   buyers in the run (40 checked, $54119): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $52385 | EXPERIENCED wallets new to this coin 16 · $1734
+   X/Twitter: GMGN link bnb__classic · site [url]
+   early snipers (first 3 blocks) 11 wallets $920
+3. BNBC · 18.13x (23:27 → high 23:40) · mc $3K → $46K · now 17.11x · vol $149K · 283 buyers · 1.9 h old · v2 · CAUGHT: PAPER — ×1 — momentum5+early $-0.01 (high 1.94x, NEW WALLETS: new-wallet buying faded (13 new · $387 in 3 min) and the price is 20% off its high) · 0xf03e60edcc6ce2776963b54f0bc118cac4fb7777
+   GMGN now: top 10 28.3% · bundlers 1.3% · snipers hold 3.2% · bots 38.1% · trap 26.9% · insiders/rats 3.8% · dev holds 2.9% · fresh 6.8% · holders 279
+   creator 0x654eeb00: bought $71 · sold $0 · other launches 1 · name/ticker "BNB Classic" / BNBC
+   buyers in the run (40 checked, $42976): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $41372 | EXPERIENCED wallets new to this coin 14 · $1604
+   X/Twitter: GMGN link BNBClassicOrg · site [url]
+   early snipers (first 3 blocks) 4 wallets $296
+4. KILO · 13.79x (21:53 → high 21:59) · mc $3K → $35K · now 1.11x · vol $99K · 250 buyers · 3.5 h old · v2 · CAUGHT: PAPER — ×1 — slow $-0.63 (high 1x, NEW WALLETS: 3 new wallets in the first 2 min (needs 10)) · 0xe9b4128e19718a98741031e73341d1cf67cf7777
+   GMGN now: top 10 20.5% · bundlers 0.0% · snipers hold 0.0% · bots 10.5% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.6% · holders 86
+   creator 0x32f9b752: bought $51 · sold $0 · other launches 1 · name/ticker "Kilo" / KILO
+   buyers in the run (40 checked, $22869): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $20638 | EXPERIENCED wallets new to this coin 22 · $2231
+   X/Twitter: GMGN link kilo_dex · site [url]
+   early snipers (first 3 blocks) 6 wallets $447
+5. YZAi · 10.58x (23:17 → high 23:18) · mc $3K → $28K · now 0.57x · vol $15K · 143 buyers · 2.1 h old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x52e467f8bc9eb7869dbea4191d3bc8e8907c7777
+   GMGN now: top 10 3.2% · bundlers 0.0% · snipers hold 58.4% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 11
+   creator 0x559b91c9: bought $0 · sold $0 · other launches 1 · name/ticker "YZAi Labs" / YZAi
+   buyers in the run (40 checked, $2977): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 30 · $1511 | EXPERIENCED wallets new to this coin 10 · $1466
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 47 wallets $3242
+
+finished 2026-12-22 01:23:32 UTC (exit 0)

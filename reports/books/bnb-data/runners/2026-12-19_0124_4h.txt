@@ -1,0 +1,34 @@
+job bnb1504 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-19 01:24:26 UTC
+TOP 5 RUNNERS · last 4 h to 01:24 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 34
+1. goat · 12.18x (00:01 → high 00:56) · mc $3K → $31K · now 4.74x · vol $80K · 200 buyers · 1.4 h old · v2 · CAUGHT: YES · 0x91acc7cf552ca9b435c166bda41d81a3a2e37777
+   GMGN now: top 10 21.3% · bundlers 11.2% · snipers hold 8.5% · bots 12.6% · trap 1.9% · insiders/rats 0.1% · dev holds 1.9% · fresh 16.0% · holders 180
+   creator 0x90497450: bought $50 · sold $0 · other launches 1 · name/ticker "goat" / goat
+   buyers in the run (40 checked, $20668): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 10 · $18490 | EXPERIENCED wallets new to this coin 30 · $2179
+   X/Twitter: GMGN link goataifun/status/2134076511422726261 · site [url]
+   early snipers (first 3 blocks) 27 wallets $4444
+2. Plink · 11.63x (00:11 → high 00:15) · mc $3K → $30K · now 0.62x · vol $53K · 188 buyers · 1.2 h old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0xc423edb39a6ca119d747b0ed5174e532dc2e7777
+   GMGN now: top 10 4.0% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.8% · insiders/rats 0.8% · dev holds 0.0% · fresh 0.0% · holders 46
+   creator 0xabf2f388: bought $77 · sold $0 · other launches 1 · name/ticker "Plink" / Plink
+   buyers in the run (40 checked, $16824): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $14315 | EXPERIENCED wallets new to this coin 22 · $2509
+   X/Twitter: GMGN link Plinkdotfun · site [url]
+   early snipers (first 3 blocks) 9 wallets $1031
+3. 黄邵玲 · 6.43x (23:54 → high 00:04) · mc $3K → $21K · now 1.32x · vol $48K · 26 buyers · 236.7 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x2d5846f25a79bdd7e46062f5c3c511640c877777
+   GMGN now: top 10 14.9% · bundlers 3.4% · snipers hold 0.0% · bots 12.2% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.3% · holders 2328
+   creator 0x90497450: bought $0 · sold $0 · other launches 1 · name/ticker "为黄邵玲发声" / 黄邵玲
+   buyers in the run (26 checked, $24657): RETURNING (bought this coin before) 1 · $40 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 20 · $23459 | EXPERIENCED wallets new to this coin 5 · $1159
+   X/Twitter: GMGN link CrissenaBurdine/status/2130519288515858689 · site [url]
+   early snipers (first 3 blocks) 0 wallets $0
+4. 恶魔小猫 · 5.30x (00:58 → high 01:09) · mc $4K → $19K · now 4.43x · vol $28K · 36 buyers · 26 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xb47c50e7a2b125daa7d6a4c464fa306a75967777
+   GMGN now: top 10 23.0% · bundlers 16.1% · snipers hold 0.2% · bots 45.6% · trap 2.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 15.2% · holders 106
+   creator 0x511ff3ae: bought $45 · sold $0 · other launches 623 · name/ticker "Well Well Well 恶魔小猫" / 恶魔小猫
+   buyers in the run (36 checked, $16273): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $14667 | EXPERIENCED wallets new to this coin 9 · $1606
+   X/Twitter: GMGN link Oxz1616231/status/2134090786849579072
+   early snipers (first 3 blocks) 2 wallets $182
+5. EMPEROR · 5.24x (23:07 → high 23:07) · mc $4K → $23K · now 0.93x · vol $39K · 26 buyers · 2.3 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xae3b3ae25c7ae097d795f5b0603c84d99ada7777
+   GMGN now: top 10 1.2% · bundlers 0.0% · snipers hold 47.6% · bots 0.1% · trap 0.9% · insiders/rats 0.9% · dev holds 0.0% · fresh 0.0% · holders 9
+   creator 0xdf223711: bought $437 · sold $0 · other launches 3605 · name/ticker "Emperor Elon" / EMPEROR
+   buyers in the run (26 checked, $19574): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 16 · $18405 | EXPERIENCED wallets new to this coin 10 · $1169
+   X/Twitter: GMGN link elonmusk/status/2134063058825711980
+   early snipers (first 3 blocks) 4 wallets $3504
+
+finished 2026-12-19 01:24:32 UTC (exit 0)

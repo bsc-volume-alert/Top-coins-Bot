@@ -1,0 +1,34 @@
+job bnb4041 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-28 19:22:17 UTC
+TOP 5 RUNNERS · last 1 h to 19:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 20
+1. BLOB · 11.51x (18:24 → high 18:31) · mc $3K → $33K · now 11.51x · vol $38K · 40 buyers · 58 min old · flap · CAUGHT: NO — refused at the buy checks — graduation route not verified (migrator 3) · 0xca520000000000000000003f81784a7ecd027777
+   GMGN now: top 10 22.8% · bundlers 16.4% · snipers hold 0.0% · bots 50.1% · trap 5.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.8% · holders 510
+   creator 0x533ab990: bought $367 · sold $0 · other launches 287 · name/ticker "BLOB" / BLOB
+   buyers in the run (40 checked, $23089): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $20526 | EXPERIENCED wallets new to this coin 18 · $2564
+   X/Twitter: GMGN link xxlb888/status/2137615691478122979 · site [url]
+   early snipers (first 3 blocks) 3 wallets $1185
+2. BLOSSOM · 5.60x (18:58 → high 19:00) · mc $3K → $17K · now 1.30x · vol $54K · 43 buyers · 24 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xca52000000000000000000c2d7e0400326e97777
+   GMGN now: top 10 13.7% · bundlers 1.5% · snipers hold 1.1% · bots 10.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 7.7% · holders 66
+   creator 0x18fea953: bought $458 · sold $0 · other launches 125 · name/ticker "BLOSSOM" / BLOSSOM
+   buyers in the run (40 checked, $27306): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $21969 | EXPERIENCED wallets new to this coin 18 · $5337
+   X/Twitter: GMGN link 0xHaruyuki/status/2137624149199667617 · site [url]
+   early snipers (first 3 blocks) 5 wallets $1181
+3. BOB · 5.15x (18:22 → high 18:49) · mc $3K → $13K · now 1.54x · vol $41K · 28 buyers · 10.6 h old · flap · CAUGHT: NO — refused at the buy checks — graduation route not verified (migrator 3) · 0xca52000000000000000000e476a14ae714687777
+   GMGN now: top 10 19.3% · bundlers 4.9% · snipers hold 0.0% · bots 17.5% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.7% · holders 38
+   creator 0x7c85eaea: bought $627 · sold $121 · other launches 5256 · name/ticker "Build On BNB" / BOB
+   buyers in the run (28 checked, $20791): RETURNING (bought this coin before) 17 · $18719 — of them EXISTING HOLDERS adding while still holding 6 · $13354 | FRESH new wallets 7 · $1326 | EXPERIENCED wallets new to this coin 4 · $747
+   X/Twitter: GMGN link Notickernowif/status/2137469808115634608 · site [url]
+   early snipers (first 3 blocks) 4 wallets $1749
+4. TT · 4.36x (18:24 → high 18:35) · mc $4K → $16K · now 1.02x · vol $30K · 25 buyers · 1.1 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000de28bf62d352417777
+   GMGN now: top 10 4.9% · bundlers 0.0% · snipers hold 0.0% · bots 2.5% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 4.8% · holders 7
+   creator 0x2d5b6546: bought $457 · sold $0 · other launches 144 · name/ticker "Test Token" / TT
+   buyers in the run (25 checked, $15034): RETURNING (bought this coin before) 7 · $12904 — of them EXISTING HOLDERS adding while still holding 1 · $639 | FRESH new wallets 15 · $1612 | EXPERIENCED wallets new to this coin 3 · $517
+   X/Twitter: GMGN link Notickernowif/status/2137612826177081769
+   early snipers (first 3 blocks) 1 wallets $457
+5. UAT · 4.27x (18:25 → high 18:27) · mc $3K → $13K · now 0.95x · vol $25K · 31 buyers · 57 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca52000000000000000000c4b198bb7766247777
+   GMGN now: top 10 6.6% · bundlers 0.0% · snipers hold 0.0% · bots 5.1% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 15
+   creator 0x18fea953: bought $458 · sold $0 · other launches 125 · name/ticker "UserAssetf1ccf0d7 " / UAT
+   buyers in the run (31 checked, $12903): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 20 · $10077 | EXPERIENCED wallets new to this coin 11 · $2826
+   X/Twitter: GMGN link 0xHaruyuki/status/2137615945195544632 · site [url]
+   early snipers (first 3 blocks) 5 wallets $1143
+
+finished 2026-12-28 19:22:32 UTC (exit 0)

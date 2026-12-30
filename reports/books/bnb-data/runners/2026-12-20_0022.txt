@@ -1,0 +1,22 @@
+job bnb2061 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 3 detail · started 2026-12-20 00:22:30 UTC
+TOP 3 RUNNERS · last 1 h to 00:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 10
+1. LOCKIN · 6.63x (00:00 → high 00:05) · mc $3K → $18K · now 2.58x · vol $32K · 55 buyers · 22 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xb4790f64afac17510a9617a2d86b31c399f97777
+   GMGN now: top 10 24.2% · bundlers 9.5% · snipers hold 0.1% · bots 23.4% · trap 6.4% · insiders/rats 0.4% · dev holds 0.0% · fresh 3.5% · holders 87
+   creator 0x5dacf641: bought $182 · sold $0 · other launches 345 · name/ticker "Lock In" / LOCKIN
+   buyers in the run (40 checked, $15401): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $13815 | EXPERIENCED wallets new to this coin 14 · $1587
+   X/Twitter: GMGN link binance/status/2134438724351996166
+   early snipers (first 3 blocks) 3 wallets $354
+2. 来福 · 2.08x (23:48 → high 00:02) · mc $3K → $7K · now 1.78x · vol $9K · 27 buyers · 34 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xc1016e8b6c8ce9eb5816150cd2929ac6c0f17777
+   GMGN now: top 10 16.5% · bundlers 3.2% · snipers hold 0.0% · bots 16.9% · trap 0.4% · insiders/rats 0.4% · dev holds 0.0% · fresh 2.0% · holders 53
+   creator 0x9484592c: bought $23 · sold $0 · other launches 105 · name/ticker "来福不服" / 来福
+   buyers in the run (27 checked, $5261): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 19 · $4748 | EXPERIENCED wallets new to this coin 8 · $512
+   X/Twitter: GMGN link hortencia_8975/status/2134435590565470711 · site [url]
+   early snipers (first 3 blocks) 3 wallets $198
+3. BURN · 1.51x (23:22 → high 00:18) · mc $576K → $867K · now 1.41x · vol $34K · 110 buyers · 141.0 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x8ae6998b7d760bbb881168414a5c1207a2277777
+   GMGN now: top 10 17.1% · bundlers 0.0% · snipers hold 0.0% · bots 1.7% · trap 23.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.8% · holders 1646
+   creator 0x90497450: bought $0 · sold $0 · other launches 8 · name/ticker "BURN" / BURN
+   buyers in the run (40 checked, $9531): RETURNING (bought this coin before) 20 · $5863 — of them EXISTING HOLDERS adding while still holding 19 · $5708 | FRESH new wallets 2 · $957 | EXPERIENCED wallets new to this coin 18 · $2712
+   X/Twitter: GMGN link Burn_Launchpad/status/2132314705394020856 · site [url]
+   early snipers (first 3 blocks) 0 wallets $0
+
+finished 2026-12-20 00:22:36 UTC (exit 0)

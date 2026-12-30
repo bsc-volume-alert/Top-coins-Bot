@@ -1,0 +1,34 @@
+job bnb3751 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-27 14:22:29 UTC
+TOP 5 RUNNERS · last 1 h to 14:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 30
+1. Kumai · 13.27x (13:52 → high 14:05) · mc $3K → $37K · now 4.20x · vol $96K · 388 buyers · 30 min old · v2 · CAUGHT: PAPER — ×1 — momentum5+early $-0.91 (high 1.37x, NEW WALLETS: net buying $-765 by 5 min (needs +$350)) · 0x28984c3c9e5ca09594fa35974c96923729e77777
+   GMGN now: top 10 17.9% · bundlers 5.8% · snipers hold 0.0% · bots 23.3% · trap 5.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 8.3% · holders 237
+   creator 0x2e0e4f6d: bought $140 · sold $0 · other launches 1 · name/ticker "Kumaicoin" / Kumai
+   buyers in the run (40 checked, $21326): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $18591 | EXPERIENCED wallets new to this coin 18 · $2735
+   X/Twitter: GMGN link Devorskiiiiii/status/2106375230570541379 · site [url]
+   early snipers (first 3 blocks) 3 wallets $164
+2. 欧意人生 · 3.79x (13:57 → high 14:05) · mc $3K → $11K · now 1.92x · vol $19K · 44 buyers · 25 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xb9437658fec862e6f410bb565af954a042fc7777
+   GMGN now: top 10 22.1% · bundlers 2.9% · snipers hold 0.0% · bots 7.7% · trap 3.6% · insiders/rats 3.1% · dev holds 0.0% · fresh 5.3% · holders 86
+   creator 0x90497450: bought $140 · sold $0 · other launches 2 · name/ticker "首个燃烧理财1.5倍出局+锁仓分红" / 欧意人生
+   buyers in the run (40 checked, $10638): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $9515 | EXPERIENCED wallets new to this coin 16 · $1123
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 6 wallets $352
+3. 喜羊羊 · 3.34x (14:10 → high 14:11) · mc $3K → $10K · now 0.98x · vol $18K · 30 buyers · 12 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x23fa3e6604801e155187e13c02ddfa93a15e7777
+   GMGN now: top 10 8.1% · bundlers 3.8% · snipers hold 6.9% · bots 1.5% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.8% · holders 15
+   creator 0x90497450: bought $468 · sold $0 · other launches 10970 · name/ticker "喜羊羊" / 喜羊羊
+   buyers in the run (30 checked, $9392): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $8064 | EXPERIENCED wallets new to this coin 12 · $1327
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 8 wallets $1850
+4. CLPS · 3.16x (13:37 → high 13:43) · mc $3K → $9K · now 0.99x · vol $11K · 36 buyers · 45 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x37b30ab04648c9b67c133256906ebc5379797777
+   GMGN now: top 10 2.3% · bundlers 0.0% · snipers hold 1.7% · bots 0.3% · trap 0.1% · insiders/rats 0.0% · dev holds 1.7% · fresh 1.7% · holders 14
+   creator 0x90497450: bought $47 · sold $0 · other launches 1 · name/ticker "Collapse" / CLPS
+   buyers in the run (36 checked, $5611): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $4825 | EXPERIENCED wallets new to this coin 14 · $786
+   X/Twitter: GMGN link CLPS_BSC · site [url]
+   early snipers (first 3 blocks) 15 wallets $1794
+5. YOLK · 2.94x (13:37 → high 13:37) · mc $3K → $8K · now 0.97x · vol $14K · 30 buyers · 45 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xfc66abd7d88b8921a6dc20b3dc3349c5f6fc7777
+   GMGN now: top 10 1.2% · bundlers 0.0% · snipers hold 0.0% · bots 1.2% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 5
+   creator 0x76d08a5f: bought $30 · sold $36 · other launches 1 · name/ticker "YOLK" / YOLK
+   buyers in the run (30 checked, $7425): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 14 · $4913 | EXPERIENCED wallets new to this coin 16 · $2512
+   X/Twitter: GMGN link useyolk · site [url]
+   early snipers (first 3 blocks) 6 wallets $2893
+
+finished 2026-12-27 14:22:41 UTC (exit 0)

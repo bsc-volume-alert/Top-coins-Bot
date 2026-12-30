@@ -1,0 +1,34 @@
+job bnb3181 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-25 05:22:16 UTC
+TOP 5 RUNNERS · last 1 h to 05:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 10
+1. 讨徐檄文 · 21.64x (04:40 → high 05:21) · mc $3K → $64K · now 20.29x · vol $169K · 666 buyers · 42 min old · v2 · CAUGHT: PAPER — ×1 — momentum5+early +$1.08 (high 1.83x, NEW WALLETS: new-wallet buying faded (27 new · $650 in 3 min) and the price is 20% off its high) · 0x19c59040e965eacba64d169f75bf4dce9d947777
+   GMGN now: top 10 16.7% · bundlers 3.2% · snipers hold 0.0% · bots 33.0% · trap 5.6% · insiders/rats 0.3% · dev holds 0.0% · fresh 10.9% · holders 533
+   creator 0x04f6b4df: bought $372 · sold $0 · other launches 1418 · name/ticker "徐明星先生您拉黑的那个人也曾管 OKX 叫我们" / 讨徐檄文
+   buyers in the run (40 checked, $35441): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $33974 | EXPERIENCED wallets new to this coin 14 · $1467
+   X/Twitter: GMGN link dimmmm86/status/2136320798701060535
+   early snipers (first 3 blocks) 3 wallets $422
+2. 我们 · 5.23x (04:40 → high 04:53) · mc $3K → $15K · now 4.62x · vol $39K · 43 buyers · 42 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x7567ec61bccf766d66095f9528a79b1573907777
+   GMGN now: top 10 20.7% · bundlers 8.6% · snipers hold 6.5% · bots 37.4% · trap 0.6% · insiders/rats 0.0% · dev holds 0.0% · fresh 8.9% · holders 143
+   creator 0x4c740f8e: bought $307 · sold $0 · other launches 4455 · name/ticker "徐明星先生您拉黑的那个人也曾管 OKX 叫我们" / 我们
+   buyers in the run (40 checked, $21073): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $19174 | EXPERIENCED wallets new to this coin 16 · $1899
+   X/Twitter: GMGN link dimmmm86/status/2136320798701060535
+   early snipers (first 3 blocks) 2 wallets $308
+3. NINOS · 3.65x (04:25 → high 04:28) · mc $4K → $15K · now 0.94x · vol $20K · 40 buyers · 57 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x15558142d23af3933d5938114c58b3f24d687777
+   GMGN now: top 10 0.3% · bundlers 0.0% · snipers hold 0.0% · bots 0.2% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 16
+   creator 0x90497450: bought $0 · sold $0 · other launches 1 · name/ticker "Neighbors In Need of Services" / NINOS
+   buyers in the run (40 checked, $10336): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 28 · $9180 | EXPERIENCED wallets new to this coin 12 · $1157
+   X/Twitter: GMGN link StarbaseTX/status/2132638289697886362
+   early snipers (first 3 blocks) 3 wallets $185
+4. BURNBALL · 2.96x (04:43 → high 04:57) · mc $3K → $8K · now 1.32x · vol $9K · 22 buyers · 39 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x512469845ab6f927c0c06fbfe4c36c024e387777
+   GMGN now: top 10 14.1% · bundlers 3.0% · snipers hold 6.1% · bots 9.7% · trap 1.7% · insiders/rats 0.0% · dev holds 6.1% · fresh 2.2% · holders 9276
+   creator 0x90497450: bought $116 · sold $0 · other launches 102 · name/ticker "烧球活动" / BURNBALL
+   buyers in the run (22 checked, $4899): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 12 · $4279 | EXPERIENCED wallets new to this coin 10 · $620
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 5 wallets $498
+5. 顾家 · 2.48x (04:36 → high 04:39) · mc $3K → $8K · now 1.18x · vol $11K · 28 buyers · 45 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xe7b08d5659ef46866530e27f4297275debe37777
+   GMGN now: top 10 10.5% · bundlers 0.0% · snipers hold 2.3% · bots 10.1% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 13
+   creator 0x193e8983: bought $46 · sold $0 · other launches 81 · name/ticker "为顾家声张正义" / 顾家
+   buyers in the run (28 checked, $5591): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 19 · $5043 | EXPERIENCED wallets new to this coin 9 · $548
+   X/Twitter: GMGN link i/web/status/2136320260492218527 · site [url]
+   early snipers (first 3 blocks) 2 wallets $47
+
+finished 2026-12-25 05:22:28 UTC (exit 0)

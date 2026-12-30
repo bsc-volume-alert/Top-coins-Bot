@@ -1,0 +1,16 @@
+job bnb2851 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-23 21:23:01 UTC
+TOP 5 RUNNERS · last 1 h to 21:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 2
+1. 0x356bb6 · 2.29x (20:24 → high 20:56) · mc $13K → $30K · now 1.65x · vol $18K · 67 buyers · age ? · v2 · CAUGHT: NO — signal refused — already bought 1 times today · 0x356bb6bded8f1a9e7d8a334542b635449feb7777
+   GMGN now: top 10 24.5% · bundlers 14.5% · snipers hold 0.0% · bots 43.8% · trap 2.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.0% · holders 226
+   creator ?: bought $0 · sold $0 · other launches 1937 · name/ticker "" / ?
+   buyers in the run (40 checked, $7607): RETURNING (bought this coin before) 22 · $4989 — of them EXISTING HOLDERS adding while still holding 21 · $4183 | FRESH new wallets 3 · $192 | EXPERIENCED wallets new to this coin 15 · $2426
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) launch not seen
+2. LONG · 1.12x (20:23 → high 20:42) · mc $71K → $79K · now 0.96x · vol $6K · 62 buyers · 4.4 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x2df6f7124604679811a8f6a4f24b2c0836f87777
+   GMGN now: top 10 10.4% · bundlers 1.9% · snipers hold 2.3% · bots 5.0% · trap 13.6% · insiders/rats 0.0% · dev holds 1.0% · fresh 2.8% · holders 261
+   creator 0xb3f5d35e: bought $26 · sold $0 · other launches 1 · name/ticker "Longdex" / LONG
+   buyers in the run (40 checked, $2290): RETURNING (bought this coin before) 25 · $1248 — of them EXISTING HOLDERS adding while still holding 24 · $1238 | FRESH new wallets 3 · $78 | EXPERIENCED wallets new to this coin 12 · $964
+   X/Twitter: GMGN link longdexBSC · site [url]
+   early snipers (first 3 blocks) 31 wallets $9680
+
+finished 2026-12-23 21:23:08 UTC (exit 0)

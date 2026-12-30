@@ -1,0 +1,28 @@
+job bnb3321 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-25 19:22:19 UTC
+TOP 5 RUNNERS · last 1 h to 19:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 4
+1. 瑞幸小羊 · 2.62x (19:11 → high 19:11) · mc $3K → $9K · now 0.92x · vol $14K · 53 buyers · 11 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xb3b6cfd0272f60ab637fb878cdd63ac446de7777
+   GMGN now: top 10 0.5% · bundlers 0.0% · snipers hold 0.9% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 6
+   creator 0x62d7fcc8: bought $255 · sold $483 · other launches 1 · name/ticker "瑞幸小羊" / 瑞幸小羊
+   buyers in the run (40 checked, $5470): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 13 · $2319 | EXPERIENCED wallets new to this coin 27 · $3151
+   X/Twitter: GMGN link 0xsunxilige/status/2136540300537688113 · site [url]
+   early snipers (first 3 blocks) 6 wallets $833
+2. 星星老师 · 1.50x (18:22 → high 19:13) · mc $13K → $20K · now 1.06x · vol $30K · 21 buyers · 3.5 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xe1027e470cdae97d54061dcc3e75481e3eda7777
+   GMGN now: top 10 21.4% · bundlers 29.8% · snipers hold 0.0% · bots 40.3% · trap 2.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 1.5% · holders 110
+   creator 0x6f33f1f9: bought $139 · sold $0 · other launches 105 · name/ticker "咖啡我喝 吃饭叫我" / 星星老师
+   buyers in the run (21 checked, $15213): RETURNING (bought this coin before) 15 · $14314 — of them EXISTING HOLDERS adding while still holding 10 · $12612 | FRESH new wallets 6 · $898 | EXPERIENCED wallets new to this coin 0 · $0
+   X/Twitter: GMGN link Zachary_Jo8526/status/2136489159644840434
+   early snipers (first 3 blocks) 2 wallets $301
+3. 币安领头羊 · 1.46x (18:23 → high 19:01) · mc $27K → $39K · now 1.33x · vol $8K · 43 buyers · 244.8 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xab6be43d6081525df00777d54909f4c7ee7e7777
+   GMGN now: top 10 16.5% · bundlers 0.0% · snipers hold 0.0% · bots 2.6% · trap 9.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.9% · holders 116171
+   creator 0x90497450: bought $0 · sold $0 · other launches 2 · name/ticker "币安领头羊" / 币安领头羊
+   buyers in the run (40 checked, $4492): RETURNING (bought this coin before) 15 · $2188 — of them EXISTING HOLDERS adding while still holding 15 · $2188 | FRESH new wallets 1 · $138 | EXPERIENCED wallets new to this coin 24 · $2166
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 0 wallets $0
+4. DONOR · 1.09x (18:24 → high 18:57) · mc $269K → $293K · now 1.05x · vol $5K · 23 buyers · 29.3 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x70e07d1f3b4b88c991d8a5825e99a9d17cac7777
+   GMGN now: top 10 17.5% · bundlers 20.2% · snipers hold 0.0% · bots 40.4% · trap 15.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.3% · holders 757
+   creator 0x90497450: bought $139 · sold $0 · other launches 1 · name/ticker "Donor" / DONOR
+   buyers in the run (23 checked, $2917): RETURNING (bought this coin before) 16 · $2675 — of them EXISTING HOLDERS adding while still holding 16 · $2675 | FRESH new wallets 4 · $194 | EXPERIENCED wallets new to this coin 3 · $48
+   X/Twitter: GMGN link donordotcharity · site [url]
+   early snipers (first 3 blocks) 6 wallets $652
+
+finished 2026-12-25 19:22:32 UTC (exit 0)

@@ -1,0 +1,34 @@
+job bnb3662 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-27 05:24:44 UTC
+TOP 5 RUNNERS · last 4 h to 05:24 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 93
+1. TPC · 50.34x (01:31 → high 01:34) · mc $3K → $156K · now 1.31x · vol $53K · 146 buyers · 4.2 h old · v2 · CAUGHT: NO — refused at the buy checks — coin tax 5.0% (max 3%) · 0x6642afde430a6f738a2399c82130c923d0087777
+   GMGN now: top 10 34.6% · bundlers 0.0% · snipers hold 0.0% · bots 10.7% · trap 13.6% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.1% · holders 54
+   creator 0x90497450: bought $0 · sold $0 · other launches 1 · name/ticker "TPC" / TPC
+   buyers in the run (40 checked, $9451): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 5 · $542 | EXPERIENCED wallets new to this coin 35 · $8909
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 0 wallets $0
+2. Bhutanese · 24.80x (04:22 → high 04:48) · mc $3K → $71K · now 23.17x · vol $284K · 1123 buyers · 1.0 h old · v2 · CAUGHT: PAPER — ×1 — momentum5+early $-0.51 (high 1x, NEW WALLETS: net buying $-493 by 5 min (needs +$350)) · 0x81cb6990b8c5f8888ff1b1a04183efb651867777
+   GMGN now: top 10 16.2% · bundlers 7.7% · snipers hold 0.0% · bots 36.0% · trap 7.0% · insiders/rats 0.6% · dev holds 0.0% · fresh 9.7% · holders 650
+   creator 0x70f16684: bought $234 · sold $0 · other launches 9 · name/ticker "Bhutanese" / Bhutanese
+   buyers in the run (40 checked, $19989): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 16 · $11860 | EXPERIENCED wallets new to this coin 24 · $8128
+   X/Twitter: GMGN link heyibinance/status/1876888548428611848
+   early snipers (first 3 blocks) 3 wallets $711
+3. FSD · 21.49x (03:20 → high 04:35) · mc $3K → $66K · now 0.52x · vol $155K · 885 buyers · 2.1 h old · v2 · CAUGHT: NO — refused at the buy checks — GMGN: top 10 hold 7.4% (needs 14.000000000000002%+) · 0xf55f21f4662c6b04e136b2c707d02eb39dd37777
+   GMGN now: top 10 0.7% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 26
+   creator 0xac605f3b: bought $466 · sold $1280 · other launches 1 · name/ticker "Flying Space Doge" / FSD
+   buyers in the run (40 checked, $15089): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 11 · $13154 | EXPERIENCED wallets new to this coin 29 · $1934
+   X/Twitter: GMGN link yumiumirh/status/2137024351711170761
+   early snipers (first 3 blocks) 3 wallets $494
+4. 仙气 · 17.85x (03:57 → high 04:11) · mc $3K → $49K · now 3.10x · vol $217K · 681 buyers · 1.5 h old · v2 · CAUGHT: PAPER — ×1 — momentum5+early $-1.31 (high 1.45x, NEW WALLETS: new-wallet buying faded (19 new · $658 in 3 min) and the price is under our buy) · 0xbe305e73a6806ac338502b444f97dc9c098b7777
+   GMGN now: top 10 20.6% · bundlers 4.0% · snipers hold 0.9% · bots 25.8% · trap 0.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 9.5% · holders 174
+   creator 0xc694bc91: bought $140 · sold $0 · other launches 3760 · name/ticker "Aura" / 仙气
+   buyers in the run (40 checked, $26199): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $21473 | EXPERIENCED wallets new to this coin 16 · $4726
+   X/Twitter: GMGN link lifan690/status/2137035073207882235 · site [url]
+   early snipers (first 3 blocks) 6 wallets $1113
+5. 仙气 · 17.74x (03:57 → high 04:16) · mc $3K → $57K · now 7.25x · vol $214K · 584 buyers · 20.9 h old · v2 · CAUGHT: PAPER — ×1 — slow +$2.65 (high 3.22x, fell 35% from its high) · 0x07d2bfd4653041a9e2b238c601a65f0a73d17777
+   GMGN now: top 10 21.5% · bundlers 10.2% · snipers hold 0.0% · bots 43.4% · trap 7.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 6.2% · holders 306
+   creator 0xf944f593: bought $139 · sold $0 · other launches 108 · name/ticker "仙气" / 仙气
+   buyers in the run (40 checked, $33496): RETURNING (bought this coin before) 3 · $11789 — of them EXISTING HOLDERS adding while still holding 2 · $11590 | FRESH new wallets 23 · $20592 | EXPERIENCED wallets new to this coin 14 · $1115
+   X/Twitter: GMGN link i/status/1919983329107144935
+   early snipers (first 3 blocks) 2 wallets $140
+
+finished 2026-12-27 05:24:59 UTC (exit 0)
