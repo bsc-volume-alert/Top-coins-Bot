@@ -1,0 +1,34 @@
+job bnb4561 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-30 23:22:20 UTC
+TOP 5 RUNNERS · last 1 h to 23:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 6
+1. 福 · 8.63x (23:01 → high 23:20) · mc $3K → $28K · now 7.30x · vol $63K · 55 buyers · 21 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca520000000000000000009fe80651babd727777
+   GMGN now: top 10 23.7% · bundlers 20.6% · snipers hold 0.0% · bots 47.2% · trap 8.8% · insiders/rats 1.2% · dev holds 0.0% · fresh 6.4% · holders 201
+   creator 0x70f16684: bought $92 · sold $0 · other launches 53 · name/ticker "福" / 福
+   buyers in the run (40 checked, $32569): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 33 · $29888 | EXPERIENCED wallets new to this coin 7 · $2681
+   X/Twitter: GMGN link ChinaDaily/status/2138409803621998694
+   early snipers (first 3 blocks) 3 wallets $534
+2. 傅 · 3.57x (23:01 → high 23:01) · mc $4K → $13K · now 0.91x · vol $25K · 34 buyers · 21 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000a890e8bf3c859f7777
+   GMGN now: top 10 2.4% · bundlers 0.0% · snipers hold 0.0% · bots 2.2% · trap 0.2% · insiders/rats 0.2% · dev holds 0.0% · fresh 0.0% · holders 9
+   creator 0xd144708c: bought $462 · sold $0 · other launches 107 · name/ticker "傅" / 傅
+   buyers in the run (34 checked, $12550): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 28 · $11466 | EXPERIENCED wallets new to this coin 6 · $1084
+   X/Twitter: GMGN link ChinaDaily/status/2138409803621998694
+   early snipers (first 3 blocks) 3 wallets $668
+3. 风生水起 · 2.01x (22:22 → high 23:12) · mc $5K → $9K · now 1.24x · vol $12K · 20 buyers · 1.1 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x172e3a8013c2f6b11fad93d0b9fa5a6dfc897777
+   GMGN now: top 10 16.0% · bundlers 0.0% · snipers hold 0.0% · bots 3.1% · trap 2.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.8% · holders 825
+   creator 0x90497450: bought $354 · sold $0 · other launches 1 · name/ticker "2027年我们风生水起" / 风生水起
+   buyers in the run (20 checked, $6305): RETURNING (bought this coin before) 12 · $5793 — of them EXISTING HOLDERS adding while still holding 6 · $2762 | FRESH new wallets 4 · $449 | EXPERIENCED wallets new to this coin 4 · $63
+   X/Twitter: GMGN link bu_xin7776855/status/2138398011738960365 · site [url]
+   early snipers (first 3 blocks) 2 wallets $539
+4. BENTO · 1.65x (22:51 → high 22:58) · mc $4K → $6K · now 1.03x · vol $8K · 21 buyers · 31 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000a6e571b67918167777
+   GMGN now: top 10 3.1% · bundlers 0.0% · snipers hold 2.8% · bots 2.8% · trap 0.0% · insiders/rats 0.0% · dev holds 2.8% · fresh 0.0% · holders 11
+   creator 0xd90751b7: bought $102 · sold $0 · other launches 189 · name/ticker "Bento The Monkey" / BENTO
+   buyers in the run (21 checked, $4271): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 16 · $3900 | EXPERIENCED wallets new to this coin 5 · $371
+   X/Twitter: GMGN link Bymotionn/status/2138407388948361265 · site [url]
+   early snipers (first 3 blocks) 4 wallets $277
+5. 全球我最富 · 1.03x (22:22 → high 22:30) · mc $565K → $582K · now 0.97x · vol $8K · 43 buyers · 158.1 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xc3fe544ffeab552d926e13c34a5083e5964d7777
+   GMGN now: top 10 9.7% · bundlers 0.0% · snipers hold 0.0% · bots 0.4% · trap 35.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.6% · holders 2122050
+   creator 0x90497450: bought $457 · sold $0 · other launches 2 · name/ticker "头顶一块布" / 全球我最富
+   buyers in the run (40 checked, $3195): RETURNING (bought this coin before) 35 · $2919 — of them EXISTING HOLDERS adding while still holding 35 · $2919 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 5 · $275
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 4 wallets $695
+
+finished 2026-12-30 23:25:05 UTC (exit 0)
