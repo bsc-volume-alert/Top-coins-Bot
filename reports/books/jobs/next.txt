@@ -1,1 +1,1 @@
-bnb4423 bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail
+bnb4424 bnb_remote.mjs DB bnbrun 159.223.121.179 pxcheck.mjs 0xbc67db6490 75
