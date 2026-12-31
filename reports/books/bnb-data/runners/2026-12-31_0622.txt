@@ -1,0 +1,34 @@
+job bnb4631 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-31 06:22:51 UTC
+TOP 5 RUNNERS · last 1 h to 06:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 27
+1. UPONLY · 12.57x (05:26 → high 06:06) · mc $3K → $35K · now 12.39x · vol $64K · 63 buyers · 56 min old · flap · CAUGHT: NO — refused at the buy checks — graduation route not verified (migrator 3) · 0xf076c0e1051564aa06155cb6e9c0e191f6997777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 484
+   creator 0x2510869a: bought $0 · sold $0 · other launches 4 · name/ticker "UPONLY" / UPONLY
+   buyers in the run (40 checked, $26440): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $24748 | EXPERIENCED wallets new to this coin 14 · $1693
+   X/Twitter: GMGN link cz_binance/status/1895855183743328627
+   early snipers (first 3 blocks) 7 wallets $1409
+2. 梯云纵 · 9.47x (05:23 → high 05:28) · mc $4K → $35K · now 9.47x · vol $22K · 172 buyers · 1.1 h old · flap · CAUGHT: NO — refused at the buy checks — graduation route not verified (migrator 3) · 0xb146acce4d53d7c0719fe997b6d2fd8e4ecc7777
+   GMGN now: top 10 20.1% · bundlers 2.7% · snipers hold 0.0% · bots 15.2% · trap 2.9% · insiders/rats 0.4% · dev holds 0.0% · fresh 2.2% · holders 41
+   creator 0x8de5be47: bought $143 · sold $349 · other launches 3 · name/ticker "左脚踩右脚" / 梯云纵
+   buyers in the run (40 checked, $8379): RETURNING (bought this coin before) 13 · $5530 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 4 · $267 | EXPERIENCED wallets new to this coin 23 · $2582
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 4 wallets $5069
+3. DTC · 8.60x (05:32 → high 05:40) · mc $4K → $36K · now 1.53x · vol $166K · 69 buyers · 50 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xa25c0845a7f229721cf2d0026ce16c20c7117777
+   GMGN now: top 10 18.6% · bundlers 55.7% · snipers hold 0.0% · bots 61.7% · trap 3.4% · insiders/rats 1.7% · dev holds 0.0% · fresh 7.2% · holders 90
+   creator 0x7c85eaea: bought $461 · sold $325 · other launches 5363 · name/ticker "DeflationCoin" / DTC
+   buyers in the run (40 checked, $81554): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 33 · $77320 | EXPERIENCED wallets new to this coin 7 · $4233
+   X/Twitter: GMGN link Notickernowif/status/2138508612700192786
+   early snipers (first 3 blocks) 3 wallets $1004
+4. UPONLY · 8.32x (06:10 → high 06:11) · mc $4K → $30K · now 1.12x · vol $32K · 29 buyers · 12 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xce5f14062a6013e3e2e6d60f07273e79f9467777
+   GMGN now: top 10 6.3% · bundlers 4.3% · snipers hold 4.3% · bots 10.0% · trap 5.0% · insiders/rats 4.9% · dev holds 0.0% · fresh 0.0% · holders 32
+   creator 0x319555bc: bought $0 · sold $0 · other launches 1530 · name/ticker "UPONLY" / UPONLY
+   buyers in the run (29 checked, $16127): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $15668 | EXPERIENCED wallets new to this coin 4 · $459
+   X/Twitter: GMGN link Mateusz878787/status/2138517962848117246
+   early snipers (first 3 blocks) 2 wallets $1190
+5. ELMO · 5.76x (05:26 → high 05:49) · mc $4K → $24K · now 1.85x · vol $91K · 49 buyers · 1.1 h old · flap · CAUGHT: NO — refused at the buy checks — graduation route not verified (migrator 3) · 0x92cbbb1ed2e3d99138b7e4efedf50b483a497777
+   GMGN now: top 10 26.5% · bundlers 24.3% · snipers hold 0.0% · bots 50.5% · trap 5.6% · insiders/rats 0.0% · dev holds 0.0% · fresh 19.3% · holders 111
+   creator 0x0f934969: bought $621 · sold $0 · other launches 11020 · name/ticker "Burn and Burn" / ELMO
+   buyers in the run (40 checked, $46314): RETURNING (bought this coin before) 12 · $33843 — of them EXISTING HOLDERS adding while still holding 5 · $30254 | FRESH new wallets 25 · $12008 | EXPERIENCED wallets new to this coin 3 · $463
+   X/Twitter: GMGN link aryonserwin/status/2089000078002565628
+   early snipers (first 3 blocks) 4 wallets $1963
+
+finished 2026-12-31 06:23:04 UTC (exit 0)

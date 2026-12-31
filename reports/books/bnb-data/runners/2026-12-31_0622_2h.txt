@@ -1,0 +1,16 @@
+job bnb4633 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 2 12 · started 2026-12-31 06:25:18 UTC
+TOP 12 RUNNERS · last 2 h to 06:25 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 55
+1. UPONLY · 12.57x (05:26 → high 06:06) · mc $3K → $35K · now 12.39x · vol $64K · 63 buyers · 59 min old · flap · CAUGHT: NO — refused at the buy checks — graduation route not verified (migrator 3) · 0xf076c0e1051564aa06155cb6e9c0e191f6997777
+2. 丁末 · 12.50x (05:20 → high 05:22) · mc $3K → $42K · now 1.10x · vol $109K · 45 buyers · 1.1 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x3965ed655778775f9c372ee6ab8805f1051f7777
+3. 梯云纵 · 12.33x (05:15 → high 05:28) · mc $3K → $35K · now 12.33x · vol $49K · 204 buyers · 1.2 h old · flap · CAUGHT: NO — refused at the buy checks — graduation route not verified (migrator 3) · 0xb146acce4d53d7c0719fe997b6d2fd8e4ecc7777
+4. SUNCOIN · 12.32x (05:16 → high 05:18) · mc $3K → $35K · now 12.32x · vol $37K · 21 buyers · 1.1 h old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xfcc3e5a86c1d477b8c728f42fe52406f2d287777
+5. 火蝶 · 11.67x (05:15 → high 05:15) · mc $3K → $34K · now 1.22x · vol $45K · 38 buyers · 1.2 h old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x2bdaa9864d3b1b0c094caaf877edf0a5d6a47777
+6. 火球 · 11.04x (05:21 → high 05:25) · mc $3K → $34K · now 11.04x · vol $55K · 35 buyers · 1.1 h old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x966350300ffb8500a4fa33ce4866b93043a17777
+7. 丁未 · 10.62x (05:18 → high 05:19) · mc $3K → $34K · now 10.62x · vol $58K · 28 buyers · 1.1 h old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x8db150b0752d02d0cd5c5d952ebfcf666ca87777
+8. 火羊 · 9.97x (05:15 → high 05:16) · mc $3K → $35K · now 9.97x · vol $36K · 27 buyers · 1.2 h old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xffb1ccd23de0260c8c45dbfc480c0667b0ee7777
+9. UPONLY · 9.73x (05:15 → high 05:16) · mc $3K → $34K · now 9.73x · vol $25K · 25 buyers · 1.2 h old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x942ecd745caa5a8d72a8826b8200a839da297777
+10. 火羊 · 9.14x (05:15 → high 05:16) · mc $4K → $33K · now 0.93x · vol $54K · 44 buyers · 1.2 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000c741fbb9aa0a457777
+11. 一步登天 · 8.64x (04:34 → high 04:51) · mc $3K → $29K · now 1.69x · vol $95K · 63 buyers · 1.8 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca520000000000000000006f94653e2e51f87777
+12. DTC · 8.60x (05:32 → high 05:40) · mc $4K → $36K · now 1.69x · vol $168K · 71 buyers · 52 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xa25c0845a7f229721cf2d0026ce16c20c7117777
+
+finished 2026-12-31 06:25:22 UTC (exit 0)
