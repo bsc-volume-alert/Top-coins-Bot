@@ -1,0 +1,34 @@
+job bnb4791 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-31 22:22:33 UTC
+TOP 5 RUNNERS · last 1 h to 22:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 6
+1. 27金凤Return · 6.28x (21:22 → high 22:22) · mc $9K → $55K · now 6.28x · vol $20K · 124 buyers · 11.4 h old · v2 · CAUGHT: NO — signal refused — already bought 1 times today · 0xcd494c481755d433abf90a25e4e03d4a92707777
+   GMGN now: top 10 12.0% · bundlers 2.6% · snipers hold 0.0% · bots 2.6% · trap 19.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 8.2% · holders 40136
+   creator 0x90497450: bought $47 · sold $0 · other launches 5 · name/ticker "2027第一金凤标" / 27金凤Return
+   buyers in the run (40 checked, $6048): RETURNING (bought this coin before) 30 · $2911 — of them EXISTING HOLDERS adding while still holding 29 · $2589 | FRESH new wallets 0 · $0 | EXPERIENCED wallets new to this coin 10 · $3136
+   X/Twitter: GMGN link qt_swap · site [url] · telegram yes
+   early snipers (first 3 blocks) 2 wallets $48
+2. HOLD · 4.86x (21:47 → high 21:57) · mc $3K → $15K · now 2.94x · vol $15K · 20 buyers · 394.7 h old · flap · CAUGHT: PAPER — ×1 — momentum5 +$0.17 (high 1.32x, NEW WALLETS: 4 new wallets in the first 2 min (needs 10)) · 0x95c8f2b04dfd959b50963b86e0e235ad07397777
+   GMGN now: top 10 30.1% · bundlers 21.9% · snipers hold 11.5% · bots 49.1% · trap 15.8% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 54
+   creator 0x0e388b3f: bought $0 · sold $0 · other launches 21 · name/ticker "如果你拿不住 就不会富有" / HOLD
+   buyers in the run (20 checked, $8682): RETURNING (bought this coin before) 3 · $2759 — of them EXISTING HOLDERS adding while still holding 1 · $1643 | FRESH new wallets 15 · $5897 | EXPERIENCED wallets new to this coin 2 · $25
+   X/Twitter: GMGN link Gambla100x/status/2132803156115689664
+   early snipers (first 3 blocks) 0 wallets $0
+3. RUNED · 2.31x (21:23 → high 21:47) · mc $19K → $43K · now 2.31x · vol $13K · 23 buyers · 20.2 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x50644c40ab0b92323e77adcb3381c66f9af77777
+   GMGN now: top 10 28.7% · bundlers 8.9% · snipers hold 0.0% · bots 42.3% · trap 29.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.5% · holders 331
+   creator 0x112922ff: bought $75 · sold $0 · other launches 1 · name/ticker "RUNED" / RUNED
+   buyers in the run (23 checked, $9349): RETURNING (bought this coin before) 17 · $7186 — of them EXISTING HOLDERS adding while still holding 11 · $6283 | FRESH new wallets 4 · $1802 | EXPERIENCED wallets new to this coin 2 · $361
+   X/Twitter: GMGN link RunedBNB · site [url]
+   early snipers (first 3 blocks) 3 wallets $263
+4. GMP · 2.26x (22:11 → high 22:22) · mc $4K → $9K · now 1.66x · vol $6K · 31 buyers · 11 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca520000000000000000005052fd01eac1497777
+   GMGN now: top 10 22.9% · bundlers 13.8% · snipers hold 0.5% · bots 13.9% · trap 9.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.1% · holders 29
+   creator 0x2f243c1e: bought $92 · sold $0 · other launches 3 · name/ticker "Grok Manhattan Project" / GMP
+   buyers in the run (31 checked, $4213): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 22 · $3723 | EXPERIENCED wallets new to this coin 9 · $490
+   X/Twitter: GMGN link elonmusk/status/2138759186758684739 · site [url]
+   early snipers (first 3 blocks) 3 wallets $202
+5. FLV · 1.65x (21:33 → high 21:33) · mc $4K → $7K · now 0.88x · vol $10K · 22 buyers · 49 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x59b3e5d1082a6b3eeb4a8253986322d773007777
+   GMGN now: top 10 0.4% · bundlers 0.0% · snipers hold 0.0% · bots 0.2% · trap 0.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 5
+   creator 0x9ea1cab4: bought $463 · sold $0 · other launches 203 · name/ticker "漂浮月球车" / FLV
+   buyers in the run (22 checked, $5177): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 16 · $4239 | EXPERIENCED wallets new to this coin 6 · $938
+   X/Twitter: GMGN link Kalshi/status/2138750291688280545
+   early snipers (first 3 blocks) 2 wallets $464
+
+finished 2026-12-31 22:22:47 UTC (exit 0)
