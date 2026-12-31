@@ -1,0 +1,34 @@
+job bnb4743 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-31 17:25:45 UTC
+TOP 5 RUNNERS · last 4 h to 17:25 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 103
+1. 27金凤Return · 26.10x (13:56 → high 15:04) · mc $4K → $101K · now 25.03x · vol $78K · 334 buyers · 6.4 h old · v2 · CAUGHT: PAPER — ×1 — slow +$2.38 (high 2.48x, NEW WALLETS: new-wallet buying faded (0 new · $0 in 3 min) and the price is 20% off its high) · 0xcd494c481755d433abf90a25e4e03d4a92707777
+   GMGN now: top 10 40.3% · bundlers 3.0% · snipers hold 30.0% · bots 2.5% · trap 11.5% · insiders/rats 0.0% · dev holds 30.0% · fresh 5.5% · holders 24557
+   creator 0x90497450: bought $47 · sold $0 · other launches 5 · name/ticker "2027第一金凤标" / 27金凤Return
+   buyers in the run (40 checked, $11869): RETURNING (bought this coin before) 1 · $339 — of them EXISTING HOLDERS adding while still holding 1 · $339 | FRESH new wallets 20 · $9990 | EXPERIENCED wallets new to this coin 19 · $1540
+   X/Twitter: GMGN link qt_swap · site [url] · telegram yes
+   early snipers (first 3 blocks) 2 wallets $48
+2. 羊茅 · 23.84x (13:45 → high 14:05) · mc $3K → $66K · now 0.67x · vol $164K · 362 buyers · 3.7 h old · v2 · CAUGHT: PAPER — ×1 — momentum5+early $-0.16 (high 1.32x, NEW WALLETS: new-wallet buying faded (13 new · $319 in 3 min) and the price is 20% off its high) · 0x858fdd32e0cb69d6ba5c404da71c74e8f0bc7777
+   GMGN now: top 10 6.6% · bundlers 0.0% · snipers hold 0.0% · bots 0.3% · trap 1.3% · insiders/rats 0.1% · dev holds 0.0% · fresh 0.0% · holders 75
+   creator 0xf2485a66: bought $90 · sold $173 · other launches 1 · name/ticker "Yang Mao" / 羊茅
+   buyers in the run (40 checked, $14598): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $12337 | EXPERIENCED wallets new to this coin 15 · $2261
+   X/Twitter: GMGN link Edgargplt/status/2138628603579351236 · site [url]
+   early snipers (first 3 blocks) 4 wallets $275
+3. 大羊线 · 12.81x (16:49 → high 17:03) · mc $3K → $33K · now 12.81x · vol $66K · 56 buyers · 36 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xca52000000000000000000cb8c2ac0f507227777
+   GMGN now: top 10 15.9% · bundlers 5.0% · snipers hold 0.0% · bots 21.9% · trap 3.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 6.5% · holders 284
+   creator 0xdda020a8: bought $23 · sold $0 · other launches 247 · name/ticker "大阳线" / 大羊线
+   buyers in the run (40 checked, $35699): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 29 · $34859 | EXPERIENCED wallets new to this coin 11 · $840
+   X/Twitter: GMGN link i/status/2138678465671082139
+   early snipers (first 3 blocks) 1 wallets $23
+4. 开门红 · 12.53x (16:00 → high 16:09) · mc $3K → $34K · now 12.53x · vol $90K · 62 buyers · 1.4 h old · flap · CAUGHT: NO — refused at the buy checks — graduation route not verified (migrator 3) · 0xca52000000000000000000a3ae46326f20277777
+   GMGN now: top 10 18.7% · bundlers 3.8% · snipers hold 0.0% · bots 18.9% · trap 11.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 7.7% · holders 317
+   creator 0x72f015bf: bought $94 · sold $241 · other launches 1 · name/ticker "2027的第一个币" / 开门红
+   buyers in the run (40 checked, $36592): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $34785 | EXPERIENCED wallets new to this coin 15 · $1807
+   X/Twitter: GMGN link RedDoor2027
+   early snipers (first 3 blocks) 3 wallets $222
+5. 量子孙悟空 · 12.47x (13:33 → high 13:42) · mc $3K → $34K · now 12.47x · vol $27K · 38 buyers · 3.9 h old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xca520000000000000000002ed9339e74403a7777
+   GMGN now: top 10 20.5% · bundlers 23.1% · snipers hold 0.0% · bots 38.1% · trap 14.6% · insiders/rats 0.0% · dev holds 0.0% · fresh 15.2% · holders 188
+   creator 0xe84ffa92: bought $95 · sold $0 · other launches 1 · name/ticker "量子孙悟空" / 量子孙悟空
+   buyers in the run (38 checked, $17222): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $14801 | EXPERIENCED wallets new to this coin 13 · $2421
+   X/Twitter: GMGN link quantum_wukong · telegram yes
+   early snipers (first 3 blocks) 2 wallets $362
+
+finished 2026-12-31 17:26:08 UTC (exit 0)
