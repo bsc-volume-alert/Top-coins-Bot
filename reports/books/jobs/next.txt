@@ -1,1 +1,1 @@
-bnb4793 bnb_remote.mjs DB bnbrun 159.223.121.179 pxcheck.mjs 0x60175e4915 120
+bnb4794 bnb_remote.mjs DB bnbrun 159.223.121.179 pxcheck.mjs 0x655722498b0 120
