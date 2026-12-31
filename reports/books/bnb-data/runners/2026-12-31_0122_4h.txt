@@ -1,0 +1,34 @@
+job bnb4583 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2026-12-31 01:25:20 UTC
+TOP 5 RUNNERS · last 4 h to 01:25 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 55
+1. 福 · 12.53x (23:01 → high 23:25) · mc $3K → $41K · now 12.53x · vol $71K · 57 buyers · 2.4 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca520000000000000000009fe80651babd727777
+   GMGN now: top 10 19.2% · bundlers 8.0% · snipers hold 0.0% · bots 18.9% · trap 3.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 9.4% · holders 108
+   creator 0x70f16684: bought $92 · sold $0 · other launches 59 · name/ticker "福" / 福
+   buyers in the run (40 checked, $37883): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 33 · $35078 | EXPERIENCED wallets new to this coin 7 · $2805
+   X/Twitter: GMGN link ChinaDaily/status/2138409803621998694
+   early snipers (first 3 blocks) 3 wallets $534
+2. 20267 · 8.75x (01:09 → high 01:24) · mc $4K → $35K · now 8.75x · vol $87K · 55 buyers · 16 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xca52000000000000000000a1defdccdf10b97777
+   GMGN now: top 10 19.2% · bundlers 17.9% · snipers hold 0.3% · bots 53.4% · trap 15.1% · insiders/rats 3.0% · dev holds 0.0% · fresh 3.5% · holders 310
+   creator 0x9ea1cab4: bought $1423 · sold $0 · other launches 200 · name/ticker "20267" / 20267
+   buyers in the run (40 checked, $46468): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 32 · $42131 | EXPERIENCED wallets new to this coin 8 · $4337
+   X/Twitter: GMGN link binancezh/status/2138442280092795040
+   early snipers (first 3 blocks) 3 wallets $1528
+3. 羊头 · 8.08x (23:56 → high 01:24) · mc $3K → $24K · now 8.08x · vol $15K · 114 buyers · 61.1 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x7242cc6e7ee593e777f41691e69f27173ecf7777
+   GMGN now: top 10 18.9% · bundlers 0.0% · snipers hold 0.0% · bots 6.8% · trap 6.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 12.7% · holders 106578
+   creator 0x90497450: bought $342 · sold $0 · other launches 6 · name/ticker "羊头发射台" / 羊头
+   buyers in the run (40 checked, $3155): RETURNING (bought this coin before) 12 · $840 — of them EXISTING HOLDERS adding while still holding 12 · $840 | FRESH new wallets 3 · $283 | EXPERIENCED wallets new to this coin 25 · $2031
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 5 wallets $948
+4. Bibi · 7.37x (01:18 → high 01:20) · mc $3K → $20K · now 0.98x · vol $17K · 46 buyers · 7 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca520000000000000000009679a84998a8e67777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 7
+   creator 0xd46113cf: bought $33 · sold $0 · other launches 1 · name/ticker "Bibi" / Bibi
+   buyers in the run (40 checked, $7551): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 31 · $5761 | EXPERIENCED wallets new to this coin 9 · $1790
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 6 wallets $933
+5. 20267 · 6.69x (01:09 → high 01:20) · mc $3K → $22K · now 1.11x · vol $34K · 35 buyers · 16 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xabfc0f4cae4eea33c166ac4988e377deebe17777
+   GMGN now: top 10 13.1% · bundlers 0.0% · snipers hold 0.0% · bots 10.8% · trap 1.8% · insiders/rats 1.5% · dev holds 0.0% · fresh 0.0% · holders 61
+   creator 0xd54a2965: bought $712 · sold $0 · other launches 1087 · name/ticker "20267" / 20267
+   buyers in the run (35 checked, $17942): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 20 · $15800 | EXPERIENCED wallets new to this coin 15 · $2141
+   X/Twitter: GMGN link binancezh/status/2138442280092795040
+   early snipers (first 3 blocks) 1 wallets $712
+
+finished 2026-12-31 01:25:47 UTC (exit 0)
