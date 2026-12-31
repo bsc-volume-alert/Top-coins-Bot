@@ -1,0 +1,34 @@
+job bnb4601 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-31 03:22:05 UTC
+TOP 5 RUNNERS · last 1 h to 03:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 22
+1. 吉吉羊羊 · 5.61x (03:11 → high 03:14) · mc $3K → $19K · now 3.44x · vol $36K · 41 buyers · 10 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000f892f59b08407f7777
+   GMGN now: top 10 20.2% · bundlers 28.8% · snipers hold 0.0% · bots 40.1% · trap 1.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.2% · holders 116
+   creator 0x78929c49: bought $260 · sold $0 · other launches 545 · name/ticker "吉吉羊羊" / 吉吉羊羊
+   buyers in the run (40 checked, $19972): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 32 · $18270 | EXPERIENCED wallets new to this coin 8 · $1702
+   X/Twitter: GMGN link kenyarafiki/status/2138473158755901905 · site [url] 11/26 y@T.Lw :9pm qeb:/
+   early snipers (first 3 blocks) 4 wallets $918
+2. 大羊线 · 4.58x (02:31 → high 03:20) · mc $3K → $12K · now 2.91x · vol $30K · 50 buyers · 50 min old · flap · CAUGHT: NO — refused at the buy checks — graduation route not verified (migrator 3) · 0xca52000000000000000000f8a1db0bc477fa7777
+   GMGN now: top 10 20.4% · bundlers 15.2% · snipers hold 2.3% · bots 35.1% · trap 9.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 12.9% · holders 72
+   creator 0x2d5b6546: bought $75 · sold $0 · other launches 296 · name/ticker "大阳线" / 大羊线
+   buyers in the run (40 checked, $14160): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 28 · $13326 | EXPERIENCED wallets new to this coin 12 · $834
+   X/Twitter: GMGN link i/status/2138462931105051022
+   early snipers (first 3 blocks) 4 wallets $547
+3. 凑企鹅 · 4.54x (03:04 → high 03:14) · mc $3K → $15K · now 2.86x · vol $22K · 40 buyers · 18 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000380ee43045d2e17777
+   GMGN now: top 10 24.9% · bundlers 9.2% · snipers hold 0.1% · bots 39.9% · trap 16.1% · insiders/rats 1.5% · dev holds 0.0% · fresh 0.0% · holders 65
+   creator 0xb79a718c: bought $108 · sold $0 · other launches 46 · name/ticker "凑企鹅" / 凑企鹅
+   buyers in the run (40 checked, $12596): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 30 · $11361 | EXPERIENCED wallets new to this coin 10 · $1235
+   X/Twitter: GMGN link i/web/status/2110337496332824938 · site [url]
+   early snipers (first 3 blocks) 4 wallets $168
+4. 中国羊 · 3.61x (02:29 → high 02:30) · mc $3K → $12K · now 0.96x · vol $39K · 41 buyers · 53 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca520000000000000000007a1b33d63e28f87777
+   GMGN now: top 10 0.3% · bundlers 0.0% · snipers hold 0.0% · bots 0.2% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 20
+   creator 0x15aa39bc: bought $118 · sold $0 · other launches 96 · name/ticker "中国YOUNG" / 中国羊
+   buyers in the run (40 checked, $19884): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 32 · $18239 | EXPERIENCED wallets new to this coin 8 · $1645
+   X/Twitter: GMGN link HirokoLean32254/status/2138462463930900676 · site [url]
+   early snipers (first 3 blocks) 2 wallets $280
+5. 施工羊 · 3.44x (02:49 → high 02:51) · mc $3K → $11K · now 1.04x · vol $29K · 31 buyers · 32 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000a3d6c83e97122d7777
+   GMGN now: top 10 4.1% · bundlers 0.0% · snipers hold 0.0% · bots 2.1% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 13
+   creator 0xaa8450f7: bought $71 · sold $0 · other launches 5625 · name/ticker "2027施工羊" / 施工羊
+   buyers in the run (31 checked, $14896): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $14084 | EXPERIENCED wallets new to this coin 7 · $811
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 4 wallets $291
+
+finished 2026-12-31 03:22:18 UTC (exit 0)
