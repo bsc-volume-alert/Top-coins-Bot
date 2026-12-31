@@ -1,0 +1,16 @@
+job bnb4781 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2026-12-31 21:22:56 UTC
+TOP 5 RUNNERS · last 1 h to 21:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 2
+1. 无为 · 2.32x (20:23 → high 21:13) · mc $10K → $22K · now 2.01x · vol $6K · 28 buyers · 200.3 h old · v2 · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0x60175e49155720c9bb229fdf366bd73fadca7777
+   GMGN now: top 10 32.1% · bundlers 7.6% · snipers hold 0.0% · bots 32.7% · trap 9.3% · insiders/rats 0.3% · dev holds 0.0% · fresh 8.6% · holders 454
+   creator 0xc1dc1500: bought $452 · sold $0 · other launches 1974 · name/ticker "you're going to get rich by do" / 无为
+   buyers in the run (28 checked, $3791): RETURNING (bought this coin before) 18 · $2453 — of them EXISTING HOLDERS adding while still holding 15 · $2057 | FRESH new wallets 1 · $138 | EXPERIENCED wallets new to this coin 9 · $1200
+   X/Twitter: GMGN link DoingNothingBSC
+   early snipers (first 3 blocks) 1 wallets $452
+2. Optimi · 2.04x (20:22 → high 20:31) · mc $11K → $23K · now 0.97x · vol $38K · 33 buyers · 1.6 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca520000000000000000001212ee360046a87777
+   GMGN now: top 10 25.6% · bundlers 6.5% · snipers hold 0.0% · bots 22.5% · trap 1.5% · insiders/rats 0.0% · dev holds 0.0% · fresh 8.5% · holders 132
+   creator 0x9e649898: bought $99 · sold $35 · other launches 568 · name/ticker "Optimi" / Optimi
+   buyers in the run (33 checked, $19283): RETURNING (bought this coin before) 20 · $17642 — of them EXISTING HOLDERS adding while still holding 13 · $16522 | FRESH new wallets 11 · $1614 | EXPERIENCED wallets new to this coin 2 · $28
+   X/Twitter: GMGN link elonmusk/status/2138723985147982294
+   early snipers (first 3 blocks) 1 wallets $99
+
+finished 2026-12-31 21:23:12 UTC (exit 0)
