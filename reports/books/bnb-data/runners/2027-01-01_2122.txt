@@ -1,0 +1,22 @@
+job bnb5021 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2027-01-01 21:21:49 UTC
+TOP 5 RUNNERS · last 1 h to 21:21 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 3
+1. BFG · 8.05x (20:35 → high 20:39) · mc $3K → $22K · now 0.94x · vol $25K · 40 buyers · 47 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x939f56a3e5063570d1fea3e874f6731b61b27777
+   GMGN now: top 10 0.8% · bundlers 0.0% · snipers hold 8.5% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 10
+   creator 0xc80994dc: bought $88 · sold $0 · other launches 1 · name/ticker "BINANCE FIRE GOAT" / BFG
+   buyers in the run (40 checked, $13079): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 33 · $11228 | EXPERIENCED wallets new to this coin 7 · $1851
+   X/Twitter: GMGN link BINANCEFIREGOAT
+   early snipers (first 3 blocks) 5 wallets $1830
+2. TST · 3.49x (20:27 → high 20:27) · mc $3K → $9K · now 0.94x · vol $9K · 20 buyers · 54 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x80955a3d62d1705ddc95d058fcb7496f9d7a7777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 1
+   creator 0xd25a8af2: bought $82 · sold $0 · other launches 1 · name/ticker "TST" / TST
+   buyers in the run (20 checked, $4670): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 4 · $2168 | EXPERIENCED wallets new to this coin 16 · $2502
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 5 wallets $1422
+3. MTTS180 · 3.09x (20:40 → high 20:47) · mc $3K → $10K · now 1.14x · vol $12K · 29 buyers · 56.3 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000cacb5515b23bf77777
+   GMGN now: top 10 6.2% · bundlers 0.0% · snipers hold 0.0% · bots 3.3% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 9
+   creator 0x1b9d8fc9: bought $551 · sold $538 · other launches 2095 · name/ticker "Moore Threads Technology" / MTTS180
+   buyers in the run (29 checked, $6080): RETURNING (bought this coin before) 4 · $3734 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 17 · $2058 | EXPERIENCED wallets new to this coin 8 · $289
+   X/Twitter: GMGN link lifan690/status/2138260338659528916 · site [url]
+   early snipers (first 3 blocks) 1 wallets $551
+
+finished 2027-01-01 21:21:57 UTC (exit 0)
