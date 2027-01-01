@@ -1,0 +1,34 @@
+job bnb4862 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2027-01-01 05:23:42 UTC
+TOP 5 RUNNERS · last 4 h to 05:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 70
+1. MOONCOIN · 12.66x (02:08 → high 02:18) · mc $3K → $34K · now 12.66x · vol $57K · 59 buyers · 3.3 h old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xca52000000000000000000daad25e5864a497777
+   GMGN now: top 10 14.4% · bundlers 1.0% · snipers hold 0.0% · bots 13.2% · trap 11.1% · insiders/rats 0.6% · dev holds 0.0% · fresh 4.5% · holders 414
+   creator 0xe2932b9d: bought $65 · sold $0 · other launches 571 · name/ticker "BINANCE TO THE MOON" / MOONCOIN
+   buyers in the run (40 checked, $30311): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 29 · $29123 | EXPERIENCED wallets new to this coin 11 · $1188
+   X/Twitter: GMGN link heyibinance/status/2138818871780155832
+   early snipers (first 3 blocks) 2 wallets $75
+2. TITANCOIN · 9.92x (04:48 → high 05:05) · mc $4K → $41K · now 3.63x · vol $129K · 56 buyers · 36 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000603998fa7713477777
+   GMGN now: top 10 27.2% · bundlers 19.0% · snipers hold 1.0% · bots 20.8% · trap 11.0% · insiders/rats 0.1% · dev holds 0.0% · fresh 2.4% · holders 166
+   creator 0xc694bc91: bought $139 · sold $0 · other launches 3822 · name/ticker "TITANCOIN" / TITANCOIN
+   buyers in the run (40 checked, $64107): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 29 · $61287 | EXPERIENCED wallets new to this coin 11 · $2820
+   X/Twitter: GMGN link lifan690/status/2138859732714893566 · site [url]
+   early snipers (first 3 blocks) 6 wallets $2502
+3. Dragonfly · 9.31x (04:40 → high 05:00) · mc $4K → $38K · now 5.76x · vol $141K · 76 buyers · 43 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000a4459a1883425c7777
+   GMGN now: top 10 18.4% · bundlers 15.0% · snipers hold 0.0% · bots 35.1% · trap 4.1% · insiders/rats 0.1% · dev holds 0.0% · fresh 4.5% · holders 279
+   creator 0xc5d97890: bought $139 · sold $0 · other launches 173 · name/ticker "Journey to Titan" / Dragonfly
+   buyers in the run (40 checked, $67684): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 31 · $64911 | EXPERIENCED wallets new to this coin 9 · $2773
+   X/Twitter: GMGN link BSCSBTI_/status/2138857958872408502 · site [url]
+   early snipers (first 3 blocks) 6 wallets $541
+4. BIBI · 9.12x (03:32 → high 03:34) · mc $3K → $24K · now 0.96x · vol $20K · 46 buyers · 1.8 h old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca5200000000000000000033766aa9709dd97777
+   GMGN now: top 10 0.1% · bundlers 0.0% · snipers hold 9.5% · bots 0.1% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 2
+   creator 0x778fa2d5: bought $44 · sold $0 · other launches 1 · name/ticker "BIBI" / BIBI
+   buyers in the run (40 checked, $8458): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $6101 | EXPERIENCED wallets new to this coin 15 · $2357
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 3 wallets $862
+5. 黑洞 · 8.66x (04:28 → high 05:13) · mc $3K → $29K · now 7.56x · vol $65K · 51 buyers · 56 min old · flap · CAUGHT: NO — refused at the buy checks — graduation route not verified (migrator 3) · 0x1744548e6fd3c2d44999dc34bb55bedd31bc7777
+   GMGN now: top 10 14.1% · bundlers 6.1% · snipers hold 3.0% · bots 16.9% · trap 2.5% · insiders/rats 0.2% · dev holds 0.0% · fresh 7.3% · holders 300
+   creator 0x3d7e9990: bought $836 · sold $0 · other launches 1 · name/ticker "BURN 原班人马再度出山，打造黑洞" / 黑洞
+   buyers in the run (40 checked, $34728): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $33242 | EXPERIENCED wallets new to this coin 16 · $1485
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 9 wallets $2507
+
+finished 2027-01-01 05:23:56 UTC (exit 0)

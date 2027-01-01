@@ -1,0 +1,34 @@
+job bnb4861 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2027-01-01 05:22:20 UTC
+TOP 5 RUNNERS · last 1 h to 05:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 17
+1. TITANCOIN · 9.92x (04:48 → high 05:05) · mc $4K → $41K · now 3.52x · vol $128K · 56 buyers · 34 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000603998fa7713477777
+   GMGN now: top 10 27.0% · bundlers 18.3% · snipers hold 1.0% · bots 20.4% · trap 10.9% · insiders/rats 0.1% · dev holds 0.0% · fresh 2.4% · holders 167
+   creator 0xc694bc91: bought $139 · sold $0 · other launches 3822 · name/ticker "TITANCOIN" / TITANCOIN
+   buyers in the run (40 checked, $63888): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 29 · $61068 | EXPERIENCED wallets new to this coin 11 · $2820
+   X/Twitter: GMGN link lifan690/status/2138859732714893566 · site [url]
+   early snipers (first 3 blocks) 6 wallets $2502
+2. Dragonfly · 9.31x (04:40 → high 05:00) · mc $4K → $38K · now 5.64x · vol $141K · 76 buyers · 41 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000a4459a1883425c7777
+   GMGN now: top 10 18.1% · bundlers 15.0% · snipers hold 0.0% · bots 35.0% · trap 3.6% · insiders/rats 0.1% · dev holds 0.0% · fresh 4.5% · holders 282
+   creator 0xc5d97890: bought $139 · sold $0 · other launches 173 · name/ticker "Journey to Titan" / Dragonfly
+   buyers in the run (40 checked, $67481): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 31 · $64708 | EXPERIENCED wallets new to this coin 9 · $2773
+   X/Twitter: GMGN link BSCSBTI_/status/2138857958872408502 · site [url]
+   early snipers (first 3 blocks) 6 wallets $541
+3. 黑洞 · 8.66x (04:28 → high 05:13) · mc $3K → $29K · now 7.70x · vol $64K · 48 buyers · 54 min old · flap · CAUGHT: NO — refused at the buy checks — graduation route not verified (migrator 3) · 0x1744548e6fd3c2d44999dc34bb55bedd31bc7777
+   GMGN now: top 10 14.1% · bundlers 6.0% · snipers hold 3.0% · bots 16.9% · trap 2.5% · insiders/rats 0.2% · dev holds 0.0% · fresh 7.8% · holders 298
+   creator 0x3d7e9990: bought $836 · sold $0 · other launches 1 · name/ticker "BURN 原班人马再度出山，打造黑洞" / 黑洞
+   buyers in the run (40 checked, $34420): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $32935 | EXPERIENCED wallets new to this coin 16 · $1485
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 9 wallets $2507
+4. SaturnCoin · 6.58x (05:10 → high 05:15) · mc $3K → $17K · now 2.11x · vol $55K · 54 buyers · 12 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xca52000000000000000000271706cb78232e7777
+   GMGN now: top 10 18.3% · bundlers 8.8% · snipers hold 6.7% · bots 16.7% · trap 6.2% · insiders/rats 0.4% · dev holds 0.0% · fresh 1.6% · holders 81
+   creator 0xd3670d71: bought $0 · sold $0 · other launches 12 · name/ticker "SaturnCoin" / SaturnCoin
+   buyers in the run (40 checked, $26335): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $24772 | EXPERIENCED wallets new to this coin 13 · $1563
+   X/Twitter: GMGN link sstreetmemes/status/2138865382630764748
+   early snipers (first 3 blocks) 3 wallets $341
+5. TITANCOIN · 2.70x (04:41 → high 04:58) · mc $4K → $11K · now 1.14x · vol $38K · 34 buyers · 41 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000ffae5b2dd6f3467777
+   GMGN now: top 10 6.9% · bundlers 0.0% · snipers hold 0.0% · bots 3.4% · trap 1.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.5% · holders 28
+   creator 0x3281b428: bought $121 · sold $0 · other launches 13 · name/ticker "Journey to TITAN" / TITANCOIN
+   buyers in the run (34 checked, $19305): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $18004 | EXPERIENCED wallets new to this coin 9 · $1302
+   X/Twitter: GMGN link BSCSBTI_/status/2138857958872408502 · site [url]
+   early snipers (first 3 blocks) 6 wallets $524
+
+finished 2027-01-01 05:22:36 UTC (exit 0)
