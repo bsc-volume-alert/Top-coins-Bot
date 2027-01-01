@@ -1,0 +1,34 @@
+job bnb4902 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2027-01-01 09:23:52 UTC
+TOP 5 RUNNERS · last 4 h to 09:23 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 85
+1. 中国人能飞 · 12.83x (08:50 → high 09:13) · mc $3K → $36K · now 8.51x · vol $17K · 146 buyers · 33 min old · v2 · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x341bded82c4920e404ef83a159ccb77723137777
+   GMGN now: top 10 29.1% · bundlers 27.3% · snipers hold 23.7% · bots 20.1% · trap 11.6% · insiders/rats 0.0% · dev holds 0.0% · fresh 8.1% · holders 222
+   creator 0xa2664ceb: bought $233 · sold $0 · other launches 103 · name/ticker "中国人能飞火箭" / 中国人能飞
+   buyers in the run (40 checked, $3760): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 3 · $692 | EXPERIENCED wallets new to this coin 37 · $3068
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 9 wallets $1351
+2. 向上羊 · 11.02x (06:59 → high 08:07) · mc $3K → $30K · now 4.73x · vol $53K · 192 buyers · 2.4 h old · v2 · CAUGHT: PAPER — ×1 — slow $-0.30 (high 1.04x, NEW WALLETS: new-wallet buying faded (20 new · $785 in 3 min) and the price is under our buy) · 0x694586c2599285ba42cd141fe654493113e27777
+   GMGN now: top 10 14.5% · bundlers 6.2% · snipers hold 6.6% · bots 7.2% · trap 28.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 7.5% · holders 994
+   creator 0xaaaaab5a: bought $1193 · sold $425 · other launches 1 · name/ticker "嘴角一直向上羊" / 向上羊
+   buyers in the run (40 checked, $19197): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $18245 | EXPERIENCED wallets new to this coin 16 · $952
+   X/Twitter: GMGN link XsyBsc/status/2138892666641510658
+   early snipers (first 3 blocks) 8 wallets $2058
+3. GMC · 9.27x (07:01 → high 07:35) · mc $4K → $34K · now 1.55x · vol $154K · 65 buyers · 2.4 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000f2a8c862b17a727777
+   GMGN now: top 10 13.1% · bundlers 2.4% · snipers hold 0.3% · bots 2.1% · trap 0.3% · insiders/rats 0.1% · dev holds 0.0% · fresh 2.7% · holders 163
+   creator 0xc694bc91: bought $139 · sold $0 · other launches 3825 · name/ticker "Greatest Meme Coin" / GMC
+   buyers in the run (40 checked, $71158): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $68112 | EXPERIENCED wallets new to this coin 13 · $3046
+   X/Twitter: GMGN link lifan690/status/2138893288002502801 · site [url]
+   early snipers (first 3 blocks) 6 wallets $1559
+4. 艾克 · 8.50x (08:12 → high 08:41) · mc $4K → $31K · now 4.21x · vol $150K · 72 buyers · 1.2 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca520000000000000000001d3150c558464a7777
+   GMGN now: top 10 23.3% · bundlers 18.8% · snipers hold 0.0% · bots 30.1% · trap 1.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.6% · holders 162
+   creator 0x616623fb: bought $462 · sold $0 · other launches 91 · name/ticker "Ekko" / 艾克
+   buyers in the run (40 checked, $67034): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 28 · $64014 | EXPERIENCED wallets new to this coin 12 · $3020
+   X/Twitter: GMGN link Zeeko__Dev/status/2138911259856695546 · site [url]
+   early snipers (first 3 blocks) 1 wallets $462
+5. 雪球🔥🔥🔥🔥🔥 · 8.12x (08:49 → high 09:21) · mc $4K → $32K · now 7.92x · vol $49K · 50 buyers · 35 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x41de860ee77fd9210d8e206bb35fa4e6fc187777
+   GMGN now: top 10 16.2% · bundlers 12.8% · snipers hold 2.7% · bots 18.0% · trap 7.6% · insiders/rats 2.5% · dev holds 0.0% · fresh 15.8% · holders 2351
+   creator 0x89c95746: bought $1435 · sold $0 · other launches 3 · name/ticker "既然巅峰留不住，那就重走来时路" / 雪球🔥🔥🔥🔥🔥
+   buyers in the run (40 checked, $26255): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $23080 | EXPERIENCED wallets new to this coin 14 · $3175
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 6 wallets $3232
+
+finished 2027-01-01 09:24:08 UTC (exit 0)
