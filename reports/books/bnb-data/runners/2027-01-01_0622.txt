@@ -1,0 +1,34 @@
+job bnb4871 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2027-01-01 06:22:43 UTC
+TOP 5 RUNNERS · last 1 h to 06:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 20
+1. GOAT · 6.29x (05:52 → high 05:59) · mc $4K → $23K · now 1.86x · vol $69K · 57 buyers · 31 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000fc3447e849b4077777
+   GMGN now: top 10 14.7% · bundlers 4.6% · snipers hold 0.0% · bots 13.2% · trap 2.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.9% · holders 86
+   creator 0xfa760c36: bought $139 · sold $0 · other launches 106 · name/ticker "Goatcoin" / GOAT
+   buyers in the run (40 checked, $34617): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 29 · $32704 | EXPERIENCED wallets new to this coin 11 · $1913
+   X/Twitter: GMGN link droidskiii/status/2138875330496770415 · site [url]
+   early snipers (first 3 blocks) 2 wallets $159
+2. SaturnCoin · 6.24x (05:22 → high 05:56) · mc $5K → $34K · now 6.24x · vol $40K · 52 buyers · 1.2 h old · flap · CAUGHT: NO — refused at the buy checks — graduation route not verified (migrator 3) · 0xca52000000000000000000271706cb78232e7777
+   GMGN now: top 10 20.5% · bundlers 18.1% · snipers hold 0.0% · bots 40.5% · trap 11.2% · insiders/rats 0.4% · dev holds 0.0% · fresh 6.7% · holders 305
+   creator 0xd3670d71: bought $0 · sold $0 · other launches 12 · name/ticker "SaturnCoin" / SaturnCoin
+   buyers in the run (40 checked, $21738): RETURNING (bought this coin before) 28 · $20313 — of them EXISTING HOLDERS adding while still holding 15 · $16514 | FRESH new wallets 9 · $1021 | EXPERIENCED wallets new to this coin 3 · $404
+   X/Twitter: GMGN link sstreetmemes/status/2138871331227939152
+   early snipers (first 3 blocks) 3 wallets $341
+3. 萌趣羊羊 · 3.81x (06:08 → high 06:08) · mc $4K → $13K · now 1.02x · vol $34K · 28 buyers · 15 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000380fe3af5db9e37777
+   GMGN now: top 10 5.9% · bundlers 1.9% · snipers hold 2.0% · bots 3.7% · trap 0.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.1% · holders 31
+   creator 0x637a155b: bought $296 · sold $58 · other launches 4048 · name/ticker "萌趣羊羊" / 萌趣羊羊
+   buyers in the run (28 checked, $17400): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $15933 | EXPERIENCED wallets new to this coin 10 · $1467
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 2 wallets $316
+4. 豆沙包 · 3.22x (05:39 → high 05:42) · mc $3K → $11K · now 1.01x · vol $32K · 43 buyers · 43 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000a68d90a7b9b7387777
+   GMGN now: top 10 3.6% · bundlers 1.4% · snipers hold 0.0% · bots 3.2% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 19
+   creator 0xb5faa812: bought $129 · sold $0 · other launches 1490 · name/ticker "豆沙包" / 豆沙包
+   buyers in the run (40 checked, $16318): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $13635 | EXPERIENCED wallets new to this coin 13 · $2683
+   X/Twitter: GMGN link CZCARBSC/status/2138872654052667440 · site [url]
+   early snipers (first 3 blocks) 4 wallets $471
+5. 太空蝴蝶 · 2.93x (05:25 → high 05:37) · mc $6K → $16K · now 0.71x · vol $34K · 44 buyers · 1.8 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000668d575bb2a6107777
+   GMGN now: top 10 9.7% · bundlers 2.9% · snipers hold 0.0% · bots 5.7% · trap 1.4% · insiders/rats 0.2% · dev holds 0.0% · fresh 0.0% · holders 38
+   creator 0x935bbbd0: bought $139 · sold $0 · other launches 5158 · name/ticker "太空蝴蝶" / 太空蝴蝶
+   buyers in the run (40 checked, $16389): RETURNING (bought this coin before) 18 · $12359 — of them EXISTING HOLDERS adding while still holding 12 · $10617 | FRESH new wallets 15 · $3397 | EXPERIENCED wallets new to this coin 7 · $633
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 2 wallets $415
+
+finished 2027-01-01 06:22:55 UTC (exit 0)
