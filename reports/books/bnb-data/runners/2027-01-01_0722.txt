@@ -1,0 +1,34 @@
+job bnb4881 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2027-01-01 07:22:53 UTC
+TOP 5 RUNNERS · last 1 h to 07:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 24
+1. GMC · 9.16x (07:01 → high 07:14) · mc $4K → $33K · now 5.82x · vol $103K · 58 buyers · 22 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000f2a8c862b17a727777
+   GMGN now: top 10 17.6% · bundlers 12.2% · snipers hold 0.3% · bots 15.8% · trap 2.5% · insiders/rats 0.2% · dev holds 0.0% · fresh 5.7% · holders 315
+   creator 0xc694bc91: bought $139 · sold $0 · other launches 3824 · name/ticker "Greatest Meme Coin" / GMC
+   buyers in the run (40 checked, $50637): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $47795 | EXPERIENCED wallets new to this coin 13 · $2843
+   X/Twitter: GMGN link lifan690/status/2138893288002502801 · site [url]
+   early snipers (first 3 blocks) 6 wallets $1559
+2. 向上羊 · 8.57x (06:59 → high 07:02) · mc $3K → $23K · now 7.02x · vol $27K · 45 buyers · 24 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x694586c2599285ba42cd141fe654493113e27777
+   GMGN now: top 10 15.2% · bundlers 8.3% · snipers hold 8.6% · bots 9.3% · trap 28.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 7.5% · holders 167
+   creator 0xaaaaab5a: bought $1190 · sold $303 · other launches 1 · name/ticker "嘴角一直向上羊" / 向上羊
+   buyers in the run (40 checked, $15343): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $14391 | EXPERIENCED wallets new to this coin 16 · $952
+   X/Twitter: GMGN link XsyBsc/status/2138892666641510658
+   early snipers (first 3 blocks) 8 wallets $2058
+3. 火星城 · 6.65x (06:32 → high 06:35) · mc $4K → $27K · now 1.32x · vol $67K · 55 buyers · 50 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000b6201c817cad647777
+   GMGN now: top 10 11.7% · bundlers 4.9% · snipers hold 1.4% · bots 2.9% · trap 0.5% · insiders/rats 0.1% · dev holds 0.0% · fresh 0.2% · holders 74
+   creator 0x2d5b6546: bought $74 · sold $0 · other launches 370 · name/ticker "火星城" / 火星城
+   buyers in the run (40 checked, $32600): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $30892 | EXPERIENCED wallets new to this coin 15 · $1708
+   X/Twitter: GMGN link elonmusk/status/2138886033399767275
+   early snipers (first 3 blocks) 2 wallets $558
+4. 燃烧狗 · 6.10x (06:24 → high 06:58) · mc $3K → $21K · now 2.65x · vol $45K · 47 buyers · 58 min old · flap · CAUGHT: NO — refused at the buy checks — graduation route not verified (migrator 3) · 0x57dbbe717863b3ee1441decd534d0ae143907777
+   GMGN now: top 10 13.7% · bundlers 8.4% · snipers hold 4.7% · bots 9.1% · trap 2.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 5.6% · holders 173
+   creator 0x81abf3a8: bought $923 · sold $0 · other launches 1 · name/ticker "燃烧狗原班人马，重现辉煌" / 燃烧狗
+   buyers in the run (40 checked, $23520): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 25 · $21835 | EXPERIENCED wallets new to this coin 15 · $1686
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 9 wallets $2390
+5. MarsCity · 6.08x (06:33 → high 06:41) · mc $4K → $26K · now 1.15x · vol $99K · 51 buyers · 50 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000a186e23c0a13a27777
+   GMGN now: top 10 7.1% · bundlers 1.6% · snipers hold 0.0% · bots 2.9% · trap 0.8% · insiders/rats 0.1% · dev holds 0.0% · fresh 1.6% · holders 75
+   creator 0x637a155b: bought $284 · sold $35 · other launches 4053 · name/ticker "MarsCity" / MarsCity
+   buyers in the run (40 checked, $48863): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 28 · $46037 | EXPERIENCED wallets new to this coin 12 · $2826
+   X/Twitter: GMGN link elonmusk/status/2138886033399767275 · site [url]
+   early snipers (first 3 blocks) 2 wallets $651
+
+finished 2027-01-01 07:23:27 UTC (exit 0)
