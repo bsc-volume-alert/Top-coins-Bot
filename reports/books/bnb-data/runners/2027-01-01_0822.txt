@@ -1,0 +1,34 @@
+job bnb4891 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2027-01-01 08:22:08 UTC
+TOP 5 RUNNERS · last 1 h to 08:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 28
+1. Ekko · 6.24x (08:13 → high 08:18) · mc $4K → $22K · now 1.58x · vol $46K · 47 buyers · 8 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca520000000000000000006482c882d6c1697777
+   GMGN now: top 10 13.6% · bundlers 6.2% · snipers hold 0.0% · bots 7.4% · trap 0.2% · insiders/rats 0.2% · dev holds 0.0% · fresh 1.1% · holders 55
+   creator 0x40858476: bought $348 · sold $0 · other launches 29 · name/ticker "艾克" / Ekko
+   buyers in the run (40 checked, $23118): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $21654 | EXPERIENCED wallets new to this coin 13 · $1464
+   X/Twitter: GMGN link Zeeko__Dev/status/2138911259856695546 · site [url]
+   early snipers (first 3 blocks) 3 wallets $576
+2. TashiDelek · 6.03x (07:33 → high 08:11) · mc $3K → $16K · now 4.14x · vol $42K · 50 buyers · 49 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xca52000000000000000000585f59f457ef457777
+   GMGN now: top 10 20.0% · bundlers 17.2% · snipers hold 0.4% · bots 39.9% · trap 5.9% · insiders/rats 0.0% · dev holds 0.0% · fresh 7.4% · holders 142
+   creator 0x9c71d32c: bought $139 · sold $214 · other launches 13 · name/ticker "Tashi Delek" / TashiDelek
+   buyers in the run (40 checked, $21889): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $20216 | EXPERIENCED wallets new to this coin 16 · $1673
+   X/Twitter: GMGN link i/web/status/2138901442274705868
+   early snipers (first 3 blocks) 10 wallets $2048
+3. 艾克 · 5.45x (08:12 → high 08:19) · mc $4K → $20K · now 1.66x · vol $39K · 40 buyers · 9 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca520000000000000000001d3150c558464a7777
+   GMGN now: top 10 18.0% · bundlers 18.1% · snipers hold 0.0% · bots 19.0% · trap 0.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.0% · holders 83
+   creator 0x616623fb: bought $462 · sold $0 · other launches 84 · name/ticker "Ekko" / 艾克
+   buyers in the run (40 checked, $21215): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 28 · $19238 | EXPERIENCED wallets new to this coin 12 · $1977
+   X/Twitter: GMGN link Zeeko__Dev/status/2138911259856695546 · site [url]
+   early snipers (first 3 blocks) 1 wallets $462
+4. 齐夏 · 4.60x (08:21 → high 08:21) · mc $4K → $16K · now 4.89x · vol $18K · 27 buyers · 0 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000836fc2d907e0ed7777
+   GMGN now: top 10 20.2% · bundlers 49.2% · snipers hold 24.3% · bots 55.8% · trap 1.1% · insiders/rats 1.1% · dev holds 0.0% · fresh 14.1% · holders 143
+   creator 0xc16cfb3a: bought $324 · sold $0 · other launches 22 · name/ticker "齐夏" / 齐夏
+   buyers in the run (33 checked, $17967): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 23 · $16366 | EXPERIENCED wallets new to this coin 10 · $1601
+   X/Twitter: GMGN link Maks21420479/status/2138913522142863549 · site [url]
+   early snipers (first 3 blocks) 1 wallets $324
+5. DESCIHUB · 3.99x (08:20 → high 08:21) · mc $3K → $13K · now 1.99x · vol $18K · 38 buyers · 1 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x3cc72d3d0229795b4c19da53daba9bfe7c717777
+   GMGN now: top 10 16.7% · bundlers 24.5% · snipers hold 31.2% · bots 31.4% · trap 2.1% · insiders/rats 2.1% · dev holds 0.0% · fresh 4.0% · holders 62
+   creator 0x90497450: bought $695 · sold $0 · other launches 7 · name/ticker "DeSciHub" / DESCIHUB
+   buyers in the run (39 checked, $10091): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $9246 | EXPERIENCED wallets new to this coin 15 · $845
+   X/Twitter: GMGN link DeSciHub_ · site [url]
+   early snipers (first 3 blocks) 11 wallets $1419
+
+finished 2027-01-01 08:22:37 UTC (exit 0)
