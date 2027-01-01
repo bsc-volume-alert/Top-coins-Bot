@@ -1,0 +1,34 @@
+job bnb4951 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2027-01-01 14:22:51 UTC
+TOP 5 RUNNERS · last 1 h to 14:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 20
+1. MUTANT · 22.55x (13:38 → high 14:05) · mc $3K → $61K · now 3.44x · vol $210K · 853 buyers · 44 min old · v2 · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x0573baaf45e23c343ec21b6dc1c907df0c457777
+   GMGN now: top 10 20.3% · bundlers 1.8% · snipers hold 0.0% · bots 19.0% · trap 2.9% · insiders/rats 0.8% · dev holds 0.0% · fresh 2.1% · holders 232
+   creator 0x71a8d3c8: bought $60 · sold $128 · other launches 1 · name/ticker "MUTANT" / MUTANT
+   buyers in the run (40 checked, $21608): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 27 · $20412 | EXPERIENCED wallets new to this coin 13 · $1196
+   X/Twitter: GMGN link USEMUTANT/status/2138992377100427522 · site [url]
+   early snipers (first 3 blocks) 4 wallets $259
+2. SATUR · 10.83x (14:00 → high 14:17) · mc $3K → $30K · now 1.24x · vol $78K · 269 buyers · 22 min old · v2 · CAUGHT: PAPER — ×1 — momentum5+early $-0.42 (high 1.25x, NEW WALLETS: 2 new wallets in the first 2 min (needs 10)) · 0xe233f71da18808f06e3b2203f8b4c4d1cd407777
+   GMGN now: top 10 15.7% · bundlers 0.3% · snipers hold 0.0% · bots 3.8% · trap 3.4% · insiders/rats 0.8% · dev holds 0.0% · fresh 2.3% · holders 129
+   creator 0xe463cc81: bought $0 · sold $0 · other launches 1 · name/ticker "satur.fun" / SATUR
+   buyers in the run (40 checked, $21349): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 31 · $20617 | EXPERIENCED wallets new to this coin 9 · $732
+   X/Twitter: GMGN link satur_fun · site [url]
+   early snipers (first 3 blocks) 1 wallets $579
+3. 元铢 · 4.29x (13:28 → high 13:36) · mc $4K → $16K · now 1.13x · vol $52K · 51 buyers · 54 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca5200000000000000000085a438409181df7777
+   GMGN now: top 10 9.5% · bundlers 8.9% · snipers hold 0.0% · bots 12.7% · trap 2.1% · insiders/rats 0.5% · dev holds 0.0% · fresh 0.1% · holders 43
+   creator 0xc1dc1500: bought $451 · sold $0 · other launches 1998 · name/ticker "元铢" / 元铢
+   buyers in the run (40 checked, $25653): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 32 · $23576 | EXPERIENCED wallets new to this coin 8 · $2077
+   X/Twitter: GMGN link Oringold_/status/2138990717875916998
+   early snipers (first 3 blocks) 1 wallets $451
+4. 豹豹 · 2.86x (13:30 → high 13:31) · mc $4K → $11K · now 0.85x · vol $21K · 25 buyers · 52 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca52000000000000000000e8de41117f108f7777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 0.9% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 4
+   creator 0xaf9b23cd: bought $550 · sold $0 · other launches 197 · name/ticker "豹豹" / 豹豹
+   buyers in the run (25 checked, $10619): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 18 · $9457 | EXPERIENCED wallets new to this coin 7 · $1162
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 3 wallets $1457
+5. satur · 2.85x (14:18 → high 14:19) · mc $3K → $9K · now 1.62x · vol $16K · 29 buyers · 5 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xe11e35f35a76ef4614e61cef94cd344bfa9b7777
+   GMGN now: top 10 17.8% · bundlers 7.1% · snipers hold 0.0% · bots 18.6% · trap 1.4% · insiders/rats 0.5% · dev holds 0.0% · fresh 0.4% · holders 67
+   creator 0x9bdbb746: bought $0 · sold $0 · other launches 1 · name/ticker "satur.fun" / satur
+   buyers in the run (29 checked, $9040): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $8686 | EXPERIENCED wallets new to this coin 5 · $354
+   X/Twitter: GMGN link satur_fun · site [url]
+   early snipers (first 3 blocks) 4 wallets $1573
+
+finished 2027-01-01 14:23:02 UTC (exit 0)
