@@ -1,0 +1,34 @@
+job bnb5181 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2027-01-02 13:22:13 UTC
+TOP 5 RUNNERS · last 1 h to 13:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 32
+1. 五爷赐羊 · 27.78x (13:16 → high 13:19) · mc $9K → $256K · now 24.53x · vol $42K · 252 buyers · 6 min old · v2 · CAUGHT: NO — signal refused — coin under 30 min old · 0x0b5c120c22c8187f4abfb95e9b82767b04f67777
+   GMGN now: top 10 86.7% · bundlers 87.1% · snipers hold 87.6% · bots 1.3% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 86.7% · holders 197
+   creator 0xb58e9d09: bought $0 · sold $0 · other launches 1 · name/ticker "五爷赐羊" / 五爷赐羊
+   buyers in the run (40 checked, $10069): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 4 · $7425 | EXPERIENCED wallets new to this coin 36 · $2644
+   X/Twitter: GMGN link wuyehelp · site [url] · telegram yes
+   early snipers (first 3 blocks) 27 wallets $9064
+2. 马一龙 · 11.01x (13:11 → high 13:14) · mc $3K → $28K · now 0.97x · vol $41K · 70 buyers · 10 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca5200000000000000000012a4f2d4b63b327777
+   GMGN now: top 10 0.1% · bundlers 0.0% · snipers hold 2.3% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 8
+   creator 0x23d25fd1: bought $37 · sold $0 · other launches 1 · name/ticker "马一龙" / 马一龙
+   buyers in the run (40 checked, $16590): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 5 · $10788 | EXPERIENCED wallets new to this coin 35 · $5802
+   X/Twitter: GMGN link wolfyxbt/status/2139348571216576728
+   early snipers (first 3 blocks) 4 wallets $1311
+3. Bibi · 10.95x (13:04 → high 13:06) · mc $3K → $28K · now 0.97x · vol $23K · 37 buyers · 18 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca52000000000000000000c523e17674535d7777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 39.5% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 6
+   creator 0xed9917f1: bought $40 · sold $0 · other launches 1 · name/ticker "Bibi" / Bibi
+   buyers in the run (37 checked, $11587): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 9 · $7049 | EXPERIENCED wallets new to this coin 28 · $4538
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 4 wallets $1473
+4. Yang · 10.53x (13:08 → high 13:10) · mc $3K → $27K · now 0.97x · vol $20K · 29 buyers · 14 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca52000000000000000000da0d2f895097d07777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 6
+   creator 0xcd21269b: bought $40 · sold $0 · other launches 1 · name/ticker "Yang Coin" / Yang
+   buyers in the run (29 checked, $9941): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 9 · $6800 | EXPERIENCED wallets new to this coin 20 · $3141
+   X/Twitter: GMGN link Gap2026_Dev/status/2139347629855400237 · site [url]
+   early snipers (first 3 blocks) 6 wallets $1504
+5. GOTE · 10.34x (12:58 → high 13:01) · mc $3K → $26K · now 0.97x · vol $20K · 32 buyers · 24 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca520000000000000000004c9948d36d13c77777
+   GMGN now: top 10 0.4% · bundlers 0.0% · snipers hold 34.3% · bots 0.0% · trap 0.4% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 8
+   creator 0x85863aaa: bought $48 · sold $0 · other launches 1 · name/ticker "GoteCoin" / GOTE
+   buyers in the run (32 checked, $10144): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 12 · $6995 | EXPERIENCED wallets new to this coin 20 · $3148
+   X/Twitter: GMGN link FriendlyDevSol/status/2139217685065949473 · site [url]
+   early snipers (first 3 blocks) 4 wallets $1511
+
+finished 2027-01-02 13:22:26 UTC (exit 0)
