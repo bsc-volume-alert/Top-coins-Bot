@@ -1,0 +1,34 @@
+job bnb5061 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2027-01-02 01:22:51 UTC
+TOP 5 RUNNERS · last 1 h to 01:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 11
+1. WWIII · 9.01x (01:06 → high 01:09) · mc $3K → $23K · now 0.97x · vol $13K · 29 buyers · 17 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca5200000000000000000010ab8e9d9bbb6e7777
+   GMGN now: top 10 0.1% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 6
+   creator 0x5ed2436f: bought $45 · sold $0 · other launches 1 · name/ticker "World War III" / WWIII
+   buyers in the run (29 checked, $6650): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 9 · $3858 | EXPERIENCED wallets new to this coin 20 · $2792
+   X/Twitter: GMGN link thealexmorgan15/status/2139149071608684976 · site [url]
+   early snipers (first 3 blocks) 5 wallets $1323
+2. Justitia · 5.95x (01:12 → high 01:20) · mc $3K → $16K · now 4.64x · vol $13K · 39 buyers · 10 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x10cf7284001b5f4e7c8557a82ed95763592d7777
+   GMGN now: top 10 28.0% · bundlers 29.6% · snipers hold 28.9% · bots 37.5% · trap 19.6% · insiders/rats 15.3% · dev holds 0.0% · fresh 15.1% · holders 79
+   creator 0xedb77f71: bought $67 · sold $0 · other launches 1 · name/ticker "Justitia" / Justitia
+   buyers in the run (39 checked, $8149): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $7254 | EXPERIENCED wallets new to this coin 13 · $894
+   X/Twitter: GMGN link Justitiaibsc · site [url]
+   early snipers (first 3 blocks) 6 wallets $1762
+3. ALEA · 5.62x (00:42 → high 00:44) · mc $3K → $14K · now 0.94x · vol $14K · 59 buyers · 40 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xa8e21cd7f3b6c050aeb331ad60bd461a300d7777
+   GMGN now: top 10 0.4% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 2
+   creator 0x56cf7be1: bought $80 · sold $0 · other launches 1 · name/ticker "Alea Experiment" / ALEA
+   buyers in the run (40 checked, $5566): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 38 · $4222 | EXPERIENCED wallets new to this coin 2 · $1343
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 3 wallets $1424
+4. Osiris · 5.16x (00:49 → high 00:50) · mc $3K → $13K · now 0.97x · vol $9K · 33 buyers · 34 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca52000000000000000000235c2fa4ca50d67777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 25.7% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 5
+   creator 0x28704967: bought $31 · sold $0 · other launches 1 · name/ticker "Osiris" / Osiris
+   buyers in the run (33 checked, $4730): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 8 · $2216 | EXPERIENCED wallets new to this coin 25 · $2514
+   X/Twitter: GMGN link UY7U7/status/2139006719376421266 · site [url]
+   early snipers (first 3 blocks) 4 wallets $1312
+5. WWIII · 4.94x (00:28 → high 00:32) · mc $3K → $12K · now 0.97x · vol $13K · 43 buyers · 54 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca52000000000000000000e289789eb0a6747777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 7
+   creator 0x1bf73e0c: bought $36 · sold $0 · other launches 1 · name/ticker "World War III" / WWIII
+   buyers in the run (40 checked, $6370): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 7 · $3521 | EXPERIENCED wallets new to this coin 33 · $2849
+   X/Twitter: GMGN link thealexmorgan15/status/2139149071608684976 · site [url]
+   early snipers (first 3 blocks) 3 wallets $1294
+
+finished 2027-01-02 01:23:03 UTC (exit 0)

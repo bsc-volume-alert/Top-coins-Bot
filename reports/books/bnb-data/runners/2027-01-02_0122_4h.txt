@@ -1,0 +1,34 @@
+job bnb5062 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2027-01-02 01:24:09 UTC
+TOP 5 RUNNERS · last 4 h to 01:24 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 32
+1. BEN · 9.60x (22:53 → high 22:55) · mc $3K → $25K · now 0.98x · vol $21K · 26 buyers · 2.5 h old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca52000000000000000000e23a7ae42d59e37777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 3.3% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 4
+   creator 0xf7c288a6: bought $36 · sold $0 · other launches 1 · name/ticker "BEN" / BEN
+   buyers in the run (26 checked, $10588): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 13 · $8140 | EXPERIENCED wallets new to this coin 13 · $2448
+   X/Twitter: GMGN link flapdotsh/status/2096555769428897861
+   early snipers (first 3 blocks) 5 wallets $856
+2. WWIII · 9.01x (01:06 → high 01:09) · mc $3K → $23K · now 0.97x · vol $13K · 29 buyers · 18 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca5200000000000000000010ab8e9d9bbb6e7777
+   GMGN now: top 10 0.1% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 6
+   creator 0x5ed2436f: bought $45 · sold $0 · other launches 1 · name/ticker "World War III" / WWIII
+   buyers in the run (29 checked, $6650): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 9 · $3858 | EXPERIENCED wallets new to this coin 20 · $2792
+   X/Twitter: GMGN link thealexmorgan15/status/2139149071608684976 · site [url]
+   early snipers (first 3 blocks) 5 wallets $1323
+3. Bibi · 7.40x (22:32 → high 22:34) · mc $3K → $19K · now 0.98x · vol $15K · 27 buyers · 2.9 h old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca52000000000000000000e37e1f3f2998f67777
+   GMGN now: top 10 0.4% · bundlers 0.0% · snipers hold 0.9% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 8
+   creator 0xf7c2cdd5: bought $41 · sold $0 · other launches 1 · name/ticker "Bibi" / Bibi
+   buyers in the run (27 checked, $7791): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 21 · $6227 | EXPERIENCED wallets new to this coin 6 · $1564
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 4 wallets $1285
+4. Justitia · 6.45x (01:12 → high 01:24) · mc $3K → $17K · now 6.27x · vol $15K · 39 buyers · 12 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x10cf7284001b5f4e7c8557a82ed95763592d7777
+   GMGN now: top 10 27.1% · bundlers 32.0% · snipers hold 27.5% · bots 42.5% · trap 18.9% · insiders/rats 14.2% · dev holds 0.0% · fresh 17.0% · holders 95
+   creator 0xedb77f71: bought $67 · sold $0 · other launches 1 · name/ticker "Justitia" / Justitia
+   buyers in the run (39 checked, $10047): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $8952 | EXPERIENCED wallets new to this coin 13 · $1094
+   X/Twitter: GMGN link Justitiaibsc · site [url]
+   early snipers (first 3 blocks) 6 wallets $1762
+5. ALEA · 5.62x (00:42 → high 00:44) · mc $3K → $14K · now 0.94x · vol $14K · 59 buyers · 41 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xa8e21cd7f3b6c050aeb331ad60bd461a300d7777
+   GMGN now: top 10 0.4% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 2
+   creator 0x56cf7be1: bought $80 · sold $0 · other launches 1 · name/ticker "Alea Experiment" / ALEA
+   buyers in the run (40 checked, $5566): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 38 · $4222 | EXPERIENCED wallets new to this coin 2 · $1343
+   X/Twitter: no X link on GMGN
+   early snipers (first 3 blocks) 3 wallets $1424
+
+finished 2027-01-02 01:24:19 UTC (exit 0)
