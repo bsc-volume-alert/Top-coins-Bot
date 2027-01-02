@@ -1,1 +1,1 @@
-bnb5193 bnb_remote.mjs DB bnbrun 159.223.121.179 pxcheck.mjs 0x0b5c120c22 90
+tl142506 montra_tlog.mjs DB 30
