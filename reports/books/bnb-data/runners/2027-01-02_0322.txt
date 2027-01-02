@@ -1,0 +1,34 @@
+job bnb5081 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2027-01-02 03:22:50 UTC
+TOP 5 RUNNERS · last 1 h to 03:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 22
+1. Dàqián · 12.27x (02:37 → high 02:42) · mc $3K → $31K · now 0.97x · vol $45K · 104 buyers · 45 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xca520000000000000000005cfb73c7513bd07777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 1.8% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 8
+   creator 0xbc422753: bought $31 · sold $0 · other launches 1 · name/ticker "The Joyful Samoyed" / Dàqián
+   buyers in the run (40 checked, $14901): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 5 · $6721 | EXPERIENCED wallets new to this coin 35 · $8180
+   X/Twitter: GMGN link ShroudedMonk/status/2139188236933042195 · site [url]
+   early snipers (first 3 blocks) 4 wallets $1505
+2. 汤圆 · 6.46x (02:23 → high 02:26) · mc $3K → $16K · now 0.97x · vol $13K · 21 buyers · 59 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca52000000000000000000e5fe82baf4d6317777
+   GMGN now: top 10 0.0% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 3
+   creator 0xa668a4a3: bought $44 · sold $0 · other launches 1 · name/ticker "汤圆" / 汤圆
+   buyers in the run (21 checked, $6452): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 8 · $4638 | EXPERIENCED wallets new to this coin 13 · $1814
+   X/Twitter: GMGN link rega_sport/status/2139184450563182636 · site [url]
+   early snipers (first 3 blocks) 6 wallets $873
+3. 披着羊皮的狼 · 5.56x (02:43 → high 03:03) · mc $3K → $15K · now 2.45x · vol $13K · 47 buyers · 40 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x60980e655a4e86da8e04551e07b3e2fdb5fc7777
+   GMGN now: top 10 16.1% · bundlers 1.5% · snipers hold 1.5% · bots 5.8% · trap 10.5% · insiders/rats 1.4% · dev holds 0.1% · fresh 8.0% · holders 129
+   creator 0x90497450: bought $90 · sold $0 · other launches 1 · name/ticker "有人说它是一只羊" / 披着羊皮的狼
+   buyers in the run (40 checked, $7443): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 21 · $6770 | EXPERIENCED wallets new to this coin 19 · $672
+   X/Twitter: GMGN link gugu78378439735/status/1930232773685694593
+   early snipers (first 3 blocks) 4 wallets $347
+4. 大钱 · 3.54x (02:38 → high 02:44) · mc $3K → $12K · now 1.11x · vol $26K · 41 buyers · 9.5 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca520000000000000000008cb2fe676813607777
+   GMGN now: top 10 7.0% · bundlers 2.0% · snipers hold 0.0% · bots 6.4% · trap 0.2% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.1% · holders 24
+   creator 0x1b9d8fc9: bought $466 · sold $456 · other launches 2099 · name/ticker "The Joyful Samoyed" / 大钱
+   buyers in the run (40 checked, $12824): RETURNING (bought this coin before) 3 · $5014 — of them EXISTING HOLDERS adding while still holding 2 · $4632 | FRESH new wallets 27 · $7013 | EXPERIENCED wallets new to this coin 10 · $797
+   X/Twitter: GMGN link MemeHodler/status/2139057370038673896 · site [url]
+   early snipers (first 3 blocks) 1 wallets $466
+5. 314🔥🔥🔥🔥🔥 · 2.97x (02:22 → high 03:20) · mc $5K → $16K · now 2.88x · vol $19K · 30 buyers · 1.1 h old · flap · CAUGHT: NO — refused at the buy checks — GMGN: bundlers 0.0% (needs 3%+) · 0xafe18840e9094088fe10acbe19e165150fba7777
+   GMGN now: top 10 16.0% · bundlers 0.0% · snipers hold 0.0% · bots 8.0% · trap 3.9% · insiders/rats 1.8% · dev holds 0.0% · fresh 4.5% · holders 20260
+   creator 0x90497450: bought $112 · sold $0 · other launches 1 · name/ticker "314🔥🔥🔥🔥🔥" / 314🔥🔥🔥🔥🔥
+   buyers in the run (30 checked, $10805): RETURNING (bought this coin before) 12 · $9409 — of them EXISTING HOLDERS adding while still holding 8 · $8659 | FRESH new wallets 12 · $1183 | EXPERIENCED wallets new to this coin 6 · $214
+   X/Twitter: GMGN link BNB_X314 · telegram yes
+   early snipers (first 3 blocks) 3 wallets $202
+
+finished 2027-01-02 03:23:02 UTC (exit 0)
