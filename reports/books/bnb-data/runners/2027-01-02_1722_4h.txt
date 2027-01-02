@@ -1,0 +1,34 @@
+job bnb5222 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 4 5 detail · started 2027-01-02 17:24:00 UTC
+TOP 5 RUNNERS · last 4 h to 17:24 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 101
+1. NEWL1 · 33.29x (15:56 → high 16:03) · mc $3K → $84K · now 3.98x · vol $395K · 1280 buyers · 1.5 h old · v2 · CAUGHT: PAPER — ×1 — momentum5+early +$0.03 (high 1.5x, NEW WALLETS: new-wallet buying faded (28 new · $408 in 3 min) and the price is 20% off its high) · 0xad29684af1a42515b4ffb6d5b534593c3b5d7777
+   GMGN now: top 10 22.9% · bundlers 11.0% · snipers hold 0.0% · bots 30.1% · trap 3.9% · insiders/rats 0.1% · dev holds 0.0% · fresh 4.0% · holders 379
+   creator 0x90497450: bought $0 · sold $0 · other launches 1 · name/ticker "newl1.network" / NEWL1
+   buyers in the run (40 checked, $38213): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $36663 | EXPERIENCED wallets new to this coin 16 · $1550
+   X/Twitter: GMGN link newl1_network · site [url]
+   early snipers (first 3 blocks) 4 wallets $1471
+2. Bull · 30.75x (14:59 → high 15:03) · mc $3K → $79K · now 1.07x · vol $258K · 919 buyers · 2.4 h old · v2 · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0x305794ac2b2681f436c4dbacfa8cecaf7fcb7777
+   GMGN now: top 10 13.7% · bundlers 1.2% · snipers hold 30.3% · bots 9.7% · trap 3.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 3.5% · holders 112
+   creator 0xdaf25038: bought $45 · sold $0 · other launches 1 · name/ticker "Black Bull" / Bull
+   buyers in the run (40 checked, $18635): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $17135 | EXPERIENCED wallets new to this coin 14 · $1500
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 5 wallets $1227
+3. 共建 · 12.69x (13:42 → high 14:22) · mc $3K → $38K · now 0.94x · vol $89K · 348 buyers · 3.7 h old · v2 · CAUGHT: PAPER — ×1 — slow +$0.22 (high 1.25x, NEW WALLETS: 2 new wallets in the first 2 min (needs 10)) · 0x246fc9f9ca5e0f883a2efa3459b6ad7397d17777
+   GMGN now: top 10 15.0% · bundlers 0.0% · snipers hold 0.0% · bots 3.3% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.8% · holders 492
+   creator 0x90497450: bought $448 · sold $0 · other launches 1 · name/ticker "共建（发射台）" / 共建
+   buyers in the run (40 checked, $18666): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 29 · $18100 | EXPERIENCED wallets new to this coin 11 · $567
+   X/Twitter: GMGN link GongJian__/status/2139344384881787366 · site [url] · telegram yes
+   early snipers (first 3 blocks) 6 wallets $1093
+4. Kuromi · 12.36x (14:30 → high 14:41) · mc $4K → $45K · now 12.36x · vol $52K · 32 buyers · 2.9 h old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca520000000000000000006a1e94074447a17777
+   GMGN now: top 10 25.5% · bundlers 19.1% · snipers hold 0.0% · bots 52.6% · trap 10.3% · insiders/rats 0.0% · dev holds 0.0% · fresh 14.6% · holders 303
+   creator 0x4a4dfd05: bought $200 · sold $0 · other launches 1 · name/ticker "クロミ" / Kuromi
+   buyers in the run (32 checked, $31441): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 29 · $31068 | EXPERIENCED wallets new to this coin 3 · $373
+   X/Twitter: GMGN link SBISEC/status/2139194984322510953
+   early snipers (first 3 blocks) 1 wallets $200
+5. 加里 · 11.84x (15:47 → high 15:52) · mc $3K → $30K · now 0.98x · vol $36K · 64 buyers · 1.6 h old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xca52000000000000000000d485ee1fbd78657777
+   GMGN now: top 10 0.2% · bundlers 0.0% · snipers hold 0.0% · bots 0.0% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 6
+   creator 0x809f1786: bought $39 · sold $0 · other launches 1 · name/ticker "加里" / 加里
+   buyers in the run (40 checked, $14944): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 11 · $9460 | EXPERIENCED wallets new to this coin 29 · $5484
+   X/Twitter: GMGN link i/web/status/2139386203728396395 · site [url]
+   early snipers (first 3 blocks) 4 wallets $1411
+
+finished 2027-01-02 17:24:15 UTC (exit 0)
