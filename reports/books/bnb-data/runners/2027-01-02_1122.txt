@@ -1,0 +1,34 @@
+job bnb5161 · bnb_remote.mjs DB bnbrun 159.223.121.179 toprun.mjs 1 5 detail · started 2027-01-02 11:22:33 UTC
+TOP 5 RUNNERS · last 1 h to 11:22 UK · Flap + PancakeSwap V2 (WBNB pairs) · coins with $5K+ volume and 20+ buyers: 18
+1. 羊角扶摇 · 6.83x (10:39 → high 10:44) · mc $3K → $18K · now 1.12x · vol $46K · 182 buyers · 43 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xca52000000000000000000b99250209c6e0c7777
+   GMGN now: top 10 3.9% · bundlers 1.9% · snipers hold 0.0% · bots 4.4% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 63
+   creator 0x577a346e: bought $90 · sold $187 · other launches 25 · name/ticker "抟扶摇羊角而上者九万里" / 羊角扶摇
+   buyers in the run (40 checked, $10843): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 12 · $5820 | EXPERIENCED wallets new to this coin 28 · $5023
+   X/Twitter: no X link on GMGN · site [url]
+   early snipers (first 3 blocks) 8 wallets $1575
+2. CASY · 5.46x (11:15 → high 11:18) · mc $3K → $14K · now 2.80x · vol $28K · 47 buyers · 7 min old · flap · CAUGHT: NO — refused at the buy checks — slow+early book dropped (owner 21 Dec) · 0xca520000000000000000002638957ca394647777
+   GMGN now: top 10 23.7% · bundlers 16.0% · snipers hold 3.5% · bots 24.0% · trap 1.4% · insiders/rats 1.3% · dev holds 3.5% · fresh 2.7% · holders 96
+   creator 0xce4d26ea: bought $90 · sold $0 · other launches 1 · name/ticker "casyseal.fun" / CASY
+   buyers in the run (40 checked, $14924): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 26 · $13650 | EXPERIENCED wallets new to this coin 14 · $1274
+   X/Twitter: GMGN link casysealfun/status/2139316411067740313 · site [url]
+   early snipers (first 3 blocks) 2 wallets $180
+3. CAS20 · 3.98x (10:23 → high 10:26) · mc $3K → $10K · now 0.95x · vol $19K · 30 buyers · 59 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0xca520000000000000000004d630e90c705907777
+   GMGN now: top 10 0.1% · bundlers 0.0% · snipers hold 0.0% · bots 0.1% · trap 0.0% · insiders/rats 0.0% · dev holds 0.0% · fresh 0.0% · holders 10
+   creator 0xaa3ed092: bought $90 · sold $0 · other launches 1 · name/ticker "CAS20" / CAS20
+   buyers in the run (30 checked, $9682): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 24 · $9365 | EXPERIENCED wallets new to this coin 6 · $317
+   X/Twitter: GMGN link cas20live · site [url]
+   early snipers (first 3 blocks) 2 wallets $125
+4. blah · 3.07x (10:36 → high 10:51) · mc $3K → $11K · now 1.83x · vol $35K · 45 buyers · 46 min old · flap · CAUGHT: NO — no buy signal — never met a book's rule (buyers / net buying / price rise in the windows) · 0xca520000000000000000007bef7b633aeae57777
+   GMGN now: top 10 14.1% · bundlers 8.9% · snipers hold 0.8% · bots 20.8% · trap 0.1% · insiders/rats 0.0% · dev holds 0.0% · fresh 2.0% · holders 60
+   creator 0x511ff3ae: bought $45 · sold $0 · other launches 871 · name/ticker "blah goat" / blah
+   buyers in the run (40 checked, $17265): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 31 · $14932 | EXPERIENCED wallets new to this coin 9 · $2334
+   X/Twitter: GMGN link Oxz1616231/status/2139309871111786907 · site [url]
+   early snipers (first 3 blocks) 3 wallets $293
+5. QmindAI · 2.92x (11:08 → high 11:09) · mc $3K → $8K · now 1.06x · vol $9K · 22 buyers · 14 min old · flap · CAUGHT: NO — signal refused — coin under 30 min old · 0x456339a8364deeae8eb853bbfc96a5c9f4167777
+   GMGN now: top 10 7.8% · bundlers 3.4% · snipers hold 5.8% · bots 1.1% · trap 0.1% · insiders/rats 0.0% · dev holds 1.2% · fresh 5.5% · holders 18
+   creator 0x90497450: bought $31 · sold $0 · other launches 2 · name/ticker "QuantMindAI" / QmindAI
+   buyers in the run (22 checked, $4731): RETURNING (bought this coin before) 0 · $0 — of them EXISTING HOLDERS adding while still holding 0 · $0 | FRESH new wallets 19 · $4507 | EXPERIENCED wallets new to this coin 3 · $224
+   X/Twitter: GMGN link QuantMindAIbsc/status/2139317831112270033 · site [url]
+   early snipers (first 3 blocks) 5 wallets $1087
+
+finished 2027-01-02 11:22:45 UTC (exit 0)
