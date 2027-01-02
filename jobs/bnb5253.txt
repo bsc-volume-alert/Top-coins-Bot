@@ -1,0 +1,16 @@
+job bnb5253 · bnb_remote.mjs DB bnbrun 159.223.121.179 pxcheck.mjs 0xca5200000000000000000077c580 80 · started 2027-01-02 20:24:42 UTC
+0xca5200000000000000000077c5809f4f89697777 · 1108 trades in 80 min · venues flap
+19:00:00 trades    4 wallets   4 buy $     0 sell $    54 lo 4.003e-6 hi 4.120e-6 last 4.003e-6
+19:05:00 trades   66 wallets  19 buy $  2301 sell $  1655 lo 4.148e-6 hi 7.910e-6 last 5.586e-6
+19:10:00 trades  173 wallets  34 buy $  6459 sell $  4566 lo 5.620e-6 hi 1.583e-5 last 1.152e-5
+19:15:00 trades  131 wallets  26 buy $  5119 sell $  3916 lo 1.103e-5 hi 1.739e-5 last 1.597e-5
+19:20:00 trades   43 wallets  14 buy $  1784 sell $  1345 lo 1.426e-5 hi 1.832e-5 last 1.813e-5
+19:25:00 trades  175 wallets  31 buy $  6616 sell $  6032 lo 1.665e-5 hi 2.852e-5 last 2.029e-5
+19:30:00 trades  158 wallets  17 buy $  2894 sell $  4668 lo 1.103e-5 hi 1.993e-5 last 1.194e-5
+19:35:00 trades  101 wallets  24 buy $  3749 sell $  2322 lo 1.036e-5 hi 2.274e-5 last 1.800e-5
+19:40:00 trades  132 wallets  19 buy $  3354 sell $  2562 lo 1.807e-5 hi 2.625e-5 last 2.149e-5
+19:45:00 trades   45 wallets  10 buy $   457 sell $  1396 lo 1.665e-5 hi 2.184e-5 last 1.665e-5
+19:50:00 trades   41 wallets  10 buy $  1936 sell $  1287 lo 1.441e-5 hi 2.072e-5 last 1.964e-5
+19:55:00 trades   39 wallets  10 buy $  2845 sell $   656 lo 1.812e-5 hi 3.200e-5 last 3.200e-5
+
+finished 2027-01-02 20:24:45 UTC (exit 0)

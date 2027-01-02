@@ -1,0 +1,13 @@
+job bnb5233 · bnb_remote.mjs DB bnbrun 159.223.121.179 pxcheck.mjs 0xc91f0754b0 90 · started 2027-01-02 18:25:24 UTC
+paper-open.jsonl {"t":1798909637798,"mint":"0xc91f0754b0ce6ca48665501b03d9127cfcaa7777","sym":"AYKANYSH","book":"momentum5","created":1796925128000,"sigPrice":0.00002752105281473503,"route":"v2","simLossPct":3.4795}
+paper.jsonl {"paper":true,"t":1798909637396,"fillT":1798909639581,"exitT":1798909897460,"heldMs":257879,"mint":"0xc91f0754b0ce6ca48665501b03d9127cfcaa7777","sym":"AYKANYSH","created":1796925128000,"book":"momentum5","entry":0.00003339594327906535,"high":0.00005284505451237464,"sellPrice":0.00003441425532670983,"highX":1.58,"simLossPct":3.4795,"route":"v2","pnlUsd":-0.076,"pct":-2.5,"why":"NEW WALLETS: new-wallet buying faded (14 new · $614 in 3 min) and the price is 20% off its high","landMs":2185,"sigPrice":0.00002752105281473503,"nw":{"at2":{"newW":53,"newUsd":5369,"net":1669},"last":{"newW":14,"newUsd"
+0xc91f0754b0ce6ca48665501b03d9127cfcaa7777 · 247 trades in 90 min · venues v2
+17:05:00 trades  162 wallets  76 buy $  8186 sell $  5369 lo 1.611e-5 hi 5.315e-5 last 3.909e-5
+17:10:00 trades   57 wallets  29 buy $  1714 sell $  2829 lo 2.344e-5 hi 3.876e-5 last 2.875e-5
+17:15:00 trades   16 wallets  10 buy $   357 sell $   833 lo 2.513e-5 hi 3.060e-5 last 2.513e-5
+17:30:00 trades    6 wallets   5 buy $    44 sell $    13 lo 2.461e-5 hi 2.497e-5 last 2.491e-5
+17:40:00 trades    1 wallets   1 buy $     1 sell $     0 lo 2.507e-5 hi 2.507e-5 last 2.507e-5
+18:00:00 trades    4 wallets   1 buy $     0 sell $    73 lo 2.453e-5 hi 2.497e-5 last 2.453e-5
+18:20:00 trades    1 wallets   1 buy $     1 sell $     0 lo 2.467e-5 hi 2.467e-5 last 2.467e-5
+
+finished 2027-01-02 18:25:27 UTC (exit 0)
